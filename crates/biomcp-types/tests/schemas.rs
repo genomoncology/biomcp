@@ -20,6 +20,8 @@ mod generation;
 mod ownership;
 #[path = "schemas/policy.rs"]
 mod policy;
+#[path = "schemas/reachable.rs"]
+mod reachable;
 #[path = "schemas/release.rs"]
 mod release;
 #[path = "schemas/section_totals.rs"]
@@ -29,6 +31,14 @@ mod temporal;
 #[test]
 fn search_and_recommendation_rows_offer_only_filled_fields() -> Result<(), String> {
     article_rows::rows_offer_only_filled_fields()
+}
+#[test]
+fn checked_in_schemas_carry_only_reached_definitions() -> Result<(), Box<dyn std::error::Error>> {
+    reachable::checked_in_schemas_carry_only_reached_definitions()
+}
+#[test]
+fn pruning_keeps_definitions_reached_through_kept_ones() {
+    reachable::pruning_keeps_definitions_reached_through_kept_ones();
 }
 #[test]
 fn temporal_properties_have_one_type_across_registered_schemas() -> Result<(), String> {
@@ -61,12 +71,14 @@ struct Contract {
     reason = "Schema test setup must serialize a generated schema"
 )]
 fn generate<T: JsonSchema>() -> Value {
-    serde_json::to_value(
+    let mut schema = serde_json::to_value(
         SchemaSettings::draft2020_12()
             .into_generator()
             .into_root_schema_for::<T>(),
     )
-    .expect("schema serializes")
+    .expect("schema serializes");
+    reachable::prune(&mut schema);
+    schema
 }
 
 macro_rules! contracts {

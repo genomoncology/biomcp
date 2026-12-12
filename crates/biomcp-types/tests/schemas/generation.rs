@@ -22,8 +22,9 @@ pub(super) fn published(id: &str) -> Option<&'static str> {
         .find_map(|(published, document)| (*published == id).then_some(*document))
 }
 
-/// Read a published BioData document the way a reply embeds its definitions. A document
-/// core generated before it served BioData's, as a release baseline may hold, is that already.
+/// Read a published BioData document the way a reply embeds its definitions: renamed, and
+/// only those its fields reach, as core generates them (1502). A document core generated
+/// before it served BioData's, as a release baseline may hold, has the reply names already.
 pub(super) fn reply_view(mut document: Value) -> Value {
     let generated = document
         .get("$defs")
@@ -32,6 +33,7 @@ pub(super) fn reply_view(mut document: Value) -> Value {
     if !generated {
         prepare(&mut document, ContractKind::Reply);
     }
+    super::reachable::prune(&mut document);
     document
 }
 

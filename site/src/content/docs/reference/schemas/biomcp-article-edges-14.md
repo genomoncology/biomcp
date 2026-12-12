@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.article-edges/14
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-12
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp article citations`](/reference/commands/article-citations/) and [`biomcp article references`](/reference/commands/article-references/) reply with `schema` set to `biomcp.article-edges/14`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -43,10 +43,10 @@ Page the citing or referenced PubMed papers of one checked PMID.
 
 ### Other types in this reply
 
-3 more types appear only in this reply: [Reply_ArticleItem](#reply_articleitem), [Reply_EdgeOrder](#reply_edgeorder), [Reply_EdgeSource](#reply_edgesource). Open the list below to read their fields.
+5 more types appear only in this reply: [Reply_ArticleItem](#reply_articleitem), [Reply_Capped_CitationContext](#reply_capped_citationcontext), [Reply_CitationContext](#reply_citationcontext), [Reply_EdgeOrder](#reply_edgeorder), [Reply_EdgeSource](#reply_edgesource). Open the list below to read their fields.
 
 <details>
-<summary>Fields of the 3 other types</summary>
+<summary>Fields of the 5 other types</summary>
 
 ### Reply_ArticleItem
 
@@ -55,7 +55,7 @@ One original pool position, including a summary hole.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `context_license` | [Reply_License](/reference/schemas/types/#reply_license) or null | Record-owned license of the citing paper that supplied context text. Optional. |
-| `contexts` | [Reply_Capped_CitationContext](/reference/schemas/types/#reply_capped_citationcontext) or null | First citation context and the source's complete context count. Optional. |
+| `contexts` | [Reply_Capped_CitationContext](#reply_capped_citationcontext) or null | First citation context and the source's complete context count. Optional. |
 | `counts` | [Reply_ArticleCitationCounts](/reference/schemas/types/#reply_articlecitationcounts) or null | iCite's counts for the paper, only under citation ordering. Optional. |
 | `found_by` | object | [Native](/concepts/glossary/#native) one-based source positions, disclosed only for multiple sources. Optional. |
 | `header` | [Reply_ArticleCitation](/reference/schemas/types/#reply_articlecitation) or null | Citation metadata when accepted. Optional. |
@@ -71,6 +71,21 @@ One original pool position, including a summary hole.
 | `sentence` | [Reply_ArticleSentence](/reference/schemas/types/#reply_articlesentence) or null | First matching sentence in LitSense2 provider order. Optional. |
 | `text_withheld` | [Reply_WithheldArticleText](/reference/schemas/types/#reply_withheldarticletext) or null | Record-owned text was not admitted under the current use policy. Optional. |
 | `unlisted_intents` | list of [Reply_Text](/reference/schemas/types/#reply_text) | Reasons the index gives that are not a listed intent, as it spells them, in its order. Optional. |
+
+### Reply_Capped_CitationContext
+
+A list cut to a maximum length. `total` counts the items before the cut.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `items` | list of [Reply_CitationContext](#reply_citationcontext) | The items, in the source's order. Optional. |
+| `total` | integer (uint64) | How many distinct items there were before the cut. |
+
+### Reply_CitationContext
+
+A passage of a citing paper that carries a citation, unchanged as a citation index supplies it.
+
+Type: string.
 
 ### Reply_EdgeOrder
 

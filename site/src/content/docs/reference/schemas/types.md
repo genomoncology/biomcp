@@ -692,15 +692,6 @@ A list cut to a maximum length. `total` counts the items before the cut.
 | `items` | list of [Reply_CellLineVariation](#reply_celllinevariation) | The items, in the source's order. Optional. |
 | `total` | integer (uint64) | How many distinct items there were before the cut. |
 
-### Reply_Capped_CitationContext
-
-A list cut to a maximum length. `total` counts the items before the cut.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `items` | list of [Reply_CitationContext](#reply_citationcontext) | The items, in the source's order. Optional. |
-| `total` | integer (uint64) | How many distinct items there were before the cut. |
-
 ### Reply_Capped_Text
 
 A list cut to a maximum length. `total` counts the items before the cut.
@@ -1018,12 +1009,6 @@ Type: string.
 ### Reply_Chromosome
 
 A primary chromosome in the caller's reference build.
-
-Type: string.
-
-### Reply_CitationContext
-
-A passage of a citing paper that carries a citation, unchanged as a citation index supplies it.
 
 Type: string.
 
@@ -2608,10 +2593,6 @@ An input classified before source resolution; aliases remain free text.
 
 Type: string.
 
-### Reply_GeneLevel
-
-Values: `gene`.
-
 ### Reply_GeneLocation
 
 HGNC location text with a parsed interpretation when its syntax is known.
@@ -2647,16 +2628,6 @@ One of these forms:
 HGNC approval status.
 
 Type: string.
-
-### Reply_GeneSubjectWire
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `ensembl_gene_id` | string or null | Unversioned Ensembl gene accession in `ENSG` followed by eleven digits. Optional. |
-| `hgnc_id` | [Reply_HgncId](#reply_hgncid) or null | HGNC identifier in `HGNC:&lt;number&gt;` form. Optional. |
-| `label` | [Reply_GeneSymbol](#reply_genesymbol) | Gene symbol supplied by the source. |
-| `level` | [Reply_GeneLevel](#reply_genelevel) | Tag identifying this subject as a gene. |
-| `ncbi_gene_id` | [Reply_NcbiGeneId](#reply_ncbigeneid) or null | Positive numeric NCBI Gene identifier. Optional. |
 
 ### Reply_GeneSymbol
 
@@ -4224,19 +4195,6 @@ An exon or intron in a source transcript annotation.
 | `exon` | Exon in transcript order. |
 | `intron` | Intron in transcript order. |
 
-### Reply_RegionLevel
-
-Values: `region`.
-
-### Reply_RegionSubjectWire
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `interval` | [Reply_GenomicInterval](#reply_genomicinterval) | Stated genomic interval on an explicit reference build. |
-| `label` | [Reply_Text](#reply_text) | Source label for the region. |
-| `level` | [Reply_RegionLevel](#reply_regionlevel) | Tag identifying this subject as a region. |
-| `record` | [Reply_Text](#reply_text) or null | Source identifier for the region. Optional. |
-
 ### Reply_ReportDate
 
 An adverse-event date at its stated precision, or source text that could not be parsed.
@@ -5196,24 +5154,6 @@ Exact condition identity used for one trial request, without eligibility inferen
 | `resolver` | [Reply_Source](#reply_source) or null | Named exact resolver; absent for explicit NCIt input. Optional. |
 | `selected_ncit` | [Reply_Curie](#reply_curie) or null | Explicit or unique source-provided NCIt identifier actually sent to NCI. Optional. |
 
-### Reply_TrialContact
-
-A registry contact with its source role and original contact details.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `email` | string or null | Source email address. Optional. |
-| `name` | string or null | Name of the person or office listed as the study contact. Optional. |
-| `phone` | string or null | Source telephone number, without normalization. Optional. |
-| `phone_ext` | string or null | Source extension, kept separate from the number. Optional. |
-| `role` | [Reply_TrialContactRole](#reply_trialcontactrole) or null | Source contact role, absent if the registry omitted it. Optional. |
-
-### Reply_TrialContactRole
-
-Role assigned to the named contact, such as study chair or investigator.
-
-Values: `CONTACT`, `STUDY_CHAIR`, `STUDY_DIRECTOR`, `PRINCIPAL_INVESTIGATOR`, `SUB_INVESTIGATOR`.
-
 ### Reply_TrialCoordinates
 
 Checked geographic coordinates in degrees; no genomic coordinate type is involved.
@@ -5265,16 +5205,6 @@ A posted source document; a URL never comes from caller-supplied filename text.
 | `size` | integer or null | Source byte count, when supplied. Optional. |
 | `uploaded` | [Reply_TrialUploadTime](#reply_trialuploadtime) or null | Original upload timestamp, without guessing a timezone. Optional. |
 | `url` | [Reply_Text](#reply_text) | Fixed registry CDN URL for this manifest entry. |
-
-### Reply_TrialEnrollment
-
-Registered enrollment with the registry's own actual or estimated qualifier; never a derived number.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `count` | integer (uint64) | Participants enrolled, or expected to enroll when estimated, as registered. |
-| `kind` | [Reply_TrialDateKind](#reply_trialdatekind) or null | The registry's actual or estimated qualifier, the same pair it uses for dates. Optional. |
-| `unlisted_kind` | string or null | Registry qualifier that is neither actual nor estimated, kept as published while kind<br />stays empty. Optional. |
 
 ### Reply_TrialGet
 

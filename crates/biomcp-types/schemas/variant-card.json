@@ -2704,12 +2704,6 @@
       "minimum": 0.0,
       "type": "number"
     },
-    "Reply_GeneLevel": {
-      "enum": [
-        "gene"
-      ],
-      "type": "string"
-    },
     "Reply_GeneRef": {
       "description": "A source-stated gene reference; its label never implies an identifier.",
       "properties": {
@@ -2752,57 +2746,6 @@
         }
       },
       "required": [
-        "label"
-      ],
-      "type": "object"
-    },
-    "Reply_GeneSubjectWire": {
-      "properties": {
-        "ensembl_gene_id": {
-          "anyOf": [
-            {
-              "pattern": "^ENSG[0-9]{11}$",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Unversioned Ensembl gene accession in `ENSG` followed by eleven digits."
-        },
-        "hgnc_id": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_HgncId"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "HGNC identifier in `HGNC:<number>` form."
-        },
-        "label": {
-          "$ref": "#/$defs/Reply_GeneSymbol",
-          "description": "Gene symbol supplied by the source."
-        },
-        "level": {
-          "$ref": "#/$defs/Reply_GeneLevel",
-          "description": "Tag identifying this subject as a gene."
-        },
-        "ncbi_gene_id": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_NcbiGeneId"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Positive numeric NCBI Gene identifier."
-        }
-      },
-      "required": [
-        "level",
         "label"
       ],
       "type": "object"
@@ -4527,45 +4470,6 @@
         "Exon in transcript order.",
         "Intron in transcript order."
       ]
-    },
-    "Reply_RegionLevel": {
-      "enum": [
-        "region"
-      ],
-      "type": "string"
-    },
-    "Reply_RegionSubjectWire": {
-      "properties": {
-        "interval": {
-          "$ref": "#/$defs/Reply_GenomicInterval",
-          "description": "Stated genomic interval on an explicit reference build."
-        },
-        "label": {
-          "$ref": "#/$defs/Reply_Text",
-          "description": "Source label for the region."
-        },
-        "level": {
-          "$ref": "#/$defs/Reply_RegionLevel",
-          "description": "Tag identifying this subject as a region."
-        },
-        "record": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_Text"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Source identifier for the region."
-        }
-      },
-      "required": [
-        "level",
-        "interval",
-        "label"
-      ],
-      "type": "object"
     },
     "Reply_Representation": {
       "description": "One source's own expression, assembly and optional source-stated interbase allele.",

@@ -88,27 +88,6 @@
         " eEML listings: core or complementary, section, indication, date added, therapeutic alternatives and Expert Committee text (default five per page)."
       ]
     },
-    "DrugSource": {
-      "description": "A supported drug data source.",
-      "enum": [
-        "who-pq",
-        "fda-drug-recall",
-        "mychem",
-        "chembl",
-        "opentargets",
-        "civic",
-        "openfda-label",
-        "drugsfda",
-        "ema",
-        "ddinter",
-        "who-eml",
-        "fda-dsc",
-        "fda-safety-signals",
-        "fda-withdrawn-approvals",
-        "purple-book"
-      ],
-      "type": "string"
-    },
     "PartialDate": {
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",

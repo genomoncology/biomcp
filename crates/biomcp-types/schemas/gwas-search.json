@@ -5,16 +5,6 @@
       "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
       "type": "string"
     },
-    "GwasOrder": {
-      "description": "Native source order, echoed without a configurable sort command.",
-      "enum": [
-        "p_value,asc"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "Ascending source p value."
-      ]
-    },
     "GwasStudyId": {
       "description": "Exact Catalog study accession; case and leading zeros survive.",
       "pattern": "^GCST(?=[0-9]{6,}$)[0-9]*[1-9][0-9]*$",

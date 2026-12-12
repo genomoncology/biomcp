@@ -2310,39 +2310,6 @@
       ],
       "type": "object"
     },
-    "Reply_TrialEnrollment": {
-      "description": "Registered enrollment with the registry's own actual or estimated qualifier; never a\nderived number.",
-      "properties": {
-        "count": {
-          "description": "Participants enrolled, or expected to enroll when estimated, as registered.",
-          "format": "uint64",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "kind": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_TrialDateKind"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "The registry's actual or estimated qualifier, the same pair it uses for dates."
-        },
-        "unlisted_kind": {
-          "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "count"
-      ],
-      "type": "object"
-    },
     "Reply_TrialGet": {
       "description": "Retrieve exact trial cards in input order; request bounded intact source sections with independent continuations.",
       "properties": {

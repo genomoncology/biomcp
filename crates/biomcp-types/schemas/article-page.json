@@ -653,46 +653,6 @@
       ],
       "type": "string"
     },
-    "Reply_Capped_CitationContext": {
-      "description": "A bounded list with the total before its cap was applied.",
-      "properties": {
-        "items": {
-          "description": "References in stable source order.",
-          "items": {
-            "$ref": "#/$defs/Reply_CitationContext"
-          },
-          "type": "array"
-        },
-        "total": {
-          "description": "Distinct references before capping.",
-          "format": "uint64",
-          "minimum": 0,
-          "type": "integer"
-        }
-      },
-      "required": [
-        "total"
-      ],
-      "type": "object"
-    },
-    "Reply_CitationContext": {
-      "description": "A passage of a citing paper that carries a citation, unchanged as a citation index supplies it.",
-      "type": "string"
-    },
-    "Reply_CitationIntent": {
-      "description": "Reason a provider reports for one paper citing another.",
-      "type": "string",
-      "x-enum-descriptions": [
-        " Cites background information.",
-        " Cites a reported result.",
-        " Cites a method."
-      ],
-      "x-extensible-enum": [
-        "background",
-        "result",
-        "methodology"
-      ]
-    },
     "Reply_CopyOrigin": {
       "description": "Where BioMCP obtained the copy used in the answer.",
       "enum": [
