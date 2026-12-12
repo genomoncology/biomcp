@@ -1,26 +1,19 @@
 //! Plant content in isolated trees and show the content-type guard refuses it.
 use super::super::{Check, proof_support::put};
-use super::{MOVE, check_with};
+use super::{MOVE, check};
 
 const FILE: &str = "crates/biomcp-types/src/response/planted.rs";
 const WRAPPERS: &str = "crates/biomcp/tests/ratchets/content_types/wrappers.txt";
-const FAMILY: &str = "crates/biomcp/tests/ratchets/content_types/pending/a_adverse_events.txt";
+const STRAY: &str = "crates/biomcp/tests/ratchets/content_types/pending/a_adverse_events.txt";
 const CONTENT: &str = "pub struct Planted { pub classification: Text }";
 
-/// The failures of a tree that holds these files. A tree with a pending list has one family,
-/// which may hold two lines.
+/// The failures of a tree that holds these files.
 fn failures(files: &[(&str, &str)]) -> Result<String, Box<dyn std::error::Error>> {
     let tree = tempfile::tempdir()?;
     for (path, text) in files {
         put(tree.path(), path, text)?;
     }
-    let pending = files.iter().any(|(path, _)| *path == FAMILY);
-    let families: &[(&str, usize)] = if pending {
-        &[("a_adverse_events", 2)]
-    } else {
-        &[]
-    };
-    let failures = check_with(tree.path(), families).err();
+    let failures = check(tree.path()).err();
     Ok(failures.map(|error| error.to_string()).unwrap_or_default())
 }
 
@@ -34,6 +27,10 @@ pub(crate) fn plain_content_fails() -> Check {
     let unlisted = failures(&[(FILE, CONTENT)])?;
     let expected = format!("{FILE}::Planted: this type is on no content-type list: {MOVE}");
     assert!(unlisted.contains(&expected), "{unlisted}");
+    // The pending lists are gone, so a file in their old place excuses nothing.
+    let pending = format!("max: 1\n{FILE}::Planted\n");
+    let stray = failures(&[(FILE, CONTENT), (STRAY, pending.as_str())])?;
+    assert!(stray.contains(&expected), "{stray}");
     let holder = listed(FILE, "section-holder");
     let hidden = failures(&[(FILE, CONTENT), (WRAPPERS, holder.as_str())])?;
     let expected =
@@ -45,6 +42,9 @@ pub(crate) fn plain_content_fails() -> Check {
         "",
         "a reasoned exception passes"
     );
+    let unreasoned = format!("{holder}{FILE}::Planted.classification | seeded\n");
+    let refused = failures(&[(FILE, CONTENT), (WRAPPERS, unreasoned.as_str())])?;
+    assert!(refused.contains("never `seeded`"), "{refused}");
     let variants = "pub enum Planted { Recall { classification: Text }, Plain(String), Other }";
     let variant = failures(&[(FILE, variants), (WRAPPERS, holder.as_str())])?;
     assert!(
@@ -134,69 +134,6 @@ pub(crate) fn biodata_wrapper_passes() -> Check {
         (WRAPPERS, format!("{holder}{holder}").as_str()),
     ])?;
     assert!(repeated.contains("out of order or repeated"), "{repeated}");
-    Ok(())
-}
-
-/// A pending list names real types and unjudged fields, states its size, and never grows.
-pub(crate) fn pending_lists_only_shrink() -> Check {
-    let line = format!("{FILE}::Planted\n");
-    let one = format!("max: 1\n{line}");
-    assert_eq!(
-        failures(&[(FILE, CONTENT), (FAMILY, one.as_str())])?,
-        "",
-        "pending content passes"
-    );
-    let loose = failures(&[
-        (FILE, CONTENT),
-        (FAMILY, format!("max: 2\n{line}").as_str()),
-    ])?;
-    assert!(loose.contains("set the first line to `max: 1`"), "{loose}");
-    let raised = format!("max: 3\n{line}{line}{line}").replacen("Planted\n", "Other\n", 1);
-    let raised = failures(&[(FILE, CONTENT), (FAMILY, raised.as_str())])?;
-    assert!(raised.contains("a pending list only shrinks"), "{raised}");
-    let moved = failures(&[(FILE, ""), (FAMILY, one.as_str())])?;
-    assert!(
-        moved.contains("no longer declared: delete its line and lower `max`"),
-        "{moved}"
-    );
-    let emptied = failures(&[(FILE, ""), (FAMILY, "max: 0\n")])?;
-    assert!(
-        emptied.contains("set this family's number in PENDING to 0"),
-        "{emptied}"
-    );
-    let holder = listed(FILE, "section-holder");
-    let twice = failures(&[
-        (FILE, CONTENT),
-        (WRAPPERS, holder.as_str()),
-        (FAMILY, one.as_str()),
-    ])?;
-    assert!(
-        twice.contains("listed in both wrappers.txt and pending/a_adverse_events.txt"),
-        "{twice}"
-    );
-    let unjudged = format!("max: 1\n{FILE}::Planted.classification\n");
-    let seeded = failures(&[
-        (FILE, CONTENT),
-        (WRAPPERS, holder.as_str()),
-        (FAMILY, unjudged.as_str()),
-    ])?;
-    assert_eq!(
-        seeded, "",
-        "an unjudged field waits in its family's pending list"
-    );
-    let wrapper = "pub struct Planted { pub total: u64 }";
-    let judged = failures(&[
-        (FILE, wrapper),
-        (WRAPPERS, holder.as_str()),
-        (FAMILY, unjudged.as_str()),
-    ])?;
-    assert!(
-        judged.contains("pending/a_adverse_events.txt is no longer needed"),
-        "{judged}"
-    );
-    let unreasoned = format!("{holder}{FILE}::Planted.classification | seeded\n");
-    let refused = failures(&[(FILE, CONTENT), (WRAPPERS, unreasoned.as_str())])?;
-    assert!(refused.contains("never `seeded`"), "{refused}");
     Ok(())
 }
 

@@ -50,12 +50,13 @@ Terms describe publisher conditions. They do not grant reuse rights. Provider de
 
 ## 4. Values and native reply mapping
 
-`biodata` owns neutral checked values in its public repository. BioMCP depends on BioData v1.0.0 at the exact commit in the workspace manifest; the release build vendors that locked source for offline compilation. `biomcp-types` owns BioMCP requests and replies. This separation implements `../decisions/2026-10-23-biodata-is-the-base-data-layer.md`.
+`biodata` owns neutral checked values and every record a publisher states, in its public repository. BioMCP depends on BioData v1.0.0 at the exact commit in the workspace manifest; the release build vendors that locked source for offline compilation. `biomcp-types` owns BioMCP requests and replies: wrappers that hold BioData values plus what BioMCP adds, such as the request, status, paging and counts it computes. Adapters build the BioData value first. This separation implements `../decisions/2026-10-23-biodata-is-the-base-data-layer.md` and `../decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
 
 `crates/biomcp-adapters/src/raw.rs` represents a malformed optional field with `Field::Invalid`. Mapping helpers in `mapped.rs` preserve the useful record and attach a field problem. `Mapped<T>` carries the value, problems and the independent `Refusal` fact. Native member refusal is different from an optional field omission.
 
 | Rule | Owner | Enforcement |
 | --- | --- | --- |
+| Every type in `biomcp-types`, and every public type in `biomcp-adapters`, is a listed wrapper. Each wrapper field holds BioData, another listed wrapper, or a plain value that is a consumer word, a field of a `request` or `local` type in its allowed places, or a `Type.field` line with its reason in the wrapper list. | Content-type guard | Check: `crates/biomcp/tests/ratchets/content_types.rs`; Check: `crates/biomcp/tests/ratchets/content_types/wrappers.txt` |
 | Malformed optional source values become field problems without discarding unrelated valid fields. | Raw field and mapping helpers | Check: `tests/cases/trial/adapter-values/nci.yaml`; Check: `tests/cases/drug/adapter-values/openfda-label.yaml` |
 | Refused native members remain explicit through mapping and stored round trips. | `crates/biomcp-adapters/src/mapped/refusals.rs` | Check: `crates/biomcp-adapters/tests/custom_refusals.rs`; Check: `tests/cases/biomarker/member-values/nci.yaml` |
 | New silent optional-value drops and raw serde defaults require the existing audit classification. | Adapter value audit | Check: `crates/biomcp/tests/ratchets/adapter_values.rs` |

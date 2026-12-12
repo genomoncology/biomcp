@@ -2,6 +2,7 @@
 
 Status: COMPLETE. Landed in the BioData core batch after j54513 passed.
 Landed: 184a05e090673ec8c48ac4639fe3fc7cbcc50983
+Completed by: 1448 (family F) and 1463 (family N) moved the disease and article sections to BioData, 1493 (C5) the last article fields, and 1494 removed the guard's last pending lists.
 
 Milestone: 10
 

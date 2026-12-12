@@ -148,7 +148,7 @@ fn a_test_file_outside_its_crates_programs_is_rejected() -> Check {
     Ok(())
 }
 
-/// Every type in core is a listed wrapper or content still waiting to move to BioData (1437).
+/// Every type in core is a listed wrapper; publisher content lives in BioData (1437).
 #[test]
 #[expect(
     clippy::disallowed_methods,
@@ -166,11 +166,6 @@ fn content_types_reject_a_new_struct_holding_plain_content() -> Check {
 #[test]
 fn content_types_accept_a_wrapper_of_biodata_items_and_a_total() -> Check {
     content_types::proof::biodata_wrapper_passes()
-}
-
-#[test]
-fn content_types_pending_lists_only_shrink() -> Check {
-    content_types::proof::pending_lists_only_shrink()
 }
 
 #[test]

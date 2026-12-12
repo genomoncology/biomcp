@@ -2,6 +2,7 @@
 
 Status: COMPLETE. Landed in the BioData core batch after j54513 passed.
 Landed: 1f558c27f1ec373bc89f4654aa58eb50b45a8e28
+Completed by: 1443 (family A) made FAERS, MAUDE and VAERS rows BioData records and removed the `_label` fields, and 1494 removed the guard's last pending lists.
 
 Milestone: 10
 

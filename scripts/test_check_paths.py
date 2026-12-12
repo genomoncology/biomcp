@@ -328,12 +328,12 @@ class Stages(unittest.TestCase):
                          ['docs-tests', 'rights', 'audit', 'secrets', 'pre-job', 'first-read-check', 'workflow-lint',
                           'cases', 'changed-tool-proofs', 'changed-library-tests', 'changed-schema-release-check',
                           'site-build'])
-        # Every list a ratchet reads (wrappers, pending lists, ceilings, the audit) runs only the ratchets,
+        # Every list a ratchet reads (wrappers, ceilings, required.pending, the audit) runs only the ratchets,
         # which at landing run inside pre-job beside the docs check; the ratchets' Rust code runs everything.
         ratchets = ROOT / 'crates/biomcp/tests/ratchets'
         lists = sorted(path.relative_to(ROOT).as_posix() for path in ratchets.rglob('*')
                        if path.is_file() and path.suffix != '.rs')
-        self.assertIn('crates/biomcp/tests/ratchets/content_types/pending/a_adverse_events.txt', lists)
+        self.assertIn('crates/biomcp/tests/ratchets/content_types/wrappers.txt', lists)
         for path in lists:
             self.assertEqual(check_paths.checks([path], RULES), {'ratchets'}, path)
             stages, filters = quiet(check_paths.select, [path])

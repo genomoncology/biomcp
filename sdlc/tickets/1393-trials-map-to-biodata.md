@@ -2,6 +2,7 @@
 
 Status: COMPLETE. Landed in the BioData core batch after j54513 passed.
 Landed: 6c275ff754378659c1c0e51a1ac8d9638a5f36cf
+Completed by: 1447 (family E) moved NCI trial sections, biomarkers and organizations to BioData records, and 1494 removed the guard's last pending lists; the `Nci*` types left in core are listed wrappers that hold those records.
 
 Milestone: 10
 

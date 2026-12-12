@@ -141,7 +141,7 @@
       "checks": ["rust", "cases-for:variant", "docs-tests"]
     },
     {
-      "why": "Lists the ratchets read: wrappers, pending lists, ceilings, the value audit; the ratchets' Rust code runs everything (1483)",
+      "why": "Lists the ratchets read: wrappers, ceilings, the required-coverage pending list, the value audit; the ratchets' Rust code runs everything (1483)",
       "paths": ["crates/biomcp/tests/ratchets/**.txt", "crates/biomcp/tests/ratchets/**.pending",
                 "crates/biomcp/tests/ratchets/**.json"],
       "checks": ["ratchets"]

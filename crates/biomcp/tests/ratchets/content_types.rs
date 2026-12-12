@@ -1,4 +1,4 @@
-//! Keep publisher content out of core: every type is a listed wrapper or content waiting to move.
+//! Keep publisher content out of core: every type is a listed wrapper, and content lives in BioData.
 //!
 //! Content states what a publisher says about a biomedical thing, and belongs in BioData.
 //! A wrapper holds BioData values plus what BioMCP adds: the request, status, paging and so on.
@@ -35,23 +35,6 @@ const REQUEST_PLACES: &str = "/query/ /query.rs /command.rs /selectors.rs /searc
 /// The only places whose types may be `local`: this machine's store, keys, health and help.
 const LOCAL_PLACES: &str = "/saved/ /response/catalog.rs /response/health.rs /response/help.rs /response/key.rs \
                             /response/pdf.rs /response/store.rs /response/usage.rs";
-
-/// Each pending list and its size: field exceptions that hold a publisher's value, each list
-/// emptied by one closing ticket (C2 to C5 in sdlc/records/2026-12-12-closing-classification.md).
-/// A list only shrinks. Never raise a number or add a list, and lower a list's number to 0 in
-/// the change that empties it. A family's list may go once its number is 0.
-const PENDING: &[(&str, usize)] = &[
-    // Empty; kept because scripts/test_check_paths.py names its file.
-    ("a_adverse_events", 0),
-    // C2: drug replies hold BioData for their last publisher fields.
-    ("z2_drug", 0),
-    // C3: publisher release dates, versions, timestamps and record IDs.
-    ("z3_release", 0),
-    // C4: count keys and trial documents.
-    ("z4_count_trial", 0),
-    // C5: variant normalization, author lists, paragraph text, supplement sheets and helpers.
-    ("z5_variant_author", 0),
-];
 
 /// Wrappers that are looked through to the types they hold.
 const CONTAINERS: &str = "Option Box Vec Section Capped Mapped BTreeMap BTreeSet PhantomData";
@@ -199,12 +182,8 @@ fn own(key: &str, kind: &str) -> bool {
 }
 
 pub(super) fn check(root: &Path) -> Check {
-    check_with(root, PENDING)
-}
-
-fn check_with(root: &Path, pending: &[(&str, usize)]) -> Check {
     let mut scanned = Scanned::read(root)?;
-    let mut lists = Lists::read(root, pending)?;
+    let mut lists = Lists::read(root)?;
     let mut failures = std::mem::take(&mut scanned.failures);
     failures.append(&mut lists.failures);
     failures.extend(listing(&scanned, &lists));
@@ -274,10 +253,8 @@ impl Scanned {
 struct Lists {
     /// Wrapper type to its kind.
     wrappers: BTreeMap<String, String>,
-    /// Each excused `Type.field`, with the file that excuses it.
-    exceptions: BTreeMap<String, String>,
-    /// Pending content type to its family.
-    pending: BTreeMap<String, String>,
+    /// Each excused `Type.field`.
+    exceptions: BTreeSet<String>,
     failures: Vec<String>,
 }
 
@@ -288,7 +265,7 @@ fn field(key: &str) -> bool {
 }
 
 impl Lists {
-    fn read(root: &Path, pending: &[(&str, usize)]) -> Result<Self, Box<dyn std::error::Error>> {
+    fn read(root: &Path) -> Result<Self, Box<dyn std::error::Error>> {
         let mut lists = Self::default();
         let folder = root.join(LISTS);
         let text = text(&folder.join("wrappers.txt"))?;
@@ -309,7 +286,7 @@ impl Lists {
                     }
                 }
                 [key, reason] if field(key) && !reason.trim().is_empty() && !reason.starts_with("seeded") => {
-                    lists.exceptions.insert((*key).to_owned(), "wrappers.txt".to_owned());
+                    lists.exceptions.insert((*key).to_owned());
                 }
                 _ => lists.failures.push(format!(
                     "{LISTS}/wrappers.txt: cannot read `{line}`: write `crates/NAME/src/FILE.rs::Type | KIND | REASON` \
@@ -318,61 +295,7 @@ impl Lists {
                 )),
             }
         }
-        lists.pending(&folder.join("pending"), pending)?;
         Ok(lists)
-    }
-
-    fn pending(&mut self, folder: &Path, families: &[(&str, usize)]) -> Check {
-        if folder.exists() {
-            for entry in fs::read_dir(folder)? {
-                let name = entry?.file_name().to_string_lossy().into_owned();
-                let family = name.strip_suffix(".txt").unwrap_or_default();
-                if !families.iter().any(|(known, _)| *known == family) {
-                    self.failures.push(format!(
-                        "{LISTS}/pending/{name}: not a family's pending list: no new family of content starts in core; {MOVE}"
-                    ));
-                }
-            }
-        }
-        for (family, start) in families {
-            let file = format!("pending/{family}.txt");
-            let text = text(&folder.join(format!("{family}.txt")))?;
-            let mut lines = text.lines();
-            let stated = lines.next().and_then(|line| line.strip_prefix("max: "));
-            let maximum = stated.and_then(|number| number.parse::<usize>().ok());
-            if maximum.is_none() && !text.is_empty() {
-                self.failures
-                    .push(format!("{LISTS}/{file}: the first line must be `max: N`"));
-            }
-            self.sorted(&file, lines.clone());
-            let count = lines.clone().count();
-            let maximum = maximum.unwrap_or(count);
-            if count != maximum {
-                self.failures.push(format!(
-                    "{LISTS}/{file}: lists {count} lines but says `max: {maximum}`: set the first line to `max: {count}`"
-                ));
-            }
-            if maximum > *start || count == 0 && *start != 0 {
-                self.failures.push(format!(
-                    "{LISTS}/{file}: lists {count} lines with `max: {maximum}`, and PENDING in {LISTS}.rs allows {start}: \
-                     a pending list only shrinks, so never raise either number; {MOVE}. When the list is empty, set \
-                     this family's number in PENDING to 0 in the same change"
-                ));
-            }
-            for key in lines {
-                let taken = if field(key) {
-                    self.exceptions.insert(key.to_owned(), file.clone())
-                } else {
-                    self.pending.insert(key.to_owned(), (*family).to_owned())
-                };
-                if taken.is_some() {
-                    self.failures.push(format!(
-                        "{key}: listed twice; keep the line in {LISTS}/{file} only"
-                    ));
-                }
-            }
-        }
-        Ok(())
     }
 
     /// Lists stay sorted with one item per line, so parallel edits merge line by line.
@@ -398,19 +321,15 @@ fn text(path: &Path) -> Result<String, std::io::Error> {
     }
 }
 
-/// Every scanned type is on exactly one list, and every listed type still exists.
+/// Every scanned type is a listed wrapper, and every listed wrapper still exists.
 fn listing(scanned: &Scanned, lists: &Lists) -> Vec<String> {
     let mut failures = Vec::new();
     for key in scanned.types.keys() {
-        match (lists.wrappers.contains_key(key), lists.pending.get(key)) {
-            (false, None) => failures.push(format!(
+        if !lists.wrappers.contains_key(key) {
+            failures.push(format!(
                 "{key}: this type is on no content-type list: {MOVE}, as a line \
                  `{key} | KIND | REASON` in {LISTS}/wrappers.txt, where KIND is one of ({KINDS})"
-            )),
-            (true, Some(family)) => failures.push(format!(
-                "{key}: listed in both wrappers.txt and pending/{family}.txt: keep one line"
-            )),
-            _ => {}
+            ));
         }
     }
     for key in lists
@@ -422,13 +341,6 @@ fn listing(scanned: &Scanned, lists: &Lists) -> Vec<String> {
             "{key}: listed in {LISTS}/wrappers.txt but no longer declared: delete its line"
         ));
     }
-    for (key, family) in &lists.pending {
-        if !scanned.types.contains_key(key) {
-            failures.push(format!(
-                "{key}: listed in {LISTS}/pending/{family}.txt but no longer declared: delete its line and lower `max`"
-            ));
-        }
-    }
     failures
 }
 
@@ -437,7 +349,6 @@ fn fields(scanned: &Scanned, lists: &Lists) -> Vec<String> {
     let listed: BTreeSet<&str> = lists
         .wrappers
         .keys()
-        .chain(lists.pending.keys())
         .filter_map(|key| key.rsplit_once("::"))
         .map(|(_, name)| name)
         .collect();
@@ -468,11 +379,11 @@ fn fields(scanned: &Scanned, lists: &Lists) -> Vec<String> {
                         (!named).then(|| format!("holds a plain `{last}` under a name that is not a consumer's concern"))
                     } else {
                         let unplaced = !own_type && !known;
-                        unplaced.then(|| format!("holds `{last}`, which is not BioData, a listed wrapper or pending content"))
+                        unplaced.then(|| format!("holds `{last}`, which is not BioData or a listed wrapper"))
                     }
                 });
                 let exception = format!("{key}.{field}");
-                if lists.exceptions.contains_key(&exception) && found.is_some() {
+                if lists.exceptions.contains(&exception) && found.is_some() {
                     used.insert(exception);
                 } else if let Some(found) = found {
                     failures.push(format!(
@@ -483,12 +394,10 @@ fn fields(scanned: &Scanned, lists: &Lists) -> Vec<String> {
             }
         }
     }
-    for (exception, file) in &lists.exceptions {
-        if !used.contains(exception) {
-            failures.push(format!(
-                "{exception}: this field exception in {LISTS}/{file} is no longer needed: delete its line"
-            ));
-        }
+    for exception in lists.exceptions.difference(&used) {
+        failures.push(format!(
+            "{exception}: this field exception in {LISTS}/wrappers.txt is no longer needed: delete its line"
+        ));
     }
     failures
 }

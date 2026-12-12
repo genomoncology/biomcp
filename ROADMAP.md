@@ -38,6 +38,7 @@ The ledger uses released 0.9.3 as its fixed historical baseline. The agent compa
 - [x] Workspace and six crates with enforced dependency direction
 - [x] Rust standards, lints and ratchets in the gate
 - [x] Minimal biodata core types and conventions
+- [x] Every record a publisher states is a BioData type; BioMCP's own types are listed wrappers that hold BioData values plus what BioMCP adds, and a ratchet refuses a new type that is neither
 - [x] Transport: deadlines, source-key rate limits, retries, keyed sources, reply checks, cache
 - [x] Record, replay and offline modes
 - [x] SQLite store: reply cache, pools, bundle rows
