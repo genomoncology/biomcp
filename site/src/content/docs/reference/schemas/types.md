@@ -2090,7 +2090,7 @@ One paragraph or table row containing the requested literal text.
 | --- | --- | --- |
 | `table_caption` | string or null | Caption from the same table, when preserved by the source. Optional. |
 | `table_header` | string or null | Column headings from the same table, when preserved by the source. Optional. |
-| `text` | string | Wording around the match, with visible ellipses where clipped. |
+| `text` | [Reply_DrugLabelWording](#reply_druglabelwording) | Wording around the match, with visible ellipses where clipped. |
 
 ### Reply_DrugLabelFragment
 
@@ -2138,8 +2138,14 @@ A mechanical continuation of one native label heading.
 | `remaining` | integer or null | Fragments of this section after this reply; absent when this reply ends the section. Optional. |
 | `retrieved` | [Reply_PartialDate](#reply_partialdate) or null | Original source reply retrieval date; absent for legacy captures without a timestamp. Optional. |
 | `search` | [Reply_DrugLabelMatches](#reply_druglabelmatches) or null | Present on a phrase search. The full section text and fragment page are omitted from the search. Optional. |
-| `text` | string | Original text slice, preserving whitespace and wording. |
+| `text` | [Reply_DrugLabelWording](#reply_druglabelwording) | Original text slice, preserving whitespace and wording. |
 | `total` | integer or null | Total bounded text fragments, including fragments for empty native array elements. Optional. |
+
+### Reply_DrugLabelWording
+
+Wording from a drug label section as the label prints it, whitespace included: a slice of the section's text, or the words around a match with an ellipsis where a reader clipped them.
+
+Type: string.
 
 ### Reply_DrugLevelCount
 

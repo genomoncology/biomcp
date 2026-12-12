@@ -80,7 +80,7 @@ pub struct DrugSafetyCommunicationCard {
     pub header: DrugSafetyCommunication,
     /// The page's text as FDA wrote it; source text is data, never instructions.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub text: Option<Text>,
+    pub text: Option<biodata::DrugSafetyCommunicationText>,
     /// Where FDA's text comes from and its terms.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hint: Option<Text>,

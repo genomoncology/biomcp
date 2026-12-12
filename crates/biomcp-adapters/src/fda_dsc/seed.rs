@@ -1,6 +1,6 @@
 //! FDA communication records and available page text for searches without a full crawl.
 //! `scripts/fda_dsc_seed.py` rebuilds the seed with the FDA adapter, 30 seconds between reads.
-use biodata::PartialDate;
+use biodata::{DrugSafetyCommunicationText, PartialDate};
 use biomcp_types::DrugSafetyCommunication;
 use serde::Deserialize;
 
@@ -9,8 +9,18 @@ use serde::Deserialize;
 pub struct SearchRow {
     /// FDA's index and page facts.
     pub header: DrugSafetyCommunication,
-    /// The page's visible text, when it was collected.
-    pub text: Option<String>,
+    /// The page's visible text once the page is read: `None` while it is unread, and `Some(None)`
+    /// when the read page shows no text, which still counts as searched.
+    pub text: Option<Option<DrugSafetyCommunicationText>>,
+}
+
+/// A read page's visible text as FDA's text value: none when the page shows no text, and an
+/// error when BioData refuses the text, which a live read treats as a page it could not read.
+pub(super) fn page_text(text: &str) -> Result<Option<DrugSafetyCommunicationText>, biodata::Error> {
+    if text.trim().is_empty() {
+        return Ok(None);
+    }
+    crate::native_text::admit(text).map(|text| Some(text.into()))
 }
 
 #[derive(Deserialize)]
@@ -36,15 +46,21 @@ pub(super) fn seed() -> Result<Seed, serde_json::Error> {
         items: Vec<SeedRow>,
     }
     let StoredSeed { date, items } = serde_json::from_str(include_str!("seed.json"))?;
+    // The shipped seed holds only text BioData accepts; a row it refuses is a defect in the seed.
     let items = items
         .into_iter()
-        .map(|row| SearchRow {
-            header: row.header,
-            text: row
+        .map(|row| {
+            let text = row
                 .text
                 .filter(|lines| !lines.is_empty())
-                .map(|lines| lines.join(" ")),
+                .map(|lines| page_text(&lines.join(" ")))
+                .transpose()
+                .map_err(<serde_json::Error as serde::de::Error>::custom)?;
+            Ok(SearchRow {
+                header: row.header,
+                text,
+            })
         })
-        .collect();
+        .collect::<Result<_, serde_json::Error>>()?;
     Ok(Seed { date, items })
 }

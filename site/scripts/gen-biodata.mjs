@@ -17,7 +17,7 @@ const familyRules = [
   ['variant', 'Variants', /^(variant|allele|alteration|hgvs|iscn|clinvar|accession|coding|copy|population|sequence|transcript|genomic|chromosome|cigar|cytoband|ref-seq|refseq|mane|rs-id|vcv-id|scv-id|rcv-id|vrs-id|ca-id|cosmic-id|acmg-amp2015|amp-asco-cap2017|oncokb-level|oncokb-oncogenicity|civic-evidence-level|gnomad|category|nmd-escape|so-code|edit-kind|genotype-filter|predictor-score|profile|expression|representation|region|uncertain-location|assertion|unmapped-assertion|cosmic-record|alpha-genome|hotspot|vcf|predictor-context|civic-common-statement|civic-feature-type|civic-kind|civic-member|civic-native-claim|civic-profile|civic-significance|civic-statement|civic-status|civic-therapy|curated)(-|$)/],
   ['gene', 'Genes', /^(gene|hgnc|ensembl|ncbi-gene|clingen|clin-gen|gencc|constraint|withdrawn-gene|civic-gene|oncokb|tissue-ntpm|cancer-ptpm|rna-abundance|rna-unit|locus|match-kind|symbol-gene-ref)(-|$)/],
   ['disease', 'Diseases', /^(disease|mondo|omim|ncit|cbioportal-cancer|orphanet)(-|$)/],
-  ['article', 'Articles and authors', /^(article|author|orcid|semantic-scholar|pub-med|pubmed|pmid|pmcid|doi|europepmc|mesh|publication|abstract|annotated-entity|annotation-kind|citation-intent|citation-classification|citation-context|figure-caption|litvar|lit-var|pmc-record|supplement-file|supplement-sheet|text-citation|affiliation)(-|$)/],
+  ['article', 'Articles and authors', /^(article|author|orcid|semantic-scholar|pub-med|pubmed|pmid|pmcid|doi|europepmc|mesh|publication|abstract|annotated-entity|annotation-kind|citation-intent|citation-classification|citation-context|figure-caption|litvar|lit-var|pmc-record|supplement-cell-text|supplement-file|supplement-sheet|supplement-url|text-citation|affiliation)(-|$)/],
   ['adverse-event', 'Adverse events', /^(adverse-event|faers|maude|vaers|report-id|report-date|with-unit-finite-number-faers)(-|$)/],
   ['diagnostic', 'Diagnostics', /^(diagnostic|companion|device|pma|fda-pma|gtr|who)(-|$)/],
   ['protein', 'Proteins', /^(protein|interaction|uni-prot|uniprot|inter-pro|interpro|amino-acids|residue)(-|$)/],
@@ -34,7 +34,7 @@ const shared = ['shared', 'Shared types'];
 const sharedKeys = new Set([
   'attribution', 'authorization-date', 'authorization-event', 'base', 'bound', 'build',
   'cohort-observation', 'cohort-unit', 'concept', 'condition-count', 'contig', 'curie',
-  'direction', 'finite-number', 'fraction', 'identifier-int64', 'identifier-namespace',
+  'direction', 'document-text', 'finite-number', 'fraction', 'identifier-int64', 'identifier-namespace',
   'identifier-nonzero-uint64', 'identifier-text', 'license', 'markdown', 'method',
   'partial-date', 'position1', 'predicate', 'proposition', 'publisher-record', 'scientific-p-value',
   'source-release', 'source-text', 'span0', 'statement', 'statistic-estimate', 'statistic-selector', 'strand',

@@ -90,7 +90,7 @@ pub struct DrugLabelMatches {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct DrugLabelExcerpt {
     /// Wording around the match, with visible ellipses where clipped.
-    pub text: Box<str>,
+    pub text: biodata::DrugLabelWording,
     /// The column headings and caption of the table the row sits in, as the label gives them.
     #[serde(flatten)]
     pub table: biodata::DrugLabelTableContext,

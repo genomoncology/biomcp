@@ -52,6 +52,7 @@ pub(crate) fn bound(
             .sum::<usize>();
         data.text = data
             .text
+            .as_str()
             .chars()
             .take(characters)
             .collect::<String>()

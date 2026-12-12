@@ -3,7 +3,7 @@ use super::{
     html::Date,
     page::{Listed, Page},
 };
-use biodata::{PartialDate, Text};
+use biodata::{DrugSafetyCommunicationText, PartialDate, Text};
 use biomcp_types::{DrugSafetyCommunication, Problem, ProblemCode, Source};
 
 /// One communication as a get returns it, with its page's visible text: the page's facts under
@@ -12,8 +12,8 @@ pub(super) fn communication(
     listed: &Listed,
     page: Page,
     problems: &mut Vec<Problem>,
-) -> Result<(DrugSafetyCommunication, Text), biodata::Error> {
-    let text = crate::native_text::admit(&page.text)?;
+) -> Result<(DrugSafetyCommunication, DrugSafetyCommunicationText), biodata::Error> {
+    let text = crate::native_text::admit(&page.text)?.into();
     let read = with_page(listed, page, problems);
     Ok((row(listed, Some(read), problems), text))
 }

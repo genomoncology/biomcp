@@ -224,7 +224,10 @@ fn matched(row: source::SearchRow, names: &[String]) -> Option<DrugSafetyCommuni
         ),
         (
             DrugSafetyMatch::Text,
-            row.text.as_deref().is_some_and(matches),
+            row.text
+                .as_ref()
+                .and_then(Option::as_ref)
+                .is_some_and(|text| matches(text.as_str())),
         ),
     ]
     .into_iter()

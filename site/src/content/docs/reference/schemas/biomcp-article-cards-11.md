@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.article-cards/11
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-12
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get article`](/reference/commands/get-article/) and [`biomcp article text`](/reference/commands/article-text/) reply with `schema` set to `biomcp.article-cards/11`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -39,10 +39,10 @@ Get one to twenty article inputs in caller order.
 
 ### Other types in this reply
 
-36 more types appear only in this reply: [Reply_AbstractPart](#reply_abstractpart), [Reply_Affiliation](#reply_affiliation), [Reply_AnnotatedEntity](#reply_annotatedentity), [Reply_AnnotationKind](#reply_annotationkind), [Reply_Article](#reply_article), [Reply_ArticleBodyPartKind](#reply_articlebodypartkind), [Reply_ArticleCardItem](#reply_articlecarditem), [Reply_ArticleIndexing](#reply_articleindexing), [Reply_ArticleMatch](#reply_articlematch), [Reply_ArticleMatchKind](#reply_articlematchkind), [Reply_ArticleResolution](#reply_articleresolution), [Reply_ArticleSection](#reply_articlesection), [Reply_ArticleSectionWord](#reply_articlesectionword), [Reply_ArticleSections](#reply_articlesections), [Reply_ArticleTldr](#reply_articletldr), [Reply_Capped_Affiliation](#reply_capped_affiliation), [Reply_Capped_AnnotatedEntity](#reply_capped_annotatedentity), [Reply_FigureCaption](#reply_figurecaption), [Reply_FullText](#reply_fulltext), [Reply_MeshHeading](#reply_meshheading), [Reply_MeshQualifier](#reply_meshqualifier), [Reply_PdfLink](#reply_pdflink), [Reply_PublicationRelation](#reply_publicationrelation), [Reply_PublicationRelationDirection](#reply_publicationrelationdirection), [Reply_PublicationRelationKind](#reply_publicationrelationkind), [Reply_Section_ArticleCitationCounts](#reply_section_articlecitationcounts), [Reply_Section_ArticleIndexing](#reply_section_articleindexing), [Reply_Section_ArticleTldr](#reply_section_articletldr), [Reply_Section_Capped_AnnotatedEntity](#reply_section_capped_annotatedentity), [Reply_Section_FullText](#reply_section_fulltext), [Reply_Section_PdfLink](#reply_section_pdflink), [Reply_Section_Supplements](#reply_section_supplements), [Reply_SupplementFile](#reply_supplementfile), [Reply_SupplementFileKind](#reply_supplementfilekind), [Reply_Supplements](#reply_supplements), [Reply_TextPart](#reply_textpart). Open the list below to read their fields.
+37 more types appear only in this reply: [Reply_AbstractPart](#reply_abstractpart), [Reply_Affiliation](#reply_affiliation), [Reply_AnnotatedEntity](#reply_annotatedentity), [Reply_AnnotationKind](#reply_annotationkind), [Reply_Article](#reply_article), [Reply_ArticleBodyPartKind](#reply_articlebodypartkind), [Reply_ArticleCardItem](#reply_articlecarditem), [Reply_ArticleIndexing](#reply_articleindexing), [Reply_ArticleMatch](#reply_articlematch), [Reply_ArticleMatchKind](#reply_articlematchkind), [Reply_ArticleResolution](#reply_articleresolution), [Reply_ArticleSection](#reply_articlesection), [Reply_ArticleSectionWord](#reply_articlesectionword), [Reply_ArticleSections](#reply_articlesections), [Reply_ArticleTldr](#reply_articletldr), [Reply_Capped_Affiliation](#reply_capped_affiliation), [Reply_Capped_AnnotatedEntity](#reply_capped_annotatedentity), [Reply_FigureCaption](#reply_figurecaption), [Reply_FullText](#reply_fulltext), [Reply_MeshHeading](#reply_meshheading), [Reply_MeshQualifier](#reply_meshqualifier), [Reply_PdfLink](#reply_pdflink), [Reply_PublicationRelation](#reply_publicationrelation), [Reply_PublicationRelationDirection](#reply_publicationrelationdirection), [Reply_PublicationRelationKind](#reply_publicationrelationkind), [Reply_Section_ArticleCitationCounts](#reply_section_articlecitationcounts), [Reply_Section_ArticleIndexing](#reply_section_articleindexing), [Reply_Section_ArticleTldr](#reply_section_articletldr), [Reply_Section_Capped_AnnotatedEntity](#reply_section_capped_annotatedentity), [Reply_Section_FullText](#reply_section_fulltext), [Reply_Section_PdfLink](#reply_section_pdflink), [Reply_Section_Supplements](#reply_section_supplements), [Reply_SupplementFile](#reply_supplementfile), [Reply_SupplementFileKind](#reply_supplementfilekind), [Reply_SupplementUrl](#reply_supplementurl), [Reply_Supplements](#reply_supplements), [Reply_TextPart](#reply_textpart). Open the list below to read their fields.
 
 <details>
-<summary>Fields of the 36 other types</summary>
+<summary>Fields of the 37 other types</summary>
 
 ### Reply_AbstractPart
 
@@ -382,12 +382,19 @@ A supplementary file an article declares and its archive holds.
 | `kind` | [Reply_SupplementFileKind](#reply_supplementfilekind) | The file's format. |
 | `label` | [Reply_Text](/reference/schemas/types/#reply_text) or null | The file's label, when the article gives one. Optional. |
 | `name` | [Reply_Text](/reference/schemas/types/#reply_text) | Exact file name in the archive. |
+| `url` | [Reply_SupplementUrl](#reply_supplementurl) or null | The file's address as the archive's file list gives it, when a reader matched the<br />file to that list; it is not fetched to state it. Optional. |
 
 ### Reply_SupplementFileKind
 
 Format of a supplementary file, from its declared media type or else its file suffix.
 
 Type: string.
+
+### Reply_SupplementUrl
+
+The address of a supplementary file as an archive's file list gives it, apart from surrounding whitespace.
+
+Type: string (uri).
 
 ### Reply_Supplements
 

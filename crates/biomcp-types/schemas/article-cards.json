@@ -2943,6 +2943,17 @@
         "name": {
           "$ref": "#/$defs/Reply_Text",
           "description": "Exact file name in the archive."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SupplementUrl"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The file's address as the archive's file list gives it, when a reader matched the\nfile to that list; it is not fetched to state it."
         }
       },
       "required": [
@@ -2970,6 +2981,14 @@
         "pdf",
         "other"
       ]
+    },
+    "Reply_SupplementUrl": {
+      "description": "The address of a supplementary file as an archive's file list gives it, apart from surrounding whitespace.",
+      "format": "uri",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
     },
     "Reply_Supplements": {
       "description": "Available supplements with their owning article license.",

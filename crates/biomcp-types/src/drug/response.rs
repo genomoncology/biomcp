@@ -129,7 +129,7 @@ pub struct DrugLabelText {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub remaining: Option<u64>,
     /// Original text slice, preserving whitespace and wording.
-    pub text: Box<str>,
+    pub text: biodata::DrugLabelWording,
     /// Present on a phrase search. The full section text and fragment page are omitted from the search.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub search: Option<super::DrugLabelMatches>,

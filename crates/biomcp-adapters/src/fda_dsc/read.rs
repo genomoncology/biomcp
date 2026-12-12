@@ -2,10 +2,10 @@
 //! while FDA's 30-second spacing allows, and a row not yet read is kept, marked, never dropped.
 use super::page::{Listed, Page, drugs_page, index, page};
 use super::read_map::{self, row, with_page};
-use super::seed::{SearchRow, Seed, seed};
+use super::seed::{SearchRow, Seed, page_text, seed};
 use super::{INDEX_PATH, SITE, SPEC};
 use crate::{Mapped, Refusal};
-use biodata::{PartialDate, Text};
+use biodata::{DrugSafetyCommunicationText, PartialDate, Text};
 use biomcp_fetch::{
     DocumentMedia, Endpoint, Freshness, Input, Leg, PathSegment, Read, RequestError,
 };
@@ -102,12 +102,9 @@ pub fn communications(leg: &Leg<'_>) -> Result<Communications, RequestError> {
             let (header, text) = match known.filter(|row| row.text.is_some()) {
                 Some(row) => (Some(row.header.clone()), row.text.clone()),
                 None => match leg.dependency(&SPEC, PAGE_WAIT, |page_leg| {
-                    read_page(page_leg, &listed.path, spaced)
+                    read_text(page_leg, &listed.path, spaced)
                 }) {
-                    Ok(mut page) => {
-                        let text = std::mem::take(&mut page.text);
-                        (Some(with_page(listed, page, &mut problems)), Some(text))
-                    }
+                    Ok((page, text)) => (Some(with_page(listed, page, &mut problems)), Some(text)),
                     // After a deferred read, continue checking the cache.
                     Err(_) => {
                         spaced = true;
@@ -147,7 +144,7 @@ pub fn communications(leg: &Leg<'_>) -> Result<Communications, RequestError> {
 pub fn communication(
     leg: &Leg<'_>,
     id: &str,
-) -> Result<Mapped<Option<(DrugSafetyCommunication, Text)>>, RequestError> {
+) -> Result<Mapped<Option<(DrugSafetyCommunication, DrugSafetyCommunicationText)>>, RequestError> {
     let seed = shipped()?;
     let mut problems = Vec::new();
     let mut refusals = Refusal::None;
@@ -231,6 +228,17 @@ fn read_page(leg: &Leg<'_>, path: &str, cache_only: bool) -> Result<Page, Reques
     let read = if cache_only { read.cache_only() } else { read };
     let body = leg.call(&endpoint, Input::Params(&[]), read)?.value.0;
     page(&String::from_utf8_lossy(&body)).ok_or_else(malformed)
+}
+
+/// A page and its visible text; text BioData refuses makes the page unreadable, as a get finds it.
+fn read_text(
+    leg: &Leg<'_>,
+    path: &str,
+    cache_only: bool,
+) -> Result<(Page, Option<DrugSafetyCommunicationText>), RequestError> {
+    let mut page = read_page(leg, path, cache_only)?;
+    let text = page_text(&std::mem::take(&mut page.text)).map_err(|_| malformed())?;
+    Ok((page, text))
 }
 
 /// A row from a page just read, before the index's facts are laid over it.

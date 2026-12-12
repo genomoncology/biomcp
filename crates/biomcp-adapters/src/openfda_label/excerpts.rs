@@ -132,7 +132,7 @@ impl Search {
                 let (window, excerpt) = around(text, span.start..end);
                 windows.push(window);
                 self.excerpts.push(DrugLabelExcerpt {
-                    text: excerpt,
+                    text: excerpt.into(),
                     table: biodata::DrugLabelTableContext {
                         table_header: header.map(context),
                         table_caption: caption.map(context),

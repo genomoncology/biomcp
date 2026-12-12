@@ -653,8 +653,8 @@
           ]
         },
         "text": {
-          "description": "Wording around the match, with visible ellipses where clipped.",
-          "type": "string"
+          "$ref": "#/$defs/Reply_DrugLabelWording",
+          "description": "Wording around the match, with visible ellipses where clipped."
         }
       },
       "required": [
@@ -832,8 +832,8 @@
           "description": "Present on a phrase search. The full section text and fragment page are omitted from the search."
         },
         "text": {
-          "description": "Original text slice, preserving whitespace and wording.",
-          "type": "string"
+          "$ref": "#/$defs/Reply_DrugLabelWording",
+          "description": "Original text slice, preserving whitespace and wording."
         },
         "total": {
           "description": "Total bounded text fragments, including fragments for empty native array elements.",
@@ -852,6 +852,10 @@
         "offset"
       ],
       "type": "object"
+    },
+    "Reply_DrugLabelWording": {
+      "description": "Wording from a drug label section as the label prints it, whitespace included: a slice of the section's text, or the words around a match with an ellipsis where a reader clipped them.",
+      "type": "string"
     },
     "Reply_DrugNameMatch": {
       "description": "Complete native name fields matching the requested label name.",

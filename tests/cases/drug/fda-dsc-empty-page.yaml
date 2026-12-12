@@ -1,0 +1,78 @@
+{
+  "feature": "drug-fda-dsc",
+  "story": "A communication whose page is read but shows no text counts as searched, not unread: a get refuses the page, as it refuses any page without text, while a search that reads the same page still matches its title and counts it among the communications searched.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/fda-dsc-empty-page",
+  "cache_acquired": 42,
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "00000000-0000-4000-8000-000000000003",
+        "--source",
+        "fda-dsc"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "fda-dsc"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Replayblank",
+        "--source",
+        "fda-dsc",
+        "--exact-term"
+      ],
+      "expect": {
+        "/result/total": 1,
+        "/result/searched": 45,
+        "/result/text_searched": 45,
+        "/result/items/0/id": "00000000-0000-4000-8000-000000000003",
+        "/result/items/0/page_read": true,
+        "/result/items/0/matched_in": [
+          "title"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Replaynomatch",
+        "--source",
+        "fda-dsc",
+        "--exact-term"
+      ],
+      "expect": {
+        "/result/total": 0,
+        "/result/searched": 45
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Replaynomatch",
+        "--source",
+        "fda-dsc",
+        "--exact-term",
+        "--format",
+        "md"
+      ],
+      "expect": {
+        "": {
+          "includes_all_of": [
+            "Zero matches does not establish that FDA issued no communication about this drug.",
+            "Searched the full text of 45 of 45 communications."
+          ]
+        }
+      }
+    }
+  ]
+}

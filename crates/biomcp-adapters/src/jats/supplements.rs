@@ -56,6 +56,8 @@ fn push(
         name,
         label,
         caption,
+        // The JATS body names the file, not its address in the archive's file list.
+        url: None,
     });
 }
 fn suffix(name: &str) -> SupplementFileKind {
