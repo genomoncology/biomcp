@@ -20,15 +20,10 @@ pub struct NormalizationResult {
     pub source: Source,
     /// Provider outcome; warning rejection remains distinct from transport failure.
     pub outcome: VariantResolution,
-    /// Source normalized description, without local edits.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub normalized: Option<biodata::SourceText>,
-    /// Source corrected description, without local edits.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub corrected: Option<biodata::SourceText>,
-    /// Mapping rows in native service order, labeled by their provider field.
-    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
-    pub mappings: Box<[NormalizationField]>,
+    /// The service's normalized and corrected descriptions, mapping and version rows, resolved
+    /// description and transcript fits, as it states them.
+    #[serde(flatten)]
+    pub normalization: biodata::HgvsNormalization,
     /// Count before mapping pagination.
     pub total_mappings: u32,
     /// Provider messages with original codes, text and category.
@@ -37,37 +32,6 @@ pub struct NormalizationResult {
     /// Count before provider message pagination.
     #[serde(default)]
     pub total_messages: u32,
-    /// Version fields exactly as returned; absent when the service states none.
-    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
-    pub version: Box<[NormalizationField]>,
-    /// The description this row resolves when it is not the query's: a transcript
-    /// where VariantValidator found the query's reference base.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub hgvs: Option<biodata::SourceText>,
-    /// After this service reports a reference mismatch, the same change on the gene's
-    /// other RefSeq transcripts where VariantValidator found the given reference base.
-    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
-    pub fits: Box<[TranscriptFit]>,
-}
-/// One transcript where VariantValidator found the given reference base.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-pub struct TranscriptFit {
-    /// VariantValidator's transcript description of the change.
-    pub hgvs: biodata::SourceText,
-    /// VariantValidator's genomic description on the requested assembly; transcripts
-    /// with the same genomic description are one allele.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub genomic: Option<biodata::SourceText>,
-}
-/// A provider field name and its unchanged text.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-pub struct NormalizationField {
-    /// Native field path or assembly label.
-    pub field: biodata::SourceText,
-    /// Unchanged source text.
-    pub value: biodata::SourceText,
 }
 /// Provider warning, error or informational message.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -79,7 +43,7 @@ pub struct NormalizationMessage {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub code: Option<biodata::SourceText>,
     /// Unchanged message body, including whitespace.
-    pub text: biodata::SourceText,
+    pub text: biodata::HgvsNormalizationMessage,
 }
 impl NormalizationResult {
     /// An unavailable service has no fabricated descriptions or version.
@@ -87,15 +51,17 @@ impl NormalizationResult {
         Self {
             source,
             outcome: VariantResolution::Unavailable,
-            normalized: None,
-            corrected: None,
-            mappings: Box::default(),
+            normalization: biodata::HgvsNormalization {
+                normalized: None,
+                corrected: None,
+                mappings: Box::default(),
+                version: Box::default(),
+                hgvs: None,
+                fits: Box::default(),
+            },
             total_mappings: 0,
             messages: Box::default(),
             total_messages: 0,
-            version: Box::default(),
-            hgvs: None,
-            fits: Box::default(),
         }
     }
 }

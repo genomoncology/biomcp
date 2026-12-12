@@ -96,17 +96,12 @@ pub use article::{
 mod recurrence;
 pub use recurrence::{RecurrenceGranularity, RecurrenceTerms, VariantRecurrence};
 mod variant;
-mod variant_query;
-pub use variant_query::VariantGetQuery;
 mod variant_normalize;
 pub use variant::{
     VariantCard, VariantHeader, VariantPage, VariantResolution, VariantSearchExclusionReason,
     VariantSearchExclusions, VariantSections, VariantTranscriptRow,
 };
-pub use variant_normalize::{
-    NormalizationField, NormalizationMessage, NormalizationResult, TranscriptFit,
-    VariantNormalization,
-};
+pub use variant_normalize::{NormalizationMessage, NormalizationResult, VariantNormalization};
 mod trial;
 mod trial_condition;
 pub use trial::{TrialPage, TrialParameter, TrialSiteCount, TrialSiteCounts};

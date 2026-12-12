@@ -163,13 +163,14 @@ fn present(
 
 /// Keep source order, showing names like the query first (best effort) and then the leading names.
 fn bound(query: &str, paper: &mut AuthorPublication) {
-    let total = paper.authors.len();
+    let total = paper.names.authors.len();
     if total <= AUTHOR_NAMES {
         return;
     }
     let query = words(query);
     let mut keep = vec![false; total];
     let matched = paper
+        .names
         .authors
         .iter()
         .enumerate()
@@ -187,13 +188,13 @@ fn bound(query: &str, paper: &mut AuthorPublication) {
         .take(AUTHOR_NAMES - matched.len())
         .for_each(|slot| *slot = true);
     let mut keep = keep.into_iter();
-    let shown: Vec<_> = std::mem::take(&mut paper.authors)
+    let shown: Vec<_> = std::mem::take(&mut paper.names.authors)
         .into_vec()
         .into_iter()
         .filter(|_| keep.next().unwrap_or(false))
         .collect();
     paper.authors_omitted = Some((total - shown.len()) as u64);
-    paper.authors = shown.into();
+    paper.names.authors = shown.into();
 }
 
 fn words(text: &str) -> Vec<String> {

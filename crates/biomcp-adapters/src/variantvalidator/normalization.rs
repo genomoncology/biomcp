@@ -4,10 +4,8 @@ use super::{
     raw::{Loci, RawVariant},
 };
 use crate::{Mapped, mapped::Problems, raw::Field};
-use biodata::SourceText;
-use biomcp_types::{
-    NormalizationField, NormalizationMessage, NormalizationResult, VariantResolution,
-};
+use biodata::{HgvsNormalizationField, SourceText};
+use biomcp_types::{NormalizationMessage, NormalizationResult, VariantResolution};
 
 /// Keep each provider mapping and warning; never select a transcript.
 pub fn normalize(
@@ -52,18 +50,18 @@ pub fn normalize(
         add_record(&key, row, &mut mappings, &mut messages, &mut problems);
     }
     problems.record = None;
-    result.version = metadata
+    result.normalization.version = metadata
         .into_iter()
         .filter_map(|(field, raw)| {
             let value = problems.field(&format!("metadata.{field}"), Some(raw))?;
-            Some(NormalizationField {
+            Some(HgvsNormalizationField {
                 field: field.into(),
                 value,
             })
         })
         .collect();
     result.total_mappings = (mappings.len() + refused) as u32;
-    result.mappings = mappings.into();
+    result.normalization.mappings = mappings.into();
     result.messages = messages.into();
     Ok(Mapped {
         refusals,
@@ -74,7 +72,7 @@ pub fn normalize(
 fn add_record(
     key: &str,
     row: RawVariant,
-    mappings: &mut Vec<NormalizationField>,
+    mappings: &mut Vec<HgvsNormalizationField>,
     messages: &mut Vec<NormalizationMessage>,
     problems: &mut Problems,
 ) {
@@ -86,7 +84,7 @@ fn add_record(
         messages.push(NormalizationMessage {
             category: "validation_warnings".into(),
             code: None,
-            text,
+            text: text.as_str().into(),
         });
     }
     for (field, value) in [
@@ -129,7 +127,7 @@ fn add_record(
 fn mapping(
     field: &str,
     raw: Option<Field<SourceText>>,
-    mappings: &mut Vec<NormalizationField>,
+    mappings: &mut Vec<HgvsNormalizationField>,
     problems: &mut Problems,
 ) {
     // The native service uses an empty HGVS form when that form is unavailable;
@@ -138,7 +136,7 @@ fn mapping(
         .field(field, raw)
         .filter(|value| !value.as_str().is_empty())
     {
-        mappings.push(NormalizationField {
+        mappings.push(HgvsNormalizationField {
             field: field.into(),
             value,
         });
@@ -147,7 +145,7 @@ fn mapping(
 fn loci(
     field: &str,
     raw: Option<Field<Loci>>,
-    mappings: &mut Vec<NormalizationField>,
+    mappings: &mut Vec<HgvsNormalizationField>,
     problems: &mut Problems,
 ) {
     if let Some(rows) = problems.field(field, raw) {
@@ -157,7 +155,7 @@ fn loci(
                 continue;
             };
             if let Some(value) = problems.field(&field, Some(row.hgvs_genomic_description)) {
-                mappings.push(NormalizationField {
+                mappings.push(HgvsNormalizationField {
                     field: field.into(),
                     value: value.to_string().into(),
                 });

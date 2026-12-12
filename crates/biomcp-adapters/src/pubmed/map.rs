@@ -129,7 +129,7 @@ pub(super) fn author_summaries(
         };
         value.push(biomcp_types::AuthorPublication {
             paper: biomcp_types::ArticleHeader(paper),
-            authors: names,
+            names: biodata::AuthorList { authors: names },
             authors_omitted: None,
         });
     }

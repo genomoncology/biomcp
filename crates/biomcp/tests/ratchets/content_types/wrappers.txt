@@ -231,7 +231,6 @@ crates/biomcp-adapters/src/myvariant/search.rs::SearchPage.consumed | native pos
 crates/biomcp-adapters/src/myvariant/search.rs::SearchPage.excluded | candidates BioMCP excluded because it could not confirm their reference allele
 crates/biomcp-adapters/src/native_positions.rs::NativePositions | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/native_positions.rs::NativePositions.indexes | the native position BioMCP records for each row it admitted after dropping members: a position it computes
-crates/biomcp-adapters/src/native_text.rs::NativeText | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/native_window.rs::NativeWindow | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/native_window.rs::NativeWindow.received | the rows BioMCP received on the page before refusals: paging
 crates/biomcp-adapters/src/nci/mod.rs::Detail | adapter-result | seeded: an adapter result or an exposed decode row
@@ -242,7 +241,6 @@ crates/biomcp-adapters/src/ols/ancestors.rs::Ancestors | adapter-result | seeded
 crates/biomcp-adapters/src/ols/descendants.rs::DescendantLookup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants.ids | name-resolution: descendant identifiers folded to the case the local bundle index uses, a lookup set BioMCP builds
-crates/biomcp-adapters/src/ols/descendants.rs::Descendants.root | request: the MONDO concept BioMCP looked up
 crates/biomcp-adapters/src/ols/get.rs::Record | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/named.rs::NamedTerms | adapter-result | the OLS terms named exactly as typed, with the ontologies asked: an adapter result holding disease headers
 crates/biomcp-adapters/src/ols/search.rs::SearchPage | adapter-result | seeded: an adapter result or an exposed decode row
@@ -328,7 +326,6 @@ crates/biomcp-adapters/src/semantic_scholar/recommend.rs::Recommendations.receiv
 crates/biomcp-adapters/src/semantic_scholar/search.rs::Paper | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/semantic_scholar/search.rs::Search | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/semantic_scholar/search.rs::Search.received | rows the page read, kept or not, so the next page starts after them: paging
-crates/biomcp-adapters/src/sheet/mod.rs::Row | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/sheet/mod.rs::Sheet | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/uniprot/entry.rs::Entry | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/uniprot/entry/lookup.rs::Lookup | adapter-result | seeded: an adapter result or an exposed decode row
@@ -840,6 +837,7 @@ crates/biomcp-types/src/query/variant_normalize.rs::VariantNormalize | request |
 crates/biomcp-types/src/query/variant_population.rs::Fields | request | seeded, not in the classification: request, selector or research tool
 crates/biomcp-types/src/query/variant_population.rs::VariantPopulationQuery | request | seeded: request, selector or research tool
 crates/biomcp-types/src/query/variant_population.rs::VariantPopulationQueryEcho | request | seeded: request, selector or research tool
+crates/biomcp-types/src/query/variant_query.rs::VariantGetQuery | request | the variant request BioMCP echoes, with the assembly default it chose and the population dataset it read
 crates/biomcp-types/src/query/variant_search.rs::Fields | request | seeded, not in the classification: request, selector or research tool
 crates/biomcp-types/src/query/variant_search.rs::MyVariantQuery | request | seeded: request, selector or research tool
 crates/biomcp-types/src/query/variant_search.rs::VariantRegion | request | seeded: request, selector or research tool
@@ -1261,14 +1259,12 @@ crates/biomcp-types/src/response/variant_civic.rs::VariantCivic.near_total | how
 crates/biomcp-types/src/response/variant_hotspots.rs::HotspotCandidate | match | holds BioData's HotspotRecord with BioMCP's transcript and consequence join state
 crates/biomcp-types/src/response/variant_hotspots.rs::HotspotMembership | match | a match class or state BioMCP assigns
 crates/biomcp-types/src/response/variant_hotspots.rs::VariantHotspots | section-holder | seeded: reply card, page, section or computed aggregate
-crates/biomcp-types/src/response/variant_normalize.rs::NormalizationField | name-resolution | a trace of how BioMCP resolved a name
-crates/biomcp-types/src/response/variant_normalize.rs::NormalizationMessage | name-resolution | a trace of how BioMCP resolved a name
+crates/biomcp-types/src/response/variant_normalize.rs::NormalizationMessage | section-holder | holds a service's BioData message body plus the category and code BioMCP keeps
 crates/biomcp-types/src/response/variant_normalize.rs::NormalizationMessage.category | the list BioMCP found the service's message in (errors, warnings and the like): a status of the caller's input
 crates/biomcp-types/src/response/variant_normalize.rs::NormalizationMessage.code | the service's message code about the caller's input: a status of the request, like the adapters' refusal codes
-crates/biomcp-types/src/response/variant_normalize.rs::NormalizationResult | name-resolution | a trace of how BioMCP resolved a name
+crates/biomcp-types/src/response/variant_normalize.rs::NormalizationResult | section-holder | holds a service's BioData normalization statements plus the totals BioMCP counts
 crates/biomcp-types/src/response/variant_normalize.rs::NormalizationResult.total_mappings | the mappings before BioMCP's paging: a count
 crates/biomcp-types/src/response/variant_normalize.rs::NormalizationResult.total_messages | the messages before BioMCP's paging: a count
-crates/biomcp-types/src/response/variant_normalize.rs::TranscriptFit | name-resolution | a trace of how BioMCP resolved a name
 crates/biomcp-types/src/response/variant_normalize.rs::VariantNormalization | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/variant_oncokb.rs::OncokbVariantRecord | section-holder | one row of the OncoKB section: a BioData statement, citation or implication, or a window of narrative text BioMCP cut
 crates/biomcp-types/src/response/variant_oncokb.rs::OncokbVariantRecord.Citation.field | the OncoKB reply collection BioMCP read the citation from
@@ -1283,7 +1279,6 @@ crates/biomcp-types/src/response/variant_oncokb.rs::VariantOncokb.tumor_type | t
 crates/biomcp-types/src/response/variant_population.rs::VariantGwas | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/variant_population.rs::VariantPopulation | section-holder | holds BioData GnomadPopulation plus the joint totals in a reply section with their own state
 crates/biomcp-types/src/response/variant_population.rs::VariantPopulationResult | section-holder | seeded: reply card, page, section or computed aggregate
-crates/biomcp-types/src/response/variant_query.rs::VariantGetQuery | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response_page.rs::page! | envelope | the fields a local macro gives each type it declares
 crates/biomcp-types/src/response_page.rs::page!.distinct_id_total | the distinct IDs BioMCP counted across the collection: a count it computes
 crates/biomcp-types/src/saved/mod.rs::ChangeReport | local | seeded: local store, keys, health, help, schema catalog, PDF text

@@ -1,6 +1,6 @@
 //! Index native disease identifiers and names in the validity exports.
 use crate::Mapped;
-use biodata::Text;
+use biodata::{Curie, Text};
 use biomcp_fetch::{BundleInfo, Find, KeyKind, Keys};
 use biomcp_types::{DiseaseCuration, DiseaseId};
 use caseless::Caseless;
@@ -42,7 +42,7 @@ pub enum CurationLookup<'a> {
         /// Original publisher identity or name.
         exact: &'a DiseaseId,
         /// Canonical MONDO root identifier.
-        root: &'a str,
+        root: &'a Curie,
         /// Lowercase CURIEs in the MONDO descendant set, excluding the root.
         descendants: &'a BTreeSet<String>,
     },
@@ -68,7 +68,7 @@ impl CurationLookup<'_> {
             Self::Expanded {
                 root, descendants, ..
             } => {
-                let ids: Vec<_> = std::iter::once(*root)
+                let ids: Vec<_> = std::iter::once(root.as_str())
                     .chain(descendants.iter().map(String::as_str))
                     .map(|id| format!("id:{id}"))
                     .collect();
@@ -89,7 +89,9 @@ impl CurationLookup<'_> {
                 ..
             } => {
                 exact(requested, id, name)
-                    || id.is_some_and(|id| id.eq_ignore_ascii_case(root) || self.is_descendant(id))
+                    || id.is_some_and(|id| {
+                        id.eq_ignore_ascii_case(root.as_str()) || self.is_descendant(id)
+                    })
             }
             Self::TitlePrefix(_) => name.is_some_and(|name| fold(name).starts_with(key)),
         }

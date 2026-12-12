@@ -98,7 +98,7 @@ pub(crate) fn normalize(cx: &Ctx<'_>, query: &VariantNormalize) -> Outcome {
 /// Page one service's messages and mappings; true when rows remain past this page.
 fn page(result: &mut NormalizationResult, query: &VariantNormalize) -> bool {
     result.total_messages = result.messages.len() as u32;
-    let admitted_mappings = result.mappings.len() as u32;
+    let admitted_mappings = result.normalization.mappings.len() as u32;
     let skip = query.offset() as usize;
     let take = query.limit() as usize;
     result.messages = std::mem::take(&mut result.messages)
@@ -107,14 +107,14 @@ fn page(result: &mut NormalizationResult, query: &VariantNormalize) -> bool {
         .skip(skip)
         .take(take)
         .collect();
-    result.mappings = std::mem::take(&mut result.mappings)
+    result.normalization.mappings = std::mem::take(&mut result.normalization.mappings)
         .into_vec()
         .into_iter()
         .skip(skip)
         .take(take)
         .collect();
     // A row resolved on a fitting transcript pages through its own next step.
-    result.hgvs.is_none()
+    result.normalization.hgvs.is_none()
         && result.total_messages.max(admitted_mappings) as u64
             > query.offset() as u64 + query.limit() as u64
 }
@@ -219,7 +219,7 @@ fn transcript_fit(
     let mut fits = find_fits(cx, query, deadline, calls, &mut problems);
     // Lowest accession number first: the longest-standing RefSeq record of the allele.
     fits.sort_by_key(|fit| accession_order(fit.hgvs.as_str()));
-    let mut alleles: Vec<&biomcp_types::TranscriptFit> = Vec::new();
+    let mut alleles: Vec<&biodata::HgvsTranscriptFit> = Vec::new();
     for fit in &fits {
         if !alleles
             .iter()
@@ -251,7 +251,7 @@ fn find_fits(
     deadline: Deadline<'_>,
     calls: &mut Vec<SourceOutcome>,
     problems: &mut Vec<biomcp_types::Problem>,
-) -> Vec<biomcp_types::TranscriptFit> {
+) -> Vec<biodata::HgvsTranscriptFit> {
     let build = query.build().unwrap_or(biodata::Build::GRCh38);
     let leg = || {
         cx.fetch
@@ -319,7 +319,7 @@ fn find_fits(
 fn retry(
     cx: &Ctx<'_>,
     deadline: Deadline<'_>,
-    fits: &[biomcp_types::TranscriptFit],
+    fits: &[biodata::HgvsTranscriptFit],
     retried: &[VariantNormalize],
     rows: &mut Vec<Row>,
     calls: &mut Vec<SourceOutcome>,
@@ -329,7 +329,7 @@ fn retry(
         if !mismatched(&mapped.value) {
             continue;
         }
-        mapped.value.fits = fits.to_vec().into();
+        mapped.value.normalization.fits = fits.to_vec().into();
         let Some(spec) = selected(NormalizationSource::All)
             .into_iter()
             .find(|spec| spec.source == mapped.value.source)
@@ -339,7 +339,7 @@ fn retry(
         for retry in retried {
             jobs.push(Box::new(move || {
                 let mut row = service(cx, retry, spec, deadline);
-                row.0.value.hgvs = Some(retry.hgvs().into());
+                row.0.value.normalization.hgvs = Some(retry.hgvs().into());
                 row
             }));
         }
@@ -363,6 +363,7 @@ fn lead_on(
             mapped.value.source == biomcp_types::Source::AlleleRegistry
                 && mapped
                     .value
+                    .normalization
                     .hgvs
                     .as_ref()
                     .is_some_and(|row| row.as_str() == retry.hgvs())
@@ -399,6 +400,7 @@ fn registry_id(result: &NormalizationResult) -> Option<&str> {
         return None;
     }
     result
+        .normalization
         .mappings
         .iter()
         .filter(|mapping| mapping.field.as_str() == "@id")

@@ -111,7 +111,10 @@ fn paragraphs(
                     position,
                     part: part.meta.number,
                     character_offset: offset,
-                    markdown: text.into(),
+                    paragraph: biodata::ArticleParagraph {
+                        markdown: text.into(),
+                        references: Box::default(),
+                    },
                 });
             }
         }

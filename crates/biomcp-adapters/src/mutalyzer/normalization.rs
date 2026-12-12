@@ -1,10 +1,8 @@
 //! Preserve independently mapped native descriptions and source messages.
 use super::{Leg, RequestError, Source, fetch};
 use crate::{Mapped, Refusal, mapped::Problems, raw::Field};
-use biodata::SourceText;
-use biomcp_types::{
-    NormalizationField, NormalizationMessage, NormalizationResult, VariantResolution,
-};
+use biodata::{HgvsNormalizationField, SourceText};
+use biomcp_types::{NormalizationMessage, NormalizationResult, VariantResolution};
 /// Preserve source descriptions and messages without deriving a local equivalence.
 pub fn normalize(leg: &Leg<'_>, input: &str) -> Result<Mapped<NormalizationResult>, RequestError> {
     let mut raw = fetch(leg, input)?;
@@ -30,15 +28,16 @@ pub fn normalize(leg: &Leg<'_>, input: &str) -> Result<Mapped<NormalizationResul
     } else {
         VariantResolution::Rejected
     };
-    result.normalized = normalized.map(|value| value.as_str().into());
-    result.corrected = problems.field("corrected_description", raw.corrected_description.take());
+    result.normalization.normalized = normalized.map(|value| value.as_str().into());
+    result.normalization.corrected =
+        problems.field("corrected_description", raw.corrected_description.take());
     let mut refusals = Refusal::None;
     let mappings = mappings(&mut raw, &mut problems, &mut refusals);
     result.total_mappings = mappings.len() as u32;
-    result.mappings = mappings.into_iter().flatten().collect();
+    result.normalization.mappings = mappings.into_iter().flatten().collect();
     result.messages = messages(raw.errors, raw.warnings, raw.infos, &mut problems);
     if let Some(value) = problems.field("version", raw.version) {
-        result.version = vec![NormalizationField {
+        result.normalization.version = vec![HgvsNormalizationField {
             field: "version".into(),
             value,
         }]
@@ -54,7 +53,7 @@ fn mappings(
     raw: &mut super::Normalized,
     problems: &mut Problems,
     refusals: &mut Refusal,
-) -> Vec<Option<NormalizationField>> {
+) -> Vec<Option<HgvsNormalizationField>> {
     let mut mappings = Vec::new();
     for (field, raw) in [
         ("protein.description", raw.protein.take()),
@@ -98,7 +97,7 @@ fn container<T>(
     raw: Option<Field<T>>,
     problems: &mut Problems,
     refusals: &mut Refusal,
-    mappings: &mut Vec<Option<NormalizationField>>,
+    mappings: &mut Vec<Option<HgvsNormalizationField>>,
 ) -> Option<T> {
     let value = problems.member(field, raw?.value().ok_or(()), refusals);
     if value.is_none() {
@@ -117,10 +116,10 @@ fn mapping(
     value: Option<SourceText>,
     problems: &mut Problems,
     refusals: &mut Refusal,
-) -> Option<NormalizationField> {
+) -> Option<HgvsNormalizationField> {
     let location = index.map_or_else(|| field.to_owned(), |index| format!("{field}.{index}"));
     let value = problems.member(&location, value.ok_or(()), refusals)?;
-    Some(NormalizationField {
+    Some(HgvsNormalizationField {
         field: field.into(),
         value,
     })
@@ -152,7 +151,7 @@ fn messages(
             messages.push(NormalizationMessage {
                 category: category.into(),
                 code: Some(row.code.to_string().into()),
-                text,
+                text: text.as_str().into(),
             });
         }
     }

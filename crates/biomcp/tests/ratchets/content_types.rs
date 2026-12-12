@@ -50,7 +50,7 @@ const PENDING: &[(&str, usize)] = &[
     // C4: count keys and trial documents.
     ("z4_count_trial", 0),
     // C5: variant normalization, author lists, paragraph text, supplement sheets and helpers.
-    ("z5_variant_author", 16),
+    ("z5_variant_author", 0),
 ];
 
 /// Wrappers that are looked through to the types they hold.

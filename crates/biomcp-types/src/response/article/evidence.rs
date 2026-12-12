@@ -9,12 +9,13 @@ pub struct EvidenceContext {
     /// Unicode character position within that context.
     pub character_offset: u32,
     /// Whole context, or an exact advancing fragment when the context exceeds a page.
-    #[cfg_attr(feature = "schema", schemars(length(min = 1)))]
-    pub text: Box<str>,
+    #[cfg_attr(feature = "schema", schemars(with = "Box<str>", length(min = 1)))]
+    pub text: biodata::CitationContext,
 }
 /// One source paragraph fragment with its own exact outline location.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = fragment_schema))]
 pub struct EvidenceParagraph {
     /// One-based original body paragraph position.
     pub position: u32,
@@ -22,9 +23,30 @@ pub struct EvidenceParagraph {
     pub part: u32,
     /// Unicode character position within the original paragraph.
     pub character_offset: u32,
-    /// Preserved source Markdown.
-    #[cfg_attr(feature = "schema", schemars(length(min = 1), extend("format" = "markdown")))]
-    pub markdown: Box<str>,
+    /// The fragment's Markdown, an exact slice of the paragraph as the article writes it; the
+    /// paragraph's reference labels are not repeated here.
+    #[serde(flatten)]
+    pub paragraph: biodata::ArticleParagraph,
+}
+/// A fragment states only its `markdown`, never empty, and never lists reference labels.
+#[cfg(feature = "schema")]
+fn fragment_schema(schema: &mut schemars::Schema) {
+    if let Some(properties) = schema
+        .get_mut("properties")
+        .and_then(|properties| properties.as_object_mut())
+    {
+        properties.remove("references");
+        properties.insert(
+            "markdown".into(),
+            schemars::json_schema!({
+                "description": "Preserved source Markdown.",
+                "type": "string",
+                "minLength": 1,
+                "format": "markdown"
+            })
+            .to_value(),
+        );
+    }
 }
 biodata::wire_enum! {
     /// Source explanations for empty or unresolved article evidence.

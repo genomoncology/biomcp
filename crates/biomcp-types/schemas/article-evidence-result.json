@@ -1456,6 +1456,10 @@
       ],
       "type": "string"
     },
+    "Reply_SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    },
     "Reply_Status": {
       "description": "Overall command outcome.",
       "enum": [

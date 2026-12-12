@@ -1,6 +1,7 @@
 //! Preserve independent native registry mappings and validation messages.
 use super::raw;
-use biomcp_types::{NormalizationField, Source, VariantResolution};
+use biodata::HgvsNormalizationField;
+use biomcp_types::{Source, VariantResolution};
 use std::collections::HashSet;
 
 pub(super) fn map(
@@ -26,14 +27,14 @@ pub(super) fn map(
             messages.push(biomcp_types::NormalizationMessage {
                 category: "description".into(),
                 code: Some(code.to_string().into()),
-                text,
+                text: text.as_str().into(),
             });
         }
         if let Some(text) = problems.field("message", raw.message) {
             messages.push(biomcp_types::NormalizationMessage {
                 category: "message".into(),
                 code: None,
-                text,
+                text: text.as_str().into(),
             });
         }
         result.messages = messages.into();
@@ -48,13 +49,13 @@ pub(super) fn map(
                 VariantResolution::Candidates
             };
             let mut mappings = identity_mapping(raw.id);
-            mappings.push(NormalizationField {
+            mappings.push(HgvsNormalizationField {
                 field: "type".into(),
                 value: allele_type.to_string().into(),
             });
             mappings.extend(candidates);
             result.total_mappings = mappings.len() as u32;
-            result.mappings = mappings.into();
+            result.normalization.mappings = mappings.into();
         } else {
             refusals = crate::Refusal::Refused;
         }
@@ -63,7 +64,7 @@ pub(super) fn map(
         result.outcome = biomcp_types::VariantResolution::Resolved;
         let mappings = mappings(raw, &mut problems);
         result.total_mappings = mappings.len() as u32;
-        result.mappings = mappings.into();
+        result.normalization.mappings = mappings.into();
     } else {
         refusals = crate::Refusal::Refused;
     }
@@ -77,7 +78,7 @@ pub(super) fn map(
 fn protein_candidates(
     proteins: Option<crate::raw::Field<Vec<crate::raw::Field<raw::Protein>>>>,
     problems: &mut crate::mapped::Problems,
-) -> Vec<NormalizationField> {
+) -> Vec<HgvsNormalizationField> {
     const MATCHES: &str = "aminoAcidAlleles.matchingRegisteredTranscripts";
     const ID: &str = "aminoAcidAlleles.matchingRegisteredTranscripts.@id";
     let mut candidates = Vec::new();
@@ -95,7 +96,7 @@ fn protein_candidates(
                 .optional(ID, Some(id))
                 .is_some_and(|id| seen.insert(id))
             {
-                candidates.push(NormalizationField {
+                candidates.push(HgvsNormalizationField {
                     field: ID.into(),
                     value: url.to_string().into(),
                 });
@@ -105,9 +106,9 @@ fn protein_candidates(
     candidates
 }
 
-fn identity_mapping(id: Option<crate::raw::Field<biodata::Text>>) -> Vec<NormalizationField> {
+fn identity_mapping(id: Option<crate::raw::Field<biodata::Text>>) -> Vec<HgvsNormalizationField> {
     id.and_then(crate::raw::Field::value)
-        .map(|value| NormalizationField {
+        .map(|value| HgvsNormalizationField {
             field: "@id".into(),
             value: value.to_string().into(),
         })
@@ -115,7 +116,10 @@ fn identity_mapping(id: Option<crate::raw::Field<biodata::Text>>) -> Vec<Normali
         .collect()
 }
 
-fn mappings(raw: raw::Allele, problems: &mut crate::mapped::Problems) -> Vec<NormalizationField> {
+fn mappings(
+    raw: raw::Allele,
+    problems: &mut crate::mapped::Problems,
+) -> Vec<HgvsNormalizationField> {
     let mut mappings = identity_mapping(raw.id);
     for row in problems.fields("genomicAlleles", raw.genomic) {
         let assembly = problems.field("genomicAlleles.referenceGenome", row.assembly);
@@ -127,7 +131,7 @@ fn mappings(raw: raw::Allele, problems: &mut crate::mapped::Problems) -> Vec<Nor
             if expression.is_none() {
                 continue;
             }
-            mappings.push(biomcp_types::NormalizationField {
+            mappings.push(biodata::HgvsNormalizationField {
                 field: assembly.as_ref().map_or_else(
                     || "genomicAlleles.hgvs".into(),
                     |b| format!("genomicAlleles.{}.hgvs", b.as_str()).into(),
@@ -154,7 +158,7 @@ fn mappings(raw: raw::Allele, problems: &mut crate::mapped::Problems) -> Vec<Nor
                             {
                                 continue;
                             }
-                            mappings.push(biomcp_types::NormalizationField {
+                            mappings.push(biodata::HgvsNormalizationField {
                                 field: "transcriptAlleles.MANE.hgvs".into(),
                                 value: hgvs.to_string().into(),
                             });

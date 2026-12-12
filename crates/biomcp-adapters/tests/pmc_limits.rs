@@ -110,3 +110,70 @@ fn xlsx_reader_refuses_ods_bytes() -> Result<(), Error> {
     assert!(matches!(reply, Err(Reason::BadReply)), "{reply:?}");
     Ok(())
 }
+
+#[test]
+fn workbook_sheets_without_a_clean_name_keep_their_rows() -> Result<(), Error> {
+    // The recorded synthetic workbook: an unnamed sheet, then "Synthetic variants".
+    let recorded = include_bytes!(
+        "../../../tests/replies/article/supplements/synthetic-unnamed-sheet/pmc-oa/51c9ef213345bdbc7ed493ea19928bd900d5791413a6c5a65b60f2c50eac690f-0.bin"
+    );
+    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(recorded.as_slice()))?;
+    let mut workbook = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let options = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index)?;
+        let name = entry.name()?.into_owned();
+        let mut bytes = Vec::new();
+        std::io::Read::read_to_end(&mut entry, &mut bytes)?;
+        if name == "xl/workbook.xml" {
+            // Surrounding spaces and a bidi control in the second sheet's name.
+            bytes = String::from_utf8(bytes)?
+                .replace(
+                    "name=\"Synthetic variants\"",
+                    "name=\" Synthetic\u{202e}variants \"",
+                )
+                .into_bytes();
+        }
+        workbook.start_file(name, options)?;
+        workbook.write_all(&bytes)?;
+    }
+    let bytes = workbook.finish()?.into_inner();
+    let directory = tempfile::tempdir()?;
+    let fetch = Fetch::open(FetchConfig {
+        mode: Mode::Replay {
+            dir: directory.path().into(),
+        },
+        ..FetchConfig::default()
+    })?;
+    let deadline = fetch
+        .deadline(machine_wait(Duration::from_secs(20)))
+        .local();
+    let sheets = sheet::read(&bytes, SupplementFileKind::Xlsx, deadline)
+        .map_err(|reason| format!("workbook not read: {reason:?}"))?;
+    let [unnamed, named] = sheets.as_slice() else {
+        return Err(format!("expected two sheets, got {}", sheets.len()).into());
+    };
+    assert!(
+        unnamed.sheet.is_none(),
+        "an empty name gives no sheet record"
+    );
+    assert!(
+        unnamed.rows.iter().any(|row| row
+            .cells
+            .iter()
+            .any(|cell| cell.as_str() == "F1761I unnamed sheet")),
+        "the unnamed sheet keeps its rows: {:?}",
+        unnamed.rows
+    );
+    assert_eq!(
+        named.name().map(biodata::Text::as_str),
+        Some("Synthetic\\u{202e}variants"),
+        "the name is trimmed and its control shown as a visible escape"
+    );
+    assert_eq!(
+        named.sheet.as_ref().map(|sheet| sheet.rows),
+        named.rows.last().map(|row| row.row),
+        "the sheet record counts to its last row"
+    );
+    Ok(())
+}

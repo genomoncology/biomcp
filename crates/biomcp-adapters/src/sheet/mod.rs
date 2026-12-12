@@ -4,21 +4,47 @@ mod xlsx;
 
 use biomcp_fetch::LocalDeadline;
 use biomcp_types::{Reason, SupplementFileKind};
-/// An original sparse sheet row.
-#[derive(Debug)]
-pub struct Row {
-    /// Original one-based row number.
-    pub number: u32,
-    /// Values in original column positions.
-    pub cells: Vec<String>,
+/// A row while it is read: its one-based number and its cells in column positions.
+struct Draft {
+    number: u32,
+    cells: Vec<String>,
 }
-/// One sheet, retaining original row positions.
+/// One sheet as the file states it: its name and last row number, and its populated rows.
 #[derive(Debug)]
 pub struct Sheet {
-    /// Original name.
-    pub name: String,
-    /// Original populated rows.
-    pub rows: Vec<Row>,
+    /// The sheet's name and its last one-based row number; absent when the file names the sheet
+    /// with no text, whose rows are still read.
+    pub sheet: Option<biodata::SupplementSheet>,
+    /// Populated rows in file order, each with its own number and cells; `sheet` is absent.
+    pub rows: Vec<biodata::SupplementSheetRow>,
+}
+impl Sheet {
+    /// The sheet's name, when the file gives it one.
+    pub fn name(&self) -> Option<&biodata::Text> {
+        self.sheet.as_ref().map(|sheet| &sheet.name)
+    }
+    /// The file's sheet with every row; control characters in its name become visible escapes.
+    fn stated(name: &str, drafts: Vec<Draft>) -> Self {
+        let rows: Vec<_> = drafts
+            .into_iter()
+            .map(|draft| biodata::SupplementSheetRow {
+                sheet: None,
+                row: draft.number,
+                cells: draft
+                    .cells
+                    .iter()
+                    .map(|cell| cell.as_str().into())
+                    .collect(),
+            })
+            .collect();
+        let last = rows.last().map_or(0, |row| row.row);
+        let sheet = match biodata::Text::from_source(name) {
+            Ok(name) => Some(biodata::SupplementSheet { name, rows: last }),
+            // An empty name: the sheet is kept without one, and its reader says so.
+            Err(_) => None,
+        };
+        Self { sheet, rows }
+    }
 }
 struct Limits {
     entries: usize,
@@ -53,15 +79,12 @@ pub fn read(
             let mut rows = Vec::new();
             for (index, line) in text.lines().enumerate() {
                 check(&end)?;
-                rows.push(Row {
+                rows.push(Draft {
                     number: u32::try_from(index + 1).map_err(|_| Reason::TooLarge)?,
                     cells: vec![line.to_owned()],
                 });
             }
-            Ok(vec![Sheet {
-                name: "text".into(),
-                rows,
-            }])
+            Ok(vec![Sheet::stated("text", rows)])
         }
         _ => Err(Reason::Unsupported),
     }
@@ -92,13 +115,10 @@ fn delimited(
     for (index, result) in reader.records().enumerate() {
         check(&end)?;
         let record = result.map_err(|_| Reason::BadReply)?;
-        rows.push(Row {
+        rows.push(Draft {
             number: u32::try_from(index + 1).map_err(|_| Reason::TooLarge)?,
             cells: record.iter().map(str::to_owned).collect(),
         });
     }
-    Ok(vec![Sheet {
-        name: "text".into(),
-        rows,
-    }])
+    Ok(vec![Sheet::stated("text", rows)])
 }

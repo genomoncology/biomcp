@@ -23,7 +23,7 @@ pub(crate) fn admit(value: &str) -> Result<Text, biodata::Error> {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(transparent)]
 /// Native source prose admitted through the shared checked text constructor.
-pub struct NativeText(Text);
+pub(crate) struct NativeText(Text);
 impl<'de> Deserialize<'de> for NativeText {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         let value = String::deserialize(d)?;

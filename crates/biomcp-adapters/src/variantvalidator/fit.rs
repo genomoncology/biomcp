@@ -3,9 +3,9 @@
 //! the gene-symbol description on each transcript; BioMCP keeps the ones it accepts.
 use super::{Build, Leg, RequestError, Source, fetch_on};
 use crate::{Mapped, mapped::Problems, raw::Field};
+use biodata::HgvsTranscriptFit;
 use biodata::Text;
 use biomcp_fetch::{Arg, BadReply, Endpoint, Input, PathSegment, Read, Reply};
-use biomcp_types::TranscriptFit;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
@@ -95,7 +95,7 @@ pub fn transcript_fits(
     fit: &FitQuery,
     group: &[String],
     build: Build,
-) -> Result<Mapped<Vec<TranscriptFit>>, RequestError> {
+) -> Result<Mapped<Vec<HgvsTranscriptFit>>, RequestError> {
     let mut problems = Problems {
         source: Source::VariantValidator,
         record: None,
@@ -116,7 +116,7 @@ pub fn transcript_fits(
                 .and_then(|locus| problems.field(&key, Some(locus)))
                 .and_then(|locus| problems.field(&key, Some(locus.hgvs_genomic_description)))
                 .map(|value| value.to_string().into());
-            fits.push(TranscriptFit {
+            fits.push(HgvsTranscriptFit {
                 hgvs: row.hgvs_transcript_variant.into(),
                 genomic,
             });

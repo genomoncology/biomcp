@@ -107,6 +107,12 @@ fn reviewed_absence(entry: &Site) -> bool {
             .any(|(path, site)| *path == entry.path && *site == entry.site)
 }
 const REVIEWED_ABSENCES: &[(&str, &str)] = &[
+    // 1493: a workbook sheet whose name is empty keeps its rows without a BioData sheet record;
+    // the supplement overview reports it as a problem. Before, the overview left it out.
+    (
+        "crates/biomcp-adapters/src/sheet/mod.rs",
+        "stated: : : SupplementSheet { name , rows : last } ) , Err ( _ ) = > None ,",
+    ),
     // 1450: a salt form whose molecule part is not valid text adds no molecule name; every name
     // the source stated is still searched.
     (

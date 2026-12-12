@@ -18,7 +18,7 @@ pub const MAX_DESCENDANTS: u64 = 200;
 #[derive(Debug)]
 pub struct Descendants {
     /// The MONDO concept used for the lookup.
-    pub root: String,
+    pub root: Curie,
     /// Descendant CURIEs folded to the case used by the bundle index.
     /// Empty when `total` exceeds [`MAX_DESCENDANTS`].
     pub ids: BTreeSet<String>,
@@ -42,20 +42,22 @@ pub fn descendants(leg: &Leg<'_>, id: &DiseaseId) -> Result<DescendantLookup, Re
     crate::disease_sources::components::ontology(leg, DiseaseOntology::Mondo)?;
     let root = match id {
         DiseaseId::Concept(id) => match NumericDiseaseId::parse(id.as_str()) {
-            Some(NumericDiseaseId::Mondo(code)) => format!("MONDO:{code}"),
+            Some(NumericDiseaseId::Mondo(code)) => format!("MONDO:{code}")
+                .parse::<Curie>()
+                .map_err(|_| bad_reply(Source::Ols, None))?,
             _ => return Ok(DescendantLookup::NoMondo),
         },
         DiseaseId::CurationName(name) => {
             let (candidates, exact) = exact_labels(leg, name.as_str())?;
             match candidates.as_slice() {
-                [id] if exact => id.to_string(),
+                [id] if exact => id.clone(),
                 [] | [_] => return Ok(DescendantLookup::NoMondo),
                 _ => return Ok(DescendantLookup::Ambiguous(candidates)),
             }
         }
         DiseaseId::SeerSite(_) => return Ok(DescendantLookup::NoMondo),
     };
-    let (ids, total) = pages(leg, &root)?;
+    let (ids, total) = pages(leg, root.as_str())?;
     Ok(DescendantLookup::Checked(Descendants { root, ids, total }))
 }
 

@@ -64,7 +64,8 @@ pub use query::{
     VariantSpellings, codon_split, exact_terms, is_criteria_group, variant_terms,
 };
 pub use query::{
-    NormalizationSource, VariantGet, VariantGetEcho, VariantNormalize, VariantResolver,
+    NormalizationSource, VariantGet, VariantGetEcho, VariantGetQuery, VariantNormalize,
+    VariantResolver,
 };
 pub use query::{RecurrenceSource, VariantRecurrenceQuery};
 pub use query::{SponsorRole, SponsorType, country_near};
@@ -133,10 +134,7 @@ pub use response::{
 };
 pub use response::{NciArmRecord, NciEligibilityPage, NciTextPage, NciTrialSections};
 pub use response::{NciTrial, NciTrialCards, NciTrialItem, NciTrialPage};
-pub use response::{
-    NormalizationField, NormalizationMessage, NormalizationResult, TranscriptFit,
-    VariantNormalization,
-};
+pub use response::{NormalizationMessage, NormalizationResult, VariantNormalization};
 pub use response::{RecurrenceGranularity, RecurrenceTerms, VariantRecurrence};
 pub use response::{
     TrialArmRecord, TrialCardItem, TrialCards, TrialContactRecord, TrialEligibilityAgeScope,
@@ -148,9 +146,7 @@ pub use response::{
     TrialDocumentHit, TrialDocumentReadResult, TrialDocumentResult, TrialDocumentSaved,
     TrialDocumentText,
 };
-pub use response::{
-    VariantCard, VariantGetQuery, VariantHeader, VariantResolution, VariantTranscriptRow,
-};
+pub use response::{VariantCard, VariantHeader, VariantResolution, VariantTranscriptRow};
 pub use response::{VariantPage, VariantSearchExclusionReason, VariantSearchExclusions};
 pub use source::{Reason, Source, Use};
 

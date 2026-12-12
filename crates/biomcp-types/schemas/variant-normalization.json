@@ -97,6 +97,52 @@
       ],
       "type": "object"
     },
+    "Reply_HgvsNormalizationField": {
+      "description": "One row of a normalization service's mapping or version output: the provider's field name\nor assembly label and its unchanged text.",
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/Reply_SourceText",
+          "description": "Native field path or assembly label."
+        },
+        "value": {
+          "$ref": "#/$defs/Reply_SourceText",
+          "description": "Unchanged source text, often an HGVS description."
+        }
+      },
+      "required": [
+        "field",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Reply_HgvsNormalizationMessage": {
+      "description": "The body of one message a normalization service returns about an HGVS description, unchanged with its whitespace.",
+      "type": "string"
+    },
+    "Reply_HgvsTranscriptFit": {
+      "description": "One transcript where VariantValidator found the given reference base, with its genomic\ndescription of the same change.",
+      "properties": {
+        "genomic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "VariantValidator's genomic description on the requested assembly; transcripts with the\nsame genomic description are one allele."
+        },
+        "hgvs": {
+          "$ref": "#/$defs/Reply_SourceText",
+          "description": "VariantValidator's transcript description of the change."
+        }
+      },
+      "required": [
+        "hgvs"
+      ],
+      "type": "object"
+    },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
       "properties": {
@@ -137,24 +183,6 @@
       ],
       "type": "object"
     },
-    "Reply_NormalizationField": {
-      "description": "A provider field name and its unchanged text.",
-      "properties": {
-        "field": {
-          "$ref": "#/$defs/Reply_SourceText",
-          "description": "Native field path or assembly label."
-        },
-        "value": {
-          "$ref": "#/$defs/Reply_SourceText",
-          "description": "Unchanged source text."
-        }
-      },
-      "required": [
-        "field",
-        "value"
-      ],
-      "type": "object"
-    },
     "Reply_NormalizationMessage": {
       "description": "Provider warning, error or informational message.",
       "properties": {
@@ -174,7 +202,7 @@
           "description": "Native code when supplied."
         },
         "text": {
-          "$ref": "#/$defs/Reply_SourceText",
+          "$ref": "#/$defs/Reply_HgvsNormalizationMessage",
           "description": "Unchanged message body, including whitespace."
         }
       },
@@ -199,9 +227,9 @@
           "description": "Source corrected description, without local edits."
         },
         "fits": {
-          "description": "After this service reports a reference mismatch, the same change on the gene's\nother RefSeq transcripts where VariantValidator found the given reference base.",
+          "description": "After the service reports a reference mismatch, the same change on the gene's other\nRefSeq transcripts where VariantValidator found the given reference base.",
           "items": {
-            "$ref": "#/$defs/Reply_TranscriptFit"
+            "$ref": "#/$defs/Reply_HgvsTranscriptFit"
           },
           "type": "array"
         },
@@ -214,12 +242,12 @@
               "type": "null"
             }
           ],
-          "description": "The description this row resolves when it is not the query's: a transcript\nwhere VariantValidator found the query's reference base."
+          "description": "The description these statements resolve when it is not the one asked about: a\ntranscript where VariantValidator found the given reference base."
         },
         "mappings": {
           "description": "Mapping rows in native service order, labeled by their provider field.",
           "items": {
-            "$ref": "#/$defs/Reply_NormalizationField"
+            "$ref": "#/$defs/Reply_HgvsNormalizationField"
           },
           "type": "array"
         },
@@ -265,7 +293,7 @@
         "version": {
           "description": "Version fields exactly as returned; absent when the service states none.",
           "items": {
-            "$ref": "#/$defs/Reply_NormalizationField"
+            "$ref": "#/$defs/Reply_HgvsNormalizationField"
           },
           "type": "array"
         }
@@ -1078,30 +1106,6 @@
       "minLength": 1,
       "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
-    },
-    "Reply_TranscriptFit": {
-      "description": "One transcript where VariantValidator found the given reference base.",
-      "properties": {
-        "genomic": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_SourceText"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "VariantValidator's genomic description on the requested assembly; transcripts\nwith the same genomic description are one allele."
-        },
-        "hgvs": {
-          "$ref": "#/$defs/Reply_SourceText",
-          "description": "VariantValidator's transcript description of the change."
-        }
-      },
-      "required": [
-        "hgvs"
-      ],
-      "type": "object"
     },
     "Reply_Use": {
       "description": "Reviewed source-use category, without inferring rights in individual records.",

@@ -37,8 +37,10 @@ pub use civic_filter::{
 };
 mod variant;
 mod variant_normalize;
+mod variant_query;
 pub use variant::{CivicClaimKind, VariantGet, VariantGetEcho, VariantResolver, VariantSection};
 pub use variant_normalize::{NormalizationSource, VariantNormalize};
+pub use variant_query::VariantGetQuery;
 
 mod variant_input;
 mod variant_name;

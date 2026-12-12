@@ -697,6 +697,14 @@
       "reason": "Percent encoding writes hexadecimal bytes to an owned String; its formatting write cannot fail and drops no provider field."
     },
     {
+      "path": "crates/biomcp-adapters/src/sheet/mod.rs",
+      "site": "stated: : : SupplementSheet { name , rows : last } ) , Err ( _ ) = > None ,",
+      "maximum": 1,
+      "class": "legitimate_absence",
+      "owner": "sheet",
+      "reason": "A workbook sheet whose name is empty keeps every row and only lacks a SupplementSheet; the supplement overview reports it as a sheets.N.name problem, and searches and row reads still cover it."
+    },
+    {
       "path": "crates/biomcp-adapters/src/uniprot/entry/sections_map.rs",
       "site": "bound: Bound : : new ( None , Some ( n ) ) . ok ( )",
       "maximum": 1,
@@ -895,14 +903,6 @@
       "class": "migrated",
       "owner": "article",
       "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
-    },
-    {
-      "path": "crates/biomcp-query/src/article/supplement/page.rs",
-      "site": "overview: name : Text : : new ( & s . name ) . ok ( )",
-      "maximum": 1,
-      "class": "legitimate_absence",
-      "owner": "article",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",

@@ -1,4 +1,4 @@
-use super::{LIMITS, Row, Sheet, check};
+use super::{Draft, LIMITS, Sheet, check};
 use biomcp_fetch::LocalDeadline;
 use biomcp_types::Reason;
 use calamine::Reader;
@@ -32,7 +32,7 @@ pub(super) fn read(bytes: &[u8], end: &LocalDeadline) -> Result<Vec<Sheet>, Reas
     let mut materialized = 0usize;
     for name in workbook.sheet_names() {
         check(end)?;
-        let mut rows = Vec::<Row>::new();
+        let mut rows = Vec::<Draft>::new();
         let mut cells = workbook
             .worksheet_cells_reader(&name)
             .map_err(|_| Reason::BadReply)?;
@@ -49,7 +49,7 @@ pub(super) fn read(bytes: &[u8], end: &LocalDeadline) -> Result<Vec<Sheet>, Reas
             }
             let number = row.checked_add(1).ok_or(Reason::TooLarge)?;
             if rows.last().is_none_or(|r| r.number != number) {
-                rows.push(Row {
+                rows.push(Draft {
                     number,
                     cells: Vec::new(),
                 });
@@ -68,7 +68,7 @@ pub(super) fn read(bytes: &[u8], end: &LocalDeadline) -> Result<Vec<Sheet>, Reas
             current.cells.resize(column, String::new());
             current.cells.push(value);
         }
-        sheets.push(Sheet { name, rows });
+        sheets.push(Sheet::stated(&name, rows));
     }
     Ok(sheets)
 }

@@ -30,14 +30,30 @@ pub struct AuthorLiterature {
 /// One paper and the author names asserted by its citation source.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = bounded_authors))]
 pub struct AuthorPublication {
     /// Citation identity and metadata.
     pub paper: crate::ArticleHeader,
-    /// Received author names in source order, bounded on long lists, without linking equal names.
-    pub authors: Box<[biodata::Text]>,
+    /// The paper's author names as its citation source states them, under `authors`.
+    #[serde(flatten)]
+    pub names: biodata::AuthorList,
     /// Names left out of `authors`; absent when every received name is shown.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authors_omitted: Option<u64>,
+}
+/// BioMCP bounds a long list, so `authors` says so beside `authors_omitted`.
+#[cfg(feature = "schema")]
+fn bounded_authors(schema: &mut schemars::Schema) {
+    if let Some(authors) = schema
+        .get_mut("properties")
+        .and_then(|properties| properties.get_mut("authors"))
+        .and_then(|authors| authors.as_object_mut())
+    {
+        authors.insert(
+            "description".into(),
+            "Received author names in source order, bounded on long lists, without linking equal names.".into(),
+        );
+    }
 }
 /// Exact source cards in input order; outer source outcomes retain failures.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
