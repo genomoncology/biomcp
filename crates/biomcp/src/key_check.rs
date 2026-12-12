@@ -70,7 +70,10 @@ pub(crate) fn cli(
 ) -> std::io::Result<crate::command::Outcome> {
     let fetch = if matches!(source, Source::Keyed(_)) {
         match crate::config::fetch(globals, settings) {
-            Ok(fetch) => Some(crate::config::restrict(fetch, globals)?),
+            Ok(fetch) => Some(crate::config::restrict(
+                fetch.charging_cache_wait(),
+                globals,
+            )?),
             Err(error) => return crate::command::local::startup(error, encoding),
         }
     } else {

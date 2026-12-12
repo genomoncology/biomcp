@@ -256,6 +256,15 @@ impl From<biomcp_fetch::CacheError> for StartupError {
     }
 }
 pub(crate) fn fetch(globals: &Globals, settings: &Settings) -> Result<Fetch, StartupError> {
+    fetch_within(globals, settings, None)
+}
+/// Open as [`fetch`] does, waiting no longer than `wait` for another process's cache: an MCP
+/// call that opens it waits only for what is left of the call (1504).
+pub(crate) fn fetch_within(
+    globals: &Globals,
+    settings: &Settings,
+    wait: Option<Duration>,
+) -> Result<Fetch, StartupError> {
     let cursor_key = if globals.hosted {
         trial_cursor_key()?
     } else {
@@ -263,7 +272,7 @@ pub(crate) fn fetch(globals: &Globals, settings: &Settings) -> Result<Fetch, Sta
     };
     let home = variable("HOME")?;
     let file = configured(settings)?;
-    fetch_using(globals, home, file).map(|fetch| fetch.with_trial_cursor_key(cursor_key))
+    fetch_using(globals, home, file, wait).map(|fetch| fetch.with_trial_cursor_key(cursor_key))
 }
 
 #[expect(
@@ -289,6 +298,7 @@ fn fetch_using(
     globals: &Globals,
     home: Option<PathBuf>,
     file: Option<&ConfigFile>,
+    wait: Option<Duration>,
 ) -> Result<Fetch, StartupError> {
     let cache = cache_path_using(home)?;
     let mode = if let Some(dir) = &globals.replay {
@@ -325,7 +335,7 @@ fn fetch_using(
     if replay_cache.is_none()
         && let Some(parent) = local_cache.as_ref().and_then(|path| path.parent())
     {
-        create_private_directory(parent).map_err(|_| StartupError::Local)?;
+        crate::paths::create_private_directory(parent).map_err(|_| StartupError::Local)?;
     }
     let secrets = secrets_from(file);
     let network = network(file)?;
@@ -345,6 +355,8 @@ fn fetch_using(
         network,
         cache_predecessors: crate::paths::cache_predecessors(cache.as_deref()),
         cache,
+        cache_wait: seconds(file.and_then(|file| file.command_timeout_seconds), BUDGET)
+            .min(wait.unwrap_or(Duration::MAX)),
         mode,
         replay_cache,
         reply_cache_max_bytes: file
@@ -366,17 +378,6 @@ fn fetch_using(
         biomcp_fetch::FetchError::Proxy => ConfigError::field("proxy").into(),
         _ => StartupError::Local,
     })
-}
-
-pub(crate) fn create_private_directory(path: &std::path::Path) -> std::io::Result<()> {
-    let mut directory = fs::DirBuilder::new();
-    directory.recursive(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::DirBuilderExt;
-        directory.mode(0o700);
-    }
-    directory.create(path)
 }
 
 fn disabled_sources(

@@ -10,6 +10,7 @@ use libtest_mimic::Trial;
 use serde_json::{Value, json};
 
 mod article_publish;
+mod held_setup;
 mod record_publish;
 mod retention;
 mod store_locks;
@@ -60,6 +61,14 @@ pub(super) fn trials() -> Vec<Trial> {
         ));
     }
     trials.extend(store_locks::trials());
+    trials.push(transcript_trial(
+        "cache-resilience/held-cache-setup-says-busy-retry-shortly",
+        || held_setup::held().map_err(Into::into),
+    ));
+    trials.push(transcript_trial(
+        "cache-resilience/held-cache-setup-keeps-each-mcp-call-in-its-budget",
+        || held_setup::calls().map_err(Into::into),
+    ));
     trials.push(transcript_trial(
         "article-search/late-store-lock-keeps-fetched-items",
         || article_publish::check().map_err(Into::into),

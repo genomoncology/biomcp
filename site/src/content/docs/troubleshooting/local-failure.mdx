@@ -4,7 +4,7 @@ description: "Causes and fixes for the BioMCP 1.0 local.failure error, exit code
 goal: The reader finds which local step failed, fixes it and confirms with an offline health check.
 reader: A BioMCP user or agent whose command stopped with an error reply
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-12
 ---
 import Example from '../../../components/Example.astro';
 
@@ -36,6 +36,12 @@ BioMCP accepts IPv6 addresses such as `::1` and IP ranges such as `10.0.0.0/8` i
 Use [help network proxy](/reference/commands/help-network-proxy/) for supported forms and [company networks](/getting-started/api-keys/config-file/#company-networks) to configure an explicit proxy.
 
 **Confirm.** `biomcp --offline health` returns status `complete`.
+
+## local.failure: another BioMCP process is using the cache. Retry shortly.
+
+**Cause.** Another BioMCP process held the cache, or was still setting up a new one, for this command's whole time budget, `command_timeout_seconds` (20 seconds by default). Several commands started at once on a new install or a slow disk can meet this. The reply has `local_error` `busy`, and nothing is wrong with your configuration.
+
+**Fix.** Run the command again in a few seconds. If it keeps happening, stop any BioMCP process that has hung, or raise `command_timeout_seconds`.
 
 ## Next
 

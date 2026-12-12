@@ -292,3 +292,11 @@ crates/biomcp/tests/runner/help_examples.rs	1	sleep ( RETRY_PAUSE )	tool policy:
 crates/biomcp/tests/runner/help_examples/recording.rs	1	sleep ( RETRY_PAUSE )	tool policy: pause before recording a help page again after a live publisher refused or failed it
 crates/biomcp/tests/runner/help_examples.rs	1	"command_timeout_seconds" : RECORD_SECONDS	tool policy: a recording downloads whole bundles, such as GTR's 176 MiB XML release, on a busy machine
 crates/biomcp/tests/runner/help_examples.rs	1	"sync_timeout_seconds" : RECORD_SECONDS	tool policy: a recording downloads whole bundles, such as GTR's 176 MiB XML release, on a busy machine
+crates/biomcp/tests/runner/cache_contention/held_setup.rs	1	"command_timeout_seconds" : 1	fixture: keeps each open's wait short for a setup lock the test never releases; the outcome does not depend on it
+crates/biomcp-fetch/tests/cache.rs	1	Duration :: ZERO	product fetch/cache: a spent command budget must refuse another process's held setup lock at once
+crates/biomcp-fetch/tests/cache.rs	1	Duration :: from_millis ( 200 )	product fetch/cache: the least time the setup lock stays held after the open started, which the command budget must lose
+crates/biomcp-fetch/tests/cache.rs	1	park_timeout ( Duration :: from_millis ( 1 ) )	poll: waits for the open to create the cache file before the holder's timed release
+crates/biomcp-fetch/tests/cache.rs	1	sleep ( held )	product fetch/cache: holds the setup lock for the least time the command budget must lose
+crates/biomcp-fetch/tests/cache.rs	1	command_deadline ( budget )	product fetch/cache: reads what a machine-scaled command budget has left after the open's wait
+crates/biomcp/tests/runner/cache_contention/held_setup.rs	1	"command_timeout_seconds" : 2	fixture: each MCP call's budget, short so five calls that each waited a whole budget would take 10 s
+crates/biomcp/tests/runner/cache_contention/held_setup.rs	1	Duration :: from_secs ( 2 )	product fetch/cache: five MCP calls reopening a held cache together take one 2 s call budget, plus a machine-scaled margin

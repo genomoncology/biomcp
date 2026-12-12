@@ -29,7 +29,8 @@ pub const STALE_GRACE_SECONDS: i64 = 30 * 24 * 60 * 60;
 pub(crate) const REPLY_CACHE_MAX_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 /// Bytes each stored reply counts beyond its body and URL, so empty rows count too.
 const ROW_OVERHEAD: usize = 64;
-const OPEN_WAIT: Duration = Duration::from_secs(5);
+/// How long a cache open waits for another process when its caller gives no command budget.
+pub(crate) const OPEN_WAIT: Duration = Duration::from_secs(5);
 
 // One connection is shared by source legs. Its lock covers only SQLite work;
 // callers decode and check owned bytes after the guard has been released.
@@ -97,6 +98,17 @@ impl Cache {
         path: &Path,
         owners: &[SchemaOwner],
     ) -> Result<Self, CacheError> {
+        Self::open_with_wait(path, owners, OPEN_WAIT).map(|(cache, _)| cache)
+    }
+
+    /// Open, waiting at most `wait` for another process that holds the cache or is setting it
+    /// up. Also return how long this open waited before it could start its own setup (1504).
+    pub(crate) fn open_with_wait(
+        path: &Path,
+        owners: &[SchemaOwner],
+        wait: Duration,
+    ) -> Result<(Self, Duration), CacheError> {
+        let started = std::time::Instant::now();
         #[cfg(unix)]
         {
             use std::os::unix::fs::OpenOptionsExt;
@@ -111,11 +123,13 @@ impl Cache {
                 Err(_) => return Err(CacheError::Filesystem),
             }
         }
-        Self::open_within(path, owners, Deadline::start(OPEN_WAIT, None))
+        let (cache, setup) = Self::open_within(path, owners, Deadline::start(wait, None))?;
+        Ok((cache, setup.saturating_duration_since(started)))
     }
 
     // One deadline bounds the waits for the setup lock and every step. Setup is
     // serialized across processes, so waiting openers never hold up the one doing setup.
+    // Also return when the setup lock was held, which ends the wait for another process.
     #[expect(
         clippy::disallowed_types,
         reason = "Serialize only SQL on the connection shared by transport legs"
@@ -124,22 +138,24 @@ impl Cache {
         path: &Path,
         owners: &[SchemaOwner],
         deadline: Deadline<'_>,
-    ) -> Result<Self, CacheError> {
+    ) -> Result<(Self, std::time::Instant), CacheError> {
         let mut connection = Connection::open(path).map_err(|error| db_error(error))?;
         let _setup = setup_lock(path, deadline)?;
+        let setup = std::time::Instant::now();
         step("initialize", &mut connection, deadline, |connection| {
-            Self::initialize(connection, owners)
+            Self::initialize(connection, owners, deadline)
         })?;
         // Ownership is validated before changing the file's journal mode.
         retry_wal(&connection, deadline, || enable_wal(&connection, deadline))?;
-        Ok(Self(
+        let cache = Self(
             Mutex::new(connection),
             path.with_extension("parts"),
             path.to_owned(),
             Mutex::new(()),
             RwLock::new(()),
             u64::MAX,
-        ))
+        );
+        Ok((cache, setup))
     }
 
     /// Keep stored reply bodies at or under `bytes`, enforced when a reply is written.

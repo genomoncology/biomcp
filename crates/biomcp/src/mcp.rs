@@ -437,17 +437,21 @@ impl Recovery {
     pub(crate) fn new() -> Self {
         Self(std::sync::Mutex::new(None))
     }
+    /// Publish the first successful snapshot. An open waits for another process's cache only
+    /// for what is left of `scope`, the call that makes it, after any turn it waited here (1504).
     pub(crate) fn snapshot(
         &self,
         globals: &crate::grammar::Globals,
+        scope: Option<&biomcp_fetch::Cancellation>,
     ) -> Result<(Snapshot, bool), crate::config::StartupError> {
         let mut stored = self.0.lock().unwrap_or_else(|error| error.into_inner());
         if let Some(snapshot) = stored.as_ref() {
             return Ok((snapshot.clone(), false));
         }
+        let wait = scope.map(biomcp_fetch::Cancellation::remaining);
         let settings = std::sync::Arc::new(crate::config::file::read_file(globals.config.as_ref()));
         let fetch = std::sync::Arc::new(
-            crate::config::fetch(globals, &settings)?.with_background_refresh(),
+            crate::config::fetch_within(globals, &settings, wait)?.with_background_refresh(),
         );
         let snapshot = Snapshot { fetch, settings };
         *stored = Some(snapshot.clone());

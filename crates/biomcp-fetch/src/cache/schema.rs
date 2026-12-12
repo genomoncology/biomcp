@@ -152,6 +152,7 @@ impl Cache {
     pub(super) fn initialize(
         connection: &mut Connection,
         owners: &[SchemaOwner],
+        deadline: crate::Deadline<'_>,
     ) -> Result<(), CacheError> {
         let read = connection.transaction().map_err(db_error)?;
         let versions = owner_versions(&read, "main", with_transport(owners))?;
@@ -159,7 +160,8 @@ impl Cache {
         if !needs_setup(&versions)? {
             return Ok(());
         }
-
+        // The read may have waited; the write waits only for what is left (1504).
+        super::open_wait(connection, deadline)?;
         let tx = connection
             .transaction_with_behavior(TransactionBehavior::Immediate)
             .map_err(db_error)?;

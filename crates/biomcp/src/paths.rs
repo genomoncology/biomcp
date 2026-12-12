@@ -75,3 +75,14 @@ pub(crate) fn cache_predecessors(active: Option<&std::path::Path>) -> Vec<PathBu
         .filter(|path| path != active)
         .collect()
 }
+/// Create `path` and its parents, readable only by this user on Unix.
+pub(crate) fn create_private_directory(path: &std::path::Path) -> std::io::Result<()> {
+    let mut directory = std::fs::DirBuilder::new();
+    directory.recursive(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        directory.mode(0o700);
+    }
+    directory.create(path)
+}

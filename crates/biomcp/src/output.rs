@@ -111,6 +111,10 @@ fn summary(reply: &Value, status: Status) -> String {
             advice.into()
         });
     match message {
+        // A cache another BioMCP process holds needs only a retry, which its message says (1504).
+        Some(message) if field("/local_error") == Some("busy") => {
+            format!("biomcp: {code}: {message}\n")
+        }
         Some(message) => format!("biomcp: {code}: {message} {fix}\n"),
         None => format!("biomcp: {code}: {fix}\n"),
     }

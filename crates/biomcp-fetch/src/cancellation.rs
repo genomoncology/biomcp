@@ -147,6 +147,13 @@ impl Fetch {
         fetch.call_end = cancellation.end.clone();
         Ok(fetch)
     }
+    /// Take the time the cache open waited for another process out of every deadline this client
+    /// starts, so one command's budget pays for it (1504). A server's client outlives its open.
+    #[must_use]
+    pub fn charging_cache_wait(mut self) -> Self {
+        self.cache_charge = self.cache_waited;
+        self
+    }
     /// Restrict this command to stored replies while retaining its shared observations sink.
     pub fn offline(&self) -> Self {
         let mut fetch = self.clone();

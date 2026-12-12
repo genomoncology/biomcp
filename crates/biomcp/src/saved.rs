@@ -310,7 +310,7 @@ pub(crate) fn open(at: At<'_>, create: bool) -> io::Result<Result<Option<SavedSt
             Err(_) => return failure(encoding, SavedError::Database, "").map(Err),
         }
     } else if let Some(parent) = path.parent().filter(|parent| !parent.exists())
-        && crate::config::create_private_directory(parent).is_err()
+        && crate::paths::create_private_directory(parent).is_err()
     {
         return failure(encoding, SavedError::Database, "").map(Err);
     }

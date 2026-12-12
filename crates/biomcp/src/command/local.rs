@@ -36,8 +36,13 @@ pub(crate) fn startup(
         _ => None,
     };
     let envelope = match error {
+        // Busy at open means another BioMCP process held the cache past the wait (1504).
         crate::config::StartupError::Cache(error) => {
-            let mut envelope = ErrorEnvelope::local();
+            let mut envelope = if error == biomcp_fetch::CacheError::Busy {
+                ErrorEnvelope::local_message(biomcp_types::ErrorMessage::CacheBusy)
+            } else {
+                ErrorEnvelope::local()
+            };
             envelope.local_error = Some(error.into());
             envelope
         }

@@ -355,7 +355,7 @@ fn wal_retry_never_restarts_the_open_deadline() {
 fn open_whose_wait_was_spent_by_its_own_setup_still_finishes() {
     let directory = tempfile::tempdir().unwrap();
     let path = directory.path().join("cache.sqlite");
-    let cache = Cache::open_within(&path, &[], Deadline::start(Duration::ZERO, None))
+    let (cache, _) = Cache::open_within(&path, &[], Deadline::start(Duration::ZERO, None))
         .expect("an uncontended open must not read as busy");
     let journal: String = cache
         .0

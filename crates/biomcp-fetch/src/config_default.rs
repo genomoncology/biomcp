@@ -16,6 +16,7 @@ impl Default for FetchConfig {
             disabled_uses: Default::default(),
             secrets: Secrets::default(),
             cache: None,
+            cache_wait: crate::cache::OPEN_WAIT,
             cache_predecessors: Vec::new(),
             mode: Mode::default(),
             replay_cache: None,

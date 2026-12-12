@@ -269,3 +269,63 @@ fn a_case_directory_reopens_after_the_open_lock_exists() {
         biomcp_fetch::ReplayCache::open_case_with_owners(&case, &[]).unwrap();
     }
 }
+
+// Another BioMCP process holds the setup lock and this command's budget is spent: the open
+// says busy at once instead of waiting a separate fixed limit (1504).
+#[test]
+fn a_held_setup_lock_past_the_command_budget_is_busy_at_once() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let holder = std::fs::File::create(path.with_extension("open-lock")).unwrap();
+    holder.lock().unwrap();
+    let started = std::time::Instant::now();
+    let result = Fetch::open(FetchConfig {
+        cache: Some(path),
+        cache_wait: Duration::ZERO,
+        mode: Mode::Offline,
+        ..Default::default()
+    });
+    assert!(
+        matches!(result, Err(FetchError::Cache(CacheError::Busy))),
+        "{result:?}"
+    );
+    assert!(
+        started.elapsed() < machine_wait(Duration::from_secs(2)),
+        "a spent budget must not wait for the holder"
+    );
+}
+
+// The wait for another process's setup comes out of the command's budget (1504). The open
+// starts its clock before it creates the file, and the holder lets go 200 ms after the file
+// appears, so the open waited at least that long whatever the machine's load.
+#[test]
+fn the_wait_for_another_process_setup_comes_out_of_the_command_budget() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let holder = std::fs::File::create(path.with_extension("open-lock")).unwrap();
+    holder.lock().unwrap();
+    let held = Duration::from_millis(200);
+    let created = path.clone();
+    let release = thread::spawn(move || {
+        while !created.exists() {
+            thread::park_timeout(Duration::from_millis(1));
+        }
+        thread::sleep(held);
+        drop(holder);
+    });
+    let budget = machine_wait(Duration::from_secs(15));
+    let fetch = Fetch::open(FetchConfig {
+        cache: Some(path),
+        cache_wait: budget,
+        mode: Mode::Offline,
+        ..Default::default()
+    })
+    .expect("the open must wait for the setup lock")
+    .charging_cache_wait();
+    release.join().unwrap();
+    let remaining = fetch.command_deadline(budget).deadline().remaining();
+    assert!(
+        remaining <= budget.saturating_sub(held),
+        "the command kept {remaining:?} of {budget:?} after waiting at least {held:?}"
+    );
+}

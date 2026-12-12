@@ -133,6 +133,8 @@ pub struct FetchConfig {
     pub secrets: Secrets,
     /// Explicit SQLite cache path; absence disables storage.
     pub cache: Option<std::path::PathBuf>,
+    /// Longest wait to open `cache` while another process holds it or sets it up: the command budget.
+    pub cache_wait: Duration,
     /// Explicit older files checked only when an allowed bundle read misses.
     pub cache_predecessors: Vec<std::path::PathBuf>,
     /// Live request policy.
@@ -183,6 +185,8 @@ pub struct Fetch {
     mode: Mode,
     limiters: std::sync::Arc<quota::Limiters>,
     cache: Option<std::sync::Arc<cache::Cache>>,
+    cache_waited: Duration,
+    cache_charge: Duration,
     recordings: std::sync::Arc<record::Recordings>,
     clock: Option<std::sync::Arc<deadline::VirtualClock>>,
     config: std::sync::Arc<FetchConfig>,
@@ -231,21 +235,23 @@ impl Fetch {
             );
         }
         let recordings = record::Recordings::open(&config.mode).map_err(FetchError::Recording)?;
+        let mut cache_waited = Duration::ZERO;
         let cache = if matches!(config.mode, Mode::Replay { .. } | Mode::Offline)
             && config.replay_cache.is_some()
         {
             config.replay_cache.as_ref().map(|cache| cache.cache())
         } else if matches!(config.mode, Mode::Replay { .. }) {
             None
+        } else if let Some(path) = config.cache.as_deref() {
+            let (cache, waited) =
+                cache::Cache::open_with_wait(path, &config.cache_owners, config.cache_wait)
+                    .map_err(FetchError::Cache)?;
+            cache_waited = waited;
+            Some(std::sync::Arc::new(
+                cache.with_ceiling(config.reply_cache_max_bytes),
+            ))
         } else {
-            config
-                .cache
-                .as_deref()
-                .map(|path| cache::Cache::open_with_owners(path, &config.cache_owners))
-                .transpose()
-                .map_err(FetchError::Cache)?
-                .map(|cache| cache.with_ceiling(config.reply_cache_max_bytes))
-                .map(std::sync::Arc::new)
+            None
         };
         let clock =
             matches!(config.mode, Mode::Replay { .. }).then(deadline::VirtualClock::default);
@@ -260,6 +266,8 @@ impl Fetch {
             call_end: None,
             mode: std::mem::take(&mut config.mode),
             cache,
+            cache_waited,
+            cache_charge: Duration::ZERO,
             recordings: std::sync::Arc::new(recordings),
             clock: clock.map(std::sync::Arc::new),
             disabled_sources: config.disabled_sources.clone(),
@@ -368,6 +376,7 @@ impl Fetch {
         budget
     }
     fn bounded_budget(&self, budget: Duration) -> Duration {
+        let budget = budget.saturating_sub(self.cache_charge);
         self.call_end
             .as_ref()
             .map_or(budget, |end| budget.min(end.remaining()))

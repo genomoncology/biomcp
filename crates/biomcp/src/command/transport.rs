@@ -16,7 +16,9 @@ pub(super) fn fetch(
     if let Some(context) = context
         && let Some(recovery) = context.recovery
     {
-        let (ready, fresh) = match recovery.snapshot(context.globals) {
+        // The call that reopens the cache waits only for what is left of it, and pays for
+        // that wait (1504).
+        let (ready, fresh) = match recovery.snapshot(context.globals, context.scope) {
             Ok(ready) => ready,
             Err(error) => return Ok(Err(error)),
         };
@@ -32,6 +34,11 @@ pub(super) fn fetch(
             ready.fetch.offline()
         } else {
             ready.fetch.as_ref().clone()
+        };
+        let fetch = if fresh {
+            fetch.charging_cache_wait()
+        } else {
+            fetch
         };
         return snapshot(fetch, globals, &ready.settings, Some(context), credentials).map(
             |result| {
@@ -65,11 +72,20 @@ fn fetch_using(
             snapshot(fetch, globals, settings, context, None)
         }
         Some(Err(error)) if !globals.offline => Ok(Err(error.clone())),
+        // Each transport opened here serves this command alone, so its budget pays for the
+        // open's wait on another process (1504).
         _ if globals.hosted => match crate::config::fetch(globals, settings) {
-            Ok(fetch) => snapshot(fetch, globals, settings, context, None),
+            Ok(fetch) => snapshot(
+                fetch.charging_cache_wait(),
+                globals,
+                settings,
+                context,
+                None,
+            ),
             Err(error) => Ok(Err(error)),
         },
         _ => Ok(crate::config::fetch(globals, settings).map(|fetch| {
+            let fetch = fetch.charging_cache_wait();
             if context.is_none() && io::stdin().is_terminal() {
                 fetch.with_first_download_notice(crate::output::first_download)
             } else {
