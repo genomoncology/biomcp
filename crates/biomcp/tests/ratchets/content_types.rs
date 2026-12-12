@@ -38,12 +38,17 @@ const LOCAL_PLACES: &str = "/saved/ /response/catalog.rs /response/health.rs /re
 
 /// Wrappers that are looked through to the types they hold.
 const CONTAINERS: &str = "Option Box Vec Section Capped Mapped BTreeMap BTreeSet PhantomData";
-/// Values that say nothing about who owns them; the field's name decides.
+/// Values that say nothing about who owns them; only a number or a flag may pass by its name.
 const PLAIN: &str = "bool char u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f32 f64 String str Text Markdown \
                      SourceText FiniteNumber";
-/// Names of plain fields that are a consumer's concern in any wrapper. Keep this list short.
-const CONSUMER_WORDS: &str = "offset total returned index count fetched acquired page next hint notice note source_query \
-                              path bytes sha256 text url limit next_offset truncated complete snapshot pool cursor query input";
+/// The plain values that are numbers or flags. Any other plain value, such as a string, a
+/// `Text` or a `Markdown`, passes only on a request or local type or with a reasoned line.
+const NUMBERS: &str =
+    "bool u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f32 f64 FiniteNumber";
+/// Names of number or flag fields that are a consumer's concern in a wrapper: paging, sizes,
+/// positions and retrieval times. Never a text word: a name never excuses text (1500).
+const NUMBER_WORDS: &str = "offset total returned index count fetched acquired page next bytes limit next_offset \
+                            truncated complete pool";
 /// Crates whose types a wrapper may hold: BioData, and the transport that carries no content.
 const OUTSIDE: &[&str] = &["biodata", "biomcp_fetch", "biomcp_decode"];
 
@@ -344,6 +349,17 @@ fn listing(scanned: &Scanned, lists: &Lists) -> Vec<String> {
     failures
 }
 
+/// Why a plain field of a wrapper fails: its value, its name, or its wrapper's kind.
+fn plain(last: &str, number: bool, kind: &str) -> String {
+    if !number {
+        format!("holds a plain `{last}`, and no field name excuses text")
+    } else if kind == "aggregate" {
+        format!("holds a plain `{last}`, and no field name excuses a number on an aggregate")
+    } else {
+        format!("holds a plain `{last}` under a name that is not a consumer's concern")
+    }
+}
+
 /// No listed wrapper hides content in a field, and no exception outlives its field.
 fn fields(scanned: &Scanned, lists: &Lists) -> Vec<String> {
     let listed: BTreeSet<&str> = lists
@@ -374,12 +390,16 @@ fn fields(scanned: &Scanned, lists: &Lists) -> Vec<String> {
                         || listed.contains(last.as_str())
                         || scanned.outside.contains(&last)
                         || key.starts_with(ADAPTERS) && scanned.rows.contains(&last);
-                    if among(PLAIN, &last) || last.starts_with("NonZero") {
-                        let named = own(key, kind) || among(CONSUMER_WORDS, name);
-                        (!named).then(|| format!("holds a plain `{last}` under a name that is not a consumer's concern"))
+                    let number = among(NUMBERS, &last) || last.starts_with("NonZero");
+                    if number || among(PLAIN, &last) {
+                        // An aggregate's key and count are where a publisher's tallies hide.
+                        let named = number && kind != "aggregate" && among(NUMBER_WORDS, name);
+                        (!own(key, kind) && !named).then(|| plain(&last, number, kind))
                     } else {
                         let unplaced = !own_type && !known;
-                        unplaced.then(|| format!("holds `{last}`, which is not BioData or a listed wrapper"))
+                        unplaced.then(|| {
+                            format!("holds `{last}`, which is not BioData or a listed wrapper")
+                        })
                     }
                 });
                 let exception = format!("{key}.{field}");

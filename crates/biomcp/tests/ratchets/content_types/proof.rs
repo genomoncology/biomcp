@@ -199,3 +199,42 @@ pub(crate) fn unseen_types_fail() -> Check {
     assert!(wrapped.contains(&expected), "{wrapped}");
     Ok(())
 }
+
+/// A name excuses only a number or a flag: a new `text` or `markdown` string on a wrapper
+/// fails until a reasoned line or a BioData type places it, and so does a count on an aggregate.
+pub(crate) fn named_text_fails() -> Check {
+    let holder = listed(FILE, "section-holder");
+    for name in ["text", "markdown"] {
+        let wrapper = format!("pub struct Planted {{ pub {name}: String, pub total: u64 }}");
+        let failed = failures(&[(FILE, wrapper.as_str()), (WRAPPERS, holder.as_str())])?;
+        let expected = format!(
+            "{FILE}::Planted.{name}: a `section-holder` wrapper holds a plain `String`, and no field name excuses text"
+        );
+        assert!(failed.contains(&expected), "{failed}");
+        assert_eq!(
+            failed.lines().count(),
+            1,
+            "the total still passes: {failed}"
+        );
+        let reasoned = format!("{holder}{FILE}::Planted.{name} | a hint BioMCP writes\n");
+        assert_eq!(
+            failures(&[(FILE, wrapper.as_str()), (WRAPPERS, reasoned.as_str())])?,
+            "",
+            "a reasoned line passes"
+        );
+    }
+    let typed = "pub struct Planted { pub text: biodata::CitationContext }";
+    assert_eq!(
+        failures(&[(FILE, typed), (WRAPPERS, holder.as_str())])?,
+        "",
+        "a BioData type passes whatever its name"
+    );
+    let tally = "pub struct Planted { pub key: biodata::Gene, pub count: u64 }";
+    let aggregate = listed(FILE, "aggregate");
+    let counted = failures(&[(FILE, tally), (WRAPPERS, aggregate.as_str())])?;
+    assert!(
+        counted.contains("Planted.count: a `aggregate` wrapper holds a plain `u64`, and no field name excuses a number"),
+        "{counted}"
+    );
+    Ok(())
+}

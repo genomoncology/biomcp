@@ -169,6 +169,11 @@ fn content_types_accept_a_wrapper_of_biodata_items_and_a_total() -> Check {
 }
 
 #[test]
+fn content_types_reject_text_whatever_its_field_name() -> Check {
+    content_types::proof::named_text_fails()
+}
+
+#[test]
 fn content_types_named_by_a_macro_argument_are_read_or_refused() -> Check {
     content_types::proof::unseen_types_fail()
 }

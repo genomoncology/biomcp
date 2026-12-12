@@ -193,6 +193,7 @@ Why not "require BioData or a BioMCP-computed type"? Removing `Text` and `Source
 - Going forward, every new BioMCP-written string field (a hint, a path, a URL) needs a line. The failure message already says what to write. That friction is the point.
 - Merge risk is with the running tickets' `wrappers.txt` edits. The list is sorted with one item per line, so the lines merge, and R lands last anyway.
 - One residual gap remains by design: a numeric publisher value that sits on a non-aggregate wrapper under a paging word, such as a source's reported total, still passes. That matches the plan's definition of paging.
+- One judged case (PM, 2026-12-12, under 1500): `ErrorDetail.url` passes with a reason line although, for a refused PDF save, it repeats the open-access link Semantic Scholar states in BioData's `AuthorPaperAccess`. The PM ruled it BioMCP's own refusal content, a locator of the target BioMCP refused, not a fact about the paper; a BioData link type can follow if the 1.0 adversarial review disagrees.
 
 ## Other things worth knowing
 
