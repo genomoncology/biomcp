@@ -1,14 +1,15 @@
 pub use biodata::WithdrawnGene;
-use biodata::{Gene, GeneSearchRow, GeneSymbol, HgncId, MatchKind, Text};
+use biodata::{Gene, GeneMatch, GeneSearchRow, GeneSymbol, HgncId};
 use serde::{Deserialize, Serialize};
+// Holds only BioData's match, to keep the published `biomcp.gene-match/2` contract; replies hold
+// `GeneMatch` itself. Remove it at that contract's next major version.
 /// A source-stated match, preserving the text that matched.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Match {
-    /// The match category.
-    pub kind: MatchKind,
-    /// The source text that matched the input.
-    pub text: Text,
+    /// How the source matched the input, and the source text that matched.
+    #[serde(flatten)]
+    pub matched: GeneMatch,
 }
 /// Enough gene identity to choose a search result.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -19,7 +20,7 @@ pub struct GeneHeader {
     pub gene: GeneSearchRow,
     /// Match information when this header answers an input.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub r#match: Option<Match>,
+    pub r#match: Option<GeneMatch>,
 }
 /// The identity retained when reading a gene section alone.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -40,14 +41,14 @@ pub enum GeneResolution {
         /// The whole gene entity.
         gene: Box<Gene>,
         /// How the source matched the input.
-        r#match: Match,
+        r#match: GeneMatch,
     },
     /// One resolved identity in a section-only read.
     ResolvedIdentity {
         /// Resolved HGNC identity.
         gene: GeneIdentity,
         /// How the source matched the input.
-        r#match: Match,
+        r#match: GeneMatch,
     },
     /// Every candidate, with no silent selection.
     Ambiguous {

@@ -1,11 +1,11 @@
 use super::next;
 use crate::{Ctx, Outcome, status};
-use biodata::{Gene, LocusGroup, MatchKind, Text};
+use biodata::{Gene, GeneMatch, LocusGroup, MatchKind, Text};
 use biomcp_types::ReplyBody;
 
 use biomcp_adapters::{clingen, hgnc};
 use biomcp_fetch::{Find, KeyKind, Leg, RequestError};
-use biomcp_types::{GeneHeader, Match};
+use biomcp_types::GeneHeader;
 use biomcp_types::{GeneSearch, PageInfo, Source, SourceState};
 
 pub(crate) fn search(cx: &Ctx<'_>, query: &GeneSearch) -> Outcome {
@@ -230,7 +230,7 @@ fn header(gene: Gene, kind: Option<MatchKind>, text: &Text) -> GeneHeader {
                 .map(ToString::to_string),
             _ => None,
         }?;
-        Some(Match {
+        Some(GeneMatch {
             kind,
             text: Text::new(&value).ok()?,
         })

@@ -162,7 +162,7 @@ const REVIEWED_ABSENCES: &[(&str, &str)] = &[
     // accession that is not shaped like a symbol is never read as a gene.
     (
         "crates/biomcp-query/src/gene/name_rule.rs",
-        "uniprot_synonyms: Vec < ( Gene , Match ) > , RequestError > { let Ok ( symbol ) = text . parse : : < GeneSymbol > ( )",
+        "uniprot_synonyms: Vec < ( Gene , GeneMatch ) > , RequestError > { let Ok ( symbol ) = text . parse : : < GeneSymbol > ( )",
     ),
     (
         "crates/biomcp-query/src/protein/get.rs",

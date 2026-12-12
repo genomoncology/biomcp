@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.article-supplement/9
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-12
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp article supplement`](/reference/commands/article-supplement/) replies with `schema` set to `biomcp.article-supplement/9`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -47,10 +47,10 @@ Read a checked supplement file or page its original rows.
 
 ### Other types in this reply
 
-7 more types appear only in this reply: [Reply_CellFragment](#reply_cellfragment), [Reply_Section_SupplementContent](#reply_section_supplementcontent), [Reply_SheetRow](#reply_sheetrow), [Reply_SheetRows](#reply_sheetrows), [Reply_SupplementContent](#reply_supplementcontent), [Reply_SupplementSheet](#reply_supplementsheet), [Reply_SupplementSheetRow](#reply_supplementsheetrow). Open the list below to read their fields.
+8 more types appear only in this reply: [Reply_CellFragment](#reply_cellfragment), [Reply_Section_SupplementContent](#reply_section_supplementcontent), [Reply_SheetRow](#reply_sheetrow), [Reply_SheetRows](#reply_sheetrows), [Reply_SupplementCellText](#reply_supplementcelltext), [Reply_SupplementContent](#reply_supplementcontent), [Reply_SupplementSheet](#reply_supplementsheet), [Reply_SupplementSheetRow](#reply_supplementsheetrow). Open the list below to read their fields.
 
 <details>
-<summary>Fields of the 7 other types</summary>
+<summary>Fields of the 8 other types</summary>
 
 ### Reply_CellFragment
 
@@ -61,7 +61,7 @@ A bounded portion of one original first-row or selected-row cell.
 | `column` | integer (uint32) | Original one-based column. |
 | `first_row` | boolean | Whether the cell belongs to the first source row. |
 | `offset` | integer (uint32) | Unicode character offset within this cell. |
-| `text` | string | Original cell text at this offset. |
+| `text` | [Reply_SupplementCellText](#reply_supplementcelltext) | Original cell text at this offset. |
 
 ### Reply_Section_SupplementContent
 
@@ -93,6 +93,12 @@ Inclusive original one-based row range. The parser additionally requires the end
 
 Type: string.
 
+### Reply_SupplementCellText
+
+All or part of one cell's text in a supplementary file, as the file holds it.
+
+Type: string.
+
 ### Reply_SupplementContent
 
 Downloaded bounded file contents or an unsupported format's original URL.
@@ -107,7 +113,7 @@ Downloaded bounded file contents or an unsupported format's original URL.
 | `search_message` | string or null | Explicit absence of matching text from the returned search page. Optional. |
 | `sha256` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Hash of the original downloaded bytes; absent when no download occurred. Optional. |
 | `sheets` | list of [Reply_SupplementSheet](#reply_supplementsheet) or null | Original sheet dimensions. Optional. |
-| `url` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Unsupported file URL, returned without downloading it. Optional. |
+| `url` | [Reply_SupplementUrl](/reference/schemas/types/#reply_supplementurl) or null | Unsupported file URL, returned without downloading it. Optional. |
 
 ### Reply_SupplementSheet
 

@@ -29,7 +29,7 @@ pub struct VariantComponent {
     pub uploads: Box<[ComponentUpload]>,
     /// Whole source snapshot warning.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub note: Option<Text>,
+    pub note: Option<biodata::VariantComponentNote>,
 }
 /// Source prediction scores and the terms of their individual components.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

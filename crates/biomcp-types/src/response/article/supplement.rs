@@ -1,4 +1,5 @@
 use crate::{License, Pmcid, Section, Text};
+use biodata::{SupplementCellText, SupplementUrl};
 pub use biodata::{SupplementFile, SupplementFileKind, SupplementSheet, SupplementSheetRow};
 use serde::{Deserialize, Serialize};
 /// Whether BioMCP's local reader parses files of this format.
@@ -50,7 +51,7 @@ pub struct CellFragment {
     /// Unicode character offset within this cell.
     pub offset: u32,
     /// Original cell text at this offset.
-    pub text: String,
+    pub text: SupplementCellText,
 }
 /// Downloaded bounded file contents or an unsupported format's original URL.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -67,7 +68,7 @@ pub struct SupplementContent {
     /// Unsupported file URL, returned without downloading it.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
-    pub url: Option<Text>,
+    pub url: Option<SupplementUrl>,
     /// Typed unsupported reason.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<crate::Reason>,

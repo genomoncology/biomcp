@@ -45,7 +45,7 @@ impl Reply for SaveReply {
     ) -> ReplyData {
         if let Some(body) = &mut body {
             let url = match &body.content {
-                Section::Data { data, .. } => data.url.clone(),
+                Section::Data { data, .. } => data.url.as_ref().map(|url| url.text().clone()),
                 _ => None,
             };
             match self.receipt(url) {

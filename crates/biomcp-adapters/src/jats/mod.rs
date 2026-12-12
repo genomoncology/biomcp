@@ -89,6 +89,15 @@ pub struct Body {
     /// Explicit source supplementary-material declarations.
     pub supplements: Vec<biodata::SupplementFile>,
 }
+impl Body {
+    /// A part row's text, read from its source row's BioData Markdown.
+    pub fn fragment(&self, row: &Row) -> &str {
+        self.rows
+            .get(row.source_row)
+            .and_then(|source| source.markdown.as_str().get(row.start..row.end))
+            .unwrap_or_default()
+    }
+}
 impl<'de> Deserialize<'de> for Body {
     fn deserialize<D: Deserializer<'de>>(_: D) -> Result<Self, D::Error> {
         Err(serde::de::Error::custom("JATS requires XML"))

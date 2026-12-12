@@ -1,9 +1,9 @@
-use biodata::{Gene, LocusGroup, MatchKind, Text};
+use biodata::{Gene, GeneMatch, LocusGroup, MatchKind, Text};
 
 use biomcp_adapters::{Mapped, hgnc};
 use biomcp_fetch::{Find, KeyKind, Leg, RequestError};
 use biomcp_types::Problem;
-use biomcp_types::{GeneHeader, GeneInput, GeneResolution, Match};
+use biomcp_types::{GeneHeader, GeneInput, GeneResolution};
 use std::collections::BTreeMap;
 
 /// HGNC-approved protein-coding genes can lack UniProt cross-references.
@@ -120,7 +120,7 @@ fn collect(
     key: KeyKind,
     text: &str,
     kind: MatchKind,
-    candidates: &mut Vec<(Gene, Match)>,
+    candidates: &mut Vec<(Gene, GeneMatch)>,
     problems: &mut Vec<Problem>,
     refusals: &mut biomcp_adapters::Refusal,
 ) -> Result<(), RequestError> {
@@ -129,7 +129,7 @@ fn collect(
     append_problems(problems, rows.problems);
     candidates.extend(rows.value.into_iter().filter_map(|gene| {
         let text = match_text(&gene, kind, text)?;
-        Some((gene, Match { kind, text }))
+        Some((gene, GeneMatch { kind, text }))
     }));
     Ok(())
 }
@@ -167,7 +167,7 @@ fn kind_rank(kind: MatchKind) -> u8 {
         _ => 0,
     }
 }
-fn resolved(candidates: Vec<(Gene, Match)>) -> GeneResolution {
+fn resolved(candidates: Vec<(Gene, GeneMatch)>) -> GeneResolution {
     let mut distinct = BTreeMap::new();
     for (gene, matched) in candidates {
         // Previous-symbol rows are collected before aliases, so first wins.
@@ -206,7 +206,7 @@ fn resolved(candidates: Vec<(Gene, Match)>) -> GeneResolution {
 pub(crate) fn named_genes(
     leg: &Leg<'_>,
     text: &str,
-) -> Result<Mapped<Vec<(Gene, Match)>>, RequestError> {
+) -> Result<Mapped<Vec<(Gene, GeneMatch)>>, RequestError> {
     let input = GeneInput::new(text).map_err(|_| biomcp_fetch::InputError::Serialization)?;
     let resolved = resolve(leg, &input)?;
     let mut problems = resolved.problems;
@@ -238,12 +238,12 @@ pub(crate) fn named_genes(
 }
 
 /// Say which approved symbol a typed alias, previous symbol or other letter case stands for.
-pub(crate) fn named_note(text: &str, genes: &[(Gene, Match)]) -> Option<String> {
+pub(crate) fn named_note(text: &str, genes: &[(Gene, GeneMatch)]) -> Option<String> {
     let symbols: Vec<&str> = genes.iter().map(|(gene, _)| gene.symbol.as_str()).collect();
     if symbols.as_slice() == [text] {
         return None;
     }
-    let kind = |matched: &Match| match matched.kind {
+    let kind = |matched: &GeneMatch| match matched.kind {
         MatchKind::Alias => "an HGNC alias of",
         MatchKind::PreviousSymbol => "a previous HGNC symbol of",
         _ => "another letter case of the HGNC symbol",
@@ -267,7 +267,10 @@ pub(crate) fn named_note(text: &str, genes: &[(Gene, Match)]) -> Option<String> 
 /// Other current genes that HGNC lists the approved symbol `gene` answers for as an alias or
 /// previous symbol, such as NKX2-1 for TTF1 and STK4 for MST1 (1430). The symbol still names
 /// its own gene, as HGNC's rules say; these are only named, for a reply's notice.
-pub(crate) fn also_named(leg: &Leg<'_>, gene: &Gene) -> Result<Vec<(Gene, Match)>, RequestError> {
+pub(crate) fn also_named(
+    leg: &Leg<'_>,
+    gene: &Gene,
+) -> Result<Vec<(Gene, GeneMatch)>, RequestError> {
     let text = gene.symbol.as_str();
     let mut others = Vec::new();
     let (mut problems, mut refusals) = (Vec::new(), biomcp_adapters::Refusal::None);
@@ -297,7 +300,7 @@ pub(crate) fn also_named(leg: &Leg<'_>, gene: &Gene) -> Result<Vec<(Gene, Match)
 /// Say that a typed approved symbol is also another gene's alias or previous symbol, and that
 /// this answer is for the symbol's own gene; `next` adds that the reply's next step opens the
 /// other gene.
-pub(crate) fn also_note(gene: &Gene, others: &[(Gene, Match)], next: bool) -> Option<String> {
+pub(crate) fn also_note(gene: &Gene, others: &[(Gene, GeneMatch)], next: bool) -> Option<String> {
     let list = |kind: MatchKind| {
         let symbols: Vec<&str> = others
             .iter()

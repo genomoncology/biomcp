@@ -1258,7 +1258,7 @@
     },
     {
       "path": "crates/biomcp-query/src/gene/name_rule.rs",
-      "site": "uniprot_synonyms: Vec < ( Gene , Match ) > , RequestError > { let Ok ( symbol ) = text . parse : : < GeneSymbol > ( )",
+      "site": "uniprot_synonyms: Vec < ( Gene , GeneMatch ) > , RequestError > { let Ok ( symbol ) = text . parse : : < GeneSymbol > ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gene",

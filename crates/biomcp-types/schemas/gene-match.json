@@ -38,11 +38,11 @@
   "properties": {
     "kind": {
       "$ref": "#/$defs/Reply_MatchKind",
-      "description": "The match category."
+      "description": "Which of the record's values held the matching text, such as a previous symbol or an\nalias."
     },
     "text": {
       "$ref": "#/$defs/Reply_Text",
-      "description": "The source text that matched the input."
+      "description": "The record's value that matched the input, such as a symbol, alias or band, as the\nsource writes it."
     }
   },
   "required": [

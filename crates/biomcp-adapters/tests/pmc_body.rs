@@ -26,7 +26,7 @@ fn bounded_parts_preserve_original_unicode_rows_and_escapes()
             reconstructed
                 .get_mut(row.source_row)
                 .ok_or("bad source row")?
-                .push_str(&row.text);
+                .push_str(document.body.fragment(row));
         }
     }
     assert_eq!(

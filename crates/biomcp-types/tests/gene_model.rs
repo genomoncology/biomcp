@@ -50,7 +50,7 @@ fn gene() -> Result<Gene, Error> {
 }
 #[test]
 fn gene_resolutions_preserve_every_candidate_and_withdrawn_identity() -> Check {
-    let matching = Match {
+    let matching = GeneMatch {
         kind: MatchKind::Symbol,
         text: Text::new("BRAF")?,
     };

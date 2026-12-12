@@ -2572,7 +2572,7 @@ Enough gene identity to choose a search result.
 | `hgnc_id` | [Reply_HgncId](#reply_hgncid) | Stable identifier assigned by HGNC in HGNC:number form. |
 | `location` | [Reply_GeneLocation](#reply_genelocation) or null | Source-stated location, including unparsed publisher text. Optional. |
 | `locus_group` | [Reply_LocusGroup](#reply_locusgroup) or null | HGNC locus group. Optional. |
-| `match` | [Reply_Match](#reply_match) or null | Match information when this header answers an input. Optional. |
+| `match` | [Reply_GeneMatch](#reply_genematch) or null | Match information when this header answers an input. Optional. |
 | `name` | [Reply_Text](#reply_text) or null | Gene name. Optional. |
 | `status` | [Reply_GeneStatus](#reply_genestatus) or null | HGNC record status, absent if HGNC gave one outside the listed statuses. Optional. |
 | `symbol` | [Reply_GeneSymbol](#reply_genesymbol) | Source-preserved symbol. |
@@ -2599,6 +2599,15 @@ HGNC location text with a parsed interpretation when its syntax is known.
 
 Type: string.
 
+### Reply_GeneMatch
+
+How a gene input matched a source's gene record, and the source's text that matched.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `kind` | [Reply_MatchKind](#reply_matchkind) | Which of the record's values held the matching text, such as a previous symbol or an<br />alias. |
+| `text` | [Reply_Text](#reply_text) | The record's value that matched the input, such as a symbol, alias or band, as the<br />source writes it. |
+
 ### Reply_GeneRef
 
 A source-stated gene reference; its label never implies an identifier.
@@ -2616,8 +2625,8 @@ Resolution outcomes preserve ambiguity and withdrawn identity.
 
 One of these forms:
 
-- `resolution` is `"resolved"`: One resolved identity and its source match. Fields: `gene` ([Reply_Gene](#reply_gene)), `match` ([Reply_Match](#reply_match)).
-- `resolution` is `"resolved-identity"`: One resolved identity in a section-only read. Fields: `gene` ([Reply_GeneIdentity](#reply_geneidentity)), `match` ([Reply_Match](#reply_match)).
+- `resolution` is `"resolved"`: One resolved identity and its source match. Fields: `gene` ([Reply_Gene](#reply_gene)), `match` ([Reply_GeneMatch](#reply_genematch)).
+- `resolution` is `"resolved-identity"`: One resolved identity in a section-only read. Fields: `gene` ([Reply_GeneIdentity](#reply_geneidentity)), `match` ([Reply_GeneMatch](#reply_genematch)).
 - `resolution` is `"ambiguous"`: Every candidate, with no silent selection. Fields: `candidates` (list of [Reply_GeneHeader](#reply_geneheader), optional).
 - `resolution` is `"ambiguous-withdrawn"`: Several withdrawn records share the requested symbol. Fields: `candidates` (list of [Reply_WithdrawnGene](#reply_withdrawngene)).
 - `resolution` is `"withdrawn"`: The original withdrawn identity, its stated HGNC status and stated successors. Fields: `hgnc_id` ([Reply_HgncId](#reply_hgncid)), `hgnc_status` ([Reply_HgncStatus](#reply_hgncstatus) or null, optional), `merged_into` (list of [Reply_HgncId](#reply_hgncid), optional), `symbol` ([Reply_GeneSymbol](#reply_genesymbol)), `unlisted_hgnc_status` ([Reply_Text](#reply_text) or null, optional).
@@ -3048,15 +3057,6 @@ Type: string.
 Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.
 
 Type: string (markdown).
-
-### Reply_Match
-
-A source-stated match, preserving the text that matched.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `kind` | [Reply_MatchKind](#reply_matchkind) | The match category. |
-| `text` | [Reply_Text](#reply_text) | The source text that matched the input. |
 
 ### Reply_MatchKind
 
@@ -5047,6 +5047,12 @@ The attribution on a source-provided summary, independent of fetch providers.
 
 Type: string.
 
+### Reply_SupplementUrl
+
+The address of a supplementary file as an archive's file list gives it, apart from surrounding whitespace.
+
+Type: string (uri).
+
 ### Reply_SymbolGeneRef
 
 One gene label and the publisher identifiers known for it.
@@ -5522,11 +5528,17 @@ Metadata for a component carried by an aggregator.
 | `aggregator_built` | [Reply_SourceDateTimeValue](#reply_sourcedatetimevalue) or null | Aggregator build timestamp, distinct from a component release. Optional. |
 | `license` | [Reply_Text](#reply_text) or null | Component license URL, without any inferred grant. Optional. |
 | `name` | [Reply_Text](#reply_text) | Component name from aggregator metadata. |
-| `note` | [Reply_Text](#reply_text) or null | Whole source snapshot warning. Optional. |
+| `note` | [Reply_VariantComponentNote](#reply_variantcomponentnote) or null | Whole source snapshot warning. Optional. |
 | `terms` | [Reply_ComponentTerms](#reply_componentterms) | Independently reviewed publisher terms; no blanket aggregator grant. |
 | `uploaded` | [Reply_SourceDateTimeValue](#reply_sourcedatetimevalue) or null | Component upload timestamp when the source states one. Optional. |
 | `uploads` | list of [Reply_ComponentUpload](#reply_componentupload) | Source-named component upload timestamps when the publisher supplies a map. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Component version; omitted when the source reports none. Optional. |
+
+### Reply_VariantComponentNote
+
+A caveat an aggregator such as MyVariant states about one component's snapshot, as it words it apart from surrounding whitespace.
+
+Type: string.
 
 ### Reply_VariantConservation
 

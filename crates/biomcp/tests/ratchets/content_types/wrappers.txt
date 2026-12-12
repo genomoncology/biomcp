@@ -190,7 +190,9 @@ crates/biomcp-adapters/src/jats/parts.rs::Part | adapter-result | seeded: an ada
 crates/biomcp-adapters/src/jats/parts.rs::Part.continuation | whether the next bounded part continues this section or table after BioMCP split it: a text window
 crates/biomcp-adapters/src/jats/parts.rs::Part.separator | the separator BioMCP counts in a bounded part's size: a text window
 crates/biomcp-adapters/src/jats/parts.rs::Row | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/jats/parts.rs::Row.end | the byte offset where a fragment BioMCP cut for the part bound ends in its body row's BioData Markdown: a text window
 crates/biomcp-adapters/src/jats/parts.rs::Row.source_row | the index of the body row a part came from, which BioMCP uses to find text across part boundaries: a text window
+crates/biomcp-adapters/src/jats/parts.rs::Row.start | the byte offset where a fragment BioMCP cut for the part bound starts in its body row's BioData Markdown: a text window
 crates/biomcp-adapters/src/litsense/mod.rs::Search | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/litsense/mod.rs::Search.capped | whether LitSense returned its most sentences, so more may exist: paging
 crates/biomcp-adapters/src/litvar/mod.rs::Candidate | adapter-result | seeded: an adapter result or an exposed decode row
@@ -1042,7 +1044,7 @@ crates/biomcp-types/src/response/gene/pathways.rs::Capped | section-holder | see
 crates/biomcp-types/src/response/gene_discovery.rs::GeneHeader | section-holder | a search row: holds biodata::GeneSearchRow flattened, with BioMCP's match
 crates/biomcp-types/src/response/gene_discovery.rs::GeneIdentity | name-resolution | a trace of how BioMCP resolved a name
 crates/biomcp-types/src/response/gene_discovery.rs::GeneResolution | name-resolution | a trace of how BioMCP resolved a name
-crates/biomcp-types/src/response/gene_discovery.rs::Match | name-resolution | a trace of how BioMCP resolved a name
+crates/biomcp-types/src/response/gene_discovery.rs::Match | name-resolution | holds only biodata::GeneMatch flattened, to keep the published biomcp.gene-match/2 contract; it goes at that contract's next major version
 crates/biomcp-types/src/response/grant.rs::GrantPage | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/gtr_relations.rs::DiagnosticConditions | section-holder | declared by a local macro: a page or section of rows
 crates/biomcp-types/src/response/gtr_relations.rs::DiagnosticGenes | section-holder | declared by a local macro: a page or section of rows

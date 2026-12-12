@@ -320,7 +320,7 @@ fn select(
             &part
                 .rows
                 .iter()
-                .map(|r| r.text.as_str())
+                .map(|r| document.body.fragment(r))
                 .collect::<Vec<_>>()
                 .join(part.separator),
         )
@@ -431,7 +431,7 @@ fn matches(document: &pmc_oa::Document, matching: &[bool]) -> Vec<Hit> {
                         .get(r.source_row)
                         .is_some_and(|r| !r.context)
                 })
-                .map(|r| r.text.as_str())
+                .map(|r| document.body.fragment(r))
                 .collect();
             let markdown = if data.is_empty() {
                 context.as_str().to_owned()
@@ -448,7 +448,7 @@ fn matches(document: &pmc_oa::Document, matching: &[bool]) -> Vec<Hit> {
                 (
                     part.meta.number,
                     part.context.heading_path.clone(),
-                    r.text.clone(),
+                    document.body.fragment(r).to_owned(),
                 )
             }));
         }

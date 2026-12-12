@@ -5,10 +5,9 @@ use biodata::SupplementFile;
 /// Source-confirmed supplement with a confined bucket location.
 #[derive(Debug)]
 pub struct Supplement {
-    /// Public file metadata.
+    /// Public file metadata, with the provider URL from the archive's file list that is returned
+    /// for unsupported files and saves.
     pub file: SupplementFile,
-    /// Public provider URL returned for unsupported files.
-    pub url: Text,
     location: super::location::Location,
 }
 pub(super) fn select(
@@ -47,10 +46,13 @@ pub(super) fn select(
                     .map(|v| format!("?md5={v}"))
                     .unwrap_or_default()
             );
+            let url = Text::new(&public)
+                .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::PmcOa, None))?;
             out.push(Supplement {
-                file: item.clone(),
-                url: Text::new(&public)
-                    .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::PmcOa, None))?,
+                file: SupplementFile {
+                    url: Some(url.into()),
+                    ..item.clone()
+                },
                 location,
             });
         }

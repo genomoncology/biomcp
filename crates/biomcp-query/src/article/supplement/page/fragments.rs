@@ -12,7 +12,7 @@ pub(super) fn matches(row: &SheetRow, needles: &[String]) -> bool {
                 .iter()
                 .any(|cell| contains(cell.as_str(), needles))
         },
-        |fragment| !fragment.first_row && contains(&fragment.text, needles),
+        |fragment| !fragment.first_row && contains(fragment.text.as_str(), needles),
     )
 }
 pub(super) fn push(
@@ -51,7 +51,7 @@ pub(super) fn push(
                             first_row: is_first_row,
                             column: column as u32 + 1,
                             offset,
-                            text: chunk,
+                            text: chunk.into(),
                         }),
                     })?;
                 }

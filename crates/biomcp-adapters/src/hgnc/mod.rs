@@ -5,7 +5,7 @@ mod omim;
 mod raw;
 mod withdrawn;
 use crate::{Mapped, quotas};
-use biodata::{Gene, HgncId, MatchKind, Text};
+use biodata::{Gene, GeneMatch, HgncId, MatchKind, Text};
 pub use omim::{OMIM_SPEC, omim_genes};
 pub use withdrawn::to_withdrawn;
 
@@ -17,7 +17,7 @@ use biomcp_fetch::{
     SourceSpec,
 };
 use biomcp_types::Source;
-use biomcp_types::{GeneHeader, GeneInput, Match};
+use biomcp_types::{GeneHeader, GeneInput};
 use std::{marker::PhantomData, time::Duration};
 
 /// HGNC source declaration for published TSV bundles.
@@ -140,7 +140,7 @@ pub fn in_band(leg: &Leg<'_>, prefix: &str) -> Result<Mapped<Vec<GeneHeader>>, R
                 .location
                 .as_ref()
                 .and_then(|band| Text::new(band.as_str()).ok())
-                .map(|text| Match {
+                .map(|text| GeneMatch {
                     kind: MatchKind::Band,
                     text,
                 }),

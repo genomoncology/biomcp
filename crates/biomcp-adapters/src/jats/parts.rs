@@ -18,13 +18,17 @@ pub struct Part {
     /// Following part is a continuation of this source section or table.
     pub continuation: bool,
 }
-/// Bounded fragment of one original source paragraph or table row.
+/// Bounded fragment of one original source paragraph or table row. It holds only where the
+/// fragment lies; the text stays in the row's BioData Markdown (`Body::fragment` reads it), and
+/// concatenating a row's fragments in order gives the whole row.
 #[derive(Debug)]
 pub struct Row {
     /// Source row index in the document's original rows.
     pub source_row: usize,
-    /// Whole fragment text; concatenating fragments preserves the original row.
-    pub text: String,
+    /// Byte offset where the fragment starts in the source row's Markdown.
+    pub start: usize,
+    /// Byte offset just past the fragment's end in the source row's Markdown.
+    pub end: usize,
 }
 pub(super) fn append(
     out: &mut Vec<Part>,
@@ -72,6 +76,7 @@ pub(super) fn append(
         let source_row = originals.values.len();
         let pieces = split(row.markdown.as_str(), budget);
         originals.values.push(row.clone());
+        let mut start = 0;
         for piece in pieces {
             let size = escaped_bytes(&piece);
             if !group.is_empty() && bytes + size + escaped_bytes(source.separator()) > budget {
@@ -82,10 +87,13 @@ pub(super) fn append(
                 bytes += escaped_bytes(source.separator());
             }
             bytes += size;
+            let end = start + piece.len();
             group.push(Row {
                 source_row,
-                text: piece,
+                start,
+                end,
             });
+            start = end;
         }
     }
     if !group.is_empty() {

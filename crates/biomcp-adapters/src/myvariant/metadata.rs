@@ -45,7 +45,9 @@ pub(super) fn components(
             aggregator_built: built.clone(),
             uploaded,
             uploads,
-            note: problems.source_field(&format!("{prefix}.note"), component.note),
+            note: problems
+                .source_field(&format!("{prefix}.note"), component.note)
+                .map(biodata::VariantComponentNote::from),
         });
     }
     Ok(Mapped {

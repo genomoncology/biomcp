@@ -160,6 +160,7 @@ Three new tickets cover the other 17, plus R. Each is core plus BioData, uses th
     - All of these only add.
   - **Alternative for `jats::parts::Row`:** make it non-`pub` if no other crate reads it; it then becomes an exempt wire row.
   - **Order:** after 1493, which owns `pmc_oa/supplement.rs` and the supplement page and fragment code.
+  - **Left by 1499:** `gene_discovery::Match` stays as a wrapper holding only `biodata::GeneMatch` under `serde(flatten)`, to keep the published `biomcp.gene-match/2` contract; remove it at that contract's next major version.
 - **R (core). Names never excuse text.** This is the ratchet change in section 5. It lands last, after D1 to D3 and after 1494, because 1494 rewrites the same file. Size S: one code change plus about 55 `wrappers.txt` lines with reasons.
 
 **BioData additions are needed by D1, D2 and D3.** No addition is needed for the 1490 and 1492 confirmations, nor for 1491 if it takes `SourceRecord.url` as a plain field beside the identifier. As in the closing record, the three BioData halves can ship as one BioData batch, so core re-pins once.

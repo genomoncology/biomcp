@@ -60,7 +60,7 @@ impl State {
                     }
                     previous = Some(row.source_row);
                 }
-                text.push_str(&row.text);
+                text.push_str(doc.body.fragment(row));
             }
         }
         text.push('\n');

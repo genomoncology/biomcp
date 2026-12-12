@@ -170,16 +170,21 @@ fn content(
     };
     let mut content = empty(document.license, selection.forms.clone());
     if query.save().is_some() {
-        content.url = Some(file.url.clone());
+        content.url = file.file.url.clone();
         if save.allow {
+            let url = file
+                .file
+                .url
+                .as_ref()
+                .ok_or_else(|| failure(Reason::BadReply))?;
             save.file = Some(super::save::File {
                 bytes: pmc_oa::download_bytes(leg, file)?,
-                url: file.url.clone(),
+                url: url.text().clone(),
                 parts: None,
             });
         }
     } else if !biomcp_types::supplement_readable(file.file.kind) {
-        content.url = Some(file.url.clone());
+        content.url = file.file.url.clone();
         content.reason = Some(Reason::Unsupported);
     } else {
         let downloaded = pmc_oa::download(leg, file)?;

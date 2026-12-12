@@ -3,10 +3,10 @@
 //! alias, or say the lookup failed, in the same words everywhere. A name HGNC does not list at
 //! all, such as HER1, is tried first in one other spelling (cMYC as MYC, MST-1 as MST1), then
 //! against UniProt's human gene-name synonyms (PM, 2026-12-08).
-use biodata::{Gene, GeneSymbol, MatchKind};
+use biodata::{Gene, GeneMatch, GeneSymbol, MatchKind};
 use biomcp_adapters::{hgnc, uniprot};
 use biomcp_fetch::{Deadline, Find, KeyKind, Leg, RequestError};
-use biomcp_types::{Match, Source, SourceOutcome};
+use biomcp_types::{Source, SourceOutcome};
 
 use crate::{Ctx, Outcome, status};
 
@@ -275,8 +275,8 @@ pub(crate) fn gene_name<'a>(
 fn also(
     leg: &Leg<'_>,
     text: &str,
-    named: &mut Result<Vec<(Gene, Match)>, RequestError>,
-) -> Option<Vec<(Gene, Match)>> {
+    named: &mut Result<Vec<(Gene, GeneMatch)>, RequestError>,
+) -> Option<Vec<(Gene, GeneMatch)>> {
     let gene = match named.as_deref() {
         Ok([(gene, matched)])
             if matched.kind == MatchKind::Symbol
@@ -300,7 +300,7 @@ fn also(
 fn respell(
     leg: &Leg<'_>,
     text: &str,
-    named: &mut Result<Vec<(Gene, Match)>, RequestError>,
+    named: &mut Result<Vec<(Gene, GeneMatch)>, RequestError>,
 ) -> Option<String> {
     if !matches!(named, Ok(genes) if genes.is_empty()) {
         return None;
@@ -320,9 +320,9 @@ fn respell(
 }
 
 /// A name's other spelling and the genes HGNC names for it.
-pub(crate) type Respelled = (String, Vec<(Gene, Match)>);
+pub(crate) type Respelled = (String, Vec<(Gene, GeneMatch)>);
 
-fn one_or_several(genes: &[(Gene, Match)]) -> GeneName {
+fn one_or_several(genes: &[(Gene, GeneMatch)]) -> GeneName {
     match genes {
         [(gene, _)] => GeneName::One(Box::new(gene.clone())),
         _ => GeneName::Several(genes.iter().map(|(gene, _)| gene.symbol.clone()).collect()),
@@ -357,7 +357,7 @@ pub(crate) fn respelled(hgnc_leg: &Leg<'_>, text: &str) -> Result<Option<Respell
 }
 
 /// Say which spelling of a name HGNC matched, and for which gene or genes.
-pub(crate) fn respelled_note(text: &str, form: &str, genes: &[(Gene, Match)]) -> String {
+pub(crate) fn respelled_note(text: &str, form: &str, genes: &[(Gene, GeneMatch)]) -> String {
     let symbols: Vec<&str> = genes.iter().map(|(gene, _)| gene.symbol.as_str()).collect();
     match symbols.as_slice() {
         [symbol] => format!(
@@ -379,12 +379,12 @@ pub(crate) fn uniprot_synonyms(
     hgnc_leg: &Leg<'_>,
     uniprot_leg: &Leg<'_>,
     text: &str,
-) -> Result<Vec<(Gene, Match)>, RequestError> {
+) -> Result<Vec<(Gene, GeneMatch)>, RequestError> {
     let Ok(symbol) = text.parse::<GeneSymbol>() else {
         return Ok(Vec::new());
     };
     let entries = uniprot::gene_name_entries(uniprot_leg, &symbol)?;
-    let mut genes: Vec<(Gene, Match)> = Vec::new();
+    let mut genes: Vec<(Gene, GeneMatch)> = Vec::new();
     for entry in entries.value {
         let names = &entry.gene_names;
         if !names
@@ -405,7 +405,7 @@ pub(crate) fn uniprot_synonyms(
                 // what HGNC matched, the symbol UniProt gave; the notice says where it came from.
                 genes.push((
                     gene,
-                    Match {
+                    GeneMatch {
                         kind: MatchKind::Symbol,
                         text: primary.clone(),
                     },
@@ -417,7 +417,7 @@ pub(crate) fn uniprot_synonyms(
 }
 
 /// Say that a name came from UniProt's gene-name synonyms, not from HGNC.
-pub(crate) fn synonym_note(text: &str, genes: &[(Gene, Match)]) -> String {
+pub(crate) fn synonym_note(text: &str, genes: &[(Gene, GeneMatch)]) -> String {
     let symbols: Vec<&str> = genes.iter().map(|(gene, _)| gene.symbol.as_str()).collect();
     match symbols.as_slice() {
         [symbol] => format!(
@@ -433,7 +433,7 @@ pub(crate) fn synonym_note(text: &str, genes: &[(Gene, Match)]) -> String {
     }
 }
 
-fn several_note(text: &str, genes: &[(Gene, Match)]) -> String {
+fn several_note(text: &str, genes: &[(Gene, GeneMatch)]) -> String {
     let symbols: Vec<&str> = genes.iter().map(|(gene, _)| gene.symbol.as_str()).collect();
     format!(
         "{text} names {} HGNC genes: {}; ask again with one of them.",

@@ -558,7 +558,7 @@
         "match": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_Match"
+              "$ref": "#/$defs/Reply_GeneMatch"
             },
             {
               "type": "null"
@@ -637,6 +637,24 @@
       "description": "HGNC location text with a parsed interpretation when its syntax is known.",
       "type": "string"
     },
+    "Reply_GeneMatch": {
+      "description": "How a gene input matched a source's gene record, and the source's text that matched.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Reply_MatchKind",
+          "description": "Which of the record's values held the matching text, such as a previous symbol or an\nalias."
+        },
+        "text": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "The record's value that matched the input, such as a symbol, alias or band, as the\nsource writes it."
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "type": "object"
+    },
     "Reply_GeneResolution": {
       "description": "Resolution outcomes preserve ambiguity and withdrawn identity.",
       "oneOf": [
@@ -648,7 +666,7 @@
               "description": "The whole gene entity."
             },
             "match": {
-              "$ref": "#/$defs/Reply_Match",
+              "$ref": "#/$defs/Reply_GeneMatch",
               "description": "How the source matched the input."
             },
             "resolution": {
@@ -671,7 +689,7 @@
               "description": "Resolved HGNC identity."
             },
             "match": {
-              "$ref": "#/$defs/Reply_Match",
+              "$ref": "#/$defs/Reply_GeneMatch",
               "description": "How the source matched the input."
             },
             "resolution": {
@@ -1028,24 +1046,6 @@
       "minLength": 1,
       "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
-    },
-    "Reply_Match": {
-      "description": "A source-stated match, preserving the text that matched.",
-      "properties": {
-        "kind": {
-          "$ref": "#/$defs/Reply_MatchKind",
-          "description": "The match category."
-        },
-        "text": {
-          "$ref": "#/$defs/Reply_Text",
-          "description": "The source text that matched the input."
-        }
-      },
-      "required": [
-        "kind",
-        "text"
-      ],
-      "type": "object"
     },
     "Reply_MatchKind": {
       "description": "How a source matched a gene input.",

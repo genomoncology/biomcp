@@ -7877,7 +7877,7 @@
         "note": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_Text"
+              "$ref": "#/$defs/Reply_VariantComponentNote"
             },
             {
               "type": "null"
@@ -7924,6 +7924,13 @@
         "name"
       ],
       "type": "object"
+    },
+    "Reply_VariantComponentNote": {
+      "description": "A caveat an aggregator such as MyVariant states about one component's snapshot, as it words it apart from surrounding whitespace.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
     },
     "Reply_VariantConservation": {
       "description": "Source conservation measurements; no local pathogenicity inference.",
