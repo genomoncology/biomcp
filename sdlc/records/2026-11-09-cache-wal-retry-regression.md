@@ -27,3 +27,11 @@ Job j36247 at `739aba0a3bf24a1c7611a81181bd2362a5b7d3fd` ran the two real-lock r
 Ending job j36266 at product and campaign-runner revision `fed364235eecf00c8b314928a1ab8e7c234f0fbb` passed formatting, fetch Clippy, both WAL regressions and 47 ratchets. This revision refreshes the same deadline between the journal-mode query and update, and tests refusal after that deadline expires. The existing artifact producer built a native macOS ARM64 development-profile wheel, installed it outside the checkout, and the unchanged installed first-open helper ran 50 rounds of eight processes: 400 successful opens, every round starting with an empty cache, zero SQLite errors and every post-exit database in WAL mode. This is targeted development-artifact evidence, not final release or Linux artifact qualification.
 
 The installed binary SHA-256 is `d528c334a4104b4f252607dd840f9859143df907f29e19b37be81c10560b9e81`. Artifact and producer record remain on M5 under `{workspace}/data/{repo}/0777/fed364235/`. The 2001-file campaign and producer record are also retained on Yellow under `{workspace}/data/{repo}-evidence/0777/fed364235/`. Source and receiver campaign manifests match SHA-256 `c67b8727008ef583beb7721e8b0d4d2684cb34b9804d48054ce268dab268c3b9` (sorted relative paths and per-file SHA-256).
+
+## Changed by 1503: a spent open wait still tries once
+
+Ticket: `1503-cases-on-a-slower-host-never-fail-with-a-cache-busy-error-a-short-wait-would-avo.md`.
+
+This record's correction kept one shared five-second deadline for the whole open and tested that an expired budget must not begin a journal-mode update. On a slow disk that deadline is spent by the open's own setup writes with no other holder. Job 567 on the overflow host recorded 17 `{"operation":"open.wal","retries":0,"elapsed_ms":0}` failures and no SQLite busy code: the WAL step refused before trying, so `busy` was reported with no lock held.
+
+The five seconds now bound waiting only. After they are spent, each open step runs once with no lock wait; `busy` still comes back at once while a writer or the setup lock is held. The assertion is reversed accordingly: with the writer held the update returns `busy`, and with no holder it succeeds. The retry around the journal-mode update, the setup lock and the single-attempt ownership and initialize steps are unchanged.

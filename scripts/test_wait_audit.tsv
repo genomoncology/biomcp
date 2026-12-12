@@ -72,7 +72,7 @@ crates/biomcp/tests/runner/source_age/name_recovery.rs	1	"command_timeout_second
 crates/biomcp/tests/runner/typed_replay.rs	1	sleep ( std :: time :: Duration :: from_millis ( 1100 ) )	fixture: gives the clock comparison a distinct coarse timestamp
 crates/biomcp/tests/runner/wikipathways/census.rs	1	fit_deadline : FIT_DEADLINE	fixture: supplies the existing product default for transcript fitting, outside this test route
 crates/biomcp-fetch/src/cache/contention.rs	1	start ( Duration :: from_millis ( 20 ) , None )	product fetch/cache-contention: held discretionary SQL must return busy only after its bound
-crates/biomcp-fetch/src/cache/contention.rs	1	start ( Duration :: ZERO , None )	product fetch/cache-contention: an already expired deadline must refuse held SQL
+crates/biomcp-fetch/src/cache/contention.rs	4	start ( Duration :: ZERO , None )	product fetch/cache-contention: an already expired deadline must refuse held SQL, and an open whose wait is already spent must finish uncontended yet refuse a held writer or setup lock
 crates/biomcp-fetch/src/cache/contention.rs	1	start ( Duration :: from_millis ( 5 ) , Some ( & clock ) )	product fetch/cache-contention: checks that a real SQLite writer leaves virtual admission time unchanged
 crates/biomcp-fetch/src/cache/contention.rs	1	start ( Duration :: ZERO , Some ( & clock ) )	product fetch/cache-contention: fixed zero virtual budget refuses an expired admission
 crates/biomcp-fetch/src/cache/contention.rs	1	busy_timeout ( Duration :: ZERO )	product fetch/cache-contention: competing writer must see immediate busy while the publisher owns a write transaction

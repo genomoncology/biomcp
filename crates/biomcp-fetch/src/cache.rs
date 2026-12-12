@@ -93,10 +93,6 @@ impl Cache {
         }
         Ok(connection)
     }
-    #[expect(
-        clippy::disallowed_types,
-        reason = "Serialize only SQL on the connection shared by transport legs"
-    )]
     pub(crate) fn open_with_owners(
         path: &Path,
         owners: &[SchemaOwner],
@@ -115,10 +111,21 @@ impl Cache {
                 Err(_) => return Err(CacheError::Filesystem),
             }
         }
+        Self::open_within(path, owners, Deadline::start(OPEN_WAIT, None))
+    }
+
+    // One deadline bounds the waits for the setup lock and every step. Setup is
+    // serialized across processes, so waiting openers never hold up the one doing setup.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "Serialize only SQL on the connection shared by transport legs"
+    )]
+    fn open_within(
+        path: &Path,
+        owners: &[SchemaOwner],
+        deadline: Deadline<'_>,
+    ) -> Result<Self, CacheError> {
         let mut connection = Connection::open(path).map_err(|error| db_error(error))?;
-        // One deadline covers the lock and every step. Setup is serialized across
-        // processes, so waiting openers never hold up the one doing setup.
-        let deadline = Deadline::start(OPEN_WAIT, None);
         let _setup = setup_lock(path, deadline)?;
         step("initialize", &mut connection, deadline, |connection| {
             Self::initialize(connection, owners)
@@ -409,7 +416,7 @@ fn step(
     operation: impl FnOnce(&mut Connection) -> Result<(), CacheError>,
 ) -> Result<(), CacheError> {
     let started = std::time::Instant::now();
-    sql_deadline(connection, deadline)?;
+    open_wait(connection, deadline)?;
     let result = operation(connection);
     if result == Err(CacheError::Busy) {
         crate::observe::record_open_failure(name, 0, started);
@@ -427,7 +434,7 @@ fn retry_wal(
     let started = std::time::Instant::now();
     let mut attempts = 0_u32;
     loop {
-        let result = sql_deadline(connection, deadline).and_then(|()| {
+        let result = open_wait(connection, deadline).and_then(|()| {
             attempts = attempts.saturating_add(1);
             operation()
         });
@@ -449,12 +456,21 @@ fn enable_wal(connection: &Connection, deadline: Deadline<'_>) -> Result<(), Cac
         .pragma_query_value(None, "journal_mode", |row| row.get(0))
         .map_err(|error| db_error(error))?;
     if !journal.eq_ignore_ascii_case("wal") {
-        sql_deadline(connection, deadline)?;
+        open_wait(connection, deadline)?;
         connection
             .pragma_update(None, "journal_mode", "WAL")
             .map_err(|error| db_error(error))?;
     }
     Ok(())
+}
+
+// An open step waits for another holder only within the open deadline. Once the
+// deadline is spent, often by the open's own disk writes on a slow machine, a step
+// still tries once without waiting, so Busy means a lock really outlasted the wait.
+fn open_wait(connection: &Connection, deadline: Deadline<'_>) -> Result<(), CacheError> {
+    connection
+        .busy_timeout(deadline.remaining())
+        .map_err(|error| db_error(error))
 }
 
 // Required writers reserve admission before reading a snapshot they will mutate.

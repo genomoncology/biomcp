@@ -336,10 +336,60 @@ fn wal_retry_never_restarts_the_open_deadline() {
         deadline.expired(),
         "WAL returned Busy before its shared budget expired"
     );
-    holder.execute_batch("ROLLBACK").unwrap();
     assert_eq!(
         super::enable_wal(&connection, deadline),
         Err(CacheError::Busy),
-        "an expired read budget must not begin a journal-mode update"
+        "a spent wait must not wait again for a held lock"
     );
+    holder.execute_batch("ROLLBACK").unwrap();
+    assert_eq!(
+        super::enable_wal(&connection, deadline),
+        Ok(()),
+        "a spent wait still tries once when no lock is held"
+    );
+}
+
+// On a slow disk the open's own setup writes can spend its whole wait with no
+// other holder. The open must then finish, not report a busy lock (1503).
+#[test]
+fn open_whose_wait_was_spent_by_its_own_setup_still_finishes() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let cache = Cache::open_within(&path, &[], Deadline::start(Duration::ZERO, None))
+        .expect("an uncontended open must not read as busy");
+    let journal: String = cache
+        .0
+        .lock()
+        .unwrap()
+        .pragma_query_value(None, "journal_mode", |row| row.get(0))
+        .unwrap();
+    assert_eq!(journal, "wal");
+}
+
+#[test]
+fn open_whose_wait_was_spent_still_refuses_a_held_lock() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let holder = Connection::open(&path).unwrap();
+    holder
+        .execute_batch("CREATE TABLE held(value); BEGIN IMMEDIATE")
+        .unwrap();
+    let started = std::time::Instant::now();
+    assert!(matches!(
+        Cache::open_within(&path, &[], Deadline::start(Duration::ZERO, None)),
+        Err(CacheError::Busy)
+    ));
+    assert!(
+        started.elapsed() < machine_wait(Duration::from_secs(2)),
+        "a spent wait must not wait for the holder"
+    );
+    holder.execute_batch("ROLLBACK").unwrap();
+    let setup = std::fs::File::create(path.with_extension("open-lock")).unwrap();
+    setup.lock().unwrap();
+    assert!(matches!(
+        Cache::open_within(&path, &[], Deadline::start(Duration::ZERO, None)),
+        Err(CacheError::Busy)
+    ));
+    drop(setup);
+    assert!(Cache::open_with_owners(&path, &[]).is_ok());
 }

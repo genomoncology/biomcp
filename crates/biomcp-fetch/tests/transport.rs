@@ -75,7 +75,19 @@ impl Stub {
                 if request.is_empty() {
                     break;
                 }
-                sent.send(String::from_utf8(request).unwrap()).unwrap();
+                let request = String::from_utf8(request).unwrap();
+                // Read the whole body before replying. Closing with request bytes unread
+                // resets the connection, which can discard the reply before the client reads it.
+                let length = request
+                    .lines()
+                    .find_map(|line| {
+                        let (name, value) = line.split_once(':')?;
+                        name.eq_ignore_ascii_case("content-length")
+                            .then(|| value.trim().parse::<usize>().unwrap())
+                    })
+                    .unwrap_or(0);
+                stream.read_exact(&mut vec![0; length]).unwrap();
+                sent.send(request).unwrap();
                 if blocked.as_deref() == Some("body") {
                     let (head, body) = reply.split_once("\r\n\r\n").unwrap();
                     let _ = write!(stream, "{head}\r\n\r\n");
