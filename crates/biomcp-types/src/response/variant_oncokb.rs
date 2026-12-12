@@ -55,7 +55,7 @@ pub enum OncokbVariantRecord {
         /// Complete number of characters in this provider field.
         total: u32,
         /// This exact text fragment, without trimming or rewriting.
-        text: Box<str>,
+        text: biodata::OncokbText,
     },
     /// A source label without a representable source protein subject.
     UnmappedLabel {

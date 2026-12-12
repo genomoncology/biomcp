@@ -31,7 +31,7 @@ pub(super) fn check(spec: &SourceSpec, recording: &str, expected: &str) -> Check
         .ok_or("PDF sidecar missing")?;
     let bytes = fs::read(path.with_file_name(sidecar))?;
     let read = read_document(&bytes)?;
-    if read.text.trim().is_empty() {
+    if read.text.as_str().trim().is_empty() {
         return Err("recorded FDA PDF has no text".into());
     }
     let baseline = format!("{read:?}");

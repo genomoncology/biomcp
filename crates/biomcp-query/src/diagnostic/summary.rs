@@ -54,7 +54,7 @@ pub(super) fn get(cx: &Ctx<'_>, q: &DiagnosticGet) -> Outcome {
     match result {
         Ok((document, Some((find, text)))) => {
             status::pdf_item(&mut out, q.source().source(), &document);
-            let body = found(cx, q, document, find.as_str(), &text, &mut out);
+            let body = found(cx, q, document, find.as_str(), text.as_str(), &mut out);
             out.body = body;
         }
         Ok((document, None)) => {
@@ -127,7 +127,7 @@ fn found(
         &all,
         q.section_offset(),
         crate::pdf_find::FIND_BYTES,
-        |hit| Some(fda_pma::escaped_bytes(&hit.text) + 32),
+        |hit| Some(fda_pma::escaped_bytes(hit.text.as_str()) + 32),
     );
     let (hits, info) = match page {
         Some(page) => {

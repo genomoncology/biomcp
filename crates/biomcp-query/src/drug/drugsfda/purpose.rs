@@ -125,7 +125,7 @@ fn read(
     if let Some(message) = unread(pdf.state) {
         return Ok(unavailable(message, Some(document), None));
     }
-    let evidence = pdf.text.as_deref().and_then(|text| purpose(text, row));
+    let evidence = pdf.text.as_ref().and_then(|t| purpose(t.as_str(), row));
     Ok(if let Some(text) = evidence {
         match biodata::Text::from_source(&text) {
             Ok(text) => {

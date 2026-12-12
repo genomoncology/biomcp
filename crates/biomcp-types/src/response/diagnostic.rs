@@ -140,8 +140,8 @@ pub struct DiagnosticRegulatoryFragment {
     pub total: u32,
     /// Complete unmodified text fragment; omitted when the source statement is absent.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[cfg_attr(feature = "schema", schemars(with = "String"))]
-    pub text: Option<Box<str>>,
+    #[cfg_attr(feature = "schema", schemars(with = "biodata::PmaApprovalOrderText"))]
+    pub text: Option<biodata::PmaApprovalOrderText>,
 }
 biodata::wire_enum! {
     /// Regulatory text available in this source tier.

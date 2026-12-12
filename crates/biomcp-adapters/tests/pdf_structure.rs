@@ -258,7 +258,7 @@ fn maps_past_the_budget_are_removed_without_being_expanded() {
     }
     let read = read(&raw_pdf(&bodies, as_written)).expect("readable PDF");
     assert_eq!(read.state, PdfTextState::Text);
-    assert!(read.text.contains(SENTENCE));
+    assert!(read.text.as_str().contains(SENTENCE));
 }
 
 #[test]

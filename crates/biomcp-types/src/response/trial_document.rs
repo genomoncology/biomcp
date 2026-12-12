@@ -35,7 +35,7 @@ pub struct TrialDocumentHit {
     /// One-based PDF page, including the cover.
     pub page: u32,
     /// Verbatim embedded text around the match.
-    pub text: Box<str>,
+    pub text: biodata::DocumentText,
 }
 /// Read the embedded text of the selected trial PDF.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

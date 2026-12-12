@@ -91,7 +91,7 @@ impl Search<'_, '_> {
             .as_ref()
             .map(|url| pdf::label(self.leg, &source::DOCUMENTS, url));
         let opened = match result {
-            Some(Ok((text, body))) => self.searched(text.state, &body),
+            Some(Ok((text, body))) => self.searched(text.state, body.as_str()),
             Some(Err(RequestError::Source(error)))
                 if error.reason == biomcp_types::Reason::LocalQuota =>
             {

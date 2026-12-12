@@ -33,7 +33,7 @@ pub struct Embedded {
     /// Whether text was read, absent, or over a bound.
     pub state: PdfTextState,
     /// The whole embedded text, pages in order.
-    pub text: String,
+    pub text: biodata::DocumentText,
     /// UTF-8 byte offset of each physical page, including pages without text.
     pub page_starts: Vec<usize>,
     /// Why a partial read may miss text.
@@ -61,7 +61,7 @@ pub(super) fn extract(
     let mut result = Embedded {
         pages: None,
         state: PdfTextState::NoText,
-        text: String::new(),
+        text: String::new().into(),
         page_starts: Vec::new(),
         missing: None,
         private_symbol: false,
@@ -188,7 +188,7 @@ fn settle(
         } else {
             PdfTextState::Text
         };
-        result.text = text;
+        result.text = text.into();
         result.page_starts = page_starts;
     }
     result

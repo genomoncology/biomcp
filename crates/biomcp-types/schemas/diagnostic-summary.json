@@ -210,6 +210,10 @@
       ],
       "type": "object"
     },
+    "Reply_DocumentText": {
+      "description": "Text read from a published document such as a PDF, verbatim and in document order: the whole text or a passage of it.",
+      "type": "string"
+    },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
       "properties": {
@@ -325,11 +329,15 @@
           "description": "Extraction outcome; no-text includes scanned PDFs and does not imply OCR."
         },
         "text": {
-          "description": "Verbatim extracted text in document order; omitted when unavailable or when a find returns passages.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_DocumentText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Verbatim extracted text in document order; omitted when unavailable or when a find returns passages."
         },
         "total": {
           "description": "Number of fragments in the readable document.",
@@ -361,8 +369,8 @@
           "type": "integer"
         },
         "text": {
-          "description": "Verbatim extracted text from shortly before the match through at most 3,072 escaped bytes.",
-          "type": "string"
+          "$ref": "#/$defs/Reply_DocumentText",
+          "description": "Verbatim extracted text from shortly before the match through at most 3,072 escaped bytes."
         }
       },
       "required": [

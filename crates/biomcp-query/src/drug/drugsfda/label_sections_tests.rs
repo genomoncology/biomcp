@@ -209,7 +209,7 @@ fn a_real_label_reads_into_bounded_sections() -> Result<(), String> {
     let read = biomcp_adapters::pdf::embedded(XELJANZ_2012, 400, &|| false)
         .map_err(|reason| format!("{reason:?}"))?;
     assert_eq!(read.state, biomcp_types::PdfTextState::Text);
-    let text = |each| section(&read.text, each);
+    let text = |each| section(read.text.as_str(), each);
     assert!(text(S::BoxedWarning).starts_with("WARNING: SERIOUS INFECTIONS AND MALIGNANCY"));
     assert!(text(S::IndicationsAndUsage).starts_with("1 INDICATIONS AND USAGE"));
     let adverse = text(S::AdverseReactions);

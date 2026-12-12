@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.diagnostic-regulatory/4
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-12
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get diagnostic`](/reference/commands/get-diagnostic/) replies with `schema` set to `biomcp.diagnostic-regulatory/4`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -32,10 +32,10 @@ Exact selected submission regulatory text fragments.
 
 ### Other types in this reply
 
-3 more types appear only in this reply: [Reply_DeviceSubmissionMetadata](#reply_devicesubmissionmetadata), [Reply_DiagnosticRegulatoryField](#reply_diagnosticregulatoryfield), [Reply_DiagnosticRegulatoryFragment](#reply_diagnosticregulatoryfragment). Open the list below to read their fields.
+4 more types appear only in this reply: [Reply_DeviceSubmissionMetadata](#reply_devicesubmissionmetadata), [Reply_DiagnosticRegulatoryField](#reply_diagnosticregulatoryfield), [Reply_DiagnosticRegulatoryFragment](#reply_diagnosticregulatoryfragment), [Reply_PmaApprovalOrderText](#reply_pmaapprovalordertext). Open the list below to read their fields.
 
 <details>
-<summary>Fields of the 3 other types</summary>
+<summary>Fields of the 4 other types</summary>
 
 ### Reply_DeviceSubmissionMetadata
 
@@ -67,8 +67,14 @@ One bounded regulatory fragment from the exact selected native submission.
 | `metadata` | [Reply_DeviceSubmissionMetadata](#reply_devicesubmissionmetadata) | Native metadata for this exact record, without a duplicated whole statement. |
 | `offset` | integer (uint32) | Fragment offset, independent of characters and supplement rows. |
 | `submission` | [Reply_DiagnosticPmaHeader](/reference/schemas/types/#reply_diagnosticpmaheader) | Exact selected native record and its dated regulatory metadata. |
-| `text` | string | Complete unmodified text fragment; omitted when the source statement is absent. Optional. |
+| `text` | [Reply_PmaApprovalOrderText](#reply_pmaapprovalordertext) | Complete unmodified text fragment; omitted when the source statement is absent. Optional. |
 | `total` | integer (uint32) | Total mechanical fragments. |
+
+### Reply_PmaApprovalOrderText
+
+All or part of the approval order statement in an FDA premarket approval record, unmodified.
+
+Type: string.
 
 </details>
 

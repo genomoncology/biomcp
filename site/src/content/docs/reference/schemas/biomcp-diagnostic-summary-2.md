@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.diagnostic-summary/2
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-12
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get diagnostic`](/reference/commands/get-diagnostic/) replies with `schema` set to `biomcp.diagnostic-summary/2`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -43,7 +43,7 @@ One verbatim passage that contains the found text.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `fragment` | integer (uint32) | Zero-based text fragment holding the passage start; read it with the fragment offset. |
-| `text` | string | Verbatim extracted text from shortly before the match through at most 3,072 escaped bytes. |
+| `text` | [Reply_DocumentText](/reference/schemas/types/#reply_documenttext) | Verbatim extracted text from shortly before the match through at most 3,072 escaped bytes. |
 
 </details>
 

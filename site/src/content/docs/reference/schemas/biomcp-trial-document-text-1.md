@@ -68,7 +68,7 @@ One passage on a physical page of the posted PDF.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `page` | integer (uint32) | One-based PDF page, including the cover. |
-| `text` | string | Verbatim embedded text around the match. |
+| `text` | [Reply_DocumentText](/reference/schemas/types/#reply_documenttext) | Verbatim embedded text around the match. |
 
 ### Reply_TrialDocumentText
 

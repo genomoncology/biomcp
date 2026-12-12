@@ -201,12 +201,13 @@ fn fda_label_symbols_match_the_printed_tables() {
     ] {
         let read = embedded(page, 1, &|| false).expect("read FDA label page");
         assert!(
-            read.text.contains(phrase),
+            read.text.as_str().contains(phrase),
             "expected the printed {phrase:?}"
         );
         assert!(
             !read
                 .text
+                .as_str()
                 .chars()
                 .any(|c| ('\u{e000}'..='\u{f8ff}').contains(&c)),
             "all private codes on this page are known Symbol glyphs"

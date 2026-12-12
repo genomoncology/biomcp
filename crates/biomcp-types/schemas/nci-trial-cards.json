@@ -271,8 +271,8 @@
           "type": "integer"
         },
         "text": {
-          "description": "Original source fragment, including whitespace.",
-          "type": "string"
+          "$ref": "#/$defs/Reply_NciTrialText",
+          "description": "Original source fragment, including whitespace."
         },
         "total_characters": {
           "description": "Complete source length in Unicode scalar values.",
@@ -583,6 +583,10 @@
         }
       },
       "type": "object"
+    },
+    "Reply_NciTrialText": {
+      "description": "All or part of a text field NCI's trial registry publishes for a trial, such as its summary, whitespace included.",
+      "type": "string"
     },
     "Reply_NcitId": {
       "description": "A native NCI Thesaurus concept code.",

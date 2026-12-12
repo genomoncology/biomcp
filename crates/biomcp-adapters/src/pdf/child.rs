@@ -31,11 +31,11 @@ pub fn serve(input: &[u8]) -> Vec<u8> {
             }
             (Value::Object(header), read.text)
         }
-        Err(reason) => (json!({ "error": reason }), String::new()),
+        Err(reason) => (json!({ "error": reason }), String::new().into()),
     };
     let mut out = header.to_string().into_bytes();
     out.push(b'\n');
-    out.extend(text.into_bytes());
+    out.extend_from_slice(text.as_str().as_bytes());
     out
 }
 
@@ -92,7 +92,7 @@ fn refused() -> Embedded {
     Embedded {
         pages: None,
         state: PdfTextState::Refused,
-        text: String::new(),
+        text: String::new().into(),
         page_starts: Vec::new(),
         missing: None,
         private_symbol: false,
@@ -147,7 +147,7 @@ fn decoded(answer: &[u8], selection: Pages) -> Result<Result<Embedded, Reason>, 
     Ok(Ok(Embedded {
         pages,
         state,
-        text,
+        text: text.into(),
         page_starts,
         missing,
         private_symbol: match header.get("private_symbol") {

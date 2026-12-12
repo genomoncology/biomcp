@@ -60,7 +60,7 @@ pub fn read(
     offset: u32,
 ) -> Result<PdfText, RequestError> {
     let (mut result, text) = whole(leg, spec, url)?;
-    part(&mut result, &text, offset);
+    part(&mut result, text.as_str(), offset);
     Ok(result)
 }
 /// Set the zero-based text fragment without changing extraction state or bounds.
@@ -89,7 +89,7 @@ pub fn whole(
     leg: &Leg<'_>,
     spec: &'static SourceSpec,
     url: &biodata::Text,
-) -> Result<(PdfText, String), RequestError> {
+) -> Result<(PdfText, biodata::DocumentText), RequestError> {
     bounded(leg, spec, url, MAX_PAGES)
 }
 /// Read a label PDF's whole embedded text, admitting up to [`LABEL_PAGES`] pages.
@@ -97,7 +97,7 @@ pub fn label(
     leg: &Leg<'_>,
     spec: &'static SourceSpec,
     url: &biodata::Text,
-) -> Result<(PdfText, String), RequestError> {
+) -> Result<(PdfText, biodata::DocumentText), RequestError> {
     bounded(leg, spec, url, LABEL_PAGES)
 }
 fn bounded(
@@ -105,7 +105,7 @@ fn bounded(
     spec: &'static SourceSpec,
     url: &biodata::Text,
     pages: usize,
-) -> Result<(PdfText, String), RequestError> {
+) -> Result<(PdfText, biodata::DocumentText), RequestError> {
     // FDA's historical document links use HTTP; retain the published spelling in the reply.
     let https = url
         .as_str()
@@ -117,7 +117,9 @@ fn bounded(
     .map(|result| {
         (
             result.status,
-            result.read.map_or_else(String::new, |read| read.text),
+            result
+                .read
+                .map_or_else(|| String::new().into(), |read| read.text),
         )
     })
 }
@@ -160,7 +162,7 @@ pub(crate) fn from_download(
     result.missing = read.missing;
     if result.state.readable() {
         result.private_symbol = read.private_symbol;
-        result.total = fragment_starts(&read.text).len() as u32;
+        result.total = fragment_starts(read.text.as_str()).len() as u32;
     }
     Ok(DownloadedText {
         read: result.state.readable().then_some(read),

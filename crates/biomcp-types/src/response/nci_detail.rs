@@ -62,7 +62,7 @@ pub struct NciTextPage {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub continuation: Option<crate::TrialGet>,
     /// Original source fragment, including whitespace.
-    pub text: Box<str>,
+    pub text: biodata::NciTrialText,
     /// Original Unicode scalar position.
     pub offset: u32,
     /// Complete source length in Unicode scalar values.

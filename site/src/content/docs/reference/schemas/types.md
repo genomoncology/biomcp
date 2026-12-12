@@ -1827,6 +1827,12 @@ A published statistic with requested and returned dimensions kept separately.
 | `returned_selectors` | list of [Reply_StatisticSelector](#reply_statisticselector) | Settings actually returned, never filled from request. Optional. |
 | `year` | integer or null | Calendar year associated with the annual result. Optional. |
 
+### Reply_DocumentText
+
+Text read from a published document such as a PDF, verbatim and in document order: the whole text or a passage of it.
+
+Type: string.
+
 ### Reply_Doi
 
 DOI preserving source spelling with ASCII-insensitive equality.
@@ -3133,7 +3139,7 @@ Exact source text fragment with an honest original character count.
 | --- | --- | --- |
 | `continuation` | [Reply_TrialGet](#reply_trialget) or null | Checked request for the next original characters, absent when complete. Optional. |
 | `offset` | integer (uint32) | Original Unicode scalar position. |
-| `text` | string | Original source fragment, including whitespace. |
+| `text` | [Reply_NciTrialText](#reply_ncitrialtext) | Original source fragment, including whitespace. |
 | `total_characters` | integer (uint32) | Complete source length in Unicode scalar values. |
 
 ### Reply_NcitId
@@ -3166,6 +3172,12 @@ NCI trial card without registry status or phase coercion.
 | `title` | string or null | Source brief title, absent when missing or rejected. Optional. |
 | `url` | string or null | Canonical publisher record URL, when available. Optional. |
 | `why_stopped` | string or null | The registry's own reason the study stopped early, absent when it gives none. NCI fills it only on get trial; its search rows leave it out. Optional. |
+
+### Reply_NciTrialText
+
+All or part of a text field NCI's trial registry publishes for a trial, such as its summary, whitespace included.
+
+Type: string.
 
 ### Reply_NctId
 
@@ -3212,6 +3224,12 @@ Oncogenicity code used by OncoKB.
 | `resistance` | OncoKB records an association with resistance to therapy. |
 | `unknown` | OncoKB has not assigned an oncogenic effect. |
 
+### Reply_OncokbText
+
+All or part of a narrative text field in an OncoKB reply, without trimming or rewriting.
+
+Type: string.
+
 ### Reply_OncokbVariantRecord
 
 One row of the annotation: a BioData statement, citation or implication, or a window of narrative text.
@@ -3220,7 +3238,7 @@ One of these forms:
 
 - `kind` is `"statement"`: A complete source statement with its original label. Fields: `statement` ([Reply_Statement](#reply_statement)).
 - `kind` is `"citation"`: Native non-PubMed citation, preserving source text and link. Fields: `field` (string), `link` ([Reply_Text](#reply_text) or null, optional), `text` (string or null, optional).
-- `kind` is `"text"`: Native narrative, split only at checked character boundaries. Fields: `field` (string), `offset` (integer (uint32)), `text` (string), `total` (integer (uint32)).
+- `kind` is `"text"`: Native narrative, split only at checked character boundaries. Fields: `field` (string), `offset` (integer (uint32)), `text` ([Reply_OncokbText](#reply_oncokbtext)), `total` (integer (uint32)).
 - `kind` is `"unmapped-label"`: A source label without a representable source protein subject. Fields: `citations` (list of [Reply_Pmid](#reply_pmid), optional), `classification` ([Reply_Term](#reply_term)), `field` (string), `statement_unmapped` (boolean, optional).
 - `kind` is `"implication"`: Native therapeutic, diagnostic or prognostic implication. Fields: `abstracts` (list of [Reply_TextCitation](#reply_textcitation), optional), `alterations` (list of [Reply_Text](#reply_text), optional), `approved_indications` (list of [Reply_Text](#reply_text), optional), `citations` (list of [Reply_Pmid](#reply_pmid), optional), `description` (string or null, optional), `drugs` (list of [Reply_DrugConcept](#reply_drugconcept), optional), `excluded_tumor_types` (list of [Reply_DiseaseConcept](#reply_diseaseconcept), optional), `fda_level` ([Reply_Term](#reply_term) or null, optional), `field` (string), `level` ([Reply_Term](#reply_term) or null, optional), `ordinal` (integer (uint32)), `statement` ([Reply_Statement](#reply_statement) or null, optional), `statement_unmapped` (boolean, optional), `tumor_type` ([Reply_DiseaseConcept](#reply_diseaseconcept) or null, optional).
 
@@ -3425,7 +3443,7 @@ One small contiguous source-text window, without summary or interpretation.
 | `offset` | integer (uint32) | Zero-based mechanical text-fragment offset. |
 | `pages` | integer or null | Native PDF pages when readable. Optional. |
 | `state` | [Reply_PdfTextState](#reply_pdftextstate) | Extraction outcome; no-text includes scanned PDFs and does not imply OCR. |
-| `text` | string or null | Verbatim extracted text in document order; omitted when unavailable or when a find returns passages. Optional. |
+| `text` | [Reply_DocumentText](#reply_documenttext) or null | Verbatim extracted text in document order; omitted when unavailable or when a find returns passages. Optional. |
 | `total` | integer (uint32) | Number of fragments in the readable document. |
 | `url` | [Reply_Text](#reply_text) | Original document URL. |
 

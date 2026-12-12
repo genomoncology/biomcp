@@ -118,12 +118,12 @@ fn agrees(read: &biomcp_adapters::pdf::Embedded, reference: &str, phrases: &[&st
         PdfTextState::Text,
         "the refused map is read again"
     );
-    let (precision, recall) = agreement(&read.text, reference);
+    let (precision, recall) = agreement(read.text.as_str(), reference);
     assert!(
         precision >= 0.99 && recall >= 0.99,
         "words agree with the reference reading: {precision:.3} of the read, {recall:.3} of the reference"
     );
-    let text = flat(&read.text);
+    let text = flat(read.text.as_str());
     for phrase in phrases {
         assert!(text.contains(phrase), "{phrase:?} is read: {text}");
     }
@@ -152,12 +152,12 @@ fn text_inside_form_objects_is_read() {
     let read = read(FORM_OBJECT_CARTON).expect("readable PDF");
     assert_eq!(read.state, PdfTextState::Text, "the carton text is read");
     assert!(
-        read.text.contains("Use cutting tool"),
+        read.text.as_str().contains("Use cutting tool"),
         "form text is present: {}",
         read.text
     );
     assert!(
-        read.text.contains("RINVOQ"),
+        read.text.as_str().contains("RINVOQ"),
         "form text is present: {}",
         read.text
     );
@@ -197,7 +197,11 @@ fn a_refused_map_with_many_sections_reads_and_one_over_the_bounds_does_not() {
         PdfTextState::Text,
         "ten thousand sections still read"
     );
-    assert!(flat(&first.text).contains(SENTENCE), "{}", first.text);
+    assert!(
+        flat(first.text.as_str()).contains(SENTENCE),
+        "{}",
+        first.text
+    );
     let huge = glyph_pdf(refused_map(1, "<00000000> <FFFFFFFF> <0041>")).expect("synthetic PDF");
     let read = read(&huge).expect("readable PDF");
     assert_eq!(
@@ -220,7 +224,10 @@ fn glyphs_without_a_character_map_are_garbled() {
         PdfTextState::Garbled,
         "nothing names the glyphs"
     );
-    assert!(read.text.is_empty(), "gibberish is never returned as text");
+    assert!(
+        read.text.as_str().is_empty(),
+        "gibberish is never returned as text"
+    );
 }
 
 #[test]
@@ -245,11 +252,11 @@ fn gibberish_beside_readable_text_is_cut_out_and_the_rest_is_partial() {
         "the gibberish stretch is missing"
     );
     assert!(
-        read.text.contains("59 There is a risk"),
+        read.text.as_str().contains("59 There is a risk"),
         "readable text is kept"
     );
     assert!(
-        !read.text.contains("7KHUH"),
+        !read.text.as_str().contains("7KHUH"),
         "gibberish is never returned: {}",
         read.text
     );
@@ -349,7 +356,7 @@ fn a_huge_map_is_never_read_however_the_encoding_is_named() {
         let bytes = bytes.expect("synthetic PDF");
         let read = read(&bytes).expect("readable PDF");
         assert!(
-            !read.text.contains("AB"),
+            !read.text.as_str().contains("AB"),
             "the 16,777,216-code map was not read: {:?}",
             read.text
         );
@@ -392,12 +399,12 @@ fn a_long_stream_is_read_in_pieces_and_an_oversized_operation_is_left_out() {
         "the oversized operation is missing"
     );
     assert!(
-        read.text.contains(SENTENCE),
+        read.text.as_str().contains(SENTENCE),
         "text after the long run is read: {}",
         read.text
     );
     assert!(
-        read.text.contains("after the image"),
+        read.text.as_str().contains("after the image"),
         "text after an inline image is read: {}",
         read.text
     );
@@ -426,7 +433,7 @@ fn a_form_that_cannot_be_read_is_skipped_and_the_page_keeps_its_text() {
         "text may be missing where the form was"
     );
     assert!(
-        read.text.contains("serious"),
+        read.text.as_str().contains("serious"),
         "the page's own text is kept: {}",
         read.text
     );
@@ -465,7 +472,7 @@ fn english_is_never_garbled_and_misdecoded_fonts_are() {
 fn raised_table_notes_stay_separate_from_week_numbers() -> Result<(), Reason> {
     let read = read(include_bytes!("fixtures/pdf/numbers-rinvoq.pdf"))?;
     assert_eq!(read.state, PdfTextState::Text, "FDA page is readable");
-    let text = flat(&read.text);
+    let text = flat(read.text.as_str());
     for phrase in ["Week 26 2", "Week 24 4", "0.78 (0.1)", "-0.85, -0.20"] {
         assert!(text.contains(phrase), "{phrase:?} in {text:?}");
     }
@@ -479,7 +486,7 @@ fn raised_table_notes_stay_separate_from_week_numbers() -> Result<(), Reason> {
 fn decimal_glyphs_drawn_in_two_passes_read_as_one_number() -> Result<(), Reason> {
     let read = read(include_bytes!("fixtures/pdf/numbers-lipitor.pdf"))?;
     assert_eq!(read.state, PdfTextState::Text, "FDA page is readable");
-    let text = flat(&read.text);
+    let text = flat(read.text.as_str());
     for phrase in ["p=0.0005", "p=0.01"] {
         assert!(text.contains(phrase), "{phrase:?} in {text:?}");
     }
@@ -491,7 +498,7 @@ fn decimal_glyphs_drawn_in_two_passes_read_as_one_number() -> Result<(), Reason>
 fn a_phone_number_wrapped_at_its_hyphen_reads_whole() -> Result<(), Reason> {
     let read = read(include_bytes!("fixtures/pdf/numbers-fda-letter.pdf"))?;
     assert_eq!(read.state, PdfTextState::Text, "FDA page is readable");
-    let text = flat(&read.text);
+    let text = flat(read.text.as_str());
     assert!(text.contains("(301) 796-5073."), "phone number in {text:?}");
     Ok(())
 }
@@ -504,7 +511,10 @@ fn powers_of_ten_keep_their_existing_text() -> Result<(), Reason> {
     )))?;
     assert_eq!(read.state, PdfTextState::Text, "FDA summary is readable");
     for passage in ["1x106 colony forming units", "1x106 CFU/mL"] {
-        assert!(read.text.contains(passage), "the summary keeps {passage:?}");
+        assert!(
+            read.text.as_str().contains(passage),
+            "the summary keeps {passage:?}"
+        );
     }
     Ok(())
 }

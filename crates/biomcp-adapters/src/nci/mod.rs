@@ -97,7 +97,11 @@ impl Trial {
                     .map(biodata::Markdown::as_str)
                     .map(|s| biomcp_types::NciTextPage {
                         continuation: None,
-                        text: s.chars().take(CARD_SUMMARY_CHARACTERS).collect(),
+                        text: s
+                            .chars()
+                            .take(CARD_SUMMARY_CHARACTERS)
+                            .collect::<String>()
+                            .into(),
                         offset: 0,
                         total_characters: s.chars().count() as u32,
                     })

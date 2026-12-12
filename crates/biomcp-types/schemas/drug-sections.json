@@ -1554,6 +1554,10 @@
       },
       "type": "object"
     },
+    "Reply_DocumentText": {
+      "description": "Text read from a published document such as a PDF, verbatim and in document order: the whole text or a passage of it.",
+      "type": "string"
+    },
     "Reply_DrugApprovals": {
       "description": "Explicit native application/product history without a global approval flag.",
       "properties": {
@@ -5263,11 +5267,15 @@
           "description": "Extraction outcome; no-text includes scanned PDFs and does not imply OCR."
         },
         "text": {
-          "description": "Verbatim extracted text in document order; omitted when unavailable or when a find returns passages.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_DocumentText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Verbatim extracted text in document order; omitted when unavailable or when a find returns passages."
         },
         "total": {
           "description": "Number of fragments in the readable document.",

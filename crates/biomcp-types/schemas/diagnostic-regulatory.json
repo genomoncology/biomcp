@@ -355,8 +355,8 @@
           "description": "Exact selected native record and its dated regulatory metadata."
         },
         "text": {
-          "description": "Complete unmodified text fragment; omitted when the source statement is absent.",
-          "type": "string"
+          "$ref": "#/$defs/Reply_PmaApprovalOrderText",
+          "description": "Complete unmodified text fragment; omitted when the source statement is absent."
         },
         "total": {
           "description": "Total mechanical fragments.",
@@ -484,6 +484,10 @@
     "Reply_PartialDate": {
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Reply_PmaApprovalOrderText": {
+      "description": "All or part of the approval order statement in an FDA premarket approval record, unmodified.",
       "type": "string"
     },
     "Reply_PmaNumber": {

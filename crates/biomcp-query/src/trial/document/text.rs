@@ -28,14 +28,18 @@ pub(super) fn answer(
     let mut hits = None;
     let mut following = None;
     if let Some(read) = read {
-        let cover_end = read.page_starts.get(1).copied().unwrap_or(read.text.len());
+        let cover_end = read
+            .page_starts
+            .get(1)
+            .copied()
+            .unwrap_or(read.text.as_str().len());
         if first == 1 {
-            version = read.text.get(..cover_end).and_then(cover_version);
+            version = read.text.as_str().get(..cover_end).and_then(cover_version);
         }
         if let Some(find) = &query.find {
             let all = passages(&read, find.as_str(), first);
             if let Some(page) = text_find::page(&all, offset, pdf_find::FIND_BYTES, |hit| {
-                Some(pdf::escaped_bytes(&hit.text) + 32)
+                Some(pdf::escaped_bytes(hit.text.as_str()) + 32)
             }) {
                 hits = (!page.hits.is_empty()).then(|| page.hits.into());
                 following = page.following;
@@ -44,7 +48,7 @@ pub(super) fn answer(
                 out.page = Some(status::page_info(offset, 0, all.len() as u64));
             }
         } else {
-            pdf::part(&mut text, &read.text, offset);
+            pdf::part(&mut text, read.text.as_str(), offset);
             let returned = u32::from(text.text.is_some());
             let next = offset + returned;
             following = (returned != 0 && next < text.total).then_some(next);
@@ -187,14 +191,14 @@ fn passages(read: &Embedded, find: &str, first: u32) -> Vec<TrialDocumentHit> {
         .iter()
         .copied()
         .skip(1)
-        .chain([read.text.len()]);
+        .chain([read.text.as_str().len()]);
     read.page_starts
         .iter()
         .copied()
         .zip(ends)
         .enumerate()
         .flat_map(|(index, (start, end))| {
-            let page = read.text.get(start..end).unwrap_or_default();
+            let page = read.text.as_str().get(start..end).unwrap_or_default();
             pdf_find::passages(page, &needles).map(move |passage| TrialDocumentHit {
                 page: first + index as u32,
                 text: passage.text.into(),

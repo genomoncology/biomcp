@@ -18,7 +18,7 @@ fn finds_every_match_on_long_lines() -> Check {
         filler(600)
     );
     let hits = passages(&text, &["limit of detection".into()]);
-    let texts: Vec<_> = hits.iter().map(|hit| &*hit.text).collect();
+    let texts: Vec<_> = hits.iter().map(|hit| hit.text.as_str()).collect();
     assert_eq!(texts.len(), 4, "every match gives a passage");
     let first = texts.first().ok_or("first passage")?;
     let second = texts.get(1).ok_or("second passage")?;
