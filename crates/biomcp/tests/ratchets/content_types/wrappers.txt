@@ -420,7 +420,6 @@ crates/biomcp-types/src/adverse_event/vaers.rs::VaersSort | match | seeded: BioM
 crates/biomcp-types/src/adverse_event/vaers.rs::VaersSummary | section-holder | one page of BioData's VaersTable with BioMCP's reviewed reading boundary
 crates/biomcp-types/src/adverse_event/vaers.rs::VaersSummary.interpretation | BioMCP's reviewed statement of what VAERS counts can and cannot show
 crates/biomcp-types/src/article/card.rs::Article | section-holder | seeded: reply card, page, section or computed aggregate
-crates/biomcp-types/src/article/card.rs::ArticleHeader | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/article/input.rs::ArticleInput | request | seeded: request, selector or research tool
 crates/biomcp-types/src/article/input.rs::ArticleMatchKind | request | seeded: request, selector or research tool
 crates/biomcp-types/src/author/query.rs::AuthorGet | request | seeded: request, selector or research tool
@@ -1090,7 +1089,6 @@ crates/biomcp-types/src/response/gene/pathways.rs::Capped | section-holder | see
 crates/biomcp-types/src/response/gene_discovery.rs::GeneHeader | section-holder | a search row: holds biodata::GeneSearchRow flattened, with BioMCP's match
 crates/biomcp-types/src/response/gene_discovery.rs::GeneIdentity | name-resolution | a trace of how BioMCP resolved a name
 crates/biomcp-types/src/response/gene_discovery.rs::GeneResolution | name-resolution | a trace of how BioMCP resolved a name
-crates/biomcp-types/src/response/gene_discovery.rs::Match | name-resolution | holds only biodata::GeneMatch flattened, to keep the published biomcp.gene-match/2 contract; it goes at that contract's next major version
 crates/biomcp-types/src/response/grant.rs::GrantPage | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/grant.rs::GrantPage.hint | BioMCP's constant sentence on what the total counts, how to add amounts and how names match
 crates/biomcp-types/src/response/gtr_relations.rs::DiagnosticConditions | section-holder | declared by a local macro: a page or section of rows

@@ -33,7 +33,7 @@ pub struct AuthorLiterature {
 #[cfg_attr(feature = "schema", schemars(transform = bounded_authors))]
 pub struct AuthorPublication {
     /// Citation identity and metadata.
-    pub paper: crate::ArticleHeader,
+    pub paper: biodata::ArticleCitation,
     /// The paper's author names as its citation source states them, under `authors`.
     #[serde(flatten)]
     pub names: biodata::AuthorList,

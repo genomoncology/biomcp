@@ -155,7 +155,7 @@ pub use query::{OrganizationSearch, OrganizationSource};
 
 mod article;
 
-pub use article::{Article, ArticleHeader, ArticleInput, ArticleMatchKind};
+pub use article::{Article, ArticleInput, ArticleMatchKind};
 pub use biodata::{
     AbstractPart, DiseaseConcept, MeshHeading, MeshQualifier, PublicationRelation as Correction,
     PublicationRelationDirection as CorrectionRelation, PublicationRelationKind as CorrectionKind,
@@ -163,7 +163,7 @@ pub use biodata::{
 };
 
 pub use query::GeneInput;
-pub use response::{GeneHeader, GeneIdentity, GeneResolution, Match, WithdrawnGene};
+pub use response::{GeneHeader, GeneIdentity, GeneResolution, WithdrawnGene};
 
 pub use response::TrialHeader;
 

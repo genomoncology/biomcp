@@ -37,7 +37,7 @@ pub use efetch::{FetchedArticles, fetch_articles};
 use crate::{Mapped, quotas};
 use biodata::Pmid;
 
-use biodata::ArticleCitation as ArticleHeader;
+use biodata::ArticleCitation;
 use biomcp_fetch::{
     Arg, Credential, Endpoint, Freshness, KeyPlace, KeyUse, Leg, RequestError, Secret, SecretName,
     SourceSpec,
@@ -198,7 +198,7 @@ pub fn summaries(
     leg: &Leg<'_>,
     ids: &[Pmid],
     email: Option<&Secret>,
-) -> Result<Mapped<Vec<ArticleHeader>>, RequestError> {
+) -> Result<Mapped<Vec<ArticleCitation>>, RequestError> {
     summaries_reply(leg, ids, email).map(|(reply, ids)| map::summaries(reply, &ids))
 }
 /// Citation author assertions, preserving each paper independently.

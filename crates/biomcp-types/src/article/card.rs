@@ -33,23 +33,3 @@ impl Article {
         }
     }
 }
-
-/// Citation metadata under the published BioMCP article-header schema.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct ArticleHeader(pub biodata::ArticleCitation);
-
-#[cfg(feature = "schema")]
-impl schemars::JsonSchema for ArticleHeader {
-    fn schema_name() -> std::borrow::Cow<'static, str> {
-        biodata::ArticleCitation::schema_name()
-    }
-
-    fn schema_id() -> std::borrow::Cow<'static, str> {
-        biodata::ArticleCitation::schema_id()
-    }
-
-    fn json_schema(generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        biodata::ArticleCitation::json_schema(generator)
-    }
-}

@@ -1,7 +1,7 @@
 //! Project paper metadata and native identifiers into article rows.
 use super::Paper;
 use crate::mapped::Problems;
-use biodata::ArticleCitation as ArticleHeader;
+use biodata::ArticleCitation;
 use biomcp_types::ArticleItem;
 
 impl Paper {
@@ -61,7 +61,7 @@ impl Stated {
         self,
         ids: Option<&biodata::ArticleIdentity>,
         p: &mut Problems,
-    ) -> Option<ArticleHeader> {
+    ) -> Option<ArticleCitation> {
         let date = self.date.or_else(|| {
             self.year
                 .and_then(|v| p.optional("date", Some(v.to_string().parse())))
@@ -77,7 +77,7 @@ impl Stated {
                 .map(crate::raw::Field::Value),
         );
         let first = self.authors.as_ref().and_then(|a| a.first());
-        Some(ArticleHeader {
+        Some(ArticleCitation {
             pmid: ids.and_then(|v| v.pmid()),
             pmcid: ids.and_then(|v| v.pmcid()),
             doi: ids.and_then(|v| v.doi().cloned()),

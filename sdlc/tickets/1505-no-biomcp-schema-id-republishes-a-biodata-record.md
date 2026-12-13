@@ -1,6 +1,7 @@
 # 1505 — No BioMCP schema ID republishes a BioData record
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 3162f47fd7ead8e0a914d99fd79a56853d1bb064
 
 ## Outcome
 
@@ -21,3 +22,9 @@ Reply JSON byte-identical; no check loosened.
 ## Proof
 
 `make schema-generate` with no drift; `make schema-release-check`; the article and gene cases; the fast check.
+
+## Report
+
+- `gene_discovery::Match`, its re-exports, its registration, `gene-match.json` and its `wrappers.txt` line are gone. `ArticleHeader` is gone: `AuthorPublication.paper` holds `biodata::ArticleCitation`, the PubMed, Europe PMC and Semantic Scholar adapters name `ArticleCitation` without an alias, and `article-header.json`, its registration and its `wrappers.txt` line are gone.
+- The release check had no way to review a removed schema ID: it refused any baseline file with no registered contract. `release/schema-reviews.json` gains a `removals` kind (`schema`, `review`), bound to the exact baseline `$id` with a non-empty review, with a unit test for near misses and unknown fields. It holds `biomcp.gene-match/2` and `biomcp.article-header/5`. 1495's baseline cut empties it with the rest.
+- Job m5:995 found one missed `.0` access in the author query (fixed). Job m5:1000 on 661039e: `make schema-generate` with no drift; the release check with the removal reviews stripped fails naming exactly `article-header` and `gene-match`; `make schema-release-check` and the removal unit test pass; `make ratchets` passes; the article, gene and author cases pass on main (ee61c4e) and the tip. The transcript comparison: of 400 captured steps, 315 are byte-identical, 3 differ only in a per-run temp folder and 82 only in the pool ID and its created/expires clock values. `scripts/reply_diff.py` flags 9 of those pool-value steps, so the job stopped there; the docs check and site build ran in the next job.

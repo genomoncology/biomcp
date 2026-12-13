@@ -18,6 +18,8 @@ pub(super) struct Reviews {
     #[serde(default)]
     successors: Vec<Successor>,
     #[serde(default)]
+    removals: Vec<Removal>,
+    #[serde(default)]
     enum_transitions: Vec<EnumTransition>,
     #[serde(default)]
     length_raises: Vec<LengthRaise>,
@@ -77,6 +79,14 @@ struct PatternSite {
 struct Successor {
     from: String,
     to: String,
+    review: String,
+}
+
+/// A reviewed released schema that BioMCP no longer publishes, by its exact ID.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Removal {
+    schema: String,
     review: String,
 }
 
@@ -179,6 +189,13 @@ impl Reviews {
         self.successors.iter().any(|entry| {
             old["$id"] == entry.from && new["$id"] == entry.to && !entry.review.trim().is_empty()
         })
+    }
+
+    /// Whether dropping this released schema, by its exact ID, was reviewed.
+    pub(super) fn removal(&self, old: &Value) -> bool {
+        self.removals
+            .iter()
+            .any(|entry| old["$id"] == entry.schema && !entry.review.trim().is_empty())
     }
 
     pub(super) fn narrowing(
@@ -382,6 +399,32 @@ fn required_removal_binds_reply_schema_path_and_field() {
     assert!(
         serde_json::from_value::<Reviews>(
             json!({"required_removals":[{"schema":"x/1","path":"","field":"f","review":"ok","typo":true}]})
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn removal_binds_the_exact_released_schema_id() {
+    use serde_json::json;
+    let reviews: Reviews = serde_json::from_value(json!({"removals":[
+        {"schema":"biomcp.example/2","review":"Reviewed removal"},
+        {"schema":"biomcp.blank/1","review":"  "}
+    ]}))
+    .expect("valid review fixture");
+    for (id, accepted) in [
+        ("biomcp.example/2", true),
+        ("biomcp.example/1", false),
+        ("biomcp.example/3", false),
+        ("biomcp.other/2", false),
+        ("biomcp.blank/1", false),
+    ] {
+        assert_eq!(reviews.removal(&json!({"$id": id})), accepted, "{id}");
+    }
+    assert!(!reviews.removal(&json!({})));
+    assert!(
+        serde_json::from_value::<Reviews>(
+            json!({"removals":[{"schema":"x/1","review":"ok","typo":true}]})
         )
         .is_err()
     );

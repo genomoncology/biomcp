@@ -1,5 +1,5 @@
 mod card;
 mod input;
 
-pub use card::{Article, ArticleHeader};
+pub use card::Article;
 pub use input::{ArticleInput, ArticleMatchKind};

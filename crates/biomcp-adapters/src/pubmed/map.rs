@@ -33,10 +33,10 @@ use crate::mapped::{Problems, field_text, push_problem};
 use crate::{Mapped, raw::Field};
 use biodata::{PartialDate, Pmid};
 
-use biodata::ArticleCitation as ArticleHeader;
+use biodata::ArticleCitation;
 use biomcp_types::{Problem, Source};
 /// Preserve selected identities when a summary is absent, invalid or mismatched.
-pub(super) fn summaries(reply: Summary, ids: &[Box<str>]) -> Mapped<Vec<ArticleHeader>> {
+pub(super) fn summaries(reply: Summary, ids: &[Box<str>]) -> Mapped<Vec<ArticleCitation>> {
     let mut problems = Vec::new();
     let mut value = Vec::new();
     let mut refusals = crate::Refusal::None;
@@ -128,7 +128,7 @@ pub(super) fn author_summaries(
             }
         };
         value.push(biomcp_types::AuthorPublication {
-            paper: biomcp_types::ArticleHeader(paper),
+            paper,
             names: biodata::AuthorList { authors: names },
             authors_omitted: None,
         });
@@ -139,7 +139,7 @@ pub(super) fn author_summaries(
         refusals,
     }
 }
-fn header(row: SummaryRow, key: &str, problems: &mut Vec<Problem>) -> Option<ArticleHeader> {
+fn header(row: SummaryRow, key: &str, problems: &mut Vec<Problem>) -> Option<ArticleCitation> {
     if row.error.is_some() {
         return None;
     }
@@ -202,7 +202,7 @@ fn header(row: SummaryRow, key: &str, problems: &mut Vec<Problem>) -> Option<Art
         }
     }
     problems.extend(context.list);
-    Some(ArticleHeader {
+    Some(ArticleCitation {
         pmid: Some(id),
         europepmc_id: None,
         doi,

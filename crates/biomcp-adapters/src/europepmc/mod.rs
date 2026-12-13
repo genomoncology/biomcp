@@ -12,7 +12,7 @@ use crate::{
 pub use access::{Access, access};
 use biodata::{Doi, EuropePmcId, PartialDate, Pmcid, Pmid};
 
-use biodata::ArticleCitation as ArticleHeader;
+use biodata::ArticleCitation;
 use biomcp_fetch::{
     Arg, BadReply, Endpoint, Freshness, KeyUse, Leg, Reply, RequestError, SourceSpec,
 };
@@ -168,7 +168,7 @@ impl Row {
             None => None,
         };
         let header = if pmid.is_none() {
-            title.map(|title| ArticleHeader {
+            title.map(|title| ArticleCitation {
                 pmid: None,
                 europepmc_id: Some(local),
                 doi,

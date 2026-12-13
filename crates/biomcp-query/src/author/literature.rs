@@ -116,7 +116,7 @@ fn present(
     let returned = papers.len() as u32;
     for paper in &mut papers {
         bound(q.query(), paper);
-        if let (Some(omitted), Some(pmid)) = (paper.authors_omitted, paper.paper.0.pmid.as_ref()) {
+        if let (Some(omitted), Some(pmid)) = (paper.authors_omitted, paper.paper.pmid.as_ref()) {
             notices.push(biomcp_types::SourceNotice::RequestGuidance {
                 message: format!(
                     "Paper {pmid}: authors omitted: {omitted}; read every author at \

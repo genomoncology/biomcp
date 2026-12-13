@@ -1,16 +1,6 @@
 pub use biodata::WithdrawnGene;
 use biodata::{Gene, GeneMatch, GeneSearchRow, GeneSymbol, HgncId};
 use serde::{Deserialize, Serialize};
-// Holds only BioData's match, to keep the published `biomcp.gene-match/2` contract; replies hold
-// `GeneMatch` itself. Remove it at that contract's next major version.
-/// A source-stated match, preserving the text that matched.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-pub struct Match {
-    /// How the source matched the input, and the source text that matched.
-    #[serde(flatten)]
-    pub matched: GeneMatch,
-}
 /// Enough gene identity to choose a search result.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

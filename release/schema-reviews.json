@@ -1970,5 +1970,15 @@
       "to": "biodata.drug-who-row/3",
       "review": "1462: the WHO prequalification row moved from BioMCP to BioData as DrugWhoRow, so its ID moves to the biodata namespace at the next major. Its fields, types and required list are unchanged."
     }
+  ],
+  "removals": [
+    {
+      "schema": "biomcp.gene-match/2",
+      "review": "1505: BioMCP stops publishing its own gene match schema, which only republished BioData's GeneMatch (biodata.gene-match/1) with the same fields. Replies already hold BioData's GeneMatch inside the gene header and resolution schemas, so no reply changes. No public release carried this ID."
+    },
+    {
+      "schema": "biomcp.article-header/5",
+      "review": "1505: BioMCP stops publishing its own article header schema, which only republished BioData's ArticleCitation (biodata.article-citation/1) with the same fields. Replies already hold BioData's ArticleCitation inside the article and author schemas, so no reply changes. No public release carried this ID."
+    }
   ]
 }

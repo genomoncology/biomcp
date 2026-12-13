@@ -26,6 +26,7 @@ pub(super) fn generated_schemas_preserve_release_contracts() -> Check<()> {
                 .map_err(|error| format!("{}: {error}", contract.name))?;
         }
     }
+    old.retain(|_, previous| !reviews.removal(previous));
     if !old.is_empty() {
         return Err(format!("removed released schemas: {:?}", old.keys()).into());
     }

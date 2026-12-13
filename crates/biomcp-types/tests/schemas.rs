@@ -122,7 +122,6 @@ use registry::{common_registry, research_registry};
 fn article_registry() -> Vec<Contract> {
     contracts! {
         Article => ("article", "biomcp.article/4"),
-        ArticleHeader => ("article-header", "biomcp.article-header/5"),
         EuropePmcId => ("europepmc-id", "biodata.europepmc-id/2"),
         Pmid => ("pmid", "biodata.pmid/2"),
         Pmcid => ("pmcid", "biodata.pmcid/2"),
@@ -164,7 +163,6 @@ fn registry() -> Vec<Contract> {
         LocusGroup => ("locus-group", "biodata.locus-group/1"),
         LocusType => ("locus-type", "biodata.locus-type/1"),
         MatchKind => ("match-kind", "biodata.match-kind/1"),
-        Match => ("gene-match", "biomcp.gene-match/2"),
         Mane => ("mane", "biodata.mane/1"),
         Summary => ("gene-summary", "biodata.gene-summary/3"),
         SummarySource => ("summary-source", "biodata.summary-source/1"),
