@@ -18,7 +18,7 @@ Public issue 297 (genomoncology/biomcp, 0.9.3): Europe PMC often takes 7-30 s to
 
 - PM decision 2026-12-13: one setting, `source_timeout_seconds`, a table keyed by source name, with `all` as an optional default; each source's `SourceSpec` deadline stays the default when unset. A source's limit never exceeds the command budget unless the source already declares a larger `command_budget`; a configured source limit above the command budget raises that command's budget to match, the way `command_budget` does today.
 - The `deadline-exceeded` source outcome states the limit in seconds and names `source_timeout_seconds`.
-- Measure Europe PMC and Reactome response times from the nightly live check's own runs and raise their defaults only as far as that evidence supports; record the numbers in the ticket's report.
+- Measure Europe PMC and Reactome response times from the nightly live check's own runs and raise their defaults as far as that evidence supports; record the numbers in the ticket's report. Europe PMC's default rises above today's 15 s: the public reply to issue 297 (2026-12-13) promises a longer default.
 - The hosted service keeps its own deadline; a configured source limit does not extend a hosted call.
 
 ## Keeps
