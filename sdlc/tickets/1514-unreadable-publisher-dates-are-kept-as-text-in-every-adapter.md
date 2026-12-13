@@ -8,7 +8,7 @@ A publisher date BioMCP cannot read as a date is kept in the reply as the publis
 
 ## Starts from
 
-The adapter sites that parse a publisher date as `PartialDate` and drop it on failure: about 30 files across PubMed, ClinicalTrials.gov, NCI, EMA, Europe PMC, UniProt, WHO, Purple Book, FDA and others (the list from ticket 1513's classification, on its branch). BioData 0059's general publisher date value.
+The adapter sites that parse a publisher date as `PartialDate` and drop it on failure: about 30 files across PubMed, ClinicalTrials.gov, NCI, EMA, Europe PMC, UniProt, WHO, Purple Book, FDA and others including the four FDA drug recall date sites (the list from ticket 1513's classification, on its branch). BioData 0059's general publisher date value.
 
 ## Decisions
 
