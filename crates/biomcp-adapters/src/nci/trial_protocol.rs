@@ -5,8 +5,7 @@ use crate::{
     registry::records::{RecordKind, record_url},
 };
 use biodata::{
-    Identifier, Markdown, PartialDate, TrialDate, TrialIdentifier, TrialProtocol,
-    TrialProtocolSummary,
+    Identifier, Markdown, TrialDate, TrialIdentifier, TrialProtocol, TrialProtocolSummary,
 };
 use biomcp_types::{NciArmRecord, Source};
 
@@ -18,26 +17,27 @@ pub(super) fn protocol(
     summary_text: Option<&str>,
 ) -> TrialProtocol {
     let summary = summary(row, problems);
-    TrialProtocol {
-        id: Identifier::new(biodata::text!("nci"), row.nci_id.clone()),
-        summary,
-        secondary_ids: Some(
+    {
+        let mut record = TrialProtocol::new(
+            Identifier::new(biodata::text!("nci"), row.nci_id.clone()),
+            summary,
+        );
+        record.secondary_ids = Some(
             row.nct_id
                 .into_iter()
-                .map(|id| TrialIdentifier::new(id.into(), None))
+                .map(|id| TrialIdentifier::new(id.into()))
                 .collect(),
-        ),
-        study_type: native(
+        );
+        record.study_type = native(
             problems,
             "study_protocol_type",
             row.study_protocol_type.take(),
-        ),
-        enrollment: None,
-        conditions: diseases
+        );
+        record.conditions = diseases
             .iter()
             .filter_map(|disease| disease.name.as_ref().map(|name| name.as_str().into()))
-            .collect(),
-        interventions: arms
+            .collect();
+        record.interventions = arms
             .iter()
             .filter_map(|arm| match arm {
                 NciArmRecord::Intervention { data, .. } => {
@@ -45,19 +45,17 @@ pub(super) fn protocol(
                 }
                 NciArmRecord::Arm { .. } => None,
             })
-            .collect(),
-        completion: date(
+            .collect();
+        record.completion = date(
             problems,
             ("completion_date", row.completion_date.take()),
             (
                 "completion_date_type_code",
                 row.completion_date_type_code.take(),
             ),
-        ),
-        updated_kind: None,
-        updated_unlisted_kind: None,
-        results_first_posted: None,
-        brief_summary: problems.optional("brief_summary", summary_text.map(Markdown::new)),
+        );
+        record.brief_summary = problems.optional("brief_summary", summary_text.map(Markdown::new));
+        record
     }
 }
 
@@ -67,31 +65,30 @@ fn summary(row: &mut super::trial_raw::Trial, problems: &mut Problems) -> TrialP
     // A phase outside NCI's published list is kept as sent, with no problem: it is NCI's own
     // vocabulary, not a value BioMCP calculates with.
     let phase = problems.field("phase", row.phase.take());
-    TrialProtocolSummary {
-        title: problems
+    {
+        let mut record = TrialProtocolSummary::default();
+        record.title = problems
             .source_field("brief_title", row.brief_title.take())
-            .map(|text| text.as_str().into()),
-        acronym: native(problems, "acronym", row.acronym.take()),
-        official_title: native(problems, "official_title", row.official_title.take()),
-        status: problems
+            .map(|text| text.as_str().into());
+        record.acronym = native(problems, "acronym", row.acronym.take());
+        record.official_title = native(problems, "official_title", row.official_title.take());
+        record.status = problems
             .field("current_trial_status", row.current_trial_status.take())
-            .map(|text| text.as_str().into()),
-        why_stopped: native(problems, "why_study_stopped", row.why_study_stopped.take()),
-        phases: phase
+            .map(|text| text.as_str().into());
+        record.why_stopped = native(problems, "why_study_stopped", row.why_study_stopped.take());
+        record.phases = phase
             .into_iter()
             .map(|phase| phase.as_str().into())
-            .collect(),
-        primary_purpose: native(problems, "primary_purpose", row.primary_purpose.take()),
-        sponsor: None,
-        start: date(
+            .collect();
+        record.primary_purpose = native(problems, "primary_purpose", row.primary_purpose.take());
+        record.start = date(
             problems,
             ("start_date", row.start_date.take()),
             ("start_date_type_code", row.start_date_type_code.take()),
-        ),
-        primary_completion: None,
-        updated: None,
-        has_results: None,
-        url: record_url(Source::Nci, RecordKind::Trial, row.nci_id.as_str()).map(Into::into),
+        );
+        record.url =
+            record_url(Source::Nci, RecordKind::Trial, row.nci_id.as_str()).map(Into::into);
+        record
     }
 }
 
@@ -111,15 +108,16 @@ fn native(
 /// such as ANTICIPATED, is kept as published. Like the protocol text, only `get trial` asks for it.
 fn date(
     problems: &mut Problems,
-    (field, value): (&str, Option<Field<PartialDate>>),
+    (field, value): (&str, Option<Field<crate::source_date::InputDate>>),
     (code_field, code): (&str, Option<Field<Box<str>>>),
 ) -> Option<TrialDate> {
     let date = problems.field(field, value);
     let code = problems.native_text(code_field, code);
     let (kind, unlisted_kind) = crate::mapped::listed(code);
-    Some(TrialDate {
-        date: date?,
-        kind,
-        unlisted_kind,
+    Some({
+        let mut record = TrialDate::new(date?.into());
+        record.kind = kind;
+        record.unlisted_kind = unlisted_kind;
+        record
     })
 }

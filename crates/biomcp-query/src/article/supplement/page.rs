@@ -147,11 +147,7 @@ fn collect(
         if query.sheet().is_some_and(|v| sheet.name() != Some(v)) {
             continue;
         }
-        let empty_first_row = SupplementSheetRow {
-            sheet: None,
-            row: 1,
-            cells: Box::default(),
-        };
+        let empty_first_row = SupplementSheetRow::new(1);
         let first_row = sheet
             .rows
             .first()

@@ -90,20 +90,21 @@ fn map_members(rows: raw::Participants, id: &ReactomeId) -> Result<Mapped<Member
                 existing.physical_context_count = participants.len() as u64;
                 existing.participants = Some(participants.into());
             } else {
-                value.items.push(PathwayMember {
-                    node_id: None,
-                    reference: PathwaySourceRef {
-                        namespace: crate::mapped::text(namespace)
-                            .map_err(|_| invalid_reply)?
-                            .into(),
-                        id: crate::mapped::text(identifier).map_err(|_| invalid_reply)?,
-                    },
-                    name,
-                    source_url,
-                    gene: None,
-                    schema_class,
-                    physical_context_count: 1,
-                    participants: Some(vec![participant.clone()].into()),
+                value.items.push({
+                    let mut record = PathwayMember::new(
+                        PathwaySourceRef::new(
+                            crate::mapped::text(namespace)
+                                .map_err(|_| invalid_reply)?
+                                .into(),
+                            crate::mapped::text(identifier).map_err(|_| invalid_reply)?,
+                        ),
+                        1,
+                    );
+                    record.name = name;
+                    record.source_url = source_url;
+                    record.schema_class = schema_class;
+                    record.participants = Some(vec![participant.clone()].into());
+                    record
                 });
             }
         }
@@ -131,10 +132,11 @@ fn participant(
         row.schema_class.as_ref(),
         false,
     );
-    PathwayParticipant {
-        db_id: biodata::Identifier::new(namespace, row.pe_db_id),
-        name,
-        schema_class,
+    {
+        let mut record = PathwayParticipant::new(biodata::Identifier::new(namespace, row.pe_db_id));
+        record.name = name;
+        record.schema_class = schema_class;
+        record
     }
 }
 

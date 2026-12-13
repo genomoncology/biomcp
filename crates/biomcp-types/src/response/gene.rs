@@ -66,7 +66,7 @@ pub struct GenePage {
     pub regions: Box<[ClinGenRegion]>,
 }
 impl ResponseBody for GeneCards {
-    const SCHEMA: &'static str = "biomcp.gene-cards/15";
+    const SCHEMA: &'static str = "biomcp.gene-cards/16";
     type Query = GeneGet;
 }
 impl ResponseBody for GenePage {

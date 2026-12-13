@@ -11,7 +11,7 @@ use std::{
     path::Path,
 };
 
-/// BioData's closed vocabularies (`wire_enum!` and `canonical_enum!`, and `Build`). BioMCP's own
+/// BioData's closed vocabularies and the checked date used in source decoding. BioMCP's own
 /// are read from biomcp-types. A new closed BioData vocabulary is added here.
 const BIODATA_CLOSED: &[&str] = &[
     "AlphaGenomeBiosampleType",
@@ -46,6 +46,7 @@ const BIODATA_CLOSED: &[&str] = &[
     "NciTrialPhase",
     "NciTrialStatus",
     "OncokbGeneType",
+    "PartialDate",
     "PathwaySpecies",
     "PhenotypeHierarchyRelation",
     "PhenotypeSynonymClass",
@@ -343,6 +344,8 @@ fn decoded(source: &[String], names: &BTreeMap<String, String>) -> BTreeSet<Stri
         }
         if let Some(name) = source.get(position).and_then(|name| names.get(name))
             && source.get(position + 1).is_some_and(|t| t == ">")
+            // Checked dates remain available for parsing and comparing values after admission.
+            && (name != "PartialDate" || at(0, "Field"))
         {
             result.insert(name.clone());
         }

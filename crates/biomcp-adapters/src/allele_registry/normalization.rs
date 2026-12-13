@@ -49,10 +49,10 @@ pub(super) fn map(
                 VariantResolution::Candidates
             };
             let mut mappings = identity_mapping(raw.id);
-            mappings.push(HgvsNormalizationField {
-                field: "type".into(),
-                value: allele_type.to_string().into(),
-            });
+            mappings.push(HgvsNormalizationField::new(
+                "type".into(),
+                allele_type.to_string().into(),
+            ));
             mappings.extend(candidates);
             result.total_mappings = mappings.len() as u32;
             result.normalization.mappings = mappings.into();
@@ -96,10 +96,10 @@ fn protein_candidates(
                 .optional(ID, Some(id))
                 .is_some_and(|id| seen.insert(id))
             {
-                candidates.push(HgvsNormalizationField {
-                    field: ID.into(),
-                    value: url.to_string().into(),
-                });
+                candidates.push(HgvsNormalizationField::new(
+                    ID.into(),
+                    url.to_string().into(),
+                ));
             }
         }
     }
@@ -108,10 +108,7 @@ fn protein_candidates(
 
 fn identity_mapping(id: Option<crate::raw::Field<biodata::Text>>) -> Vec<HgvsNormalizationField> {
     id.and_then(crate::raw::Field::value)
-        .map(|value| HgvsNormalizationField {
-            field: "@id".into(),
-            value: value.to_string().into(),
-        })
+        .map(|value| HgvsNormalizationField::new("@id".into(), value.to_string().into()))
         .into_iter()
         .collect()
 }
@@ -131,13 +128,13 @@ fn mappings(
             if expression.is_none() {
                 continue;
             }
-            mappings.push(biodata::HgvsNormalizationField {
-                field: assembly.as_ref().map_or_else(
+            mappings.push(biodata::HgvsNormalizationField::new(
+                assembly.as_ref().map_or_else(
                     || "genomicAlleles.hgvs".into(),
                     |b| format!("genomicAlleles.{}.hgvs", b.as_str()).into(),
                 ),
-                value: value.to_string().into(),
-            });
+                value.to_string().into(),
+            ));
         }
     }
     for row in problems.fields("transcriptAlleles", raw.transcripts) {
@@ -158,10 +155,10 @@ fn mappings(
                             {
                                 continue;
                             }
-                            mappings.push(biodata::HgvsNormalizationField {
-                                field: "transcriptAlleles.MANE.hgvs".into(),
-                                value: hgvs.to_string().into(),
-                            });
+                            mappings.push(biodata::HgvsNormalizationField::new(
+                                "transcriptAlleles.MANE.hgvs".into(),
+                                hgvs.to_string().into(),
+                            ));
                         }
                     }
                 }

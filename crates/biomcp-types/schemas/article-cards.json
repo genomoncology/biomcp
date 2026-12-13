@@ -37,6 +37,7 @@
         "count": {
           "description": "Number of mentions of the concept in the article.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -197,7 +198,7 @@
         "date": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -212,7 +213,7 @@
         "electronic_date": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -360,6 +361,7 @@
         "cited_by": {
           "description": "Number of citing PubMed papers.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -369,6 +371,7 @@
         "cited_by_clinical": {
           "description": "Number of distinct clinical papers in the citing list, when the list was supplied.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -389,6 +392,7 @@
         "references": {
           "description": "Number of distinct papers in the reference list, when the list was supplied.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -678,6 +682,7 @@
         "cited_by": {
           "description": "Papers the provider counts as citing this one.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -687,6 +692,7 @@
         "influential_cited_by": {
           "description": "Citing papers the provider marks as influential.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1426,6 +1432,31 @@
         "retraction-notice",
         "erratum"
       ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -3109,7 +3140,7 @@
       "type": "object"
     }
   },
-  "$id": "biomcp.article-cards/11",
+  "$id": "biomcp.article-cards/12",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -3186,7 +3217,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.article-cards/11",
+      "const": "biomcp.article-cards/12",
       "type": "string"
     },
     "sources": {

@@ -61,7 +61,7 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -72,7 +72,7 @@
         "evaluated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -83,7 +83,7 @@
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -1048,7 +1048,7 @@
         "first_public": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -1059,7 +1059,7 @@
         "last_annotation_update": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -1070,7 +1070,7 @@
         "last_sequence_update": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -1223,12 +1223,14 @@
         "activity_count": {
           "description": "Activity records ChEMBL lists for this target.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
         "assay_count": {
           "description": "Assays ChEMBL lists for this target.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -1291,6 +1293,7 @@
         "participant_total": {
           "description": "Actual participants in this exact complex, never a complex search total.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -2229,6 +2232,31 @@
         "accession"
       ],
       "type": "object"
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -4106,7 +4134,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.protein-card/13",
+  "$id": "biomcp.protein-card/14",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -4183,7 +4211,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.protein-card/13",
+      "const": "biomcp.protein-card/14",
       "type": "string"
     },
     "sources": {

@@ -31,7 +31,9 @@ pub(super) fn candidates(
         problems.record = Some(hit.id.clone());
         if hit.check().is_err()
             || !hit.matches(query)
-            || value.iter().any(|v: &VariantHeader| v.record.entry.id == hit.id)
+            || value
+                .iter()
+                .any(|v: &VariantHeader| v.record.entry.id == hit.id)
         {
             problems.required::<()>("identity", None);
             refusals = crate::Refusal::Refused;
@@ -106,24 +108,29 @@ fn candidate(
         )),
     )?;
     Some(VariantHeader {
-        identity: Variant {
-            ids: ids.into(),
-            representations: vec![Representation {
-                source: Source::MyVariant.text(),
-                expression,
-                build,
-                assembly: None,
-                allele: None,
-            }]
-            .into(),
-            genes: genes.into(),
-            unchecked_representations: Box::default(),
+        identity: {
+            let mut record = Variant::default();
+            record.ids = ids.into();
+            record.representations = vec![problems.optional(
+                "representations.build",
+                Some(Representation::new(
+                    Source::MyVariant.text(),
+                    expression,
+                    build,
+                    None,
+                    None,
+                )),
+            )?]
+            .into();
+            record.genes = genes.into();
+
+            record
         },
         source: Source::MyVariant,
         record: SourceRecord::unstated(hit.id, None),
         transcripts,
         myvariant: None,
-        label: Box::new(biodata::ClinvarVariationTitle { label: None }),
+        label: Box::new(biodata::ClinvarVariationTitle::default()),
         requested: None,
         sections: None,
         component_terms: component_terms.into(),

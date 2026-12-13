@@ -55,19 +55,17 @@ pub(super) fn decision(
     found.record = found.optional("reference_number", Some(Text::new(&row.reference)));
     let date = found.optional(
         DECISION_ROLE,
-        row.field(DECISION_ROLE)
-            .map(|value| value.and_then(raw::date)),
+        row.field(DECISION_ROLE).map(|value| value.map(raw::date)),
     );
     problems.list.extend(found.list);
     Ok(date.map(|date| Decision {
-        date: AuthorizationDate {
-            role: biodata::text!("european_commission_decision_date"),
-            date,
-        },
-        label: AuthorizationDateRole {
-            role: biodata::text!("european_commission_decision_date"),
-            label: Some(biodata::text!("European Commission decision date")),
-            procedure: found.record,
+        date: AuthorizationDate::new(biodata::text!("european_commission_decision_date"), date),
+        label: {
+            let mut converted =
+                AuthorizationDateRole::new(biodata::text!("european_commission_decision_date"));
+            converted.label = Some(biodata::text!("European Commission decision date"));
+            converted.procedure = found.record;
+            converted
         },
     }))
 }

@@ -119,7 +119,7 @@ const REVIEWED_ABSENCES: &[(&str, &str)] = &[
     // the supplement overview reports it as a problem. Before, the overview left it out.
     (
         "crates/biomcp-adapters/src/sheet/mod.rs",
-        "stated: : : SupplementSheet { name , rows : last } ) , Err ( _ ) = > None ,",
+        "stated: : SupplementSheet : : new ( name , last ) ) , Err ( _ ) = > None ,",
     ),
     // 1450: a salt form whose molecule part is not valid text adds no molecule name; every name
     // the source stated is still searched.
@@ -319,11 +319,11 @@ const REVIEWED_ABSENCES: &[(&str, &str)] = &[
     // frozen identities they replace are retired from the ceilings.
     (
         "crates/biomcp-adapters/src/cellosaurus/map.rs",
-        "identity: , category , species : row . species_list . take ( ) . unwrap_or_default ( )",
+        "identity: ; record . species = row . species_list . take ( ) . unwrap_or_default ( )",
     ),
     (
         "crates/biomcp-adapters/src/cellosaurus/map.rs",
-        "identity: . 0 , diseases : row . disease_list . take ( ) . unwrap_or_default ( )",
+        "identity: ; record . diseases = row . disease_list . take ( ) . unwrap_or_default ( )",
     ),
     // 1449: the same refused accession text as before, renamed when the header's accession
     // moved into its BioData identity.

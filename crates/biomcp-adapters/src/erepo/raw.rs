@@ -69,9 +69,9 @@ pub(super) struct Record {
     #[serde(rename = "summaryDesc")]
     summary: Option<Field<NativeText>>,
     #[serde(rename = "approvedDate")]
-    approved: Option<Field<biodata::PartialDate>>,
+    approved: Option<Field<crate::source_date::InputDate>>,
     #[serde(rename = "publishedDate")]
-    published: Option<Field<biodata::PartialDate>>,
+    published: Option<Field<crate::source_date::InputDate>>,
     #[serde(rename = "versionsList")]
     pub versions: Option<Field<Vec<Field<Text>>>>,
 }
@@ -102,31 +102,29 @@ impl Record {
                 )),
             )
         });
-        let attribution = Attribution {
-            approved: None,
-            published: None,
-            source: Source::Erepo.text(),
-            record: id,
-            version: Some(version),
-            release: None,
-            submitter: cx.source_field("ep", self.ep.take()),
-            evaluated: None,
-            url,
+        let attribution = {
+            let mut record = Attribution::new(Source::Erepo.text());
+            record.record = id;
+            record.version = Some(version);
+            record.submitter = cx.source_field("ep", self.ep.take());
+            record.url = url;
+            record
         };
         let conditions = self.conditions(cx);
-        let detail = AssertionDetail {
-            conditions,
-            summary: cx.source_field("summaryDesc", self.summary),
-            unmet_criteria: cx
+        let detail = {
+            let mut record = AssertionDetail::default();
+            record.conditions = conditions;
+            record.summary = cx.source_field("summaryDesc", self.summary);
+            record.unmet_criteria = cx
                 .fields("unMetCodes", self.unmet)
                 .into_vec()
                 .into_iter()
                 .map(Into::into)
-                .collect(),
-            published: cx.field("publishedDate", self.published),
-            approved: cx.field("approvedDate", self.approved),
-            versions: cx.fields("versionsList", self.versions),
-            ..Default::default()
+                .collect();
+            record.published = cx.field("publishedDate", self.published).map(Into::into);
+            record.approved = cx.field("approvedDate", self.approved).map(Into::into);
+            record.versions = cx.fields("versionsList", self.versions);
+            record
         };
         let classification = cx.source_field("classification", self.classification);
         let mut row = match classification {
@@ -163,11 +161,11 @@ impl Record {
         Some(row)
     }
     fn conditions(&mut self, cx: &mut Problems) -> Box<[AssertionCondition]> {
-        let condition = AssertionCondition {
-            database: None,
-            accession: None,
-            id: cx.field("mondoId", self.mondo.take()),
-            label: cx.source_field("condition", self.condition.take()),
+        let condition = {
+            let mut record = AssertionCondition::default();
+            record.id = cx.field("mondoId", self.mondo.take());
+            record.label = cx.source_field("condition", self.condition.take());
+            record
         };
         if condition.id.is_some() || condition.label.is_some() {
             vec![condition].into()

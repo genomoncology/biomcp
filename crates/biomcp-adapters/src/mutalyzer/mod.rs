@@ -156,24 +156,22 @@ pub fn resolve(leg: &Leg<'_>, input: &str) -> Result<Resolution, RequestError> {
     let expression = biodata::Expression::hgvs(notation.clone())
         .map_err(|_| biomcp_fetch::bad_reply(Source::Mutalyzer, None))?;
     Ok(Resolution::Found(Box::new(VariantHeader {
-        identity: Variant {
-            ids: Box::default(),
-            representations: vec![Representation {
-                source: Source::Mutalyzer.text(),
-                expression,
-                build: None,
-                assembly: None,
-                allele: None,
-            }]
-            .into(),
-            genes: Box::default(),
-            unchecked_representations: Box::default(),
+        identity: {
+            let mut record = Variant::default();
+
+            record.representations = vec![
+                Representation::new(Source::Mutalyzer.text(), expression, None, None, None)
+                    .map_err(|_| biomcp_fetch::bad_reply(Source::Mutalyzer, None))?,
+            ]
+            .into();
+
+            record
         },
         source: Source::Mutalyzer,
         record: SourceRecord::unstated(notation, None),
         transcripts: Box::default(),
         myvariant: None,
-        label: Box::new(biodata::ClinvarVariationTitle { label: None }),
+        label: Box::new(biodata::ClinvarVariationTitle::default()),
         requested: None,
         sections: None,
         component_terms: Box::default(),

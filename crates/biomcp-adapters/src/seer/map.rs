@@ -5,11 +5,10 @@ use biomcp_decode::BadReply;
 use biomcp_types::{Problem, Source};
 
 fn selector(name: &str, code: &str) -> Result<StatisticSelector, BadReply> {
-    Ok(StatisticSelector {
-        name: name.parse().map_err(|_| BadReply)?,
-        code: code.parse().map_err(|_| BadReply)?,
-        label: None,
-    })
+    Ok(StatisticSelector::new(
+        name.parse().map_err(|_| BadReply)?,
+        code.parse().map_err(|_| BadReply)?,
+    ))
 }
 fn requested(query: &Selection) -> Result<Box<[StatisticSelector]>, BadReply> {
     let mut selectors = vec![
@@ -28,20 +27,15 @@ fn requested(query: &Selection) -> Result<Box<[StatisticSelector]>, BadReply> {
     Ok(selectors.into())
 }
 fn attribution(key: &str) -> Result<Attribution, BadReply> {
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: "seer".parse().map_err(|_| BadReply)?,
-        record: Some(key.parse().map_err(|_| BadReply)?),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
-        url: Some(
+    Ok({
+        let mut record = Attribution::new("seer".parse().map_err(|_| BadReply)?);
+        record.record = Some(key.parse().map_err(|_| BadReply)?);
+        record.url = Some(
             format!("{}/render_region_5.php", super::SPEC.base)
                 .parse()
                 .map_err(|_| BadReply)?,
-        ),
+        );
+        record
     })
 }
 fn cell<'a>(
@@ -83,15 +77,17 @@ fn observed(
     measure: &str,
     problems: &mut crate::mapped::Problems,
 ) -> Result<Option<StatisticEstimate>, BadReply> {
-    let estimate = StatisticEstimate {
-        value: number(fields, row, measure, problems)?,
-        standard_error: number(fields, row, &format!("{measure}_se"), problems)?,
-        lower_ci: number(fields, row, &format!("{measure}_lower_ci"), problems)?,
-        upper_ci: number(fields, row, &format!("{measure}_upper_ci"), problems)?,
-        count: problems.optional(
+    let estimate = {
+        let mut record = StatisticEstimate::default();
+        record.value = number(fields, row, measure, problems)?;
+        record.standard_error = number(fields, row, &format!("{measure}_se"), problems)?;
+        record.lower_ci = number(fields, row, &format!("{measure}_lower_ci"), problems)?;
+        record.upper_ci = number(fields, row, &format!("{measure}_upper_ci"), problems)?;
+        record.count = problems.optional(
             "count",
             cell(fields, row, "count").map(|v| v.as_ref().ok_or(BadReply)?.integer()),
-        ),
+        );
+        record
     };
     Ok(
         if estimate.value.is_none()
@@ -148,12 +144,10 @@ pub(super) fn rows(
                 list: Vec::new(),
             };
             let modeled = number(&document.info.fields, &row, "modeled_rel_rate", &mut fields)?
-                .map(|value| StatisticEstimate {
-                    value: Some(value),
-                    standard_error: None,
-                    lower_ci: None,
-                    upper_ci: None,
-                    count: None,
+                .map(|value| {
+                    let mut record = StatisticEstimate::default();
+                    record.value = Some(value);
+                    record
                 });
             let year = if document.info.fields.iter().any(|v| v == "year") {
                 let year = fields.required("year", cell(&document.info.fields, &row, "year"));
@@ -168,20 +162,23 @@ pub(super) fn rows(
             } else {
                 None
             };
-            rows.push(Some(DiseaseStatistic {
-                requested_site: query.site.clone(),
-                requested_selectors: requested.clone(),
-                returned_selectors: returned.clone().into(),
-                year,
-                measure: document.info.measure.parse().map_err(|_| BadReply)?,
-                observed: observed(
+            rows.push(Some({
+                let mut record = DiseaseStatistic::new(
+                    query.site.clone(),
+                    document.info.measure.parse().map_err(|_| BadReply)?,
+                    attribution(&key)?,
+                );
+                record.requested_selectors = requested.clone();
+                record.returned_selectors = returned.clone().into();
+                record.year = year;
+                record.observed = observed(
                     &document.info.fields,
                     &row,
                     &document.info.measure,
                     &mut fields,
-                )?,
-                modeled,
-                attribution: attribution(&key)?,
+                )?;
+                record.modeled = modeled;
+                record
             }));
             problems.extend(fields.list);
         }

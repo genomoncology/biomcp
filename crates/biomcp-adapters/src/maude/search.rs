@@ -89,7 +89,7 @@ pub fn search(
                 })
                 .collect(),
             meta.results.total,
-            meta.last_updated,
+            meta.last_updated(),
         ),
         raw::Response::Absent { .. } => (Vec::new(), 0, None),
     };
@@ -107,12 +107,11 @@ pub fn search(
 /// Shared search and detail header with the source receipt-date spelling.
 pub fn header(row: &biodata::MaudeReport) -> AdverseEventHeader {
     AdverseEventHeader {
-        summary: biodata::AdverseEventReportSummary {
-            id: row.head.report_id.clone(),
-            version: None,
-            serious: None,
-            event_type: row.head.event_type.clone(),
-            first_received: row.head.received.as_ref().map(ReportDate::to_source_text),
+        summary: {
+            let mut record = biodata::AdverseEventReportSummary::new(row.head.report_id.clone());
+            record.event_type = row.head.event_type.clone();
+            record.first_received = row.head.received.as_ref().map(ReportDate::to_source_text);
+            record
         },
         source: AdverseEventSource::Maude,
     }

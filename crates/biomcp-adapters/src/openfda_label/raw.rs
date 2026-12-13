@@ -19,7 +19,7 @@ pub(super) struct Record {
     /// Source-stated revision number.
     pub version: Option<Text>,
     /// Native YYYYMMDD revision date.
-    pub effective_time: Option<biodata::PartialDate>,
+    pub effective_time: Option<biodata::PublisherDate>,
     /// Rejected native nonidentity fields.
     pub problems: Vec<biomcp_types::Problem>,
     pub(super) openfda: Names,

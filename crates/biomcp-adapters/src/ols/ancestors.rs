@@ -132,9 +132,11 @@ pub fn ancestors(leg: &Leg<'_>, id: &HpId) -> Result<Option<Ancestors>, RequestE
         items,
         total,
         refusals,
-        status: PhenotypeTermStatus {
-            obsolete: obsolete.then_some(true),
-            replaced_by,
+        status: {
+            let mut record = PhenotypeTermStatus::default();
+            record.obsolete = obsolete.then_some(true);
+            record.replaced_by = replaced_by;
+            record
         },
         problems: problems.list,
         components: vec![label(component)?].into(),
@@ -173,7 +175,11 @@ fn term(
         Some(_) => problems.required::<Box<str>>("linkedEntities.label", None),
         None => None,
     };
-    Some(PhenotypeAncestor { id: curie, label })
+    Some({
+        let mut record = PhenotypeAncestor::new(curie);
+        record.label = label;
+        record
+    })
 }
 /// The HPO terms OLS carries for this reply.
 fn label(component: &crate::registry::Component) -> Result<ComponentLabel, RequestError> {

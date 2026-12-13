@@ -18,7 +18,7 @@ pub(super) struct ReleaseHeader {
 #[derive(Debug, Deserialize)]
 pub(super) struct Release {
     pub version: Option<crate::raw::Field<biodata::Text>>,
-    pub updated: Option<crate::raw::Field<biodata::PartialDate>>,
+    pub updated: Option<crate::raw::Field<crate::source_date::InputDate>>,
 }
 /// The release record and the required fields Cellosaurus left out or sent malformed.
 pub(super) fn release(reply: ReleaseReply) -> crate::Mapped<SourceRelease> {
@@ -28,9 +28,13 @@ pub(super) fn release(reply: ReleaseReply) -> crate::Mapped<SourceRelease> {
         record: None,
         list: Vec::new(),
     };
-    let value = SourceRelease {
-        version: problems.required_field("release.version", release.version),
-        updated: problems.required_field("release.updated", release.updated),
+    let value = {
+        let mut record = SourceRelease::default();
+        record.version = problems.required_field("release.version", release.version);
+        record.updated = problems
+            .required_field("release.updated", release.updated)
+            .map(Into::into);
+        record
     };
     crate::Mapped {
         refusals: crate::Refusal::None,

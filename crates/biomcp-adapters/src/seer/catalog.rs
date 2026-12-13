@@ -59,10 +59,11 @@ pub(super) fn sites(
             )
             .map(Into::into);
         let active = problems.required_field("CancerSites.active", site.active);
-        rows.push(DiseaseSite {
-            code,
-            label,
-            active,
+        rows.push({
+            let mut record = DiseaseSite::new(code);
+            record.label = label;
+            record.active = active;
+            record
         });
     }
     Ok((rows, refused))

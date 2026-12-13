@@ -74,14 +74,7 @@ pub fn card(leg: &Leg<'_>, id: &DrugId) -> Result<crate::Mapped<Option<DrugCard>
             .content_revision
             .as_deref()
             .and_then(|v| Text::new(v).ok()),
-        details: biodata::DrugRecordDetails {
-            alternate_names: Box::default(),
-            official_names: Box::default(),
-            brand_names: Box::default(),
-            code_names: Box::default(),
-            version: None,
-            updated: None,
-        },
+        details: biodata::DrugRecordDetails::default(),
     });
     Ok(crate::Mapped {
         refusals,
@@ -194,10 +187,7 @@ pub fn interactions(
                     offset,
                     total: Some(total),
                     truncated: None,
-                    release: biodata::SourceRelease {
-                        version: None,
-                        updated: None,
-                    },
+                    release: biodata::SourceRelease::default(),
                     content_revision: info
                         .content_revision
                         .as_deref()

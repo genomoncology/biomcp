@@ -44,11 +44,13 @@ impl From<RawRecord> for PdfRecord {
                     return None;
                 }
                 let url = p.optional("open_access_pdf.url", Some(Text::new(&link.url)))?;
-                Some(AuthorPaperAccess {
-                    url: Some(url),
-                    status,
-                    license,
-                    disclaimer,
+                Some({
+                    let mut record = AuthorPaperAccess::default();
+                    record.url = Some(url);
+                    record.status = status;
+                    record.license = license;
+                    record.disclaimer = disclaimer;
+                    record
                 })
             });
         Self {

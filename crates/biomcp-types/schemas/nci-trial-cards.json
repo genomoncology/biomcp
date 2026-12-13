@@ -102,7 +102,7 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Identifier as supplied, preserving its scalar type and precision."
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
         },
         "namespace": {
           "$ref": "#/$defs/Reply_IdentifierNamespace",
@@ -735,6 +735,31 @@
         "record.declined",
         "filter.unsupported"
       ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -2188,7 +2213,7 @@
       "description": "A registry date retains its actual or estimated qualifier.",
       "properties": {
         "date": {
-          "$ref": "#/$defs/Reply_PartialDate",
+          "$ref": "#/$defs/Reply_PublisherDate",
           "description": "Checked source date at its original precision."
         },
         "kind": {
@@ -2933,7 +2958,7 @@
           "description": "Registry sex restriction."
         },
         "unlisted_sex": {
-          "description": "Registry sex value that is not ALL, FEMALE or MALE, kept as published while sex stays\nempty.",
+          "description": "Registry sex restriction outside ALL, FEMALE and MALE, kept as published while sex\nstays empty.",
           "type": [
             "string",
             "null"
@@ -2978,7 +3003,7 @@
       "type": "object"
     }
   },
-  "$id": "biomcp.nci-trial-cards/14",
+  "$id": "biomcp.nci-trial-cards/15",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -3055,7 +3080,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.nci-trial-cards/14",
+      "const": "biomcp.nci-trial-cards/15",
       "type": "string"
     },
     "sources": {

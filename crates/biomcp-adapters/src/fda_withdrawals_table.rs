@@ -47,13 +47,16 @@ pub(crate) fn decode(body: &str) -> Result<Mapped<Vec<DrugWithdrawal>>, BadReply
                 .next()
                 .map(|(href, _)| approval_url(href))
                 .transpose()?;
-            Ok(DrugWithdrawal {
-                drug: drug.text.into(),
-                indication: indication.text.into(),
-                approval_date: approval.text.into(),
-                withdrawal_date: withdrawal.text.into(),
-                url: url.clone(),
-                indication_url,
+            Ok({
+                let mut record = DrugWithdrawal::new(
+                    drug.text.into(),
+                    indication.text.into(),
+                    approval.text.into(),
+                    withdrawal.text.into(),
+                    url.clone(),
+                );
+                record.indication_url = indication_url;
+                record
             })
         })
         .collect::<Result<_, BadReply>>()?;

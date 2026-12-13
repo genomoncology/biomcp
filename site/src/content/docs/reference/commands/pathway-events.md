@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: pathway events
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 List events within a biological pathway. Sources: reactome.
@@ -41,7 +41,7 @@ biomcp pathway events R-HSA-5673001 --limit 50
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.pathway-events/7`](/reference/schemas/biomcp-pathway-events-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.pathway-events/8`](/reference/schemas/biomcp-pathway-events-8/), whose page lists its fields.
 
 ## Next
 

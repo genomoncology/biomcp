@@ -25,21 +25,17 @@ pub(super) fn rows(
     ] {
         if let Some(rows) = rows {
             available = true;
-            synonyms.extend(rows.iter().map(|value| PhenotypeSynonym {
-                value: value.clone(),
-                relationship,
-                attribution: attribution.clone(),
+            synonyms.extend(rows.iter().map(|value| {
+                let mut record = PhenotypeSynonym::new(value.clone(), attribution.clone());
+                record.relationship = relationship;
+                record
             }));
         }
     }
     let xrefs = node.xref.as_deref().or(node.xref_null.then_some(&[]));
     let xrefs = xrefs.map(|rows| {
         rows.iter()
-            .map(|id| PhenotypeXref {
-                id: id.clone(),
-                predicate: None,
-                attribution: attribution.clone(),
-            })
+            .map(|id| PhenotypeXref::new(id.clone(), attribution.clone()))
             .collect()
     });
     let hierarchy = node.node_hierarchy.take().and_then(|hierarchy| {
@@ -60,11 +56,11 @@ pub(super) fn rows(
             ),
         ] {
             for row in problems.records(field, rows, refusals) {
-                links.push(PhenotypeHierarchyLink {
-                    id: row.id,
-                    label: problems.required_field(&format!("{field}.name"), row.name),
-                    relation,
-                    attribution: attribution.clone(),
+                links.push({
+                    let mut record =
+                        PhenotypeHierarchyLink::new(row.id, relation, attribution.clone());
+                    record.label = problems.required_field(&format!("{field}.name"), row.name);
+                    record
                 });
             }
         }

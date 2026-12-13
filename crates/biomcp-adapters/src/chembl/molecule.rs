@@ -15,20 +15,20 @@ pub(super) fn header(row: &Molecule) -> Result<crate::Mapped<DrugHeader>, Error>
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
-        identity: biodata::DrugIdentity {
-            id: row.molecule_chembl_id.parse()?,
-            namespace: DrugSource::Chembl.source().text(),
-            name: problems.text("pref_name", row.pref_name.as_deref()),
-            r#type: problems.checked_text("molecule_type", row.molecule_type.as_deref()),
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
-            identity_level: DrugIdentityLevel::Unknown,
-            url: Some(Text::new(&format!(
+        identity: {
+            let mut record = biodata::DrugIdentity::new(
+                row.molecule_chembl_id.parse()?,
+                DrugSource::Chembl.source().text(),
+                DrugIdentityLevel::Unknown,
+            );
+            record.name = problems.text("pref_name", row.pref_name.as_deref());
+            record.r#type = problems.checked_text("molecule_type", row.molecule_type.as_deref());
+
+            record.url = Some(Text::new(&format!(
                 "https://www.ebi.ac.uk/chembl/explore/compound/{}",
                 row.molecule_chembl_id
-            ))?),
+            ))?);
+            record
         },
     };
     Ok(crate::Mapped {
@@ -45,16 +45,11 @@ pub(super) fn card(row: Molecule, fetched: Option<i64>) -> Result<crate::Mapped<
         record: crate::mapped::record(&row.molecule_chembl_id),
         list: header.problems,
     };
-    let attribution = Attribution {
-        approved: None,
-        published: None,
-        source: Text::new("chembl")?,
-        record: problems.record.clone(),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
-        url: header.value.url.clone(),
+    let attribution = {
+        let mut converted = Attribution::new(Text::new("chembl")?);
+        converted.record = problems.record.clone();
+        converted.url = header.value.url.clone();
+        converted
     };
     let mut refusals = header.refusals;
     let names = names(row.molecule_synonyms, &mut problems, &mut refusals);
@@ -70,22 +65,11 @@ pub(super) fn card(row: Molecule, fetched: Option<i64>) -> Result<crate::Mapped<
             "molecule_hierarchy.parent_chembl_id",
             Some(parent.parent_chembl_id.parse()),
         ) {
-            parents.push(DrugIdentityRelation {
-                identity: DrugIdentity {
-                    id,
-                    namespace: Text::new("chembl")?,
-                    name: None,
-                    identity_level: DrugIdentityLevel::Unknown,
-                    r#type: None,
-                    url: None,
-                    version: None,
-                    effective_date: None,
-                    application_numbers: Box::default(),
-                    route: Box::default(),
-                },
-                relation: Text::new("molecule_hierarchy.parent_chembl_id")?,
+            parents.push(DrugIdentityRelation::new(
+                DrugIdentity::new(id, Text::new("chembl")?, DrugIdentityLevel::Unknown),
+                Text::new("molecule_hierarchy.parent_chembl_id")?,
                 attribution,
-            });
+            ));
         } else {
             refusals = crate::Refusal::Refused;
         }
@@ -104,13 +88,13 @@ pub(super) fn card(row: Molecule, fetched: Option<i64>) -> Result<crate::Mapped<
         available_sections: sections.into(),
         next: Box::default(),
         content_revision: None,
-        details: biodata::DrugRecordDetails {
-            alternate_names: names.all.into(),
-            official_names: names.official.into(),
-            brand_names: names.brand.into(),
-            code_names: names.code.into(),
-            version: None,
-            updated: None,
+        details: {
+            let mut record = biodata::DrugRecordDetails::default();
+            record.alternate_names = names.all.into();
+            record.official_names = names.official.into();
+            record.brand_names = names.brand.into();
+            record.code_names = names.code.into();
+            record
         },
     };
     Ok(crate::Mapped {
@@ -140,22 +124,16 @@ fn cross_references(
         let source = problems.checked_text("cross_references.xref_src", Some(&r.xref_src));
         let name = problems.text("cross_references.xref_name", r.xref_name.as_deref());
         if let (Some(id), Some(source)) = (id, source) {
-            references.push(DrugIdentityRelation {
-                identity: DrugIdentity {
-                    id,
-                    namespace: source,
-                    name,
-                    identity_level: DrugIdentityLevel::Unknown,
-                    r#type: None,
-                    url: None,
-                    version: None,
-                    effective_date: None,
-                    application_numbers: Box::default(),
-                    route: Box::default(),
+            references.push(DrugIdentityRelation::new(
+                {
+                    let mut record = DrugIdentity::new(id, source, DrugIdentityLevel::Unknown);
+                    record.name = name;
+
+                    record
                 },
-                relation: Text::new("cross_references")?,
-                attribution: attribution.clone(),
-            });
+                Text::new("cross_references")?,
+                attribution.clone(),
+            ));
         } else {
             *refusals = crate::Refusal::Refused;
         }

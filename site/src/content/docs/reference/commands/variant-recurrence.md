@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: variant recurrence
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 Get genetic variant observations in a cohort. Sources: cbioportal.
@@ -55,7 +55,7 @@ biomcp variant recurrence 'NC_000007.13:g.140494253G>A' --source cbioportal \
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-recurrence/13`](/reference/schemas/biomcp-variant-recurrence-13/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-recurrence/14`](/reference/schemas/biomcp-variant-recurrence-14/), whose page lists its fields.
 
 ## Next
 

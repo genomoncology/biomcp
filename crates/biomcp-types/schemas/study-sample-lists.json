@@ -1010,6 +1010,7 @@
         "sampleCount": {
           "description": "Number of samples reported for the list from cBioPortal's `sampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1121,7 +1122,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.study-sample-lists/5",
+  "$id": "biomcp.study-sample-lists/6",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1198,7 +1199,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.study-sample-lists/5",
+      "const": "biomcp.study-sample-lists/6",
       "type": "string"
     },
     "sources": {

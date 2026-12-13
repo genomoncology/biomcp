@@ -137,6 +137,7 @@
         "number_of_individuals": {
           "description": "Number of individuals the row counts; no unique-person total is implied.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1177,7 +1178,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.gwas-ancestries/6",
+  "$id": "biomcp.gwas-ancestries/7",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1254,7 +1255,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.gwas-ancestries/6",
+      "const": "biomcp.gwas-ancestries/7",
       "type": "string"
     },
     "sources": {

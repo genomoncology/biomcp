@@ -137,10 +137,12 @@ impl From<RawEdge> for Edge {
             refusals,
             citing_paper: raw.citing_paper,
             cited_paper: raw.cited_paper,
-            citation: biodata::CitationClassification {
-                intents,
-                unlisted_intents: unlisted_intents.into(),
-                influential: is_influential,
+            citation: {
+                let mut record = biodata::CitationClassification::default();
+                record.intents = intents;
+                record.unlisted_intents = unlisted_intents.into();
+                record.influential = is_influential;
+                record
             },
             contexts,
             contexts_refused,

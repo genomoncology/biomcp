@@ -161,8 +161,10 @@ pub(super) fn level_counts(pairs: &[Pair]) -> Box<[biomcp_types::DrugLevelCount]
     counts
         .into_values()
         .map(|(level, count)| biomcp_types::DrugLevelCount {
-            level: biodata::DrugInteractionLevel {
-                level: level.cloned(),
+            level: {
+                let mut record = biodata::DrugInteractionLevel::default();
+                record.level = level.cloned();
+                record
             },
             count,
         })
@@ -177,15 +179,10 @@ fn attribution(origin: &Provenance) -> Result<biodata::Attribution, biodata::Err
         .map(|(_, path)| *path)
         .ok_or(biodata::Error::TextEmpty)?;
     let filename = path.rsplit('/').next().ok_or(biodata::Error::TextEmpty)?;
-    Ok(biodata::Attribution {
-        approved: None,
-        published: None,
-        source: Text::new("ddinter")?,
-        record: Some(Text::new(&format!("{filename}:{}", origin.row))?),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
-        url: Some(Text::new(&format!("https://ddinter.scbdd.com{path}"))?),
+    Ok({
+        let mut record = biodata::Attribution::new(Text::new("ddinter")?);
+        record.record = Some(Text::new(&format!("{filename}:{}", origin.row))?);
+        record.url = Some(Text::new(&format!("https://ddinter.scbdd.com{path}"))?);
+        record
     })
 }

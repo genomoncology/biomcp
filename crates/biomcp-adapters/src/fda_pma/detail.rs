@@ -49,7 +49,7 @@ fn large_application(
     let total = first.results.total;
     // The empty supplement cell sorts before every numbered supplement.
     let (mut rows, original_date) = sorted_page(leg, query, selector, 0, 2, total)?;
-    let mut gap = revision_gap(first.last_updated, original_date);
+    let mut gap = revision_gap(first.last_updated(), original_date);
     let conflict = identity(&rows, query);
     rows.truncate(1);
     if conflict.is_some() || query.section() != Some(DiagnosticSection::Supplements) {
@@ -63,7 +63,7 @@ fn large_application(
             .ok_or_else(|| biomcp_fetch::bad_reply(Source::FdaPma, Some(200)))?;
         let limit = query.section_limit().min(NATIVE_PAGE);
         let (supplements, date) = sorted_page(leg, query, selector, skip, limit, total)?;
-        gap = gap.or_else(|| revision_gap(first.last_updated, date));
+        gap = gap.or_else(|| revision_gap(first.last_updated(), date));
         let conflict = identity(&supplements, query);
         rows.extend(supplements);
         return Ok(mapped(rows, Some(supplement_total), conflict, gap));
@@ -80,7 +80,7 @@ fn sorted_page(
     total: u64,
 ) -> Result<(Vec<raw::Record>, Option<PartialDate>), RequestError> {
     match page(leg, query, selector, skip, limit, Some(total))? {
-        raw::Response::Page { meta, results } => Ok((results, meta.last_updated)),
+        raw::Response::Page { meta, results } => Ok((results, meta.last_updated())),
         raw::Response::Absent { .. } => Err(biomcp_fetch::bad_reply(Source::FdaPma, Some(404))),
     }
 }

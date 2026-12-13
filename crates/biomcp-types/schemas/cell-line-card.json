@@ -438,7 +438,7 @@
         "created": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -449,7 +449,7 @@
         "updated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -1243,8 +1243,9 @@
       "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -1437,6 +1438,31 @@
         "record.declined",
         "filter.unsupported"
       ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -2623,7 +2649,7 @@
         "updated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -2739,7 +2765,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.cell-line-card/10",
+  "$id": "biomcp.cell-line-card/11",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -2816,7 +2842,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.cell-line-card/10",
+      "const": "biomcp.cell-line-card/11",
       "type": "string"
     },
     "sources": {

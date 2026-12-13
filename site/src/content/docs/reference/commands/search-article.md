@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search article
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-13
 ---
 
 Search research articles and biomedical papers. Sources: europepmc, litsense, litvar, pubmed, pubtator, semantic-scholar.
@@ -66,7 +66,7 @@ biomcp search article 'KRAS G12C sotorasib' --since 2024 --sort date --limit 5
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.article-page/13`](/reference/schemas/biomcp-article-page-13/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.article-page/14`](/reference/schemas/biomcp-article-page-14/), whose page lists its fields.
 
 ## Next
 

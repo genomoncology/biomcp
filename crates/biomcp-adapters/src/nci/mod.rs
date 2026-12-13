@@ -114,9 +114,10 @@ impl Trial {
                 self.diseases
                     .iter()
                     .take(CARD_DISEASES)
-                    .map(|d| biodata::TrialDiseaseRef {
-                        name: d.name.clone(),
-                        ncit_id: d.ncit_id.clone(),
+                    .map(|d| {
+                        let mut record = biodata::TrialDiseaseRef::new(d.ncit_id.clone());
+                        record.name = d.name.clone();
+                        record
                     })
                     .collect(),
             ),
@@ -178,11 +179,11 @@ use biomcp_fetch::{Input, Read};
 pub mod biomarker;
 pub mod organization;
 mod parameters;
-pub use parameters::parameters;
 use biomcp_fetch::{
     Arg, BadReply, Credential, Endpoint, Freshness, KeyPlace, KeyUse, Leg, Reply, RequestError,
     SecretName, SourceSpec,
 };
+pub use parameters::parameters;
 use std::time::Duration;
 /// NCI requires the user's own API key for every request, including health probes.
 pub static SPEC: SourceSpec = SourceSpec {

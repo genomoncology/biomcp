@@ -57,10 +57,8 @@ pub(in crate::article) fn join(
 fn capped(
     indexing: &biodata::ArticleIndexing,
 ) -> biodata::ArticleIndexing<biomcp_types::Capped<biodata::Affiliation>> {
-    biodata::ArticleIndexing {
-        mesh: indexing.mesh.clone(),
-        keywords: indexing.keywords.clone(),
-        affiliations: biomcp_types::Capped {
+    {
+        let mut record = biodata::ArticleIndexing::new(biomcp_types::Capped {
             total: indexing.affiliations.len() as u64,
             items: indexing
                 .affiliations
@@ -69,7 +67,10 @@ fn capped(
                 .cloned()
                 .map(biodata::Affiliation::from)
                 .collect(),
-        },
-        orcids: indexing.orcids.clone(),
+        });
+        record.mesh = indexing.mesh.clone();
+        record.keywords = indexing.keywords.clone();
+        record.orcids = indexing.orcids.clone();
+        record
     }
 }

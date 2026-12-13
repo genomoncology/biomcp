@@ -1,9 +1,9 @@
 //! ChEMBL single-protein targets of one UniProt accession, with ChEMBL's own assay and activity totals.
 use super::SPEC as CHEMBL;
 use super::cell::PageMeta;
+use biodata::ProteinChemblTarget;
 use biodata::{Text, UniProtIsoform};
 use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, Reply, RequestError};
-use biodata::ProteinChemblTarget;
 use biomcp_types::{ProteinChembl, Source};
 use serde::Deserialize;
 /// One protein's section takes three paced ChEMBL reads: on 2026-11-17 a fresh target lookup took
@@ -109,12 +109,15 @@ pub fn protein_targets(
     let mut items = Vec::new();
     for t in reply.targets {
         let id = checked(&t.target_chembl_id)?;
-        items.push(ProteinChemblTarget {
-            assay_count: total(leg, &ASSAYS, &t.target_chembl_id)?,
-            activity_count: total(leg, &ACTIVITIES, &t.target_chembl_id)?,
-            id,
-            name: t.pref_name.as_deref().map(checked).transpose()?,
-            organism: t.organism.as_deref().map(checked).transpose()?,
+        items.push({
+            let mut record = ProteinChemblTarget::new(
+                id,
+                total(leg, &ASSAYS, &t.target_chembl_id)?,
+                total(leg, &ACTIVITIES, &t.target_chembl_id)?,
+            );
+            record.name = t.pref_name.as_deref().map(checked).transpose()?;
+            record.organism = t.organism.as_deref().map(checked).transpose()?;
+            record
         });
     }
     Ok(ProteinChembl {

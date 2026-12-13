@@ -2,14 +2,18 @@
 //!
 //! FDA's live page (2026-11-14) prints every date in parentheses in the device cell, one per
 //! listed device number, as `MM/DD/YYYY` or once `M/DD/YYYY`. Two cells are malformed there
-//! (`08/22/0218`, `06/28/ 2024`); they are not repaired, so those rows have no date.
-use biodata::PartialDate;
+//! (`08/22/0218`, `06/28/ 2024`); those rows keep the source cell and have no checked date.
+use biodata::{PartialDate, PublisherDate};
 
 /// FDA's premarket approval pathway began in 1976, so an earlier year is a typo.
 const FIRST_YEAR: u16 = 1976;
 
-/// The newest date when every parenthesized group in the cell is one valid date.
-pub(super) fn row_date(cell: &str) -> Option<PartialDate> {
+/// The newest checked date, or the source cell when its date groups cannot be read.
+pub(super) fn row_date(cell: &str) -> Option<PublisherDate> {
+    cell.contains(['(', ')']).then(|| PublisherDate::read(cell, newest_date(cell)))
+}
+
+fn newest_date(cell: &str) -> Option<PartialDate> {
     let mut newest: Option<PartialDate> = None;
     let mut rest = cell;
     while let Some(open) = rest.find('(') {

@@ -33,26 +33,26 @@ impl Cell {
             "cell_source_tax_id",
             taxon.map(|n| std::num::NonZeroU32::new(n).map(|n| n.get()).ok_or(())),
         );
-        CellLineChemblRecord {
-            id: r.cell_chembl_id,
-            cell_id: biodata::Identifier {
-                namespace: problems.text("cell_id.namespace", Some("ChEMBL")).into(),
-                id: r.cell_id,
-            },
-            cellosaurus_id: r.cellosaurus_id,
-            name: problems.field("cell_name", r.cell_name).map(Into::into),
-            description: problems
+        {
+            let mut record = CellLineChemblRecord::new(
+                r.cell_chembl_id,
+                biodata::Identifier::new(biodata::text!("ChEMBL"), r.cell_id),
+                r.cellosaurus_id,
+            );
+            record.name = problems.field("cell_name", r.cell_name).map(Into::into);
+            record.description = problems
                 .field("cell_description", r.cell_description)
-                .map(Into::into),
-            organism: problems
+                .map(Into::into);
+            record.organism = problems
                 .field("cell_source_organism", r.cell_source_organism)
-                .map(Into::into),
-            taxon,
-            tissue: problems
+                .map(Into::into);
+            record.taxon = taxon;
+            record.tissue = problems
                 .field("cell_source_tissue", r.cell_source_tissue)
-                .map(Into::into),
-            clo: problems.field("clo_id", r.clo_id),
-            efo: problems.field("efo_id", r.efo_id),
+                .map(Into::into);
+            record.clo = problems.field("clo_id", r.clo_id);
+            record.efo = problems.field("efo_id", r.efo_id);
+            record
         }
     }
 }
@@ -78,9 +78,9 @@ pub fn to_cells(reply: &[u8]) -> Result<Vec<CellLineChemblRecord>, crate::Conver
 }
 fetch! {
 use super::SPEC;
+use biodata::SourceRelease;
 use biomcp_fetch::Input;
 use biomcp_fetch::{Arg, BadReply, Freshness, Leg, Reply, ReplyMetadata, RequestError};
-use biodata::SourceRelease;
 const CELLS: biomcp_fetch::Endpoint = SPEC.get("/cell_line.json").fresh(Freshness::Days(1));
 const ASSAYS: biomcp_fetch::Endpoint = SPEC.get("/assay.json").fresh(Freshness::Days(1));
 const STATUS: biomcp_fetch::Endpoint = SPEC.get("/status.json").fresh(Freshness::Days(1));
@@ -245,7 +245,7 @@ pub fn assay_count(leg: &Leg<'_>, id: &ChemblCellId) -> Result<(u64, ReplyMetada
 #[derive(Debug, Deserialize)]
 struct Release {
     chembl_db_version: Option<crate::raw::Field<biodata::Text>>,
-    chembl_release_date: Option<crate::raw::Field<biodata::PartialDate>>,
+    chembl_release_date: Option<crate::raw::Field<crate::source_date::InputDate>>,
 }
 impl Reply for Release {
     fn check(&self) -> Result<(), BadReply> {
@@ -262,12 +262,23 @@ pub fn release(leg: &Leg<'_>) -> Result<crate::Mapped<SourceRelease>, RequestErr
         record: None,
         list: Vec::new(),
     };
-    let value = SourceRelease {
-        version: problems.required_field("chembl_db_version", r.chembl_db_version),
-        updated: problems.required_field("chembl_release_date", r.chembl_release_date),
+    let value = {
+        let mut record = SourceRelease::default();
+        record.version = problems.required_field("chembl_db_version", r.chembl_db_version);
+        record.updated = problems
+            .required_field("chembl_release_date", r.chembl_release_date)
+            .map(Into::into);
+        record
     };
-    let date = value.updated.map(|date| date.to_string());
-    let version = value.version.clone().map(biomcp_types::RegistryVersion::from);
+    let date = value
+        .updated
+        .as_ref()
+        .and_then(biodata::PublisherDate::date)
+        .map(|date| date.to_string());
+    let version = value
+        .version
+        .clone()
+        .map(biomcp_types::RegistryVersion::from);
     leg.registry_release(date.as_deref(), version.as_ref());
     Ok(crate::Mapped {
         refusals: crate::Refusal::None,

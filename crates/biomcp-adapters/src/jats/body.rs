@@ -19,11 +19,12 @@ impl BodyRow {
         context: bool,
     ) -> Self {
         Self {
-            block: ArticleBodyBlock {
-                plain: SourceText::from(plain),
-                markdown: SourceText::from(markdown),
-                references,
-                paragraphs: paragraphs.into(),
+            block: {
+                let mut record =
+                    ArticleBodyBlock::new(SourceText::from(plain), SourceText::from(markdown));
+                record.references = references;
+                record.paragraphs = paragraphs.into();
+                record
             },
             context,
         }

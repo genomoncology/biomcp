@@ -33,12 +33,14 @@ impl super::Trial {
             }
             count += 1;
             if card.matched_site.is_none() {
-                card.matched_site = Some(biodata::TrialSiteSummary {
-                    name: org_name,
-                    city: p.source_field("sites.org_city", row.org_city),
-                    state_or_province: p
-                        .source_field("sites.org_state_or_province", row.org_state_or_province),
-                    recruitment_status: p.field("sites.recruitment_status", row.recruitment_status),
+                card.matched_site = Some({
+                    let mut record = biodata::TrialSiteSummary::new(org_name);
+                    record.city = p.source_field("sites.org_city", row.org_city);
+                    record.state_or_province =
+                        p.source_field("sites.org_state_or_province", row.org_state_or_province);
+                    record.recruitment_status =
+                        p.field("sites.recruitment_status", row.recruitment_status);
+                    record
                 });
             }
         }

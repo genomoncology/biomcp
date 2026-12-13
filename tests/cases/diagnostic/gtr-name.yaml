@@ -35,7 +35,7 @@
       ],
       "max_bytes": 4080,
       "expect": {
-        "/schema": "biomcp.diagnostic-page/7",
+        "/schema": "biomcp.diagnostic-page/8",
         "/query/name": "hereditary cancer",
         "/page/total": 3,
         "/page/returned": 3,

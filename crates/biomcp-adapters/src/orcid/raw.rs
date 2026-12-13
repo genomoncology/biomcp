@@ -64,18 +64,18 @@ impl Person {
         };
         Ok(Mapped {
             refusals: crate::Refusal::None,
-            value: Some(AuthorCard {
-                header: AuthorHeader {
-                    id: AuthorId::Orcid(id.clone()),
-                    name: display,
-                    affiliations: None,
-                    counts: None,
-                },
-                url: Some(
+            value: Some({
+                let mut record = AuthorCard::new({
+                    let mut record = AuthorHeader::new(AuthorId::Orcid(id.clone()));
+                    record.name = display;
+                    record
+                });
+                record.url = Some(
                     format!("https://orcid.org/{id}")
                         .parse()
                         .map_err(|_| BadReply)?,
-                ),
+                );
+                record
             }),
             problems: problems.list,
         })

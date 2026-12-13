@@ -8,13 +8,16 @@ impl Eligibility {
         let minimum_age = age("minimumAge", self.minimum_age, problems);
         let maximum_age = age("maximumAge", self.maximum_age, problems);
         let (sex, unlisted_sex) = super::listed("sex", self.sex, problems);
-        TrialEligibility {
-            minimum_age,
-            maximum_age,
-            sex,
-            unlisted_sex,
-            healthy_volunteers: problems.field("healthyVolunteers", self.healthy_volunteers),
-            criteria: problems.field("eligibilityCriteria", self.eligibility_criteria),
+        {
+            let mut record = TrialEligibility::default();
+            record.minimum_age = minimum_age;
+            record.maximum_age = maximum_age;
+            record.sex = sex;
+            record.unlisted_sex = unlisted_sex;
+            record.healthy_volunteers =
+                problems.field("healthyVolunteers", self.healthy_volunteers);
+            record.criteria = problems.field("eligibilityCriteria", self.eligibility_criteria);
+            record
         }
     }
 }

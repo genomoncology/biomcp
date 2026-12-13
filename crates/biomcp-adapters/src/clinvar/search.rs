@@ -233,20 +233,23 @@ fn mapped_page(page: Page, summaries: Option<Summaries>, matched: Option<&Matche
                     return None;
                 };
                 record_id = accession;
-                label = problems
-                    .optional("title", Some(crate::mapped::source_text(&summary.title)))
-                    ;
+                label =
+                    problems.optional("title", Some(crate::mapped::source_text(&summary.title)));
             }
             let record = SourceRecord::unstated(record_id, None);
             Some(VariantHeader {
-                identity: Variant {
-                    ids: ids.into(),
-                    representations: Box::default(),
-                    genes: Box::default(),
-                    unchecked_representations: Box::default(),
+                identity: {
+                    let mut record = Variant::default();
+                    record.ids = ids.into();
+
+                    record
                 },
                 requested: None,
-                label: Box::new(biodata::ClinvarVariationTitle { label }),
+                label: Box::new({
+                    let mut record = biodata::ClinvarVariationTitle::default();
+                    record.label = label;
+                    record
+                }),
                 transcripts: Box::default(),
                 source: Source::ClinVar,
                 record,

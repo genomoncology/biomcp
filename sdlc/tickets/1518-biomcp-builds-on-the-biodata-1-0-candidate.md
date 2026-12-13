@@ -1,6 +1,7 @@
 # 1518 — BioMCP builds on the BioData 1.0 candidate
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 2c3735f32f8e3e0e3f5644d0e7deed28d55128be
 
 ## Outcome
 

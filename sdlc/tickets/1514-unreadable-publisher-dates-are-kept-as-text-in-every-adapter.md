@@ -1,6 +1,7 @@
 # 1514 — Unreadable publisher dates are kept as text in every adapter
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 9a345e2de38aec6f85145dcba6d535070080cb46
 
 ## Outcome
 

@@ -28,18 +28,24 @@ impl Resource {
             *refusals = crate::Refusal::Refused;
             return None;
         };
-        Some(biodata::StudyResourceCount {
-            resource_id,
-            display_name: problems.required_field("resourceCounts.displayName", self.display_name),
-            description: problems.required_field("resourceCounts.description", self.description),
-            resource_type: problems
-                .required_field("resourceCounts.resourceType", self.resource_type),
-            priority: problems.required_field("resourceCounts.priority", self.priority),
-            open_by_default: self.open_by_default,
-            cancer_study_identifier: self.cancer_study_identifier,
-            sample_count: problems.required_field("resourceCounts.sampleCount", self.sample_count),
-            patient_count: problems
-                .required_field("resourceCounts.patientCount", self.patient_count),
+        Some({
+            let mut record = biodata::StudyResourceCount::new(
+                resource_id,
+                self.open_by_default,
+                self.cancer_study_identifier,
+            );
+            record.display_name =
+                problems.required_field("resourceCounts.displayName", self.display_name);
+            record.description =
+                problems.required_field("resourceCounts.description", self.description);
+            record.resource_type =
+                problems.required_field("resourceCounts.resourceType", self.resource_type);
+            record.priority = problems.required_field("resourceCounts.priority", self.priority);
+            record.sample_count =
+                problems.required_field("resourceCounts.sampleCount", self.sample_count);
+            record.patient_count =
+                problems.required_field("resourceCounts.patientCount", self.patient_count);
+            record
         })
     }
 }

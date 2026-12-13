@@ -33,7 +33,7 @@ pub struct VariantRecurrence {
     pub terms: RecurrenceTerms,
 }
 impl super::ResponseBody for VariantRecurrence {
-    const SCHEMA: &'static str = "biomcp.variant-recurrence/13";
+    const SCHEMA: &'static str = "biomcp.variant-recurrence/14";
     type Query = VariantRecurrenceQuery;
 }
 /// Public access grants no study-specific commercial reuse permission.

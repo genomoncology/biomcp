@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get disease
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Get disease details and source statistics. Sources: clingen, gencc, monarch, mydisease, ols, orphadata, seer.
@@ -74,7 +74,7 @@ biomcp get disease 55 survival --source seer --sex 3 --race 1 --age-range 1 \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.disease-card/7`](/reference/schemas/biomcp-disease-card-7/), [`biomcp.disease-genes/10`](/reference/schemas/biomcp-disease-genes-10/), [`biomcp.disease-hierarchy/6`](/reference/schemas/biomcp-disease-hierarchy-6/), [`biomcp.disease-hpo-page/1`](/reference/schemas/biomcp-disease-hpo-page-1/), [`biomcp.disease-incidence/8`](/reference/schemas/biomcp-disease-incidence-8/), [`biomcp.disease-page/6`](/reference/schemas/biomcp-disease-page-6/), [`biomcp.disease-phenotypes/10`](/reference/schemas/biomcp-disease-phenotypes-10/), [`biomcp.disease-prevalence/2`](/reference/schemas/biomcp-disease-prevalence-2/), [`biomcp.disease-sites/7`](/reference/schemas/biomcp-disease-sites-7/), [`biomcp.disease-survival/8`](/reference/schemas/biomcp-disease-survival-8/), [`biomcp.disease-synonyms/6`](/reference/schemas/biomcp-disease-synonyms-6/), [`biomcp.disease-validity/1`](/reference/schemas/biomcp-disease-validity-1/), [`biomcp.disease-xrefs/6`](/reference/schemas/biomcp-disease-xrefs-6/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.disease-card/8`](/reference/schemas/biomcp-disease-card-8/), [`biomcp.disease-genes/11`](/reference/schemas/biomcp-disease-genes-11/), [`biomcp.disease-hierarchy/7`](/reference/schemas/biomcp-disease-hierarchy-7/), [`biomcp.disease-hpo-page/1`](/reference/schemas/biomcp-disease-hpo-page-1/), [`biomcp.disease-incidence/9`](/reference/schemas/biomcp-disease-incidence-9/), [`biomcp.disease-page/7`](/reference/schemas/biomcp-disease-page-7/), [`biomcp.disease-phenotypes/11`](/reference/schemas/biomcp-disease-phenotypes-11/), [`biomcp.disease-prevalence/3`](/reference/schemas/biomcp-disease-prevalence-3/), [`biomcp.disease-sites/7`](/reference/schemas/biomcp-disease-sites-7/), [`biomcp.disease-survival/9`](/reference/schemas/biomcp-disease-survival-9/), [`biomcp.disease-synonyms/7`](/reference/schemas/biomcp-disease-synonyms-7/), [`biomcp.disease-validity/1`](/reference/schemas/biomcp-disease-validity-1/), [`biomcp.disease-xrefs/7`](/reference/schemas/biomcp-disease-xrefs-7/), whose page lists its fields.
 
 ## Next
 

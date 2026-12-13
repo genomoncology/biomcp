@@ -10,6 +10,34 @@
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
       "type": "string"
     },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
       "maxLength": 1048576,
@@ -18,7 +46,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.drug-recall-header/3",
+  "$id": "biodata.drug-recall-header/4",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One FDA drug recall record's header, independent of its recall event.",
   "properties": {
@@ -47,7 +75,7 @@
     "initiated": {
       "anyOf": [
         {
-          "$ref": "#/$defs/PartialDate"
+          "$ref": "#/$defs/PublisherDate"
         },
         {
           "type": "null"
@@ -73,7 +101,7 @@
     "reported": {
       "anyOf": [
         {
-          "$ref": "#/$defs/PartialDate"
+          "$ref": "#/$defs/PublisherDate"
         },
         {
           "type": "null"

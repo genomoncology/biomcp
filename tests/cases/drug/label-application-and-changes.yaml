@@ -56,7 +56,7 @@
       ],
       "exit": 0,
       "expect": {
-        "/schema": "biomcp.drug-sections/4",
+        "/schema": "biomcp.drug-sections/5",
         "/status": "complete",
         "/result/identity/application_numbers": [
           "NDA216340"

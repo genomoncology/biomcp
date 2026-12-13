@@ -68,50 +68,49 @@ pub(super) fn features(
                 },
             );
             let evidence_rows = p.fields("evidence", r.evidences);
-            Some(ProteinFeature {
-                feature: UniProtFeature {
-                    protein: r.location.sequence.unwrap_or_else(|| id.clone()),
-                    span,
-                    kind: Term {
-                        label: r.kind,
-                        codings: Box::default(),
-                    },
-                    description: crate::mapped::field_text(
+            Some(ProteinFeature::new(
+                {
+                    let mut converted = UniProtFeature::new(
+                        r.location.sequence.unwrap_or_else(|| id.clone()),
+                        span,
+                        Term::new(r.kind),
+                    );
+                    converted.description = crate::mapped::field_text(
                         &mut p.list,
                         p.source,
                         p.record.clone(),
                         "features.description",
                         r.description,
-                    ),
-                    id: p.source_field("features.featureId", r.feature_id),
-                    original,
-                    alternative: alternative.into_vec(),
-                    evidence: evidence(evidence_rows.into_vec(), p).into_vec(),
+                    );
+                    converted.id = p.source_field("features.featureId", r.feature_id);
+                    converted.original = original;
+                    converted.alternative = alternative.into_vec();
+                    converted.evidence = evidence(evidence_rows.into_vec(), p).into_vec();
+                    converted
                 },
-                attribution: Attribution {
-                    approved: None,
-                    published: None,
-                    source: p
-                        .optional("attribution.source", Some(crate::mapped::text("uniprot")))?,
-                    record: crate::mapped::record(id),
-                    version: p.optional(
+                {
+                    let mut converted = Attribution::new(
+                        p.optional("attribution.source", Some(crate::mapped::text("uniprot")))?,
+                    );
+                    converted.record = crate::mapped::record(id);
+                    converted.version = p.optional(
                         "entryAudit.entryVersion",
                         audit
                             .entry_version
                             .map(|v| crate::mapped::text(&v.to_string())),
-                    ),
-                    release: audit.release.clone(),
-                    submitter: None,
-                    evaluated: audit.last_annotation_update,
-                    url: p.optional(
+                    );
+                    converted.release = audit.release.clone();
+                    converted.evaluated = audit.last_annotation_update.clone();
+                    converted.url = p.optional(
                         "attribution.url",
                         Some(crate::mapped::text(&format!(
                             "https://www.uniprot.org/uniprotkb/{id}/entry"
                         ))),
-                    ),
+                    );
+                    converted
                 },
-                source_coordinates: ProteinCoordinateConvention::OneBasedInclusive,
-            })
+                ProteinCoordinateConvention::OneBasedInclusive,
+            ))
         })
         .collect()
 }
@@ -146,24 +145,26 @@ pub(super) fn comments(
                         Some(Ok(listed)) => (Some(listed), None),
                         Some(Err(_)) => (None, status),
                     };
-                isoforms.push(ProteinIsoform {
-                    ids: p.fields("isoforms.isoformIds", r.isoform_ids),
-                    name,
-                    synonyms,
-                    sequence_status,
-                    unlisted_sequence_status,
-                    sequence_ids,
-                    direct_sequence: ProteinSequenceAvailability::NotChecked,
+                isoforms.push({
+                    let mut record = ProteinIsoform::new(ProteinSequenceAvailability::NotChecked);
+                    record.ids = p.fields("isoforms.isoformIds", r.isoform_ids);
+                    record.name = name;
+                    record.synonyms = synonyms;
+                    record.sequence_status = sequence_status;
+                    record.unlisted_sequence_status = unlisted_sequence_status;
+                    record.sequence_ids = sequence_ids;
+                    record
                 });
             }
         } else if row.comment_type == "FUNCTION" {
             let molecule = p.source_field("function.molecule", row.molecule);
             for paragraph in p.fields("function", row.texts) {
                 let rows = p.fields("evidence", paragraph.evidences);
-                function.push(ProteinFunction {
-                    molecule: molecule.clone(),
-                    text: paragraph.value,
-                    evidence: evidence(rows.into_vec(), p),
+                function.push({
+                    let mut record = ProteinFunction::new(paragraph.value);
+                    record.molecule = molecule.clone();
+                    record.evidence = evidence(rows.into_vec(), p);
+                    record
                 });
             }
         }
@@ -176,17 +177,17 @@ pub(super) fn structures(
 ) -> Vec<ProteinStructureRef> {
     rows.into_iter()
         .filter(|r| r.database.as_str() == "PDB")
-        .map(|r| ProteinStructureRef {
-            url: p.optional(
+        .map(|r| {
+            let mut record = ProteinStructureRef::new(r.database, r.id);
+            record.url = p.optional(
                 "structures.url",
                 Some(crate::mapped::text(&format!(
                     "https://www.rcsb.org/structure/{}",
-                    r.id
+                    record.id
                 ))),
-            ),
-            namespace: r.database,
-            id: r.id,
-            properties: p.fields("structures.properties", r.properties),
+            );
+            record.properties = p.fields("structures.properties", r.properties);
+            record
         })
         .collect()
 }

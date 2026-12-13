@@ -488,3 +488,87 @@ fn alphagenome_scoring_stream_becomes_values_read_against_its_request() {
         assert!(to_values(&request, &reply).is_err(), "{why} is refused");
     }
 }
+
+#[test]
+fn clinvar_references_keep_their_roles_and_observations_repeat() {
+    let rows = clinvar::to_assertions(&reply(
+        "variant/assertions/clinvar-kind/clinvar/548b0511bfbce9b404768064211cb0165d6c3d9b8045fa48b0e0eabcf88afee6.json",
+    ).unwrap()).unwrap();
+    let find = |id| {
+        rows.iter()
+            .find(|row| {
+                row.record
+                    .as_ref()
+                    .is_some_and(|value| value.as_str() == id)
+            })
+            .unwrap()
+    };
+    let supported = find("SCV000605739");
+    let detail = supported.detail.as_ref().unwrap();
+    let statement = supported.statement.as_ref().unwrap();
+    assert_eq!(
+        statement
+            .citations
+            .iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>(),
+        ["22889855", "18036263", "21946536", "14534301", "28490613"]
+    );
+    assert!(detail.references.iter().any(|reference| {
+        reference.role == biodata::SourceReferenceRole::Method
+            && reference
+                .method
+                .as_ref()
+                .is_some_and(|label| label.as_str() == "LMM Criteria")
+            && reference.id.as_str() == "24033266"
+    }));
+    let doi = find("SCV002025914").detail.as_ref().unwrap();
+    assert!(doi.references.iter().any(|reference| {
+        reference.role == biodata::SourceReferenceRole::ClassificationSupport
+            && reference.system == biodata::SourceReferenceSystem::Doi
+            && reference.id.as_str() == "10.3389/fgene.2022.834265"
+    }));
+    let observed = &find("SCV000145310").detail.as_ref().unwrap().observations;
+    assert_eq!(observed.len(), 3);
+    assert!(observed.iter().all(|row| {
+        row.origin
+            .as_ref()
+            .is_some_and(|origin| origin.as_str() == "germline")
+    }));
+}
+
+#[test]
+fn clinvar_does_not_pair_a_method_with_a_different_methods_citation() {
+    let archive = format!(
+        r#"{ARCHIVE_START}<ClassifiedRecord><ClinicalAssertionList><ClinicalAssertion>
+            <ClinVarAccession Accession="SCV000000001" Version="1"/>
+            <Classification>{SINGLE}<GermlineClassification>Benign</GermlineClassification>
+              <Citation><ID Source="PubMed">12345</ID></Citation>
+            </Classification>
+            <AttributeSet><Attribute Type="AssertionMethod">ACMG Guidelines, 2015</Attribute>
+              <Citation><ID Source="PubMed">11111</ID></Citation></AttributeSet>
+            <AttributeSet><Attribute Type="AssertionMethod">Another method</Attribute>
+              <Citation><ID Source="PubMed">25741868</ID></Citation></AttributeSet>
+        </ClinicalAssertion></ClinicalAssertionList></ClassifiedRecord></VariationArchive></ClinVarResult-Set>"#
+    );
+    let rows = clinvar::to_assertions(archive.as_bytes()).unwrap();
+    let row = rows
+        .iter()
+        .find(|row| row.kind == biodata::AssertionKind::Scv)
+        .unwrap();
+    let statement = row.statement.as_ref().unwrap();
+    assert!(statement.classification.codings.is_empty());
+    assert_eq!(statement.citations[0].to_string(), "12345");
+    let references = &row.detail.as_ref().unwrap().references;
+    assert_eq!(references.len(), 3);
+    assert_eq!(
+        references[1].method.as_ref().unwrap().as_str(),
+        "ACMG Guidelines, 2015"
+    );
+    assert_eq!(references[1].id.as_str(), "11111");
+    assert_eq!(
+        references[2].method.as_ref().unwrap().as_str(),
+        "Another method"
+    );
+    assert_eq!(references[2].id.as_str(), "25741868");
+}

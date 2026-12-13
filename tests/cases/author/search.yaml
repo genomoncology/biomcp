@@ -12,7 +12,7 @@
       ],
       "expect": {
         "/status": "complete",
-        "/schema": "biomcp.author-page/6",
+        "/schema": "biomcp.author-page/7",
         "/result/items/*/id": [
           "semantic-scholar:901",
           "semantic-scholar:902"

@@ -71,7 +71,11 @@ pub(super) fn answer(
             source: SOURCE,
             data: TrialDocumentText {
                 document,
-                cover: biodata::TrialDocumentCover { version },
+                cover: {
+                    let mut record = biodata::TrialDocumentCover::default();
+                    record.version = version;
+                    record
+                },
                 text,
                 hits,
             },

@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search pgx
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Search CPIC pairs or ClinPGx clinical annotations. Sources: clinpgx, cpic.
@@ -48,7 +48,7 @@ biomcp search pgx --gene DPYD --source cpic --limit 1 --cpic-level B/C
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.pgx-discovery/1`](/reference/schemas/biomcp-pgx-discovery-1/), [`biomcp.pgx-page/7`](/reference/schemas/biomcp-pgx-page-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.pgx-discovery/2`](/reference/schemas/biomcp-pgx-discovery-2/), [`biomcp.pgx-page/8`](/reference/schemas/biomcp-pgx-page-8/), whose page lists its fields.
 
 ## Next
 

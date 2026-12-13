@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get article
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 Get research article details. Sources: europepmc, icite, pmc-oa, pubmed, pubtator, semantic-scholar.
@@ -55,7 +55,7 @@ biomcp get article PPR1295425 fulltext
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.article-cards/11`](/reference/schemas/biomcp-article-cards-11/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.article-cards/12`](/reference/schemas/biomcp-article-cards-12/), whose page lists its fields.
 
 ## Next
 

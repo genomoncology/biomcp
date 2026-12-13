@@ -165,7 +165,7 @@
       "type": "object"
     },
     "Reply_ExpressionSyntax": {
-      "description": "Published syntax label for a source-preserved expression.",
+      "description": "Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.",
       "type": "string",
       "x-enum-descriptions": [
         " HGVS genomic description.",
@@ -177,8 +177,7 @@
         " HGVS circular genomic description.",
         " NCBI SPDI interbase description.",
         " gnomAD chromosome-position-reference-alternate identifier.",
-        " Padded VCF chromosome-position-reference-alternate text.",
-        " Source-preserved cytogenetic notation."
+        " Padded VCF chromosome-position-reference-alternate text."
       ],
       "x-extensible-enum": [
         "hgvs.g",
@@ -190,8 +189,7 @@
         "hgvs.o",
         "spdi",
         "gnomad",
-        "vcf",
-        "iscn"
+        "vcf"
       ]
     },
     "Reply_GeneRef": {
@@ -536,7 +534,50 @@
       "type": "string"
     },
     "Reply_Representation": {
-      "description": "One source's own expression, assembly and optional source-stated interbase allele.",
+      "description": "One source's own expression, assembly and optional source-stated interbase allele; a build never disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly.",
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "assembly": {
+                "description": "Stated assembly other than GRCh37.",
+                "enum": [
+                  "GRCh38",
+                  "NCBI36"
+                ]
+              },
+              "build": {
+                "const": "GRCh37",
+                "description": "Caller build GRCh37."
+              }
+            },
+            "required": [
+              "build",
+              "assembly"
+            ]
+          },
+          {
+            "properties": {
+              "assembly": {
+                "description": "Stated assembly other than GRCh38.",
+                "enum": [
+                  "GRCh37",
+                  "NCBI36"
+                ]
+              },
+              "build": {
+                "const": "GRCh38",
+                "description": "Caller build GRCh38."
+              }
+            },
+            "required": [
+              "build",
+              "assembly"
+            ]
+          }
+        ],
+        "description": "A build that disagrees with the known assembly the source states."
+      },
       "properties": {
         "allele": {
           "anyOf": [
@@ -569,7 +610,7 @@
               "type": "null"
             }
           ],
-          "description": "Assembly stated by the source, omitted when absent."
+          "description": "Build the caller placed this form on, omitted when absent; it matches a GRCh37 or GRCh38 stated assembly and is absent beside NCBI36."
         },
         "expression": {
           "$ref": "#/$defs/Reply_Expression",
@@ -1232,6 +1273,7 @@
         "cnaSampleCount": {
           "description": "Number of samples reported for copy-number analysis from cBioPortal's `cnaSampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1267,6 +1309,7 @@
         "patientCount": {
           "description": "Number of patients when reported by cBioPortal's `patientCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1291,6 +1334,7 @@
         "sequencedSampleCount": {
           "description": "Number of sequenced samples from cBioPortal's `sequencedSampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1300,6 +1344,7 @@
         "structuralVariantCount": {
           "description": "Count from cBioPortal's `structuralVariantCount`. The field does not establish whether the count is of variants or samples.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1309,6 +1354,7 @@
         "treatmentCount": {
           "description": "Count from cBioPortal's `treatmentCount` in the publisher's units. The count is not converted to a number of patients or samples.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1330,6 +1376,7 @@
         "allSampleCount": {
           "description": "Total number of samples from cBioPortal's `allSampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1434,6 +1481,7 @@
         "patientCount": {
           "description": "Number of patients counted within this resource alone.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1469,6 +1517,7 @@
         "sampleCount": {
           "description": "Number of samples counted within this resource alone.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1730,7 +1779,7 @@
       "type": "object"
     }
   },
-  "$id": "biomcp.variant-recurrence/13",
+  "$id": "biomcp.variant-recurrence/14",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1807,7 +1856,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.variant-recurrence/13",
+      "const": "biomcp.variant-recurrence/14",
       "type": "string"
     },
     "sources": {

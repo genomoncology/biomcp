@@ -80,6 +80,7 @@
         "citation_count": {
           "description": "Number of citations Semantic Scholar counts for the author's indexed papers.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -98,6 +99,7 @@
         "paper_count": {
           "description": "Number of papers indexed by Semantic Scholar for this author.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1101,7 +1103,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.author-card/7",
+  "$id": "biomcp.author-card/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1178,7 +1180,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.author-card/7",
+      "const": "biomcp.author-card/8",
       "type": "string"
     },
     "sources": {

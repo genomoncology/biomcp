@@ -757,6 +757,7 @@
           "description": "Source base-ten exponent; values below the double range remain exact.",
           "format": "int64",
           "maximum": 0,
+          "minimum": -9007199254740991,
           "type": "integer"
         },
         "mantissa": {
@@ -1383,7 +1384,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.gwas-association/7",
+  "$id": "biomcp.gwas-association/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1460,7 +1461,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.gwas-association/7",
+      "const": "biomcp.gwas-association/8",
       "type": "string"
     },
     "sources": {

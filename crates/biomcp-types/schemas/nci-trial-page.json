@@ -6,7 +6,7 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -17,7 +17,7 @@
         "evaluated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -28,7 +28,7 @@
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -340,7 +340,7 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Identifier as supplied, preserving its scalar type and precision."
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
         },
         "namespace": {
           "$ref": "#/$defs/Reply_IdentifierNamespace",
@@ -782,6 +782,31 @@
         "record.declined",
         "filter.unsupported"
       ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -1564,7 +1589,7 @@
       "description": "A registry date retains its actual or estimated qualifier.",
       "properties": {
         "date": {
-          "$ref": "#/$defs/Reply_PartialDate",
+          "$ref": "#/$defs/Reply_PublisherDate",
           "description": "Checked source date at its original precision."
         },
         "kind": {
@@ -2438,7 +2463,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.nci-trial-page/16",
+  "$id": "biomcp.nci-trial-page/17",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -2515,7 +2540,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.nci-trial-page/16",
+      "const": "biomcp.nci-trial-page/17",
       "type": "string"
     },
     "sources": {

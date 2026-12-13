@@ -53,18 +53,17 @@ macro_rules! pgx_row {
                 problems.text(stringify!($record), Some(&$record.to_string()))?;
                 $(let $id = pgx_row!(@identity problems, $ip, $id $(, $authority)?);)*
                 use $out as Output;
-                Some(Output {
-                    $($id,)*
-                    $($value: pgx_row!(@value problems, $vp, self.$value $(, $value_authority)?),)*
-                    $($nested: self.$nested
-                        .and_then(|row| problems.record($np, row, refusals))
-                        .and_then(|row| row.map(problems, refusals)),)*
-                    $($list: pgx_row!(@list problems, $lp, self.$list $(, $list_authority)?),)*
-                    $($members: problems.records($mp, self.$members, refusals).into_vec().into_iter()
-                        .filter_map(|row| row.map(problems, refusals)).collect(),)*
-                    $($optional: problems.field($op, self.$optional).map(|values| values.into_iter()
-                        .filter_map(|value| problems.field($op, Some(value))).collect()),)*
-                })
+                Some(pgx_row!(@mapped Output::new($($id,)*);
+                $($value = pgx_row!(@value problems, $vp, self.$value $(, $value_authority)?);)*
+                $($nested = self.$nested
+                    .and_then(|row| problems.record($np, row, refusals))
+                    .and_then(|row| row.map(problems, refusals));)*
+                $($list = pgx_row!(@list problems, $lp, self.$list $(, $list_authority)?);)*
+                $($members = problems.records($mp, self.$members, refusals).into_vec().into_iter()
+                    .filter_map(|row| row.map(problems, refusals)).collect();)*
+                $($optional = problems.field($op, self.$optional).map(|values| values.into_iter()
+                    .filter_map(|value| problems.field($op, Some(value))).collect());)*
+                ))
                 })();
                 if mapped.is_none() {
                     *refusals = crate::Refusal::Refused;
@@ -73,6 +72,12 @@ macro_rules! pgx_row {
             }
         }
     };
+    (@mapped $base:expr;) => { $base };
+    (@mapped $base:expr; $($field:ident = $value:expr;)+) => {{
+        let mut output = $base;
+        $(output.$field = $value;)+
+        output
+    }};
     (@identity $problems:ident, $path:literal, $value:ident, $authority:literal) => {
         $problems.optional($path, Some(crate::mapped::identifier($authority, $value)))?
     };

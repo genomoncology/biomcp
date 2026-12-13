@@ -213,6 +213,7 @@
         "count": {
           "description": "Number of trials the registry lists at this organization, across every trial status,\nclosed trials included.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1231,7 +1232,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.organization-page/6",
+  "$id": "biomcp.organization-page/7",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1308,7 +1309,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.organization-page/6",
+      "const": "biomcp.organization-page/7",
       "type": "string"
     },
     "sources": {

@@ -59,6 +59,6 @@ impl DrugIndicationRow {
 }
 
 impl ResponseBody for DrugIndications {
-    const SCHEMA: &'static str = "biomcp.drug-indications/10";
+    const SCHEMA: &'static str = "biomcp.drug-indications/11";
     type Query = DrugGet;
 }

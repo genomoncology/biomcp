@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get author
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Get research author details. Sources: orcid, semantic-scholar.
@@ -32,7 +32,7 @@ biomcp help get author
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.author-card/7`](/reference/schemas/biomcp-author-card-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.author-card/8`](/reference/schemas/biomcp-author-card-8/), whose page lists its fields.
 
 ## Next
 

@@ -45,29 +45,24 @@ impl Eligibility {
     }
 }
 impl Structured {
-    /// A listed sex fills sex; any other value NCI publishes is kept as the structured record's
-    /// unlisted_sex, so the shared eligibility's copy of that field stays empty.
     fn map(self, p: &mut Problems) -> TrialStructuredEligibility {
         let (sex, unlisted_sex) =
             crate::mapped::listed::<TrialSex>(p.field("eligibility.structured.sex", self.sex));
-        TrialStructuredEligibility {
-            eligibility: TrialEligibility {
-                minimum_age: bound(p.field("eligibility.structured.min_age", self.min_age)),
-                maximum_age: bound(p.field("eligibility.structured.max_age", self.max_age)),
-                sex,
-                unlisted_sex: None,
-                healthy_volunteers: p.field(
-                    "eligibility.structured.accepts_healthy_volunteers",
-                    self.accepts_healthy_volunteers,
-                ),
-                criteria: None,
-            },
-            minimum_age_number: age(p, "min", self.min_age_number, self.min_age_unit),
-            maximum_age_number: age(p, "max", self.max_age_number, self.max_age_unit),
-            minimum_age_in_years: years(p, "min", self.min_age_in_years),
-            maximum_age_in_years: years(p, "max", self.max_age_in_years),
-            unlisted_sex,
-        }
+        let mut eligibility = TrialEligibility::default();
+        eligibility.minimum_age = bound(p.field("eligibility.structured.min_age", self.min_age));
+        eligibility.maximum_age = bound(p.field("eligibility.structured.max_age", self.max_age));
+        eligibility.sex = sex;
+        eligibility.unlisted_sex = unlisted_sex;
+        eligibility.healthy_volunteers = p.field(
+            "eligibility.structured.accepts_healthy_volunteers",
+            self.accepts_healthy_volunteers,
+        );
+        let mut structured = TrialStructuredEligibility::new(eligibility);
+        structured.minimum_age_number = age(p, "min", self.min_age_number, self.min_age_unit);
+        structured.maximum_age_number = age(p, "max", self.max_age_number, self.max_age_unit);
+        structured.minimum_age_in_years = years(p, "min", self.min_age_in_years);
+        structured.maximum_age_in_years = years(p, "max", self.max_age_in_years);
+        structured
     }
 }
 /// NCI states an age limit as text, sentinels such as 999 Years included; it stays as published.
@@ -123,13 +118,16 @@ struct Criterion {
 }
 impl Criterion {
     fn map(self, p: &mut Problems) -> TrialCriterion {
-        TrialCriterion {
-            description: p.field("eligibility.unstructured.description", self.description),
-            inclusion: p.field(
+        {
+            let mut record = TrialCriterion::default();
+            record.description = p.field("eligibility.unstructured.description", self.description);
+            record.inclusion = p.field(
                 "eligibility.unstructured.inclusion_indicator",
                 self.inclusion_indicator,
-            ),
-            display_order: p.field("eligibility.unstructured.display_order", self.display_order),
+            );
+            record.display_order =
+                p.field("eligibility.unstructured.display_order", self.display_order);
+            record
         }
     }
 }

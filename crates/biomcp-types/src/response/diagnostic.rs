@@ -121,7 +121,7 @@ pub enum DiagnosticCard {
     Clearance(DiagnosticClearance),
 }
 impl ResponseBody for DiagnosticCard {
-    const SCHEMA: &'static str = "biomcp.diagnostic-card/5";
+    const SCHEMA: &'static str = "biomcp.diagnostic-card/6";
     type Query = DiagnosticGet;
 }
 /// One bounded regulatory fragment from the exact selected native submission.
@@ -170,7 +170,7 @@ page!(
     DiagnosticPage,
     DiagnosticCandidate,
     DiagnosticSearch,
-    "biomcp.diagnostic-page/7",
+    "biomcp.diagnostic-page/8",
     "Source-ordered native diagnostic and medical-device submission candidates.",
     [
         /// Exact openFDA search expression sent for a PMA, 510(k) or device recall page; it names the field each filter matched.
@@ -210,7 +210,7 @@ page!(
     DiagnosticCompanion,
     CompanionDiagnosticRow,
     DiagnosticSearch,
-    "biomcp.diagnostic-companion/6",
+    "biomcp.diagnostic-companion/7",
     "Whole distinct physical companion-table rows, each cell's text stated once, with cell-owned identifiers.",
     [
     /// Immutable local snapshot revision every row of this page was read from, not a publisher row ID.

@@ -3,7 +3,7 @@ use crate::{
     mapped::{Problems, record},
     raw::Field,
 };
-use biodata::{ArticleIdentity, AuthorByline, Doi, PartialDate, Pmcid, Pmid, SemanticScholarId};
+use biodata::{ArticleIdentity, AuthorByline, Doi, Pmcid, Pmid, SemanticScholarId};
 use biomcp_fetch::{Input, Read};
 
 use biomcp_fetch::{Arg, BadReply, Endpoint, Freshness, Leg, Reply, RequestError};
@@ -55,7 +55,7 @@ struct RawPaper {
     title: Option<Field<NativeText>>,
     venue: Option<Field<String>>,
     year: Option<Field<u16>>,
-    publication_date: Option<Field<PartialDate>>,
+    publication_date: Option<Field<crate::source_date::InputDate>>,
     authors: Option<Field<Vec<Field<RawAuthor>>>>,
 }
 #[derive(Debug, Deserialize)]
@@ -108,9 +108,11 @@ impl From<RawPaper> for Paper {
             rows.into_iter()
                 .filter_map(|r| {
                     let r = p.record("authors", r, &mut refusals)?;
-                    Some(AuthorByline {
-                        id: p.field("authors.id", r.id),
-                        name: p.source_field("authors.name", r.name),
+                    Some({
+                        let mut record = AuthorByline::default();
+                        record.id = p.field("authors.id", r.id);
+                        record.name = p.source_field("authors.name", r.name);
+                        record
                     })
                 })
                 .collect()
@@ -119,7 +121,7 @@ impl From<RawPaper> for Paper {
             title: p.field("title", raw.title),
             venue: p.field("venue", raw.venue),
             year: p.field("year", raw.year),
-            date: p.field("date", raw.publication_date),
+            date: p.field("date", raw.publication_date).map(Into::into),
             authors,
         };
         let mut read = Problems {

@@ -1,6 +1,6 @@
 //! Native claim identity survives malformed optional clinical content.
 use super::{
-    claim_content::{citations, condition, evidence_level, native, term, therapies},
+    claim_content::{condition, evidence_level, native, reference, term, therapies},
     claim_vocab as vocab, variant_map, variant_raw as raw,
 };
 use crate::mapped::Problems;
@@ -23,6 +23,7 @@ struct Claim {
     significance: Option<CivicSignificance>,
     direction: Option<Text>,
     native: CivicNativeClaim,
+    references: Box<[biodata::SourceReference]>,
     therapies: Box<[DrugHeader]>,
     assertion: bool,
     context_bad: bool,
@@ -53,7 +54,12 @@ pub(super) fn evidence(
     let strength = cx
         .field("evidenceLevel", raw.evidence_level)
         .map(|label| evidence_level(label, cx));
-    let citations = citations(raw.source, cx);
+    let reference = reference(raw.source, cx);
+    let citations = reference
+        .as_ref()
+        .and_then(biodata::SourceReference::pmid)
+        .into_iter()
+        .collect();
     let native = native(
         significance.as_ref().and_then(|v| term(v.as_str(), cx)),
         strength,
@@ -70,6 +76,7 @@ pub(super) fn evidence(
             significance,
             direction,
             native,
+            references: reference.into_iter().collect(),
             therapies: therapies.1,
             assertion: false,
             context_bad,
@@ -100,12 +107,7 @@ pub(super) fn assertion(
     let condition = condition(raw.disease, cx);
     let therapies = therapies(raw.therapies, cx);
     let interaction = interaction(raw.therapy_interaction_type, &therapies.0, cx);
-    let origin = cx
-        .field("variantOrigin", raw.variant_origin)
-        .map(|label| Term {
-            label,
-            codings: Box::default(),
-        });
+    let origin = cx.field("variantOrigin", raw.variant_origin).map(Term::new);
     let amp = cx.field("ampLevel", raw.amp_level);
     let (classification, strength) =
         if let Some(label) = amp.as_ref().filter(|label| label.as_str() != "NA") {
@@ -113,13 +115,7 @@ pub(super) fn assertion(
                 Some(value) => (Some(value.0), value.1),
                 None => {
                     cx.required::<()>("ampLevel", None);
-                    (
-                        Some(Term {
-                            label: label.clone(),
-                            codings: Box::default(),
-                        }),
-                        None,
-                    )
+                    (Some(Term::new(label.clone())), None)
                 }
             }
         } else {
@@ -144,6 +140,7 @@ pub(super) fn assertion(
             significance,
             direction,
             native,
+            references: Box::default(),
             therapies: therapies.1,
             assertion: true,
             context_bad: context_bad || before != cx.list.len(),
@@ -226,21 +223,24 @@ fn build(mut row: Claim, subject: Option<&VariantRef>, cx: &mut Problems) -> Opt
             })
     };
     Some(MappedClaim {
-        claim: CivicStatement {
-            statement_unmapped: statement.is_none(),
-            native: statement.is_none().then_some(row.native),
-            statement,
-            record: biodata::PublisherRecord {
-                namespace: biodata::IdentifierNamespace::Unknown,
-                id,
-                url: Some(url),
-            },
-            kind: row.kind,
-            status: row.status,
-            direction: row.direction,
-            significance: row.significance,
-            amp_level: row.amp_level,
-            therapy_interaction_type: row.interaction,
+        claim: {
+            let mut record = CivicStatement::new({
+                let mut record =
+                    biodata::PublisherRecord::new(biodata::IdentifierNamespace::Unknown, id);
+                record.url = Some(url);
+                record
+            });
+            record.statement_unmapped = statement.is_none();
+            record.native = statement.is_none().then_some(row.native);
+            record.statement = statement;
+            record.references = row.references;
+            record.kind = row.kind;
+            record.status = row.status;
+            record.direction = row.direction;
+            record.significance = row.significance;
+            record.amp_level = row.amp_level;
+            record.therapy_interaction_type = row.interaction;
+            record
         },
         therapies: row.therapies,
     })

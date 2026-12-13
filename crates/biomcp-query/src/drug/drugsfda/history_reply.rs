@@ -72,15 +72,15 @@ fn version(search: &Search<'_, '_>, at: usize, link: bool) -> Option<LabelVersio
     let v = search.versions.get(at)?;
     let state = search.get(at)?.state;
     Some(LabelVersion {
-        record: biodata::DrugLabelVersion {
-            approved: v.approved,
-            submission: v.submission.clone(),
-            label: if link || !state.read() {
+        record: {
+            let mut record = biodata::DrugLabelVersion::new(v.submission.clone());
+            record.approved = v.approved.map(Into::into);
+            record.label = if link || !state.read() {
                 v.label.clone()
             } else {
                 None
-            },
-            letter: None,
+            };
+            record
         },
         state,
     })
@@ -98,8 +98,10 @@ fn matched(search: &Search<'_, '_>, at: usize) -> Result<Option<LabelVersionMatc
     version.record.letter = found.letter.clone();
     Ok(Some(LabelVersionMatch {
         version,
-        heading: biodata::DrugLabelPassage {
-            heading: opened.heading.as_deref().map(text).transpose()?,
+        heading: {
+            let mut record = biodata::DrugLabelPassage::default();
+            record.heading = opened.heading.as_deref().map(text).transpose()?;
+            record
         },
         sentences: opened
             .sentences
@@ -112,7 +114,7 @@ fn matched(search: &Search<'_, '_>, at: usize) -> Result<Option<LabelVersionMatc
 
 /// A version's submission and its date.
 fn named(v: &LabelVersion) -> String {
-    match v.approved {
+    match v.approved.as_ref().and_then(biodata::PublisherDate::date) {
         Some(date) => format!("{}, approved {date}", v.submission.as_str()),
         None => v.submission.as_str().to_owned(),
     }

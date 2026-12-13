@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get cell-line
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 Get cell line details and cross-references. Sources: cellosaurus.
@@ -55,7 +55,7 @@ biomcp get cell-line CVCL_0004
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.cell-line-card/10`](/reference/schemas/biomcp-cell-line-card-10/), [`biomcp.cell-line-chembl/8`](/reference/schemas/biomcp-cell-line-chembl-8/), [`biomcp.cell-line-identity/7`](/reference/schemas/biomcp-cell-line-identity-7/), [`biomcp.cell-line-names/6`](/reference/schemas/biomcp-cell-line-names-6/), [`biomcp.cell-line-variants/8`](/reference/schemas/biomcp-cell-line-variants-8/), [`biomcp.cell-line-xrefs/7`](/reference/schemas/biomcp-cell-line-xrefs-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.cell-line-card/11`](/reference/schemas/biomcp-cell-line-card-11/), [`biomcp.cell-line-chembl/9`](/reference/schemas/biomcp-cell-line-chembl-9/), [`biomcp.cell-line-identity/8`](/reference/schemas/biomcp-cell-line-identity-8/), [`biomcp.cell-line-names/7`](/reference/schemas/biomcp-cell-line-names-7/), [`biomcp.cell-line-variants/9`](/reference/schemas/biomcp-cell-line-variants-9/), [`biomcp.cell-line-xrefs/8`](/reference/schemas/biomcp-cell-line-xrefs-8/), whose page lists its fields.
 
 ## Next
 

@@ -19,12 +19,12 @@ pub(crate) fn code_name(syn_type: Option<&str>) -> bool {
 /// (as the card's reply lists them), its revision and its links. What BioMCP adds to a card (the
 /// retrieval date, sections, next steps, a computed file revision) is not part of the record.
 pub(crate) fn record(card: biomcp_types::DrugCard) -> biodata::DrugRecord {
-    biodata::DrugRecord {
-        identity: card.header.identity,
-        details: card.details.partitioned(),
-        cross_references: card.cross_references,
-        parents: card.parents,
-        products: card.products,
-        formulations: card.formulations,
+    {
+        let mut record = biodata::DrugRecord::new(card.header.identity, card.details.partitioned());
+        record.cross_references = card.cross_references;
+        record.parents = card.parents;
+        record.products = card.products;
+        record.formulations = card.formulations;
+        record
     }
 }

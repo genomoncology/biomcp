@@ -103,31 +103,34 @@ impl Gene {
                 .and_then(|value: String| cx.text(field, Some(&value)))
         };
         (
-            OncokbCard {
-                gene_type,
-                gene_type_code,
-                highest_sensitive_level: text(
-                    self.highest_sensitive_level,
-                    "highestSensitiveLevel",
-                ),
-                highest_resistance_level: text(
-                    self.highest_resistance_level,
-                    "highestResistanceLevel",
-                ),
-                version: None,
+            {
+                let mut record = OncokbCard::default();
+                record.gene_type = gene_type;
+                record.gene_type_code = gene_type_code;
+                record.highest_sensitive_level =
+                    text(self.highest_sensitive_level, "highestSensitiveLevel");
+                record.highest_resistance_level =
+                    text(self.highest_resistance_level, "highestResistanceLevel");
+                record
             },
-            Oncokb {
-                version: None,
-                summary: text(self.summary, "summary"),
-                background: text(self.background, "background"),
-                grch37: OncokbTranscript {
-                    isoform: text(self.grch37_isoform, "grch37.isoform"),
-                    refseq: text(self.grch37_refseq, "grch37.refseq"),
-                },
-                grch38: OncokbTranscript {
-                    isoform: text(self.grch38_isoform, "grch38.isoform"),
-                    refseq: text(self.grch38_refseq, "grch38.refseq"),
-                },
+            {
+                let mut record = Oncokb::new(
+                    {
+                        let mut record = OncokbTranscript::default();
+                        record.isoform = text(self.grch37_isoform, "grch37.isoform");
+                        record.refseq = text(self.grch37_refseq, "grch37.refseq");
+                        record
+                    },
+                    {
+                        let mut record = OncokbTranscript::default();
+                        record.isoform = text(self.grch38_isoform, "grch38.isoform");
+                        record.refseq = text(self.grch38_refseq, "grch38.refseq");
+                        record
+                    },
+                );
+                record.summary = text(self.summary, "summary");
+                record.background = text(self.background, "background");
+                record
             },
         )
     }

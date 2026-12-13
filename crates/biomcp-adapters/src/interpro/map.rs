@@ -46,16 +46,19 @@ pub(super) fn rows(
                 &mut problems,
                 &mut refusals,
             );
-            rows.push(ProteinDomainMatch {
-                id: entry.metadata.accession.clone(),
-                name: name.clone(),
-                entry_type: entry_type.clone(),
-                protein: id.clone(),
-                protein_length,
-                taxon: Some(9606),
-                locations,
-                member_signatures: signatures.clone().into(),
-                attribution: attribution(&entry.metadata.accession)?,
+            rows.push({
+                let mut record = ProteinDomainMatch::new(
+                    entry.metadata.accession.clone(),
+                    id.clone(),
+                    attribution(&entry.metadata.accession)?,
+                );
+                record.name = name.clone();
+                record.entry_type = entry_type.clone();
+                record.protein_length = protein_length;
+                record.taxon = Some(9606);
+                record.locations = locations;
+                record.member_signatures = signatures.clone().into();
+                record
             });
         }
         all_problems.extend(problems.list);
@@ -68,26 +71,23 @@ pub(super) fn rows(
 }
 
 fn attribution(accession: &biodata::InterProId) -> Result<Attribution, RequestError> {
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: crate::mapped::text("interpro")
-            .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::InterPro, Some(200)))?,
-        record: Some(
+    Ok({
+        let mut record = Attribution::new(
+            crate::mapped::text("interpro")
+                .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::InterPro, Some(200)))?,
+        );
+        record.record = Some(
             crate::mapped::text(accession.as_str())
                 .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::InterPro, Some(200)))?,
-        ),
-        url: Some(
+        );
+        record.url = Some(
             crate::mapped::text(&format!(
                 "https://www.ebi.ac.uk/interpro/entry/InterPro/{}",
                 accession
             ))
             .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::InterPro, Some(200)))?,
-        ),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
+        );
+        record
     })
 }
 
@@ -117,16 +117,16 @@ fn signatures(
                     *refusals = crate::Refusal::Refused;
                     continue;
                 };
-                signatures.push(ProteinMemberSignature {
-                    namespace: database.clone(),
-                    id: accession,
-                    name: crate::mapped::field_text(
+                signatures.push({
+                    let mut converted = ProteinMemberSignature::new(database.clone(), accession);
+                    converted.name = crate::mapped::field_text(
                         &mut problems.list,
                         problems.source,
                         problems.record.clone(),
                         "member_databases.name",
                         Some(name),
-                    ),
+                    );
+                    converted
                 });
             }
         }
@@ -187,19 +187,24 @@ fn locations(
                         *refusals = crate::Refusal::Refused;
                         return None;
                     };
-                    Some(ProteinDomainFragment {
-                        span,
-                        dc_status: crate::mapped::field_code_text(
+                    Some({
+                        let mut converted = ProteinDomainFragment::new(span);
+                        converted.dc_status = crate::mapped::field_code_text(
                             &mut problems.list,
                             problems.source,
                             problems.record.clone(),
                             "dc-status",
                             f.dc_status,
-                        ),
+                        );
+                        converted
                     })
                 })
                 .collect();
-            Some(ProteinDomainLocation { fragments })
+            Some({
+                let mut record = ProteinDomainLocation::default();
+                record.fragments = fragments;
+                record
+            })
         })
         .collect()
 }

@@ -2,7 +2,7 @@
   "feature": "variant-civic",
   "live_check": "synthetic",
   "story": "A CIViC profile name equal to the input wins even on a later page of the source's search, over an earlier name that matches only after ignoring letter case. When two profiles match only after ignoring letter case, neither is read in the input's place: both are offered as next steps.",
-  "verified": "Synthetic CIViC name-search replies; see tests/replies/variant/civic-synthetic-profile-name/README.md. The profile read for 4547 is a public CIViC CC0 reply recorded 2026-11-29.",
+  "verified": "Synthetic CIViC name-search replies; see tests/replies/variant/civic-synthetic-profile-name/README.md. The profile read for 4547 uses the public CIViC CC0 reply from 2026-11-29 with a synthetic ASCO citation.",
   "replay": "variant/civic-synthetic-profile-name",
   "steps": [
     {
@@ -16,7 +16,17 @@
       ],
       "expect": {
         "/status": "complete",
-        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "4547"
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "4547",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/references": {
+          "equals": [
+            {
+              "role": "classification_support",
+              "system": "other",
+              "system_name": "ASCO",
+              "id": "SYNTH-10802"
+            }
+          ]
+        }
       }
     },
     {

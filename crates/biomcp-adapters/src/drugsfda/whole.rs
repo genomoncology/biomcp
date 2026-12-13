@@ -84,13 +84,18 @@ pub(super) fn page(
     let mut kept: Vec<_> = all
         .records
         .into_iter()
-        .filter(|row| within(order, row.0.original_approval().map(|a| a.date)))
+        .filter(|row| within(order, row.0.original_approval().and_then(|a| a.date.date())))
         .collect();
     if order.sort == Some(DrugFdaSort::OriginalApproval) {
         // Newest first; a row without an original approval sorts as None, after every date.
         kept.sort_by_cached_key(|row| {
             (
-                std::cmp::Reverse(row.0.original_approval().map(|a| key(a.date, (0, 0)))),
+                std::cmp::Reverse(
+                    row.0
+                        .original_approval()
+                        .and_then(|a| a.date.date())
+                        .map(|date| key(date, (0, 0))),
+                ),
                 row.0.application_number.to_string(),
             )
         });

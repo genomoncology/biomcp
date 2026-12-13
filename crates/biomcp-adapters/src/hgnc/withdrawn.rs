@@ -61,12 +61,12 @@ pub(super) fn map(rows: Vec<Withdrawn>) -> Mapped<Vec<WithdrawnGene>> {
                 refusals = crate::Refusal::Refused;
                 return None;
             };
-            Some(WithdrawnGene {
-                hgnc_id,
-                symbol,
-                hgnc_status,
-                unlisted_hgnc_status,
-                merged_into: merged_into.into(),
+            Some({
+                let mut record = WithdrawnGene::new(hgnc_id, symbol);
+                record.hgnc_status = hgnc_status;
+                record.unlisted_hgnc_status = unlisted_hgnc_status;
+                record.merged_into = merged_into.into();
+                record
             })
         })
         .collect();

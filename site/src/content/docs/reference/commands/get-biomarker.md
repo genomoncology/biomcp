@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get biomarker
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Get NCI biomarker concepts by code. Sources: nci.
@@ -39,7 +39,7 @@ biomcp get biomarker C96022
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.biomarker-result/5`](/reference/schemas/biomcp-biomarker-result-5/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.biomarker-result/6`](/reference/schemas/biomcp-biomarker-result-6/), whose page lists its fields.
 
 ## Next
 

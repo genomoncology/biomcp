@@ -65,7 +65,7 @@ def accepted_sync(execution, value, mcp_arguments):
 def study_pool(execution, value, mcp_arguments):
     """Recognize only captured study-page declarations and their exact continuations."""
     query, page, sources = (value.get(key) for key in ('query', 'page', 'sources'))
-    if (value.get('schema') != 'biomcp.study-page/6'
+    if (value.get('schema') not in {'biomcp.study-page/6', 'biomcp.study-page/7'}
             or not isinstance(query, dict) or not isinstance(page, dict)
             or not isinstance(query.get('text'), str) or not isinstance(sources, list)
             or not any(isinstance(s, dict) and s.get('source') == 'cbioportal'

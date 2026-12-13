@@ -81,7 +81,7 @@ pub struct NameMatches<T> {
     pub veterinary: bool,
 }
 /// A name match with its `marketing_authorisation_date`, absent when blank or unreadable.
-pub type Authorised = (DrugHeader, Option<biodata::PartialDate>);
+pub type Authorised = (DrugHeader, Option<biodata::PublisherDate>);
 /// Resolve names from the existing local rows, including snapshots whose older word index omitted generic fields.
 /// Native ID lookup remains indexed; reads never refresh or modify a stored snapshot.
 /// Each match comes with its authorisation date.
@@ -131,7 +131,7 @@ fn name_headers(
             let authorised = problems.optional(
                 "marketing_authorisation_date",
                 row.field("marketing_authorisation_date")
-                    .map(|value| value.and_then(raw::date)),
+                    .map(|value| value.map(raw::date)),
             );
             Some((header, authorised))
         })
@@ -208,9 +208,11 @@ pub fn regulatory(
                         offset: 0,
                         total: Some(1),
                         truncated: None,
-                        release: biodata::SourceRelease {
-                            version: problems.field("_bundle_meta.timestamp", row.meta.timestamp),
-                            updated: None,
+                        release: {
+                            let mut record = biodata::SourceRelease::default();
+                            record.version =
+                                problems.field("_bundle_meta.timestamp", row.meta.timestamp);
+                            record
                         },
                         content_revision: None,
                         retrieved: None,

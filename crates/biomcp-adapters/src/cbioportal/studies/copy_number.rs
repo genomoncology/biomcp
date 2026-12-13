@@ -2,9 +2,9 @@
 use super::SPEC;
 use super::profiles::{copy_number_profiles, selected};
 use super::rows::{acquired, gene};
+use biodata::StudyCopyNumberCounts;
 use biodata::StudyProfileId;
 use biomcp_fetch::{BadReply, Freshness, Input, Leg, PathSegment, Read, Reply, RequestError};
-use biodata::StudyCopyNumberCounts;
 use biomcp_types::{StudyCopyNumber, StudyGet};
 use serde::{Deserialize, Serialize};
 
@@ -87,14 +87,14 @@ pub fn copy_number(leg: &Leg<'_>, q: &StudyGet) -> Result<StudyCopyNumber, Reque
             .unwrap_or(0)
     };
     Ok(StudyCopyNumber {
-        counts: StudyCopyNumberCounts {
-            study_id: q.id().clone(),
-            molecular_profile_id: profile.clone(),
-            entrez_gene_id: gene,
+        counts: StudyCopyNumberCounts::new(
+            q.id().clone(),
+            profile.clone(),
+            gene,
             number_of_samples,
-            amplified: samples(AMPLIFIED),
-            deep_deleted: samples(DEEP_DELETED),
-        },
+            samples(AMPLIFIED),
+            samples(DEEP_DELETED),
+        ),
         acquired: acquired(received.meta.fetched)?,
     })
 }

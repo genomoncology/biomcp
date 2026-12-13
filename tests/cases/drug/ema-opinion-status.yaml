@@ -21,7 +21,7 @@
     {
       "run": ["get", "drug", "pembrolizumab", "markets"],
       "expect": {
-        "/schema": "biomcp.drug-markets/2",
+        "/schema": "biomcp.drug-markets/3",
         "/status": "complete",
         "/result/markets/1/source": "ema",
         "/result/markets/1/state": "found",

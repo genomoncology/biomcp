@@ -76,7 +76,7 @@ struct Pages {
     /// Candidates the receipt-day counts promise.
     total: u32,
     /// The first page read: its publisher date and reply metadata stand for every page.
-    first: Option<(Option<PartialDate>, ReplyMetadata)>,
+    first: Option<(Meta, ReplyMetadata)>,
     rows: Vec<raw::Candidate>,
     unread: Vec<u32>,
 }
@@ -125,12 +125,12 @@ impl Pages {
         if meta.results.total != u64::from(self.total) {
             return Err(changed());
         }
-        match self.first.as_ref().map(|(updated, _)| *updated) {
-            Some(updated) if revision_gap(updated, meta.last_updated).is_some() => {
+        match self.first.as_ref().map(|(meta, _)| meta.last_updated()) {
+            Some(updated) if revision_gap(updated, meta.last_updated()).is_some() => {
                 return Err(changed());
             }
             Some(_) => {}
-            None => self.first = Some((meta.last_updated, page.meta)),
+            None => self.first = Some((meta, page.meta)),
         }
         self.rows.extend(results);
         Ok(())
@@ -139,7 +139,7 @@ impl Pages {
     /// Join the pages as one reply. Every candidate must be read once or named unread; when
     /// none could be read, the search fails as too large.
     fn finish(self, too_large: RequestError) -> Result<Candidates, RequestError> {
-        let Some((last_updated, metadata)) = self.first else {
+        let Some((mut meta, metadata)) = self.first else {
             return Err(too_large);
         };
         let mut seen = HashSet::new();
@@ -151,13 +151,10 @@ impl Pages {
         {
             return Err(changed());
         }
-        let meta = Meta {
-            last_updated,
-            results: Counts {
-                skip: 0,
-                limit: CANDIDATE_LIMIT,
-                total: u64::from(self.total),
-            },
+        meta.results = Counts {
+            skip: 0,
+            limit: CANDIDATE_LIMIT,
+            total: u64::from(self.total),
         };
         Ok(Candidates::Read {
             received: Received {

@@ -1,5 +1,5 @@
 use crate::{native_text::NativeText, raw::Field};
-use biodata::{PartialDate, Text, UniProtIsoform};
+use biodata::{Text, UniProtIsoform};
 use biomcp_fetch::{BadReply, Reply};
 use serde::Deserialize;
 #[derive(Debug, Deserialize)]
@@ -71,7 +71,7 @@ pub(in crate::uniprot) struct Gene {
 pub(in crate::uniprot) struct Audit {
     pub entry_version: Option<Field<u32>>,
     pub sequence_version: Option<Field<u32>>,
-    pub first_public_date: Option<Field<PartialDate>>,
-    pub last_annotation_update_date: Option<Field<PartialDate>>,
-    pub last_sequence_update_date: Option<Field<PartialDate>>,
+    pub first_public_date: Option<Field<crate::source_date::InputDate>>,
+    pub last_annotation_update_date: Option<Field<crate::source_date::InputDate>>,
+    pub last_sequence_update_date: Option<Field<crate::source_date::InputDate>>,
 }

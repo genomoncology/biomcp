@@ -18,17 +18,16 @@ fn label(
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
-        identity: biodata::DrugIdentity {
-            id: set.parse::<DrugId>().expect("set ID"),
-            namespace: DrugSource::OpenfdaLabel.source().text(),
-            name: Some(text(name)),
-            identity_level: DrugIdentityLevel::SplSet,
-            r#type: None,
-            version: None,
-            effective_date: None,
-            application_numbers: applications.iter().map(|number| text(number)).collect(),
-            route: Box::default(),
-            url: None,
+        identity: {
+            let mut record = biodata::DrugIdentity::new(
+                set.parse::<DrugId>().expect("set ID"),
+                DrugSource::OpenfdaLabel.source().text(),
+                DrugIdentityLevel::SplSet,
+            );
+            record.name = Some(text(name));
+            record.application_numbers = applications.iter().map(|number| text(number)).collect();
+
+            record
         },
     };
     let tier = if branded {

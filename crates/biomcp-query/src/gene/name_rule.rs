@@ -403,13 +403,7 @@ pub(crate) fn uniprot_synonyms(
             {
                 // HGNC lists no such alias, and biodata has no UniProt-synonym kind: the match is
                 // what HGNC matched, the symbol UniProt gave; the notice says where it came from.
-                genes.push((
-                    gene,
-                    GeneMatch {
-                        kind: MatchKind::Symbol,
-                        text: primary.clone(),
-                    },
-                ));
+                genes.push((gene, GeneMatch::new(MatchKind::Symbol, primary.clone())));
             }
         }
     }

@@ -1,6 +1,9 @@
 //! PubMed book chapters supply citation metadata separately from journal articles.
-use super::efetch::{FetchedArticle, authors, pubdate};
 use super::publication_type;
+use super::{
+    date::pubdate,
+    efetch::{FetchedArticle, authors},
+};
 use crate::mapped::{Problems, record};
 use crate::xml_element::Element;
 use biodata::Text;
@@ -44,19 +47,16 @@ pub(super) fn chapter(root: Element<'_>) -> Result<Option<FetchedArticle>, BadRe
         indexing,
         article: Article {
             text_withheld: Some(crate::article_rights::withheld(pmid)),
-            record: biodata::Article {
-                identity,
-                title,
-                book_title,
-                bookshelf_url: bookshelf_url(document, &mut problems)?,
-                journal: None,
-                date: pubdate(document.child("ContributionDate")?, "date", &mut problems)?,
-                electronic_date: None,
-                types: types.into(),
-                unlisted_types: Box::default(),
-                corrections: Box::default(),
-                authors: authors(document, &mut problems)?.into(),
-                abstract_parts: Box::default(),
+            record: {
+                let mut record =
+                    biodata::Article::new(identity, authors(document, &mut problems)?.into());
+                record.title = title;
+                record.book_title = book_title;
+                record.bookshelf_url = bookshelf_url(document, &mut problems)?;
+                record.date = pubdate(document.child("ContributionDate")?, "date", &mut problems)?;
+                record.types = types.into();
+
+                record
             },
         },
         problems: problems.list,

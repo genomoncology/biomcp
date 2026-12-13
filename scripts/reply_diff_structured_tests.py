@@ -49,6 +49,25 @@ class ReplyStructured(ReplyDiffCase):
             result = self.compare()
             self.assertEqual(result.returncode, 2, result.stderr)
 
+    def test_complete_replay_includes_catalogs_and_tls_logs(self):
+        catalog = "typed-catalog/instructions-x-biomcp-use: academic\r\n"
+        tls_log = "trial/corporate-network/tls-log/untrusted"
+        for directory in (self.base, self.head):
+            self.capture(directory, [{"jsonrpc": "2.0", "id": 3,
+                                      "result": {"instructions": "Read records."}}], catalog)
+            self.capture(directory, [{"kind": "tls-log",
+                                      "entries": [{"tls_cause": "unknown issuer"}]}], tls_log)
+        result = self.compare()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("typed-catalog=1 records/1 executions", result.stderr)
+        self.assertIn("tls-log=1 records/1 executions", result.stderr)
+
+        self.capture(self.head, [{"kind": "tls-log",
+                                  "entries": [{"tls_cause": "name mismatch"}]}], tls_log)
+        result = self.compare()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("/executions/0/entries/0/tls_cause", result.stdout)
+
     def test_structured_keys_and_execution_counts_are_compared(self):
         self.capture(self.base, [self.http()])
         self.capture(self.head, [self.http(), self.http()])

@@ -27,19 +27,19 @@ impl Sheet {
     fn stated(name: &str, drafts: Vec<Draft>) -> Self {
         let rows: Vec<_> = drafts
             .into_iter()
-            .map(|draft| biodata::SupplementSheetRow {
-                sheet: None,
-                row: draft.number,
-                cells: draft
+            .map(|draft| {
+                let mut record = biodata::SupplementSheetRow::new(draft.number);
+                record.cells = draft
                     .cells
                     .iter()
                     .map(|cell| cell.as_str().into())
-                    .collect(),
+                    .collect();
+                record
             })
             .collect();
         let last = rows.last().map_or(0, |row| row.row);
         let sheet = match biodata::Text::from_source(name) {
-            Ok(name) => Some(biodata::SupplementSheet { name, rows: last }),
+            Ok(name) => Some(biodata::SupplementSheet::new(name, last)),
             // An empty name: the sheet is kept without one, and its reader says so.
             Err(_) => None,
         };

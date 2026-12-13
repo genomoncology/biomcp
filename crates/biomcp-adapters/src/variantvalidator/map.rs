@@ -31,13 +31,20 @@ pub(super) fn resolve(raw: Response, input: &str) -> Resolution {
                 refusals = crate::Refusal::Refused;
                 continue;
             };
-            let mut representations = vec![Representation {
-                source: Source::VariantValidator.text(),
-                expression,
-                build: None,
-                assembly: None,
-                allele: None,
-            }];
+            let Some(transcript) = problems.optional(
+                "identity",
+                Some(Representation::new(
+                    Source::VariantValidator.text(),
+                    expression,
+                    None,
+                    None,
+                    None,
+                )),
+            ) else {
+                refusals = crate::Refusal::Refused;
+                continue;
+            };
+            let mut representations = vec![transcript];
             let mut unchecked = Vec::new();
             assembly_representations(
                 row.primary_assembly_loci,
@@ -45,17 +52,19 @@ pub(super) fn resolve(raw: Response, input: &str) -> Resolution {
                 (&mut representations, &mut unchecked),
             );
             candidates.push(VariantHeader {
-                identity: Variant {
-                    ids: Box::default(),
-                    representations: representations.into(),
-                    genes: Box::default(),
-                    unchecked_representations: unchecked.into(),
+                identity: {
+                    let mut record = Variant::default();
+
+                    record.representations = representations.into();
+
+                    record.unchecked_representations = unchecked.into();
+                    record
                 },
                 source: Source::VariantValidator,
                 record: SourceRecord::unstated(key, None),
                 transcripts: Box::default(),
                 myvariant: None,
-                label: Box::new(biodata::ClinvarVariationTitle { label: None }),
+                label: Box::new(biodata::ClinvarVariationTitle::default()),
                 requested: None,
                 sections: None,
                 component_terms: Box::default(),
@@ -91,10 +100,13 @@ fn assembly_representations(
             let expression = match Expression::hgvs(value.clone()) {
                 Ok(expression) => expression,
                 Err(_) => {
-                    unchecked.push(UncheckedRepresentation {
-                        source: Source::VariantValidator.text(),
-                        notation: UncheckedNotation::from(value.as_str()),
-                        assembly: stated,
+                    unchecked.push({
+                        let mut record = UncheckedRepresentation::new(
+                            Source::VariantValidator.text(),
+                            UncheckedNotation::from(value.as_str()),
+                        );
+                        record.assembly = stated;
+                        record
                     });
                     continue;
                 }
@@ -104,13 +116,25 @@ fn assembly_representations(
                 "grch38" | "hg38" => Some(Build::GRCh38),
                 _ => None,
             };
-            representations.push(Representation {
-                source: Source::VariantValidator.text(),
-                expression,
-                build,
-                assembly: stated,
-                allele: None,
-            });
+            if let Some(representation) = problems.optional(
+                &field,
+                Some(Representation::new(
+                    Source::VariantValidator.text(),
+                    expression,
+                    build,
+                    stated.clone(),
+                    None,
+                )),
+            ) {
+                representations.push(representation);
+            } else {
+                let mut notation = UncheckedRepresentation::new(
+                    Source::VariantValidator.text(),
+                    UncheckedNotation::from(value.as_str()),
+                );
+                notation.assembly = stated;
+                unchecked.push(notation);
+            }
         }
     }
 }

@@ -398,3 +398,12 @@ fn a_drug_search_sent_unresolved_outside_the_resolver_is_rejected() -> Check {
         "only reviewed callers send a search as typed",
     )
 }
+
+#[test]
+fn a_publisher_date_cannot_be_decoded_as_a_closed_calendar_date() -> Check {
+    proof_support::rejects(
+        "crates/biomcp-adapters/src/synthetic/receive.rs",
+        "struct Record { date: Option<crate::raw::Field<biodata::PartialDate>> }",
+        "publisher vocabulary read into closed PartialDate",
+    )
+}

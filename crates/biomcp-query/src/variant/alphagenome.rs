@@ -39,12 +39,12 @@ pub(super) fn section(
                 .identity
                 .representations
                 .iter()
-                .any(|r| r.build.is_some())
+                .any(|r| r.build().is_some())
                 && !candidate
                     .identity
                     .representations
                     .iter()
-                    .any(|r| r.build == Some(Build::GRCh38)));
+                    .any(|r| r.build() == Some(Build::GRCh38)));
         let (section, mut sources, _, _, _) = if outside {
             super::scope::section(Source::AlphaGenome, SCORE_SCOPE)
         } else {
@@ -95,7 +95,7 @@ pub(super) fn request(row: &VariantHeader) -> Option<ScoreRequest> {
         .representations
         .iter()
         .filter_map(|representation| {
-            if representation.build != Some(Build::GRCh38) {
+            if representation.build() != Some(Build::GRCh38) {
                 return None;
             }
             let allele = representation.allele.as_ref()?;

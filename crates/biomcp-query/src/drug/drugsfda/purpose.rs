@@ -73,24 +73,30 @@ fn unread(state: biomcp_types::PdfTextState) -> Option<&'static str> {
     })
 }
 
-fn read(
-    leg: &biomcp_fetch::Leg<'_>,
-    row: &DrugFdaSubmission,
-    notices: &mut Vec<SourceNotice>,
-) -> Result<DrugFdaSupplementPurpose, RequestError> {
-    let document = row
-        .application_docs
+fn newest_letter(row: &DrugFdaSubmission) -> Option<&DrugFdaDocument> {
+    row.application_docs
         .as_deref()
         .unwrap_or_default()
         .iter()
         .filter(|doc| doc.r#type.as_ref().is_some_and(|v| v.as_str() == "Letter"))
         .max_by_key(|doc| {
             (
-                doc.date.map(|date| (date.year(), date.month(), date.day())),
+                doc.date
+                    .as_ref()
+                    .and_then(biodata::PublisherDate::date)
+                    .map(|date| (date.year(), date.month(), date.day())),
                 doc.id.as_str(),
             )
-        });
-    let Some((document, url)) = document.and_then(|doc| doc.url.as_ref().map(|url| (doc, url)))
+        })
+}
+
+fn read(
+    leg: &biomcp_fetch::Leg<'_>,
+    row: &DrugFdaSubmission,
+    notices: &mut Vec<SourceNotice>,
+) -> Result<DrugFdaSupplementPurpose, RequestError> {
+    let Some((document, url)) =
+        newest_letter(row).and_then(|doc| doc.url.as_ref().map(|url| (doc, url)))
     else {
         return Ok(unavailable(
             "No FDA approval letter is linked to this supplement.",
@@ -136,11 +142,11 @@ fn read(
                     notices.push(notice);
                 }
                 DrugFdaSupplementPurpose::Stated {
-                    purpose: biodata::DrugFdaLetterPurpose {
+                    purpose: biodata::DrugFdaLetterPurpose::new(
                         text,
-                        document_id: document.id.clone(),
-                        url: url.clone(),
-                    },
+                        document.id.clone(),
+                        url.clone(),
+                    ),
                 }
             }
             Err(_) => unavailable(
@@ -165,9 +171,11 @@ fn unavailable(
 ) -> DrugFdaSupplementPurpose {
     DrugFdaSupplementPurpose::Unavailable {
         message: message.into(),
-        letter: biodata::DrugFdaLetterReference {
-            document_id: document.map(|d| d.id.clone()),
-            url: document.and_then(|d| d.url.clone()),
+        letter: {
+            let mut record = biodata::DrugFdaLetterReference::default();
+            record.document_id = document.map(|d| d.id.clone());
+            record.url = document.and_then(|d| d.url.clone());
+            record
         },
         reason,
     }

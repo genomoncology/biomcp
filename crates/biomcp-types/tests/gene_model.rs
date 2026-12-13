@@ -15,48 +15,35 @@ fn round_trip<T: Serialize + DeserializeOwned + PartialEq + Debug>(value: &T) ->
 }
 fn header() -> Result<GeneHeader, Error> {
     Ok(GeneHeader {
-        gene: GeneSearchRow {
-            hgnc_id: HgncId::new(1097).map_err(|_| Error::HgncIdInvalid)?,
-            symbol: GeneSymbol::new("BRAF")?,
-            name: Some(Text::new("BRAF name")?),
-            locus_group: Some(LocusGroup::ProteinCoding),
-            unlisted_locus_group: None,
-            location: None,
-            status: Some(GeneStatus::Approved),
-            unlisted_status: None,
+        gene: {
+            let mut record = GeneSearchRow::new(
+                HgncId::new(1097).map_err(|_| Error::HgncIdInvalid)?,
+                GeneSymbol::new("BRAF")?,
+            );
+            record.name = Some(Text::new("BRAF name")?);
+            record.locus_group = Some(LocusGroup::ProteinCoding);
+            record.status = Some(GeneStatus::Approved);
+            record
         },
         r#match: None,
     })
 }
 fn gene() -> Result<Gene, Error> {
-    Ok(Gene {
-        hgnc_id: HgncId::new(1097).map_err(|_| Error::HgncIdInvalid)?,
-        symbol: GeneSymbol::new("BRAF")?,
-        entrez_id: None,
-        ensembl_id: None,
-        name: Some(Text::new("BRAF name")?),
-        status: Some(GeneStatus::Approved),
-        unlisted_status: None,
-        locus_group: Some(LocusGroup::ProteinCoding),
-        unlisted_locus_group: None,
-        locus_type: None,
-        unlisted_locus_type: None,
-        location: None,
-        previous_symbols: Box::new([]),
-        aliases: Box::new([]),
-        uniprot: Box::new([]),
-        omim: Box::new([]),
-        mane: Box::default(),
-        spans: Box::new([]),
-        summary: None,
+    Ok({
+        let mut record = Gene::new(
+            HgncId::new(1097).map_err(|_| Error::HgncIdInvalid)?,
+            GeneSymbol::new("BRAF")?,
+        );
+        record.name = Some(Text::new("BRAF name")?);
+        record.status = Some(GeneStatus::Approved);
+        record.locus_group = Some(LocusGroup::ProteinCoding);
+
+        record
     })
 }
 #[test]
 fn gene_resolutions_preserve_every_candidate_and_withdrawn_identity() -> Check {
-    let matching = GeneMatch {
-        kind: MatchKind::Symbol,
-        text: Text::new("BRAF")?,
-    };
+    let matching = GeneMatch::new(MatchKind::Symbol, Text::new("BRAF")?);
     let mut entity = gene()?;
     entity.entrez_id = Some(NcbiGeneId::new(673)?);
     entity.ensembl_id = Some("ENSG00000157764.12".parse()?);
@@ -72,10 +59,10 @@ fn gene_resolutions_preserve_every_candidate_and_withdrawn_identity() -> Check {
     )?]
     .into();
     let prose = "Complete source summary. ".repeat(1000);
-    entity.summary = Some(Summary {
-        text: Text::new(&prose)?,
-        source: SummarySource::RefSeq,
-        dated: Some("2026-10".parse()?),
+    entity.summary = Some({
+        let mut record = Summary::new(Text::new(&prose)?, SummarySource::RefSeq);
+        record.dated = Some("2026-10".parse()?);
+        record
     });
     entity.spans = vec![GenomicInterval {
         build: Some(Build::GRCh38),
@@ -96,12 +83,11 @@ fn gene_resolutions_preserve_every_candidate_and_withdrawn_identity() -> Check {
             candidates: vec![header()?, header()?].into_boxed_slice(),
         },
         GeneResolution::Withdrawn {
-            record: WithdrawnGene {
-                hgnc_id: HgncId::new(18617)?,
-                symbol: GeneSymbol::new("BRCA3")?,
-                hgnc_status: Some(HgncStatus::EntryWithdrawn),
-                unlisted_hgnc_status: None,
-                merged_into: vec![HgncId::new(1)?, HgncId::new(2)?].into_boxed_slice(),
+            record: {
+                let mut record = WithdrawnGene::new(HgncId::new(18617)?, GeneSymbol::new("BRCA3")?);
+                record.hgnc_status = Some(HgncStatus::EntryWithdrawn);
+                record.merged_into = vec![HgncId::new(1)?, HgncId::new(2)?].into_boxed_slice();
+                record
             },
         },
         GeneResolution::NotFound {},
@@ -205,11 +191,7 @@ fn genomic_intervals_preserve_assembly_strand_and_scaffold_names() -> Check {
     ] {
         assert!(serde_json::from_value::<GenomicInterval>(value).is_err());
     }
-    let summary = Summary {
-        text: Text::new("full")?,
-        source: SummarySource::RefSeq,
-        dated: None,
-    };
+    let summary = Summary::new(Text::new("full")?, SummarySource::RefSeq);
     round_trip(&summary)?;
     assert!(serde_json::to_value(summary)?.get("dated").is_none());
     Ok(())

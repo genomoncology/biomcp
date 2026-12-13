@@ -1,7 +1,7 @@
 use super::biomarker::names;
 use super::date::{key, row_date};
 use super::identity::{ApplicationMention, application_mention};
-use biodata::{CompanionDiagnosticRelation, PartialDate};
+use biodata::{CompanionDiagnosticRelation, PartialDate, PublisherDate};
 use biomcp_fetch::{BundleInfo, Find, KeyKind, Leg, RequestError};
 use biomcp_types::{CompanionDiagnosticRow, DiagnosticSearch, Problem, ProblemCode, Source};
 use std::cmp::Ordering;
@@ -96,7 +96,7 @@ fn page(
     if whole {
         conflicts.extend(matching.iter().filter_map(undated));
     }
-    matching.retain(|(_, date)| within(query, *date));
+    matching.retain(|(_, date)| within(query, date.as_ref().and_then(PublisherDate::date)));
     if query.sort().is_some() {
         matching.sort_by(newest_first);
     }
@@ -115,7 +115,7 @@ fn page(
         .collect();
     (items, total, conflicts)
 }
-type Dated = (super::raw::Native, Option<PartialDate>);
+type Dated = (super::raw::Native, Option<PublisherDate>);
 type Conflict = (u8, u32, &'static str, ProblemCode);
 /// Problems for a row that may refer to the application but has no readable match.
 fn unjoined(row: &super::raw::Native, digits: &str) -> Vec<(u8, u32, &'static str, ProblemCode)> {
@@ -174,12 +174,12 @@ fn device_cell(row: &CompanionDiagnosticRelation) -> &biodata::DiagnosticCell {
         CompanionDiagnosticRelation::Group { cells, .. } => &cells.device,
     }
 }
-/// A problem naming a row whose device cell gives no date.
+/// A problem naming a row whose device cell gives no checked date.
 fn undated(
-    (row, date): &(super::raw::Native, Option<PartialDate>),
+    (row, date): &Dated,
 ) -> Option<(u8, u32, &'static str, ProblemCode)> {
     let (table, index) = place(&row.relation);
-    date.is_none()
+    date.as_ref().and_then(PublisherDate::date).is_none()
         .then_some((table, index, "row_date", ProblemCode::ValueUnknown))
 }
 /// Whether the row date falls in the asked window; an undated row falls in no window.
@@ -194,10 +194,10 @@ fn within(query: &DiagnosticSearch, date: Option<PartialDate>) -> bool {
 }
 /// Newest date first, undated rows last, then physical table and row order.
 fn newest_first(
-    a: &(super::raw::Native, Option<PartialDate>),
-    b: &(super::raw::Native, Option<PartialDate>),
+    a: &Dated,
+    b: &Dated,
 ) -> Ordering {
-    let by_date = match (a.1, b.1) {
+    let by_date = match (a.1.as_ref().and_then(PublisherDate::date), b.1.as_ref().and_then(PublisherDate::date)) {
         (Some(x), Some(y)) => key(y).cmp(&key(x)),
         (Some(_), None) => Ordering::Less,
         (None, Some(_)) => Ordering::Greater,

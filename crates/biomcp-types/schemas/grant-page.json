@@ -102,6 +102,7 @@
         "award_amount": {
           "description": "This fiscal year's total cost in US dollars, direct plus indirect, as RePORTER states it.\nA parent row's amount already includes its components' amounts.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -258,6 +259,7 @@
         "profile_id": {
           "description": "RePORTER person profile ID.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1229,7 +1231,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.grant-page/1",
+  "$id": "biomcp.grant-page/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1306,7 +1308,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.grant-page/1",
+      "const": "biomcp.grant-page/2",
       "type": "string"
     },
     "sources": {

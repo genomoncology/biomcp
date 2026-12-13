@@ -98,10 +98,7 @@ impl Table {
                 if self.cell.is_some() {
                     return Err(BadReply);
                 }
-                self.cell = Some(DiagnosticCell {
-                    text: "".into(),
-                    links: Box::default(),
-                });
+                self.cell = Some(DiagnosticCell::new("".into()));
             }
             "br" => self.append("\n"),
             "p" | "li" => self.pending_break = true,
@@ -113,9 +110,11 @@ impl Table {
                     .try_get_attribute("href")
                     .map_err(|_| BadReply)?
                     .ok_or(BadReply)?;
-                self.link = Some(DiagnosticCellLink {
-                    href: unescape(href.value.as_ref())?.into_owned().into(),
-                    label: Some("".into()),
+                self.link = Some({
+                    let mut record =
+                        DiagnosticCellLink::new(unescape(href.value.as_ref())?.into_owned().into());
+                    record.label = Some("".into());
+                    record
                 });
             }
             _ => {}

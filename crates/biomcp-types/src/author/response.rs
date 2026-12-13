@@ -121,11 +121,11 @@ pub struct OrcidWorks {
     pub observed_groups: u64,
 }
 impl ResponseBody for AuthorPage {
-    const SCHEMA: &'static str = "biomcp.author-page/6";
+    const SCHEMA: &'static str = "biomcp.author-page/7";
     type Query = AuthorSearch;
 }
 impl ResponseBody for AuthorCards {
-    const SCHEMA: &'static str = "biomcp.author-card/7";
+    const SCHEMA: &'static str = "biomcp.author-card/8";
     type Query = AuthorGet;
 }
 impl ResponseBody for AuthorPapers {
@@ -133,10 +133,10 @@ impl ResponseBody for AuthorPapers {
     type Query = AuthorPapersQuery;
 }
 impl ResponseBody for AuthorPaperDetails {
-    const SCHEMA: &'static str = "biomcp.author-paper-details/7";
+    const SCHEMA: &'static str = "biomcp.author-paper-details/8";
     type Query = AuthorPapersQuery;
 }
 impl ResponseBody for OrcidWorks {
-    const SCHEMA: &'static str = "biomcp.orcid-works/9";
+    const SCHEMA: &'static str = "biomcp.orcid-works/10";
     type Query = AuthorPapersQuery;
 }

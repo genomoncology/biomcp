@@ -22,16 +22,16 @@ pub(super) fn xref(
     field: &str,
     problems: &mut crate::mapped::Problems,
 ) -> CellLineXref {
-    CellLineXref {
-        namespace: row.database,
-        id: row.accession,
-        label: problems
+    {
+        let mut record = CellLineXref::new(row.database, row.accession);
+        record.label = problems
             .field(&format!("{field}.label"), row.label)
-            .map(Into::into),
-        url: problems.field(&format!("{field}.url"), row.url),
-        category: problems.field(&format!("{field}.category"), row.category),
-        iri: problems.field(&format!("{field}.iri"), row.iri),
-        discontinued: problems.field(&format!("{field}.discontinued"), row.discontinued),
+            .map(Into::into);
+        record.url = problems.field(&format!("{field}.url"), row.url);
+        record.category = problems.field(&format!("{field}.category"), row.category);
+        record.iri = problems.field(&format!("{field}.iri"), row.iri);
+        record.discontinued = problems.field(&format!("{field}.discontinued"), row.discontinued);
+        record
     }
 }
 fn variation(
@@ -46,32 +46,35 @@ fn variation(
         .into_iter()
         .map(|r| xref(r, "sequence-variation-list.xref-list", problems))
         .partition(|r| r.namespace.as_str() == "HGNC");
-    CellLineVariation {
-        variation_type: problems
-            .required_field(&format!("{field}.variation-type"), row.variation_type),
-        mutation_type: problems.field(&format!("{field}.mutation-type"), row.mutation_type),
-        description: problems
+    {
+        let mut converted = CellLineVariation::default();
+        converted.variation_type =
+            problems.required_field(&format!("{field}.variation-type"), row.variation_type);
+        converted.mutation_type =
+            problems.field(&format!("{field}.mutation-type"), row.mutation_type);
+        converted.description = problems
             .field(
                 &format!("{field}.mutation-description"),
                 row.mutation_description,
             )
-            .map(Into::into),
-        note: problems
+            .map(Into::into);
+        converted.note = problems
             .field(&format!("{field}.variation-note"), row.variation_note)
-            .map(Into::into),
-        zygosity: problems.field(&format!("{field}.zygosity-type"), row.zygosity_type),
-        genes: genes
+            .map(Into::into);
+        converted.zygosity = problems.field(&format!("{field}.zygosity-type"), row.zygosity_type);
+        converted.genes = genes
             .into_iter()
-            .map(|reference| CellLineGene {
-                hgnc: problems.optional(
+            .map(|reference| {
+                let mut record = CellLineGene::new(reference);
+                record.hgnc = problems.optional(
                     "sequence-variation-list.xref-list.accession",
-                    Some(reference.id.as_str().parse()),
-                ),
-                reference,
+                    Some(record.reference.id.as_str().parse()),
+                );
+                record
             })
-            .collect(),
-        references: references.into(),
-        provenance: problems
+            .collect();
+        converted.references = references.into();
+        converted.provenance = problems
             .records(
                 "sequence-variation-list.source-list",
                 row.source_list,
@@ -80,26 +83,27 @@ fn variation(
             .into_vec()
             .into_iter()
             .map(raw::Provenance::from)
-            .map(|r| CellLineProvenance {
-                reference: problems
+            .map(|r| {
+                let mut record = CellLineProvenance::default();
+                record.reference = problems
                     .field("sequence-variation-list.source-list.reference", r.reference)
-                    .map(|r| CellLineReference {
-                        resource_internal_ref: r.resource_internal_ref,
-                    }),
-                institution: problems
+                    .map(|r| CellLineReference::new(r.resource_internal_ref));
+                record.institution = problems
                     .field(
                         "sequence-variation-list.source-list.institution",
                         r.institution,
                     )
-                    .map(Into::into),
-                value: problems
+                    .map(Into::into);
+                record.value = problems
                     .field("sequence-variation-list.source-list.value", r.value)
-                    .map(Into::into),
-                xref: problems
+                    .map(Into::into);
+                record.xref = problems
                     .field("sequence-variation-list.source-list.xref", r.xref)
-                    .map(|r| xref(r, "sequence-variation-list.source-list.xref", problems)),
+                    .map(|r| xref(r, "sequence-variation-list.source-list.xref", problems));
+                record
             })
-            .collect(),
+            .collect();
+        converted
     }
 }
 /// Caller terms a search row's variations are shown against.
@@ -252,9 +256,6 @@ pub(super) fn card(mut row: raw::Record) -> Result<crate::Mapped<CellLineCard>, 
 
 fn names(rows: &[raw::Name]) -> Vec<CellLineName> {
     rows.iter()
-        .map(|r| CellLineName {
-            kind: r.kind.clone(),
-            value: r.value.clone(),
-        })
+        .map(|r| CellLineName::new(r.kind.clone(), r.value.clone()))
         .collect()
 }

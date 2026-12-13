@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get phenotype
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Get human phenotype details and relationships. Sources: hpo, monarch, ols.
@@ -62,7 +62,7 @@ biomcp get phenotype HP:0000001 --source monarch
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.phenotype-ancestors/2`](/reference/schemas/biomcp-phenotype-ancestors-2/), [`biomcp.phenotype-card/6`](/reference/schemas/biomcp-phenotype-card-6/), [`biomcp.phenotype-diseases/8`](/reference/schemas/biomcp-phenotype-diseases-8/), [`biomcp.phenotype-genes/8`](/reference/schemas/biomcp-phenotype-genes-8/), [`biomcp.phenotype-hierarchy/6`](/reference/schemas/biomcp-phenotype-hierarchy-6/), [`biomcp.phenotype-synonyms/5`](/reference/schemas/biomcp-phenotype-synonyms-5/), [`biomcp.phenotype-xrefs/5`](/reference/schemas/biomcp-phenotype-xrefs-5/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.phenotype-ancestors/2`](/reference/schemas/biomcp-phenotype-ancestors-2/), [`biomcp.phenotype-card/7`](/reference/schemas/biomcp-phenotype-card-7/), [`biomcp.phenotype-diseases/9`](/reference/schemas/biomcp-phenotype-diseases-9/), [`biomcp.phenotype-genes/9`](/reference/schemas/biomcp-phenotype-genes-9/), [`biomcp.phenotype-hierarchy/7`](/reference/schemas/biomcp-phenotype-hierarchy-7/), [`biomcp.phenotype-synonyms/6`](/reference/schemas/biomcp-phenotype-synonyms-6/), [`biomcp.phenotype-xrefs/6`](/reference/schemas/biomcp-phenotype-xrefs-6/), whose page lists its fields.
 
 ## Next
 

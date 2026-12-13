@@ -5,7 +5,7 @@
     "route": "/reference/commands/search-biomarker/",
     "description": "Search NCI biomarker concepts by name or synonym.",
     "schemas": [
-      "biomcp.biomarker-page/5"
+      "biomcp.biomarker-page/6"
     ]
   },
   {
@@ -14,7 +14,7 @@
     "route": "/reference/commands/get-biomarker/",
     "description": "Get NCI biomarker concepts by code.",
     "schemas": [
-      "biomcp.biomarker-result/5"
+      "biomcp.biomarker-result/6"
     ]
   },
   {
@@ -23,9 +23,9 @@
     "route": "/reference/commands/author-papers/",
     "description": "Lists the papers of one author record from Semantic Scholar or ORCID, a page at a time.",
     "schemas": [
-      "biomcp.author-paper-details/7",
+      "biomcp.author-paper-details/8",
       "biomcp.author-papers/7",
-      "biomcp.orcid-works/9"
+      "biomcp.orcid-works/10"
     ]
   },
   {
@@ -34,7 +34,7 @@
     "route": "/reference/commands/search-author/",
     "description": "Searches by author name and returns the selected source’s matches.",
     "schemas": [
-      "biomcp.author-page/6"
+      "biomcp.author-page/7"
     ]
   },
   {
@@ -43,7 +43,7 @@
     "route": "/reference/commands/search-organization/",
     "description": "Search clinical research organizations.",
     "schemas": [
-      "biomcp.organization-page/6"
+      "biomcp.organization-page/7"
     ]
   },
   {
@@ -52,7 +52,7 @@
     "route": "/reference/commands/get-author/",
     "description": "Reads author records by their Semantic Scholar or ORCID ID, in the order you give.",
     "schemas": [
-      "biomcp.author-card/7"
+      "biomcp.author-card/8"
     ]
   },
   {
@@ -61,7 +61,7 @@
     "route": "/reference/commands/cell-line-assay-count/",
     "description": "Counts the ChEMBL assays recorded for one cell line.",
     "schemas": [
-      "biomcp.cell-line-assay-count/7"
+      "biomcp.cell-line-assay-count/8"
     ]
   },
   {
@@ -70,8 +70,8 @@
     "route": "/reference/commands/search-cell-line/",
     "description": "Finds cell lines by name in Cellosaurus.",
     "schemas": [
-      "biomcp.cell-line-filtered-page/3",
-      "biomcp.cell-line-page/9"
+      "biomcp.cell-line-filtered-page/4",
+      "biomcp.cell-line-page/10"
     ]
   },
   {
@@ -80,12 +80,12 @@
     "route": "/reference/commands/get-cell-line/",
     "description": "Reads one cell line by its ID, and optionally one named section such as its variants.",
     "schemas": [
-      "biomcp.cell-line-card/10",
-      "biomcp.cell-line-chembl/8",
-      "biomcp.cell-line-identity/7",
-      "biomcp.cell-line-names/6",
-      "biomcp.cell-line-variants/8",
-      "biomcp.cell-line-xrefs/7"
+      "biomcp.cell-line-card/11",
+      "biomcp.cell-line-chembl/9",
+      "biomcp.cell-line-identity/8",
+      "biomcp.cell-line-names/7",
+      "biomcp.cell-line-variants/9",
+      "biomcp.cell-line-xrefs/8"
     ]
   },
   {
@@ -94,11 +94,11 @@
     "route": "/reference/commands/get-gwas/",
     "description": "Reads one GWAS Catalog association or study, and optionally its loci, associations or ancestries.",
     "schemas": [
-      "biomcp.gwas-ancestries/6",
-      "biomcp.gwas-association/7",
+      "biomcp.gwas-ancestries/7",
+      "biomcp.gwas-association/8",
       "biomcp.gwas-loci/5",
-      "biomcp.gwas-page/9",
-      "biomcp.gwas-study/7"
+      "biomcp.gwas-page/10",
+      "biomcp.gwas-study/8"
     ]
   },
   {
@@ -107,8 +107,8 @@
     "route": "/reference/commands/search-gwas/",
     "description": "Finds GWAS Catalog associations by trait, gene, variant, study or PubMed ID, smallest p-value first.",
     "schemas": [
-      "biomcp.gwas-page/9",
-      "biomcp.gwas-study-page/2"
+      "biomcp.gwas-page/10",
+      "biomcp.gwas-study-page/3"
     ]
   },
   {
@@ -117,7 +117,7 @@
     "route": "/reference/commands/protein-features/",
     "description": "Lists UniProt features of one protein, five at a time, filtered by type or residue.",
     "schemas": [
-      "biomcp.protein-features/7"
+      "biomcp.protein-features/8"
     ]
   },
   {
@@ -135,7 +135,7 @@
     "route": "/reference/commands/protein-domains/",
     "description": "Lists the InterPro domains of one protein, five at a time.",
     "schemas": [
-      "biomcp.protein-domains/9"
+      "biomcp.protein-domains/10"
     ]
   },
   {
@@ -144,7 +144,7 @@
     "route": "/reference/commands/protein-complexes/",
     "description": "Lists the Complex Portal complexes that hold one protein, five at a time.",
     "schemas": [
-      "biomcp.protein-complexes/6"
+      "biomcp.protein-complexes/7"
     ]
   },
   {
@@ -171,7 +171,7 @@
     "route": "/reference/commands/protein-sequence/",
     "description": "Prints the whole amino-acid sequence of one UniProt protein or isoform.",
     "schemas": [
-      "biomcp.protein-sequence/5"
+      "biomcp.protein-sequence/6"
     ]
   },
   {
@@ -189,7 +189,7 @@
     "route": "/reference/commands/get-protein/",
     "description": "Reads UniProt protein records by accession, and optionally sections such as domains or sequence.",
     "schemas": [
-      "biomcp.protein-card/13",
+      "biomcp.protein-card/14",
       "biomcp.protein-function/5"
     ]
   },
@@ -200,7 +200,7 @@
     "description": "Searches Monarch for Human Phenotype Ontology (HP) terms by text.",
     "schemas": [
       "biomcp.phenotype-matches/2",
-      "biomcp.phenotype-search/6"
+      "biomcp.phenotype-search/7"
     ]
   },
   {
@@ -210,12 +210,12 @@
     "description": "Reads one phenotype term by identifier, and optionally its synonyms, links, related diseases or genes.",
     "schemas": [
       "biomcp.phenotype-ancestors/2",
-      "biomcp.phenotype-card/6",
-      "biomcp.phenotype-diseases/8",
-      "biomcp.phenotype-genes/8",
-      "biomcp.phenotype-hierarchy/6",
-      "biomcp.phenotype-synonyms/5",
-      "biomcp.phenotype-xrefs/5"
+      "biomcp.phenotype-card/7",
+      "biomcp.phenotype-diseases/9",
+      "biomcp.phenotype-genes/9",
+      "biomcp.phenotype-hierarchy/7",
+      "biomcp.phenotype-synonyms/6",
+      "biomcp.phenotype-xrefs/6"
     ]
   },
   {
@@ -224,7 +224,7 @@
     "route": "/reference/commands/search-pathway/",
     "description": "Finds human pathways in Reactome, the default, or WikiPathways.",
     "schemas": [
-      "biomcp.pathway-page/9"
+      "biomcp.pathway-page/10"
     ]
   },
   {
@@ -233,7 +233,7 @@
     "route": "/reference/commands/get-pathway/",
     "description": "Reads one Reactome or WikiPathways pathway, and optionally its summary, genes or events.",
     "schemas": [
-      "biomcp.pathway-card/11"
+      "biomcp.pathway-card/12"
     ]
   },
   {
@@ -242,7 +242,7 @@
     "route": "/reference/commands/pathway-genes/",
     "description": "Lists the genes and gene products of one pathway.",
     "schemas": [
-      "biomcp.pathway-genes/10"
+      "biomcp.pathway-genes/11"
     ]
   },
   {
@@ -251,7 +251,7 @@
     "route": "/reference/commands/pathway-events/",
     "description": "Lists the events, such as reactions, of one Reactome pathway.",
     "schemas": [
-      "biomcp.pathway-events/7"
+      "biomcp.pathway-events/8"
     ]
   },
   {
@@ -260,7 +260,7 @@
     "route": "/reference/commands/search-study/",
     "description": "Finds cBioPortal studies by text in a downloaded copy of the study list.",
     "schemas": [
-      "biomcp.study-page/6"
+      "biomcp.study-page/7"
     ]
   },
   {
@@ -269,12 +269,12 @@
     "route": "/reference/commands/get-study/",
     "description": "Reads one cBioPortal study, and optionally its profiles, sample lists or files.",
     "schemas": [
-      "biomcp.study-card/8",
+      "biomcp.study-card/9",
       "biomcp.study-copy-number/1",
-      "biomcp.study-files/4",
+      "biomcp.study-files/5",
       "biomcp.study-mutations/2",
       "biomcp.study-profiles/5",
-      "biomcp.study-sample-lists/5",
+      "biomcp.study-sample-lists/6",
       "biomcp.study-samples/2",
       "biomcp.study-structural-variants/1"
     ]
@@ -285,8 +285,8 @@
     "route": "/reference/commands/search-pgx/",
     "description": "Finds pharmacogenomic records using the selectors the chosen source supports.",
     "schemas": [
-      "biomcp.pgx-discovery/1",
-      "biomcp.pgx-page/7"
+      "biomcp.pgx-discovery/2",
+      "biomcp.pgx-page/8"
     ]
   },
   {
@@ -295,12 +295,12 @@
     "route": "/reference/commands/get-pgx/",
     "description": "Reads pharmacogenomic records from CPIC or ClinPGx, such as guidelines, recommendations or annotations.",
     "schemas": [
-      "biomcp.pgx-annotation/6",
-      "biomcp.pgx-annotations/6",
-      "biomcp.pgx-card/5",
+      "biomcp.pgx-annotation/7",
+      "biomcp.pgx-annotations/7",
+      "biomcp.pgx-card/6",
       "biomcp.pgx-diplotype/5",
       "biomcp.pgx-guidelines/5",
-      "biomcp.pgx-recommendations/6"
+      "biomcp.pgx-recommendations/7"
     ]
   },
   {
@@ -309,8 +309,8 @@
     "route": "/reference/commands/search-diagnostic/",
     "description": "Finds records in one source, such as tests, device decisions, recalls or companion diagnostics.",
     "schemas": [
-      "biomcp.diagnostic-companion/6",
-      "biomcp.diagnostic-page/7"
+      "biomcp.diagnostic-companion/7",
+      "biomcp.diagnostic-page/8"
     ]
   },
   {
@@ -319,7 +319,7 @@
     "route": "/reference/commands/get-diagnostic/",
     "description": "Reads one diagnostic test record, and optionally one section such as its genes or conditions.",
     "schemas": [
-      "biomcp.diagnostic-card/5",
+      "biomcp.diagnostic-card/6",
       "biomcp.diagnostic-conditions/7",
       "biomcp.diagnostic-genes/7",
       "biomcp.diagnostic-methods/5",
@@ -334,7 +334,7 @@
     "route": "/reference/commands/search-adverse-event/",
     "description": "Finds adverse event reports in FAERS, VAERS or MAUDE, five at a time.",
     "schemas": [
-      "biomcp.adverse-event-page/8",
+      "biomcp.adverse-event-page/9",
       "biomcp.vaers-summary/6"
     ]
   },
@@ -344,11 +344,11 @@
     "route": "/reference/commands/get-adverse-event/",
     "description": "Reads one adverse event report by its ID, and optionally one section such as its drugs or reactions.",
     "schemas": [
-      "biomcp.adverse-event-devices/7",
-      "biomcp.adverse-event-drugs/7",
-      "biomcp.adverse-event-faers-card/8",
+      "biomcp.adverse-event-devices/8",
+      "biomcp.adverse-event-drugs/8",
+      "biomcp.adverse-event-faers-card/9",
       "biomcp.adverse-event-identifiers/6",
-      "biomcp.adverse-event-maude-card/7",
+      "biomcp.adverse-event-maude-card/8",
       "biomcp.adverse-event-narrative/7",
       "biomcp.adverse-event-reactions/8"
     ]
@@ -360,7 +360,7 @@
     "description": "Finds disease concepts by text or lists cancer sites.",
     "schemas": [
       "biomcp.disease-hpo-page/1",
-      "biomcp.disease-page/6",
+      "biomcp.disease-page/7",
       "biomcp.disease-sites/7"
     ]
   },
@@ -370,19 +370,19 @@
     "route": "/reference/commands/get-disease/",
     "description": "Reads a disease concept or cancer site, with optional sections supported by the source.",
     "schemas": [
-      "biomcp.disease-card/7",
-      "biomcp.disease-genes/10",
-      "biomcp.disease-hierarchy/6",
+      "biomcp.disease-card/8",
+      "biomcp.disease-genes/11",
+      "biomcp.disease-hierarchy/7",
       "biomcp.disease-hpo-page/1",
-      "biomcp.disease-incidence/8",
-      "biomcp.disease-page/6",
-      "biomcp.disease-phenotypes/10",
-      "biomcp.disease-prevalence/2",
+      "biomcp.disease-incidence/9",
+      "biomcp.disease-page/7",
+      "biomcp.disease-phenotypes/11",
+      "biomcp.disease-prevalence/3",
       "biomcp.disease-sites/7",
-      "biomcp.disease-survival/8",
-      "biomcp.disease-synonyms/6",
+      "biomcp.disease-survival/9",
+      "biomcp.disease-synonyms/7",
       "biomcp.disease-validity/1",
-      "biomcp.disease-xrefs/6"
+      "biomcp.disease-xrefs/7"
     ]
   },
   {
@@ -391,14 +391,14 @@
     "route": "/reference/commands/search-drug/",
     "description": "Finds drug records using the query and filters the selected source supports.",
     "schemas": [
-      "biomcp.drug-fda-page/8",
-      "biomcp.drug-page/8",
+      "biomcp.drug-fda-page/9",
+      "biomcp.drug-page/9",
       "biomcp.drug-purple-book-page/2",
       "biomcp.drug-purple-book-products/2",
-      "biomcp.drug-recall-page/5",
-      "biomcp.drug-safety-communications/1",
+      "biomcp.drug-recall-page/6",
+      "biomcp.drug-safety-communications/2",
       "biomcp.drug-safety-signal-page/1",
-      "biomcp.drug-who-page/6",
+      "biomcp.drug-who-page/7",
       "biomcp.drug-withdrawal-page/1"
     ]
   },
@@ -408,22 +408,22 @@
     "route": "/reference/commands/get-drug/",
     "description": "Reads a drug from the selected source and can include sections such as its label or approvals.",
     "schemas": [
-      "biomcp.drug-approvals/9",
-      "biomcp.drug-card/8",
-      "biomcp.drug-civic/13",
-      "biomcp.drug-essential-medicines/1",
-      "biomcp.drug-indications/10",
-      "biomcp.drug-interactions/9",
-      "biomcp.drug-label-history/1",
-      "biomcp.drug-label/8",
-      "biomcp.drug-markets/2",
-      "biomcp.drug-recall-card/4",
-      "biomcp.drug-regulatory/8",
-      "biomcp.drug-safety-communication/1",
-      "biomcp.drug-sections/4",
-      "biomcp.drug-targets/9",
-      "biomcp.drug-who-card/4",
-      "biomcp.drug-xrefs/6"
+      "biomcp.drug-approvals/10",
+      "biomcp.drug-card/9",
+      "biomcp.drug-civic/14",
+      "biomcp.drug-essential-medicines/2",
+      "biomcp.drug-indications/11",
+      "biomcp.drug-interactions/10",
+      "biomcp.drug-label-history/2",
+      "biomcp.drug-label/9",
+      "biomcp.drug-markets/3",
+      "biomcp.drug-recall-card/5",
+      "biomcp.drug-regulatory/9",
+      "biomcp.drug-safety-communication/2",
+      "biomcp.drug-sections/5",
+      "biomcp.drug-targets/10",
+      "biomcp.drug-who-card/5",
+      "biomcp.drug-xrefs/7"
     ]
   },
   {
@@ -432,7 +432,7 @@
     "route": "/reference/commands/get-gene/",
     "description": "Reads one to twenty human genes, in the order you give, and optionally sections such as constraint or expression.",
     "schemas": [
-      "biomcp.gene-cards/15"
+      "biomcp.gene-cards/16"
     ]
   },
   {
@@ -450,7 +450,7 @@
     "route": "/reference/commands/search-article/",
     "description": "Finds articles by text, gene, disease, drug, variant, author, journal or date.",
     "schemas": [
-      "biomcp.article-page/13"
+      "biomcp.article-page/14"
     ]
   },
   {
@@ -459,7 +459,7 @@
     "route": "/reference/commands/get-article/",
     "description": "Reads one to twenty articles by PMID, PMCID or DOI, and optionally sections such as the full text.",
     "schemas": [
-      "biomcp.article-cards/11"
+      "biomcp.article-cards/12"
     ]
   },
   {
@@ -486,7 +486,7 @@
     "route": "/reference/commands/article-text/",
     "description": "Reads one part of an article's full text, finds matching passages, or saves the text as Markdown.",
     "schemas": [
-      "biomcp.article-cards/11",
+      "biomcp.article-cards/12",
       "biomcp.article-text/10"
     ]
   },
@@ -496,7 +496,7 @@
     "route": "/reference/commands/article-citations/",
     "description": "Lists papers that cite an article, a page at a time.",
     "schemas": [
-      "biomcp.article-edges/14"
+      "biomcp.article-edges/15"
     ]
   },
   {
@@ -505,7 +505,7 @@
     "route": "/reference/commands/article-references/",
     "description": "Lists the papers an article cites, a page at a time.",
     "schemas": [
-      "biomcp.article-edges/14"
+      "biomcp.article-edges/15"
     ]
   },
   {
@@ -523,7 +523,7 @@
     "route": "/reference/commands/article-recommendations/",
     "description": "Lists papers that Semantic Scholar recommends from one or more seed papers.",
     "schemas": [
-      "biomcp.article-recommendations/13"
+      "biomcp.article-recommendations/14"
     ]
   },
   {
@@ -532,8 +532,8 @@
     "route": "/reference/commands/search-trial/",
     "description": "Finds clinical trials with the filters the selected registry supports.",
     "schemas": [
-      "biomcp.nci-trial-page/16",
-      "biomcp.trial-page/20"
+      "biomcp.nci-trial-page/17",
+      "biomcp.trial-page/21"
     ]
   },
   {
@@ -542,8 +542,8 @@
     "route": "/reference/commands/get-trial/",
     "description": "Reads clinical trials by registry ID and optionally returns sections such as eligibility or locations.",
     "schemas": [
-      "biomcp.nci-trial-cards/14",
-      "biomcp.trial-cards/15"
+      "biomcp.nci-trial-cards/15",
+      "biomcp.trial-cards/16"
     ]
   },
   {
@@ -552,8 +552,8 @@
     "route": "/reference/commands/trial-document/",
     "description": "Reads, searches or saves one document posted with a ClinicalTrials.gov trial.",
     "schemas": [
-      "biomcp.trial-document-text/1",
-      "biomcp.trial-document/8"
+      "biomcp.trial-document-text/2",
+      "biomcp.trial-document/9"
     ]
   },
   {
@@ -562,7 +562,7 @@
     "route": "/reference/commands/variant-assertions/",
     "description": "Lists the assertions one source makes about a variant, a page at a time.",
     "schemas": [
-      "biomcp.variant-assertions/10"
+      "biomcp.variant-assertions/11"
     ]
   },
   {
@@ -571,7 +571,7 @@
     "route": "/reference/commands/get-variant/",
     "description": "Reads a variant by rsID, ClinVar ID, CAid or HGVS, and optionally sections such as ClinVar or population.",
     "schemas": [
-      "biomcp.variant-card/17"
+      "biomcp.variant-card/18"
     ]
   },
   {
@@ -580,7 +580,7 @@
     "route": "/reference/commands/variant-population/",
     "description": "Lists gnomAD population frequency details for one variant.",
     "schemas": [
-      "biomcp.variant-population/15"
+      "biomcp.variant-population/16"
     ]
   },
   {
@@ -589,7 +589,7 @@
     "route": "/reference/commands/search-variant/",
     "description": "Finds variants by gene, protein change, region or another single selector.",
     "schemas": [
-      "biomcp.variant-page/18"
+      "biomcp.variant-page/19"
     ]
   },
   {
@@ -598,7 +598,7 @@
     "route": "/reference/commands/variant-recurrence/",
     "description": "Counts the samples that carry one variant in one cBioPortal study.",
     "schemas": [
-      "biomcp.variant-recurrence/13"
+      "biomcp.variant-recurrence/14"
     ]
   },
   {
@@ -616,7 +616,7 @@
     "route": "/reference/commands/search-grant/",
     "description": "Search NIH RePORTER research grants by topic, investigator, organization and fiscal year.",
     "schemas": [
-      "biomcp.grant-page/1"
+      "biomcp.grant-page/2"
     ]
   },
   {
@@ -781,42 +781,42 @@
     "route": "/reference/commands/search/",
     "description": "Search source records by entity and checked filters.",
     "schemas": [
-      "biomcp.adverse-event-page/8",
-      "biomcp.article-page/13",
-      "biomcp.author-page/6",
-      "biomcp.biomarker-page/5",
-      "biomcp.cell-line-filtered-page/3",
-      "biomcp.cell-line-page/9",
-      "biomcp.diagnostic-companion/6",
-      "biomcp.diagnostic-page/7",
+      "biomcp.adverse-event-page/9",
+      "biomcp.article-page/14",
+      "biomcp.author-page/7",
+      "biomcp.biomarker-page/6",
+      "biomcp.cell-line-filtered-page/4",
+      "biomcp.cell-line-page/10",
+      "biomcp.diagnostic-companion/7",
+      "biomcp.diagnostic-page/8",
       "biomcp.disease-hpo-page/1",
-      "biomcp.disease-page/6",
+      "biomcp.disease-page/7",
       "biomcp.disease-sites/7",
-      "biomcp.drug-fda-page/8",
-      "biomcp.drug-page/8",
+      "biomcp.drug-fda-page/9",
+      "biomcp.drug-page/9",
       "biomcp.drug-purple-book-page/2",
       "biomcp.drug-purple-book-products/2",
-      "biomcp.drug-recall-page/5",
-      "biomcp.drug-safety-communications/1",
+      "biomcp.drug-recall-page/6",
+      "biomcp.drug-safety-communications/2",
       "biomcp.drug-safety-signal-page/1",
-      "biomcp.drug-who-page/6",
+      "biomcp.drug-who-page/7",
       "biomcp.drug-withdrawal-page/1",
       "biomcp.gene-page/10",
-      "biomcp.grant-page/1",
-      "biomcp.gwas-page/9",
-      "biomcp.gwas-study-page/2",
-      "biomcp.nci-trial-page/16",
-      "biomcp.organization-page/6",
-      "biomcp.pathway-page/9",
-      "biomcp.pgx-discovery/1",
-      "biomcp.pgx-page/7",
+      "biomcp.grant-page/2",
+      "biomcp.gwas-page/10",
+      "biomcp.gwas-study-page/3",
+      "biomcp.nci-trial-page/17",
+      "biomcp.organization-page/7",
+      "biomcp.pathway-page/10",
+      "biomcp.pgx-discovery/2",
+      "biomcp.pgx-page/8",
       "biomcp.phenotype-matches/2",
-      "biomcp.phenotype-search/6",
+      "biomcp.phenotype-search/7",
       "biomcp.protein-page/6",
-      "biomcp.study-page/6",
-      "biomcp.trial-page/20",
+      "biomcp.study-page/7",
+      "biomcp.trial-page/21",
       "biomcp.vaers-summary/6",
-      "biomcp.variant-page/18"
+      "biomcp.variant-page/19"
     ]
   },
   {
@@ -825,91 +825,91 @@
     "route": "/reference/commands/get/",
     "description": "Retrieve one entity and its source sections.",
     "schemas": [
-      "biomcp.adverse-event-devices/7",
-      "biomcp.adverse-event-drugs/7",
-      "biomcp.adverse-event-faers-card/8",
+      "biomcp.adverse-event-devices/8",
+      "biomcp.adverse-event-drugs/8",
+      "biomcp.adverse-event-faers-card/9",
       "biomcp.adverse-event-identifiers/6",
-      "biomcp.adverse-event-maude-card/7",
+      "biomcp.adverse-event-maude-card/8",
       "biomcp.adverse-event-narrative/7",
       "biomcp.adverse-event-reactions/8",
-      "biomcp.article-cards/11",
-      "biomcp.author-card/7",
-      "biomcp.biomarker-result/5",
-      "biomcp.cell-line-card/10",
-      "biomcp.cell-line-chembl/8",
-      "biomcp.cell-line-identity/7",
-      "biomcp.cell-line-names/6",
-      "biomcp.cell-line-variants/8",
-      "biomcp.cell-line-xrefs/7",
-      "biomcp.diagnostic-card/5",
+      "biomcp.article-cards/12",
+      "biomcp.author-card/8",
+      "biomcp.biomarker-result/6",
+      "biomcp.cell-line-card/11",
+      "biomcp.cell-line-chembl/9",
+      "biomcp.cell-line-identity/8",
+      "biomcp.cell-line-names/7",
+      "biomcp.cell-line-variants/9",
+      "biomcp.cell-line-xrefs/8",
+      "biomcp.diagnostic-card/6",
       "biomcp.diagnostic-conditions/7",
       "biomcp.diagnostic-genes/7",
       "biomcp.diagnostic-methods/5",
       "biomcp.diagnostic-regulatory/4",
       "biomcp.diagnostic-summary/2",
       "biomcp.diagnostic-supplements/4",
-      "biomcp.disease-card/7",
-      "biomcp.disease-genes/10",
-      "biomcp.disease-hierarchy/6",
+      "biomcp.disease-card/8",
+      "biomcp.disease-genes/11",
+      "biomcp.disease-hierarchy/7",
       "biomcp.disease-hpo-page/1",
-      "biomcp.disease-incidence/8",
-      "biomcp.disease-page/6",
-      "biomcp.disease-phenotypes/10",
-      "biomcp.disease-prevalence/2",
+      "biomcp.disease-incidence/9",
+      "biomcp.disease-page/7",
+      "biomcp.disease-phenotypes/11",
+      "biomcp.disease-prevalence/3",
       "biomcp.disease-sites/7",
-      "biomcp.disease-survival/8",
-      "biomcp.disease-synonyms/6",
+      "biomcp.disease-survival/9",
+      "biomcp.disease-synonyms/7",
       "biomcp.disease-validity/1",
-      "biomcp.disease-xrefs/6",
-      "biomcp.drug-approvals/9",
-      "biomcp.drug-card/8",
-      "biomcp.drug-civic/13",
-      "biomcp.drug-essential-medicines/1",
-      "biomcp.drug-indications/10",
-      "biomcp.drug-interactions/9",
-      "biomcp.drug-label-history/1",
-      "biomcp.drug-label/8",
-      "biomcp.drug-markets/2",
-      "biomcp.drug-recall-card/4",
-      "biomcp.drug-regulatory/8",
-      "biomcp.drug-safety-communication/1",
-      "biomcp.drug-sections/4",
-      "biomcp.drug-targets/9",
-      "biomcp.drug-who-card/4",
-      "biomcp.drug-xrefs/6",
-      "biomcp.gene-cards/15",
-      "biomcp.gwas-ancestries/6",
-      "biomcp.gwas-association/7",
+      "biomcp.disease-xrefs/7",
+      "biomcp.drug-approvals/10",
+      "biomcp.drug-card/9",
+      "biomcp.drug-civic/14",
+      "biomcp.drug-essential-medicines/2",
+      "biomcp.drug-indications/11",
+      "biomcp.drug-interactions/10",
+      "biomcp.drug-label-history/2",
+      "biomcp.drug-label/9",
+      "biomcp.drug-markets/3",
+      "biomcp.drug-recall-card/5",
+      "biomcp.drug-regulatory/9",
+      "biomcp.drug-safety-communication/2",
+      "biomcp.drug-sections/5",
+      "biomcp.drug-targets/10",
+      "biomcp.drug-who-card/5",
+      "biomcp.drug-xrefs/7",
+      "biomcp.gene-cards/16",
+      "biomcp.gwas-ancestries/7",
+      "biomcp.gwas-association/8",
       "biomcp.gwas-loci/5",
-      "biomcp.gwas-page/9",
-      "biomcp.gwas-study/7",
-      "biomcp.nci-trial-cards/14",
-      "biomcp.pathway-card/11",
-      "biomcp.pgx-annotation/6",
-      "biomcp.pgx-annotations/6",
-      "biomcp.pgx-card/5",
+      "biomcp.gwas-page/10",
+      "biomcp.gwas-study/8",
+      "biomcp.nci-trial-cards/15",
+      "biomcp.pathway-card/12",
+      "biomcp.pgx-annotation/7",
+      "biomcp.pgx-annotations/7",
+      "biomcp.pgx-card/6",
       "biomcp.pgx-diplotype/5",
       "biomcp.pgx-guidelines/5",
-      "biomcp.pgx-recommendations/6",
+      "biomcp.pgx-recommendations/7",
       "biomcp.phenotype-ancestors/2",
-      "biomcp.phenotype-card/6",
-      "biomcp.phenotype-diseases/8",
-      "biomcp.phenotype-genes/8",
-      "biomcp.phenotype-hierarchy/6",
-      "biomcp.phenotype-synonyms/5",
-      "biomcp.phenotype-xrefs/5",
-      "biomcp.protein-card/13",
+      "biomcp.phenotype-card/7",
+      "biomcp.phenotype-diseases/9",
+      "biomcp.phenotype-genes/9",
+      "biomcp.phenotype-hierarchy/7",
+      "biomcp.phenotype-synonyms/6",
+      "biomcp.phenotype-xrefs/6",
+      "biomcp.protein-card/14",
       "biomcp.protein-function/5",
-      "biomcp.study-card/8",
+      "biomcp.study-card/9",
       "biomcp.study-copy-number/1",
-      "biomcp.study-files/4",
+      "biomcp.study-files/5",
       "biomcp.study-mutations/2",
       "biomcp.study-profiles/5",
-      "biomcp.study-sample-lists/5",
+      "biomcp.study-sample-lists/6",
       "biomcp.study-samples/2",
       "biomcp.study-structural-variants/1",
-      "biomcp.trial-cards/15",
-      "biomcp.variant-card/17"
+      "biomcp.trial-cards/16",
+      "biomcp.variant-card/18"
     ]
   },
   {
@@ -918,9 +918,9 @@
     "route": "/reference/commands/author/",
     "description": "Read papers attributed to a source author record.",
     "schemas": [
-      "biomcp.author-paper-details/7",
+      "biomcp.author-paper-details/8",
       "biomcp.author-papers/7",
-      "biomcp.orcid-works/9"
+      "biomcp.orcid-works/10"
     ]
   },
   {
@@ -929,7 +929,7 @@
     "route": "/reference/commands/cell-line/",
     "description": "Read source cell line assay counts.",
     "schemas": [
-      "biomcp.cell-line-assay-count/7"
+      "biomcp.cell-line-assay-count/8"
     ]
   },
   {
@@ -939,11 +939,11 @@
     "description": "Read protein sequences, features and source relationships.",
     "schemas": [
       "biomcp.protein-complex-members/5",
-      "biomcp.protein-complexes/6",
-      "biomcp.protein-domains/9",
-      "biomcp.protein-features/7",
+      "biomcp.protein-complexes/7",
+      "biomcp.protein-domains/10",
+      "biomcp.protein-features/8",
       "biomcp.protein-isoforms/5",
-      "biomcp.protein-sequence/5",
+      "biomcp.protein-sequence/6",
       "biomcp.protein-structures/6"
     ]
   },
@@ -953,8 +953,8 @@
     "route": "/reference/commands/pathway/",
     "description": "Read pathway genes and source events.",
     "schemas": [
-      "biomcp.pathway-events/7",
-      "biomcp.pathway-genes/10"
+      "biomcp.pathway-events/8",
+      "biomcp.pathway-genes/11"
     ]
   },
   {
@@ -963,11 +963,11 @@
     "route": "/reference/commands/article/",
     "description": "Read article text, references, citations and files.",
     "schemas": [
-      "biomcp.article-cards/11",
-      "biomcp.article-edges/14",
+      "biomcp.article-cards/12",
+      "biomcp.article-edges/15",
       "biomcp.article-evidence/8",
       "biomcp.article-pdf/8",
-      "biomcp.article-recommendations/13",
+      "biomcp.article-recommendations/14",
       "biomcp.article-supplement/9",
       "biomcp.article-text/10"
     ]
@@ -978,8 +978,8 @@
     "route": "/reference/commands/trial/",
     "description": "Read trial groups and public documents.",
     "schemas": [
-      "biomcp.trial-document-text/1",
-      "biomcp.trial-document/8"
+      "biomcp.trial-document-text/2",
+      "biomcp.trial-document/9"
     ]
   },
   {
@@ -988,10 +988,10 @@
     "route": "/reference/commands/variant/",
     "description": "Read source variant assertions, populations and recurrence.",
     "schemas": [
-      "biomcp.variant-assertions/10",
+      "biomcp.variant-assertions/11",
       "biomcp.variant-normalization/9",
-      "biomcp.variant-population/15",
-      "biomcp.variant-recurrence/13"
+      "biomcp.variant-population/16",
+      "biomcp.variant-recurrence/14"
     ]
   },
   {

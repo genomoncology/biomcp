@@ -50,7 +50,7 @@ pub fn reactions(
         }),
     )?;
     let (items, updated) = match received.value {
-        Response::Page { meta, results } => (results, meta.last_updated),
+        Response::Page { meta, results } => (results, meta.last_updated()),
         Response::Absent { .. } => (Vec::new(), None),
     };
     Ok(CountPage {

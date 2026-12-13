@@ -158,22 +158,24 @@ fn rows<'a>(
             refusals = crate::Refusal::Refused;
             continue;
         };
-        let label = problems
-            .optional("title", Some(crate::mapped::source_text(&summary.title)))
-            ;
+        let label = problems.optional("title", Some(crate::mapped::source_text(&summary.title)));
         value.push(VariantHeader {
-            identity: Variant {
-                ids: vec![
+            identity: {
+                let mut record = Variant::default();
+                record.ids = vec![
                     VariantId::ClinVarVariation(identity),
                     VariantId::Vcv(summary.accession),
                 ]
-                .into(),
-                representations: Box::default(),
-                genes: Box::default(),
-                unchecked_representations: Box::default(),
+                .into();
+
+                record
             },
             requested: None,
-            label: Box::new(biodata::ClinvarVariationTitle { label }),
+            label: Box::new({
+                let mut record = biodata::ClinvarVariationTitle::default();
+                record.label = label;
+                record
+            }),
             transcripts: Box::default(),
             source: Source::ClinVar,
             record: SourceRecord::unstated(record_id, None),

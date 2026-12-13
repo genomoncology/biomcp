@@ -46,20 +46,19 @@ fn header(id: &str, rows: &[(&str, Component)]) -> Result<DrugHeader, BadReply> 
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
-        identity: biodata::DrugIdentity {
-            id: id.parse().map_err(|_| BadReply)?,
-            namespace: DrugSource::Mychem.source().text(),
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
-            name: rows
+        identity: {
+            let mut record = biodata::DrugIdentity::new(
+                id.parse().map_err(|_| BadReply)?,
+                DrugSource::Mychem.source().text(),
+                DrugIdentityLevel::Unknown,
+            );
+
+            record.name = rows
                 .iter()
                 .find_map(|(_, c)| name(c))
                 .map(crate::mapped::source_text)
-                .transpose()?,
-            identity_level: DrugIdentityLevel::Unknown,
-            r#type: rows
+                .transpose()?;
+            record.r#type = rows
                 .iter()
                 .find_map(|(_, c)| {
                     c.molecule_type
@@ -69,8 +68,9 @@ fn header(id: &str, rows: &[(&str, Component)]) -> Result<DrugHeader, BadReply> 
                         .or(c.producttypename.as_deref())
                 })
                 .map(text)
-                .transpose()?,
-            url: Some(text(&super::by_key::url(id))?),
+                .transpose()?;
+            record.url = Some(text(&super::by_key::url(id))?);
+            record
         },
     })
 }
@@ -150,13 +150,11 @@ pub(super) fn card(
         available_sections: Box::default(),
         next: Box::default(),
         content_revision: None,
-        details: biodata::DrugRecordDetails {
-            alternate_names: Box::default(),
-            official_names: Box::default(),
-            brand_names: Box::default(),
-            code_names: Box::default(),
-            version: version.map(|n| text(&n.to_string())).transpose()?,
-            updated: None,
+        details: {
+            let mut record = biodata::DrugRecordDetails::default();
+
+            record.version = version.map(|n| text(&n.to_string())).transpose()?;
+            record
         },
     };
     let mut problems = mapped.list;

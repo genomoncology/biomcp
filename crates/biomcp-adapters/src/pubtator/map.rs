@@ -136,15 +136,10 @@ fn entity(
     let identifier = optional(id, "identifier", raw.identifier.as_ref(), problems);
     let text = optional(id, "text", annotation.text.as_ref(), problems);
     let name = optional(id, "name", raw.name.as_ref(), problems).or(text);
-    let mut value = AnnotatedEntity {
-        kind,
-        name,
-        count: 1,
-        entrez_id: None,
-        mesh: None,
-        identifier: None,
-        hgvs: None,
-        rsid: None,
+    let mut value = {
+        let mut record = AnnotatedEntity::new(kind, 1);
+        record.name = name;
+        record
     };
     match kind {
         AnnotationKind::Gene => {

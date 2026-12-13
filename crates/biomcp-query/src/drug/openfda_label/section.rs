@@ -107,9 +107,11 @@ pub(super) fn select(
     out.body = (DrugLabel {
         identity,
         hint,
-        outline: biodata::DrugLabelOutline {
-            recent_major_changes,
-            sections: matching,
+        outline: {
+            let mut record = biodata::DrugLabelOutline::default();
+            record.recent_major_changes = recent_major_changes;
+            record.sections = matching;
+            record
         },
         label,
     })
@@ -248,10 +250,7 @@ fn find(
     out.body = DrugLabel {
         identity,
         hint,
-        outline: biodata::DrugLabelOutline {
-            recent_major_changes: Box::default(),
-            sections: Box::default(),
-        },
+        outline: biodata::DrugLabelOutline::default(),
         label,
     }
     .with_query(query.clone());
@@ -321,9 +320,11 @@ fn find_all(
             .map(str::parse)
             .transpose()
             .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))?,
-        outline: biodata::DrugLabelOutline {
-            recent_major_changes: Box::default(),
-            sections: sections.into(),
+        outline: {
+            let mut record = biodata::DrugLabelOutline::default();
+
+            record.sections = sections.into();
+            record
         },
         label,
     })
@@ -388,10 +389,12 @@ fn section_names(
 ) -> Result<biomcp_types::ReplyData, RequestError> {
     Ok(DrugLabel {
         identity: record.label_header()?,
-        outline: biodata::DrugLabelOutline {
-            recent_major_changes,
-            sections: headings(record)?,
-        },
+        outline: {
+let mut converted = biodata::DrugLabelOutline::default();
+converted.recent_major_changes = recent_major_changes;
+converted.sections = headings(record)?;
+converted
+},
         label: Section::Empty {
             source: SOURCE,
             record: None,
@@ -421,9 +424,11 @@ fn absent_heading(
     );
     Ok(DrugLabel {
         identity,
-        outline: biodata::DrugLabelOutline {
-            recent_major_changes,
-            sections: headings(record)?,
+        outline: {
+            let mut converted = biodata::DrugLabelOutline::default();
+            converted.recent_major_changes = recent_major_changes;
+            converted.sections = headings(record)?;
+            converted
         },
         label: Section::Empty {
             source: SOURCE,

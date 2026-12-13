@@ -74,6 +74,8 @@
         "unlisted_type": {
           "description": "AlphaGenome's biosample category number when it is outside the published list.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -124,6 +126,8 @@
         "junction_end": {
           "description": "AlphaGenome's splice junction end, when it gives one.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -132,6 +136,8 @@
         "junction_start": {
           "description": "AlphaGenome's splice junction start, when it gives one.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -165,6 +171,8 @@
         "unlisted_strand": {
           "description": "AlphaGenome's gene strand number when it is outside the published list.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -191,6 +199,8 @@
         "id": {
           "description": "AlphaGenome's numeric identifier within the vocabulary.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": "integer"
         },
         "namespace": {
@@ -425,6 +435,8 @@
         "unlisted_endedness": {
           "description": "AlphaGenome's endedness number when it is outside the published list.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -433,6 +445,8 @@
         "unlisted_ontology_id": {
           "description": "AlphaGenome's numeric term identifier when its vocabulary number is outside the list.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -441,6 +455,8 @@
         "unlisted_ontology_namespace": {
           "description": "AlphaGenome's ontology vocabulary number when it is outside the published list;\n`ontology_term` is then empty and `unlisted_ontology_id` holds the term's identifier.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -449,6 +465,8 @@
         "unlisted_strand": {
           "description": "AlphaGenome's track strand number when it is outside the published list.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -725,20 +743,13 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
             }
           ],
           "description": "Date the publisher approved the record, distinct from evaluation and publication."
-        },
-        "citations": {
-          "description": "PubMed citations the publisher gives, including those for the assertion method.",
-          "items": {
-            "$ref": "#/$defs/Reply_Pmid"
-          },
-          "type": "array"
         },
         "comments": {
           "description": "Classification comments in publisher order, without extracting clinical claims.",
@@ -834,23 +845,30 @@
           },
           "type": "array"
         },
-        "origins": {
-          "description": "Allele origin labels, one per observation, without reducing several to one.",
+        "observations": {
+          "description": "Every observation the publisher lists, in its order; identical observations repeat.",
           "items": {
-            "$ref": "#/$defs/Reply_Text"
+            "$ref": "#/$defs/Reply_AssertionObservation"
           },
           "type": "array"
         },
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
             }
           ],
           "description": "Date the publisher made the record public; never an inferred evaluation date."
+        },
+        "references": {
+          "description": "Every reference the publisher gives, with its role, identifier system and original ID.",
+          "items": {
+            "$ref": "#/$defs/Reply_SourceReference"
+          },
+          "type": "array"
         },
         "summary": {
           "anyOf": [
@@ -942,6 +960,56 @@
       ],
       "type": "string"
     },
+    "Reply_AssertionObservation": {
+      "description": "One observation a publisher lists for an assertion, such as one sample group.",
+      "properties": {
+        "affected_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whether the observed individuals were affected, in the publisher's wording."
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Collection method of the observation as the publisher wrote it, such as clinical testing."
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Allele origin of the observed sample as the publisher wrote it, such as germline."
+        },
+        "species": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Species of the observed sample as the publisher wrote it."
+        }
+      },
+      "type": "object"
+    },
     "Reply_AssertionSource": {
       "description": "Native assertion provider.",
       "enum": [
@@ -956,7 +1024,7 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -967,7 +1035,7 @@
         "evaluated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -978,7 +1046,7 @@
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -1763,6 +1831,13 @@
         "record": {
           "$ref": "#/$defs/Reply_PublisherRecord",
           "description": "CIViC's evidence or assertion identifier and link."
+        },
+        "references": {
+          "description": "Every source CIViC cites for the claim, with its system and original ID, including\nsources outside PubMed such as conference abstracts.",
+          "items": {
+            "$ref": "#/$defs/Reply_SourceReference"
+          },
+          "type": "array"
         },
         "significance": {
           "anyOf": [
@@ -2670,7 +2745,7 @@
       "type": "object"
     },
     "Reply_ExpressionSyntax": {
-      "description": "Published syntax label for a source-preserved expression.",
+      "description": "Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.",
       "type": "string",
       "x-enum-descriptions": [
         " HGVS genomic description.",
@@ -2682,8 +2757,7 @@
         " HGVS circular genomic description.",
         " NCBI SPDI interbase description.",
         " gnomAD chromosome-position-reference-alternate identifier.",
-        " Padded VCF chromosome-position-reference-alternate text.",
-        " Source-preserved cytogenetic notation."
+        " Padded VCF chromosome-position-reference-alternate text."
       ],
       "x-extensible-enum": [
         "hgvs.g",
@@ -2695,8 +2769,7 @@
         "hgvs.o",
         "spdi",
         "gnomad",
-        "vcf",
-        "iscn"
+        "vcf"
       ]
     },
     "Reply_FiniteNumber": {
@@ -2813,6 +2886,7 @@
         "ac": {
           "description": "Number of observed copies of the allele, including a reported zero.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2822,6 +2896,7 @@
         "an": {
           "description": "Total number of allele copies examined at this site.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2878,6 +2953,7 @@
         "homozygote_count": {
           "description": "Total homozygotes gnomAD published, never calculated from other counts.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3205,6 +3281,7 @@
         "count": {
           "description": "Count Cancer Hotspots reports, with no frequency derived from it.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3253,6 +3330,7 @@
         "tumor_count": {
           "description": "Number of tumors Cancer Hotspots reports with a change at this residue.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3304,8 +3382,9 @@
       "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -3814,6 +3893,7 @@
         "allele_count": {
           "description": "Number of observed copies of the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3834,6 +3914,7 @@
         "allele_number": {
           "description": "Total number of allele copies examined at this site.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3921,6 +4002,7 @@
         "hemizygote_count": {
           "description": "Number of reported hemizygotes for the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3930,6 +4012,7 @@
         "heteroplasmic_count": {
           "description": "Number of reported heteroplasmic observations of the mitochondrial allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3950,6 +4033,7 @@
         "heterozygote_count": {
           "description": "Number of reported heterozygotes for the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3959,6 +4043,7 @@
         "homoplasmic_count": {
           "description": "Number of reported homoplasmic observations of the mitochondrial allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3979,6 +4064,7 @@
         "homozygote_count": {
           "description": "Number of reported homozygotes for the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -4370,6 +4456,31 @@
       ],
       "type": "object"
     },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
     "Reply_PublisherRecord": {
       "description": "A publisher's own entry for a thing: the identifier it assigns, the authority that issues it, and a link.",
       "properties": {
@@ -4491,7 +4602,50 @@
       ]
     },
     "Reply_Representation": {
-      "description": "One source's own expression, assembly and optional source-stated interbase allele.",
+      "description": "One source's own expression, assembly and optional source-stated interbase allele; a build never disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly.",
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "assembly": {
+                "description": "Stated assembly other than GRCh37.",
+                "enum": [
+                  "GRCh38",
+                  "NCBI36"
+                ]
+              },
+              "build": {
+                "const": "GRCh37",
+                "description": "Caller build GRCh37."
+              }
+            },
+            "required": [
+              "build",
+              "assembly"
+            ]
+          },
+          {
+            "properties": {
+              "assembly": {
+                "description": "Stated assembly other than GRCh38.",
+                "enum": [
+                  "GRCh37",
+                  "NCBI36"
+                ]
+              },
+              "build": {
+                "const": "GRCh38",
+                "description": "Caller build GRCh38."
+              }
+            },
+            "required": [
+              "build",
+              "assembly"
+            ]
+          }
+        ],
+        "description": "A build that disagrees with the known assembly the source states."
+      },
       "properties": {
         "allele": {
           "anyOf": [
@@ -4524,7 +4678,7 @@
               "type": "null"
             }
           ],
-          "description": "Assembly stated by the source, omitted when absent."
+          "description": "Build the caller placed this form on, omitted when absent; it matches a GRCh37 or GRCh38 stated assembly and is absent beside NCBI36."
         },
         "expression": {
           "$ref": "#/$defs/Reply_Expression",
@@ -4548,6 +4702,7 @@
           "description": "Source base-ten exponent; values below the double range remain exact.",
           "format": "int64",
           "maximum": 0,
+          "minimum": -9007199254740991,
           "type": "integer"
         },
         "mantissa": {
@@ -6459,6 +6614,79 @@
       "type": "object",
       "x-identifier": true
     },
+    "Reply_SourceReference": {
+      "description": "One reference a publisher gives for an assertion, with the role the publisher gives it and\nits original identifier.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Reference identifier exactly as the publisher wrote it."
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Assessment method label the reference documents, when the publisher groups it under one."
+        },
+        "role": {
+          "$ref": "#/$defs/Reply_SourceReferenceRole",
+          "description": "Whether the reference supports the classification or documents the assessment method."
+        },
+        "system": {
+          "$ref": "#/$defs/Reply_SourceReferenceSystem",
+          "description": "Identifier system of the reference: PubMed, DOI, Bookshelf or other."
+        },
+        "system_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher's own name for an identifier system outside the listed ones, such as ASCO."
+        }
+      },
+      "required": [
+        "role",
+        "system",
+        "id"
+      ],
+      "type": "object"
+    },
+    "Reply_SourceReferenceRole": {
+      "description": "Role a publisher gives a reference: support for the classification or documentation of the method.",
+      "enum": [
+        "classification_support",
+        "method"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Cited in support of the classification.",
+        " Cited for the assessment method, never as support."
+      ]
+    },
+    "Reply_SourceReferenceSystem": {
+      "description": "Identifier system of a publisher reference.",
+      "enum": [
+        "pubmed",
+        "doi",
+        "bookshelf",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " PubMed identifier.",
+        " Digital Object Identifier.",
+        " NCBI Bookshelf accession, such as NBK1116.",
+        " Another system, named by the reference's system_name."
+      ]
+    },
     "Reply_SourceReleaseDate": {
       "description": "A release date or month exactly as the publisher writes it; an unfamiliar form is kept as text.",
       "type": "string"
@@ -7464,13 +7692,13 @@
       "type": "object"
     },
     "Reply_TranscriptId": {
-      "description": "A transcript reference in versioned Accession or unversioned AccessionBase form.",
-      "pattern": "(^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$|^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})|ENS[GTP][0-9]{11}|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$)",
+      "description": "A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.",
+      "pattern": "^(?:(?:N[MR]|X[MR])_(?:[0-9]{6}|(?!000)[0-9]{9})(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|ENST[0-9]{11}(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))t0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))$",
       "type": "string"
     },
     "Reply_TranscriptReference": {
-      "description": "A transcript reference in versioned Accession or unversioned AccessionBase form.",
-      "pattern": "(^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$|^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})|ENS[GTP][0-9]{11}|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$)",
+      "description": "A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.",
+      "pattern": "^(?:(?:N[MR]|X[MR])_(?:[0-9]{6}|(?!000)[0-9]{9})(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|ENST[0-9]{11}(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))t0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))$",
       "type": "string"
     },
     "Reply_UncheckedNotation": {
@@ -9699,7 +9927,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.variant-page/18",
+  "$id": "biomcp.variant-page/19",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -9776,7 +10004,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.variant-page/18",
+      "const": "biomcp.variant-page/19",
       "type": "string"
     },
     "sources": {

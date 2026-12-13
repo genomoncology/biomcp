@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get gwas
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Get GWAS Catalog associations or studies. Sources: gwas.
@@ -53,7 +53,7 @@ biomcp get gwas GCST000035
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.gwas-ancestries/6`](/reference/schemas/biomcp-gwas-ancestries-6/), [`biomcp.gwas-association/7`](/reference/schemas/biomcp-gwas-association-7/), [`biomcp.gwas-loci/5`](/reference/schemas/biomcp-gwas-loci-5/), [`biomcp.gwas-page/9`](/reference/schemas/biomcp-gwas-page-9/), [`biomcp.gwas-study/7`](/reference/schemas/biomcp-gwas-study-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.gwas-ancestries/7`](/reference/schemas/biomcp-gwas-ancestries-7/), [`biomcp.gwas-association/8`](/reference/schemas/biomcp-gwas-association-8/), [`biomcp.gwas-loci/5`](/reference/schemas/biomcp-gwas-loci-5/), [`biomcp.gwas-page/10`](/reference/schemas/biomcp-gwas-page-10/), [`biomcp.gwas-study/8`](/reference/schemas/biomcp-gwas-study-8/), whose page lists its fields.
 
 ## Next
 

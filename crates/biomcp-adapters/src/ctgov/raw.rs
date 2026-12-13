@@ -3,7 +3,7 @@ use crate::{
     mapped::{Mapped, Problems},
     raw::Field,
 };
-use biodata::{NctId, PartialDate, Text, TrialProtocolSummary};
+use biodata::{NctId, Text, TrialProtocolSummary};
 use biomcp_types::Source;
 
 use super::detail::RawDate;
@@ -129,7 +129,7 @@ struct SponsorName {
 }
 #[derive(Deserialize)]
 struct Updated {
-    date: Option<Field<PartialDate>>,
+    date: Option<Field<crate::source_date::InputDate>>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -235,20 +235,22 @@ impl Protocol {
         let id = self.identification_module.nct_id;
         let value = TrialHeader {
             nct_id: id,
-            summary: TrialProtocolSummary {
-                url: Some(format!("https://clinicaltrials.gov/study/{id}").into()),
-                title: plain(title),
-                acronym: plain(acronym),
-                official_title: plain(official_title),
-                status: dates.status,
-                why_stopped: dates.why_stopped,
-                phases,
-                primary_purpose,
-                sponsor: plain(sponsor),
-                start: dates.start,
-                primary_completion: dates.primary_completion,
-                has_results: problems.field("hasResults", has_results),
-                updated: dates.updated,
+            summary: {
+                let mut record = TrialProtocolSummary::default();
+                record.url = Some(format!("https://clinicaltrials.gov/study/{id}").into());
+                record.title = plain(title);
+                record.acronym = plain(acronym);
+                record.official_title = plain(official_title);
+                record.status = dates.status;
+                record.why_stopped = dates.why_stopped;
+                record.phases = phases;
+                record.primary_purpose = primary_purpose;
+                record.sponsor = plain(sponsor);
+                record.start = dates.start;
+                record.primary_completion = dates.primary_completion;
+                record.has_results = problems.field("hasResults", has_results);
+                record.updated = dates.updated;
+                record
             },
             conditions: names(conditions),
             interventions: names(interventions),

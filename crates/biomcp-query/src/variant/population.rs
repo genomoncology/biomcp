@@ -112,7 +112,7 @@ pub(super) fn join(candidates: &[VariantHeader]) -> Option<String> {
     };
     let mut forms = std::collections::BTreeSet::new();
     for representation in &row.identity.representations {
-        if representation.build != Some(Build::GRCh38) {
+        if representation.build() != Some(Build::GRCh38) {
             continue;
         }
         let Some(allele) = &representation.allele else {

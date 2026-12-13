@@ -72,11 +72,11 @@ impl Record {
         let remaining = total.saturating_sub(u64::from(offset) + selected.len() as u64);
         Ok(DrugLabelText {
             label: self.reference()?,
-            heading: biodata::DrugLabelHeading {
-                heading: heading
+            heading: biodata::DrugLabelHeading::new(
+                heading
                     .parse()
                     .map_err(|_| bad_reply(Source::OpenfdaLabel, Some(200)))?,
-            },
+            ),
             remaining: (remaining > 0).then_some(remaining),
             search: None,
             text: text.into(),
@@ -114,7 +114,7 @@ impl super::Record {
                 .chain(others)
                 .map(|title| {
                     biodata::Text::new(&title)
-                        .map(|heading| biodata::DrugLabelHeading { heading })
+                        .map(biodata::DrugLabelHeading::new)
                         .map_err(|_| bad_reply(Source::OpenfdaLabel, Some(200)))
                 })
                 .collect::<Result<_, _>>()?;

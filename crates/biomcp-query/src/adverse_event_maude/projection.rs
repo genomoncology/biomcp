@@ -118,9 +118,10 @@ fn card(
             .as_ref()
             .map_or(row.narrative.len() as u32, |p| p.total),
         // The header already names the event type; the card does not repeat it.
-        report: biodata::MaudeReportHead {
-            event_type: None,
-            ..row.head
+        report: {
+            let mut record = row.head;
+            record.event_type = None;
+            record
         },
         source_url: text("https://open.fda.gov/apis/device/event/")?,
         report_url: text(

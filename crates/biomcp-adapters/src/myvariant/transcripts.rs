@@ -84,12 +84,12 @@ fn map_rows(raw: Option<Field<Snpeff>>, problems: &mut Problems) -> Box<[Variant
         let hgvs_p = notation(problems, "snpeff.ann.hgvs_p", a.hgvs_p, &["p."]);
         rows.push(VariantTranscriptRow {
             source: Source::MyVariant,
-            annotation: biodata::VariantTranscript {
-                component: component.clone(),
-                transcript: a.feature_id,
-                gene,
-                hgvs_c,
-                hgvs_p,
+            annotation: {
+                let mut record = biodata::VariantTranscript::new(component.clone(), a.feature_id);
+                record.gene = gene;
+                record.hgvs_c = hgvs_c;
+                record.hgvs_p = hgvs_p;
+                record
             },
             matched: false,
         });

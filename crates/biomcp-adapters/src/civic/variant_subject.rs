@@ -42,17 +42,17 @@ pub(super) fn member(raw: raw::Member, cx: &mut Problems) -> Option<(CivicMember
     };
     let link = cx.field("variants.link", raw.link);
     Some((
-        CivicMember {
-            record: record(id, link.as_ref(), cx)?,
-            label,
-            feature,
-            feature_record,
-            feature_type,
-            ncit_id,
-            iscn_name,
-            hgvs_descriptions,
-            subject,
-            reference_build: None,
+        {
+            let mut record = CivicMember::new(record(id, link.as_ref(), cx)?);
+            record.label = label;
+            record.feature = feature;
+            record.feature_record = feature_record;
+            record.feature_type = feature_type;
+            record.ncit_id = ncit_id;
+            record.iscn_name = iscn_name;
+            record.hgvs_descriptions = hgvs_descriptions;
+            record.subject = subject;
+            record
         },
         caid,
     ))
@@ -163,10 +163,10 @@ pub(super) fn record(id: u64, link: Option<&Text>, cx: &mut Problems) -> Option<
             Text::new(&format!("https://civicdb.org{link}")).map_err(|_| ())
         }),
     );
-    Some(PublisherRecord {
-        namespace: biodata::IdentifierNamespace::Unknown,
-        id,
-        url,
+    Some({
+        let mut record = PublisherRecord::new(biodata::IdentifierNamespace::Unknown, id);
+        record.url = url;
+        record
     })
 }
 
@@ -208,13 +208,14 @@ pub(super) fn profile(
         cx,
     );
     context_bad |= cx.list.len() != before_subject;
-    let profile = biodata::CivicProfile {
-        record,
-        label,
-        raw_name,
-        subject,
-        compound,
-        members: members.into(),
+    let profile = {
+        let mut record = biodata::CivicProfile::new(record);
+        record.label = label;
+        record.raw_name = raw_name;
+        record.subject = subject;
+        record.compound = compound;
+        record.members = members.into();
+        record
     };
     Some((profile, exact, context_bad))
 }

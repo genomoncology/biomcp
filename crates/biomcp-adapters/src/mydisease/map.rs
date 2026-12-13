@@ -3,20 +3,16 @@ use biodata::{Attribution, Curie, Disease, DiseaseConcept};
 use biomcp_decode::BadReply;
 
 fn attribution(id: &Curie, source: &str, version: Option<u64>) -> Result<Attribution, BadReply> {
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: crate::mapped::text(source)?,
-        record: Some(crate::mapped::text(&id.to_string())?),
-        version: version
+    Ok({
+        let mut record = Attribution::new(crate::mapped::text(source)?);
+        record.record = Some(crate::mapped::text(&id.to_string())?);
+        record.version = version
             .map(|v| crate::mapped::text(&v.to_string()))
-            .transpose()?,
-        release: None,
-        submitter: None,
-        evaluated: None,
-        url: Some(crate::mapped::text(&format!(
+            .transpose()?;
+        record.url = Some(crate::mapped::text(&format!(
             "https://mydisease.info/v1/disease/{id}"
-        ))?),
+        ))?);
+        record
     })
 }
 /// The disease the returned component states; the public conversion and the annotation share it.
@@ -26,22 +22,26 @@ pub(super) fn disease(record: &native::Record) -> Result<Disease, BadReply> {
         .iter()
         .find(|c| c.id == record.returned_id)
         .ok_or(BadReply)?;
-    Ok(Disease {
-        disorder_type: None,
-        concept: DiseaseConcept {
-            id: Some(primary.id.clone()),
-            label: primary.label.clone(),
-        },
-        definition: primary.definition.clone(),
-        obsolete: primary.obsolete,
-        consider: primary.consider.clone(),
-        replaced_by: primary.replaced_by.clone(),
-        attribution: attribution(&record.returned_id, "mydisease", record.version)?,
+    Ok({
+        let mut record = Disease::new(
+            {
+                let mut record = DiseaseConcept::default();
+                record.id = Some(primary.id.clone());
+                record.label = primary.label.clone();
+                record
+            },
+            attribution(&record.returned_id, "mydisease", record.version)?,
+        );
+        record.definition = primary.definition.clone();
+        record.obsolete = primary.obsolete;
+        record.consider = primary.consider.clone();
+        record.replaced_by = primary.replaced_by.clone();
+        record
     })
 }
 fetch! {
-pub(super) use super::labels::labels;
 use super::Annotation;
+pub(super) use super::labels::labels;
 use crate::Mapped;
 use biodata::{DiseaseEndpoint, DiseaseRelation, DiseaseSynonym};
 use biomcp_fetch::{InputError, RequestError};
@@ -79,9 +79,10 @@ fn predicate(component: &native::Component, field: &str) -> Result<Curie, Reques
         .map_err(|_| InputError::Serialization.into())
 }
 fn endpoint(component: &native::Component) -> DiseaseEndpoint {
-    DiseaseEndpoint {
-        id: component.id.clone(),
-        label: component.label.clone(),
+    {
+        let mut record = DiseaseEndpoint::new(component.id.clone());
+        record.label = component.label.clone();
+        record
     }
 }
 fn xref_id(value: &native::Reference) -> Option<Curie> {
@@ -173,11 +174,10 @@ fn rows(
             &format!("{}.{}", component_id(component), field),
             Some(predicate(component, &field)),
         );
-        let row = DiseaseSynonym {
-            value: value.value.clone(),
-            scope,
-            language: None,
-            attribution: attribution.clone(),
+        let row = {
+            let mut record = DiseaseSynonym::new(value.value.clone(), attribution.clone());
+            record.scope = scope;
+            record
         };
         // One row per distinct text; the first row keeps it and later rows are listed with it.
         let text = row.value.as_str().to_lowercase();
@@ -206,25 +206,20 @@ fn rows(
             );
             continue;
         };
-        mapped.value.xrefs.push(DiseaseRelation {
-            subject: endpoint(component),
-            predicate: predicate(component, &format!("xrefs.{}", value.field))?,
-            object: DiseaseEndpoint { id, label: None },
-            attribution: attribution.clone(),
-            description: None,
-        });
+        mapped.value.xrefs.push(DiseaseRelation::new(
+            endpoint(component),
+            predicate(component, &format!("xrefs.{}", value.field))?,
+            DiseaseEndpoint::new(id),
+            attribution.clone(),
+        ));
     }
     for id in &component.parents {
-        mapped.value.parents.push(DiseaseRelation {
-            subject: endpoint(component),
-            predicate: predicate(component, "parents")?,
-            object: DiseaseEndpoint {
-                id: id.clone(),
-                label: None,
-            },
-            attribution: attribution.clone(),
-            description: None,
-        });
+        mapped.value.parents.push(DiseaseRelation::new(
+            endpoint(component),
+            predicate(component, "parents")?,
+            DiseaseEndpoint::new(id.clone()),
+            attribution.clone(),
+        ));
     }
     Ok(())
 }

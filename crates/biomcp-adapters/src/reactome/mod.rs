@@ -157,7 +157,11 @@ pub fn pathways(leg: &Leg<'_>, id: &MappingId) -> Result<Mapped<Vec<PathwayRef>>
             row.display_name.as_ref(),
             false,
         );
-        value.push(PathwayRef { id, name });
+        value.push({
+            let mut record = PathwayRef::new(id);
+            record.name = name;
+            record
+        });
     }
     Ok(Mapped {
         refusals,

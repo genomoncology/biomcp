@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get pgx
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Get pharmacogenomic evidence and source sections. Sources: clinpgx, cpic.
@@ -67,7 +67,7 @@ biomcp get pgx --gene DPYD --source cpic diplotype \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.pgx-annotation/6`](/reference/schemas/biomcp-pgx-annotation-6/), [`biomcp.pgx-annotations/6`](/reference/schemas/biomcp-pgx-annotations-6/), [`biomcp.pgx-card/5`](/reference/schemas/biomcp-pgx-card-5/), [`biomcp.pgx-diplotype/5`](/reference/schemas/biomcp-pgx-diplotype-5/), [`biomcp.pgx-guidelines/5`](/reference/schemas/biomcp-pgx-guidelines-5/), [`biomcp.pgx-recommendations/6`](/reference/schemas/biomcp-pgx-recommendations-6/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.pgx-annotation/7`](/reference/schemas/biomcp-pgx-annotation-7/), [`biomcp.pgx-annotations/7`](/reference/schemas/biomcp-pgx-annotations-7/), [`biomcp.pgx-card/6`](/reference/schemas/biomcp-pgx-card-6/), [`biomcp.pgx-diplotype/5`](/reference/schemas/biomcp-pgx-diplotype-5/), [`biomcp.pgx-guidelines/5`](/reference/schemas/biomcp-pgx-guidelines-5/), [`biomcp.pgx-recommendations/7`](/reference/schemas/biomcp-pgx-recommendations-7/), whose page lists its fields.
 
 ## Next
 

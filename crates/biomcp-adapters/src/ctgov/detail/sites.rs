@@ -72,11 +72,14 @@ impl ContactsLocations {
         .into_iter()
         .map(|v| {
             let (role, unlisted_role) = super::listed("overallOfficials.role", v.role, problems);
-            TrialOfficial {
-                name: problems.native_text("overallOfficials.name", v.name),
-                affiliation: problems.native_text("overallOfficials.affiliation", v.affiliation),
-                role,
-                unlisted_role,
+            {
+                let mut record = TrialOfficial::default();
+                record.name = problems.native_text("overallOfficials.name", v.name);
+                record.affiliation =
+                    problems.native_text("overallOfficials.affiliation", v.affiliation);
+                record.role = role;
+                record.unlisted_role = unlisted_role;
+                record
             }
         })
         .collect();
@@ -87,29 +90,32 @@ impl ContactsLocations {
 impl Contact {
     fn mapped(self, problems: &mut Problems) -> TrialContact {
         let (role, unlisted_role) = super::listed("role", self.role, problems);
-        TrialContact {
-            name: problems.native_text("name", self.name),
-            role,
-            unlisted_role,
-            phone: problems.checked_native_text("phone", self.phone),
-            phone_ext: problems.checked_native_text("phoneExt", self.phone_ext),
-            email: problems.checked_native_text("email", self.email),
+        {
+            let mut record = TrialContact::default();
+            record.name = problems.native_text("name", self.name);
+            record.role = role;
+            record.unlisted_role = unlisted_role;
+            record.phone = problems.checked_native_text("phone", self.phone);
+            record.phone_ext = problems.checked_native_text("phoneExt", self.phone_ext);
+            record.email = problems.checked_native_text("email", self.email);
+            record
         }
     }
 }
 impl Location {
     fn mapped(self, problems: &mut Problems, refusals: &mut crate::Refusal) -> TrialLocation {
         let (status, unlisted_status) = super::listed("locations.status", self.status, problems);
-        TrialLocation {
-            facility: problems.native_text("facility", self.facility),
-            city: problems.native_text("city", self.city),
-            state: problems.native_text("state", self.state),
-            zip: problems.checked_native_text("zip", self.zip),
-            country: problems.native_text("country", self.country),
-            status,
-            unlisted_status,
-            coordinates: problems.field("geoPoint", self.geo_point).map(|v| v.0),
-            contacts: super::super::refusals::records(
+        {
+            let mut record = TrialLocation::default();
+            record.facility = problems.native_text("facility", self.facility);
+            record.city = problems.native_text("city", self.city);
+            record.state = problems.native_text("state", self.state);
+            record.zip = problems.checked_native_text("zip", self.zip);
+            record.country = problems.native_text("country", self.country);
+            record.status = status;
+            record.unlisted_status = unlisted_status;
+            record.coordinates = problems.field("geoPoint", self.geo_point).map(|v| v.0);
+            record.contacts = super::super::refusals::records(
                 problems,
                 refusals,
                 "locations.contacts",
@@ -118,7 +124,8 @@ impl Location {
             .into_vec()
             .into_iter()
             .map(|v| v.mapped(problems))
-            .collect(),
+            .collect();
+            record
         }
     }
 }

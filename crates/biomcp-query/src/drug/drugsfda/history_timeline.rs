@@ -146,7 +146,7 @@ fn approved(submission: &DrugFdaSubmission) -> Option<biodata::PartialDate> {
         .status
         .as_ref()
         .filter(|status| status.as_str() == "AP")
-        .and_then(|_| submission.event.dates.first().map(|d| d.date))
+        .and_then(|_| submission.event.dates.first().and_then(|d| d.date.date()))
 }
 
 fn letter(submission: &DrugFdaSubmission) -> Option<biodata::Text> {

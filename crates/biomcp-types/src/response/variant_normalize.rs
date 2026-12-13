@@ -51,14 +51,7 @@ impl NormalizationResult {
         Self {
             source,
             outcome: VariantResolution::Unavailable,
-            normalization: biodata::HgvsNormalization {
-                normalized: None,
-                corrected: None,
-                mappings: Box::default(),
-                version: Box::default(),
-                hgvs: None,
-                fits: Box::default(),
-            },
+            normalization: biodata::HgvsNormalization::default(),
             total_mappings: 0,
             messages: Box::default(),
             total_messages: 0,

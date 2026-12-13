@@ -20,16 +20,20 @@ fn native_target_identity_does_not_require_an_invented_gene() {
         parsed.mechanism().expect("native mechanism").as_str(),
         "source mechanism wording"
     );
-    let native = DrugNativeTarget {
-        namespace: "chembl".parse().expect("source"),
-        id: "CHEMBL999".parse().expect("id"),
-        label: Some("synthetic target complex".parse().expect("label")),
-        url: Some("https://example.org/target".parse().expect("link")),
+    let native = {
+        let mut record = DrugNativeTarget::new(
+            "chembl".parse().expect("source"),
+            "CHEMBL999".parse().expect("id"),
+        );
+        record.label = Some("synthetic target complex".parse().expect("label"));
+        record.url = Some("https://example.org/target".parse().expect("link"));
+        record
     };
-    let reference = DrugNativeReference {
-        ref_type: "native publication".parse().expect("type"),
-        ref_id: Some("synthetic-1".parse().expect("id")),
-        ref_url: Some("https://example.org/reference".parse().expect("link")),
+    let reference = {
+        let mut record = DrugNativeReference::new("native publication".parse().expect("type"));
+        record.ref_id = Some("synthetic-1".parse().expect("id"));
+        record.ref_url = Some("https://example.org/reference".parse().expect("link"));
+        record
     };
     assert_eq!(parsed.references(), &[reference]);
     let rebuilt = DrugTargetRelation::new(
@@ -115,18 +119,18 @@ fn native_indication_ids_keep_their_own_labels_stage_and_references() {
         serde_json::from_value(value.clone()).expect("native indication");
     assert_eq!(
         parsed.statement.disease_references.first(),
-        Some(&DrugDiseaseReference {
-            namespace: "EFO".parse().expect("namespace"),
-            id: "EFO:synthetic".parse().expect("id"),
-            label: Some("native EFO wording".parse().expect("label"))
+        Some(&{
+            let mut record = DrugDiseaseReference::new(
+                "EFO".parse().expect("namespace"),
+                "EFO:synthetic".parse().expect("id"),
+            );
+            record.label = Some("native EFO wording".parse().expect("label"));
+            record
         })
     );
     assert_eq!(
         parsed.statement.stage,
-        Some(DrugStage {
-            field: "max_phase_for_ind".into(),
-            value: "3.0".into()
-        })
+        Some(DrugStage::new("max_phase_for_ind".into(), "3.0".into()))
     );
     assert_eq!(
         serde_json::to_value(parsed).expect("indication JSON"),

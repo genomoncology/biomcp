@@ -127,28 +127,31 @@ impl Record {
         problems.extend(self.problems);
         let counts =
             (self.paper_count.is_some() || self.citation_count.is_some() || self.h_index.is_some())
-                .then_some(AuthorCounts {
-                    scope: AuthorCountScope::ProviderRecord,
-                    paper_count: self.paper_count,
-                    citation_count: self.citation_count,
-                    h_index: self.h_index,
+                .then_some({
+                    let mut record = AuthorCounts::new(AuthorCountScope::ProviderRecord);
+                    record.paper_count = self.paper_count;
+                    record.citation_count = self.citation_count;
+                    record.h_index = self.h_index;
+                    record
                 });
-        AuthorHeader {
-            id: AuthorId::SemanticScholar(self.author_id),
-            name: self.name,
-            affiliations: self
+        {
+            let mut record = AuthorHeader::new(AuthorId::SemanticScholar(self.author_id));
+            record.name = self.name;
+            record.affiliations = self
                 .affiliations
-                .map(|values| values.into_vec().into_iter().map(Into::into).collect()),
-            counts,
+                .map(|values| values.into_vec().into_iter().map(Into::into).collect());
+            record.counts = counts;
+            record
         }
     }
     /// Keep the provider link separate from the candidate metadata.
     pub(super) fn card(self) -> Mapped<AuthorCard> {
         let mut problems = Vec::new();
         let url = self.url.clone();
-        let value = AuthorCard {
-            header: self.header(&mut problems),
-            url,
+        let value = {
+            let mut record = AuthorCard::new(self.header(&mut problems));
+            record.url = url;
+            record
         };
         Mapped {
             refusals: crate::Refusal::None,

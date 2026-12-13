@@ -36,15 +36,17 @@ impl Record {
         };
         let device_name = p.field("device_name", self.device_name);
         let applicant = p.field("applicant", self.applicant);
-        let value = biodata::DeviceClearance {
-            k_number: self.k_number,
-            device_name,
-            applicant,
-            decision_code: p.field("decision_code", self.decision_code),
-            decision_description: p.field("decision_description", self.decision_description),
-            decision_date: p.field("decision_date", self.decision_date),
-            date_received: p.field("date_received", self.date_received),
-            product_code: p.field("product_code", self.product_code),
+        let value = {
+            let mut record = biodata::DeviceClearance::new(self.k_number);
+            record.device_name = device_name;
+            record.applicant = applicant;
+            record.decision_code = p.field("decision_code", self.decision_code);
+            record.decision_description =
+                p.field("decision_description", self.decision_description);
+            record.decision_date = p.field("decision_date", self.decision_date);
+            record.date_received = p.field("date_received", self.date_received);
+            record.product_code = p.field("product_code", self.product_code);
+            record
         };
         crate::Mapped {
             refusals: crate::Refusal::None,

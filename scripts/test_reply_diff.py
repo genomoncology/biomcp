@@ -301,12 +301,12 @@ class ReplyDiff(ReplyDiffCase):
 
     def test_snapshot_sections_bind_only_their_declared_token_slots(self):
         for directory, token in [(self.base, "base-token"), (self.head, "head-token")]:
-            reply = {"schema": "biomcp.phenotype-card/6", "query": {"id": "HP:0000001"},
+            reply = {"schema": "biomcp.phenotype-card/7", "query": {"id": "HP:0000001"},
                      "next": [{"kind": "section", "args": ["get", "phenotype", "HP:0000001",
                                                                "synonyms", "--snapshot", token]}]}
             self.write(directory, "case/phenotype.yaml/step/0", json.dumps(reply).encode())
             self.write(directory, "case/phenotype.yaml/step/1", json.dumps({
-                "schema": "biomcp.phenotype-card/6", "query": {"snapshot": token}}).encode(),
+                "schema": "biomcp.phenotype-card/7", "query": {"snapshot": token}}).encode(),
                 args=["get", "phenotype", "HP:0000001", "synonyms", "--snapshot", token])
         result = self.compare()
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
@@ -330,11 +330,11 @@ class ReplyDiff(ReplyDiffCase):
         args = ['get', 'pgx', 'annotations', '--gene', 'DPYD', '--kind', 'clinical',
                 '--section-limit', '1', '--section-offset', '1', '--snapshot', token,
                 '--source', 'clinpgx']
-        reply = {'schema': 'biomcp.pgx-annotations/6',
+        reply = {'schema': 'biomcp.pgx-annotations/7',
                  'query': {'gene': 'DPYD', 'source': 'clinpgx', 'section': 'annotations'},
                  'next': [{'kind': 'page', 'args': args}]}
         if mutation == 'schema':
-            reply['schema'] = 'biomcp.pgx-card/5'
+            reply['schema'] = 'biomcp.pgx-card/6'
         if mutation == 'kind':
             reply['next'][0]['kind'] = 'section'
         if mutation == 'source-nesting':
@@ -342,7 +342,7 @@ class ReplyDiff(ReplyDiffCase):
         self.write(directory, 'case/pgx.yaml/step/0', json.dumps(reply).encode())
         reference = 'broken' if mutation == 'reference' else token
         self.write(directory, 'case/pgx.yaml/step/1', json.dumps({
-            'schema': 'biomcp.pgx-annotations/6', 'query': {'snapshot': reference},
+            'schema': 'biomcp.pgx-annotations/7', 'query': {'snapshot': reference},
             'result': {'lifetime': 86401 if mutation == 'lifetime' else 86400},
         }).encode(), args=args[:12] + [reference] + args[13:])
         markdown = '**page:**\n\n```sh\nbiomcp ' + ' '.join(args) + '\n```\n'
@@ -386,7 +386,7 @@ class ReplyDiff(ReplyDiffCase):
                     '--section-limit', '1', '--section-offset', '1', '--snapshot', token,
                     '--source', 'clinpgx']
             self.write(directory, 'trial/pgx/' + 'a' * 64 + '/0', json.dumps({
-                'schema': 'biomcp.pgx-annotations/6',
+                'schema': 'biomcp.pgx-annotations/7',
                 'next': [{'kind': 'page', 'args': args}]}).encode())
             frame = {'jsonrpc': '2.0', 'method': 'tools/call',
                      'params': {'name': 'biomcp', 'arguments': {'args': args}}}

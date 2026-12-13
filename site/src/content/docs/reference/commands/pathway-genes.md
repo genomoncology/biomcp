@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: pathway genes
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 List genes in a biological pathway. Sources: reactome, wikipathways.
@@ -44,7 +44,7 @@ biomcp pathway genes R-HSA-5673001 details
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.pathway-genes/10`](/reference/schemas/biomcp-pathway-genes-10/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.pathway-genes/11`](/reference/schemas/biomcp-pathway-genes-11/), whose page lists its fields.
 
 ## Next
 

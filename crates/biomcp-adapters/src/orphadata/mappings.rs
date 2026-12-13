@@ -84,30 +84,28 @@ fn digits(value: &str) -> bool {
 impl Native {
     /// The disease this disorder states; the public conversion and the card share it.
     fn disease(&self, id: Curie, cx: &mut Problems) -> Disease {
-        Disease {
-            disorder_type: cx.text("DisorderType", self.disorder_type.as_deref()),
-            concept: DiseaseConcept {
-                id: Some(id),
-                label: cx.text("Name", self.name.as_deref()),
-            },
-            definition: None,
-            obsolete: None,
-            consider: None,
-            replaced_by: None,
-            attribution: self.attribution(cx),
+        {
+            let mut record = Disease::new(
+                {
+                    let mut record = DiseaseConcept::default();
+                    record.id = Some(id);
+                    record.label = cx.text("Name", self.name.as_deref());
+                    record
+                },
+                self.attribution(cx),
+            );
+            record.disorder_type = cx.text("DisorderType", self.disorder_type.as_deref());
+            record
         }
     }
     fn attribution(&self, cx: &mut Problems) -> Attribution {
-        Attribution {
-            source: biomcp_types::Source::Orphadata.text(),
-            record: cx.record.clone(),
-            release: cx.text("JDBOR.date", Some(&self.date)),
-            version: cx.text("JDBOR.version", self.version.as_deref()),
-            url: cx.text("url", Some(&format!("{BASE}{PATH}"))),
-            approved: None,
-            published: None,
-            evaluated: None,
-            submitter: None,
+        {
+            let mut converted = Attribution::new(biomcp_types::Source::Orphadata.text());
+            converted.record = cx.record.clone();
+            converted.release = cx.text("JDBOR.date", Some(&self.date));
+            converted.version = cx.text("JDBOR.version", self.version.as_deref());
+            converted.url = cx.text("url", Some(&format!("{BASE}{PATH}")));
+            converted
         }
     }
 }
@@ -194,9 +192,10 @@ pub fn omim_xrefs(leg: &Leg<'_>, id: &Curie) -> Result<Mapped<Vec<DiseaseRelatio
             record: crate::mapped::record(&subject_id),
             list: Vec::new(),
         };
-        let subject = DiseaseEndpoint {
-            id: subject_id.clone(),
-            label: cx.text("Name", row.name.as_deref()),
+        let subject = {
+            let mut record = DiseaseEndpoint::new(subject_id.clone());
+            record.label = cx.text("Name", row.name.as_deref());
+            record
         };
         let attribution = row.attribution(&mut cx);
         for mapping in row.omim {
@@ -229,12 +228,15 @@ fn relation(
         "DisorderMappingRelation",
         Some(format!("orphadata:{code}").parse()),
     )?;
-    Some(DiseaseRelation {
-        subject: subject.clone(),
-        predicate,
-        object: DiseaseEndpoint { id, label: None },
-        attribution: attribution.clone(),
-        description: mapping.relation.map(Into::into),
+    Some({
+        let mut record = DiseaseRelation::new(
+            subject.clone(),
+            predicate,
+            DiseaseEndpoint::new(id),
+            attribution.clone(),
+        );
+        record.description = mapping.relation.map(Into::into);
+        record
     })
 }
 }

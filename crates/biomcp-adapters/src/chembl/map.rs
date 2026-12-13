@@ -28,12 +28,7 @@ pub fn targets(
         let target = problems
             .optional("target_chembl_id", Some(target_identity))
             .flatten()
-            .map(|id| DrugNativeTarget {
-                namespace: source,
-                id,
-                label: None,
-                url: None,
-            });
+            .map(|id| DrugNativeTarget::new(source, id));
         if problems
             .required("target_chembl_id", target.as_ref())
             .is_none()
@@ -106,10 +101,10 @@ pub fn indications(
         ] {
             let label = problems.text(label_field, label.as_deref());
             if let Some(id) = problems.checked_text(id_field, id.as_deref()) {
-                diseases.push(DrugDiseaseReference {
-                    namespace: Text::new(namespace)?,
-                    id,
-                    label,
+                diseases.push({
+                    let mut record = DrugDiseaseReference::new(Text::new(namespace)?, id);
+                    record.label = label;
+                    record
                 });
             }
         }
@@ -119,21 +114,21 @@ pub fn indications(
             &mut problems,
             &mut refusals,
         );
-        records.push(DrugIndicationClaim {
-            drug: source_drug,
-            attribution: attribution(r.drugind_id.to_string())?,
-            statement: biodata::DrugIndication {
-                indication,
-                disease_references: diseases.into(),
-                stage: r.max_phase_for_ind.map(|value| DrugStage {
-                    field: "max_phase_for_ind".into(),
-                    value: value.into(),
-                }),
-                references,
-                population: None,
-                combination: Box::default(),
+        records.push(DrugIndicationClaim::new(
+            source_drug,
+            {
+                let mut record = biodata::DrugIndication::default();
+                record.indication = indication;
+                record.disease_references = diseases.into();
+                record.stage = r
+                    .max_phase_for_ind
+                    .map(|value| DrugStage::new("max_phase_for_ind".into(), value.into()));
+                record.references = references;
+
+                record
             },
-        });
+            attribution(r.drugind_id.to_string())?,
+        ));
         rejected.extend(problems.list);
     }
     Ok(crate::Mapped {
@@ -147,18 +142,11 @@ fn source_drug(drug: &DrugIdentity, molecule: &str) -> Result<DrugIdentity, Erro
     if id == drug.id {
         return Ok(drug.clone());
     }
-    Ok(DrugIdentity {
+    Ok(DrugIdentity::new(
         id,
-        namespace: drug.namespace.clone(),
-        name: None,
-        identity_level: biodata::DrugIdentityLevel::Unknown,
-        r#type: None,
-        url: None,
-        version: None,
-        effective_date: None,
-        application_numbers: Box::default(),
-        route: Box::default(),
-    })
+        drug.namespace.clone(),
+        biodata::DrugIdentityLevel::Unknown,
+    ))
 }
 
 fn references(
@@ -179,10 +167,13 @@ fn references(
         }
         let ref_type = problems.checked_text(&format!("{field}.ref_type"), r.ref_type.as_deref());
         if let Some(ref_type) = ref_type {
-            references.push(DrugNativeReference {
-                ref_type,
-                ref_id: problems.checked_text(&format!("{field}.ref_id"), r.ref_id.as_deref()),
-                ref_url: problems.checked_text(&format!("{field}.ref_url"), r.ref_url.as_deref()),
+            references.push({
+                let mut record = DrugNativeReference::new(ref_type);
+                record.ref_id =
+                    problems.checked_text(&format!("{field}.ref_id"), r.ref_id.as_deref());
+                record.ref_url =
+                    problems.checked_text(&format!("{field}.ref_url"), r.ref_url.as_deref());
+                record
             });
         } else {
             *refusals = crate::Refusal::Refused;
@@ -191,15 +182,9 @@ fn references(
     references.into()
 }
 fn attribution(record: String) -> Result<Attribution, Error> {
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: Text::new("chembl")?,
-        record: Some(Text::new(&record)?),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
-        url: None,
+    Ok({
+        let mut converted = Attribution::new(Text::new("chembl")?);
+        converted.record = Some(Text::new(&record)?);
+        converted
     })
 }

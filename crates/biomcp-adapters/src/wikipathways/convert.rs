@@ -78,15 +78,12 @@ pub fn to_pathways(reply: &[u8]) -> Result<Vec<Pathway>, crate::ConvertError> {
 
 /// A human catalog row as BioData's pathway, with the catalog's description when `described`.
 pub(super) fn pathway(native: Native, described: bool) -> Pathway {
-    Pathway {
-        id: PathwayId::Wikipathways(native.id),
-        name: native.name,
-        species: PathwaySpecies::Human,
-        description: described.then_some(native.description).flatten(),
-        summations: None,
-        references: None,
-        cited_in: native.cited_in,
-        version: None,
-        revision: native.revision,
+    {
+        let mut record = Pathway::new(PathwayId::Wikipathways(native.id), PathwaySpecies::Human);
+        record.name = native.name;
+        record.description = described.then_some(native.description).flatten();
+        record.cited_in = native.cited_in;
+        record.revision = native.revision;
+        record
     }
 }

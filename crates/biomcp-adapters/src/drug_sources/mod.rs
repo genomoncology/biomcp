@@ -63,12 +63,5 @@ pub fn identity(
 }
 /// Details for a record that states no other names and no revision.
 pub(crate) fn no_details() -> biodata::DrugRecordDetails {
-    biodata::DrugRecordDetails {
-        alternate_names: Box::default(),
-        official_names: Box::default(),
-        brand_names: Box::default(),
-        code_names: Box::default(),
-        version: None,
-        updated: None,
-    }
+    biodata::DrugRecordDetails::default()
 }

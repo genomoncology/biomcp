@@ -104,7 +104,7 @@ EMPTY_ITEMS = {'schema': 'biomcp.pathway-page/1', 'status': 'complete', 'page': 
                'sources': [{'source': 'reactome', 'state': 'ok'}]}
 USAGE = {'schema': 'biomcp.error/5', 'status': 'usage',
          'error': {'code': 'usage.arguments', 'message': 'expected a supported command'}}
-PARTIAL = {'schema': 'biomcp.gene-cards/15', 'status': 'partial',
+PARTIAL = {'schema': 'biomcp.gene-cards/16', 'status': 'partial',
            'sources': [{'source': 'hgnc', 'state': 'ok'},
                        {'source': 'gnomad', 'state': 'failed', 'reason': 'timeout'}]}
 CIVIC_COMMAND = 'get variant 12 civic --civic-kind evidence --section-limit 1'

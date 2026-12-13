@@ -125,7 +125,7 @@ use registry::{common_registry, research_registry};
 
 fn article_registry() -> Vec<Contract> {
     contracts! {
-        Article => ("article", "biomcp.article/4"),
+        Article => ("article", "biomcp.article/5"),
         EuropePmcId => ("europepmc-id", "biodata.europepmc-id/2"),
         Pmid => ("pmid", "biodata.pmid/2"),
         Pmcid => ("pmcid", "biodata.pmcid/2"),
@@ -150,9 +150,9 @@ fn registry() -> Vec<Contract> {
         ProblemCode => ("problem-code", "biomcp.problem-code/1"),
         Problem => ("problem", "biomcp.problem/2"),
         GeneInput => ("gene-input", "biomcp.gene-input/2", query),
-        Gene => ("gene", "biodata.gene/8"),
+        Gene => ("gene", "biodata.gene/9"),
         GeneHeader => ("gene-header", "biomcp.gene-header/7"),
-        GeneResolution => ("gene-resolution", "biomcp.gene-resolution/8"),
+        GeneResolution => ("gene-resolution", "biomcp.gene-resolution/9"),
         NcbiGeneId => ("ncbi-gene-id", "biodata.ncbi-gene-id/2"),
         EnsemblGeneId => ("ensembl-gene-id", "biodata.ensembl-gene-id/2"),
         GeneSymbol => ("gene-symbol", "biodata.gene-symbol/2"),
@@ -168,7 +168,7 @@ fn registry() -> Vec<Contract> {
         LocusType => ("locus-type", "biodata.locus-type/1"),
         MatchKind => ("match-kind", "biodata.match-kind/1"),
         Mane => ("mane", "biodata.mane/1"),
-        Summary => ("gene-summary", "biodata.gene-summary/3"),
+        Summary => ("gene-summary", "biodata.gene-summary/4"),
         SummarySource => ("summary-source", "biodata.summary-source/1"),
         HgncStatus => ("hgnc-status", "biodata.hgnc-status/2"),
         Build => ("build", "biodata.build/2"),
@@ -194,8 +194,8 @@ fn registry() -> Vec<Contract> {
 
 fn variant_contracts() -> Vec<Contract> {
     contracts! {
-        PopulationFrequency => ("population-frequency", "biodata.population-frequency/8"),
-        Statement => ("statement", "biodata.statement/7"),
+        PopulationFrequency => ("population-frequency", "biodata.population-frequency/9"),
+        Statement => ("statement", "biodata.statement/8"),
     }
 }
 
@@ -203,34 +203,34 @@ fn drug_contracts() -> Vec<Contract> {
     contracts! {
         DrugId => ("drug-id", "biodata.drug-id/2"),
         DrugIdentityLevel => ("drug-identity-level", "biodata.drug-identity-level/1"),
-        DrugIdentity => ("drug-identity", "biodata.drug-identity/5"),
-        DrugIdentityRelation => ("drug-identity-relation", "biodata.drug-identity-relation/6"),
-        DrugProduct => ("drug-product", "biodata.drug-product/6"),
-        DrugLabelReference => ("drug-label-reference", "biodata.drug-label-reference/4"),
-        DrugLabelSection => ("drug-label-section", "biodata.drug-label-section/4"),
+        DrugIdentity => ("drug-identity", "biodata.drug-identity/6"),
+        DrugIdentityRelation => ("drug-identity-relation", "biodata.drug-identity-relation/7"),
+        DrugProduct => ("drug-product", "biodata.drug-product/7"),
+        DrugLabelReference => ("drug-label-reference", "biodata.drug-label-reference/5"),
+        DrugLabelSection => ("drug-label-section", "biodata.drug-label-section/5"),
         DrugNativeTarget => ("drug-native-target", "biodata.drug-native-target/3"),
         DrugDiseaseReference => ("drug-disease-reference", "biodata.drug-disease-reference/3"),
         DrugStage => ("drug-stage", "biodata.drug-stage/1"),
         DrugNativeReference => ("drug-native-reference", "biodata.drug-native-reference/2"),
-        DrugTargetRelation => ("drug-target-relation", "biodata.drug-target-relation/8"),
-        DrugIndicationClaim => ("drug-indication-claim", "biodata.drug-indication-claim/8"),
-        DrugInteractionClaim => ("drug-interaction-claim", "biodata.drug-interaction-claim/8"),
-        AuthorizationDate => ("authorization-date", "biodata.authorization-date/3"),
-        AuthorizationEvent => ("authorization-event", "biodata.authorization-event/4"),
+        DrugTargetRelation => ("drug-target-relation", "biodata.drug-target-relation/9"),
+        DrugIndicationClaim => ("drug-indication-claim", "biodata.drug-indication-claim/9"),
+        DrugInteractionClaim => ("drug-interaction-claim", "biodata.drug-interaction-claim/9"),
+        AuthorizationDate => ("authorization-date", "biodata.authorization-date/4"),
+        AuthorizationEvent => ("authorization-event", "biodata.authorization-event/5"),
         DrugNameSelector => ("drug-name-selector", "biomcp.drug-name-selector/1", query),
-        DrugWhoRow => ("drug-who-row", "biodata.drug-who-row/3"),
+        DrugWhoRow => ("drug-who-row", "biodata.drug-who-row/4"),
         DrugSource => ("drug-source", "biomcp.drug-source/1"),
         DrugSection => ("drug-section", "biomcp.drug-section/1"),
-        DrugHeader => ("drug-header", "biomcp.drug-header/3"),
-        DrugRecallHeader => ("drug-recall-header", "biodata.drug-recall-header/3"),
+        DrugHeader => ("drug-header", "biomcp.drug-header/4"),
+        DrugRecallHeader => ("drug-recall-header", "biodata.drug-recall-header/4"),
     }
 }
 
 fn trial_contracts() -> Vec<Contract> {
     contracts! {
-        TrialConditionResolution => ("trial-condition-resolution", "biomcp.trial-condition-resolution/4"),
+        TrialConditionResolution => ("trial-condition-resolution", "biomcp.trial-condition-resolution/5"),
         NctId => ("nct-id", "biodata.nct-id/1"),
-        TrialHeader => ("trial-header", "biomcp.trial-header/7"),
+        TrialHeader => ("trial-header", "biomcp.trial-header/8"),
     }
 }
 

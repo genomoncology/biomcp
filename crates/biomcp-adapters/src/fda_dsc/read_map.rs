@@ -1,9 +1,6 @@
 //! Map FDA index rows and communication pages, retaining conflicting dates.
-use super::{
-    html::Date,
-    page::{Listed, Page},
-};
-use biodata::{DrugSafetyCommunicationText, PartialDate, Text};
+use super::page::{Listed, Page};
+use biodata::{DrugSafetyCommunicationText, PublisherDate, Text};
 use biomcp_types::{DrugSafetyCommunication, Problem, ProblemCode, Source};
 
 /// One communication as a get returns it, with its page's visible text: the page's facts under
@@ -24,15 +21,17 @@ pub(super) fn with_page(
     problems: &mut Vec<Problem>,
 ) -> DrugSafetyCommunication {
     DrugSafetyCommunication {
-        communication: biodata::DrugSafetyCommunication {
-            id: listed.id.clone(),
-            title: listed.title.clone(),
-            date: None,
-            issued: reported_date(page.issued, &listed.id, "issued", problems),
-            updated: reported_date(page.updated, &listed.id, "updated", problems),
-            url: listed.url.clone(),
-            applications: page.applications.into(),
-            drugs: page.drugs.into(),
+        communication: {
+            let mut record = biodata::DrugSafetyCommunication::new(
+                listed.id.clone(),
+                listed.title.clone(),
+                listed.url.clone(),
+            );
+            record.issued = reported_date(page.issued, &listed.id, "issued", problems);
+            record.updated = page.updated;
+            record.applications = page.applications.into();
+            record.drugs = page.drugs.into();
+            record
         },
         page_read: true,
         matched_in: Box::default(),
@@ -46,23 +45,24 @@ pub(super) fn row(
     problems: &mut Vec<Problem>,
 ) -> DrugSafetyCommunication {
     let mut row = read.unwrap_or_else(|| DrugSafetyCommunication {
-        communication: biodata::DrugSafetyCommunication {
-            id: listed.id.clone(),
-            title: listed.title.clone(),
-            date: None,
-            issued: None,
-            updated: None,
-            url: listed.url.clone(),
-            applications: Box::default(),
-            drugs: Box::default(),
-        },
+        communication: biodata::DrugSafetyCommunication::new(
+            listed.id.clone(),
+            listed.title.clone(),
+            listed.url.clone(),
+        ),
         page_read: false,
         matched_in: Box::default(),
     });
     row.title = listed.title.clone();
     row.url = listed.url.clone();
-    row.date = reported_date(listed.date, &row.id, "date", problems);
-    if row.date.zip(row.issued).is_some_and(|(a, b)| a != b) {
+    row.date = reported_date(listed.date.clone(), &row.id, "date", problems);
+    if row
+        .date
+        .as_ref()
+        .and_then(PublisherDate::date)
+        .zip(row.issued.as_ref().and_then(PublisherDate::date))
+        .is_some_and(|(a, b)| a != b)
+    {
         problems.push(Problem {
             source: Source::FdaDsc,
             record: Some(row.id.clone()),
@@ -74,21 +74,18 @@ pub(super) fn row(
 }
 
 fn reported_date(
-    date: Date,
+    date: Option<PublisherDate>,
     id: &Text,
     field: &str,
     problems: &mut Vec<Problem>,
-) -> Option<PartialDate> {
-    match date.transpose() {
-        Ok(date) => date,
-        Err(code) => {
-            problems.push(Problem {
-                source: Source::FdaDsc,
-                record: Some(id.clone()),
-                field: field.into(),
-                code,
-            });
-            None
-        }
+) -> Option<PublisherDate> {
+    if date.as_ref().is_some_and(|date| date.date().is_none()) {
+        problems.push(Problem {
+            source: Source::FdaDsc,
+            record: Some(id.clone()),
+            field: field.into(),
+            code: ProblemCode::ValueUnknown,
+        });
     }
+    date
 }

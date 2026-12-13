@@ -91,12 +91,13 @@ pub(super) fn fetch(
     Ok(Some(saved))
 }
 fn relation_header(card: &PathwayCard) -> Pathway {
-    Pathway {
-        description: None,
-        summations: None,
-        references: None,
-        cited_in: None,
-        ..card.pathway.clone()
+    {
+        let mut record = card.pathway.clone();
+        record.description = None;
+        record.summations = None;
+        record.references = None;
+        record.cited_in = None;
+        record
     }
 }
 

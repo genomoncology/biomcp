@@ -116,12 +116,7 @@
           ]
         },
         "/result/received_format": "102",
-        "/result/received": {
-          "equals": {
-            "kind": "date",
-            "value": "2026-09-22"
-          }
-        }
+        "/result/received": "2026-09-22"
       }
     },
     {
@@ -153,12 +148,7 @@
           ]
         },
         "/result/drugs/records/0/start_date_format": "610",
-        "/result/drugs/records/0/start_date": {
-          "equals": {
-            "kind": "date",
-            "value": "2022-04"
-          }
-        }
+        "/result/drugs/records/0/start_date": "2022-04"
       }
     },
     {

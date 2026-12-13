@@ -14,16 +14,22 @@ pub(super) fn certifications(
     lab.into_iter()
         .flat_map(|lab| lab.certifications.iter().flatten())
         .filter_map(|c| {
-            Some(GtrLabCertification {
-                name: optional(&c.name, "LabCertification/Name", v, problems)?,
-                number: c
+            Some({
+                let mut record = GtrLabCertification::new(optional(
+                    &c.name,
+                    "LabCertification/Name",
+                    v,
+                    problems,
+                )?);
+                record.number = c
                     .number
                     .as_deref()
-                    .and_then(|n| optional(n, "LabCertification/Number", v, problems)),
-                expiration_date: c
+                    .and_then(|n| optional(n, "LabCertification/Number", v, problems));
+                record.expiration_date = c
                     .expiration_date
                     .as_deref()
-                    .and_then(|d| optional(d, "LabCertification/ExpirationDate", v, problems)),
+                    .and_then(|d| optional(d, "LabCertification/ExpirationDate", v, problems));
+                record
             })
         })
         .collect()
@@ -43,12 +49,14 @@ pub(super) fn address(
         .flatten()
         .filter_map(|l| part(Some(&**l), "Line"))
         .collect();
-    let out = GtrLabAddress {
-        lines,
-        city: part(a.city.as_deref(), "City"),
-        state: part(a.state.as_deref(), "State"),
-        postcode: part(a.postcode.as_deref(), "PostCode"),
-        country: part(a.country.as_deref(), "Country"),
+    let out = {
+        let mut record = GtrLabAddress::default();
+        record.lines = lines;
+        record.city = part(a.city.as_deref(), "City");
+        record.state = part(a.state.as_deref(), "State");
+        record.postcode = part(a.postcode.as_deref(), "PostCode");
+        record.country = part(a.country.as_deref(), "Country");
+        record
     };
     let empty = out.lines.is_empty()
         && out.city.is_none()

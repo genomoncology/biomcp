@@ -101,8 +101,9 @@
       "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer"
         },
@@ -804,6 +805,7 @@
         "physical_context_count": {
           "description": "Number of source physical entity contexts carrying this exact reference.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -2049,7 +2051,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.pathway-card/11",
+  "$id": "biomcp.pathway-card/12",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -2126,7 +2128,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.pathway-card/11",
+      "const": "biomcp.pathway-card/12",
       "type": "string"
     },
     "sources": {

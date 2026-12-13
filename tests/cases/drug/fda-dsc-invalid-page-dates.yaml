@@ -1,6 +1,6 @@
 {
   "feature": "drug-fda-dsc",
-  "story": "A communication with impossible page dates keeps its index date and text and reports both bad fields.",
+  "story": "A communication with impossible page dates keeps the publisher text and reports the unreadable issue date used for ordering.",
   "live_check": "Replay only",
   "replay": "drug/fda-dsc-invalid-page-dates",
   "steps": [
@@ -10,10 +10,11 @@
         "/result/header/date": "2021-09-01",
         "/result/header/page_read": true,
         "/result/text": "02-30-2021 FDA Drug Safety Communication. Synthetic text.",
-        "/result/header": {"omits": ["issued", "updated"]},
-        "/problems/*/record": ["4ec3359d-b7fe-41ca-9724-9602b68d8ca6", "4ec3359d-b7fe-41ca-9724-9602b68d8ca6"],
-        "/problems/*/field": ["issued", "updated"],
-        "/problems/*/code": ["value.unknown", "value.unknown"]
+        "/result/header/issued": {"equals": {"kind": "source_text", "value": "02-30-2021"}},
+        "/result/header/updated": {"equals": {"kind": "source_text", "value": "2021-04-31T00:00:00Z"}},
+        "/problems/*/record": ["4ec3359d-b7fe-41ca-9724-9602b68d8ca6"],
+        "/problems/*/field": ["issued"],
+        "/problems/*/code": ["value.unknown"]
       }
     }
   ]

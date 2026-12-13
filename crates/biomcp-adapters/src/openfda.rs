@@ -13,25 +13,27 @@ pub(crate) enum Envelope<T, M = Meta> {
 #[derive(Debug, Deserialize)]
 pub(crate) struct Meta {
     #[cfg(feature = "fetch")]
-    pub(crate) last_updated: Option<PartialDate>,
+    last_updated: Option<crate::source_date::InputDate>,
     pub(crate) results: Counts,
 }
 /// Page metadata of a `count=` reply, which reports no window or total.
 #[cfg(feature = "fetch")]
 #[derive(Debug, Deserialize)]
 pub(crate) struct CountMeta {
-    pub(crate) last_updated: Option<PartialDate>,
+    last_updated: Option<crate::source_date::InputDate>,
 }
 /// What every openFDA page's metadata says about the publisher date and the admitted rows.
 pub(crate) trait PageMeta: DeserializeOwned {
     #[cfg(feature = "fetch")]
-    fn last_updated(&self) -> Option<PartialDate>;
+    fn publisher_updated(&self) -> Option<&biodata::PublisherDate>;
     fn admits(&self, len: usize) -> bool;
 }
 impl PageMeta for Meta {
     #[cfg(feature = "fetch")]
-    fn last_updated(&self) -> Option<PartialDate> {
+    fn publisher_updated(&self) -> Option<&biodata::PublisherDate> {
         self.last_updated
+            .as_ref()
+            .map(crate::source_date::InputDate::value)
     }
     fn admits(&self, len: usize) -> bool {
         self.results.limit > 0
@@ -44,9 +46,23 @@ impl PageMeta for Meta {
     }
 }
 #[cfg(feature = "fetch")]
+impl Meta {
+    pub(crate) fn last_updated(&self) -> Option<PartialDate> {
+        self.publisher_updated()?.date()
+    }
+}
+#[cfg(feature = "fetch")]
+impl CountMeta {
+    pub(crate) fn last_updated(&self) -> Option<PartialDate> {
+        self.publisher_updated()?.date()
+    }
+}
+#[cfg(feature = "fetch")]
 impl PageMeta for CountMeta {
-    fn last_updated(&self) -> Option<PartialDate> {
+    fn publisher_updated(&self) -> Option<&biodata::PublisherDate> {
         self.last_updated
+            .as_ref()
+            .map(crate::source_date::InputDate::value)
     }
     fn admits(&self, _: usize) -> bool {
         true
@@ -179,7 +195,10 @@ impl PageAgreement {
 impl<T: Item<M>, M: PageMeta> Reply for Envelope<T, M> {
     fn data_date(&self) -> Option<String> {
         match self {
-            Self::Page { meta, .. } => meta.last_updated().map(|date| date.to_string()),
+            Self::Page { meta, .. } => meta.publisher_updated().map(|date| match date {
+                biodata::PublisherDate::Date(date) => date.to_string(),
+                biodata::PublisherDate::SourceText(text) => text.to_string(),
+            }),
             Self::Absent { .. } => None,
         }
     }

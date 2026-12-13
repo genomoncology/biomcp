@@ -47,11 +47,15 @@ pub(super) fn prefix_candidate(row: &Record) -> Result<(Rank, DrugHeader), Reque
 
 fn ranked(name: u8, row: &Record) -> Result<(Rank, DrugHeader), RequestError> {
     let header = row.label_header()?;
-    let effective = header.effective_date.map_or(0, |date| {
-        u32::from(date.year()) * 10_000
-            + u32::from(date.month().unwrap_or(0)) * 100
-            + u32::from(date.day().unwrap_or(0))
-    });
+    let effective = header
+        .effective_date
+        .as_ref()
+        .and_then(biodata::PublisherDate::date)
+        .map_or(0, |date| {
+            u32::from(date.year()) * 10_000
+                + u32::from(date.month().unwrap_or(0)) * 100
+                + u32::from(date.day().unwrap_or(0))
+        });
     let rank = (
         name,
         if row.own_brand() {

@@ -137,10 +137,11 @@ fn listing(
                 "name",
                 profile.name.map(|name| crate::mapped::source_text(&name)),
             );
-            rows.push(CivicProfileName {
-                id,
-                label,
-                compound: profile.is_complex,
+            rows.push({
+                let mut record = CivicProfileName::new(id);
+                record.label = label;
+                record.compound = profile.is_complex;
+                record
             });
         }
         if !connection.page_info.has_next_page {

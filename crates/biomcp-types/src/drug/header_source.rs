@@ -1,6 +1,6 @@
 //! A drug header's identity fields, with `namespace` written and read as `source`.
 use super::DrugSource;
-use biodata::{DrugId, DrugIdentity, DrugIdentityLevel, PartialDate, Text};
+use biodata::{DrugId, DrugIdentity, DrugIdentityLevel, Text};
 use serde::de::{self, IgnoredAny, MapAccess, Visitor};
 use serde::ser::SerializeMap;
 use serde::{Deserializer, Serializer};
@@ -64,18 +64,11 @@ impl<'de> Visitor<'de> for IdentityKeys {
         let mut id: Option<DrugId> = None;
         let mut source: Option<DrugSource> = None;
         let mut level: Option<DrugIdentityLevel> = None;
-        let mut identity = DrugIdentity {
-            id: placeholder()?,
-            namespace: namespace(DrugSource::Mychem),
-            name: None,
-            identity_level: DrugIdentityLevel::Unknown,
-            r#type: None,
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
-            url: None,
-        };
+        let mut identity = DrugIdentity::new(
+            placeholder()?,
+            namespace(DrugSource::Mychem),
+            DrugIdentityLevel::Unknown,
+        );
         while let Some(key) = map.next_key::<Box<str>>()? {
             match &*key {
                 "id" => id = Some(map.next_value()?),
@@ -103,7 +96,7 @@ fn optional<'de, M: MapAccess<'de>>(
         "name" => identity.name = map.next_value()?,
         "type" => identity.r#type = map.next_value()?,
         "version" => identity.version = map.next_value()?,
-        "effective_date" => identity.effective_date = map.next_value::<Option<PartialDate>>()?,
+        "effective_date" => identity.effective_date = map.next_value()?,
         "application_numbers" => identity.application_numbers = map.next_value()?,
         "route" => identity.route = map.next_value()?,
         "url" => identity.url = map.next_value()?,

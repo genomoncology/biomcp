@@ -87,7 +87,7 @@ pub(super) fn section(
 }
 fn genomic(row: &VariantHeader, build: Build) -> Option<String> {
     row.identity.representations.iter().find_map(|r| {
-        if r.build != Some(build) || r.expression.syntax() != biodata::ExpressionSyntax::HgvsG {
+        if r.build() != Some(build) || r.expression.syntax() != biodata::ExpressionSyntax::HgvsG {
             return None;
         }
         let (reference, body) = r.expression.value().as_str().split_once(':')?;

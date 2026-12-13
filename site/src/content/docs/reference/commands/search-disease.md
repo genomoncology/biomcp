@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search disease
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Search diseases and their identifiers. Sources: hpo, ols, seer.
@@ -49,7 +49,7 @@ biomcp search disease --source seer --limit 1 --offset 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.disease-hpo-page/1`](/reference/schemas/biomcp-disease-hpo-page-1/), [`biomcp.disease-page/6`](/reference/schemas/biomcp-disease-page-6/), [`biomcp.disease-sites/7`](/reference/schemas/biomcp-disease-sites-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.disease-hpo-page/1`](/reference/schemas/biomcp-disease-hpo-page-1/), [`biomcp.disease-page/7`](/reference/schemas/biomcp-disease-page-7/), [`biomcp.disease-sites/7`](/reference/schemas/biomcp-disease-sites-7/), whose page lists its fields.
 
 ## Next
 

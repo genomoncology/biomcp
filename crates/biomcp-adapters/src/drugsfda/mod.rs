@@ -241,7 +241,7 @@ fn read(
         list: Vec::new(),
     };
     let (records, total, updated) = match response {
-        raw::Response::Page { meta, results } => (results, meta.results.total, meta.last_updated),
+        raw::Response::Page { meta, results } => (results, meta.results.total, meta.last_updated()),
         raw::Response::Absent { .. } => (Vec::new(), 0, None),
     };
     problems

@@ -51,13 +51,12 @@ fn push(
     else {
         return;
     };
-    out.push(SupplementFile {
-        kind: kind.unwrap_or_else(|| suffix(href)),
-        name,
-        label,
-        caption,
+    out.push({
+        let mut record = SupplementFile::new(name, kind.unwrap_or_else(|| suffix(href)));
         // The JATS body names the file, not its address in the archive's file list.
-        url: None,
+        record.label = label;
+        record.caption = caption;
+        record
     });
 }
 fn suffix(name: &str) -> SupplementFileKind {

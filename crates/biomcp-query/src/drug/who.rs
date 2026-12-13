@@ -1,7 +1,7 @@
 //! Read-only local WHO prequalification records; no authorization joins or aliases.
 use super::{empty, markets};
 use crate::{Action, Bundle, Ctx, Outcome, status};
-use biodata::{PartialDate, Text};
+use biodata::Text;
 use biomcp_adapters::who_pq;
 use biomcp_types::Paged;
 use biomcp_types::ReplyBody;
@@ -164,6 +164,7 @@ pub(super) fn market(cx: &Ctx<'_>, name: &Text, out: &mut Outcome) -> DrugMarket
     row.holder = markets::text(&chosen.applicant, Source::WhoPq, "holder", out);
     row.first_approval = chosen
         .prequalified_on
+        .clone()
         .and_then(|date| markets::dated("date_of_prequalification", date, Source::WhoPq, out));
     row.url = markets::kept(
         who_pq::product_url(&chosen.reference),
@@ -184,10 +185,10 @@ pub(super) fn market(cx: &Ctx<'_>, name: &Text, out: &mut Outcome) -> DrugMarket
 
 /// The first row with the earliest prequalification date; undated rows only when none is dated.
 fn earliest(rows: &[DrugWhoRow]) -> Option<&DrugWhoRow> {
-    let key = |date: &PartialDate| (date.year(), date.month(), date.day());
     rows.iter()
-        .filter(|row| row.prequalified_on.is_some())
-        .min_by_key(|row| row.prequalified_on.as_ref().map(key))
+        .filter_map(|row| Some((row.prequalified_on.as_ref()?.date()?, row)))
+        .min_by_key(|(date, _)| (date.year(), date.month(), date.day()))
+        .map(|(_, row)| row)
         .or_else(|| rows.first())
 }
 

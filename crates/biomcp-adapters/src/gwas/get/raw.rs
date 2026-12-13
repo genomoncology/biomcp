@@ -51,16 +51,18 @@ struct Country {
 }
 impl Country {
     fn row(self, field: &str, problems: &mut Problems) -> GwasCountry {
-        GwasCountry {
-            country: problems
+        {
+            let mut record = GwasCountry::default();
+            record.country = problems
                 .required_field(&format!("{field}.country_name"), self.country_name)
-                .map(Into::into),
-            major_area: problems
+                .map(Into::into);
+            record.major_area = problems
                 .field(&format!("{field}.major_area"), self.major_area)
-                .map(Into::into),
-            region: problems
+                .map(Into::into);
+            record.region = problems
                 .field(&format!("{field}.region"), self.region)
-                .map(Into::into),
+                .map(Into::into);
+            record
         }
     }
 }
@@ -71,11 +73,12 @@ impl Ancestry {
         refusals: &mut crate::Refusal,
     ) -> GwasAncestry {
         problems.record = Some(self.links.current.href.clone());
-        GwasAncestry {
-            stage: problems.required_field("type", self.stage),
-            number_of_individuals: problems
-                .field("number_of_individuals", self.number_of_individuals),
-            ancestry_groups: problems
+        {
+            let mut record = GwasAncestry::new(self.links.current.href);
+            record.stage = problems.required_field("type", self.stage);
+            record.number_of_individuals =
+                problems.field("number_of_individuals", self.number_of_individuals);
+            record.ancestry_groups = problems
                 .records("ancestral_groups", self.ancestral_groups, refusals)
                 .into_vec()
                 .into_iter()
@@ -90,14 +93,14 @@ impl Ancestry {
                         }
                     }
                 })
-                .collect(),
-            country_of_origin: problems
+                .collect();
+            record.country_of_origin = problems
                 .records("country_of_origin", self.country_of_origin, refusals)
                 .into_vec()
                 .into_iter()
                 .map(|r| r.row("country_of_origin", problems))
-                .collect(),
-            country_of_recruitment: problems
+                .collect();
+            record.country_of_recruitment = problems
                 .records(
                     "country_of_recruitment",
                     self.country_of_recruitment,
@@ -106,8 +109,8 @@ impl Ancestry {
                 .into_vec()
                 .into_iter()
                 .map(|r| r.row("country_of_recruitment", problems))
-                .collect(),
-            source_url: self.links.current.href,
+                .collect();
+            record
         }
     }
 }
@@ -146,11 +149,12 @@ struct Gene {
 impl Locus {
     pub(super) fn row(self, problems: &mut Problems, refusals: &mut crate::Refusal) -> GwasLocus {
         problems.record = Some(self.links.current.href.clone());
-        GwasLocus {
-            description: problems
+        {
+            let mut converted = GwasLocus::default();
+            converted.description = problems
                 .field("description", self.description)
-                .map(Into::into),
-            strongest_risk_alleles: problems
+                .map(Into::into);
+            converted.strongest_risk_alleles = problems
                 .records(
                     "strongest_risk_alleles",
                     self.strongest_risk_alleles,
@@ -170,8 +174,8 @@ impl Locus {
                         }
                     }
                 })
-                .collect(),
-            author_reported_genes: problems
+                .collect();
+            converted.author_reported_genes = problems
                 .records(
                     "author_reported_genes",
                     self.author_reported_genes,
@@ -179,17 +183,20 @@ impl Locus {
                 )
                 .into_vec()
                 .into_iter()
-                .map(|g| GwasReportedGene {
-                    name: problems
+                .map(|g| {
+                    let mut record = GwasReportedGene::default();
+                    record.name = problems
                         .field("author_reported_genes.gene_name", g.gene_name)
-                        .map(Into::into),
-                    ensembl_ids: problems
-                        .fields("author_reported_genes.ensembl_gene_ids", g.ensembl_gene_ids),
-                    entrez_ids: problems
-                        .fields("author_reported_genes.entrez_gene_ids", g.entrez_gene_ids),
+                        .map(Into::into);
+                    record.ensembl_ids = problems
+                        .fields("author_reported_genes.ensembl_gene_ids", g.ensembl_gene_ids);
+                    record.entrez_ids =
+                        problems.fields("author_reported_genes.entrez_gene_ids", g.entrez_gene_ids);
+                    record
                 })
-                .collect(),
-            source_url: Some(self.links.current.href),
+                .collect();
+            converted.source_url = Some(self.links.current.href);
+            converted
         }
     }
 }

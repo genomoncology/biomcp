@@ -81,21 +81,27 @@ impl From<Native> for biomcp_types::DrugWhoRow {
             (None, Some(NotPublished))
         } else {
             match row.prequalified_date() {
-                Ok(date) => (Some(date), None),
-                Err(BadReply) => (None, Some(Unreadable)),
+                Ok(date) => (Some(date.into()), None),
+                Err(BadReply) => (
+                    Some(biodata::PublisherDate::read(&row.date, None)),
+                    Some(Unreadable),
+                ),
             }
         };
-        Self {
-            prequalified_on,
-            prequalified_on_status,
-            reference: row.reference,
-            inn_dosage_form_strength: row.inn,
-            product_type: row.product_type,
-            therapeutic_area: row.therapeutic_area,
-            applicant: row.applicant,
-            dosage_form: row.dosage_form,
-            basis_of_listing: row.basis_of_listing,
-            date_of_prequalification: row.date,
+        {
+            let mut record = Self::new(
+                row.reference,
+                row.inn,
+                row.product_type,
+                row.therapeutic_area,
+                row.applicant,
+                row.dosage_form,
+                row.basis_of_listing,
+                row.date,
+            );
+            record.prequalified_on = prequalified_on;
+            record.prequalified_on_status = prequalified_on_status;
+            record
         }
     }
 }

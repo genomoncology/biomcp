@@ -1,7 +1,7 @@
 #[cfg(feature = "fetch")]
 pub(super) type Response<T> = crate::openfda::Envelope<T>;
 use crate::raw::Field;
-use biodata::{DeviceRecallNumber, PartialDate, Text};
+use biodata::{DeviceRecallNumber, Text};
 #[cfg(feature = "fetch")]
 use biomcp_types::{Problem, Source};
 use serde::Deserialize;
@@ -71,7 +71,7 @@ pub(super) struct Record {
     pub recalling_firm: Option<Field<String>>,
     pub product_code: Option<Field<String>>,
     pub recall_status: Option<Field<String>>,
-    pub event_date_initiated: Option<Field<PartialDate>>,
+    pub event_date_initiated: Option<Field<Box<str>>>,
     pub reason_for_recall: Option<Field<String>>,
     pub root_cause_description: Option<Field<String>>,
     pub product_description: Option<Field<String>>,

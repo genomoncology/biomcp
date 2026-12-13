@@ -56,12 +56,13 @@ pub(super) fn proteins(raw: raw::Proteins, ids: &[UniProtAcc]) -> Mapped<Vec<Pro
         let seq = p.field("sequence", raw.sequence);
         let length = seq.as_ref().and_then(|seq| entry::map::length(seq, &mut p));
         let (function, subcellular_locations) = comments(raw.comments, &mut p);
-        values.push(Protein {
-            accession: id,
-            name,
-            length,
-            function: function.into(),
-            subcellular_locations: subcellular_locations.into(),
+        values.push({
+            let mut record = Protein::new(id);
+            record.name = name;
+            record.length = length;
+            record.function = function.into();
+            record.subcellular_locations = subcellular_locations.into();
+            record
         });
         problems.extend(p.list);
     }

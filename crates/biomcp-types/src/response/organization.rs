@@ -20,6 +20,6 @@ pub struct OrganizationPage {
     pub items: Box<[Organization]>,
 }
 impl crate::ResponseBody for OrganizationPage {
-    const SCHEMA: &'static str = "biomcp.organization-page/6";
+    const SCHEMA: &'static str = "biomcp.organization-page/7";
     type Query = crate::OrganizationSearch;
 }

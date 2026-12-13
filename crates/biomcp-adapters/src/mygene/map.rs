@@ -4,21 +4,29 @@ use crate::mapped::{problem, push_problem};
 use biodata::{Build, GenomicInterval, Span0, Strand, Summary, SummarySource};
 
 pub(super) fn summary(value: String) -> Result<Summary, biodata::Error> {
-    let parsed = value.strip_suffix("].").and_then(|text| {
-        let (body, marker) = text.rsplit_once(" [provided by RefSeq, ")?;
-        let (month, year) = marker.split_once(' ')?;
-        let date = crate::source_date::named_date(year, Some(month), None);
-        Some((body, date))
+    let marker = value
+        .strip_suffix("].")
+        .and_then(|text| text.rsplit_once(" [provided by RefSeq, "));
+    let (body, dated) = marker.map_or((value.as_str(), None), |(body, marker)| {
+        let parsed = marker
+            .split_once(' ')
+            .map(|(month, year)| crate::source_date::named_date(year, Some(month), None))
+            .and_then(Result::ok);
+        let date = biodata::PublisherDate::read(marker, parsed);
+        // Unreadable datelines remain in the original summary as well.
+        (
+            if parsed.is_some() {
+                body
+            } else {
+                value.as_str()
+            },
+            Some(date),
+        )
     });
-    // Keep the full published summary when its trailing date cannot be recognized.
-    let (body, dated) = match parsed {
-        Some((body, Ok(date))) => (body, Some(date)),
-        _ => (value.as_str(), None),
-    };
-    Ok(Summary {
-        text: crate::native_text::admit(body)?,
-        source: SummarySource::RefSeq,
-        dated,
+    Ok({
+        let mut record = Summary::new(crate::native_text::admit(body)?, SummarySource::RefSeq);
+        record.dated = dated;
+        record
     })
 }
 
@@ -52,11 +60,14 @@ pub(super) fn interval(
     // Ensembl counts closed one-based positions; equal endpoints span one base.
     // https://github.com/biothings/mygene.info/blob/7515239530e9784f311623bd925c4ae3ba284415/src/hub/dataload/sources/ensembl/parser.py#L224
     // https://beta.ensembl.org/help/articles/accessing-ensembl-s-refget-services
-    Some(GenomicInterval {
-        build: Some(build),
-        chromosome: biomcp_types::primary_chromosome(&value.chr?.value()?)?,
-        span: Span0::new(start - 1, end).ok()?,
-        strand,
+    Some({
+        let mut record = GenomicInterval::new(
+            build,
+            biomcp_types::primary_chromosome(&value.chr?.value()?)?,
+            Span0::new(start - 1, end).ok()?,
+        );
+        record.strand = strand;
+        record
     })
 }
 

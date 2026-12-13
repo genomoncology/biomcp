@@ -254,7 +254,7 @@ fn next(
                 VariantGet::new(
                     input,
                     VariantResolver::Car,
-                    row.identity.representations.iter().find_map(|r| r.build),
+                    row.identity.representations.iter().find_map(|r| r.build()),
                 ),
                 row.source,
                 problems,

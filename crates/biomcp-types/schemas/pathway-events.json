@@ -96,8 +96,9 @@
       "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer"
         },
@@ -1396,7 +1397,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.pathway-events/7",
+  "$id": "biomcp.pathway-events/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1473,7 +1474,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.pathway-events/7",
+      "const": "biomcp.pathway-events/8",
       "type": "string"
     },
     "sources": {

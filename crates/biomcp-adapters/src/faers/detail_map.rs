@@ -32,38 +32,40 @@ pub(super) fn report(mut r: raw::Report) -> crate::Mapped<super::positions::Repo
     let received_format = problems.field("receivedateformat", r.receivedateformat);
     let latest_received_format = problems.field("receiptdateformat", r.receiptdateformat);
     let transmitted_format = problems.field("transmissiondateformat", r.transmissiondateformat);
-    let head = FaersReportHead {
-        report_id: r.safetyreportid,
-        report_version: problems.field("safetyreportversion", r.safetyreportversion),
-        received: problems
+    let head = {
+        let mut converted = FaersReportHead::new(r.safetyreportid);
+        converted.report_version = problems.field("safetyreportversion", r.safetyreportversion);
+        converted.received = problems
             .field("receivedate", r.receivedate)
-            .map(|text| ReportDate::from_e2b(text, received_format.as_deref())),
-        received_format,
-        latest_received: problems
+            .map(|text| ReportDate::from_e2b(text, received_format.as_deref()));
+        converted.received_format = received_format;
+        converted.latest_received = problems
             .field("receiptdate", r.receiptdate)
-            .map(|text| ReportDate::from_e2b(text, latest_received_format.as_deref())),
-        latest_received_format,
-        transmitted: problems
+            .map(|text| ReportDate::from_e2b(text, latest_received_format.as_deref()));
+        converted.latest_received_format = latest_received_format;
+        converted.transmitted = problems
             .field("transmissiondate", r.transmissiondate)
-            .map(|text| ReportDate::from_e2b(text, transmitted_format.as_deref())),
-        transmitted_format,
-        serious: problems.field("serious", r.serious).map(Into::into),
-        seriousness,
-        patient,
-        reporter: problems
-            .field("primarysource", r.primarysource)
-            .map(|s| FaersReporter {
-                qualification: problems
-                    .field("qualification", s.qualification)
-                    .map(Into::into),
-                country: problems.field("reportercountry", s.reportercountry),
-            }),
-        case_event_date,
+            .map(|text| ReportDate::from_e2b(text, transmitted_format.as_deref()));
+        converted.transmitted_format = transmitted_format;
+        converted.serious = problems.field("serious", r.serious).map(Into::into);
+        converted.seriousness = seriousness;
+        converted.patient = patient;
+        converted.reporter = problems.field("primarysource", r.primarysource).map(|s| {
+            let mut record = FaersReporter::default();
+            record.qualification = problems
+                .field("qualification", s.qualification)
+                .map(Into::into);
+            record.country = problems.field("reportercountry", s.reportercountry);
+            record
+        });
+        converted.case_event_date = case_event_date;
+        converted
     };
-    let value = FaersReport {
-        head,
-        drugs,
-        reactions,
+    let value = {
+        let mut record = FaersReport::new(head);
+        record.drugs = drugs;
+        record.reactions = reactions;
+        record
     };
     crate::Mapped {
         refusals,
@@ -78,34 +80,36 @@ fn seriousness(
     r: &mut raw::Report,
     problems: &mut crate::mapped::Problems,
 ) -> Option<FaersSeriousness> {
-    let seriousness = FaersSeriousness {
-        death: problems
+    let seriousness = {
+        let mut record = FaersSeriousness::default();
+        record.death = problems
             .field("seriousnessdeath", r.seriousnessdeath.take())
-            .map(Into::into),
-        life_threatening: problems
+            .map(Into::into);
+        record.life_threatening = problems
             .field(
                 "seriousnesslifethreatening",
                 r.seriousnesslifethreatening.take(),
             )
-            .map(Into::into),
-        hospitalization: problems
+            .map(Into::into);
+        record.hospitalization = problems
             .field(
                 "seriousnesshospitalization",
                 r.seriousnesshospitalization.take(),
             )
-            .map(Into::into),
-        disability: problems
+            .map(Into::into);
+        record.disability = problems
             .field("seriousnessdisabling", r.seriousnessdisabling.take())
-            .map(Into::into),
-        congenital_anomaly: problems
+            .map(Into::into);
+        record.congenital_anomaly = problems
             .field(
                 "seriousnesscongenitalanomali",
                 r.seriousnesscongenitalanomali.take(),
             )
-            .map(Into::into),
-        other: problems
+            .map(Into::into);
+        record.other = problems
             .field("seriousnessother", r.seriousnessother.take())
-            .map(Into::into),
+            .map(Into::into);
+        record
     };
     let has_flags = seriousness.death.is_some()
         || seriousness.life_threatening.is_some()
@@ -127,12 +131,14 @@ fn patient(
             s.narrativeincludeclinical,
         )
     });
-    let patient = Some(FaersPatient {
-        age: age(problems, p.patientonsetage, p.patientonsetageunit),
-        sex: problems
+    let patient = Some({
+        let mut record = FaersPatient::default();
+        record.age = age(problems, p.patientonsetage, p.patientonsetageunit);
+        record.sex = problems
             .field("patient.patientsex", p.patientsex)
-            .map(Into::into),
-        weight: problems.field("patient.patientweight", p.patientweight),
+            .map(Into::into);
+        record.weight = problems.field("patient.patientweight", p.patientweight);
+        record
     });
     let (drugs, drug_positions) = problems.indexed_fields("patient.drug", p.drug, refusals);
     let drugs = drugs
@@ -145,17 +151,19 @@ fn patient(
     let reactions = reactions
         .into_vec()
         .into_iter()
-        .map(|v| FaersReaction {
-            term: problems
+        .map(|v| {
+            let mut record = FaersReaction::default();
+            record.term = problems
                 .source_field("patient.reaction.reactionmeddrapt", v.reactionmeddrapt)
-                .map(|label| biodata::Concept { id: None, label }),
-            vocabulary_version: problems.field(
+                .map(biodata::Concept::new);
+            record.vocabulary_version = problems.field(
                 "patient.reaction.reactionmeddraversionpt",
                 v.reactionmeddraversionpt,
-            ),
-            outcome: problems
+            );
+            record.outcome = problems
                 .field("patient.reaction.reactionoutcome", v.reactionoutcome)
-                .map(Into::into),
+                .map(Into::into);
+            record
         })
         .collect();
     (
@@ -195,44 +203,49 @@ fn identifiers(r: raw::Identifiers, p: &mut crate::mapped::Problems) -> FaersIde
 fn drug(r: raw::Drug, p: &mut crate::mapped::Problems) -> FaersDrug {
     let start_date_format = p.field("drugstartdateformat", r.drugstartdateformat);
     let end_date_format = p.field("drugenddateformat", r.drugenddateformat);
-    FaersDrug {
-        product_name: p.field("medicinalproduct", r.medicinalproduct),
-        role: p
+    {
+        let mut record = FaersDrug::default();
+        record.product_name = p.field("medicinalproduct", r.medicinalproduct);
+        record.role = p
             .field("drugcharacterization", r.drugcharacterization)
-            .map(Into::into),
-        indication: p.field("drugindication", r.drugindication),
-        administration_route: p.field("drugadministrationroute", r.drugadministrationroute),
-        authorization_number: p.field("drugauthorizationnumb", r.drugauthorizationnumb),
-        batch_number: p.field("drugbatchnumb", r.drugbatchnumb),
-        cumulative_dose: p.field("drugcumulativedosagenumb", r.drugcumulativedosagenumb),
-        cumulative_dose_unit: p.field("drugcumulativedosageunit", r.drugcumulativedosageunit),
-        dose_form: p.field("drugdosageform", r.drugdosageform),
-        dosage_text: p.field("drugdosagetext", r.drugdosagetext),
-        end_date: p
+            .map(Into::into);
+        record.indication = p.field("drugindication", r.drugindication);
+        record.administration_route = p.field("drugadministrationroute", r.drugadministrationroute);
+        record.authorization_number = p.field("drugauthorizationnumb", r.drugauthorizationnumb);
+        record.batch_number = p.field("drugbatchnumb", r.drugbatchnumb);
+        record.cumulative_dose = p.field("drugcumulativedosagenumb", r.drugcumulativedosagenumb);
+        record.cumulative_dose_unit =
+            p.field("drugcumulativedosageunit", r.drugcumulativedosageunit);
+        record.dose_form = p.field("drugdosageform", r.drugdosageform);
+        record.dosage_text = p.field("drugdosagetext", r.drugdosagetext);
+        record.end_date = p
             .field("drugenddate", r.drugenddate)
-            .map(|text| ReportDate::from_e2b(text, end_date_format.as_deref())),
-        end_date_format,
-        dose_interval_definition: p.field(
+            .map(|text| ReportDate::from_e2b(text, end_date_format.as_deref()));
+        record.end_date_format = end_date_format;
+        record.dose_interval_definition = p.field(
             "drugintervaldosagedefinition",
             r.drugintervaldosagedefinition,
-        ),
-        dose_interval_unit_number: p
-            .field("drugintervaldosageunitnumb", r.drugintervaldosageunitnumb),
-        readministration_result: p.field("drugrecurreadministration", r.drugrecurreadministration),
-        separate_dose_count: p.field("drugseparatedosagenumb", r.drugseparatedosagenumb),
-        start_date: p
+        );
+        record.dose_interval_unit_number =
+            p.field("drugintervaldosageunitnumb", r.drugintervaldosageunitnumb);
+        record.readministration_result =
+            p.field("drugrecurreadministration", r.drugrecurreadministration);
+        record.separate_dose_count = p.field("drugseparatedosagenumb", r.drugseparatedosagenumb);
+        record.start_date = p
             .field("drugstartdate", r.drugstartdate)
-            .map(|text| ReportDate::from_e2b(text, start_date_format.as_deref())),
-        start_date_format,
-        structured_dose: p.field("drugstructuredosagenumb", r.drugstructuredosagenumb),
-        structured_dose_unit: p.field("drugstructuredosageunit", r.drugstructuredosageunit),
-        treatment_duration: p.field("drugtreatmentduration", r.drugtreatmentduration),
-        treatment_duration_unit: p.field("drugtreatmentdurationunit", r.drugtreatmentdurationunit),
-        action_taken: p.field("actiondrug", r.actiondrug).map(Into::into),
-        additional_information: p.field("drugadditional", r.drugadditional),
-        identifiers: p
+            .map(|text| ReportDate::from_e2b(text, start_date_format.as_deref()));
+        record.start_date_format = start_date_format;
+        record.structured_dose = p.field("drugstructuredosagenumb", r.drugstructuredosagenumb);
+        record.structured_dose_unit = p.field("drugstructuredosageunit", r.drugstructuredosageunit);
+        record.treatment_duration = p.field("drugtreatmentduration", r.drugtreatmentduration);
+        record.treatment_duration_unit =
+            p.field("drugtreatmentdurationunit", r.drugtreatmentdurationunit);
+        record.action_taken = p.field("actiondrug", r.actiondrug).map(Into::into);
+        record.additional_information = p.field("drugadditional", r.drugadditional);
+        record.identifiers = p
             .field("patient.drug.openfda", r.openfda)
-            .map(|v| identifiers(v, p)),
+            .map(|v| identifiers(v, p));
+        record
     }
 }
 

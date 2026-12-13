@@ -35,16 +35,17 @@ impl super::Trial {
             if &id != code {
                 continue;
             }
-            entries.push(biodata::TrialBiomarker {
-                ncit_id: id,
-                eligibility_criterion: p.required_checked_native_text(
+            entries.push({
+                let mut record = biodata::TrialBiomarker::new(id);
+                record.eligibility_criterion = p.required_checked_native_text(
                     "biomarkers.eligibility_criterion",
                     row.eligibility_criterion,
-                ),
-                inclusion: p.required_checked_native_text(
+                );
+                record.inclusion = p.required_checked_native_text(
                     "biomarkers.inclusion_indicator",
                     row.inclusion_indicator,
-                ),
+                );
+                record
             });
         }
         if entries.is_empty() {

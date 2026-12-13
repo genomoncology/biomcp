@@ -37,11 +37,8 @@ pub fn normalize(leg: &Leg<'_>, input: &str) -> Result<Mapped<NormalizationResul
     result.normalization.mappings = mappings.into_iter().flatten().collect();
     result.messages = messages(raw.errors, raw.warnings, raw.infos, &mut problems);
     if let Some(value) = problems.field("version", raw.version) {
-        result.normalization.version = vec![HgvsNormalizationField {
-            field: "version".into(),
-            value,
-        }]
-        .into();
+        result.normalization.version =
+            vec![HgvsNormalizationField::new("version".into(), value)].into();
     }
     Ok(Mapped {
         refusals,
@@ -119,10 +116,7 @@ fn mapping(
 ) -> Option<HgvsNormalizationField> {
     let location = index.map_or_else(|| field.to_owned(), |index| format!("{field}.{index}"));
     let value = problems.member(&location, value.ok_or(()), refusals)?;
-    Some(HgvsNormalizationField {
-        field: field.into(),
-        value,
-    })
+    Some(HgvsNormalizationField::new(field.into(), value))
 }
 
 fn messages(

@@ -49,7 +49,7 @@ pub(super) fn read(cx: &Ctx<'_>, query: &VariantGet, deadline: Deadline<'_>) -> 
                 !row.identity
                     .representations
                     .iter()
-                    .any(|r| r.build == Some(biodata::Build::GRCh38))
+                    .any(|r| r.build() == Some(biodata::Build::GRCh38))
             })
         })
     {
@@ -133,7 +133,7 @@ fn fallback_problem<T, E>(result: &Result<(Vec<VariantHeader>, T), E>) -> Proble
     let qualified = result.as_ref().is_ok_and(|(rows, _)| {
         rows.iter()
             .flat_map(|row| row.identity.representations.iter())
-            .any(|representation| representation.build == Some(Build::GRCh37))
+            .any(|representation| representation.build() == Some(Build::GRCh37))
     });
     let field = if qualified {
         "assembly: no GRCh38 allele; used source GRCh37 allele"
@@ -381,7 +381,7 @@ pub(super) fn native_build(row: &VariantHeader) -> Option<biodata::Build> {
         .find_map(|representation| {
             (representation.source == row.source.text()
                 && representation.expression.value().as_str() == row.record.entry.id.as_str())
-            .then_some(representation.build)
+            .then_some(representation.build())
             .flatten()
         })
 }

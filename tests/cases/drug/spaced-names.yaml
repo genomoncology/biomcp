@@ -16,7 +16,7 @@
       "exit": 1,
       "expect": {
         "/status": "absent",
-        "/schema": "biomcp.drug-card/8",
+        "/schema": "biomcp.drug-card/9",
         "/query/input": "metamizole sodium",
         "/query/source": "drugsfda"
       },
@@ -43,7 +43,7 @@
       "exit": 1,
       "expect": {
         "/status": "absent",
-        "/schema": "biomcp.drug-card/8",
+        "/schema": "biomcp.drug-card/9",
         "/query/input": "metamizole sodium",
         "/query/source": "openfda-label"
       },
@@ -60,7 +60,7 @@
       "exit": 1,
       "expect": {
         "/status": "absent",
-        "/schema": "biomcp.drug-card/8",
+        "/schema": "biomcp.drug-card/9",
         "/query/input": "domperidone maleate",
         "/query/source": "opentargets"
       },
@@ -77,7 +77,7 @@
       "exit": 1,
       "expect": {
         "/status": "absent",
-        "/schema": "biomcp.drug-card/8",
+        "/schema": "biomcp.drug-card/9",
         "/query/input": "dabigatran etexilate",
         "/query/source": "fda-drug-recall",
         "/sources/0/notices/1/kind": "drug-name-search",

@@ -76,14 +76,14 @@ pub(super) fn native(
             CompanionDiagnosticRelation::Individual {
                 snapshot: "".into(),
                 index,
-                cells: CompanionIndividualCells {
-                    diagnostic: diagnostic.clone(),
-                    indication: indication.clone(),
-                    drug: drug.clone(),
-                    biomarker: biomarker.clone(),
-                    details: details.clone(),
-                    device: device.clone(),
-                },
+                cells: CompanionIndividualCells::new(
+                    diagnostic.clone(),
+                    indication.clone(),
+                    drug.clone(),
+                    biomarker.clone(),
+                    details.clone(),
+                    device.clone(),
+                ),
                 device_ids,
                 drug_applications,
             }
@@ -92,12 +92,12 @@ pub(super) fn native(
             CompanionDiagnosticRelation::Group {
                 snapshot: "".into(),
                 index,
-                cells: CompanionGroupCells {
-                    diagnostic: diagnostic.clone(),
-                    indication: indication.clone(),
-                    device: device.clone(),
-                    drug_group: drug_group.clone(),
-                },
+                cells: CompanionGroupCells::new(
+                    diagnostic.clone(),
+                    indication.clone(),
+                    device.clone(),
+                    drug_group.clone(),
+                ),
                 device_ids,
                 drug_applications,
             }

@@ -122,6 +122,137 @@
         "/status": "usage",
         "/error/option": "--kind"
       }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--assertion",
+        "SCV000605739"
+      ],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000605739",
+        "/result/assertions/0/statement/citations": {
+          "equals": [
+            "22889855",
+            "18036263",
+            "21946536",
+            "14534301",
+            "28490613"
+          ]
+        },
+        "/result/assertions/0/detail/references/5": {
+          "equals": {
+            "id": "24033266",
+            "role": "method",
+            "system": "pubmed",
+            "method": "LMM Criteria"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--assertion",
+        "SCV002025914"
+      ],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV002025914",
+        "/result/assertions/0/detail/references/0": {
+          "equals": {
+            "id": "10.3389/fgene.2022.834265",
+            "role": "classification_support",
+            "system": "doi"
+          }
+        },
+        "/result/assertions/0/detail/references": {
+          "count": 4
+        }
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--assertion",
+        "SCV000145310"
+      ],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000145310",
+        "/result/assertions/0/detail/observations": {
+          "equals": [
+            {
+              "origin": "germline",
+              "species": "human",
+              "affected_status": "yes",
+              "method": "clinical testing"
+            },
+            {
+              "origin": "germline",
+              "species": "human",
+              "affected_status": "yes",
+              "method": "clinical testing"
+            },
+            {
+              "origin": "germline",
+              "species": "human",
+              "affected_status": "yes",
+              "method": "clinical testing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "assertions",
+          "assertions": {
+            "id": "clinvar:37636",
+            "source": "clinvar",
+            "assertion": "SCV000605739"
+          }
+        }
+      },
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000605739",
+        "/result/assertions/0/statement/citations": {
+          "equals": [
+            "22889855",
+            "18036263",
+            "21946536",
+            "14534301",
+            "28490613"
+          ]
+        },
+        "/result/assertions/0/detail/references/5": {
+          "equals": {
+            "id": "24033266",
+            "role": "method",
+            "system": "pubmed",
+            "method": "LMM Criteria"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "config": {
+    "mcp_tool_mode": "typed"
+  }
 }

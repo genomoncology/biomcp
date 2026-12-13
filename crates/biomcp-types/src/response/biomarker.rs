@@ -9,7 +9,7 @@ pub struct BiomarkerPage {
     pub items: Box<[biodata::BiomarkerConcept]>,
 }
 impl crate::ResponseBody for BiomarkerPage {
-    const SCHEMA: &'static str = "biomcp.biomarker-page/5";
+    const SCHEMA: &'static str = "biomcp.biomarker-page/6";
     type Query = crate::BiomarkerSearch;
 }
 /// Exact code result; multiple rows are candidates, never a selected card.
@@ -24,6 +24,6 @@ pub struct BiomarkerResult {
     pub candidates: Box<[biodata::BiomarkerConceptDetail]>,
 }
 impl crate::ResponseBody for BiomarkerResult {
-    const SCHEMA: &'static str = "biomcp.biomarker-result/5";
+    const SCHEMA: &'static str = "biomcp.biomarker-result/6";
     type Query = crate::BiomarkerGet;
 }

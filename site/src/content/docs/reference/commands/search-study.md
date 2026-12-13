@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search study
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Search cancer genomics studies in cBioPortal. Sources: cbioportal.
@@ -42,7 +42,7 @@ biomcp search study --cancer-type mixed --limit 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.study-page/6`](/reference/schemas/biomcp-study-page-6/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.study-page/7`](/reference/schemas/biomcp-study-page-7/), whose page lists its fields.
 
 ## Next
 

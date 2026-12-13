@@ -1,7 +1,7 @@
 {
-  "$id": "biodata.expression-syntax/1",
+  "$id": "biodata.expression-syntax/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Published syntax label for a source-preserved expression.",
+  "description": "Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.",
   "enum": [
     "hgvs.g",
     "hgvs.c",
@@ -12,8 +12,7 @@
     "hgvs.o",
     "spdi",
     "gnomad",
-    "vcf",
-    "iscn"
+    "vcf"
   ],
   "title": "ExpressionSyntax",
   "type": "string",
@@ -27,8 +26,7 @@
     " HGVS circular genomic description.",
     " NCBI SPDI interbase description.",
     " gnomAD chromosome-position-reference-alternate identifier.",
-    " Padded VCF chromosome-position-reference-alternate text.",
-    " Source-preserved cytogenetic notation."
+    " Padded VCF chromosome-position-reference-alternate text."
   ],
   "x-enum-open": true
 }

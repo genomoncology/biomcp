@@ -31,7 +31,7 @@
         "sponsor"
       ],
       "expect": {
-        "/schema": "biomcp.trial-page/20",
+        "/schema": "biomcp.trial-page/21",
         "/status": "complete",
         "/page/total": 22,
         "/sources/*/source": {

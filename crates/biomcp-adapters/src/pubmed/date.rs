@@ -1,6 +1,10 @@
 //! Date precision retained from PubMed summaries and article records.
-use crate::source_date::{month, named_date};
-use biodata::PartialDate;
+use crate::{
+    mapped::Problems,
+    source_date::{month, named_date},
+    xml_element::Element,
+};
+use biodata::{PartialDate, PublisherDate};
 use biomcp_decode::BadReply;
 
 #[cfg(feature = "fetch")]
@@ -52,4 +56,39 @@ fn is_period(value: Option<&str>) -> Result<bool, BadReply> {
 
 fn retained_year(year: &str) -> Result<PartialDate, BadReply> {
     named_date(year, None, None)
+}
+
+pub(super) fn reported(text: &str, date: Result<PartialDate, BadReply>) -> PublisherDate {
+    match date {
+        Ok(date) => date.into(),
+        Err(_) => PublisherDate::SourceText(text.into()),
+    }
+}
+
+pub(super) fn pubdate(
+    node: Option<Element<'_>>,
+    field: &str,
+    problems: &mut Problems,
+) -> Result<Option<PublisherDate>, BadReply> {
+    let Some(node) = node else { return Ok(None) };
+    let Some(year) = node.value(&["Year"])? else {
+        return Ok(match node.value(&["MedlineDate"])? {
+            Some(value) => Some(reported(&value, period_date(&value))),
+            None => {
+                let text = node.text()?;
+                if text.trim().is_empty() {
+                    problems.required(field, None)
+                } else {
+                    Some(PublisherDate::SourceText(text.into()))
+                }
+            }
+        });
+    };
+    let month = node.value(&["Month"])?;
+    let day = node.value(&["Day"])?;
+    let value = crate::source_date::named_date(&year, month.as_deref(), day.as_deref());
+    Ok(Some(match value {
+        Ok(date) => date.into(),
+        Err(_) => PublisherDate::SourceText(node.text()?.into()),
+    }))
 }

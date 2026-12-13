@@ -102,7 +102,7 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Identifier as supplied, preserving its scalar type and precision."
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
         },
         "namespace": {
           "$ref": "#/$defs/Reply_IdentifierNamespace",
@@ -339,6 +339,31 @@
         "record.declined",
         "filter.unsupported"
       ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -2482,7 +2507,7 @@
       "description": "A registry date retains its actual or estimated qualifier.",
       "properties": {
         "date": {
-          "$ref": "#/$defs/Reply_PartialDate",
+          "$ref": "#/$defs/Reply_PublisherDate",
           "description": "Checked source date at its original precision."
         },
         "kind": {
@@ -2523,7 +2548,7 @@
         "date": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -2577,6 +2602,7 @@
         "size": {
           "description": "Source byte count, when supplied.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2808,6 +2834,7 @@
         "count": {
           "description": "Participants enrolled, or expected to enroll when estimated, as registered.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -2889,6 +2916,7 @@
         "deathsNumAffected": {
           "description": "Participants in the group who died, as reported.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2898,6 +2926,7 @@
         "deathsNumAtRisk": {
           "description": "Participants in the group at risk of death, as reported.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2921,6 +2950,7 @@
         "otherNumAffected": {
           "description": "Participants in the group with another adverse event, as reported.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2930,6 +2960,7 @@
         "otherNumAtRisk": {
           "description": "Participants in the group at risk of another adverse event, as reported.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2939,6 +2970,7 @@
         "seriousNumAffected": {
           "description": "Participants in the group with a serious adverse event, as reported.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2948,6 +2980,7 @@
         "seriousNumAtRisk": {
           "description": "Participants in the group at risk of a serious adverse event, as reported.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2977,6 +3010,7 @@
         "numAffected": {
           "description": "Participants in the group with the event.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2986,6 +3020,7 @@
         "numAtRisk": {
           "description": "Participants in the group at risk of the event.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2995,6 +3030,7 @@
         "numEvents": {
           "description": "Number of events in the group.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -3665,7 +3701,7 @@
         "results_first_posted": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -3725,7 +3761,7 @@
         "updated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -4962,7 +4998,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.trial-cards/15",
+  "$id": "biomcp.trial-cards/16",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -5039,7 +5075,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.trial-cards/15",
+      "const": "biomcp.trial-cards/16",
       "type": "string"
     },
     "sources": {

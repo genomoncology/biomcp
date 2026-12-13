@@ -245,27 +245,29 @@ fn presentation(
         Some(bl) => (None, bl.values().cloned().collect()),
         None => (None, Box::default()),
     };
-    Ok(PurpleBookPresentation {
-        bla,
-        product_number: row.product_number,
-        name: row.name,
-        proper_name: row.proper_name,
-        applicant: known(row.applicant),
-        reference_name: row.reference_name,
-        reference_proper_name: row.reference_proper_name,
-        reference_bla,
-        reference_bla_candidates,
-        strength: row.strength,
-        device: row.device,
-        route: row.route,
-        license_type,
-        unlisted_license_type,
-        interchangeable: license_type == Some(PurpleBookLicense::Interchangeable),
-        approval_date: known(row.approval_date),
-        interchangeability_date: known(row.interchangeability_date),
-        first_interchangeable_exclusivity_expiration: known(
-            row.first_interchangeable_exclusivity_expiration,
-        ),
+    Ok({
+        let mut record = PurpleBookPresentation::new(
+            bla,
+            row.product_number,
+            row.name,
+            row.proper_name,
+            row.reference_name,
+            row.reference_proper_name,
+            license_type == Some(PurpleBookLicense::Interchangeable),
+        );
+        record.applicant = known(row.applicant);
+        record.reference_bla = reference_bla;
+        record.reference_bla_candidates = reference_bla_candidates;
+        record.strength = row.strength;
+        record.device = row.device;
+        record.route = row.route;
+        record.license_type = license_type;
+        record.unlisted_license_type = unlisted_license_type;
+        record.approval_date = known(row.approval_date);
+        record.interchangeability_date = known(row.interchangeability_date);
+        record.first_interchangeable_exclusivity_expiration =
+            known(row.first_interchangeable_exclusivity_expiration);
+        record
     })
 }
 fn known(cell: Option<Box<str>>) -> Option<Box<str>> {

@@ -49,14 +49,21 @@ pub(super) fn forms(
                             fields.field("transcriptAlleles.MANE.hgvs", Some(form.hgvs))
                         });
                         let Some(hgvs) = hgvs else { continue };
-                        match Expression::hgvs(hgvs.clone()) {
-                            Ok(expression) => out.checked.push(Representation {
-                                source: Source::AlleleRegistry.text(),
-                                expression,
-                                build: None,
-                                assembly: None,
-                                allele: None,
-                            }),
+                        let expression = match Expression::hgvs(hgvs.clone()) {
+                            Ok(expression) => expression,
+                            Err(_) => {
+                                out.unchecked(&hgvs, None);
+                                continue;
+                            }
+                        };
+                        match Representation::new(
+                            Source::AlleleRegistry.text(),
+                            expression,
+                            None,
+                            None,
+                            None,
+                        ) {
+                            Ok(representation) => out.checked.push(representation),
                             Err(_) => out.unchecked(&hgvs, None),
                         }
                     }

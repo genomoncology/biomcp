@@ -37,10 +37,18 @@ fn list(
 pub(super) fn mapped(row: raw::Record) -> Mapped<DeviceRecall> {
     let mut problems = Vec::new();
     let id = record(&row.product_res_number);
-    let initiated = row
-        .event_date_initiated
-        .map(|v| v.value().filter(|d| d.day().is_some()));
-    if initiated == Some(None) {
+    let initiated = row.event_date_initiated.map(|value| {
+        value
+            .value()
+            .map(|text| match text.parse::<biodata::PartialDate>() {
+                Ok(day) if day.day().is_some() => day.into(),
+                _ => biodata::PublisherDate::SourceText(text),
+            })
+    });
+    if initiated
+        .as_ref()
+        .is_some_and(|value| value.as_ref().is_none_or(|date| date.date().is_none()))
+    {
         push_problem(&mut problems, SOURCE, id.clone(), "event_date_initiated");
     }
     let mut text = |field, value| {
@@ -50,13 +58,14 @@ pub(super) fn mapped(row: raw::Record) -> Mapped<DeviceRecall> {
             field_text(&mut problems, SOURCE, id.clone(), field, value)
         }
     };
-    let header = DeviceRecallHeader {
-        recall_number: row.product_res_number,
-        event_number: text("res_event_number", row.res_event_number),
-        firm: text("recalling_firm", row.recalling_firm),
-        product_code: text("product_code", row.product_code),
-        status: text("recall_status", row.recall_status),
-        initiated: initiated.flatten(),
+    let header = {
+        let mut record = DeviceRecallHeader::new(row.product_res_number);
+        record.event_number = text("res_event_number", row.res_event_number);
+        record.firm = text("recalling_firm", row.recalling_firm);
+        record.product_code = text("product_code", row.product_code);
+        record.status = text("recall_status", row.recall_status);
+        record.initiated = initiated.flatten();
+        record
     };
     let reason = text("reason_for_recall", row.reason_for_recall);
     let root_cause = text("root_cause_description", row.root_cause_description);
@@ -66,17 +75,18 @@ pub(super) fn mapped(row: raw::Record) -> Mapped<DeviceRecall> {
     let pma_numbers = list(row.pma_numbers, "pma_numbers", id, &mut problems);
     Mapped {
         refusals: crate::Refusal::None,
-        value: DeviceRecall {
-            root_cause,
-            distribution_pattern,
-            k_numbers,
-            pma_numbers,
-            ..Row {
+        value: {
+            let mut record = Row {
                 header,
                 product_description,
                 reason,
             }
-            .card()
+            .card();
+            record.root_cause = root_cause;
+            record.distribution_pattern = distribution_pattern;
+            record.k_numbers = k_numbers;
+            record.pma_numbers = pma_numbers;
+            record
         },
         problems,
     }
@@ -122,7 +132,7 @@ pub(super) fn enforcement(row: raw::Enforcement, card: &mut DeviceRecall) -> Vec
     );
     card.product_quantity = text("product_quantity", row.product_quantity, false);
     let mut date = |field, value| {
-        crate::fda_drug_recall::date(SOURCE, given(value), field, id.clone(), &mut problems)
+        crate::fda_drug_recall::date(SOURCE, value, field, id.clone(), &mut problems)
     };
     card.classified = date("center_classification_date", row.center_classification_date);
     card.reported = date("report_date", row.report_date);
@@ -136,20 +146,11 @@ pub(super) struct Row {
 }
 impl Row {
     fn card(self) -> DeviceRecall {
-        DeviceRecall {
-            header: self.header,
-            reason: self.reason,
-            root_cause: None,
-            product_description: self.product_description,
-            distribution_pattern: None,
-            classification: None,
-            voluntary_mandated: None,
-            initial_firm_notification: None,
-            product_quantity: None,
-            classified: None,
-            reported: None,
-            k_numbers: None,
-            pma_numbers: None,
+        {
+            let mut record = DeviceRecall::new(self.header);
+            record.reason = self.reason;
+            record.product_description = self.product_description;
+            record
         }
     }
 }
@@ -176,14 +177,7 @@ pub(super) fn bare(class: &mut raw::Enforcement, problems: &mut Vec<Problem>) ->
         class.reason_for_recall.take(),
     );
     Row {
-        header: DeviceRecallHeader {
-            recall_number: class.recall_number.clone(),
-            event_number: None,
-            firm: None,
-            product_code: None,
-            status: None,
-            initiated: None,
-        },
+        header: DeviceRecallHeader::new(class.recall_number.clone()),
         product_description: None,
         reason,
     }
@@ -213,11 +207,12 @@ pub(super) fn candidate(
         row.value
     });
     DiagnosticCandidate::DeviceRecall {
-        recall: DeviceRecallSummary {
-            header: row.header,
-            classification,
-            product_description: row.product_description,
-            reason: row.reason,
+        recall: {
+            let mut record = DeviceRecallSummary::new(row.header);
+            record.classification = classification;
+            record.product_description = row.product_description;
+            record.reason = row.reason;
+            record
         },
     }
 }

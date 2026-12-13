@@ -1545,6 +1545,7 @@
         "cnaSampleCount": {
           "description": "Number of samples reported for copy-number analysis from cBioPortal's `cnaSampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1580,6 +1581,7 @@
         "patientCount": {
           "description": "Number of patients when reported by cBioPortal's `patientCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1604,6 +1606,7 @@
         "sequencedSampleCount": {
           "description": "Number of sequenced samples from cBioPortal's `sequencedSampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1613,6 +1616,7 @@
         "structuralVariantCount": {
           "description": "Count from cBioPortal's `structuralVariantCount`. The field does not establish whether the count is of variants or samples.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1622,6 +1626,7 @@
         "treatmentCount": {
           "description": "Count from cBioPortal's `treatmentCount` in the publisher's units. The count is not converted to a number of patients or samples.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1756,6 +1761,7 @@
         "repositoryBlobSize": {
           "description": "GitHub size in repository blob bytes; LFS content size is unknown.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -1905,6 +1911,7 @@
         "allSampleCount": {
           "description": "Total number of samples from cBioPortal's `allSampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2233,6 +2240,7 @@
         "patientCount": {
           "description": "Number of patients counted within this resource alone.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2268,6 +2276,7 @@
         "sampleCount": {
           "description": "Number of samples counted within this resource alone.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2342,6 +2351,7 @@
         "sampleCount": {
           "description": "Number of samples reported for the list from cBioPortal's `sampleCount`.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -2515,7 +2525,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.study-card/8",
+  "$id": "biomcp.study-card/9",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -2592,7 +2602,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.study-card/8",
+      "const": "biomcp.study-card/9",
       "type": "string"
     },
     "sources": {

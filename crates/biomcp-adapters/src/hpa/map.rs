@@ -14,34 +14,43 @@ pub(super) fn expression(raw: raw::Gene, id: &EnsemblGeneId) -> Mapped<GeneExpre
         },
         refusals: Refusal::None,
     };
-    let value = GeneExpression {
-        rna_tissue_specificity: map.code("rna_tissue_specificity", raw.tissue_specificity),
-        rna_tissue_distribution: map.code("rna_tissue_distribution", raw.tissue_distribution),
-        rna_tissue_ntpm: map
+    let value = {
+        let mut converted = GeneExpression::default();
+        converted.rna_tissue_specificity =
+            map.code("rna_tissue_specificity", raw.tissue_specificity);
+        converted.rna_tissue_distribution =
+            map.code("rna_tissue_distribution", raw.tissue_distribution);
+        converted.rna_tissue_ntpm = map
             .numbers(raw.ntpm, "rna_tissue_ntpm")
             .into_iter()
-            .map(|(tissue, value)| TissueNtpm {
-                tissue,
-                ntpm: biodata::WithUnit {
-                    value,
-                    unit: Some(biomcp_types::RnaUnit::Ntpm),
-                },
+            .map(|(tissue, value)| {
+                TissueNtpm::new(
+                    tissue,
+                    biodata::WithUnit {
+                        value,
+                        unit: Some(biomcp_types::RnaUnit::Ntpm),
+                    },
+                )
             })
-            .collect(),
-        rna_cancer_specificity: map.code("rna_cancer_specificity", raw.cancer_specificity),
-        rna_cancer_ptpm: map
+            .collect();
+        converted.rna_cancer_specificity =
+            map.code("rna_cancer_specificity", raw.cancer_specificity);
+        converted.rna_cancer_ptpm = map
             .numbers(raw.ptpm, "rna_cancer_ptpm")
             .into_iter()
-            .map(|(tissue, value)| CancerPtpm {
-                tissue,
-                ptpm: biodata::WithUnit {
-                    value,
-                    unit: Some(biomcp_types::RnaUnit::Ptpm),
-                },
+            .map(|(tissue, value)| {
+                CancerPtpm::new(
+                    tissue,
+                    biodata::WithUnit {
+                        value,
+                        unit: Some(biomcp_types::RnaUnit::Ptpm),
+                    },
+                )
             })
-            .collect(),
-        subcellular_main: map.list(raw.main, "subcellular_main"),
-        subcellular_additional: map.list(raw.additional, "subcellular_additional"),
+            .collect();
+        converted.subcellular_main = map.list(raw.main, "subcellular_main");
+        converted.subcellular_additional = map.list(raw.additional, "subcellular_additional");
+        converted
     };
     Mapped {
         refusals: map.refusals,

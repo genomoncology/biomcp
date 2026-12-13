@@ -20,6 +20,6 @@ pub struct DrugEssentialMedicines {
 }
 
 impl ResponseBody for DrugEssentialMedicines {
-    const SCHEMA: &'static str = "biomcp.drug-essential-medicines/1";
+    const SCHEMA: &'static str = "biomcp.drug-essential-medicines/2";
     type Query = DrugGet;
 }

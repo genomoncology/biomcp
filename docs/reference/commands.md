@@ -5560,7 +5560,7 @@ Listed choices accept any letter case; replies use their listed spelling.
 Options apply to every listed source unless noted.
 Paging: --limit and --offset.
 
-- `--assertion`: Source assertion accession or document ID. Value form: string; example: --assertion PCER000001171.
+- `--assertion`: Source assertion accession or document ID. Value form: string; example: --assertion SCV000605739.
 - `--build`: Identity lookup assembly; omitted uses the shared GRCh38 default. Value form: string; example: --build GRCh37.
 - `input`: Supported variant ID; resolves one ClinVar Variation ID or ERepo CAid through the shared resolver.
 Form: variant assertions INPUT; not --input.

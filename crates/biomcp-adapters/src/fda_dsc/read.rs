@@ -120,7 +120,7 @@ pub fn communications(leg: &Leg<'_>) -> Result<Communications, RequestError> {
         .collect();
     let list_starts = items
         .iter()
-        .filter_map(|row| row.header.date)
+        .filter_map(|row| row.header.date.as_ref()?.date())
         .min_by_key(|d| key(*d));
     items.extend(
         seeded
@@ -188,7 +188,7 @@ fn seed_listing(row: &DrugSafetyCommunication) -> Listed {
     Listed {
         id: row.id.clone(),
         title: row.title.clone(),
-        date: row.date.map(Ok),
+        date: row.date.clone(),
         path: row
             .url
             .as_str()
@@ -243,7 +243,16 @@ fn read_text(
 
 /// A row from a page just read, before the index's facts are laid over it.
 fn newest_first(items: &mut [SearchRow]) {
-    items.sort_by_key(|row| std::cmp::Reverse(row.header.issued.or(row.header.date).map(key)));
+    items.sort_by_key(|row| {
+        std::cmp::Reverse(
+            row.header
+                .issued
+                .as_ref()
+                .and_then(biodata::PublisherDate::date)
+                .or_else(|| row.header.date.as_ref()?.date())
+                .map(key),
+        )
+    });
 }
 
 fn key(date: PartialDate) -> (u16, u8, u8) {

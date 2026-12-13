@@ -256,35 +256,35 @@ pub struct DrugLevelCount {
     pub count: u64,
 }
 impl ResponseBody for DrugPage {
-    const SCHEMA: &'static str = "biomcp.drug-page/8";
+    const SCHEMA: &'static str = "biomcp.drug-page/9";
     type Query = DrugSearch;
 }
 impl ResponseBody for DrugCard {
-    const SCHEMA: &'static str = "biomcp.drug-card/8";
+    const SCHEMA: &'static str = "biomcp.drug-card/9";
     type Query = DrugGet;
 }
 impl ResponseBody for DrugLabel {
-    const SCHEMA: &'static str = "biomcp.drug-label/8";
+    const SCHEMA: &'static str = "biomcp.drug-label/9";
     type Query = DrugGet;
 }
 impl ResponseBody for DrugTargets {
-    const SCHEMA: &'static str = "biomcp.drug-targets/9";
+    const SCHEMA: &'static str = "biomcp.drug-targets/10";
     type Query = DrugGet;
 }
 impl ResponseBody for DrugCivic {
-    const SCHEMA: &'static str = "biomcp.drug-civic/13";
+    const SCHEMA: &'static str = "biomcp.drug-civic/14";
     type Query = DrugGet;
 }
 impl ResponseBody for DrugApprovals {
-    const SCHEMA: &'static str = "biomcp.drug-approvals/9";
+    const SCHEMA: &'static str = "biomcp.drug-approvals/10";
     type Query = DrugGet;
 }
 impl ResponseBody for DrugRegulatory {
-    const SCHEMA: &'static str = "biomcp.drug-regulatory/8";
+    const SCHEMA: &'static str = "biomcp.drug-regulatory/9";
     type Query = DrugGet;
 }
 impl ResponseBody for DrugInteractions {
-    const SCHEMA: &'static str = "biomcp.drug-interactions/9";
+    const SCHEMA: &'static str = "biomcp.drug-interactions/10";
     type Query = DrugGet;
 }
 
@@ -298,7 +298,7 @@ pub struct DrugXrefs {
     pub xrefs: Section<DrugRecords<DrugIdentityRelation>>,
 }
 impl ResponseBody for DrugXrefs {
-    const SCHEMA: &'static str = "biomcp.drug-xrefs/6";
+    const SCHEMA: &'static str = "biomcp.drug-xrefs/7";
     type Query = DrugGet;
 }
 

@@ -15,10 +15,11 @@ impl Enrollment {
     pub(super) fn mapped(self, problems: &mut Problems) -> Option<biodata::TrialEnrollment> {
         let count = problems.required_field("enrollmentInfo.count", self.count)?;
         let (kind, unlisted_kind) = super::listed("enrollmentInfo.type", self.kind, problems);
-        Some(biodata::TrialEnrollment {
-            count,
-            kind,
-            unlisted_kind,
+        Some({
+            let mut record = biodata::TrialEnrollment::new(count);
+            record.kind = kind;
+            record.unlisted_kind = unlisted_kind;
+            record
         })
     }
 }

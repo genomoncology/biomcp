@@ -234,6 +234,6 @@ pub struct LabelVersionMatch {
 }
 
 impl ResponseBody for DrugLabelHistory {
-    const SCHEMA: &'static str = "biomcp.drug-label-history/1";
+    const SCHEMA: &'static str = "biomcp.drug-label-history/2";
     type Query = DrugGet;
 }

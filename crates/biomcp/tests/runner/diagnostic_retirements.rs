@@ -18,37 +18,37 @@ pub(super) fn bounded(value: &serde_json::Value) -> Result<(), String> {
     // Full compact synthetic maxima measured by j13382.
     let key = match (schema, kind, status) {
         // Native recall mechanism maxima measured by j20265.
-        ("biomcp.diagnostic-page/7", "", "complete") if recall => "diagnostic-baseline-760",
-        ("biomcp.diagnostic-page/7", "", "partial") if recall => "diagnostic-baseline-922",
-        ("biomcp.diagnostic-page/7", "", "absent") if recall => "diagnostic-baseline-399",
-        ("biomcp.diagnostic-card/5", "device-recall", "complete") => "diagnostic-baseline-924",
-        ("biomcp.diagnostic-card/5", "device-recall", "partial") => "diagnostic-baseline-773",
-        ("biomcp.diagnostic-card/5", "", "failed") if recall => "diagnostic-baseline-451",
+        ("biomcp.diagnostic-page/8", "", "complete") if recall => "diagnostic-baseline-760",
+        ("biomcp.diagnostic-page/8", "", "partial") if recall => "diagnostic-baseline-922",
+        ("biomcp.diagnostic-page/8", "", "absent") if recall => "diagnostic-baseline-399",
+        ("biomcp.diagnostic-card/6", "device-recall", "complete") => "diagnostic-baseline-924",
+        ("biomcp.diagnostic-card/6", "device-recall", "partial") => "diagnostic-baseline-773",
+        ("biomcp.diagnostic-card/6", "", "failed") if recall => "diagnostic-baseline-451",
         // New WHO search view, full compact maximum measured by j13465.
-        ("biomcp.diagnostic-page/7", "", _)
+        ("biomcp.diagnostic-page/8", "", _)
             if value.pointer("/query/source") == Some(&json!("who-ivd")) =>
         {
             "diagnostic-baseline-2249"
         }
-        ("biomcp.diagnostic-card/5", "", "absent") => "diagnostic-baseline-281",
-        ("biomcp.diagnostic-card/5", "", "failed") => "diagnostic-baseline-436",
-        ("biomcp.diagnostic-card/5", "", "partial") => "diagnostic-baseline-393",
-        ("biomcp.diagnostic-card/5", "clearance", "complete") => "diagnostic-baseline-725",
-        ("biomcp.diagnostic-card/5", "gtr-test", "complete") => "diagnostic-baseline-1519",
-        ("biomcp.diagnostic-card/5", "gtr-test", "partial") => "diagnostic-baseline-1559",
-        ("biomcp.diagnostic-card/5", "who-ivd-product", "complete") => "diagnostic-baseline-2578",
-        ("biomcp.diagnostic-card/5", "who-ivd-product", "partial") => "diagnostic-baseline-2576",
-        ("biomcp.diagnostic-companion/6", "", "complete") => "diagnostic-baseline-7879",
+        ("biomcp.diagnostic-card/6", "", "absent") => "diagnostic-baseline-281",
+        ("biomcp.diagnostic-card/6", "", "failed") => "diagnostic-baseline-436",
+        ("biomcp.diagnostic-card/6", "", "partial") => "diagnostic-baseline-393",
+        ("biomcp.diagnostic-card/6", "clearance", "complete") => "diagnostic-baseline-725",
+        ("biomcp.diagnostic-card/6", "gtr-test", "complete") => "diagnostic-baseline-1519",
+        ("biomcp.diagnostic-card/6", "gtr-test", "partial") => "diagnostic-baseline-1559",
+        ("biomcp.diagnostic-card/6", "who-ivd-product", "complete") => "diagnostic-baseline-2578",
+        ("biomcp.diagnostic-card/6", "who-ivd-product", "partial") => "diagnostic-baseline-2576",
+        ("biomcp.diagnostic-companion/7", "", "complete") => "diagnostic-baseline-7879",
         // A first-read failure now names the sync time limit (1429).
-        ("biomcp.diagnostic-companion/6", "", "failed") => "diagnostic-baseline-478",
-        ("biomcp.diagnostic-companion/6", "", "partial") => "diagnostic-baseline-7035",
+        ("biomcp.diagnostic-companion/7", "", "failed") => "diagnostic-baseline-478",
+        ("biomcp.diagnostic-companion/7", "", "partial") => "diagnostic-baseline-7035",
         // New GTR field-refusal views measured together by j21540.
-        ("biomcp.diagnostic-page/7", "", "complete")
+        ("biomcp.diagnostic-page/8", "", "complete")
             if value.pointer("/query/source") == Some(&json!("gtr")) =>
         {
             "diagnostic-baseline-3682"
         }
-        ("biomcp.diagnostic-page/7", "", "partial")
+        ("biomcp.diagnostic-page/8", "", "partial")
             if value.pointer("/query/source") == Some(&json!("gtr")) =>
         {
             "diagnostic-baseline-3760"
@@ -57,7 +57,7 @@ pub(super) fn bounded(value: &serde_json::Value) -> Result<(), String> {
         ("biomcp.diagnostic-conditions/7", "", "complete") => "diagnostic-baseline-625",
         ("biomcp.diagnostic-conditions/7", "", "partial") => "diagnostic-baseline-695",
         ("biomcp.diagnostic-genes/7", "", "complete") => "diagnostic-baseline-867",
-        ("biomcp.diagnostic-page/7", "", "failed") => "diagnostic-baseline-379",
+        ("biomcp.diagnostic-page/8", "", "failed") => "diagnostic-baseline-379",
         ("biomcp.diagnostic-regulatory/4", "", "complete") => "diagnostic-baseline-7260",
         ("biomcp.diagnostic-supplements/4", "", "complete") => "diagnostic-baseline-1414",
         ("biomcp.error/5", "", "usage") => "diagnostic-usage",

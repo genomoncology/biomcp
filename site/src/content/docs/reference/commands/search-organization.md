@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search organization
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 Search clinical research organizations. Sources: nci.
@@ -55,7 +55,7 @@ biomcp search organization --source nci --city Boston --state MA --limit 5
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.organization-page/6`](/reference/schemas/biomcp-organization-page-6/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.organization-page/7`](/reference/schemas/biomcp-organization-page-7/), whose page lists its fields.
 
 ## Next
 

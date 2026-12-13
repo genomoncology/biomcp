@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get drug
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-13
 ---
 
 Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
@@ -92,7 +92,7 @@ biomcp get drug NDA208065 label-history --source drugsfda \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.drug-approvals/9`](/reference/schemas/biomcp-drug-approvals-9/), [`biomcp.drug-card/8`](/reference/schemas/biomcp-drug-card-8/), [`biomcp.drug-civic/13`](/reference/schemas/biomcp-drug-civic-13/), [`biomcp.drug-essential-medicines/1`](/reference/schemas/biomcp-drug-essential-medicines-1/), [`biomcp.drug-indications/10`](/reference/schemas/biomcp-drug-indications-10/), [`biomcp.drug-interactions/9`](/reference/schemas/biomcp-drug-interactions-9/), [`biomcp.drug-label-history/1`](/reference/schemas/biomcp-drug-label-history-1/), [`biomcp.drug-label/8`](/reference/schemas/biomcp-drug-label-8/), [`biomcp.drug-markets/2`](/reference/schemas/biomcp-drug-markets-2/), [`biomcp.drug-recall-card/4`](/reference/schemas/biomcp-drug-recall-card-4/), [`biomcp.drug-regulatory/8`](/reference/schemas/biomcp-drug-regulatory-8/), [`biomcp.drug-safety-communication/1`](/reference/schemas/biomcp-drug-safety-communication-1/), [`biomcp.drug-sections/4`](/reference/schemas/biomcp-drug-sections-4/), [`biomcp.drug-targets/9`](/reference/schemas/biomcp-drug-targets-9/), [`biomcp.drug-who-card/4`](/reference/schemas/biomcp-drug-who-card-4/), [`biomcp.drug-xrefs/6`](/reference/schemas/biomcp-drug-xrefs-6/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.drug-approvals/10`](/reference/schemas/biomcp-drug-approvals-10/), [`biomcp.drug-card/9`](/reference/schemas/biomcp-drug-card-9/), [`biomcp.drug-civic/14`](/reference/schemas/biomcp-drug-civic-14/), [`biomcp.drug-essential-medicines/2`](/reference/schemas/biomcp-drug-essential-medicines-2/), [`biomcp.drug-indications/11`](/reference/schemas/biomcp-drug-indications-11/), [`biomcp.drug-interactions/10`](/reference/schemas/biomcp-drug-interactions-10/), [`biomcp.drug-label-history/2`](/reference/schemas/biomcp-drug-label-history-2/), [`biomcp.drug-label/9`](/reference/schemas/biomcp-drug-label-9/), [`biomcp.drug-markets/3`](/reference/schemas/biomcp-drug-markets-3/), [`biomcp.drug-recall-card/5`](/reference/schemas/biomcp-drug-recall-card-5/), [`biomcp.drug-regulatory/9`](/reference/schemas/biomcp-drug-regulatory-9/), [`biomcp.drug-safety-communication/2`](/reference/schemas/biomcp-drug-safety-communication-2/), [`biomcp.drug-sections/5`](/reference/schemas/biomcp-drug-sections-5/), [`biomcp.drug-targets/10`](/reference/schemas/biomcp-drug-targets-10/), [`biomcp.drug-who-card/5`](/reference/schemas/biomcp-drug-who-card-5/), [`biomcp.drug-xrefs/7`](/reference/schemas/biomcp-drug-xrefs-7/), whose page lists its fields.
 
 ## Next
 

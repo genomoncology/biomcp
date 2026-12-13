@@ -1,6 +1,6 @@
 //! Values and field diagnostics from individual drug markets.
 use crate::Outcome;
-use biodata::{AuthorizationDate, PartialDate, Text};
+use biodata::{AuthorizationDate, PublisherDate, Text};
 use biomcp_types::{DrugMarket, DrugMarketState, DrugSource, Source};
 
 pub(in crate::drug) fn row(source: DrugSource) -> DrugMarket {
@@ -19,12 +19,12 @@ pub(super) fn distinct(values: impl Iterator<Item = Text>) -> Box<[Text]> {
 
 pub(in crate::drug) fn dated(
     role: &str,
-    date: PartialDate,
+    date: impl Into<PublisherDate>,
     source: Source,
     out: &mut Outcome,
 ) -> Option<AuthorizationDate> {
     let role = kept(role.parse::<Text>(), source, "first_approval", out)?;
-    Some(AuthorizationDate { role, date })
+    Some(AuthorizationDate::new(role, date.into()))
 }
 
 pub(in crate::drug) fn text(

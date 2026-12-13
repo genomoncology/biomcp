@@ -40,6 +40,31 @@
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
       "type": "string"
     },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
     "Reply_Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
       "maxLength": 1048576,
@@ -112,7 +137,7 @@
       "description": "A registry date retains its actual or estimated qualifier.",
       "properties": {
         "date": {
-          "$ref": "#/$defs/Reply_PartialDate",
+          "$ref": "#/$defs/Reply_PublisherDate",
           "description": "Checked source date at its original precision."
         },
         "kind": {
@@ -148,7 +173,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.trial-header/7",
+  "$id": "biomcp.trial-header/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Small source-attributed trial discovery record.",
   "properties": {
@@ -252,7 +277,7 @@
     "updated": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Reply_PartialDate"
+          "$ref": "#/$defs/Reply_PublisherDate"
         },
         {
           "type": "null"

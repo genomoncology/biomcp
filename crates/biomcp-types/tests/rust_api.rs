@@ -9,22 +9,23 @@ type Check = Result<(), Box<dyn std::error::Error>>;
 fn variant_consumer_reads_coding_representations_statements_and_frequencies() -> Check {
     // A notation example only; this test asserts no molecular interpretation.
     let notation = "NM_005228.5:c.2573T>G";
-    let variant = Variant {
-        ids: vec!["VCV000013961.3".parse()?].into(),
-        representations: vec![Representation {
-            source: Text::new("synthetic")?,
-            expression: Expression::new(
+    let variant = {
+        let mut record = Variant::default();
+        record.ids = vec!["VCV000013961.3".parse()?].into();
+        record.representations = vec![Representation::new(
+            Text::new("synthetic")?,
+            Expression::new(
                 ExpressionSyntax::HgvsC,
                 Text::new(notation)?,
                 Some(Text::new("21.1")?),
             )?,
-            build: None,
-            assembly: None,
-            allele: None,
-        }]
-        .into(),
-        genes: vec![SourceGeneRef::try_from(GeneSymbol::new("EGFR")?)?].into(),
-        unchecked_representations: Box::default(),
+            None,
+            None,
+            None,
+        )?]
+        .into();
+        record.genes = vec![SourceGeneRef::try_from(GeneSymbol::new("EGFR")?)?].into();
+        record
     };
     let coding = variant
         .representations
@@ -37,24 +38,11 @@ fn variant_consumer_reads_coding_representations_statements_and_frequencies() ->
         Some("21.1")
     );
     let subject = VariantRef::allele_hgvs(notation.parse()?);
-    let attribution = Attribution {
-        approved: None,
-        published: None,
-        source: Text::new("synthetic")?,
-        record: None,
-        version: None,
-        release: None,
-        submitter: None,
-        url: None,
-        evaluated: None,
-    };
+    let attribution = Attribution::new(Text::new("synthetic")?);
     let statement = Statement::new(
         subject.clone().into(),
         "pathogenicity".parse()?,
-        Term {
-            label: Text::new("source label")?,
-            codings: Box::default(),
-        },
+        Term::new(Text::new("source label")?),
         attribution.clone(),
     );
     assert_eq!(
@@ -461,10 +449,10 @@ fn profile_refuses_nested_native_haplotypes() -> Check {
         "VCV000441268".parse()?,
         Text::new("5")?,
         Text::new("1")?,
-        vec![biodata::ClinvarHaplotypeMember {
-            id: "clinvar:17864".parse()?,
-            allele_id: "32903".parse()?,
-        }]
+        vec![biodata::ClinvarHaplotypeMember::new(
+            "clinvar:17864".parse()?,
+            "32903".parse()?,
+        )]
         .into(),
     )?)?;
     assert_eq!(

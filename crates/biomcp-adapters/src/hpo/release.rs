@@ -212,21 +212,19 @@ fn annotate(
                 .iter()
                 .cloned()
                 .zip(evidence)
-                .map(|(requested, annotated)| HpoTermMatch {
-                    requested,
-                    annotated: {
+                .map(|(requested, annotated)| {
+                    HpoTermMatch::new(requested, {
                         let mut values: Vec<_> = annotated.into_iter().collect();
                         values.sort_unstable_by(|a, b| a.as_str().cmp(b.as_str()));
                         values.into()
-                    },
+                    })
                 })
                 .collect();
-            Some(HpoDiseaseMatch {
-                id,
-                label,
-                matches,
-                gene_links: Box::default(),
-                gene_links_missing: true,
+            Some({
+                let mut record = HpoDiseaseMatch::new(id, label, matches);
+
+                record.gene_links_missing = true;
+                record
             })
         })
         .collect();
@@ -253,12 +251,12 @@ fn link_genes(body: &str, items: &mut [HpoDiseaseMatch]) -> Result<(), BadReply>
         };
         let disease: Curie = disease.parse().map_err(|_| BadReply)?;
         if let Some(rows) = links.get_mut(&disease) {
-            let link = HpoGeneLink {
-                id: id.parse().map_err(|_| BadReply)?,
-                symbol: Text::new(symbol).map_err(|_| BadReply)?,
-                association_type: Text::new(association_type).map_err(|_| BadReply)?,
-                source: Text::new(source).map_err(|_| BadReply)?,
-            };
+            let link = HpoGeneLink::new(
+                id.parse().map_err(|_| BadReply)?,
+                Text::new(symbol).map_err(|_| BadReply)?,
+                Text::new(association_type).map_err(|_| BadReply)?,
+                Text::new(source).map_err(|_| BadReply)?,
+            );
             if !rows.contains(&link) {
                 rows.push(link);
             }

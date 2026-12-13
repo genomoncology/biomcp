@@ -89,7 +89,9 @@ pub(in crate::drug::resolve) fn ema(
             .filter_map(|(header, authorised)| {
                 header.matched_name.map(|matched| {
                     let rank = u8::from(matched == DrugNameMatch::Generic);
-                    let date = authorised.map_or_else(|| "9999".into(), |date| date.to_string());
+                    let date = authorised
+                        .and_then(|date| date.date())
+                        .map_or_else(|| "9999".into(), |date| date.to_string());
                     (plain(rank, 0, date), header)
                 })
             })

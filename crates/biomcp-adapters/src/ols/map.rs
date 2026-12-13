@@ -17,16 +17,11 @@ pub(super) fn attribution(
     iri: Option<Text>,
     ontology: DiseaseOntology,
 ) -> Result<Attribution, BadReply> {
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: crate::mapped::text(ontology.as_str())?,
-        record: id.and_then(record_text),
-        url: iri,
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
+    Ok({
+        let mut record = Attribution::new(crate::mapped::text(ontology.as_str())?);
+        record.record = id.and_then(record_text);
+        record.url = iri;
+        record
     })
 }
 
@@ -102,17 +97,21 @@ fn disease(
             })
         });
     let definition = definition(term.description.as_ref(), problems);
-    Disease {
-        disorder_type: None,
-        concept: DiseaseConcept {
-            id: Some(term.obo_id),
-            label,
-        },
-        definition,
-        obsolete: problems.field("is_obsolete", term.is_obsolete),
-        consider,
-        replaced_by,
-        attribution,
+    {
+        let mut record = Disease::new(
+            {
+                let mut record = DiseaseConcept::default();
+                record.id = Some(term.obo_id);
+                record.label = label;
+                record
+            },
+            attribution,
+        );
+        record.definition = definition;
+        record.obsolete = problems.field("is_obsolete", term.is_obsolete);
+        record.consider = consider;
+        record.replaced_by = replaced_by;
+        record
     }
 }
 /// Map one saved term reply's term, which names its own ontology.
@@ -275,14 +274,13 @@ fn synonyms(term: &raw::Term, attribution: &Attribution) -> Mapped<Vec<DiseaseSy
             },
         );
         if let Some(name) = name {
-            value.push(DiseaseSynonym {
-                value: name.clone().into(),
-                scope: native_scopes
+            value.push({
+                let mut record = DiseaseSynonym::new(name.clone().into(), attribution.clone());
+                record.scope = native_scopes
                     .iter()
                     .find(|(n, _)| *n == name)
-                    .and_then(|(_, s)| s.clone()),
-                language: None,
-                attribution: attribution.clone(),
+                    .and_then(|(_, s)| s.clone());
+                record
             });
         }
     }

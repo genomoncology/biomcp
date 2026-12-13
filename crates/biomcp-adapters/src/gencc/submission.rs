@@ -109,30 +109,28 @@ impl Submission {
         let version = cx.required_field("version_number", self.version_number);
         let mut refusals = crate::Refusal::None;
         let value = match (id, version, gene) {
-            (Some(id), Some(version), Some(gene)) if matches => Some((
-                gene,
-                GenccSubmission {
-                    id,
-                    version,
-                    disease_id: cx.field("disease_curie", self.disease_curie),
-                    disease: cx.source_field("disease_title", self.disease_title),
-                    classification_id: cx.field("classification_curie", self.classification_curie),
-                    classification: cx
-                        .source_field("classification_title", self.classification_title),
-                    mode_of_inheritance_id: cx.field("moi_curie", self.moi_curie),
-                    mode_of_inheritance: cx.source_field("moi_title", self.moi_title),
-                    submitter_id: cx.field("submitter_curie", self.submitter_curie),
-                    submitter: cx.source_field("submitter_title", self.submitter_title),
-                    evaluated_date: cx.text(
-                        "submitted_as_date",
-                        self.submitted_as_date.as_deref().filter(|v| !v.is_empty()),
-                    ),
-                    submitted_date: cx.text(
-                        "submitted_run_date",
-                        self.submitted_run_date.as_deref().filter(|v| !v.is_empty()),
-                    ),
-                },
-            )),
+            (Some(id), Some(version), Some(gene)) if matches => Some((gene, {
+                let mut record = GenccSubmission::new(id, version);
+                record.disease_id = cx.field("disease_curie", self.disease_curie);
+                record.disease = cx.source_field("disease_title", self.disease_title);
+                record.classification_id =
+                    cx.field("classification_curie", self.classification_curie);
+                record.classification =
+                    cx.source_field("classification_title", self.classification_title);
+                record.mode_of_inheritance_id = cx.field("moi_curie", self.moi_curie);
+                record.mode_of_inheritance = cx.source_field("moi_title", self.moi_title);
+                record.submitter_id = cx.field("submitter_curie", self.submitter_curie);
+                record.submitter = cx.source_field("submitter_title", self.submitter_title);
+                record.evaluated_date = cx.text(
+                    "submitted_as_date",
+                    self.submitted_as_date.as_deref().filter(|v| !v.is_empty()),
+                );
+                record.submitted_date = cx.text(
+                    "submitted_run_date",
+                    self.submitted_run_date.as_deref().filter(|v| !v.is_empty()),
+                );
+                record
+            })),
             _ => {
                 refusals = crate::Refusal::Refused;
                 None

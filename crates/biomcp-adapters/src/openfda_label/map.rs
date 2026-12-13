@@ -41,24 +41,26 @@ impl RawRecord {
             matched_name: None,
             matched_sentence: None,
             currency_notice: None,
-            identity: biodata::DrugIdentity {
-                id: self.set_id.clone(),
-                namespace: DrugSource::OpenfdaLabel.source().text(),
-                version: self.version.clone(),
-                effective_date: self.effective_time,
-                application_numbers: self
+            identity: {
+                let mut record = biodata::DrugIdentity::new(
+                    self.set_id.clone(),
+                    DrugSource::OpenfdaLabel.source().text(),
+                    DrugIdentityLevel::SplSet,
+                );
+                record.version = self.version.clone();
+                record.effective_date = self.effective_time.clone();
+                record.application_numbers = self
                     .openfda
                     .application_number
                     .iter()
                     .flatten()
                     .cloned()
                     .map(Into::into)
-                    .collect(),
-                route: Box::default(),
-                name,
-                identity_level: DrugIdentityLevel::SplSet,
-                r#type: None,
-                url: Some(self.url()?),
+                    .collect();
+
+                record.name = name;
+                record.url = Some(self.url()?);
+                record
             },
         })
     }
@@ -67,26 +69,22 @@ impl RawRecord {
     pub(super) fn reference(&self) -> Result<DrugLabelReference, RequestError> {
         self.check().map_err(unreadable)?;
         let url = self.url().map_err(unreadable)?;
-        Ok(DrugLabelReference {
-            id: self.set_id.clone(),
-            version: self.version.clone(),
-            revised: self.effective_time,
-            url: Some(url.clone()),
-            attribution: Attribution {
-                approved: None,
-                published: None,
-                source: "openfda-label".parse().map_err(|_| {
+        Ok({
+            let mut record = DrugLabelReference::new(self.set_id.clone(), {
+                let mut record = Attribution::new("openfda-label".parse().map_err(|_| {
                     biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200))
-                })?,
-                record: Some(self.id.to_string().parse().map_err(|_| {
+                })?);
+                record.record = Some(self.id.to_string().parse().map_err(|_| {
                     biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200))
-                })?),
-                version: self.version.clone(),
-                release: None,
-                submitter: None,
-                evaluated: None,
-                url: Some(url),
-            },
+                })?);
+                record.version = self.version.clone();
+                record.url = Some(url.clone());
+                record
+            });
+            record.version = self.version.clone();
+            record.revised = self.effective_time.clone();
+            record.url = Some(url.clone());
+            record
         })
     }
     /// An identity-only card does not copy any clinical text or authorization facts.
@@ -125,13 +123,15 @@ impl RawRecord {
             },
             next: Box::default(),
             content_revision: None,
-            details: biodata::DrugRecordDetails {
-                alternate_names,
-                official_names: Box::default(),
-                brand_names,
-                code_names: Box::default(),
-                version: self.version.clone(),
-                updated: self.effective_time,
+            details: {
+                let mut record = biodata::DrugRecordDetails::default();
+                record.alternate_names = alternate_names;
+
+                record.brand_names = brand_names;
+
+                record.version = self.version.clone();
+                record.updated = self.effective_time.clone();
+                record
             },
         })
     }

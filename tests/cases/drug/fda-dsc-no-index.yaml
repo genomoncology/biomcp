@@ -22,7 +22,7 @@
         "--exact-term"
       ],
       "expect": {
-        "/schema": "biomcp.drug-safety-communications/1",
+        "/schema": "biomcp.drug-safety-communications/2",
         "/status": "partial",
         "/result/total": 2,
         "/result/seed_date": "2026-11-20",

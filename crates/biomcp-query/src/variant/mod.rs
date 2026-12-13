@@ -305,7 +305,7 @@ fn join_id(row: &VariantHeader) -> Option<String> {
 }
 fn join_for_build(row: &VariantHeader, build: biodata::Build) -> Option<String> {
     row.identity.representations.iter().find_map(|r| {
-        if r.build != Some(build) {
+        if r.build() != Some(build) {
             return None;
         }
         let allele = r.allele.as_ref()?;

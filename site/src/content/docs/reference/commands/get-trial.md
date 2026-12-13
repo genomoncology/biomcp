@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get trial
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-13
 ---
 
 Get clinical trial details. Sources: ctgov, nci.
@@ -74,7 +74,7 @@ biomcp get trial NCT04303780 documents
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.nci-trial-cards/14`](/reference/schemas/biomcp-nci-trial-cards-14/), [`biomcp.trial-cards/15`](/reference/schemas/biomcp-trial-cards-15/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.nci-trial-cards/15`](/reference/schemas/biomcp-nci-trial-cards-15/), [`biomcp.trial-cards/16`](/reference/schemas/biomcp-trial-cards-16/), whose page lists its fields.
 
 ## Next
 

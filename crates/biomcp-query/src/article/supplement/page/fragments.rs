@@ -24,9 +24,10 @@ pub(super) fn push(
     matching: Option<bool>,
 ) -> Result<(), Reason> {
     let simple = SheetRow {
-        row: SupplementSheetRow {
-            sheet: sheet.cloned(),
-            ..row.clone()
+        row: {
+            let mut record = row.clone();
+            record.sheet = sheet.cloned();
+            record
         },
         first_row: first_row.clone(),
         fragment: None,
@@ -63,10 +64,11 @@ pub(super) fn push(
 }
 /// A row's place without its cells, for a fragment that carries one cell's text.
 fn bare(sheet: Option<Text>, row: u32) -> SupplementSheetRow {
-    SupplementSheetRow {
-        sheet,
-        row,
-        cells: Box::default(),
+    {
+        let mut record = SupplementSheetRow::new(row);
+        record.sheet = sheet;
+
+        record
     }
 }
 fn chunks(value: &str, needles: &[String]) -> Vec<String> {

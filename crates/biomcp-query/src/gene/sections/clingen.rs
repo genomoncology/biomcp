@@ -56,11 +56,7 @@ pub(super) fn run(
                 validity_status,
                 dosage_status,
                 validity,
-                dosage: dosage.unwrap_or(biodata::ClinGenDosage {
-                    haploinsufficiency: None,
-                    triplosensitivity: None,
-                    dosage_date: None,
-                }),
+                dosage: dosage.unwrap_or_default(),
                 dosage_evidence_status,
                 haploinsufficiency_evidence: evidence.haploinsufficiency,
                 triplosensitivity_evidence: evidence.triplosensitivity,

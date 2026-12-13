@@ -40,7 +40,7 @@
       ],
       "max_bytes": 3700,
       "expect": {
-        "/schema": "biomcp.drug-markets/2",
+        "/schema": "biomcp.drug-markets/3",
         "/status": "complete",
         "/query/input": "dolutegravir",
         "/result/markets/*/source": [
@@ -148,7 +148,7 @@
       ],
       "max_bytes": 3200,
       "expect": {
-        "/schema": "biomcp.drug-markets/2",
+        "/schema": "biomcp.drug-markets/3",
         "/status": "complete",
         "/result/markets/*/source": [
           "drugsfda",
@@ -217,7 +217,7 @@
       ],
       "max_bytes": 3700,
       "expect": {
-        "/schema": "biomcp.drug-markets/2",
+        "/schema": "biomcp.drug-markets/3",
         "/status": "complete",
         "/result/markets/*/source": [
           "drugsfda",
@@ -285,7 +285,7 @@
         "drugsfda"
       ],
       "expect": {
-        "/schema": "biomcp.drug-markets/2",
+        "/schema": "biomcp.drug-markets/3",
         "/status": "complete",
         "/query/source": "drugsfda",
         "/result/markets/*/source": [
@@ -331,7 +331,7 @@
         "ema"
       ],
       "expect": {
-        "/schema": "biomcp.drug-markets/2",
+        "/schema": "biomcp.drug-markets/3",
         "/status": "complete",
         "/query/source": "ema",
         "/result/markets/*/source": [
@@ -368,7 +368,7 @@
         "who-pq"
       ],
       "expect": {
-        "/schema": "biomcp.drug-markets/2",
+        "/schema": "biomcp.drug-markets/3",
         "/status": "complete",
         "/query/source": "who-pq",
         "/result/markets/*/source": [

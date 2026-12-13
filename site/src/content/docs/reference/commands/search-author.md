@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search author
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Search research paper authors. Sources: pubmed, semantic-scholar.
@@ -47,7 +47,7 @@ biomcp search author 'Louis Williams' --source semanticscholar
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.author-page/6`](/reference/schemas/biomcp-author-page-6/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.author-page/7`](/reference/schemas/biomcp-author-page-7/), whose page lists its fields.
 
 ## Next
 

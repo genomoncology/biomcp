@@ -1,5 +1,5 @@
 use biodata::License;
-use biodata::{NctId, PartialDate, Pmid, Text, TrialDocument, TrialReference, TrialUploadTime};
+use biodata::{NctId, Pmid, Text, TrialDocument, TrialReference, TrialUploadTime};
 
 use crate::{mapped::Problems, raw::Field};
 use serde::Deserialize;
@@ -17,11 +17,13 @@ pub(super) struct Reference {
 impl Reference {
     pub(super) fn mapped(self, problems: &mut Problems) -> TrialReference {
         let (kind, unlisted_kind) = super::listed("references.kind", self.kind, problems);
-        TrialReference {
-            pmid: problems.field("references.pmid", self.pmid),
-            kind,
-            unlisted_kind,
-            citation: problems.required_native_text("references.citation", self.citation),
+        {
+            let mut record = TrialReference::default();
+            record.pmid = problems.field("references.pmid", self.pmid);
+            record.kind = kind;
+            record.unlisted_kind = unlisted_kind;
+            record.citation = problems.required_native_text("references.citation", self.citation);
+            record
         }
     }
 }
@@ -41,7 +43,7 @@ struct Document {
     filename: Option<Field<Box<str>>>,
     type_abbrev: Option<Field<Box<str>>>,
     label: Option<Field<Box<str>>>,
-    date: Option<Field<PartialDate>>,
+    date: Option<Field<crate::source_date::InputDate>>,
     upload_date: Option<Field<TrialUploadTime>>,
     size: Option<Field<u64>>,
     has_protocol: Option<Field<bool>>,
@@ -115,18 +117,18 @@ impl Document {
             *refusals = crate::Refusal::Refused;
             return None;
         };
-        Some(TrialDocument {
-            filename: name,
-            url,
-            kind: problems.required_checked_native_text("largeDocs.typeAbbrev", self.type_abbrev),
-            label: problems.native_text("largeDocs.label", self.label),
-            date: problems.field("largeDocs.date", self.date),
-            uploaded: problems.field("largeDocs.uploadDate", self.upload_date),
-            size: problems.field("largeDocs.size", self.size),
-            has_protocol: problems.field("largeDocs.hasProtocol", self.has_protocol),
-            has_sap: problems.field("largeDocs.hasSap", self.has_sap),
-            has_icf: problems.field("largeDocs.hasIcf", self.has_icf),
-            license: License::Other,
+        Some({
+            let mut record = TrialDocument::new(name, url, License::Other);
+            record.kind =
+                problems.required_checked_native_text("largeDocs.typeAbbrev", self.type_abbrev);
+            record.label = problems.native_text("largeDocs.label", self.label);
+            record.date = problems.field("largeDocs.date", self.date).map(Into::into);
+            record.uploaded = problems.field("largeDocs.uploadDate", self.upload_date);
+            record.size = problems.field("largeDocs.size", self.size);
+            record.has_protocol = problems.field("largeDocs.hasProtocol", self.has_protocol);
+            record.has_sap = problems.field("largeDocs.hasSap", self.has_sap);
+            record.has_icf = problems.field("largeDocs.hasIcf", self.has_icf);
+            record
         })
     }
 }

@@ -18,7 +18,7 @@ pub(super) fn count(identity: &Variant, rows: &[Mutation]) -> (u64, usize) {
     (samples.len() as u64, uncomparable)
 }
 pub(super) fn supported(r: &Representation) -> bool {
-    r.build
+    r.build()
         .zip(r.allele.as_ref())
         .is_some_and(|(build, allele)| {
             !allele.reference().is_empty()
@@ -75,7 +75,7 @@ fn matches(identity: &Variant, row: &Mutation) -> Option<bool> {
     if !identity
         .representations
         .iter()
-        .any(|r| r.build == Some(build) && supported(r))
+        .any(|r| r.build() == Some(build) && supported(r))
     {
         return None;
     }
@@ -83,7 +83,7 @@ fn matches(identity: &Variant, row: &Mutation) -> Option<bool> {
         let Some(allele) = r.allele.as_ref() else {
             return false;
         };
-        r.build == Some(build)
+        r.build() == Some(build)
             && Chromosome::from_accession(allele.location().sequence, build).ok()
                 == Some(chromosome)
             && u64::from(allele.location().span.start()) + 1 == start

@@ -40,10 +40,7 @@ pub(super) fn select(
                 offset: 0,
                 total: Some(1),
                 truncated: None,
-                release: biodata::SourceRelease {
-                    version: None,
-                    updated: None,
-                },
+                release: biodata::SourceRelease::default(),
                 content_revision: None,
                 retrieved: received_date(fetched),
             },
@@ -114,10 +111,7 @@ fn history(
         offset,
         total: Some(total),
         truncated: None,
-        release: biodata::SourceRelease {
-            version: None,
-            updated: None,
-        },
+        release: biodata::SourceRelease::default(),
         content_revision: None,
         retrieved: received_date(fetched),
     })

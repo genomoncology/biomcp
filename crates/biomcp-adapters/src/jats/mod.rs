@@ -30,14 +30,15 @@ pub(crate) fn figures(
         if caption.text()?.trim().is_empty() {
             continue;
         }
-        figures.push(biodata::FigureCaption {
-            label: problems.optional(
+        figures.push({
+            let mut record = biodata::FigureCaption::new(markdown(caption.0)?);
+            record.label = problems.optional(
                 "figures.label",
                 Some(crate::native_text::admit(
                     &fig.value(&["label"])?.unwrap_or_else(|| "Figure".into()),
                 )),
-            ),
-            caption: markdown(caption.0)?,
+            );
+            record
         });
     }
     Ok(figures)
@@ -58,9 +59,9 @@ mod references;
 mod render;
 const MAX_MARKDOWN_BYTES: usize = 8 * 1024 * 1024;
 mod table;
-pub use body::BodyRow;
 use crate::xml_element::Element;
 use biodata::{ArticleFrontMatter, Pmcid, Text};
+pub use body::BodyRow;
 
 use biomcp_decode::BadReply;
 use biomcp_fetch::{Reply, xml::XmlReply};
@@ -165,10 +166,7 @@ fn header(
     problems: &mut crate::mapped::Problems,
 ) -> Result<ArticleFrontMatter, BadReply> {
     let Some(metadata) = metadata else {
-        return Ok(ArticleFrontMatter {
-            title: None,
-            identifiers: Box::default(),
-        });
+        return Ok(ArticleFrontMatter::default());
     };
     let title = metadata
         .value(&["title-group", "article-title"])?
@@ -184,9 +182,11 @@ fn header(
             }
         }
     }
-    Ok(ArticleFrontMatter {
-        title,
-        identifiers: ids.into(),
+    Ok({
+        let mut record = ArticleFrontMatter::default();
+        record.title = title;
+        record.identifiers = ids.into();
+        record
     })
 }
 }

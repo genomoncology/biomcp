@@ -17,10 +17,11 @@ impl RawDate {
         let path = format!("{field}.date");
         let date = problems.field(&path, self.date);
         let (kind, unlisted_kind) = super::listed(&format!("{field}.type"), self.kind, problems);
-        Some(TrialDate {
-            date: problems.required(&path, date)?,
-            kind,
-            unlisted_kind,
+        Some({
+            let mut record = TrialDate::new(problems.required(&path, date)?.into());
+            record.kind = kind;
+            record.unlisted_kind = unlisted_kind;
+            record
         })
     }
 }

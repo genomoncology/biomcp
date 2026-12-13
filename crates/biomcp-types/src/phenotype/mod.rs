@@ -25,7 +25,7 @@ pub struct PhenotypeTermCard {
     pub components: Box<[ComponentLabel]>,
 }
 impl ResponseBody for PhenotypeTermCard {
-    const SCHEMA: &'static str = "biomcp.phenotype-card/6";
+    const SCHEMA: &'static str = "biomcp.phenotype-card/7";
     type Query = PhenotypeGet;
 }
 
@@ -34,7 +34,7 @@ page!(
     PhenotypePage,
     PhenotypeHeader,
     PhenotypeSearch,
-    "biomcp.phenotype-search/6",
+    "biomcp.phenotype-search/7",
     "Native HP search header page, without local ranking."
 );
 page!(
@@ -42,7 +42,7 @@ page!(
     PhenotypeSynonyms,
     PhenotypeSynonym,
     PhenotypeGet,
-    "biomcp.phenotype-synonyms/5",
+    "biomcp.phenotype-synonyms/6",
     "Source synonym rows preserving publisher classes."
 );
 page!(
@@ -50,7 +50,7 @@ page!(
     PhenotypeXrefs,
     PhenotypeXref,
     PhenotypeGet,
-    "biomcp.phenotype-xrefs/5",
+    "biomcp.phenotype-xrefs/6",
     "Source reference rows without equivalence promotion."
 );
 page!(
@@ -58,7 +58,7 @@ page!(
     PhenotypeHierarchy,
     PhenotypeHierarchyLink,
     PhenotypeGet,
-    "biomcp.phenotype-hierarchy/6",
+    "biomcp.phenotype-hierarchy/7",
     "Direct source hierarchy links without graph traversal."
 );
 page!(
@@ -129,11 +129,11 @@ macro_rules! associations {
 }
 associations!(
     PhenotypeDiseases,
-    "biomcp.phenotype-diseases/8",
+    "biomcp.phenotype-diseases/9",
     "Direct source disease association rows without clinical inference."
 );
 associations!(
     PhenotypeGenes,
-    "biomcp.phenotype-genes/8",
+    "biomcp.phenotype-genes/9",
     "Direct source human gene association rows with native taxon."
 );

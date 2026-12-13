@@ -80,9 +80,6 @@ fn read_samples(leg: &Leg<'_>, study_path: &str) -> Result<Box<[GwasStudySample]
         .embedded
         .into_iter()
         .flat_map(|rows| rows.unpublished_ancestries)
-        .map(|row| GwasStudySample {
-            ancestry: row.ancestry_category.into(),
-            count: row.sample_size,
-        })
+        .map(|row| GwasStudySample::new(row.ancestry_category.into(), row.sample_size))
         .collect())
 }

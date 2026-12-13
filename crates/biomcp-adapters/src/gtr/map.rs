@@ -97,12 +97,14 @@ pub(super) fn relation(
     refusals: &mut crate::Refusal,
 ) -> Option<GtrTestRelation> {
     cx.record = crate::mapped::record(&r.id);
-    let (test_type, unlisted_test_type) = super::raw::test_type(cx.optional(
-        "test_type",
-        r.test_type
-            .as_ref()
-            .map(|value| value.as_ref().map(|v| &**v).ok_or(())),
-    ));
+    let (test_type, unlisted_test_type) = super::raw::test_type(
+        cx.optional(
+            "test_type",
+            r.test_type
+                .as_ref()
+                .map(|value| value.as_ref().map(|v| &**v).ok_or(())),
+        ),
+    );
     let medgen = cx.optional(
         "GTR_identifier",
         (!r.medgen.is_empty()).then(|| format!("MedGen:{}", r.medgen).parse()),
@@ -119,19 +121,24 @@ pub(super) fn relation(
             cx.required::<()>("gene_symbol", None);
             return None;
         }
-        Some(GtrTestRelation::Gene(GtrGeneRelation {
-            test_id: r.id.clone(),
-            test_type,
-            unlisted_test_type,
-            gene: GtrGeneReference {
-                label,
-                ncbi_gene_id: gene_id,
-            },
-            native_gene_or_snomed_ct_id: (!r.object_id.is_empty() && gene_id.is_none())
-                .then(|| r.object_id.clone()),
-            native_medgen: medgen,
-            mim_number: r.mim.clone(),
-            object_name: r.object_name.clone(),
+        Some(GtrTestRelation::Gene({
+            let mut record = GtrGeneRelation::new(
+                r.id.clone(),
+                {
+                    let mut record = GtrGeneReference::default();
+                    record.label = label;
+                    record.ncbi_gene_id = gene_id;
+                    record
+                },
+                r.mim.clone(),
+                r.object_name.clone(),
+            );
+            record.test_type = test_type;
+            record.unlisted_test_type = unlisted_test_type;
+            record.native_gene_or_snomed_ct_id =
+                (!r.object_id.is_empty() && gene_id.is_none()).then(|| r.object_id.clone());
+            record.native_medgen = medgen;
+            record
         }))
     } else {
         let Some(id) = cx.required("GTR_identifier", medgen) else {
@@ -142,13 +149,20 @@ pub(super) fn relation(
             "object_name",
             (!r.object_name.is_empty()).then_some(&r.object_name),
         );
-        Some(GtrTestRelation::Condition(GtrConditionRelation {
-            test_id: r.id.clone(),
-            test_type,
-            unlisted_test_type,
-            condition: GtrConditionReference { id, label },
-            mim_number: r.mim.clone(),
-            snomed_ct_id: r.object_id.clone(),
+        Some(GtrTestRelation::Condition({
+            let mut record = GtrConditionRelation::new(
+                r.id.clone(),
+                {
+                    let mut record = GtrConditionReference::new(id);
+                    record.label = label;
+                    record
+                },
+                r.mim.clone(),
+                r.object_id.clone(),
+            );
+            record.test_type = test_type;
+            record.unlisted_test_type = unlisted_test_type;
+            record
         }))
     }
 }
@@ -163,11 +177,13 @@ pub(super) fn methods(v: &VersionRow) -> Vec<GtrMethod> {
         cell.split('|')
             .enumerate()
             .filter(|(_, value)| !value.is_empty())
-            .map(move |(index, value)| GtrMethod {
-                test_id: v.test_accession_ver.clone(),
-                list,
-                index: index as u32,
-                value: value.into(),
+            .map(move |(index, value)| {
+                GtrMethod::new(
+                    v.test_accession_ver.clone(),
+                    list,
+                    index as u32,
+                    value.into(),
+                )
             })
     })
     .collect()

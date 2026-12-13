@@ -325,9 +325,10 @@ fn select(
                 .join(part.separator),
         )
         .ok()
-        .map(|markdown| biodata::ArticleBodyExcerpt {
-            markdown,
-            heading_path: part.context.heading_path.clone(),
+        .map(|markdown| {
+            let mut record = biodata::ArticleBodyExcerpt::new(markdown);
+            record.heading_path = part.context.heading_path.clone();
+            record
         });
         if part.continuation {
             super::sections::fulltext::next_input(
@@ -390,9 +391,11 @@ fn find(
         .map(|(part, path, row)| {
             Some(TextHit {
                 part: *part,
-                excerpt: biodata::ArticleBodyExcerpt {
-                    markdown: biodata::Markdown::new(row).ok()?,
-                    heading_path: path.clone(),
+                excerpt: {
+                    let mut record =
+                        biodata::ArticleBodyExcerpt::new(biodata::Markdown::new(row).ok()?);
+                    record.heading_path = path.clone();
+                    record
                 },
             })
         })

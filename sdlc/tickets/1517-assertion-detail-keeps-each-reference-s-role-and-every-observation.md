@@ -1,6 +1,7 @@
 # 1517 — Assertion detail keeps each reference's role and every observation
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 55ed7a047faca8aec1be5bb623cd5b1b64ea2472
 
 ## Outcome
 

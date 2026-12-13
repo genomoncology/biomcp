@@ -38,18 +38,16 @@ pub(super) fn identities(row: &NativeRow) -> [(&str, Option<&str>); 2] {
     [(row.id_a(), row.name_a()), (row.id_b(), row.name_b())]
 }
 pub(super) fn identity(id: &str, name: Option<&str>) -> Result<DrugIdentity, biodata::Error> {
-    Ok(DrugIdentity {
-        id: id.parse()?,
-        namespace: Text::new("ddinter")?,
-        name: name.map(crate::native_text::admit).transpose()?,
+    Ok({
+        let mut record = DrugIdentity::new(
+            id.parse()?,
+            Text::new("ddinter")?,
+            DrugIdentityLevel::Unknown,
+        );
         // The CSV describes drug pairs, without identifying ingredient/product level.
-        identity_level: DrugIdentityLevel::Unknown,
-        r#type: None,
-        url: None,
-        version: None,
-        effective_date: None,
-        application_numbers: Box::default(),
-        route: Box::default(),
+        record.name = name.map(crate::native_text::admit).transpose()?;
+
+        record
     })
 }
 #[cfg(feature = "fetch")]

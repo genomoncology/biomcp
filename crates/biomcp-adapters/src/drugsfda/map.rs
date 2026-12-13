@@ -61,19 +61,25 @@ impl RawApplication {
         DrugFdaCandidate {
             id: identity.id.clone(),
             identity,
-            application: biodata::DrugFdaApplication {
-                name,
-                products: self.products.iter().map(Product::mapped).collect(),
-                latest_submission: self.newest_first().into_iter().next().and_then(|s| {
-                    Some(DrugFdaLatestSubmission {
-                        date: s.submission_status_date?,
-                        submission_type: s.submission_type.clone(),
-                        submission_number: s.submission_number.clone(),
-                        status: s.submission_status.clone(),
-                        submission_class_code: s.submission_class_code.clone(),
-                    })
-                }),
-                original_approval: self.original_approval(),
+            application: {
+                let mut converted = biodata::DrugFdaApplication::default();
+                converted.name = name;
+                converted.products = self.products.iter().map(Product::mapped).collect();
+                converted.latest_submission =
+                    self.newest_first().into_iter().next().and_then(|s| {
+                        Some({
+                            let mut record = DrugFdaLatestSubmission::new(
+                                s.submission_status_date.as_ref()?.date()?.into(),
+                                s.submission_number.clone(),
+                            );
+                            record.submission_type = s.submission_type.clone();
+                            record.status = s.submission_status.clone();
+                            record.submission_class_code = s.submission_class_code.clone();
+                            record
+                        })
+                    });
+                converted.original_approval = self.original_approval();
+                converted
             },
         }
     }
@@ -89,23 +95,22 @@ impl RawApplication {
                         .as_ref()
                         .is_some_and(|t| t.as_str() == "AP")
             })
-            .filter_map(|s| s.submission_status_date.map(|date| (date, s)))
+            .filter_map(|s| Some((s.submission_status_date.as_ref()?.date()?, s)))
             .min_by(|(a, x), (b, y)| {
                 a.to_string().cmp(&b.to_string()).then_with(|| {
                     submission_number_key(x.submission_number.as_str())
                         .cmp(&submission_number_key(y.submission_number.as_str()))
                 })
             })
-            .map(|(date, s)| DrugFdaOriginalApproval {
-                date,
-                submission_number: s.submission_number.clone(),
-            })
+            .map(|(date, s)| DrugFdaOriginalApproval::new(date.into(), s.submission_number.clone()))
     }
     /// Submissions by newest status date, then descending submission number; undated rows last.
     fn newest_first(&self) -> Vec<&Submission> {
         let mut rows: Vec<_> = self.submissions.iter().collect();
         let date_key = |s: &Submission| {
             s.submission_status_date
+                .as_ref()
+                .and_then(biodata::PublisherDate::date)
                 .map(|d| (d.year(), d.month(), d.day()))
         };
         rows.sort_by(|a, b| {
@@ -180,7 +185,12 @@ impl Application {
                     .as_ref()
                     .is_some_and(|s| s.as_str() == "AP")
             })
-            .filter_map(|s| s.submission_status_date.map(|d| d.to_string()))
+            .filter_map(|s| {
+                s.submission_status_date
+                    .as_ref()?
+                    .date()
+                    .map(|d| d.to_string())
+            })
             .min();
         Some((
             rank,
@@ -234,7 +244,14 @@ impl Application {
             .0
             .newest_first()
             .into_iter()
-            .filter(|s| biomcp_types::in_decision_window(s.submission_status_date, (from, to)))
+            .filter(|s| {
+                biomcp_types::in_decision_window(
+                    s.submission_status_date
+                        .as_ref()
+                        .and_then(biodata::PublisherDate::date),
+                    (from, to),
+                )
+            })
             .collect();
         let total = rows.len() as u64;
         let page = rows

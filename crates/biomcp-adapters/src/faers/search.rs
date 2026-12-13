@@ -70,7 +70,10 @@ pub fn search(
             Err(cap) => return Ok(SearchResult::CandidateCap(cap)),
         }
     } else {
-        (fetch(leg, &selector, query.offset(), query.limit())?, Vec::new())
+        (
+            fetch(leg, &selector, query.offset(), query.limit())?,
+            Vec::new(),
+        )
     };
     let mut problems = crate::mapped::Problems {
         source: biomcp_types::Source::Faers,
@@ -89,7 +92,7 @@ pub fn search(
                 items,
                 total: meta.results.total,
                 unread,
-                updated: meta.last_updated,
+                updated: meta.last_updated(),
                 problems: problems.list,
                 metadata,
             }
@@ -141,12 +144,12 @@ pub(super) fn fetch<T: crate::openfda::Item>(
 fn header(v: raw::Header, problems: &mut crate::mapped::Problems) -> AdverseEventHeader {
     problems.record = crate::mapped::record(&v.safetyreportid);
     AdverseEventHeader {
-        summary: biodata::AdverseEventReportSummary {
-            id: v.safetyreportid,
-            version: problems.field("safetyreportversion", v.safetyreportversion),
-            serious: problems.field("serious", v.serious).map(Into::into),
-            event_type: None,
-            first_received: problems.field("receivedate", v.receivedate),
+        summary: {
+            let mut record = biodata::AdverseEventReportSummary::new(v.safetyreportid);
+            record.version = problems.field("safetyreportversion", v.safetyreportversion);
+            record.serious = problems.field("serious", v.serious).map(Into::into);
+            record.first_received = problems.field("receivedate", v.receivedate);
+            record
         },
         source: AdverseEventSource::Faers,
     }

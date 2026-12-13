@@ -1,5 +1,5 @@
 use crate::native_text::NativeText;
-use biodata::{CellLineXref, CellosaurusAccession, PartialDate, Text};
+use biodata::{CellLineXref, CellosaurusAccession, PublisherDate, Text};
 use biomcp_fetch::{BadReply, Reply};
 use serde::Deserialize;
 #[derive(Debug, Deserialize)]
@@ -30,8 +30,8 @@ pub(super) struct Record {
     pub disease_list: Option<crate::strict_input::Input<Box<[CellLineXref]>>>,
     pub age: Option<Text>,
     pub sex: Option<biodata::CellLineSex>,
-    pub created: Option<PartialDate>,
-    pub last_updated: Option<PartialDate>,
+    pub created: Option<PublisherDate>,
+    pub last_updated: Option<PublisherDate>,
     pub entry_version: Option<Text>,
     pub comment_list: Option<Box<[Comment]>>,
     pub xref_list: Option<Box<[Xref]>>,

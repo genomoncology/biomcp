@@ -1,11 +1,11 @@
-use super::{efetch_book, map::publication_type};
+use super::{date::pubdate, efetch_book, map::publication_type};
 use crate::mapped::{Problems, record};
 use crate::xml_element::{Element, body_nodes};
 use biodata::{
     AbstractPart, PublicationRelation as Correction,
     PublicationRelationDirection as CorrectionRelation, PublicationRelationKind as CorrectionKind,
 };
-use biodata::{PartialDate, Pmid, Text};
+use biodata::{Pmid, PublisherDate, Text};
 use biomcp_decode::BadReply;
 use biomcp_types::{Problem, Source};
 fetch! {
@@ -178,19 +178,17 @@ fn article(root: Element<'_>) -> Result<FetchedArticle, BadReply> {
         indexing,
         article: Article {
             text_withheld: crate::article_rights::pubmed::notice(&root, pmid)?,
-            record: biodata::Article {
-                identity,
-                book_title: None,
-                bookshelf_url: None,
-                title,
-                journal,
-                date,
-                electronic_date: electronic_date(row, date, &mut problems)?,
-                types: types.into(),
-                unlisted_types: Box::default(),
-                corrections: corrections(citation, &mut problems)?.into(),
-                authors: authors(row, &mut problems)?.into(),
-                abstract_parts: abstracts(row, &mut problems)?.into(),
+            record: {
+                let mut record =
+                    biodata::Article::new(identity, authors(row, &mut problems)?.into());
+                record.title = title;
+                record.journal = journal;
+                record.electronic_date = electronic_date(row, date.as_ref(), &mut problems)?;
+                record.date = date;
+                record.types = types.into();
+                record.corrections = corrections(citation, &mut problems)?.into();
+                record.abstract_parts = abstracts(row, &mut problems)?.into();
+                record
             },
         },
         problems: problems.list,
@@ -198,13 +196,18 @@ fn article(root: Element<'_>) -> Result<FetchedArticle, BadReply> {
 }
 fn electronic_date(
     row: Element<'_>,
-    print: Option<PartialDate>,
+    print: Option<&PublisherDate>,
     problems: &mut Problems,
-) -> Result<Option<PartialDate>, BadReply> {
+) -> Result<Option<PublisherDate>, BadReply> {
     for date in row.children("ArticleDate")? {
         if date.attr("DateType")?.as_deref() == Some("Electronic") {
-            return Ok(pubdate(Some(date), "electronic_date", problems)?
-                .filter(|electronic| Some(*electronic) != print));
+            return Ok(
+                pubdate(Some(date), "electronic_date", problems)?.filter(|electronic| {
+                    electronic
+                        .date()
+                        .is_none_or(|date| print.and_then(PublisherDate::date) != Some(date))
+                }),
+            );
         }
     }
     Ok(None)
@@ -236,9 +239,11 @@ fn abstracts(row: Element<'_>, problems: &mut Problems) -> Result<Vec<AbstractPa
         for part in body.children("AbstractText")? {
             let value = part.text()?;
             if problems.text("abstract_parts.text", Some(&value)).is_some() {
-                out.push(AbstractPart {
-                    label: problems.text("abstract_parts.label", part.attr("Label")?.as_deref()),
-                    text: crate::jats::markdown(part.0)?,
+                out.push({
+                    let mut record = AbstractPart::new(crate::jats::markdown(part.0)?);
+                    record.label =
+                        problems.text("abstract_parts.label", part.attr("Label")?.as_deref());
+                    record
                 });
             }
         }
@@ -268,33 +273,16 @@ fn corrections(
                 }
                 _ => (Kind::Unknown, Relation::Unknown),
             };
-            out.push(Correction {
-                kind: mapped,
-                relation,
-                raw_relation: problems.text("corrections.raw_relation", Some(&kind)),
-                pmid: problems.optional(
+            out.push({
+                let mut record = Correction::new(mapped, relation);
+                record.raw_relation = problems.text("corrections.raw_relation", Some(&kind));
+                record.pmid = problems.optional(
                     "corrections.pmid",
                     item.value(&["PMID"])?.map(|s| s.parse()),
-                ),
+                );
+                record
             });
         }
     }
     Ok(out)
-}
-pub(super) fn pubdate(
-    node: Option<Element<'_>>,
-    field: &str,
-    problems: &mut Problems,
-) -> Result<Option<PartialDate>, BadReply> {
-    let Some(node) = node else { return Ok(None) };
-    let Some(year) = node.value(&["Year"])? else {
-        return Ok(match node.value(&["MedlineDate"])? {
-            Some(value) => problems.optional(field, Some(super::date::period_date(&value))),
-            None => problems.required(field, None),
-        });
-    };
-    let month = node.value(&["Month"])?;
-    let day = node.value(&["Day"])?;
-    let value = crate::source_date::named_date(&year, month.as_deref(), day.as_deref());
-    Ok(problems.optional(field, Some(value)))
 }

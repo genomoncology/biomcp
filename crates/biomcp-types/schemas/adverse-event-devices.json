@@ -55,7 +55,7 @@
         "expiration_date": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_ReportDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -80,7 +80,7 @@
         "implanted": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_ReportDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -139,7 +139,7 @@
         "received": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_ReportDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -157,7 +157,7 @@
         "removed": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_ReportDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -765,6 +765,31 @@
         "filter.unsupported"
       ]
     },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
       "type": "string",
@@ -813,45 +838,6 @@
         "no-join-id",
         "out-of-scope",
         "not-stated"
-      ]
-    },
-    "Reply_ReportDate": {
-      "description": "An adverse-event date at its stated precision, or source text that could not be parsed.",
-      "oneOf": [
-        {
-          "description": "Checked calendar date.",
-          "properties": {
-            "kind": {
-              "const": "date",
-              "type": "string"
-            },
-            "value": {
-              "$ref": "#/$defs/Reply_PartialDate"
-            }
-          },
-          "required": [
-            "kind",
-            "value"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "Unchanged text, including a present empty value.",
-          "properties": {
-            "kind": {
-              "const": "source_text",
-              "type": "string"
-            },
-            "value": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "kind",
-            "value"
-          ],
-          "type": "object"
-        }
       ]
     },
     "Reply_ReportId": {
@@ -1471,7 +1457,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.adverse-event-devices/7",
+  "$id": "biomcp.adverse-event-devices/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1548,7 +1534,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.adverse-event-devices/7",
+      "const": "biomcp.adverse-event-devices/8",
       "type": "string"
     },
     "sources": {

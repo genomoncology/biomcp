@@ -1,7 +1,7 @@
 {
   "feature": "diagnostic-cdx",
   "live_check": "public",
-  "story": "A lab director asks for the newest companion diagnostics: one sorted call reads the whole FDA table newest first, a date window keeps both tables, every row names its indication the same way, and the rows whose dates FDA misprinted are named instead of guessed.",
+  "story": "A lab director asks for the newest companion diagnostics: one sorted call reads the whole FDA table newest first, a date window keeps both tables, every row names its indication the same way, and the rows whose dates FDA misprinted keep the source cells in the date field.",
   "verified": "Replays the FDA companion diagnostic page recorded for diagnostic/cdx-group-join on 2026-11-13. The page fetched live on 2026-11-14 (180,157 bytes) has byte-identical table substrings (projected SHA256 e87b01a8bc7e8d48c3db42f81fcf7763196cd6573e08d3691fc237f04fd5fec6). Newest device-cell dates: individual row 2 DEN260027 (10/20/2026), row 0 P250046 (09/15/2026), row 1 P240040/S005 (09/09/2026). Individual row 48 prints P120019/S019 (08/22/0218) and row 193 prints P190032/S014 (06/28/ 2024); neither is repaired. In July 2026 only individual row 30 P150025/S018 (07/01/2026) and group row 0 P250036 (7/30/2026) are dated.",
   "replay": "diagnostic/cdx-group-join",
   "steps": [
@@ -36,7 +36,9 @@
         "/result/items/0/row_date": "1997-12-30",
         "/result/items/1/index": 48,
         "/result/items/1/device": "P120019/S019\n(08/22/0218)",
-        "/result/items/2/index": 193
+        "/result/items/1/row_date": {"equals": {"kind": "source_text", "value": "P120019/S019\n(08/22/0218)"}},
+        "/result/items/2/index": 193,
+        "/result/items/2/row_date": {"equals": {"kind": "source_text", "value": "P190032/S014 \u00a0 \u00a0 \u00a0\u00a0\n(06/28/ 2024)"}}
       }
     },
     {

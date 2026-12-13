@@ -364,9 +364,9 @@ Bibliographic metadata for a publication.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `author_count` | integer (uint32) | Whole source author count. |
-| `date` | [Reply_PartialDate](#reply_partialdate) or null | Publication date at source precision. Optional. |
+| `date` | [Reply_PublisherDate](#reply_publisherdate) or null | Publication date at source precision. Optional. |
 | `doi` | [Reply_Doi](#reply_doi) or null | Digital Object Identifier assigned to the cited publication, when available. Optional. |
-| `electronic_date` | [Reply_PartialDate](#reply_partialdate) or null | Electronic publication date when different from the publication date. Optional. |
+| `electronic_date` | [Reply_PublisherDate](#reply_publisherdate) or null | Electronic publication date when different from the publication date. Optional. |
 | `europepmc_id` | [Reply_EuropePmcId](#reply_europepmcid) or null | Europe PMC source-local identity. Optional. |
 | `first_author` | [Reply_Text](#reply_text) or null | First author in source order. Optional. |
 | `first_author_id` | [Reply_SemanticScholarAuthorId](#reply_semanticscholarauthorid) or null | Semantic Scholar ID for the first author, when supplied. Optional. |
@@ -472,8 +472,7 @@ Publisher detail of one assertion that does not fit the compact shared statement
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `approved` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher approved the record, distinct from evaluation and publication. Optional. |
-| `citations` | list of [Reply_Pmid](#reply_pmid) | PubMed citations the publisher gives, including those for the assertion method. Optional. |
+| `approved` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher approved the record, distinct from evaluation and publication. Optional. |
 | `comments` | list of [Reply_Text](#reply_text) | Classification comments in publisher order, without extracting clinical claims. Optional. |
 | `condition_relationships` | list of [Reply_AssertionConditionRelationship](#reply_assertionconditionrelationship) | Relationships between traits that the publisher states, kept apart from the assertion's conditions. Optional. |
 | `conditions` | list of [Reply_AssertionCondition](#reply_assertioncondition) | Every condition the publisher names; a condition given only by identifier stays without a label. Optional. |
@@ -485,8 +484,9 @@ Publisher detail of one assertion that does not fit the compact shared statement
 | `impact_therapies` | [Reply_Text](#reply_text) or null | Therapy wording for a somatic impact, without splitting it or assigning it to a predicate. Optional. |
 | `met_criteria` | list of [Reply_Text](#reply_text) | Criteria the publisher marks as met, kept here when no shared statement can carry them. Optional. |
 | `methods` | list of [Reply_Text](#reply_text) | Assertion method labels the publisher states, not inferred from clinical testing. Optional. |
-| `origins` | list of [Reply_Text](#reply_text) | Allele origin labels, one per observation, without reducing several to one. Optional. |
-| `published` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher made the record public; never an inferred evaluation date. Optional. |
+| `observations` | list of [Reply_AssertionObservation](#reply_assertionobservation) | Every observation the publisher lists, in its order; identical observations repeat. Optional. |
+| `published` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher made the record public; never an inferred evaluation date. Optional. |
+| `references` | list of [Reply_SourceReference](#reply_sourcereference) | Every reference the publisher gives, with its role, identifier system and original ID. Optional. |
 | `summary` | [Reply_Text](#reply_text) or null | Publisher prose for the assertion, kept apart from structured criteria. Optional. |
 | `unmet_criteria` | list of [Reply_Text](#reply_text) | Criteria the publisher explicitly marks as not met. Optional. |
 | `versions` | list of [Reply_Text](#reply_text) | Document versions the publisher offers for this record. Optional. |
@@ -510,6 +510,17 @@ Scope of the publisher record an assertion row comes from. The row's place in th
 
 Values: `vcv`, `rcv`, `scv`, `erepo`.
 
+### Reply_AssertionObservation
+
+One observation a publisher lists for an assertion, such as one sample group.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `affected_status` | [Reply_Text](#reply_text) or null | Whether the observed individuals were affected, in the publisher's wording. Optional. |
+| `method` | [Reply_Text](#reply_text) or null | Collection method of the observation as the publisher wrote it, such as clinical testing. Optional. |
+| `origin` | [Reply_Text](#reply_text) or null | Allele origin of the observed sample as the publisher wrote it, such as germline. Optional. |
+| `species` | [Reply_Text](#reply_text) or null | Species of the observed sample as the publisher wrote it. Optional. |
+
 ### Reply_AssertionSource
 
 Native assertion provider.
@@ -522,9 +533,9 @@ Provenance for one source record.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `approved` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher approved the record, with its supplied calendar precision. Optional. |
-| `evaluated` | [Reply_PartialDate](#reply_partialdate) or null | Date the claim was evaluated by the source, with its supplied calendar precision. Optional. |
-| `published` | [Reply_PartialDate](#reply_partialdate) or null | Date the record was made public, with its supplied calendar precision. Optional. |
+| `approved` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher approved the record, with its supplied calendar precision. Optional. |
+| `evaluated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the claim was evaluated by the source, with its supplied calendar precision. Optional. |
+| `published` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the record was made public, with its supplied calendar precision. Optional. |
 | `record` | [Reply_Text](#reply_text) or null | Identifier of the record in which the publisher made the assertion. Optional. |
 | `release` | [Reply_Text](#reply_text) or null | Release of the publisher's dataset that contained this record. Optional. |
 | `source` | [Reply_Text](#reply_text) | Source responsible for the claim. |
@@ -572,7 +583,7 @@ A date from a regulatory record together with the event or milestone it describe
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `date` | [Reply_PartialDate](#reply_partialdate) | Source date at its stated precision. |
+| `date` | [Reply_PublisherDate](#reply_publisherdate) | Source date at its stated precision. |
 | `role` | [Reply_Text](#reply_text) | Label identifying the event or milestone that this date describes. |
 
 ### Reply_AuthorizationDateRole
@@ -1207,6 +1218,7 @@ One CIViC evidence item or assertion, with its common statement when one fits.
 | `kind` | [Reply_CivicKind](#reply_civickind) or null | Evidence or assertion type CIViC states. Optional. |
 | `native` | [Reply_CivicNativeClaim](#reply_civicnativeclaim) or null | The claim's facts as CIViC gives them, when no common statement holds them. Optional. |
 | `record` | [Reply_PublisherRecord](#reply_publisherrecord) | CIViC's evidence or assertion identifier and link. |
+| `references` | list of [Reply_SourceReference](#reply_sourcereference) | Every source CIViC cites for the claim, with its system and original ID, including<br />sources outside PubMed such as conference abstracts. Optional. |
 | `significance` | [Reply_CivicSignificance](#reply_civicsignificance) or null | CIViC's significance. Optional. |
 | `statement` | [Reply_CivicCommonStatement](#reply_civiccommonstatement) or null | The claim as a common statement, when it fits one. Optional. |
 | `statement_unmapped` | boolean | True when the claim fits no common subject or proposition, so only its CIViC facts are given. Optional. |
@@ -1506,7 +1518,7 @@ The identity of one FDA medical device product recall record, independent of eve
 | --- | --- | --- |
 | `event_number` | [Reply_Text](#reply_text) or null | FDA's recall event number, from `res_event_number`; several product recalls can share one event. Optional. |
 | `firm` | [Reply_Text](#reply_text) or null | The firm that recalls the product, from `recalling_firm`. Optional. |
-| `initiated` | [Reply_PartialDate](#reply_partialdate) or null | Date the recall began, from `event_date_initiated`, at the day the source gives. Optional. |
+| `initiated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the recall began, from `event_date_initiated`, at the day the source gives. Optional. |
 | `product_code` | [Reply_Text](#reply_text) or null | FDA's three-letter code for the device category. Optional. |
 | `recall_number` | [Reply_DeviceRecallNumber](#reply_devicerecallnumber) | FDA's product recall number, from openFDA's `product_res_number`. |
 | `status` | [Reply_Text](#reply_text) or null | FDA's status for the recall, from `recall_status`, without reading completion into it. Optional. |
@@ -1891,7 +1903,7 @@ A native application document link, with embedded text only when its document ID
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `date` | [Reply_PartialDate](#reply_partialdate) or null | Document date, separate from submission dates. Optional. |
+| `date` | [Reply_PublisherDate](#reply_publisherdate) or null | Document date, separate from submission dates. Optional. |
 | `id` | [Reply_Text](#reply_text) | Document identifier Drugs@FDA assigns. |
 | `text` | [Reply_PdfText](#reply_pdftext) or null | Bounded embedded letter text, present only when selected by document ID. Optional. |
 | `type` | [Reply_Text](#reply_text) or null | Document type as published. Optional. |
@@ -1994,7 +2006,7 @@ One source candidate, without authorization, targets, label text or interactions
 | --- | --- | --- |
 | `application_numbers` | list of [Reply_Text](#reply_text) | Regulator application numbers the record names, such as NDA216340, as the publisher spells them. Optional. |
 | `currency_notice` | string or null | DailyMed currency warning for this openFDA search row. Optional. |
-| `effective_date` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher states the record took effect, such as a label's effective time. Optional. |
+| `effective_date` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher states the record took effect, such as a label's effective time. Optional. |
 | `id` | [Reply_DrugId](#reply_drugid) | Identifier of the published drug record. |
 | `identity_level` | [Reply_DrugIdentityLevel](#reply_drugidentitylevel) | Level established by the endpoint or record type; unknown stays unknown. |
 | `matched_name` | [Reply_DrugNameMatch](#reply_drugnamematch) or null | Complete native name fields matching the search input; omitted outside label searches. Optional. |
@@ -2020,7 +2032,7 @@ One source record identity, without any equivalence or authorization claim.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `application_numbers` | list of [Reply_Text](#reply_text) | Regulator application numbers the record names, such as NDA216340, as the publisher spells them. Optional. |
-| `effective_date` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher states the record took effect, such as a label's effective time. Optional. |
+| `effective_date` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher states the record took effect, such as a label's effective time. Optional. |
 | `id` | [Reply_DrugId](#reply_drugid) | Identifier of the published drug record. |
 | `identity_level` | [Reply_DrugIdentityLevel](#reply_drugidentitylevel) | Level established by the endpoint or record type; unknown stays unknown. |
 | `name` | [Reply_Text](#reply_text) | Drug or product name as displayed by the publisher. Optional. |
@@ -2112,7 +2124,7 @@ One independently identified label set and revision.
 | --- | --- | --- |
 | `attribution` | [Reply_Attribution](#reply_attribution) | Label provenance. |
 | `id` | [Reply_DrugId](#reply_drugid) | Published identifier for the label set or individual label record. |
-| `revised` | [Reply_PartialDate](#reply_partialdate) or null | Source-stated revision date. Optional. |
+| `revised` | [Reply_PublisherDate](#reply_publisherdate) or null | Source-stated revision date. Optional. |
 | `url` | [Reply_Text](#reply_text) or null | Web address of the specific drug label. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Revision identifier for this version of the drug label. Optional. |
 
@@ -2223,10 +2235,10 @@ One FDA drug recall record's header, independent of its recall event.
 | --- | --- | --- |
 | `classification` | [Reply_Text](#reply_text) or null | FDA classification as published, without interpretation. Optional. |
 | `firm` | [Reply_Text](#reply_text) or null | Recalling firm as published. Optional. |
-| `initiated` | [Reply_PartialDate](#reply_partialdate) or null | Day the recall was initiated. Optional. |
+| `initiated` | [Reply_PublisherDate](#reply_publisherdate) or null | Day the recall was initiated. Optional. |
 | `product_description` | [Reply_Text](#reply_text) or null | Product wording as published; harmonized names never enter this field. Optional. |
 | `recall_number` | [Reply_DrugRecallNumber](#reply_drugrecallnumber) | Recall number FDA assigns. |
-| `reported` | [Reply_PartialDate](#reply_partialdate) or null | Day of the enforcement report. Optional. |
+| `reported` | [Reply_PublisherDate](#reply_publisherdate) or null | Day of the enforcement report. Optional. |
 | `status` | [Reply_Text](#reply_text) or null | Recall status as published. Optional. |
 
 ### Reply_DrugRecallNumber
@@ -2247,7 +2259,7 @@ One bounded native row page, without fabricating an unknown total.
 | `retrieved` | [Reply_PartialDate](#reply_partialdate) or null | Actual retrieval date, never substituted for source revision. Optional. |
 | `total` | integer or null | Native total only when supplied. Optional. |
 | `truncated` | boolean or null | Native source truncation indicator. Optional. |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher released that database version. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher released that database version. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Publisher's database release number, such as 50.0. Optional. |
 
 ### Reply_DrugRecords_DrugFdaSubmission
@@ -2262,7 +2274,7 @@ One bounded native row page, without fabricating an unknown total.
 | `retrieved` | [Reply_PartialDate](#reply_partialdate) or null | Actual retrieval date, never substituted for source revision. Optional. |
 | `total` | integer or null | Native total only when supplied. Optional. |
 | `truncated` | boolean or null | Native source truncation indicator. Optional. |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher released that database version. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher released that database version. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Publisher's database release number, such as 50.0. Optional. |
 
 ### Reply_DrugRecords_DrugIdentityRelation
@@ -2277,7 +2289,7 @@ One bounded native row page, without fabricating an unknown total.
 | `retrieved` | [Reply_PartialDate](#reply_partialdate) or null | Actual retrieval date, never substituted for source revision. Optional. |
 | `total` | integer or null | Native total only when supplied. Optional. |
 | `truncated` | boolean or null | Native source truncation indicator. Optional. |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher released that database version. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher released that database version. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Publisher's database release number, such as 50.0. Optional. |
 
 ### Reply_DrugRecords_DrugIndicationRow
@@ -2292,7 +2304,7 @@ One bounded native row page, without fabricating an unknown total.
 | `retrieved` | [Reply_PartialDate](#reply_partialdate) or null | Actual retrieval date, never substituted for source revision. Optional. |
 | `total` | integer or null | Native total only when supplied. Optional. |
 | `truncated` | boolean or null | Native source truncation indicator. Optional. |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher released that database version. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher released that database version. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Publisher's database release number, such as 50.0. Optional. |
 
 ### Reply_DrugRecords_DrugInteractionClaim
@@ -2307,7 +2319,7 @@ One bounded native row page, without fabricating an unknown total.
 | `retrieved` | [Reply_PartialDate](#reply_partialdate) or null | Actual retrieval date, never substituted for source revision. Optional. |
 | `total` | integer or null | Native total only when supplied. Optional. |
 | `truncated` | boolean or null | Native source truncation indicator. Optional. |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher released that database version. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher released that database version. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Publisher's database release number, such as 50.0. Optional. |
 
 ### Reply_DrugRecords_DrugTargetRelation
@@ -2322,7 +2334,7 @@ One bounded native row page, without fabricating an unknown total.
 | `retrieved` | [Reply_PartialDate](#reply_partialdate) or null | Actual retrieval date, never substituted for source revision. Optional. |
 | `total` | integer or null | Native total only when supplied. Optional. |
 | `truncated` | boolean or null | Native source truncation indicator. Optional. |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher released that database version. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher released that database version. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Publisher's database release number, such as 50.0. Optional. |
 
 ### Reply_DrugRegulatoryContext
@@ -2343,14 +2355,14 @@ One FDA Drug Safety Communication: BioData's record, whether BioMCP has read its
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `applications` | list of [Reply_Text](#reply_text) | Drugs@FDA application numbers the page links, as FDA links them (digits only). Optional. |
-| `date` | [Reply_PartialDate](#reply_partialdate) or null | The date FDA's index lists, when it reads as a full date. Optional. |
+| `date` | [Reply_PublisherDate](#reply_publisherdate) or null | The date FDA's index lists, when it reads as a full date. Optional. |
 | `drugs` | list of [Reply_Text](#reply_text) | The drug names those Drugs@FDA links show, as FDA wrote them. Optional. |
 | `id` | [Reply_Text](#reply_text) | FDA's own identifier for the communication's page, stable when its address moves. |
-| `issued` | [Reply_PartialDate](#reply_partialdate) or null | The date the communication's page states for itself. Optional. |
+| `issued` | [Reply_PublisherDate](#reply_publisherdate) or null | The date the communication's page states for itself. Optional. |
 | `matched_in` | list of [Reply_DrugSafetyMatch](#reply_drugsafetymatch) | Places that matched the search name. Omitted on an unfiltered list or get. Optional. |
 | `page_read` | boolean | False when the page has not been read yet, so `issued`, `updated`, `applications` and<br />`drugs` are not known; the row then matches by its title only. |
 | `title` | [Reply_Text](#reply_text) | Title as FDA wrote it. |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | The page's "Content current as of" date: its last update, not its issue date. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | The page's "Content current as of" date: its last update, not its issue date. Optional. |
 | `url` | [Reply_Text](#reply_text) | The communication's page on FDA's website. |
 
 ### Reply_DrugSafetyMatch
@@ -2438,7 +2450,7 @@ Every published cell of one WHO prequalified finished pharmaceutical product rec
 | `date_of_prequalification` | string | WHO's Date of Prequalification text, including spacing and empty strings. |
 | `dosage_form` | string | WHO's Dosage Form cell, independent of the combined cell. |
 | `inn_dosage_form_strength` | string | WHO's combined INN, Dosage Form and Strength cell; never split or interpreted. |
-| `prequalified_on` | [Reply_PartialDate](#reply_partialdate) or null | Date of Prequalification as a calendar date; absent when prequalified_on_status says why. Optional. |
+| `prequalified_on` | [Reply_PublisherDate](#reply_publisherdate) or null | Date of Prequalification as a calendar date; absent when prequalified_on_status says why. Optional. |
 | `prequalified_on_status` | [Reply_WhoDateStatus](#reply_whodatestatus) or null | Why prequalified_on is absent: a blank cell, or a cell that is not a WHO date; absent with a date. Optional. |
 | `product_type` | string | WHO's Product Type cell, kept even when empty. |
 | `reference` | [Reply_Text](#reply_text) | WHO Reference Number exactly as published, including spaces and punctuation. |
@@ -2480,7 +2492,7 @@ Source expression checked for its reference and syntax only, without a full pars
 
 ### Reply_ExpressionSyntax
 
-Published syntax label for a source-preserved expression.
+Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.
 
 Type: string.
 
@@ -2961,7 +2973,7 @@ Identifier paired with its issuing authority. The unknown namespace means no aut
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | integer (int64) | Identifier as supplied, preserving its scalar type and precision. |
+| `id` | integer (int64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
 | `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
 
 ### Reply_Identifier_NonZeroU64
@@ -2970,7 +2982,7 @@ Identifier paired with its issuing authority. The unknown namespace means no aut
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision. |
+| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
 | `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
 
 ### Reply_Identifier_Text
@@ -2979,7 +2991,7 @@ Identifier paired with its issuing authority. The unknown namespace means no aut
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | [Reply_Text](#reply_text) | Identifier as supplied, preserving its scalar type and precision. |
+| `id` | [Reply_Text](#reply_text) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
 | `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
 
 ### Reply_Identifier_uint64
@@ -2988,7 +3000,7 @@ Identifier paired with its issuing authority. The unknown namespace means no aut
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision. |
+| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
 | `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
 
 ### Reply_IdentifierNamespace
@@ -3874,9 +3886,9 @@ Entry and sequence revision details supplied by the protein database, independen
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `entry_version` | integer or null | Version number of the published entry as a whole. Optional. |
-| `first_public` | [Reply_PartialDate](#reply_partialdate) or null | Date the protein entry was first made public, at the supplied precision. Optional. |
-| `last_annotation_update` | [Reply_PartialDate](#reply_partialdate) or null | Date the entry's annotations were last updated, at the supplied precision. Optional. |
-| `last_sequence_update` | [Reply_PartialDate](#reply_partialdate) or null | Date the amino acid sequence was last updated, at the supplied precision. Optional. |
+| `first_public` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the protein entry was first made public, at the supplied precision. Optional. |
+| `last_annotation_update` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the entry's annotations were last updated, at the supplied precision. Optional. |
+| `last_sequence_update` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the amino acid sequence was last updated, at the supplied precision. Optional. |
 | `release` | [Reply_Text](#reply_text) or null | Release identifier supplied by the protein database. Optional. |
 | `sequence_version` | integer or null | Version number of the entry's amino acid sequence. Optional. |
 
@@ -4151,6 +4163,15 @@ Publication categories.
 
 Type: string.
 
+### Reply_PublisherDate
+
+A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read.
+
+One of these forms:
+
+- [Reply_PartialDate](#reply_partialdate)
+- `kind` is `"source_text"`: Unchanged text that does not read as a date, including a present empty value. Fields: `value` (string).
+
 ### Reply_PublisherRecord
 
 A publisher's own entry for a thing: the identifier it assigns, the authority that issues it, and a link.
@@ -4204,15 +4225,6 @@ An exon or intron in a source transcript annotation.
 | `exon` | Exon in transcript order. |
 | `intron` | Intron in transcript order. |
 
-### Reply_ReportDate
-
-An adverse-event date at its stated precision, or source text that could not be parsed.
-
-One of these forms:
-
-- `kind` is `"date"`: Checked calendar date. Fields: `value` ([Reply_PartialDate](#reply_partialdate)).
-- `kind` is `"source_text"`: Unchanged text, including a present empty value. Fields: `value` (string).
-
 ### Reply_ReportId
 
 Opaque published digits with source carried separately, never a prefixed wrapper.
@@ -4221,13 +4233,13 @@ Type: string.
 
 ### Reply_Representation
 
-One source's own expression, assembly and optional source-stated interbase allele.
+One source's own expression, assembly and optional source-stated interbase allele; a build never disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `allele` | [Reply_Allele](#reply_allele) or null | Source-supplied allele, without local normalization or equivalence inference. Optional. |
 | `assembly` | [Reply_ReferenceAssembly](#reply_referenceassembly) or null | Assembly as the source names it, kept even when it is not a Build. Optional. |
-| `build` | [Reply_Build](#reply_build) or null | Assembly stated by the source, omitted when absent. Optional. |
+| `build` | [Reply_Build](#reply_build) or null | Build the caller placed this form on, omitted when absent; it matches a GRCh37 or GRCh38 stated assembly and is absent beside NCBI36. Optional. |
 | `expression` | [Reply_Expression](#reply_expression) | Published notation kept unchanged. |
 | `source` | [Reply_Text](#reply_text) | Source asserting this form. |
 
@@ -4610,13 +4622,45 @@ The source's own entry for an entity.
 | `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written; the literal unknown means the publisher stated none. |
 | `url` | [Reply_Text](#reply_text) or null | Link to the entry on the publisher's site. Optional. |
 
+### Reply_SourceReference
+
+One reference a publisher gives for an assertion, with the role the publisher gives it and its original identifier.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | [Reply_Text](#reply_text) | Reference identifier exactly as the publisher wrote it. |
+| `method` | [Reply_Text](#reply_text) or null | Assessment method label the reference documents, when the publisher groups it under one. Optional. |
+| `role` | [Reply_SourceReferenceRole](#reply_sourcereferencerole) | Whether the reference supports the classification or documents the assessment method. |
+| `system` | [Reply_SourceReferenceSystem](#reply_sourcereferencesystem) | Identifier system of the reference: PubMed, DOI, Bookshelf or other. |
+| `system_name` | [Reply_Text](#reply_text) or null | Publisher's own name for an identifier system outside the listed ones, such as ASCO. Optional. |
+
+### Reply_SourceReferenceRole
+
+Role a publisher gives a reference: support for the classification or documentation of the method.
+
+| Value | Meaning |
+| --- | --- |
+| `classification_support` | Cited in support of the classification. |
+| `method` | Cited for the assessment method, never as support. |
+
+### Reply_SourceReferenceSystem
+
+Identifier system of a publisher reference.
+
+| Value | Meaning |
+| --- | --- |
+| `pubmed` | PubMed identifier. |
+| `doi` | Digital Object Identifier. |
+| `bookshelf` | NCBI Bookshelf accession, such as NBK1116. |
+| `other` | Another system, named by the reference's system_name. |
+
 ### Reply_SourceRelease
 
 A publisher's database release number and date, apart from record data and retrieval time.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `updated` | [Reply_PartialDate](#reply_partialdate) or null | Date the publisher released that database version. Optional. |
+| `updated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date the publisher released that database version. Optional. |
 | `version` | [Reply_Text](#reply_text) or null | Publisher's database release number, such as 50.0. Optional. |
 
 ### Reply_SourceReleaseDate
@@ -5047,7 +5091,7 @@ A whole source-provided summary with attribution and stated date precision.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `dated` | [Reply_PartialDate](#reply_partialdate) or null | Date stated by the source, if any. Optional. |
+| `dated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date stated by the source, if any. Optional. |
 | `source` | [Reply_SummarySource](#reply_summarysource) | The summary's attribution, independent of the fetching provider. |
 | `text` | [Reply_Text](#reply_text) | Entire summary text. |
 
@@ -5108,13 +5152,13 @@ A citation given as text and a link rather than a PubMed identifier, such as a m
 
 ### Reply_TranscriptId
 
-A transcript reference in versioned Accession or unversioned AccessionBase form.
+A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.
 
 Type: string.
 
 ### Reply_TranscriptReference
 
-A transcript reference in versioned Accession or unversioned AccessionBase form.
+A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.
 
 Type: string.
 
@@ -5185,7 +5229,7 @@ A registry date retains its actual or estimated qualifier.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `date` | [Reply_PartialDate](#reply_partialdate) | Checked source date at its original precision. |
+| `date` | [Reply_PublisherDate](#reply_publisherdate) | Checked source date at its original precision. |
 | `kind` | [Reply_TrialDateKind](#reply_trialdatekind) or null | Source qualifier, absent if the registry omitted it or gave another one. Optional. |
 | `unlisted_kind` | string or null | Registry qualifier that is neither actual nor estimated, kept as published while kind<br />stays empty. Optional. |
 
@@ -5210,7 +5254,7 @@ A posted source document; a URL never comes from caller-supplied filename text.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `date` | [Reply_PartialDate](#reply_partialdate) or null | Source document date. Optional. |
+| `date` | [Reply_PublisherDate](#reply_publisherdate) or null | Source document date. Optional. |
 | `filename` | [Reply_Text](#reply_text) | Exact advertised portable source filename. |
 | `has_icf` | boolean or null | Source says this contains an informed consent form. Optional. |
 | `has_protocol` | boolean or null | Source says this contains a protocol. Optional. |

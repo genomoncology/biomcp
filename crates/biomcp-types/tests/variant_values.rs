@@ -310,12 +310,11 @@ fn gene_references_keep_only_stated_ids_and_require_a_label() {
 #[test]
 fn interval_comparison_requires_both_source_builds() {
     use biodata::{Build, GenomicInterval, Span0};
-    let mut region = GenomicInterval {
-        build: Some(Build::GRCh37),
-        chromosome: "7".parse().expect("chromosome"),
-        span: Span0::new(0, 2).expect("bounds"),
-        strand: None,
-    };
+    let mut region = GenomicInterval::new(
+        Build::GRCh37,
+        "7".parse().expect("chromosome"),
+        Span0::new(0, 2).expect("bounds"),
+    );
     assert_eq!(region.contains(region), Ok(true));
     let other = region;
     region.build = None;
@@ -473,11 +472,10 @@ fn identifier_lists_preserve_published_text_and_roundtrip() -> Result<(), Box<dy
         let id: VariantId = published.parse()?;
         assert_eq!(id.to_string(), published);
         assert_eq!(VariantInput::new(published)?.as_str(), published);
-        let variant = Variant {
-            ids: Box::new([id]),
-            representations: Box::default(),
-            genes: Box::default(),
-            unchecked_representations: Box::default(),
+        let variant = {
+            let mut record = Variant::default();
+            record.ids = Box::new([id]);
+            record
         };
         let value = serde_json::to_value(&variant)?;
         assert_eq!(value, json!({"ids":[published]}));

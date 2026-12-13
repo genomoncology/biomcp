@@ -167,15 +167,15 @@ impl Native {
     }
 
     fn constraint(&self, version: Text) -> Constraint {
-        Constraint {
-            pli: self.pli,
-            loeuf: self.loeuf,
-            oe_lof: self.oe_lof,
-            mis_z: self.mis_z,
-            syn_z: self.syn_z,
-            flags: self.flags.clone(),
-            transcript: self.transcript,
-            version,
+        {
+            let mut record = Constraint::new(self.transcript, version);
+            record.pli = self.pli;
+            record.loeuf = self.loeuf;
+            record.oe_lof = self.oe_lof;
+            record.mis_z = self.mis_z;
+            record.syn_z = self.syn_z;
+            record.flags = self.flags.clone();
+            record
         }
     }
 }

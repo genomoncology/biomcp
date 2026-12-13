@@ -85,25 +85,25 @@ impl BestMatch {
             );
             return None;
         }
-        Some(PhenotypeBestMatch {
-            term: source.clone(),
-            matched: matched.clone(),
-            matched_label: self
+        Some({
+            let mut record = PhenotypeBestMatch::new(source.clone(), matched.clone());
+            record.matched_label = self
                 .match_target_label
                 .as_ref()
                 .and_then(Field::as_ref)
-                .cloned(),
-            ancestor: self
+                .cloned();
+            record.ancestor = self
                 .match_subsumer
                 .as_ref()
                 .and_then(Field::as_ref)
-                .cloned(),
-            ancestor_label: self
+                .cloned();
+            record.ancestor_label = self
                 .match_subsumer_label
                 .as_ref()
                 .and_then(Field::as_ref)
-                .cloned(),
-            score: self.score.as_ref().and_then(Field::as_ref).copied(),
+                .cloned();
+            record.score = self.score.as_ref().and_then(Field::as_ref).copied();
+            record
         })
     }
 }
@@ -117,12 +117,14 @@ pub(super) struct Settings {
 }
 impl Settings {
     pub(super) fn mapped(self) -> PhenotypeMatchMethod {
-        PhenotypeMatchMethod {
-            metric: self.metric.and_then(Field::value),
-            directionality: self.directionality.and_then(Field::value),
-            search_mode: self.search_mode.and_then(Field::value),
-            information_content: self.information_content.and_then(Field::value),
-            engine: self.engine.and_then(Field::value),
+        {
+            let mut record = PhenotypeMatchMethod::default();
+            record.metric = self.metric.and_then(Field::value);
+            record.directionality = self.directionality.and_then(Field::value);
+            record.search_mode = self.search_mode.and_then(Field::value);
+            record.information_content = self.information_content.and_then(Field::value);
+            record.engine = self.engine.and_then(Field::value);
+            record
         }
     }
 }

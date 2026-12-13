@@ -87,7 +87,10 @@ fn submission(
                 "submission.submission_status_date",
                 row.submission_status_date,
             )
-            .and_then(|v| p.optional("submission.submission_status_date", Some(date(&v)))),
+            .map(|text| {
+                let parsed = p.optional("submission.submission_status_date", Some(date(&text)));
+                biodata::PublisherDate::read(&text, parsed)
+            }),
         review_priority: p.field("submission.review_priority", row.review_priority),
         submission_class_code: p.field(
             "submission.submission_class_code",
@@ -133,9 +136,10 @@ fn document(row: wire::Document, p: &mut Problems) -> Document {
     Document {
         id: row.id,
         url: p.field("document.url", row.url),
-        date: p
-            .field("document.date", row.date)
-            .and_then(|v| p.optional("document.date", Some(date(&v)))),
+        date: p.field("document.date", row.date).map(|text| {
+            let parsed = p.optional("document.date", Some(date(&text)));
+            biodata::PublisherDate::read(&text, parsed)
+        }),
         r#type: p.field("document.type", row.r#type),
     }
 }

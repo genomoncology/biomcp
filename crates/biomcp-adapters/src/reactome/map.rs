@@ -103,12 +103,13 @@ pub(super) fn card(row: raw::Card, summary: bool, problems: &mut Problems) -> Op
                                     (!value.trim().is_empty()).then(|| value.into()),
                                 )
                             });
-                        Some(PathwaySummation {
-                            db_id: problems.optional(
+                        Some({
+                            let mut record = PathwaySummation::new(problems.optional(
                                 "summations.identity",
                                 Some(crate::mapped::identifier("Reactome", row.db_id)),
-                            )?,
-                            text,
+                            )?);
+                            record.text = text;
+                            record
                         })
                     })
                     .collect()
@@ -134,10 +135,11 @@ pub(super) fn card(row: raw::Card, summary: bool, problems: &mut Problems) -> Op
         None
     };
     Some(PathwayCard {
-        pathway: Pathway {
-            summations,
-            references,
-            ..head
+        pathway: {
+            let mut record = head;
+            record.summations = summations;
+            record.references = references;
+            record
         },
         release: None,
         description_truncated: None,
@@ -152,18 +154,19 @@ pub(super) fn card(row: raw::Card, summary: bool, problems: &mut Problems) -> Op
     })
 }
 fn literature(row: raw::Literature, problems: &mut Problems) -> Option<PathwayLiteratureRef> {
-    Some(PathwayLiteratureRef {
-        db_id: problems.optional(
+    Some({
+        let mut record = PathwayLiteratureRef::new(problems.optional(
             "references.identity",
             Some(crate::mapped::identifier("Reactome", row.db_id)),
-        )?,
-        pubmed: problems.optional(
+        )?);
+        record.pubmed = problems.optional(
             "references.pubmed",
             row.pub_med_identifier
                 .map(|v| v.value().and_then(|v| biodata::Pmid::new(v).ok()).ok_or(())),
-        ),
-        title: metadata(problems, "references.title", row.title.as_ref(), false),
-        url: metadata(problems, "references.url", row.url.as_ref(), false),
+        );
+        record.title = metadata(problems, "references.title", row.title.as_ref(), false);
+        record.url = metadata(problems, "references.url", row.url.as_ref(), false);
+        record
     })
 }
 }

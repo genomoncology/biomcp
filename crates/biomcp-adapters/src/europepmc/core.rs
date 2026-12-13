@@ -7,7 +7,7 @@ use crate::{
     raw::Field,
 };
 use crate::{jats, pmc_oa};
-use biodata::{Doi, EuropePmcId, PartialDate, Pmcid, Pmid, Text};
+use biodata::{Doi, EuropePmcId, Pmcid, Pmid, Text};
 use biomcp_fetch::Input;
 
 use biodata::AbstractPart;
@@ -30,7 +30,7 @@ struct Record {
     pmid: Option<Field<Pmid>>,
     doi: Option<Field<Doi>>,
     title: Option<Field<NativeText>>,
-    first_publication_date: Option<Field<PartialDate>>,
+    first_publication_date: Option<Field<crate::source_date::InputDate>>,
     author_list: Option<Field<Authors>>,
     abstract_text: Option<Field<String>>,
     pub_type_list: Option<Field<Types>>,
@@ -124,7 +124,7 @@ pub(super) fn article(
                 Some(fragment(&xml).and_then(|xml| jats::markdown(&xml))),
             )
         })
-        .map(|text| AbstractPart { label: None, text })
+        .map(AbstractPart::new)
         .into_iter()
         .collect();
     let authors = p
@@ -163,19 +163,16 @@ pub(super) fn article(
         None,
     )
     .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::EuropePmc, None))?;
-    let record = biodata::Article {
-        book_title: None,
-        bookshelf_url: None,
-        identity,
-        title: p.source_field("title", raw.title),
-        journal,
-        date: p.field("date", raw.first_publication_date),
-        electronic_date: None,
-        types,
-        unlisted_types: Box::default(),
-        authors,
-        abstract_parts,
-        corrections: Box::default(),
+    let record = {
+        let mut record = biodata::Article::new(identity, authors);
+        record.title = p.source_field("title", raw.title);
+        record.journal = journal;
+        record.date = p.field("date", raw.first_publication_date).map(Into::into);
+        record.types = types;
+
+        record.abstract_parts = abstract_parts;
+
+        record
     };
     Ok((
         Mapped {
@@ -256,10 +253,7 @@ pub fn read(
             .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::EuropePmc, None))?,
         license: pmc_oa::license(license.as_deref().unwrap_or("")),
         license_stated: pmc_oa::stated(license.as_deref().unwrap_or("")),
-        version: biodata::PmcRecordVersion {
-            processing_version: None,
-            manuscript: None,
-        },
+        version: biodata::PmcRecordVersion::default(),
         supplements: Default::default(),
         problems: body
             .problems

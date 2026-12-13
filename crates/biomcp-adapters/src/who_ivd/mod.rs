@@ -71,9 +71,10 @@ pub fn get(
         .into());
     }
     let id = rows.first().map(|row| row.value.id.clone());
-    let product = id.map(|id| biodata::WhoIvdProduct {
-        id,
-        native_rows: rows.into_iter().map(|row| row.value.into()).collect(),
+    let product = id.map(|id| {
+        let mut record = biodata::WhoIvdProduct::new(id);
+        record.native_rows = rows.into_iter().map(|row| row.value.into()).collect();
+        record
     });
     Ok((product, info))
 }

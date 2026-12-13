@@ -34,37 +34,33 @@ pub(super) fn treatments(
             Some(Record::Implication {
                 field: "treatments".into(),
                 ordinal: index as u32,
-                implication: Box::new(CuratedImplication {
-                    level: map::level(raw.level, &format!("{field}.level"), cx),
-                    tumor_type,
-                    drugs,
-                    alterations,
-                    statement_unmapped: true,
-                    statement: None,
-                    citations: crate::mapped::optional_pmids(
-                        raw.pmids,
-                        &format!("{field}.pmids"),
-                        cx,
-                    ),
-                    abstracts: map::abstracts(raw.abstracts, &format!("{field}.abstracts"), cx),
-                    description: cx
+                implication: Box::new({
+                    let mut converted = CuratedImplication::default();
+                    converted.level = map::level(raw.level, &format!("{field}.level"), cx);
+                    converted.tumor_type = tumor_type;
+                    converted.drugs = drugs;
+                    converted.alterations = alterations;
+                    converted.statement_unmapped = true;
+                    converted.citations =
+                        crate::mapped::optional_pmids(raw.pmids, &format!("{field}.pmids"), cx);
+                    converted.abstracts =
+                        map::abstracts(raw.abstracts, &format!("{field}.abstracts"), cx);
+                    converted.description = cx
                         .field(&format!("{field}.description"), raw.description)
-                        .map(String::into_boxed_str),
-                    excluded_tumor_types,
-                    approved_indications: crate::mapped::optional_texts(
+                        .map(String::into_boxed_str);
+                    converted.excluded_tumor_types = excluded_tumor_types;
+                    converted.approved_indications = crate::mapped::optional_texts(
                         raw.approved_indications,
                         &format!("{field}.approvedIndications"),
                         cx,
-                    ),
-                    fda_level: crate::mapped::optional_text(
+                    );
+                    converted.fda_level = crate::mapped::optional_text(
                         raw.fda_level,
                         &format!("{field}.fdaLevel"),
                         cx,
                     )
-                    .map(|label| Term {
-                        label,
-                        codings: Box::default(),
-                    }),
+                    .map(Term::new);
+                    converted
                 }),
             })
         })
@@ -86,33 +82,32 @@ pub(super) fn implications(
             Some(Record::Implication {
                 field: collection.into(),
                 ordinal: index as u32,
-                implication: Box::new(CuratedImplication {
-                    level: map::level(
+                implication: Box::new({
+                    let mut record = CuratedImplication::default();
+                    record.level = map::level(
                         raw.level_of_evidence,
                         &format!("{field}.levelOfEvidence"),
                         cx,
-                    ),
-                    tumor_type: map::tumor(raw.tumor_type, &format!("{field}.tumorType"), cx),
-                    drugs: Box::default(),
-                    alterations: crate::mapped::optional_texts(
+                    );
+                    record.tumor_type =
+                        map::tumor(raw.tumor_type, &format!("{field}.tumorType"), cx);
+                    record.drugs = Box::default();
+                    record.alterations = crate::mapped::optional_texts(
                         raw.alterations,
                         &format!("{field}.alterations"),
                         cx,
-                    ),
-                    statement_unmapped: true,
-                    statement: None,
-                    citations: crate::mapped::optional_pmids(
-                        raw.pmids,
-                        &format!("{field}.pmids"),
-                        cx,
-                    ),
-                    abstracts: map::abstracts(raw.abstracts, &format!("{field}.abstracts"), cx),
-                    description: cx
+                    );
+                    record.statement_unmapped = true;
+                    record.citations =
+                        crate::mapped::optional_pmids(raw.pmids, &format!("{field}.pmids"), cx);
+                    record.abstracts =
+                        map::abstracts(raw.abstracts, &format!("{field}.abstracts"), cx);
+                    record.description = cx
                         .field(&format!("{field}.description"), raw.description)
-                        .map(String::into_boxed_str),
-                    excluded_tumor_types: Box::default(),
-                    approved_indications: Box::default(),
-                    fda_level: None,
+                        .map(String::into_boxed_str);
+                    record.excluded_tumor_types = Box::default();
+                    record.approved_indications = Box::default();
+                    record
                 }),
             })
         })

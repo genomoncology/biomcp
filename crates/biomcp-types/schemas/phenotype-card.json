@@ -6,7 +6,7 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -17,7 +17,7 @@
         "evaluated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -28,7 +28,7 @@
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -341,6 +341,7 @@
         "count": {
           "description": "Number of associations after applying the source's ontology closure.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -350,6 +351,7 @@
         "count_direct": {
           "description": "Number of directly linked associations in the collection.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -359,6 +361,7 @@
         "count_with_orthologs": {
           "description": "Number of associations after the source includes orthologs.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -410,6 +413,7 @@
             "hpo_descendant_count": {
               "description": "Number of descendant terms reported by HPO.",
               "format": "uint64",
+              "maximum": 9007199254740991,
               "minimum": 0,
               "type": [
                 "integer",
@@ -495,6 +499,7 @@
             "monarch_descendant_count": {
               "description": "Number of descendant terms reported independently by Monarch.",
               "format": "uint64",
+              "maximum": 9007199254740991,
               "minimum": 0,
               "type": [
                 "integer",
@@ -697,6 +702,31 @@
         "record.declined",
         "filter.unsupported"
       ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -1374,7 +1404,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.phenotype-card/6",
+  "$id": "biomcp.phenotype-card/7",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1451,7 +1481,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.phenotype-card/6",
+      "const": "biomcp.phenotype-card/7",
       "type": "string"
     },
     "sources": {

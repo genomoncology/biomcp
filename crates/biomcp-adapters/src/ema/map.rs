@@ -57,10 +57,10 @@ pub(super) fn date_roles(
     event
         .dates
         .iter()
-        .map(|date| AuthorizationDateRole {
-            role: date.role.clone(),
-            label: date_label(date.role.as_str()),
-            procedure: (date.role.as_str() == LATEST_PROCEDURE_ROLE)
+        .map(|date| {
+            let mut record = AuthorizationDateRole::new(date.role.clone());
+            record.label = date_label(date.role.as_str());
+            record.procedure = (date.role.as_str() == LATEST_PROCEDURE_ROLE)
                 .then(|| {
                     item(
                         row,
@@ -68,7 +68,8 @@ pub(super) fn date_roles(
                         "latest_procedure_affecting_product_information",
                     )
                 })
-                .flatten(),
+                .flatten();
+            record
         })
         .collect()
 }
@@ -85,24 +86,24 @@ pub(super) fn header(row: &raw::Medicine, problems: &mut crate::mapped::Problems
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
-        identity: biodata::DrugIdentity {
-            id: row.id.clone(),
-            namespace: DrugSource::Ema.source().text(),
-            name: {
+        identity: {
+            let mut record = biodata::DrugIdentity::new(
+                row.id.clone(),
+                DrugSource::Ema.source().text(),
+                DrugIdentityLevel::Unknown,
+            );
+            // The feed's category describes Human/Veterinary, not identity granularity.
+            record.name = {
                 let name = item(row, problems, "name_of_medicine");
                 problems.required("name_of_medicine", name)
-            },
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
-            // The feed's category describes Human/Veterinary, not identity granularity.
-            identity_level: DrugIdentityLevel::Unknown,
-            r#type: {
+            };
+
+            record.r#type = {
                 let category = item(row, problems, "category");
                 problems.required("category", category)
-            },
-            url: item(row, problems, "medicine_url"),
+            };
+            record.url = item(row, problems, "medicine_url");
+            record
         },
     }
 }
@@ -118,17 +119,16 @@ pub(super) fn card(row: &raw::Medicine, problems: &mut crate::mapped::Problems) 
         available_sections: vec![DrugSection::Regulatory].into(),
         next: Box::default(),
         content_revision: None,
-        details: biodata::DrugRecordDetails {
-            alternate_names: Box::default(),
-            official_names: Box::default(),
-            brand_names: Box::default(),
-            code_names: Box::default(),
-            version: item(row, problems, "revision_number"),
-            updated: problems.optional(
+        details: {
+            let mut record = biodata::DrugRecordDetails::default();
+
+            record.version = item(row, problems, "revision_number");
+            record.updated = problems.optional(
                 "last_updated_date",
                 row.field("last_updated_date")
-                    .map(|value| value.and_then(raw::date)),
-            ),
+                    .map(|value| value.map(raw::date)),
+            );
+            record
         },
     }
 }
@@ -141,53 +141,48 @@ pub(super) fn event(
         .iter()
         .filter(|(key, _)| key.ends_with("_date"))
         .filter_map(|(key, _)| {
-            Some(AuthorizationDate {
-                role: problems.optional(key, Some(Text::new(role(key))))?,
-                date: problems
-                    .optional(key, row.field(key).map(|value| value.and_then(raw::date)))?,
-            })
+            Some(AuthorizationDate::new(
+                problems.optional(key, Some(Text::new(role(key))))?,
+                problems.optional(key, row.field(key).map(|value| value.map(raw::date)))?,
+            ))
         })
         .collect();
-    AuthorizationEvent {
-        record: row.id.clone(),
-        product_number: None,
-        jurisdiction: None,
-        status: {
-            let status = item(row, problems, "medicine_status");
-            problems.required("medicine_status", status)
-        },
-        kind: item(row, problems, "opinion_status"),
-        dates,
-        indication: problems.optional(
-            "therapeutic_indication",
-            row.field("therapeutic_indication").map(|value| {
-                value.and_then(|text| {
-                    crate::mapped::source_text(&crate::source_text::decode_entities(text))
-                })
-            }),
-        ),
-        attribution: Attribution {
-            approved: None,
-            published: None,
-            source: row.source.clone(),
-            record: Some(row.record.clone()),
-            version: item(row, problems, "revision_number"),
-            release: problems.required(
+    {
+        let mut record = AuthorizationEvent::new(row.id.clone(), {
+            let mut converted = Attribution::new(row.source.clone());
+            converted.record = Some(row.record.clone());
+            converted.version = item(row, problems, "revision_number");
+            converted.release = problems.required(
                 "_bundle_meta.timestamp",
                 row.meta
                     .timestamp
                     .as_ref()
                     .and_then(crate::raw::Field::as_ref)
                     .cloned(),
-            ),
-            submitter: item(
+            );
+            converted.submitter = item(
                 row,
                 problems,
                 "marketing_authorisation_developer_applicant_holder",
-            ),
-            evaluated: None,
-            url: item(row, problems, "medicine_url"),
-        },
+            );
+            converted.url = item(row, problems, "medicine_url");
+            converted
+        });
+        record.status = {
+            let status = item(row, problems, "medicine_status");
+            problems.required("medicine_status", status)
+        };
+        record.kind = item(row, problems, "opinion_status");
+        record.dates = dates;
+        record.indication = problems.optional(
+            "therapeutic_indication",
+            row.field("therapeutic_indication").map(|value| {
+                value.and_then(|text| {
+                    crate::mapped::source_text(&crate::source_text::decode_entities(text))
+                })
+            }),
+        );
+        record
     }
 }
 

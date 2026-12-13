@@ -85,60 +85,61 @@ impl Protocol {
         );
         let id = self.identification_module.nct_id;
         let secondary_ids = Some(self.identification_module.secondary_ids(problems));
-        let summary = TrialProtocolSummary {
-            url: Some(format!("https://clinicaltrials.gov/study/{id}").into()),
-            title: problems
-                .required_native_text("briefTitle", self.identification_module.brief_title.take()),
-            acronym: problems.native_text("acronym", self.identification_module.acronym.take()),
-            official_title: problems.native_text(
+        let summary = {
+            let mut record = TrialProtocolSummary::default();
+            record.url = Some(format!("https://clinicaltrials.gov/study/{id}").into());
+            record.title = problems
+                .required_native_text("briefTitle", self.identification_module.brief_title.take());
+            record.acronym =
+                problems.native_text("acronym", self.identification_module.acronym.take());
+            record.official_title = problems.native_text(
                 "officialTitle",
                 self.identification_module.official_title.take(),
-            ),
-            status: problems.required_native_text("overallStatus", status.overall_status),
-            why_stopped,
-            phases: problems.native_texts("phases", design.phases),
-            primary_purpose: problems
+            );
+            record.status = problems.required_native_text("overallStatus", status.overall_status);
+            record.why_stopped = why_stopped;
+            record.phases = problems.native_texts("phases", design.phases);
+            record.primary_purpose = problems
                 .field("designInfo", design.design_info)
-                .and_then(|d| problems.native_text("designInfo.primaryPurpose", d.primary_purpose)),
-            sponsor: None,
-            start: None,
-            primary_completion: None,
-            updated: updated.as_ref().map(|date| date.date),
-            has_results: None,
+                .and_then(|d| problems.native_text("designInfo.primaryPurpose", d.primary_purpose));
+            record.updated = updated.as_ref().map(|date| date.date.clone());
+            record
         };
         let study_type = problems.required_native_text("studyType", design.study_type);
         let (conditions, sponsor) = self.conditions_and_sponsor(problems);
-        TrialProtocol {
-            id: id.into(),
-            summary: TrialProtocolSummary {
-                sponsor,
-                start: RawDate::field("startDateStruct", status.start_date_struct, problems),
-                primary_completion: RawDate::field(
+        {
+            let mut record = TrialProtocol::new(id.into(), {
+                let mut record = summary;
+                record.sponsor = sponsor;
+                record.start =
+                    RawDate::field("startDateStruct", status.start_date_struct, problems);
+                record.primary_completion = RawDate::field(
                     "primaryCompletionDateStruct",
                     status.primary_completion_date_struct,
                     problems,
-                ),
-                ..summary
-            },
-            secondary_ids,
-            study_type,
-            enrollment,
-            conditions,
-            interventions: interventions
+                );
+                record
+            });
+            record.secondary_ids = secondary_ids;
+            record.study_type = study_type;
+            record.enrollment = enrollment;
+            record.conditions = conditions;
+            record.interventions = interventions
                 .iter()
                 .filter_map(|v| v.name.clone())
-                .collect(),
-            completion: RawDate::field(
+                .collect();
+            record.completion = RawDate::field(
                 "completionDateStruct",
                 status.completion_date_struct,
                 problems,
-            ),
-            updated_kind: updated.as_ref().and_then(|date| date.kind),
-            updated_unlisted_kind: updated.and_then(|date| date.unlisted_kind),
-            results_first_posted,
-            brief_summary: problems
+            );
+            record.updated_kind = updated.as_ref().and_then(|date| date.kind);
+            record.updated_unlisted_kind = updated.and_then(|date| date.unlisted_kind);
+            record.results_first_posted = results_first_posted;
+            record.brief_summary = problems
                 .field("descriptionModule", self.description_module.take())
-                .and_then(|d| problems.field("briefSummary", d.brief_summary)),
+                .and_then(|d| problems.field("briefSummary", d.brief_summary));
+            record
         }
     }
 }
@@ -182,11 +183,12 @@ impl Outcomes {
         })
         .into_iter()
         .flat_map(|(kind, rows)| rows.into_vec().into_iter().map(move |v| (kind, v)))
-        .map(|(kind, v)| TrialOutcome {
-            kind,
-            measure: problems.required_native_text("outcomes.measure", v.measure),
-            description: problems.field("outcomes.description", v.description),
-            time_frame: problems.native_text("outcomes.timeFrame", v.time_frame),
+        .map(|(kind, v)| {
+            let mut record = TrialOutcome::new(kind);
+            record.measure = problems.required_native_text("outcomes.measure", v.measure);
+            record.description = problems.field("outcomes.description", v.description);
+            record.time_frame = problems.native_text("outcomes.timeFrame", v.time_frame);
+            record
         })
         .collect()
     }

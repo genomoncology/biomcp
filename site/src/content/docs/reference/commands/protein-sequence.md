@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein sequence
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Get a source protein sequence. Sources: uniprot.
@@ -36,7 +36,7 @@ biomcp protein sequence P00533 --fresh
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-sequence/5`](/reference/schemas/biomcp-protein-sequence-5/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.protein-sequence/6`](/reference/schemas/biomcp-protein-sequence-6/), whose page lists its fields.
 
 ## Next
 

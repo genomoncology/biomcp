@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: variant population
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 gnomad_r4 release 4.1.0 (GRCh38). Sources: car, gnomad, mutalyzer, myvariant, variantvalidator.
@@ -44,7 +44,7 @@ biomcp variant population CA123643 --detail --offset 10
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-population/15`](/reference/schemas/biomcp-variant-population-15/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-population/16`](/reference/schemas/biomcp-variant-population-16/), whose page lists its fields.
 
 ## Next
 

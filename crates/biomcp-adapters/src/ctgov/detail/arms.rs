@@ -24,14 +24,18 @@ impl Arms {
             .map(|v| {
                 let name = problems.required_native_text("interventions.name", v.name);
                 let (kind, unlisted_kind) = super::listed("interventions.type", v.kind, problems);
-                TrialIntervention {
-                    name,
-                    kind,
-                    unlisted_kind,
-                    description: problems.field("armsInterventions.description", v.description),
-                    arm_group_labels: problems
-                        .native_texts("interventions.armGroupLabels", v.arm_group_labels),
-                    other_names: problems.native_texts("interventions.otherNames", v.other_names),
+                {
+                    let mut record = TrialIntervention::default();
+                    record.name = name;
+                    record.kind = kind;
+                    record.unlisted_kind = unlisted_kind;
+                    record.description =
+                        problems.field("armsInterventions.description", v.description);
+                    record.arm_group_labels =
+                        problems.native_texts("interventions.armGroupLabels", v.arm_group_labels);
+                    record.other_names =
+                        problems.native_texts("interventions.otherNames", v.other_names);
+                    record
                 }
             })
             .collect(),
@@ -53,13 +57,15 @@ impl Arm {
     pub(in crate::ctgov) fn row(self, problems: &mut Problems) -> TrialArm {
         let label = problems.required_native_text("armGroups.label", self.label);
         let (kind, unlisted_kind) = super::listed("armGroups.type", self.kind, problems);
-        TrialArm {
-            label,
-            kind,
-            unlisted_kind,
-            description: problems.field("armsInterventions.description", self.description),
-            intervention_names: problems
-                .native_texts("armGroups.interventionNames", self.intervention_names),
+        {
+            let mut record = TrialArm::default();
+            record.label = label;
+            record.kind = kind;
+            record.unlisted_kind = unlisted_kind;
+            record.description = problems.field("armsInterventions.description", self.description);
+            record.intervention_names =
+                problems.native_texts("armGroups.interventionNames", self.intervention_names);
+            record
         }
     }
 }

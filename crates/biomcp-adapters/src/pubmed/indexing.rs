@@ -25,18 +25,15 @@ pub(super) fn parse(
             for qualifier in heading.children("QualifierName")? {
                 if let Some(name) = problems.text("mesh.qualifiers.name", Some(&qualifier.text()?))
                 {
-                    qualifiers.push(MeshQualifier {
-                        name,
-                        major: major(qualifier)?,
-                    });
+                    qualifiers.push(MeshQualifier::new(name, major(qualifier)?));
                 } else {
                     *refusals = crate::Refusal::Refused;
                 }
             }
-            mesh.push(MeshHeading {
-                descriptor: name,
-                major: major(descriptor)?,
-                qualifiers: qualifiers.into(),
+            mesh.push({
+                let mut record = MeshHeading::new(name, major(descriptor)?);
+                record.qualifiers = qualifiers.into();
+                record
             });
         }
     }
@@ -72,11 +69,12 @@ pub(super) fn parse(
             }
         }
     }
-    Ok(ArticleIndexing {
-        mesh: mesh.into(),
-        keywords: keywords.into(),
-        affiliations: affiliations.into(),
-        orcids: orcids.into(),
+    Ok({
+        let mut record = ArticleIndexing::new(affiliations.into());
+        record.mesh = mesh.into();
+        record.keywords = keywords.into();
+        record.orcids = orcids.into();
+        record
     })
 }
 

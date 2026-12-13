@@ -30,8 +30,19 @@ fn date_cells_read_as_iso_or_say_why_not() -> Result<(), biodata::Error> {
         let row = row(cell)?;
         assert_eq!(row.date_of_prequalification.as_ref(), cell, "{cell:?}");
         assert_eq!(
-            row.prequalified_on.map(|date| date.to_string()).as_deref(),
+            row.prequalified_on
+                .as_ref()
+                .and_then(biodata::PublisherDate::date)
+                .map(|date| date.to_string())
+                .as_deref(),
             iso,
+            "{cell:?}"
+        );
+        assert_eq!(
+            row.prequalified_on
+                .as_ref()
+                .and_then(biodata::PublisherDate::source_text),
+            (status == Some(WhoDateStatus::Unreadable)).then_some(cell),
             "{cell:?}"
         );
         assert_eq!(row.prequalified_on_status, status, "{cell:?}");

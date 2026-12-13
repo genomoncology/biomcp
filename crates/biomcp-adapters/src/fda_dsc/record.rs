@@ -8,8 +8,7 @@ use super::read_map::communication;
 /// `id` is FDA's identifier for the communication, as the index lists it (`data-entity-uuid`),
 /// and `page` is the page the index links for it. The index gives the title, address and listed
 /// date; the page gives its own issue and update dates and the Drugs@FDA applications and drug
-/// names it links. A date FDA writes in a form BioMCP does not read is left out, as in BioMCP's
-/// reply. An index that lists no such communication gives `None`; a file without FDA's index
+/// names it links. An unreadable date is kept as FDA wrote it. An index that lists no such communication gives `None`; a file without FDA's index
 /// table, an index table with no rows, an index link outside FDA's `/drugs/` pages, or a page
 /// without FDA's main content or without visible text, is refused, as a live read refuses them.
 pub fn to_communication(

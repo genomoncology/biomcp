@@ -26,7 +26,7 @@
       ],
       "max_bytes": 2100,
       "expect": {
-        "/schema": "biomcp.diagnostic-companion/6",
+        "/schema": "biomcp.diagnostic-companion/7",
         "/page/offset": 0,
         "/page/returned": 1,
         "/page/total": 1,
@@ -48,7 +48,7 @@
       ],
       "max_bytes": 6012,
       "expect": {
-        "/schema": "biomcp.diagnostic-companion/6",
+        "/schema": "biomcp.diagnostic-companion/7",
         "/page/offset": 5,
         "/page/returned": 3,
         "/page/total": 8

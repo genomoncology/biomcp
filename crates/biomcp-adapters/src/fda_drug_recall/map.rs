@@ -3,31 +3,24 @@ use crate::{
     mapped::{Mapped, field_text, push_problem, record},
     raw::Field,
 };
-use biodata::{DrugRecallNumber, PartialDate, Text};
+use biodata::{DrugRecallNumber, PublisherDate, Text};
 use biomcp_types::{DrugRecallCard, DrugRecallHeader, Problem, Source};
 const SOURCE: Source = Source::FdaDrugRecall;
-/// A native openFDA enforcement YYYYMMDD day; another spelling is a field problem.
+/// A compact openFDA enforcement date. A non-string value is a source problem.
 pub(crate) fn date(
     source: Source,
     value: Option<Field<String>>,
     field: &str,
     id: Option<Text>,
     problems: &mut Vec<Problem>,
-) -> Option<PartialDate> {
-    let value = value?;
-    let date = value.value().and_then(|v| {
-        if v.len() != 8 || !v.bytes().all(|b| b.is_ascii_digit()) {
-            return None;
+) -> Option<PublisherDate> {
+    match value? {
+        Field::Value(text) => Some(PublisherDate::from_compact(text.into(), 8)),
+        Field::Invalid(_) => {
+            push_problem(problems, source, id, field);
+            None
         }
-        let year = v.get(..4)?.parse().ok()?;
-        let month = v.get(4..6)?.parse().ok()?;
-        let day = v.get(6..)?.parse().ok()?;
-        PartialDate::new(year, Some(month), Some(day)).ok()
-    });
-    if date.is_none() {
-        push_problem(problems, source, id, field);
     }
-    date
 }
 /// A record without a well-formed recall number has no identity, so it is declined with a
 /// `record.declined` problem naming its raw recall number, or its openFDA `event_id` when the
@@ -77,21 +70,23 @@ pub(super) fn mapped(row: raw::Record) -> Mapped<Option<DrugRecallCard>> {
         };
         admit(&mut problems, SOURCE, id.clone(), field, value)
     };
-    let header = DrugRecallHeader {
-        recall_number,
-        classification: text("classification", row.classification),
-        status: text("status", row.status),
-        firm: text("recalling_firm", row.recalling_firm),
-        product_description: text("product_description", row.product_description),
-        initiated,
-        reported,
+    let header = {
+        let mut record = DrugRecallHeader::new(recall_number);
+        record.classification = text("classification", row.classification);
+        record.status = text("status", row.status);
+        record.firm = text("recalling_firm", row.recalling_firm);
+        record.product_description = text("product_description", row.product_description);
+        record.initiated = initiated;
+        record.reported = reported;
+        record
     };
-    let value = DrugRecallCard {
-        header,
-        reason: text("reason_for_recall", row.reason_for_recall),
-        distribution_pattern: text("distribution_pattern", row.distribution_pattern),
-        code_info: text("code_info", row.code_info),
-        voluntary_mandated: text("voluntary_mandated", row.voluntary_mandated),
+    let value = {
+        let mut record = DrugRecallCard::new(header);
+        record.reason = text("reason_for_recall", row.reason_for_recall);
+        record.distribution_pattern = text("distribution_pattern", row.distribution_pattern);
+        record.code_info = text("code_info", row.code_info);
+        record.voluntary_mandated = text("voluntary_mandated", row.voluntary_mandated);
+        record
     };
     Mapped {
         refusals: crate::Refusal::None,

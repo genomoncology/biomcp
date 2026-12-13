@@ -7,7 +7,7 @@
     {
       "run": [
         "schema",
-        "biomcp.nci-trial-cards/14"
+        "biomcp.nci-trial-cards/15"
       ],
       "expect": {
         "/$defs/Reply_NciTrial/properties": {
@@ -26,7 +26,7 @@
     {
       "run": [
         "schema",
-        "biomcp.nci-trial-page/16"
+        "biomcp.nci-trial-page/17"
       ],
       "expect": {
         "/$defs/Reply_NciTrial/properties": {

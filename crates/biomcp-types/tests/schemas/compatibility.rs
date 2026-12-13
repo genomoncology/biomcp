@@ -1,5 +1,9 @@
 #[path = "compatibility/additive.rs"]
 mod additive;
+#[path = "compatibility/keywords.rs"]
+mod keywords;
+#[path = "compatibility/negation.rs"]
+mod negation;
 #[path = "compatibility/scalars.rs"]
 mod scalars;
 use super::policy::{ContractKind, Reviews};
@@ -32,6 +36,7 @@ struct Shape {
     markdown: bool,
     string_format: Option<String>,
     impossible: bool,
+    conflicts: Option<negation::Conflicts>,
     map_values: bool,
     map_keys: bool,
     map_patterns: BTreeSet<String>,
@@ -101,6 +106,7 @@ fn compatible(
     let (old_name, old_major, path) = identity;
     !(old.map_patterns != new.map_patterns
         || old.impossible != new.impossible
+        || old.conflicts != new.conflicts
         || new.map_values && !old.map_values
         || new.map_keys && !old.map_keys
         || old.markdown && !new.markdown
@@ -198,13 +204,14 @@ fn visit(
         shapes.entry(path.into()).or_default().impossible = !boolean;
         return Ok(());
     }
-    if let Some(negated) = node.get("not") {
-        let object = node.as_object().ok_or("invalid negation")?;
-        if negated.as_object().is_none_or(|value| !value.is_empty())
-            || object
+    if let Some(negated) = node.get("not")
+        && negated.as_object().is_some_and(serde_json::Map::is_empty)
+    {
+        if node.as_object().is_none_or(|object| {
+            object
                 .keys()
                 .any(|key| !["not", "title", "description"].contains(&key.as_str()))
-        {
+        }) {
             return Err("unsupported negation".into());
         }
         shapes.entry(path.into()).or_default().impossible = true;
@@ -213,7 +220,7 @@ fn visit(
     let object = node
         .as_object()
         .ok_or_else(|| format!("unsupported schema at {path}"))?;
-    validate_keywords(object, path)?;
+    keywords::validate(object, path)?;
     if let Some(reference) = node.get("$ref") {
         let reference = reference.as_str().ok_or("invalid reference")?;
         let pointer = reference
@@ -320,6 +327,7 @@ fn descend(
 fn collect(node: &Value, path: &str, shapes: &mut BTreeMap<String, Shape>) -> Check<()> {
     let shape = shapes.entry(path.into()).or_default();
     shape.nodes.push(node.clone());
+    negation::collect(node, &mut shape.conflicts)?;
     if shape.redirect.is_some() {
         return Ok(());
     }
@@ -540,43 +548,6 @@ fn tagged_branches(branches: &Value) -> Check<Vec<(String, &Value)>> {
     Ok(result)
 }
 
-const ANNOTATIONS: &str = concat!(
-    "$schema $id $defs title description default x-enum-descriptions x-extensible-enum ",
-    "x-enum-by-field x-positional x-trailing-section x-section-rule x-comma-separated x-cli-flags x-reply-query-titles x-identifier ",
-    "x-required-component x-required-components x-alias-of x-kept"
-);
-fn validate_keywords(object: &serde_json::Map<String, Value>, path: &str) -> Check<()> {
-    for key in object.keys() {
-        if !concat!(
-            "$ref type enum properties required additionalProperties propertyNames patternProperties ",
-            "anyOf oneOf const items minLength maxLength pattern minimum maximum format ",
-            "minItems maxItems uniqueItems"
-        ).split_whitespace().chain(ANNOTATIONS.split_whitespace()).any(|allowed| allowed == key) {
-            return Err(format!("unsupported keyword {key} at {path}"));
-        }
-    }
-    super::annotations::validate(object)?;
-    // Assertion siblings would intersect, but Shape stores one constraint per path.
-    for composition in ["$ref", "anyOf", "oneOf"] {
-        if object.contains_key(composition)
-            && !(composition == "anyOf" && selectors(&Value::Object(object.clone()))?.is_some())
-            && object.keys().any(|key| {
-                key != composition
-                    && !(key == "format"
-                        && object
-                            .get(key)
-                            .and_then(Value::as_str)
-                            .is_some_and(|format| STRING_FORMATS.contains(&format)))
-                    && !ANNOTATIONS.split_whitespace().any(|allowed| allowed == key)
-            })
-        {
-            return Err(format!(
-                "unsupported assertion sibling of {composition} at {path}"
-            ));
-        }
-    }
-    Ok(())
-}
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 enum Bound {
     Integer(i128),

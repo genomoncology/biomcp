@@ -81,13 +81,13 @@ pub(super) fn decode(
         .value
         .into_iter()
         .map(|[product, signal, additional_information]| {
-            Ok(DrugSafetySignal {
-                product: crate::native_text::admit(&product.text).map_err(|_| BadReply)?,
-                signal: crate::native_text::admit(&signal.text).map_err(|_| BadReply)?,
-                additional_information: additional_information.text.into(),
-                quarter: quarter.clone(),
-                url: url.clone(),
-            })
+            Ok(DrugSafetySignal::new(
+                crate::native_text::admit(&product.text).map_err(|_| BadReply)?,
+                crate::native_text::admit(&signal.text).map_err(|_| BadReply)?,
+                additional_information.text.into(),
+                quarter.clone(),
+                url.clone(),
+            ))
         })
         .collect::<Result<_, BadReply>>()?;
     Ok(Mapped {

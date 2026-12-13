@@ -69,7 +69,7 @@ biomcp get diagnostic GTR000006692.3 --source gtr methods --section-limit 2
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.diagnostic-card/5`](/reference/schemas/biomcp-diagnostic-card-5/), [`biomcp.diagnostic-conditions/7`](/reference/schemas/biomcp-diagnostic-conditions-7/), [`biomcp.diagnostic-genes/7`](/reference/schemas/biomcp-diagnostic-genes-7/), [`biomcp.diagnostic-methods/5`](/reference/schemas/biomcp-diagnostic-methods-5/), [`biomcp.diagnostic-regulatory/4`](/reference/schemas/biomcp-diagnostic-regulatory-4/), [`biomcp.diagnostic-summary/2`](/reference/schemas/biomcp-diagnostic-summary-2/), [`biomcp.diagnostic-supplements/4`](/reference/schemas/biomcp-diagnostic-supplements-4/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.diagnostic-card/6`](/reference/schemas/biomcp-diagnostic-card-6/), [`biomcp.diagnostic-conditions/7`](/reference/schemas/biomcp-diagnostic-conditions-7/), [`biomcp.diagnostic-genes/7`](/reference/schemas/biomcp-diagnostic-genes-7/), [`biomcp.diagnostic-methods/5`](/reference/schemas/biomcp-diagnostic-methods-5/), [`biomcp.diagnostic-regulatory/4`](/reference/schemas/biomcp-diagnostic-regulatory-4/), [`biomcp.diagnostic-summary/2`](/reference/schemas/biomcp-diagnostic-summary-2/), [`biomcp.diagnostic-supplements/4`](/reference/schemas/biomcp-diagnostic-supplements-4/), whose page lists its fields.
 
 ## Next
 

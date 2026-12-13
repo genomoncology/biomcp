@@ -38,13 +38,15 @@ pub(super) fn amp(label: Option<&Text>) -> Option<(Term, Option<Term>)> {
         _ => return None,
     };
     Some((
-        Term {
-            label: label.clone(),
-            codings: Box::new([Coding::AmpAscoCap2017Tier(tier)]),
+        {
+            let mut record = Term::new(label.clone());
+            record.codings = Box::new([Coding::AmpAscoCap2017Tier(tier)]);
+            record
         },
-        level.map(|level| Term {
-            label: label.clone(),
-            codings: Box::new([Coding::AmpAscoCap2017Level(level)]),
+        level.map(|level| {
+            let mut record = Term::new(label.clone());
+            record.codings = Box::new([Coding::AmpAscoCap2017Level(level)]);
+            record
         }),
     ))
 }

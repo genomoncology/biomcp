@@ -12,16 +12,17 @@ pub(super) struct Count {
 }
 impl Count {
     pub(super) fn mapped(self, problems: &mut Problems) -> biodata::PhenotypeAssociationCount {
-        biodata::PhenotypeAssociationCount {
-            key: self.key,
-            category: self.category,
-            label: problems.required_field("association_counts.label", self.label),
-            count: problems.required_field("association_counts.count", self.count),
-            count_direct: problems.field("association_counts.count_direct", self.count_direct),
-            count_with_orthologs: problems.field(
+        {
+            let mut record = biodata::PhenotypeAssociationCount::new(self.key, self.category);
+            record.label = problems.required_field("association_counts.label", self.label);
+            record.count = problems.required_field("association_counts.count", self.count);
+            record.count_direct =
+                problems.field("association_counts.count_direct", self.count_direct);
+            record.count_with_orthologs = problems.field(
                 "association_counts.count_with_orthologs",
                 self.count_with_orthologs,
-            ),
+            );
+            record
         }
     }
 }

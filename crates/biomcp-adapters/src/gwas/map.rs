@@ -7,58 +7,65 @@ pub(super) fn association(
     let exact_p_value = row.exact_p_value();
     problems.extend(row.problems);
     let record = row.association_id.get().to_string().parse().ok();
-    GwasAssociation {
-        id: row.association_id,
-        study: row.accession_id,
-        traits: row.reported_trait.into_iter().map(Into::into).collect(),
-        ontology_traits: row
+    {
+        let mut converted = GwasAssociation::new(row.association_id);
+        // A value below the float range reads 0.0; the exact value is then the only truth.
+        converted.study = row.accession_id;
+        converted.traits = row.reported_trait.into_iter().map(Into::into).collect();
+        converted.ontology_traits = row
             .efo_traits
             .into_iter()
-            .map(|t| biodata::GwasTrait::new(t.efo_id, t.efo_trait))
-            .collect(),
-        alleles: row
+            .map(|t| {
+                let mut term = biodata::GwasTrait::new(t.efo_id);
+                term.label = t.efo_trait;
+                term
+            })
+            .collect();
+        converted.alleles = row
             .snp_allele
             .into_iter()
-            .map(|a| GwasEffectAllele {
-                rs_id: a.rs_id,
-                allele: a.effect_allele,
+            .map(|a| {
+                let mut record = GwasEffectAllele::new(a.rs_id);
+                record.allele = a.effect_allele;
+                record
             })
-            .collect(),
-        catalog_alleles: row.catalog_alleles.into(),
-        multi_snp_haplotype: row.multi_snp_haplotype == Some(true),
-        snp_interaction: row.snp_interaction == Some(true),
-        // A value below the float range reads 0.0; the exact value is then the only truth.
-        p_value: row
+            .collect();
+        converted.catalog_alleles = row.catalog_alleles.into();
+        converted.multi_snp_haplotype = row.multi_snp_haplotype == Some(true);
+        converted.snp_interaction = row.snp_interaction == Some(true);
+        converted.p_value = row
             .p_value
-            .filter(|p| p.get() != 0.0 || exact_p_value.is_none()),
-        exact_p_value,
-        author: optional_text(row.author.clone(), "first_author", record.clone(), problems),
-        mapped_genes: row
+            .filter(|p| p.get() != 0.0 || exact_p_value.is_none());
+        converted.exact_p_value = exact_p_value;
+        converted.author =
+            optional_text(row.author.clone(), "first_author", record.clone(), problems);
+        converted.mapped_genes = row
             .mapped_gene
             .clone()
             .unwrap_or_default()
             .into_iter()
             .map(Into::into)
-            .collect(),
-        locations: row
+            .collect();
+        converted.locations = row
             .locations
             .clone()
             .unwrap_or_default()
             .into_iter()
             .map(Into::into)
-            .collect(),
-        ci_lower: row.ci_lower,
-        ci_upper: row.ci_upper,
-        beta: optional_text(row.beta, "beta", record.clone(), problems),
-        odds_ratio: row.or_per_copy_num,
-        risk_frequency: optional_text(
+            .collect();
+        converted.ci_lower = row.ci_lower;
+        converted.ci_upper = row.ci_upper;
+        converted.beta = optional_text(row.beta, "beta", record.clone(), problems);
+        converted.odds_ratio = row.or_per_copy_num;
+        converted.risk_frequency = optional_text(
             row.risk_frequency,
             "risk_frequency",
             record.clone(),
             problems,
-        ),
-        interval: optional_text(row.range, "range", record.clone(), problems),
-        publication: optional_text(row.pubmed_id, "pubmed_id", record.clone(), problems),
+        );
+        converted.interval = optional_text(row.range, "range", record.clone(), problems);
+        converted.publication = optional_text(row.pubmed_id, "pubmed_id", record.clone(), problems);
+        converted
     }
 }
 

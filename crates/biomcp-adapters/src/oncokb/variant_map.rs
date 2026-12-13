@@ -48,16 +48,19 @@ pub(super) fn records(mut row: Annotation, tumor_type: Text) -> Mapped<VariantOn
             hgvsg: row.query.hgvs,
             build: row.query.reference_genome,
             tumor_type,
-            variant: CuratedVariant {
-                hugo_symbol,
-                alteration,
-                data_version: release,
-                last_update: crate::mapped::optional_text(row.last_update, "lastUpdate", &mut cx),
-                variant_exist: cx.field("variantExist", row.variant_exist),
-                gene_exist: cx.field("geneExist", row.gene_exist),
-                vus: cx.field("vus", row.vus),
-                hotspot: cx.field("hotspot", row.hotspot),
-                allele_exist: cx.field("alleleExist", row.allele_exist),
+            variant: {
+                let mut record = CuratedVariant::default();
+                record.hugo_symbol = hugo_symbol;
+                record.alteration = alteration;
+                record.data_version = release;
+                record.last_update =
+                    crate::mapped::optional_text(row.last_update, "lastUpdate", &mut cx);
+                record.variant_exist = cx.field("variantExist", row.variant_exist);
+                record.gene_exist = cx.field("geneExist", row.gene_exist);
+                record.vus = cx.field("vus", row.vus);
+                record.hotspot = cx.field("hotspot", row.hotspot);
+                record.allele_exist = cx.field("alleleExist", row.allele_exist);
+                record
             },
             total,
             records: records.into(),

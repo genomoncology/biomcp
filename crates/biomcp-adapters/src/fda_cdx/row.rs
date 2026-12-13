@@ -1,7 +1,7 @@
 //! One stored FDA companion row as a reply row that states each cell's text once.
 use biodata::{
     CompanionBiomarkerText, CompanionDiagnosticRelation, CompanionRowLinks, CompanionRowText,
-    DiagnosticCell, FdaDrugApplication, PartialDate,
+    DiagnosticCell, FdaDrugApplication, PublisherDate,
 };
 use biomcp_types::{
     CompanionColumn, CompanionDiagnosticRow, CompanionMatch, CompanionOwned, DiagnosticSearch,
@@ -122,7 +122,7 @@ fn match_basis(query: &DiagnosticSearch) -> Box<[CompanionMatch]> {
 /// FDA's original row with its date, each cell's text under one name, and its links by cell.
 pub(super) fn reply(
     native: super::raw::Native,
-    date: Option<PartialDate>,
+    date: Option<PublisherDate>,
     query: &DiagnosticSearch,
 ) -> CompanionDiagnosticRow {
     let name_match = query
@@ -143,27 +143,29 @@ pub(super) fn reply(
             drug_applications,
             ..
         } => CompanionDiagnosticRow::Individual {
-            shared: CompanionRowText {
-                row_date: date,
-                diagnostic: Some(line(&cells.diagnostic.text)),
-                indication: Some(line(&cells.indication.text)),
-                device: text(&cells.device),
-                drug: text(&cells.drug),
+            shared: {
+                let mut record = CompanionRowText::default();
+                record.row_date = date;
+                record.diagnostic = Some(line(&cells.diagnostic.text));
+                record.indication = Some(line(&cells.indication.text));
+                record.device = text(&cells.device);
+                record.drug = text(&cells.drug);
+                record
             },
-            biomarkers: CompanionBiomarkerText {
-                biomarker: text(&cells.biomarker),
-                biomarker_details: text(&cells.details),
+            biomarkers: {
+                let mut record = CompanionBiomarkerText::default();
+                record.biomarker = text(&cells.biomarker);
+                record.biomarker_details = text(&cells.details);
+                record
             },
             biomarker_negated: negated(&cells.biomarker),
             owned: CompanionOwned {
                 index,
-                links: CompanionRowLinks {
-                    diagnostic: cells.diagnostic.links,
-                    indication: cells.indication.links,
-                    device: cells.device.links,
-                    drug: cells.drug.links,
-                    biomarker: cells.biomarker.links,
-                    biomarker_details: cells.details.links,
+                links: {
+                    let mut record = common_links(cells.diagnostic, cells.indication, cells.device, cells.drug);
+                    record.biomarker = cells.biomarker.links;
+                    record.biomarker_details = cells.details.links;
+                    record
                 },
                 name_match,
                 matched,
@@ -178,22 +180,18 @@ pub(super) fn reply(
             drug_applications,
             ..
         } => CompanionDiagnosticRow::Group {
-            shared: CompanionRowText {
-                row_date: date,
-                diagnostic: Some(line(&cells.diagnostic.text)),
-                indication: Some(line(&cells.indication.text)),
-                device: text(&cells.device),
-                drug: text(&cells.drug_group),
+            shared: {
+                let mut record = CompanionRowText::default();
+                record.row_date = date;
+                record.diagnostic = Some(line(&cells.diagnostic.text));
+                record.indication = Some(line(&cells.indication.text));
+                record.device = text(&cells.device);
+                record.drug = text(&cells.drug_group);
+                record
             },
             owned: CompanionOwned {
                 index,
-                links: CompanionRowLinks {
-                    diagnostic: cells.diagnostic.links,
-                    indication: cells.indication.links,
-                    device: cells.device.links,
-                    drug: cells.drug_group.links,
-                    ..CompanionRowLinks::default()
-                },
+                links: common_links(cells.diagnostic, cells.indication, cells.device, cells.drug_group),
                 name_match,
                 matched,
                 device_ids,
@@ -201,4 +199,18 @@ pub(super) fn reply(
             },
         },
     }
+}
+
+fn common_links(
+    diagnostic: DiagnosticCell,
+    indication: DiagnosticCell,
+    device: DiagnosticCell,
+    drug: DiagnosticCell,
+) -> CompanionRowLinks {
+    let mut links = CompanionRowLinks::default();
+    links.diagnostic = diagnostic.links;
+    links.indication = indication.links;
+    links.device = device.links;
+    links.drug = drug.links;
+    links
 }

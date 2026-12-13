@@ -53,8 +53,8 @@ pub(super) fn submission(
         *refusals = crate::Refusal::Refused;
         return Ok(Vec::new());
     };
-    let detail = super::detail::submission(record, problems)?;
     if unclassified_record {
+        let detail = super::detail::submission(record, None, problems)?;
         return Ok(vec![unclassified(
             AssertionKind::Scv,
             attribution,
@@ -67,10 +67,10 @@ pub(super) fn submission(
     let class = class.ok_or(BadReply)?;
     let review = problems.text("review_status", class.value(&["ReviewStatus"])?.as_deref());
     classified_submission(
+        record,
         class,
         attribution,
         subject,
-        detail,
         review,
         problems,
         refusals,
@@ -78,10 +78,10 @@ pub(super) fn submission(
 }
 
 fn classified_submission(
+    record: Element<'_>,
     class: Element<'_>,
     attribution: Attribution,
     subject: VariantRef,
-    detail: AssertionDetail,
     review: Option<biodata::Text>,
     problems: &mut crate::mapped::Problems,
     refusals: &mut crate::Refusal,
@@ -94,7 +94,7 @@ fn classified_submission(
             *refusals = crate::Refusal::Refused;
             continue;
         };
-        let mut detail = detail.clone();
+        let mut detail = super::detail::submission(record, Some(value), problems)?;
         detail.impact_assertion_type = problems.text(
             "impact_assertion_type",
             value.attr("ClinicalImpactAssertionType")?.as_deref(),
@@ -121,7 +121,7 @@ fn classified_submission(
             label,
             attribution.clone(),
             subject.clone(),
-            detail.clone(),
+            detail,
             review.clone(),
         ));
     }
@@ -139,10 +139,11 @@ pub(super) fn unclassified_rcv(
         *refusals = crate::Refusal::Refused;
         return Ok(None);
     };
-    let detail = AssertionDetail {
-        conditions_missing: conditions.is_empty(),
-        conditions: conditions.into(),
-        ..Default::default()
+    let detail = {
+        let mut record = AssertionDetail::default();
+        record.conditions_missing = conditions.is_empty();
+        record.conditions = conditions.into();
+        record
     };
     unclassified(
         AssertionKind::Rcv,
@@ -206,17 +207,15 @@ pub(super) fn attribution(
         problems.required::<()>(field, None);
         return Ok(None);
     }
-    Ok(Some(Attribution {
-        approved: None,
-        published: None,
-        source: Source::ClinVar.text(),
-        record: Some(text(&id)?),
-        version: problems.checked_text("version", version.as_deref()),
-        release: None,
-        submitter: problems.text("submitter", submitter.as_deref()),
-        evaluated: problems.optional("evaluated", evaluated.map(|s| s.parse())),
-        url: Some(text(&format!(
+    Ok(Some({
+        let mut record = Attribution::new(Source::ClinVar.text());
+        record.record = Some(text(&id)?);
+        record.version = problems.checked_text("version", version.as_deref());
+        record.submitter = problems.text("submitter", submitter.as_deref());
+        record.evaluated = evaluated.as_deref().map(biodata::PublisherDate::from_text);
+        record.url = Some(text(&format!(
             "https://www.ncbi.nlm.nih.gov/clinvar/?term={full}"
-        ))?),
+        ))?);
+        record
     }))
 }

@@ -87,10 +87,10 @@ pub struct DrugSafetyCommunicationCard {
 }
 
 impl ResponseBody for DrugSafetyCommunicationPage {
-    const SCHEMA: &'static str = "biomcp.drug-safety-communications/1";
+    const SCHEMA: &'static str = "biomcp.drug-safety-communications/2";
     type Query = DrugSearch;
 }
 impl ResponseBody for DrugSafetyCommunicationCard {
-    const SCHEMA: &'static str = "biomcp.drug-safety-communication/1";
+    const SCHEMA: &'static str = "biomcp.drug-safety-communication/2";
     type Query = DrugGet;
 }

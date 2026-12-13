@@ -97,10 +97,7 @@ fn context(
                     offset: 0,
                     total: Some(total),
                     truncated: Some(truncated),
-                    release: biodata::SourceRelease {
-                        version: None,
-                        updated: None,
-                    },
+                    release: biodata::SourceRelease::default(),
                     content_revision: None,
                     retrieved: received_date(page.metadata.fetched),
                 },

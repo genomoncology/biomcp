@@ -247,20 +247,13 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
             }
           ],
           "description": "Date the publisher approved the record, distinct from evaluation and publication."
-        },
-        "citations": {
-          "description": "PubMed citations the publisher gives, including those for the assertion method.",
-          "items": {
-            "$ref": "#/$defs/Reply_Pmid"
-          },
-          "type": "array"
         },
         "comments": {
           "description": "Classification comments in publisher order, without extracting clinical claims.",
@@ -356,23 +349,30 @@
           },
           "type": "array"
         },
-        "origins": {
-          "description": "Allele origin labels, one per observation, without reducing several to one.",
+        "observations": {
+          "description": "Every observation the publisher lists, in its order; identical observations repeat.",
           "items": {
-            "$ref": "#/$defs/Reply_Text"
+            "$ref": "#/$defs/Reply_AssertionObservation"
           },
           "type": "array"
         },
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
             }
           ],
           "description": "Date the publisher made the record public; never an inferred evaluation date."
+        },
+        "references": {
+          "description": "Every reference the publisher gives, with its role, identifier system and original ID.",
+          "items": {
+            "$ref": "#/$defs/Reply_SourceReference"
+          },
+          "type": "array"
         },
         "summary": {
           "anyOf": [
@@ -464,6 +464,56 @@
       ],
       "type": "string"
     },
+    "Reply_AssertionObservation": {
+      "description": "One observation a publisher lists for an assertion, such as one sample group.",
+      "properties": {
+        "affected_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whether the observed individuals were affected, in the publisher's wording."
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Collection method of the observation as the publisher wrote it, such as clinical testing."
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Allele origin of the observed sample as the publisher wrote it, such as germline."
+        },
+        "species": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Species of the observed sample as the publisher wrote it."
+        }
+      },
+      "type": "object"
+    },
     "Reply_AssertionSource": {
       "description": "Native assertion provider.",
       "enum": [
@@ -478,7 +528,7 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -489,7 +539,7 @@
         "evaluated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -500,7 +550,7 @@
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -1801,6 +1851,31 @@
       ],
       "type": "object"
     },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
       "type": "string",
@@ -2429,6 +2504,79 @@
         "state"
       ],
       "type": "object"
+    },
+    "Reply_SourceReference": {
+      "description": "One reference a publisher gives for an assertion, with the role the publisher gives it and\nits original identifier.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Reference identifier exactly as the publisher wrote it."
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Assessment method label the reference documents, when the publisher groups it under one."
+        },
+        "role": {
+          "$ref": "#/$defs/Reply_SourceReferenceRole",
+          "description": "Whether the reference supports the classification or documents the assessment method."
+        },
+        "system": {
+          "$ref": "#/$defs/Reply_SourceReferenceSystem",
+          "description": "Identifier system of the reference: PubMed, DOI, Bookshelf or other."
+        },
+        "system_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher's own name for an identifier system outside the listed ones, such as ASCO."
+        }
+      },
+      "required": [
+        "role",
+        "system",
+        "id"
+      ],
+      "type": "object"
+    },
+    "Reply_SourceReferenceRole": {
+      "description": "Role a publisher gives a reference: support for the classification or documentation of the method.",
+      "enum": [
+        "classification_support",
+        "method"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Cited in support of the classification.",
+        " Cited for the assessment method, never as support."
+      ]
+    },
+    "Reply_SourceReferenceSystem": {
+      "description": "Identifier system of a publisher reference.",
+      "enum": [
+        "pubmed",
+        "doi",
+        "bookshelf",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " PubMed identifier.",
+        " Digital Object Identifier.",
+        " NCBI Bookshelf accession, such as NBK1116.",
+        " Another system, named by the reference's system_name."
+      ]
     },
     "Reply_SourceReleaseDate": {
       "description": "A release date or month exactly as the publisher writes it; an unfamiliar form is kept as text.",
@@ -3395,8 +3543,8 @@
       "type": "string"
     },
     "Reply_TranscriptReference": {
-      "description": "A transcript reference in versioned Accession or unversioned AccessionBase form.",
-      "pattern": "(^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$|^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})|ENS[GTP][0-9]{11}|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$)",
+      "description": "A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.",
+      "pattern": "^(?:(?:N[MR]|X[MR])_(?:[0-9]{6}|(?!000)[0-9]{9})(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|ENST[0-9]{11}(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))t0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))$",
       "type": "string"
     },
     "Reply_UnmappedAssertion": {
@@ -3685,7 +3833,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.variant-assertions/10",
+  "$id": "biomcp.variant-assertions/11",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -3762,7 +3910,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.variant-assertions/10",
+      "const": "biomcp.variant-assertions/11",
       "type": "string"
     },
     "sources": {

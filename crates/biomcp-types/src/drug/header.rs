@@ -33,18 +33,11 @@ pub struct DrugHeader {
 impl DrugHeader {
     /// A header for one record of `source`, with no name, revision or links yet.
     pub fn new(source: DrugSource, id: DrugId, identity_level: DrugIdentityLevel) -> Self {
-        Self::of(DrugIdentity {
+        Self::of(DrugIdentity::new(
             id,
-            namespace: sourced::namespace(source),
-            name: None,
+            sourced::namespace(source),
             identity_level,
-            r#type: None,
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
-            url: None,
-        })
+        ))
     }
     /// A header for an identity whose namespace is a drug source's spelling.
     pub fn of(identity: DrugIdentity) -> Self {

@@ -51,7 +51,7 @@ pub(super) struct Stated {
     pub(super) title: Option<crate::native_text::NativeText>,
     pub(super) venue: Option<String>,
     pub(super) year: Option<u16>,
-    pub(super) date: Option<biodata::PartialDate>,
+    pub(super) date: Option<biodata::PublisherDate>,
     pub(super) authors: Option<Vec<biodata::AuthorByline>>,
 }
 
@@ -77,21 +77,20 @@ impl Stated {
                 .map(crate::raw::Field::Value),
         );
         let first = self.authors.as_ref().and_then(|a| a.first());
-        Some(ArticleCitation {
-            pmid: ids.and_then(|v| v.pmid()),
-            pmcid: ids.and_then(|v| v.pmcid()),
-            doi: ids.and_then(|v| v.doi().cloned()),
-            europepmc_id: None,
-            title: Some(title.into()),
-            journal,
-            electronic_date: None,
-            date,
-            types: Box::default(),
-            unlisted_types: Box::default(),
-            types_unknown: true,
-            first_author: first.and_then(|a| a.name.clone()),
-            first_author_id: first.and_then(|a| a.id.clone()),
-            author_count: self.authors.as_ref().map_or(0, |a| a.len() as u32),
+        Some({
+            let mut record =
+                ArticleCitation::new(self.authors.as_ref().map_or(0, |a| a.len() as u32));
+            record.pmid = ids.and_then(|v| v.pmid());
+            record.pmcid = ids.and_then(|v| v.pmcid());
+            record.doi = ids.and_then(|v| v.doi().cloned());
+            record.title = Some(title.into());
+            record.journal = journal;
+            record.date = date;
+
+            record.types_unknown = true;
+            record.first_author = first.and_then(|a| a.name.clone());
+            record.first_author_id = first.and_then(|a| a.id.clone());
+            record
         })
     }
 }

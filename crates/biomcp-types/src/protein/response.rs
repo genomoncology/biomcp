@@ -44,7 +44,7 @@ pub struct ProteinDomains {
     pub coordinate_note: Option<Box<str>>,
 }
 impl ResponseBody for ProteinDomains {
-    const SCHEMA: &'static str = "biomcp.protein-domains/9";
+    const SCHEMA: &'static str = "biomcp.protein-domains/10";
     type Query = ProteinDomainsQuery;
 }
 page!(
@@ -70,7 +70,7 @@ pub struct ProteinComplexes {
     pub items: Box<[ProteinComplexHeader]>,
 }
 impl ResponseBody for ProteinComplexes {
-    const SCHEMA: &'static str = "biomcp.protein-complexes/6";
+    const SCHEMA: &'static str = "biomcp.protein-complexes/7";
     type Query = ProteinRelationQuery;
 }
 page!(
@@ -101,7 +101,7 @@ pub struct ProteinCard {
     pub coordinate_note: Option<Box<str>>,
 }
 impl ResponseBody for ProteinCard {
-    const SCHEMA: &'static str = "biomcp.protein-card/13";
+    const SCHEMA: &'static str = "biomcp.protein-card/14";
     type Query = ProteinGet;
 }
 /// One requested identity and its source outcome, without first-hit selection.
@@ -168,7 +168,7 @@ pub struct ProteinSequenceResult {
     pub sequence: ProteinSequence,
 }
 impl ResponseBody for ProteinSequenceResult {
-    const SCHEMA: &'static str = "biomcp.protein-sequence/5";
+    const SCHEMA: &'static str = "biomcp.protein-sequence/6";
     type Query = ProteinSequenceQuery;
 }
 /// Whole source function paragraphs and their own evidence.

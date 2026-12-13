@@ -20,11 +20,7 @@ pub(super) fn rows(
             *refusals = crate::Refusal::Refused;
             continue;
         };
-        let mut row = ArticleReference {
-            id,
-            pmid: None,
-            doi: None,
-        };
+        let mut row = ArticleReference::new(id);
         for node in blocks::descendants(reference.0, "pub-id")? {
             let value = node.text()?;
             match node.attr("pub-id-type")?.as_deref() {
@@ -71,9 +67,12 @@ pub(super) fn paragraphs(xml: &str) -> Result<Vec<ArticleParagraph>, BadReply> {
     blocks::descendants(xml, "p")?
         .into_iter()
         .map(|node| {
-            Ok(ArticleParagraph {
-                markdown: SourceText::from(super::markdown::inline(node.0)?.trim()),
-                references: ids(node.0)?,
+            Ok({
+                let mut record = ArticleParagraph::new(SourceText::from(
+                    super::markdown::inline(node.0)?.trim(),
+                ));
+                record.references = ids(node.0)?;
+                record
             })
         })
         .collect()

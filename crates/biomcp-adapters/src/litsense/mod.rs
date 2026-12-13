@@ -96,10 +96,12 @@ fn read(leg: &Leg<'_>, term: &str) -> Result<Search, RequestError> {
             citation: Default::default(),
             contexts: None,
             header: None,
-            sentence: (!empty).then_some(ArticleSentence {
-                license: sentence.license,
-                section,
-                text,
+            sentence: (!empty).then_some({
+                let mut record = ArticleSentence::default();
+                record.license = sentence.license;
+                record.section = section;
+                record.text = text;
+                record
             }),
         });
     }
@@ -161,10 +163,12 @@ pub fn to_sentences(reply: &[u8]) -> Result<Vec<ArticleSentence>, crate::Convert
         .0
         .into_iter()
         .filter_map(Field::value)
-        .map(|sentence| ArticleSentence {
-            license: sentence.license,
-            section: sentence.section.and_then(Field::value),
-            text: sentence.text.and_then(Field::value).map(Into::into),
+        .map(|sentence| {
+            let mut record = ArticleSentence::default();
+            record.license = sentence.license;
+            record.section = sentence.section.and_then(Field::value);
+            record.text = sentence.text.and_then(Field::value).map(Into::into);
+            record
         })
         .collect())
 }

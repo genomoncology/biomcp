@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search pathway
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Search human biological pathways. Sources: reactome, wikipathways.
@@ -50,7 +50,7 @@ biomcp search pathway Hemostasis
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.pathway-page/9`](/reference/schemas/biomcp-pathway-page-9/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.pathway-page/10`](/reference/schemas/biomcp-pathway-page-10/), whose page lists its fields.
 
 ## Next
 

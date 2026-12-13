@@ -115,20 +115,23 @@ fn push(
     out.push(Part {
         meta: TextPart {
             number: u32::try_from(out.len() + 1).map_err(|_| BadReply)?,
-            part: ArticleBodyPart {
-                title: source
+            part: {
+                let mut record = ArticleBodyPart::new(source.kind);
+                record.title = source
                     .title
                     .as_ref()
-                    .and_then(|v| problems.text("parts.title", Some(v))),
-                kind: source.kind,
+                    .and_then(|v| problems.text("parts.title", Some(v)));
+                record
             },
             tokens: u32::try_from((bytes + 2).div_ceil(4)).map_err(|_| BadReply)?,
         },
         rows,
         continuation: false,
-        context: ArticleBodyContext {
-            heading_path: source.path.clone().into(),
-            table_heading: source.context.as_deref().map(SourceText::from),
+        context: {
+            let mut record = ArticleBodyContext::default();
+            record.heading_path = source.path.clone().into();
+            record.table_heading = source.context.as_deref().map(SourceText::from);
+            record
         },
         separator: source.separator(),
     });

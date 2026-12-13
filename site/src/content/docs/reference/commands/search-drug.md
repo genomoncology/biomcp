@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search drug
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-13
 ---
 
 Search drugs and medicines by name, source label indication or mechanism of action. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, fda-safety-signals, fda-withdrawn-approvals, mychem, openfda-label, opentargets, purple-book, who-eml, who-pq.
@@ -68,7 +68,7 @@ biomcp search drug Tibsovo --source ema --limit 1 --offset 1 --fresh
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.drug-fda-page/8`](/reference/schemas/biomcp-drug-fda-page-8/), [`biomcp.drug-page/8`](/reference/schemas/biomcp-drug-page-8/), [`biomcp.drug-purple-book-page/2`](/reference/schemas/biomcp-drug-purple-book-page-2/), [`biomcp.drug-purple-book-products/2`](/reference/schemas/biomcp-drug-purple-book-products-2/), [`biomcp.drug-recall-page/5`](/reference/schemas/biomcp-drug-recall-page-5/), [`biomcp.drug-safety-communications/1`](/reference/schemas/biomcp-drug-safety-communications-1/), [`biomcp.drug-safety-signal-page/1`](/reference/schemas/biomcp-drug-safety-signal-page-1/), [`biomcp.drug-who-page/6`](/reference/schemas/biomcp-drug-who-page-6/), [`biomcp.drug-withdrawal-page/1`](/reference/schemas/biomcp-drug-withdrawal-page-1/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.drug-fda-page/9`](/reference/schemas/biomcp-drug-fda-page-9/), [`biomcp.drug-page/9`](/reference/schemas/biomcp-drug-page-9/), [`biomcp.drug-purple-book-page/2`](/reference/schemas/biomcp-drug-purple-book-page-2/), [`biomcp.drug-purple-book-products/2`](/reference/schemas/biomcp-drug-purple-book-products-2/), [`biomcp.drug-recall-page/6`](/reference/schemas/biomcp-drug-recall-page-6/), [`biomcp.drug-safety-communications/2`](/reference/schemas/biomcp-drug-safety-communications-2/), [`biomcp.drug-safety-signal-page/1`](/reference/schemas/biomcp-drug-safety-signal-page-1/), [`biomcp.drug-who-page/7`](/reference/schemas/biomcp-drug-who-page-7/), [`biomcp.drug-withdrawal-page/1`](/reference/schemas/biomcp-drug-withdrawal-page-1/), whose page lists its fields.
 
 ## Next
 

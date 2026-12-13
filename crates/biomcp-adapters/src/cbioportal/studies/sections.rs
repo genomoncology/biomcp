@@ -39,20 +39,20 @@ struct Profile {
 impl Profile {
     fn mapped(self, problems: &mut Problems) -> StudyProfile {
         problems.record = crate::mapped::record(&self.molecular_profile_id);
-        StudyProfile {
-            molecular_profile_id: self.molecular_profile_id,
-            study_id: self.study_id,
-            molecular_alteration_type: problems
-                .required_field("molecularAlterationType", self.molecular_alteration_type),
-            datatype: problems.required_field("datatype", self.datatype),
-            name: problems.required_field("name", self.name),
-            description: problems.required_field("description", self.description),
-            generic_assay_type: problems.field("genericAssayType", self.generic_assay_type),
-            patient_level: problems.required_field("patientLevel", self.patient_level),
-            show_profile_in_analysis_tab: problems.required_field(
+        {
+            let mut record = StudyProfile::new(self.molecular_profile_id, self.study_id);
+            record.molecular_alteration_type =
+                problems.required_field("molecularAlterationType", self.molecular_alteration_type);
+            record.datatype = problems.required_field("datatype", self.datatype);
+            record.name = problems.required_field("name", self.name);
+            record.description = problems.required_field("description", self.description);
+            record.generic_assay_type = problems.field("genericAssayType", self.generic_assay_type);
+            record.patient_level = problems.required_field("patientLevel", self.patient_level);
+            record.show_profile_in_analysis_tab = problems.required_field(
                 "showProfileInAnalysisTab",
                 self.show_profile_in_analysis_tab,
-            ),
+            );
+            record
         }
     }
 }
@@ -70,13 +70,13 @@ struct SampleList {
 impl SampleList {
     fn mapped(self, problems: &mut Problems) -> StudySampleList {
         problems.record = crate::mapped::record(&self.sample_list_id);
-        StudySampleList {
-            sample_list_id: self.sample_list_id,
-            study_id: self.study_id,
-            category: problems.required_field("category", self.category),
-            name: problems.required_field("name", self.name),
-            description: problems.required_field("description", self.description),
-            sample_count: problems.field("sampleCount", self.sample_count),
+        {
+            let mut record = StudySampleList::new(self.sample_list_id, self.study_id);
+            record.category = problems.required_field("category", self.category);
+            record.name = problems.required_field("name", self.name);
+            record.description = problems.required_field("description", self.description);
+            record.sample_count = problems.field("sampleCount", self.sample_count);
+            record
         }
     }
 }

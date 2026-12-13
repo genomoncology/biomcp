@@ -31,27 +31,29 @@ impl Record {
             record: crate::mapped::record(&self.pma_number),
             list: Vec::new(),
         };
-        let value = DeviceSubmission {
-            pma_number: self.pma_number,
-            supplement_number: self.supplement_number,
-            trade_name: p.field("trade_name", self.trade_name),
-            applicant: p.field("applicant", self.applicant),
-            generic_name: p.field("generic_name", self.generic_name),
-            decision_date: p.field("decision_date", self.decision_date),
-            decision_code: p.field("decision_code", self.decision_code),
-            date_received: p.field("date_received", self.date_received),
-            fed_reg_notice_date: p.field("fed_reg_notice_date", self.fed_reg_notice_date),
-            advisory_committee: p.field("advisory_committee", self.advisory_committee),
-            advisory_committee_description: p.field(
+        let value = {
+            let mut record = DeviceSubmission::new(self.pma_number);
+            record.supplement_number = self.supplement_number;
+            record.trade_name = p.field("trade_name", self.trade_name);
+            record.applicant = p.field("applicant", self.applicant);
+            record.generic_name = p.field("generic_name", self.generic_name);
+            record.decision_date = p.field("decision_date", self.decision_date);
+            record.decision_code = p.field("decision_code", self.decision_code);
+            record.date_received = p.field("date_received", self.date_received);
+            record.fed_reg_notice_date = p.field("fed_reg_notice_date", self.fed_reg_notice_date);
+            record.advisory_committee = p.field("advisory_committee", self.advisory_committee);
+            record.advisory_committee_description = p.field(
                 "advisory_committee_description",
                 self.advisory_committee_description,
-            ),
-            product_code: p.field("product_code", self.product_code),
-            supplement_type: p.field("supplement_type", self.supplement_type),
-            supplement_reason: p.field("supplement_reason", self.supplement_reason),
-            ao_statement: p.field("ao_statement", self.ao_statement),
-            docket_number: p.field("docket_number", self.docket_number),
-            expedited_review_flag: p.field("expedited_review_flag", self.expedited_review_flag),
+            );
+            record.product_code = p.field("product_code", self.product_code);
+            record.supplement_type = p.field("supplement_type", self.supplement_type);
+            record.supplement_reason = p.field("supplement_reason", self.supplement_reason);
+            record.ao_statement = p.field("ao_statement", self.ao_statement);
+            record.docket_number = p.field("docket_number", self.docket_number);
+            record.expedited_review_flag =
+                p.field("expedited_review_flag", self.expedited_review_flag);
+            record
         };
         crate::Mapped {
             refusals: crate::Refusal::None,

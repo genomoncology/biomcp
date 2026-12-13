@@ -52,6 +52,6 @@ pub struct ArticleCards {
     pub items: Box<[ArticleCardItem]>,
 }
 impl super::ResponseBody for ArticleCards {
-    const SCHEMA: &'static str = "biomcp.article-cards/11";
+    const SCHEMA: &'static str = "biomcp.article-cards/12";
     type Query = ArticleGet;
 }

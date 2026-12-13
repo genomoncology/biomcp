@@ -190,15 +190,16 @@ fn records(
         records.push(CosmicFragment {
             myvariant_record: id.clone(),
             identity: CosmicIdentity::Unverified,
-            record: CosmicRecord {
-                cosmic_id,
-                reference: problems.field("cosmic.ref", row.reference),
-                alternate: problems.field("cosmic.alt", row.alt),
-                chromosome,
-                hg19,
-                mut_nt: problems.field("cosmic.mut_nt", row.mut_nt),
-                mut_freq: problems.field("cosmic.mut_freq", row.mut_freq),
-                tumor_site,
+            record: {
+                let mut record = CosmicRecord::new(cosmic_id);
+                record.reference = problems.field("cosmic.ref", row.reference);
+                record.alternate = problems.field("cosmic.alt", row.alt);
+                record.chromosome = chromosome;
+                record.hg19 = hg19;
+                record.mut_nt = problems.field("cosmic.mut_nt", row.mut_nt);
+                record.mut_freq = problems.field("cosmic.mut_freq", row.mut_freq);
+                record.tumor_site = tumor_site;
+                record
             },
         });
     }

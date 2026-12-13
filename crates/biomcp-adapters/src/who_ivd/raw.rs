@@ -31,14 +31,14 @@ impl Row for Native {
 }
 impl From<Native> for WhoIvdRow {
     fn from(row: Native) -> Self {
-        Self {
-            product_name: row.product_name,
-            product_code: row.product_code,
-            assay_format: row.assay_format,
-            manufacturer: row.manufacturer,
-            marker: row.marker,
-            regulatory_version: row.regulatory_version,
-            prequalification_year: row.prequalification_year,
-        }
+        Self::new(
+            row.product_name,
+            row.product_code,
+            row.assay_format,
+            row.manufacturer,
+            row.marker,
+            row.regulatory_version,
+            row.prequalification_year,
+        )
     }
 }

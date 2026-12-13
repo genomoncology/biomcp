@@ -140,7 +140,7 @@ fn page(
     )
     .map(|received| (received.value, received.meta))?;
     let (records, total, updated) = match reply {
-        raw::Response::Page { meta, results } => (results, meta.results.total, meta.last_updated),
+        raw::Response::Page { meta, results } => (results, meta.results.total, meta.last_updated()),
         raw::Response::Absent { .. } => (Vec::new(), 0, None),
     };
     let problems = records

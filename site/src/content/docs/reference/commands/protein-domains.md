@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein domains
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Get protein domains and families from InterPro. Sources: interpro.
@@ -42,7 +42,7 @@ biomcp protein domains P00533 --limit 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-domains/9`](/reference/schemas/biomcp-protein-domains-9/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.protein-domains/10`](/reference/schemas/biomcp-protein-domains-10/), whose page lists its fields.
 
 ## Next
 

@@ -5,7 +5,7 @@ use crate::{
 };
 use biodata::{
     AuthorByline, AuthorPaperAccess, AuthorPaperDetail, AuthorPaperExternalId, AuthorPaperHeader,
-    PartialDate, SemanticScholarId, Text,
+    SemanticScholarId, Text,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -50,7 +50,7 @@ struct Raw {
     abstract_text: Option<Field<NativeText>>,
     #[serde(rename = "biomcpAbstractWithheld")]
     text_withheld: Option<biomcp_types::WithheldArticleText>,
-    publication_date: Option<Field<PartialDate>>,
+    publication_date: Option<Field<crate::source_date::InputDate>>,
     reference_count: Option<Field<u64>>,
     citation_count: Option<Field<u64>>,
     influential_citation_count: Option<Field<u64>>,
@@ -92,11 +92,13 @@ impl Access {
         let url = p
             .field("open_access_pdf.url", self.url)
             .and_then(|s| p.optional("open_access_pdf.url", Some(Text::new(&s))));
-        AuthorPaperAccess {
-            url,
-            status: p.field("open_access_pdf.status", self.status),
-            license: p.field("open_access_pdf.license", self.license),
-            disclaimer: p.source_field("open_access_pdf.disclaimer", self.disclaimer),
+        {
+            let mut record = AuthorPaperAccess::default();
+            record.url = url;
+            record.status = p.field("open_access_pdf.status", self.status);
+            record.license = p.field("open_access_pdf.license", self.license);
+            record.disclaimer = p.source_field("open_access_pdf.disclaimer", self.disclaimer);
+            record
         }
     }
 }
@@ -124,15 +126,13 @@ impl Raw {
             .field("venue", self.venue.take())
             .filter(|v| !v.is_empty())
             .and_then(|v| p.text("venue", Some(&v)));
-        let mut header = AuthorPaperHeader {
-            paper_id: self.paper_id.clone(),
-            pmid: None,
-            pmcid: None,
-            doi: None,
-            external_ids: Box::default(),
-            title: p.source_field("title", self.title.take()),
-            year: p.field("year", self.year.take()),
-            venue,
+        let mut header = {
+            let mut record = AuthorPaperHeader::new(self.paper_id.clone());
+
+            record.title = p.source_field("title", self.title.take());
+            record.year = p.field("year", self.year.take());
+            record.venue = venue;
+            record
         };
         let mut external = Vec::new();
         for (namespace, value) in p
@@ -163,7 +163,7 @@ impl Raw {
                             Some(crate::mapped::text(&namespace)),
                         ),
                     ) {
-                        external.push(AuthorPaperExternalId { namespace, id });
+                        external.push(AuthorPaperExternalId::new(namespace, id));
                     }
                 }
             }
@@ -198,9 +198,11 @@ impl Raw {
             rows.into_iter()
                 .filter_map(|r| {
                     let r = p.record("authors", r, &mut refusals)?;
-                    Some(AuthorByline {
-                        id: p.field("authors.id", r.id),
-                        name: p.source_field("authors.name", r.name),
+                    Some({
+                        let mut record = AuthorByline::default();
+                        record.id = p.field("authors.id", r.id);
+                        record.name = p.source_field("authors.name", r.name);
+                        record
                     })
                 })
                 .collect()
@@ -208,21 +210,24 @@ impl Raw {
         let open_access_pdf = p
             .field("open_access_pdf", self.open_access_pdf)
             .map(|v| v.checked(&mut p));
-        let detail = AuthorPaperDetail {
-            header,
-            abstract_text: p.source_field("abstract_text", self.abstract_text),
-            publication_date: p.field("publication_date", self.publication_date),
-            reference_count: p.field("reference_count", self.reference_count),
-            citation_count: p.field("citation_count", self.citation_count),
-            influential_citation_count: p.field(
+        let detail = {
+            let mut record = AuthorPaperDetail::new(header);
+            record.abstract_text = p.source_field("abstract_text", self.abstract_text);
+            record.publication_date = p
+                .field("publication_date", self.publication_date)
+                .map(Into::into);
+            record.reference_count = p.field("reference_count", self.reference_count);
+            record.citation_count = p.field("citation_count", self.citation_count);
+            record.influential_citation_count = p.field(
                 "influential_citation_count",
                 self.influential_citation_count,
-            ),
-            is_open_access: p.field("is_open_access", self.is_open_access),
-            open_access_pdf,
-            fields_of_study,
-            publication_types,
-            authors,
+            );
+            record.is_open_access = p.field("is_open_access", self.is_open_access);
+            record.open_access_pdf = open_access_pdf;
+            record.fields_of_study = fields_of_study;
+            record.publication_types = publication_types;
+            record.authors = authors;
+            record
         };
         Paper {
             refusals,

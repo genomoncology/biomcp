@@ -2,23 +2,7 @@
   "sites": [
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
-      "site": "genomic: ) ? , } , c . reference . parse ( ) . ok ( )",
-      "maximum": 1,
-      "class": "migrated",
-      "owner": "allele_registry",
-      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
-    },
-    {
-      "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
-      "site": "genomic: : : new ( c . start , c . end ) . ok ( )",
-      "maximum": 1,
-      "class": "migrated",
-      "owner": "allele_registry",
-      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
-    },
-    {
-      "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
-      "site": "genomic: allele . parse ( ) . ok ( ) ? , ) . ok ( )",
+      "site": "genomic: as_deref ( ) . and_then ( | coordinates | located_allele ( sequence . ok ( )",
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
@@ -34,7 +18,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
-      "site": "genomic: ok ( ) ? , c . allele . parse ( ) . ok ( )",
+      "site": "located_allele: ( ) ? ) , coordinate . reference . parse ( ) . ok ( )",
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
@@ -42,7 +26,23 @@
     },
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
-      "site": "genomic: | { Allele : : new ( SequenceLocation { sequence : sequence . ok ( )",
+      "site": "located_allele: : : new ( coordinate . start , coordinate . end ) . ok ( )",
+      "maximum": 1,
+      "class": "migrated",
+      "owner": "allele_registry",
+      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
+    },
+    {
+      "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
+      "site": "located_allele: allele . parse ( ) . ok ( ) ? , ) . ok ( )",
+      "maximum": 1,
+      "class": "migrated",
+      "owner": "allele_registry",
+      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
+    },
+    {
+      "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
+      "site": "located_allele: ok ( ) ? , coordinate . allele . parse ( ) . ok ( )",
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
@@ -66,7 +66,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/cellosaurus/map.rs",
-      "site": "identity: , category , species : row . species_list . take ( ) . unwrap_or_default ( )",
+      "site": "identity: ; record . species = row . species_list . take ( ) . unwrap_or_default ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cellosaurus",
@@ -74,7 +74,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/cellosaurus/map.rs",
-      "site": "identity: . 0 , diseases : row . disease_list . take ( ) . unwrap_or_default ( )",
+      "site": "identity: ; record . diseases = row . disease_list . take ( ) . unwrap_or_default ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cellosaurus",
@@ -193,38 +193,6 @@
       "reason": "Neither rule, not a publisher value: Problem provenance is formed locally from the checked snapshot and physical table row position; this conversion never admits or drops a source cell value"
     },
     {
-      "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
-      "site": "date: . get ( . . 4 ) ? . parse ( ) . ok ( )",
-      "maximum": 1,
-      "class": "migrated",
-      "owner": "fda_drug_recall",
-      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
-    },
-    {
-      "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
-      "site": "date: . get ( 6 . . ) ? . parse ( ) . ok ( )",
-      "maximum": 1,
-      "class": "migrated",
-      "owner": "fda_drug_recall",
-      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
-    },
-    {
-      "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
-      "site": "date: get ( 4 . . 6 ) ? . parse ( ) . ok ( )",
-      "maximum": 1,
-      "class": "migrated",
-      "owner": "fda_drug_recall",
-      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
-    },
-    {
-      "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
-      "site": "date: year , Some ( month ) , Some ( day ) ) . ok ( )",
-      "maximum": 1,
-      "class": "migrated",
-      "owner": "fda_drug_recall",
-      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
-    },
-    {
       "path": "crates/biomcp-adapters/src/gnomad/raw.rs",
       "site": "admit: ) ; let errors = self . errors . as_deref ( ) . unwrap_or_default ( )",
       "maximum": 1,
@@ -242,7 +210,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/map.rs",
-      "site": "association: ( ) , locations : row . locations . clone ( ) . unwrap_or_default ( )",
+      "site": "association: ; converted . locations = row . locations . clone ( ) . unwrap_or_default ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
@@ -258,7 +226,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/map.rs",
-      "site": "association: problems ) , mapped_genes : row . mapped_gene . clone ( ) . unwrap_or_default ( )",
+      "site": "association: ; converted . mapped_genes = row . mapped_gene . clone ( ) . unwrap_or_default ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
@@ -442,7 +410,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/monarch/map.rs",
-      "site": "row: , has_quotient : raw . has_quotient , subject_closure : raw . subject_closure . unwrap_or_default ( )",
+      "site": "row: = raw . has_quotient ; record . subject_closure = raw . subject_closure . unwrap_or_default ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "monarch",
@@ -450,7 +418,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/monarch/map.rs",
-      "site": "row: . subject_closure . unwrap_or_default ( ) , object_closure : raw . object_closure . unwrap_or_default ( )",
+      "site": "row: . unwrap_or_default ( ) ; record . object_closure = raw . object_closure . unwrap_or_default ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "monarch",
@@ -490,7 +458,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/mygene/map.rs",
-      "site": "interval: : Span0 : : new ( start - 1 , end ) . ok ( )",
+      "site": "interval: , Span0 : : new ( start - 1 , end ) . ok ( )",
       "maximum": 1,
       "class": "migrated",
       "owner": "mygene",
@@ -698,7 +666,7 @@
     },
     {
       "path": "crates/biomcp-adapters/src/sheet/mod.rs",
-      "site": "stated: : : SupplementSheet { name , rows : last } ) , Err ( _ ) = > None ,",
+      "site": "stated: : SupplementSheet : : new ( name , last ) ) , Err ( _ ) = > None ,",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "sheet",
@@ -922,7 +890,7 @@
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",
-      "site": "find: markdown : biodata : : Markdown : : new ( row ) . ok ( )",
+      "site": "find: new ( biodata : : Markdown : : new ( row ) . ok ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
@@ -1242,7 +1210,7 @@
     },
     {
       "path": "crates/biomcp-query/src/gene/search.rs",
-      "site": "header: kind , text : Text : : new ( & value ) . ok ( )",
+      "site": "header: new ( kind , Text : : new ( & value ) . ok ( )",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gene",

@@ -21,12 +21,12 @@ pub(super) fn render(
         .clone()
         .map_or_else(|| q.clone(), |t| q.with_snapshot(t));
     let header = AdverseEventHeader {
-        summary: biodata::AdverseEventReportSummary {
-            id: r.head.report_id.clone(),
-            version: r.head.report_version.clone(),
-            serious: r.head.serious.clone(),
-            event_type: None,
-            first_received: r.head.received.as_ref().map(ReportDate::to_source_text),
+        summary: {
+            let mut record = biodata::AdverseEventReportSummary::new(r.head.report_id.clone());
+            record.version = r.head.report_version.clone();
+            record.serious = r.head.serious.clone();
+            record.first_received = r.head.received.as_ref().map(ReportDate::to_source_text);
+            record
         },
         source: AdverseEventSource::Faers,
     };
@@ -179,10 +179,11 @@ fn card(
             .as_ref()
             .map_or(r.reactions.len() as u32, |p| p.total),
         // The header already names the version and seriousness; the card does not repeat them.
-        report: biodata::FaersReportHead {
-            report_version: None,
-            serious: None,
-            ..r.head
+        report: {
+            let mut record = r.head;
+            record.report_version = None;
+            record.serious = None;
+            record
         },
         source_url: Text::new("https://open.fda.gov/apis/drug/event/")
             .map_err(|_| biomcp_fetch::InputError::Serialization)?,

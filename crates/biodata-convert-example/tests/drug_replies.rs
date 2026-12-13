@@ -6,7 +6,7 @@ use biomcp_adapters::{
     chembl, ddinter, drugsfda, ema, fda_drug_recall, fda_dsc, fda_signals, fda_withdrawals, mychem,
     openfda_label, opentargets, purple_book, who_eml, who_pq,
 };
-use serde_json::Value;
+use serde_json::{Value, json};
 use support::{Failure, record, reply};
 
 /// The names a record lists, each list by its key.
@@ -462,8 +462,12 @@ fn safety_communication_index_and_page_become_one_communication() -> Result<(), 
         ),
         "{communication:#}"
     );
-    // FDA's index writes this date `9-1-21`, which BioMCP does not read; the page states it.
-    assert_eq!(communication["date"], Value::Null, "{communication:#}");
+    // The index spelling is preserved independently of the page's checked date.
+    assert_eq!(
+        communication["date"],
+        json!({"kind": "source_text", "value": " 9-1-21 "}),
+        "{communication:#}"
+    );
     assert_eq!(communication["issued"], "2021-09-01", "{communication:#}");
     assert_eq!(communication["updated"], "2021-12-07", "{communication:#}");
     assert_eq!(
@@ -565,19 +569,10 @@ fn who_prequalification_export_becomes_rows() -> Result<(), Failure> {
         "drug/who-synthetic/who-pq/cb08866b648e3cc07f70f0482c18ba375ca781dfae95d246f8cd7bbcd6dde597.json",
     )?)?)?;
     assert_eq!(rows.as_array().map(Vec::len), Some(4), "{rows:#}");
+    assert_eq!(rows[0]["reference"], "SYN-0001", "{rows:#}");
+    assert_eq!(rows[0]["prequalified_on"], "2019-12-23", "{rows:#}");
     assert_eq!(
-        rows.pointer("/0/reference"),
-        Some(&Value::from("SYN-0001")),
-        "{rows:#}"
-    );
-    assert_eq!(
-        rows.pointer("/0/prequalified_on"),
-        Some(&Value::from("2019-12-23")),
-        "{rows:#}"
-    );
-    assert_eq!(
-        rows.pointer("/1/prequalified_on_status"),
-        Some(&Value::from("not-published")),
+        rows[1]["prequalified_on_status"], "not-published",
         "{rows:#}"
     );
     // A date WHO writes in a new form is kept as text, never refused or dropped.
@@ -586,15 +581,11 @@ fn who_prequalification_export_becomes_rows() -> Result<(), Failure> {
         SYN-0009,Synthamab 10 mg,Synthetic type,Synthetic area,Synthetic applicant,\
         Synthetic vial,Synthetic basis,Q3 2026\n";
     let rows = record(who_pq::to_rows(synthetic.as_bytes())?)?;
+    assert_eq!(rows[0]["date_of_prequalification"], "Q3 2026", "{rows:#}");
+    assert_eq!(rows[0]["prequalified_on_status"], "unreadable", "{rows:#}");
     assert_eq!(
-        rows.pointer("/0/date_of_prequalification"),
-        Some(&Value::from("Q3 2026")),
-        "{rows:#}"
-    );
-    assert_eq!(
-        rows.pointer("/0/prequalified_on_status"),
-        Some(&Value::from("unreadable")),
-        "{rows:#}"
+        rows[0]["prequalified_on"],
+        json!({"kind": "source_text", "value": "Q3 2026"})
     );
     Ok(())
 }

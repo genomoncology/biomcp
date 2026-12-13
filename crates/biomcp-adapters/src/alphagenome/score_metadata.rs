@@ -65,14 +65,15 @@ pub(super) fn gene(
     let (strand, unlisted_strand) = value.strand.map_or((None, None), |number| {
         listed(problems, &format!("{path}.strand"), number, strand(number))
     });
-    Some(AlphaGenomeGene {
-        gene_id,
-        name: boxed(value.name),
-        strand,
-        unlisted_strand,
-        kind: boxed(value.r#type),
-        junction_start: value.junction_start,
-        junction_end: value.junction_end,
+    Some({
+        let mut record = AlphaGenomeGene::new(gene_id);
+        record.name = boxed(value.name);
+        record.strand = strand;
+        record.unlisted_strand = unlisted_strand;
+        record.kind = boxed(value.r#type);
+        record.junction_start = value.junction_start;
+        record.junction_end = value.junction_end;
+        record
     })
 }
 pub(super) fn track(
@@ -107,25 +108,26 @@ pub(super) fn track(
     let (ontology_term, unlisted_ontology_namespace, unlisted_ontology_id) = value
         .ontology_term
         .map_or((None, None, None), |value| ontology(value, path, problems));
-    Some(AlphaGenomeTrack {
-        name: value.name.into_boxed_str(),
-        strand,
-        unlisted_strand,
-        ontology_term,
-        unlisted_ontology_namespace,
-        unlisted_ontology_id,
-        biosample: value
+    Some({
+        let mut record = AlphaGenomeTrack::new(value.name.into_boxed_str());
+        record.strand = strand;
+        record.unlisted_strand = unlisted_strand;
+        record.ontology_term = ontology_term;
+        record.unlisted_ontology_namespace = unlisted_ontology_namespace;
+        record.unlisted_ontology_id = unlisted_ontology_id;
+        record.biosample = value
             .biosample
-            .map(|value| biosample(value, path, problems)),
-        assay: boxed(value.assay),
-        histone_mark_code: boxed(value.histone_mark_code),
-        transcription_factor_code: boxed(value.transcription_factor_code),
-        gtex_tissue: boxed(value.gtex_tissue),
-        data_source: boxed(value.data_source),
-        endedness,
-        unlisted_endedness,
-        genetically_modified: value.genetically_modified,
-        nonzero_mean,
+            .map(|value| biosample(value, path, problems));
+        record.assay = boxed(value.assay);
+        record.histone_mark_code = boxed(value.histone_mark_code);
+        record.transcription_factor_code = boxed(value.transcription_factor_code);
+        record.gtex_tissue = boxed(value.gtex_tissue);
+        record.data_source = boxed(value.data_source);
+        record.endedness = endedness;
+        record.unlisted_endedness = unlisted_endedness;
+        record.genetically_modified = value.genetically_modified;
+        record.nonzero_mean = nonzero_mean;
+        record
     })
 }
 /// A listed vocabulary gives the identifier; an unlisted one keeps its number and the term ID apart.
@@ -142,10 +144,7 @@ fn ontology(
     );
     match namespace {
         Some(namespace) => (
-            Some(AlphaGenomeOntology {
-                namespace,
-                id: value.id,
-            }),
+            Some(AlphaGenomeOntology::new(namespace, value.id)),
             None,
             None,
         ),
@@ -159,10 +158,11 @@ fn biosample(value: proto::Biosample, path: &str, problems: &mut Problems) -> Al
         value.r#type,
         proto::BiosampleType::try_from(value.r#type).map(|value| value.as_str_name()),
     );
-    AlphaGenomeBiosample {
-        kind,
-        unlisted_type,
-        name: value.name.into_boxed_str(),
-        stage: boxed(value.stage),
+    {
+        let mut record = AlphaGenomeBiosample::new(value.name.into_boxed_str());
+        record.kind = kind;
+        record.unlisted_type = unlisted_type;
+        record.stage = boxed(value.stage);
+        record
     }
 }

@@ -34,9 +34,10 @@ impl From<wire::Record> for Record {
                 #[cfg(feature = "fetch")]
                 route: None,
             });
-        let effective_time = p
-            .field("effective_time", row.effective_time)
-            .and_then(|v| p.optional("effective_time", Some(crate::drugsfda::date(&v))));
+        let effective_time = p.field("effective_time", row.effective_time).map(|v| {
+            let parsed = p.optional("effective_time", Some(crate::drugsfda::date(&v)));
+            biodata::PublisherDate::read(&v, parsed)
+        });
         let sections = row
             .sections
             .into_iter()

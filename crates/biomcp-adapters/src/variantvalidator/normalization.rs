@@ -54,10 +54,7 @@ pub fn normalize(
         .into_iter()
         .filter_map(|(field, raw)| {
             let value = problems.field(&format!("metadata.{field}"), Some(raw))?;
-            Some(HgvsNormalizationField {
-                field: field.into(),
-                value,
-            })
+            Some(HgvsNormalizationField::new(field.into(), value))
         })
         .collect();
     result.total_mappings = (mappings.len() + refused) as u32;
@@ -136,10 +133,7 @@ fn mapping(
         .field(field, raw)
         .filter(|value| !value.as_str().is_empty())
     {
-        mappings.push(HgvsNormalizationField {
-            field: field.into(),
-            value,
-        });
+        mappings.push(HgvsNormalizationField::new(field.into(), value));
     }
 }
 fn loci(
@@ -155,10 +149,10 @@ fn loci(
                 continue;
             };
             if let Some(value) = problems.field(&field, Some(row.hgvs_genomic_description)) {
-                mappings.push(HgvsNormalizationField {
-                    field: field.into(),
-                    value: value.to_string().into(),
-                });
+                mappings.push(HgvsNormalizationField::new(
+                    field.into(),
+                    value.to_string().into(),
+                ));
             }
         }
     }

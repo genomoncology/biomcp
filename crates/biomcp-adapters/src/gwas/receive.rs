@@ -169,10 +169,10 @@ fn admit_alleles(value: &mut super::raw::Association, problems: &mut crate::mapp
         if identifier.parse::<biodata::RsId>().is_ok() {
             value.snp_allele.push(allele);
         } else if let Some(kind) = catalog_allele_kind(identifier) {
-            value.catalog_alleles.push(GwasCatalogAllele {
-                identifier: allele.rs_id,
-                kind,
-                allele: allele.effect_allele,
+            value.catalog_alleles.push({
+                let mut record = GwasCatalogAllele::new(allele.rs_id, kind);
+                record.allele = allele.effect_allele;
+                record
             });
         } else {
             value.refusals = crate::Refusal::Refused;

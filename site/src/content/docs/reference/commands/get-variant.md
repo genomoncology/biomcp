@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get variant
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 Get genetic variants. Sources: alphagenome, car, civic, clinvar, dbsnp, erepo, gnomad, gwas, hotspots, mutalyzer, myvariant, oncokb, variantvalidator.
@@ -78,7 +78,7 @@ biomcp get variant CA000434 erepo
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-card/17`](/reference/schemas/biomcp-variant-card-17/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-card/18`](/reference/schemas/biomcp-variant-card-18/), whose page lists its fields.
 
 ## Next
 

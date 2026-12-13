@@ -54,7 +54,7 @@ pub struct DiseaseCard {
     pub components: Box<[ComponentLabel]>,
 }
 impl ResponseBody for DiseaseCard {
-    const SCHEMA: &'static str = "biomcp.disease-card/7";
+    const SCHEMA: &'static str = "biomcp.disease-card/8";
     type Query = DiseaseGet;
 }
 /// One native association and the component terms governing that row.
@@ -119,7 +119,7 @@ page!(
     DiseasePage,
     DiseaseHeader,
     DiseaseSearch,
-    "biomcp.disease-page/6",
+    "biomcp.disease-page/7",
     "One source-ordered disease candidate page."
 );
 page!(
@@ -127,7 +127,7 @@ page!(
     DiseaseSynonyms,
     DiseaseSynonymItem,
     DiseaseGet,
-    "biomcp.disease-synonyms/6",
+    "biomcp.disease-synonyms/7",
     "One publisher synonym page with scope and language."
 );
 page!(
@@ -135,7 +135,7 @@ page!(
     DiseaseXrefs,
     DiseaseXref,
     DiseaseGet,
-    "biomcp.disease-xrefs/6",
+    "biomcp.disease-xrefs/7",
     "Native cross-reference predicates without equivalence promotion."
 );
 page!(
@@ -143,7 +143,7 @@ page!(
     DiseaseHierarchy,
     DiseaseRelation,
     DiseaseGet,
-    "biomcp.disease-hierarchy/6",
+    "biomcp.disease-hierarchy/7",
     "Native parent relations with both endpoints."
 );
 page!(
@@ -151,7 +151,7 @@ disease,
 DiseaseGenes,
 DiseaseAssociationItem,
 DiseaseGet,
-"biomcp.disease-genes/10",
+"biomcp.disease-genes/11",
 "Native association rows, not a unique-gene count.",
 [
         /// Original response retrieval Unix seconds, independent of local delivery.
@@ -164,7 +164,7 @@ disease,
 DiseasePhenotypes,
 DiseaseAssociationItem,
 DiseaseGet,
-"biomcp.disease-phenotypes/10",
+"biomcp.disease-phenotypes/11",
 "Native phenotype association rows without diagnostic inference.",
 [
         /// Original response retrieval Unix seconds, independent of local delivery.
@@ -193,7 +193,7 @@ disease,
 DiseaseIncidence,
 DiseaseStatistic,
 DiseaseGet,
-"biomcp.disease-incidence/8",
+"biomcp.disease-incidence/9",
 "Native incidence rows preserving requested and returned dimensions.",
 [
         /// Original response retrieval time in Unix seconds, distinct from dataset publication.
@@ -206,7 +206,7 @@ disease,
 DiseaseSurvival,
 DiseaseStatistic,
 DiseaseGet,
-"biomcp.disease-survival/8",
+"biomcp.disease-survival/9",
 "Native annual survival rows with separate observed and modeled values.",
 [
         /// Original response retrieval time in Unix seconds, distinct from dataset publication.
@@ -219,7 +219,7 @@ disease,
 DiseasePrevalence,
 OrphanetEpidemiologyItem,
 DiseaseGet,
-"biomcp.disease-prevalence/2",
+"biomcp.disease-prevalence/3",
 "Orphanet epidemiology for each linked Orphanet disorder, without pooling or ranking estimates.",
 [
         /// Orphanet links of a MONDO or DOID concept; empty when an Orphanet code was requested.

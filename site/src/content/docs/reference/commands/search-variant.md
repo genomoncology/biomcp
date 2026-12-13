@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search variant
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 Search genetic variants by gene, change or region. Sources: clinvar, myvariant.
@@ -56,7 +56,7 @@ biomcp search variant --gene CHEK2 --protein Arg117Gly --build GRCh37
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-page/18`](/reference/schemas/biomcp-variant-page-18/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-page/19`](/reference/schemas/biomcp-variant-page-19/), whose page lists its fields.
 
 ## Next
 

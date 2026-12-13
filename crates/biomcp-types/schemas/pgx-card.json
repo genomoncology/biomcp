@@ -317,6 +317,8 @@
         "version": {
           "description": "Integer revision of this CPIC record.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -1250,7 +1252,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.pgx-card/5",
+  "$id": "biomcp.pgx-card/6",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1327,7 +1329,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.pgx-card/5",
+      "const": "biomcp.pgx-card/6",
       "type": "string"
     },
     "sources": {

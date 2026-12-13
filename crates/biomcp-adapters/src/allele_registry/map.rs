@@ -1,12 +1,12 @@
 use super::{
     Resolution,
-    raw::{Allele as RawAllele, Genomic},
+    raw::{Allele as RawAllele, Coordinate, Genomic},
 };
 use crate::Mapped;
 use crate::mapped::problem;
 use biodata::{
-    Allele, Build, Expression, ReferenceAssembly, Representation, SequenceLocation, Span0, Text,
-    UncheckedNotation, UncheckedRepresentation, Variant,
+    Accession, Allele, Build, Expression, ReferenceAssembly, Representation, SequenceLocation,
+    Span0, Text, UncheckedNotation, UncheckedRepresentation, Variant,
 };
 
 use biomcp_types::{Problem, Source, SourceRecord, VariantHeader};
@@ -33,13 +33,15 @@ pub(super) fn allele(raw: RawAllele, expected: Option<&str>) -> Resolution {
     super::annotations::forms(raw.transcripts, &mut fields, &mut forms);
     problems.extend(fields.list);
     let value = VariantHeader {
-        label: Box::new(biodata::ClinvarVariationTitle { label: None }),
+        label: Box::new(biodata::ClinvarVariationTitle::default()),
         requested: None,
-        identity: Variant {
-            ids: ids.into(),
-            representations: forms.checked.into(),
-            genes: Box::default(),
-            unchecked_representations: forms.unchecked.into(),
+        identity: {
+            let mut record = Variant::default();
+            record.ids = ids.into();
+            record.representations = forms.checked.into();
+
+            record.unchecked_representations = forms.unchecked.into();
+            record
         },
         source: Source::AlleleRegistry,
         record: SourceRecord::unstated(record, Some(url)),
@@ -84,10 +86,13 @@ pub(super) struct Forms {
 impl Forms {
     /// Keep a notation that is not an `Expression` as the registry wrote it.
     pub(super) fn unchecked(&mut self, notation: &Text, assembly: Option<ReferenceAssembly>) {
-        self.unchecked.push(UncheckedRepresentation {
-            source: Source::AlleleRegistry.text(),
-            notation: UncheckedNotation::from(notation.as_str()),
-            assembly,
+        self.unchecked.push({
+            let mut record = UncheckedRepresentation::new(
+                Source::AlleleRegistry.text(),
+                UncheckedNotation::from(notation.as_str()),
+            );
+            record.assembly = assembly;
+            record
         });
     }
 }
@@ -140,23 +145,9 @@ fn genomic(g: Genomic, record: &Text, out: &mut Forms, problems: &mut Vec<Proble
                 "representations.chromosome",
             ));
         }
-        let allele = if let Some(coordinates) = &coordinates
-            && coordinates.len() == 1
-        {
-            coordinates.first().and_then(|c| {
-                Allele::new(
-                    SequenceLocation {
-                        sequence: sequence.ok()?,
-                        span: Span0::new(c.start, c.end).ok()?,
-                    },
-                    c.reference.parse().ok()?,
-                    c.allele.parse().ok()?,
-                )
-                .ok()
-            })
-        } else {
-            None
-        };
+        let allele = coordinates
+            .as_deref()
+            .and_then(|coordinates| located_allele(sequence.ok()?, coordinates));
         if allele.is_none() && coordinates.is_some() {
             problems.push(problem(
                 Source::AlleleRegistry,
@@ -164,12 +155,34 @@ fn genomic(g: Genomic, record: &Text, out: &mut Forms, problems: &mut Vec<Proble
                 "representations.allele",
             ));
         }
-        out.checked.push(Representation {
-            source: Source::AlleleRegistry.text(),
+        match Representation::new(
+            Source::AlleleRegistry.text(),
             expression,
             build,
-            assembly: assembly.clone(),
-            allele: allele.filter(|_| agrees),
-        });
+            assembly.clone(),
+            allele.filter(|_| agrees),
+        ) {
+            Ok(representation) => out.checked.push(representation),
+            Err(_) => {
+                out.unchecked(&notation, assembly.clone());
+                problems.push(problem(
+                    Source::AlleleRegistry,
+                    Some(record.clone()),
+                    "representations.build",
+                ));
+            }
+        }
     }
+}
+
+fn located_allele(sequence: Accession, coordinates: &[Coordinate]) -> Option<Allele> {
+    let [coordinate] = coordinates else {
+        return None;
+    };
+    Allele::new(
+        SequenceLocation::new(sequence, Span0::new(coordinate.start, coordinate.end).ok()?),
+        coordinate.reference.parse().ok()?,
+        coordinate.allele.parse().ok()?,
+    )
+    .ok()
 }

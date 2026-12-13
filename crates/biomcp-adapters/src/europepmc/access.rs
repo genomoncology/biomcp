@@ -83,9 +83,11 @@ pub fn access(leg: &Leg<'_>, ids: &[Pmid]) -> Result<Mapped<Vec<Access>>, Reques
         problems.extend(p.list);
         found.push(Access {
             pmid,
-            access: ArticleAccess {
-                open_access,
-                license,
+            access: {
+                let mut record = ArticleAccess::default();
+                record.open_access = open_access;
+                record.license = license;
+                record
             },
         });
     }

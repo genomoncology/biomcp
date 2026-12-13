@@ -82,7 +82,7 @@ biomcp search diagnostic --source gtr --condition-id MedGen:C2676676
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.diagnostic-companion/6`](/reference/schemas/biomcp-diagnostic-companion-6/), [`biomcp.diagnostic-page/7`](/reference/schemas/biomcp-diagnostic-page-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.diagnostic-companion/7`](/reference/schemas/biomcp-diagnostic-companion-7/), [`biomcp.diagnostic-page/8`](/reference/schemas/biomcp-diagnostic-page-8/), whose page lists its fields.
 
 ## Next
 

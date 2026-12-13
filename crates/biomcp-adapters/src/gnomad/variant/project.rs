@@ -47,13 +47,16 @@ pub(super) fn population(
     });
     let dataset_version = shared_release(raw, exome.as_deref(), genome.as_deref(), problems);
     super::Population {
-        counts: GnomadPopulation {
-            variant: raw.variant_id.clone(),
-            dataset: Text::from(super::DATASET_TEXT),
-            build: Build::GRCh38,
-            dataset_version,
-            exome,
-            genome,
+        counts: {
+            let mut record = GnomadPopulation::new(
+                raw.variant_id.clone(),
+                Text::from(super::DATASET_TEXT),
+                Build::GRCh38,
+            );
+            record.dataset_version = dataset_version;
+            record.exome = exome;
+            record.genome = genome;
+            record
         },
         joint: raw
             .joint
@@ -107,20 +110,20 @@ fn groups(raw: &Variant) -> Vec<GnomadCounts> {
 
 fn counts(raw: &Subset, data_type: PopulationDataType, group: Option<&Group>) -> GnomadCounts {
     let (ancestry_group, sex) = group.map_or((None, None), |group| stratum(&group.id));
-    GnomadCounts {
-        frequency: None,
-        data_type,
-        group_id: group.map(|g| g.id.clone()),
-        ancestry_group,
-        sex,
-        ac: group.map_or(raw.ac, |g| g.ac),
-        an: group.map_or(raw.an, |g| g.an),
-        homozygote_count: if group.is_none() {
+    {
+        let mut record = GnomadCounts::new(data_type);
+        record.group_id = group.map(|g| g.id.clone());
+        record.ancestry_group = ancestry_group;
+        record.sex = sex;
+        record.ac = group.map_or(raw.ac, |g| g.ac);
+        record.an = group.map_or(raw.an, |g| g.an);
+        record.homozygote_count = if group.is_none() {
             raw.homozygote_count
         } else {
             None
-        },
-        filters: raw.filters.clone().map(Into::into),
+        };
+        record.filters = raw.filters.clone().map(Into::into);
+        record
     }
 }
 
@@ -204,16 +207,11 @@ fn frequency(
         Build::GRCh38,
         Source::Gnomad.text(),
         version.clone(),
-        Attribution {
-            approved: None,
-            published: None,
-            source: Source::Gnomad.text(),
-            record: Some(raw.variant_id.clone()),
-            release: Some(version),
-            version: None,
-            submitter: None,
-            evaluated: None,
-            url: None,
+        {
+            let mut record = Attribution::new(Source::Gnomad.text());
+            record.record = Some(raw.variant_id.clone());
+            record.release = Some(version);
+            record
         },
     )
     .with_stratum(Some(data_type), None, None, None)

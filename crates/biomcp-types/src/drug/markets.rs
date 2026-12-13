@@ -107,14 +107,7 @@ impl DrugMarket {
         Self {
             source,
             state,
-            authorization: DrugMarketAuthorization {
-                record: None,
-                name: None,
-                holder: None,
-                status: Box::default(),
-                first_approval: None,
-                url: None,
-            },
+            authorization: DrugMarketAuthorization::default(),
             matches: None,
             choice: None,
             reason: None,
@@ -150,6 +143,6 @@ biodata::wire_enum! {
 }
 
 impl ResponseBody for DrugMarkets {
-    const SCHEMA: &'static str = "biomcp.drug-markets/2";
+    const SCHEMA: &'static str = "biomcp.drug-markets/3";
     type Query = DrugMarketsGet;
 }

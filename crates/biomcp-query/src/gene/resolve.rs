@@ -129,7 +129,7 @@ fn collect(
     append_problems(problems, rows.problems);
     candidates.extend(rows.value.into_iter().filter_map(|gene| {
         let text = match_text(&gene, kind, text)?;
-        Some((gene, GeneMatch { kind, text }))
+        Some((gene, GeneMatch::new(kind, text)))
     }));
     Ok(())
 }

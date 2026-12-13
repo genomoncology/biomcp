@@ -111,8 +111,10 @@
       "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": "integer"
         },
         "namespace": {
@@ -766,6 +768,8 @@
         "gpPosition": {
           "description": "Genomic position of the location on the chromosome in `chromosomeName`, for the assembly in `buildVersion` (GRCh38 in current records), from ClinPGx's `gpPosition`. ClinPGx does not state the base; in a sampled record it matched the one-based HGVS position.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -803,6 +807,8 @@
         "refSeqPosition": {
           "description": "Position of the location on the RefSeq chromosome sequence in `refSeqCrossReference`, such as NC_000007.14 for GRCh38 chromosome 7, from ClinPGx's `refSeqPosition`. ClinPGx does not state the base; in a sampled record it equalled `gpPosition` and matched the one-based HGVS position.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -1706,7 +1712,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.pgx-annotations/6",
+  "$id": "biomcp.pgx-annotations/7",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1783,7 +1789,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.pgx-annotations/6",
+      "const": "biomcp.pgx-annotations/7",
       "type": "string"
     },
     "sources": {

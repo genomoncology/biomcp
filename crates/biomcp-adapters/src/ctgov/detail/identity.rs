@@ -46,12 +46,12 @@ impl SecondaryId {
         let id = problems.required_source_field(&format!("{path}.id"), self.id)?;
         let domain = problems.source_field(&format!("{path}.domain"), self.domain);
         let kind = problems.source_field(&format!("{path}.type"), self.kind);
-        Some(TrialIdentifier::new(
-            Identifier {
-                namespace: domain.or(fallback).or_else(|| kind.clone()).into(),
-                id,
-            },
-            kind,
-        ))
+        let namespace = domain
+            .or(fallback)
+            .or_else(|| kind.clone())
+            .unwrap_or_else(|| biodata::text!("unknown"));
+        let mut identifier = TrialIdentifier::new(Identifier::new(namespace, id));
+        identifier.id_type = kind;
+        Some(identifier)
     }
 }

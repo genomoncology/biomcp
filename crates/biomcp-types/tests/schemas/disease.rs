@@ -3,11 +3,11 @@ use biodata::*;
 use biomcp_types::*;
 pub(super) fn registry() -> Vec<Contract> {
     contracts! {
-        DiseaseAssociation => ("disease-association", "biodata.disease-association/7"),
-        DiseaseRelation => ("disease-relation", "biodata.disease-relation/4"),
+        DiseaseAssociation => ("disease-association", "biodata.disease-association/8"),
+        DiseaseRelation => ("disease-relation", "biodata.disease-relation/5"),
         DiseaseEndpoint => ("disease-endpoint", "biodata.disease-endpoint/3"),
-        DiseaseSynonym => ("disease-synonym", "biodata.disease-synonym/3"),
-        DiseaseStatistic => ("disease-statistic", "biodata.disease-statistic/4"),
+        DiseaseSynonym => ("disease-synonym", "biodata.disease-synonym/4"),
+        DiseaseStatistic => ("disease-statistic", "biodata.disease-statistic/5"),
         DiseaseOntology => ("disease-ontology", "biomcp.disease-ontology/1"),
     }
 }

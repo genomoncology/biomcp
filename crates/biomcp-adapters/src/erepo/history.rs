@@ -149,22 +149,22 @@ impl Document {
             cx.required::<()>("document", None);
             return None;
         }
-        let attribution = Attribution {
-            approved: None,
-            published: None,
-            source: Source::Erepo.text(), record: cx.text("PCERDocID", Some(record)), version: cx.text("docVersion", Some(version)),
-            release: None, submitter: None, evaluated: None,
-            url: cx.text("uuid", Some(&format!("https://erepo.clinicalgenome.org/evrepo/ui/classification/{}?version={version}", self.uuid))),
+        let attribution = {
+            let mut converted = Attribution::new(Source::Erepo.text());
+            converted.record = cx.text("PCERDocID", Some(record));
+            converted.version = cx.text("docVersion", Some(version));
+            converted.url = cx.text("uuid", Some(&format!("https://erepo.clinicalgenome.org/evrepo/ui/classification/{}?version={version}", self.uuid)));
+            converted
         };
         let conditions = cx
             .field("condition", self.condition)
-            .map(|condition| AssertionCondition {
-                database: None,
-                accession: None,
-                id: cx
+            .map(|condition| {
+                let mut record = AssertionCondition::default();
+                record.id = cx
                     .field("condition.id", condition.id)
-                    .and_then(|id| cx.optional("condition.id", Some(id.as_str().parse()))),
-                label: cx.source_field("condition.label", condition.label),
+                    .and_then(|id| cx.optional("condition.id", Some(id.as_str().parse())));
+                record.label = cx.source_field("condition.label", condition.label);
+                record
             })
             .into_iter()
             .collect();
@@ -185,17 +185,21 @@ impl Document {
             ),
             None => (None, None, None),
         };
-        let detail = AssertionDetail {
-            conditions,
-            document: Some(AssertionDocument {
-                uuid: cx.text("uuid", Some(&self.uuid))?,
-                native_id: cx.text("id", Some(&self.id))?,
-                document_type: cx.text("type", Some(&self.kind))?,
-                outcome_id,
-                outcome_iri,
-                assessments: assessments.into(),
-            }),
-            ..Default::default()
+        let detail = {
+            let mut converted = AssertionDetail::default();
+            converted.conditions = conditions;
+            converted.document = Some({
+                let mut record = AssertionDocument::new(
+                    cx.text("uuid", Some(&self.uuid))?,
+                    cx.text("id", Some(&self.id))?,
+                    cx.text("type", Some(&self.kind))?,
+                );
+                record.outcome_id = outcome_id;
+                record.outcome_iri = outcome_iri;
+                record.assessments = assessments.into();
+                record
+            });
+            converted
         };
         Some(match label {
             Some(label) => crate::assertion::row(
@@ -245,16 +249,18 @@ impl Assessment {
             ),
             None => (None, None, None),
         };
-        AssertionAssessment {
-            criterion,
-            criterion_id,
-            criterion_iri,
-            default_strength,
-            default_strength_id,
-            default_strength_iri,
-            outcome,
-            outcome_id,
-            outcome_iri,
+        {
+            let mut record = AssertionAssessment::default();
+            record.criterion = criterion;
+            record.criterion_id = criterion_id;
+            record.criterion_iri = criterion_iri;
+            record.default_strength = default_strength;
+            record.default_strength_id = default_strength_id;
+            record.default_strength_iri = default_strength_iri;
+            record.outcome = outcome;
+            record.outcome_id = outcome_id;
+            record.outcome_iri = outcome_iri;
+            record
         }
     }
 }

@@ -121,10 +121,10 @@ pub(super) fn drugs(cell: &DiagnosticCell) -> (Box<[DiagnosticDrugApplication]>,
                 .iter()
                 .any(|v: &DiagnosticDrugApplication| &v.id == *id)
             {
-                result.push(DiagnosticDrugApplication {
-                    id: (*id).clone(),
-                    url: link.href.clone(),
-                });
+                result.push(DiagnosticDrugApplication::new(
+                    (*id).clone(),
+                    link.href.clone(),
+                ));
             }
         } else {
             conflict = true;

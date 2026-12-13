@@ -23,7 +23,7 @@
       ],
       "max_bytes": 1448,
       "expect": {
-        "/schema": "biomcp.variant-page/18",
+        "/schema": "biomcp.variant-page/19",
         "/status": "complete",
         "/query": {
           "equals": {

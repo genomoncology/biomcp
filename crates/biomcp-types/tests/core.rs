@@ -231,17 +231,7 @@ fn problems_round_trip_with_optional_record_and_ignore_unknown_fields() {
 }
 
 fn population_base() -> Result<PopulationFrequency, Box<dyn std::error::Error>> {
-    let attribution = Attribution {
-        approved: None,
-        published: None,
-        source: Source::Gnomad.text(),
-        record: None,
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
-        url: None,
-    };
+    let attribution = Attribution::new(Source::Gnomad.text());
     Ok(PopulationFrequency::new(
         VariantRef::allele("CA123643".parse()?),
         Build::GRCh38,

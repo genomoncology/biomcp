@@ -84,7 +84,7 @@ fn decode(body: &str) -> Result<Mapped<Vec<DrugWithdrawal>>, RequestError> {
 /// Report unreadable publisher dates even when the search has no date filter.
 pub fn matches_date(needle: Option<&str>, published: &str) -> Result<bool, ProblemCode> {
     let date = fda_dsc::html::date(published)
-        .transpose()?
+        .date()
         .ok_or(ProblemCode::ValueUnknown)?;
     Ok(needle.is_some_and(|needle| {
         needle.parse::<PartialDate>().is_ok_and(|query| {

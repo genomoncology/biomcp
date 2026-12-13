@@ -1,9 +1,10 @@
 //! FDA's index table and one communication page, read only where FDA marks them.
-use super::html::{Date, attribute, date, visible};
+use super::html::{attribute, date, literal_visible, visible};
 use crate::{Mapped, Refusal, mapped::Problems};
+use biodata::PublisherDate;
 use biodata::Text;
 use biomcp_decode::BadReply;
-use biomcp_types::{ProblemCode, Source};
+use biomcp_types::Source;
 
 /// One row of FDA's index table.
 #[derive(Debug, Clone)]
@@ -12,7 +13,7 @@ pub(super) struct Listed {
     pub id: Text,
     pub title: Text,
     /// The Date cell is absent, a valid date, or a problem to report for this row.
-    pub date: Date,
+    pub date: Option<PublisherDate>,
     /// The page's path on www.fda.gov, which the fetch layer reads the page from.
     pub path: String,
     /// The page's address.
@@ -22,8 +23,8 @@ pub(super) struct Listed {
 /// What one communication page states.
 #[derive(Debug, Default)]
 pub(super) struct Page {
-    pub issued: Date,
-    pub updated: Date,
+    pub issued: Option<PublisherDate>,
+    pub updated: Option<PublisherDate>,
     pub applications: Vec<Text>,
     pub drugs: Vec<Text>,
     /// The page's visible text, which a live read searches and returns; a get refuses a page
@@ -80,11 +81,10 @@ fn listed(when: &str, what: &str) -> Result<Listed, BadReply> {
             .get(..inner.find("</a>").ok_or(BadReply)?)
             .ok_or(BadReply)?,
     );
-    let date_text = visible(&format!("<td{when}"));
+    let date_text = literal_visible(&format!("<td{when}"));
     Ok(Listed {
         id: Text::from_source(id).map_err(|_| BadReply)?,
-        date: date(&date_text)
-            .or((!date_text.is_empty()).then_some(Err(ProblemCode::ValueUnknown))),
+        date: (!date_text.trim().is_empty()).then(|| date(&date_text)),
         title: Text::from_source(&title).map_err(|_| BadReply)?,
         path: path.to_owned(),
         url: Text::from_source(&format!("{}{path}", super::SITE)).map_err(|_| BadReply)?,
@@ -147,32 +147,33 @@ pub(super) fn page(body: &str) -> Option<Page> {
 }
 
 /// The date written just before the words "FDA Drug Safety Communication" at the page's start.
-fn issued(text: &str) -> Date {
+fn issued(text: &str) -> Option<PublisherDate> {
     let mut invalid = None;
     for (at, _) in text.match_indices("FDA Drug Safety Communication") {
         let candidate = text
             .get(..at)
             .and_then(|before| before.trim_end().rsplit(' ').next());
-        match candidate.and_then(|word| date(word.trim_matches(['[', ']', '(', ')']))) {
-            Some(Ok(day)) => return Some(Ok(day)),
-            Some(Err(problem)) => invalid = Some(Err(problem)),
-            None => {}
+        if let Some(word) = candidate
+            .map(|word| word.trim_matches(['[', ']', '(', ')']))
+            .filter(|word| {
+                word.as_bytes().first().is_some_and(u8::is_ascii_digit) && word.contains(['-', '/'])
+            })
+        {
+            let value = date(word);
+            if value.date().is_some() {
+                return Some(value);
+            }
+            invalid = Some(value);
         }
     }
     invalid
 }
 
 /// The "Content current as of" date from its machine-readable `<time datetime>`.
-fn updated(body: &str) -> Date {
+fn updated(body: &str) -> Option<PublisherDate> {
     let block = body.get(body.find(CURRENT)?..)?;
     let tag = block.get(block.find("<time")?..)?;
     let value = attribute(tag.get(..tag.find('>')?)?, "datetime")?;
-    updated_date(value).or(Some(Err(ProblemCode::ValueUnknown)))
-}
-
-fn updated_date(value: &str) -> Date {
-    let day = value.get(..10)?;
-    let mut parts = day.split('-');
-    let (year, month, day) = (parts.next()?, parts.next()?, parts.next()?);
-    date(&format!("{month}-{day}-{year}"))
+    let day = value.get(..10).map(str::parse).and_then(Result::ok);
+    Some(PublisherDate::read(value, day))
 }

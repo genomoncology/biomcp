@@ -94,12 +94,13 @@ impl PaperSummary {
             },
             |summary| biomcp_types::Section::Data {
                 source: biomcp_types::Source::SemanticScholar,
-                data: ArticleTldr {
-                    text: p.source_field("tldr.text", summary.text),
-                    model: p.source_field("tldr.model", summary.model),
-                    machine_written: true,
-                    cited_by,
-                    influential_cited_by,
+                data: {
+                    let mut record = ArticleTldr::new(true);
+                    record.text = p.source_field("tldr.text", summary.text);
+                    record.model = p.source_field("tldr.model", summary.model);
+                    record.cited_by = cited_by;
+                    record.influential_cited_by = influential_cited_by;
+                    record
                 },
             },
         );

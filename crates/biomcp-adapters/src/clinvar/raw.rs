@@ -167,10 +167,13 @@ fn included_only(
     if included_in.is_empty() {
         return Err(BadReply);
     }
-    Ok(ClinvarIncluded {
-        record: accession.ok_or(BadReply)?.parse().map_err(|_| BadReply)?,
-        version: version.map(crate::mapped::text).transpose()?,
-        included_in: included_in.into(),
+    Ok({
+        let mut record = ClinvarIncluded::new(
+            accession.ok_or(BadReply)?.parse().map_err(|_| BadReply)?,
+            included_in.into(),
+        );
+        record.version = version.map(crate::mapped::text).transpose()?;
+        record
     })
 }
 

@@ -26,12 +26,12 @@ pub(crate) fn publication_type(s: &str) -> Option<P> {
     })
 }
 fetch! {
-use super::date::date;
+use super::date::{date, reported};
 use super::raw::{Summary, SummaryRow, SummaryValue};
 use crate::mapped::record as record_text;
 use crate::mapped::{Problems, field_text, push_problem};
 use crate::{Mapped, raw::Field};
-use biodata::{PartialDate, Pmid};
+use biodata::{Pmid, PublisherDate};
 
 use biodata::ArticleCitation;
 use biomcp_types::{Problem, Source};
@@ -129,7 +129,7 @@ pub(super) fn author_summaries(
         };
         value.push(biomcp_types::AuthorPublication {
             paper,
-            names: biodata::AuthorList { authors: names },
+            names: biodata::AuthorList::new(names),
             authors_omitted: None,
         });
     }
@@ -168,7 +168,7 @@ fn header(row: SummaryRow, key: &str, problems: &mut Vec<Problem>) -> Option<Art
     };
     let date = optional_date(row.pubdate, "date", &mut context);
     let electronic_date = optional_date(row.epubdate, "electronic_date", &mut context)
-        .filter(|electronic| Some(*electronic) != date);
+        .filter(|electronic| electronic.date().is_none_or(|value| date.as_ref().and_then(PublisherDate::date) != Some(value)));
     let authors = row
         .authors
         .and_then(|v| context.required("authors", v.value()))
@@ -202,21 +202,18 @@ fn header(row: SummaryRow, key: &str, problems: &mut Vec<Problem>) -> Option<Art
         }
     }
     problems.extend(context.list);
-    Some(ArticleCitation {
-        pmid: Some(id),
-        europepmc_id: None,
-        doi,
-        pmcid,
-        title,
-        journal,
-        date,
-        electronic_date,
-        types,
-        unlisted_types: Box::default(),
-        types_unknown: false,
-        first_author,
-        first_author_id: None,
-        author_count,
+    Some({
+        let mut record = ArticleCitation::new(author_count);
+        record.pmid = Some(id);
+        record.doi = doi;
+        record.pmcid = pmcid;
+        record.title = title;
+        record.journal = journal;
+        record.date = date;
+        record.electronic_date = electronic_date;
+        record.types = types;
+        record.first_author = first_author;
+        record
     })
 }
 fn publication_types(value: Option<Field<Vec<Field<String>>>>, context: &mut Problems) -> Box<[P]> {
@@ -236,8 +233,8 @@ fn optional_date(
     value: Option<Field<String>>,
     field: &str,
     problems: &mut Problems,
-) -> Option<PartialDate> {
+) -> Option<PublisherDate> {
     let value = problems.required(field, value?.value())?;
-    problems.optional(field, Some(date(&value)))
+    Some(reported(&value, date(&value)))
 }
 }

@@ -135,43 +135,48 @@ impl Study {
             "pubmed_id",
             self.pubmed_id.map(|n| n.to_string().parse::<Pmid>()),
         );
-        let value = GwasStudy {
-            id: self.accession_id,
-            unpublished: false,
-            publication,
-            reported_traits: self.disease_trait.into_iter().collect(),
-            ontology_traits: self
+        let value = {
+            let mut record = GwasStudy::new(self.accession_id);
+
+            record.publication = publication;
+            record.reported_traits = self.disease_trait.into_iter().collect();
+            record.ontology_traits = self
                 .efo_traits
                 .into_iter()
-                .map(|t| GwasTrait::new(t.efo_id, t.efo_trait))
-                .collect(),
-            initial_sample_description: self.initial_sample_size.map(Into::into),
-            replication_sample_description: self.replication_sample_size.map(Into::into),
-            samples: Box::new([]),
-            discovery_ancestries: self
+                .map(|t| {
+                    let mut term = GwasTrait::new(t.efo_id);
+                    term.label = t.efo_trait;
+                    term
+                })
+                .collect();
+            record.initial_sample_description = self.initial_sample_size.map(Into::into);
+            record.replication_sample_description = self.replication_sample_size.map(Into::into);
+
+            record.discovery_ancestries = self
                 .discovery_ancestry
                 .into_iter()
                 .map(Into::into)
-                .collect(),
-            replication_ancestries: self
+                .collect();
+            record.replication_ancestries = self
                 .replication_ancestry
                 .into_iter()
                 .map(Into::into)
-                .collect(),
-            genotyping_technologies: self.genotyping_technologies.into(),
-            snp_count: self.snp_count,
-            platforms: self.platforms.map(Into::into),
-            array_manufacturers: self
+                .collect();
+            record.genotyping_technologies = self.genotyping_technologies.into();
+            record.snp_count = self.snp_count;
+            record.platforms = self.platforms.map(Into::into);
+            record.array_manufacturers = self
                 .array_manufacturer
-                .map(|values| values.into_iter().map(Into::into).collect()),
-            gxe: self.gxe,
-            gxg: self.gxg,
-            imputed: self.imputed,
-            pooled: self.pooled,
-            user_requested: self.user_requested,
-            summary_statistics_available: self.full_summary_stats_available,
-            summary_statistics_url: self.full_summary_stats,
-            license_url: self.terms_of_license,
+                .map(|values| values.into_iter().map(Into::into).collect());
+            record.gxe = self.gxe;
+            record.gxg = self.gxg;
+            record.imputed = self.imputed;
+            record.pooled = self.pooled;
+            record.user_requested = self.user_requested;
+            record.summary_statistics_available = self.full_summary_stats_available;
+            record.summary_statistics_url = self.full_summary_stats;
+            record.license_url = self.terms_of_license;
+            record
         };
         crate::Mapped {
             refusals: self.refusals,

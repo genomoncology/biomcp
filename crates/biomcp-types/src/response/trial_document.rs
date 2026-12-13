@@ -45,7 +45,7 @@ pub struct TrialDocumentReadResult {
     pub content: Section<TrialDocumentText>,
 }
 impl super::ResponseBody for TrialDocumentReadResult {
-    const SCHEMA: &'static str = "biomcp.trial-document-text/1";
+    const SCHEMA: &'static str = "biomcp.trial-document-text/2";
     type Query = crate::TrialDocumentGet;
 }
 /// Original trial PDF download.
@@ -56,6 +56,6 @@ pub struct TrialDocumentResult {
     pub file: Section<TrialDocumentSaved>,
 }
 impl super::ResponseBody for TrialDocumentResult {
-    const SCHEMA: &'static str = "biomcp.trial-document/8";
+    const SCHEMA: &'static str = "biomcp.trial-document/9";
     type Query = crate::TrialDocumentSaveQuery;
 }

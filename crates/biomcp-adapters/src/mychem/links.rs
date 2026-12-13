@@ -29,32 +29,25 @@ pub(super) fn reference(
             "chembl.atc_classifications" => "atc",
             _ => source,
         });
-    Ok(DrugIdentityRelation {
-        identity: DrugIdentity {
-            id: target.parse().map_err(|_| BadReply)?,
-            namespace: text(target_source)?,
-            name: name.map(text).transpose()?,
-            identity_level: DrugIdentityLevel::Unknown,
-            r#type: None,
-            url: None,
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
+    Ok(DrugIdentityRelation::new(
+        {
+            let mut record = DrugIdentity::new(
+                target.parse().map_err(|_| BadReply)?,
+                text(target_source)?,
+                DrugIdentityLevel::Unknown,
+            );
+            record.name = name.map(text).transpose()?;
+
+            record
         },
-        relation: text(relation)?,
-        attribution: Attribution {
-            approved: None,
-            published: None,
-            source: text(component)?,
-            record: native_record(component, c).map(text).transpose()?,
-            version: None,
-            release: None,
-            submitter: None,
-            evaluated: None,
-            url: Some(text(&super::by_key::url(record))?),
+        text(relation)?,
+        {
+            let mut converted = Attribution::new(text(component)?);
+            converted.record = native_record(component, c).map(text).transpose()?;
+            converted.url = Some(text(&super::by_key::url(record))?);
+            converted
         },
-    })
+    ))
 }
 pub(super) fn native_xrefs(
     record: &str,

@@ -185,19 +185,18 @@ pub(super) fn header(
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
-        identity: biodata::DrugIdentity {
-            id: number
-                .parse()
-                .map_err(|_| biomcp_fetch::bad_reply(Source::WhoEml, None))?,
-            namespace: DrugSource::WhoEml.source().text(),
-            name,
-            identity_level: biodata::DrugIdentityLevel::Unknown,
-            r#type: None,
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
-            url: crate::mapped::record(format!("{}/medicines/{number}", SPEC.base)),
+        identity: {
+            let mut converted = biodata::DrugIdentity::new(
+                number
+                    .parse()
+                    .map_err(|_| biomcp_fetch::bad_reply(Source::WhoEml, None))?,
+                DrugSource::WhoEml.source().text(),
+                biodata::DrugIdentityLevel::Unknown,
+            );
+            converted.name = name;
+
+            converted.url = crate::mapped::record(format!("{}/medicines/{number}", SPEC.base));
+            converted
         },
     })
 }
@@ -208,8 +207,5 @@ mod matching_tests;
 
 /// The WHO eEML states no database release for its listings.
 fn unstated_release() -> biodata::SourceRelease {
-    biodata::SourceRelease {
-        version: None,
-        updated: None,
-    }
+    biodata::SourceRelease::default()
 }

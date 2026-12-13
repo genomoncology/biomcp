@@ -221,3 +221,124 @@ fn partial_lines_use_their_actual_source_heading() {
         Some([Box::from("continued item")].as_slice())
     );
 }
+
+mod publisher_dates {
+    //! Publisher date text survives conversion at each source boundary.
+    use biomcp_adapters::{cellosaurus, ctgov, fda_drug_recall};
+    use serde_json::{Value, json};
+
+    type Check = Result<(), Box<dyn std::error::Error>>;
+
+    fn unreadable(value: &str) -> Value {
+        json!({"kind":"source_text","value":value})
+    }
+
+    #[test]
+    fn cellosaurus_keeps_unreadable_release_date() -> Check {
+        let reply =
+            br#"{"Cellosaurus":{"header":{"release":{"version":"1","updated":"  pending  "}}}}"#;
+        let release = cellosaurus::to_release(reply)?;
+        assert_eq!(
+            serde_json::to_value(release)?["updated"],
+            unreadable("  pending  ")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn ctgov_keeps_unreadable_start_date_and_its_qualifier() -> Check {
+        let reply = br#"{"protocolSection":{
+        "identificationModule":{"nctId":"NCT04303780"},
+        "statusModule":{"startDateStruct":{"date":"2025-02-31","type":"ESTIMATED"}}
+    }}"#;
+        let protocol = ctgov::detail::to_trial(reply)?;
+        assert_eq!(
+            serde_json::to_value(protocol)?["start"],
+            json!({"date":unreadable("2025-02-31"),"kind":"ESTIMATED"})
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn fda_drug_recall_keeps_native_date_text() -> Check {
+        let reply = br#"{"meta":{"results":{"skip":0,"limit":1,"total":1}},"results":[{
+        "recall_number":"D-0123-2026","recall_initiation_date":"20260231","report_date":"20260301"
+    }]}"#;
+        let rows = fda_drug_recall::to_recalls(reply)?;
+        assert_eq!(rows.len(), 1);
+        let row = serde_json::to_value(&rows[0])?;
+        assert_eq!(row["header"]["initiated"], unreadable("20260231"));
+        assert_eq!(row["header"]["reported"], "2026-03-01");
+        Ok(())
+    }
+
+    #[test]
+    fn pubmed_keeps_the_medline_period_and_the_readable_electronic_date() -> Check {
+        let reply = br#"<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>123</PMID>
+        <Article><ArticleTitle>Synthetic article</ArticleTitle>
+          <Journal><JournalIssue><PubDate><MedlineDate>  publication pending  </MedlineDate></PubDate></JournalIssue></Journal>
+          <ArticleDate DateType="Electronic"><Year>2026</Year><Month>5</Month></ArticleDate>
+        </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"#;
+        let articles = biomcp_adapters::pubmed::to_articles(reply)?;
+        let article = serde_json::to_value(articles.first().ok_or("missing synthetic article")?)?;
+        assert_eq!(article["date"], unreadable("  publication pending  "));
+        assert_eq!(article["electronic_date"], "2026-05");
+        Ok(())
+    }
+
+    #[test]
+    fn nci_keeps_completion_date_with_its_native_qualifier() -> Check {
+        let reply = br#"{"nci_id":"NCI-2026-00001","nct_id":"NCT04303780",
+        "completion_date":"pending","completion_date_type_code":"ANTICIPATED"}"#;
+        let protocol = biomcp_adapters::nci::to_trial(reply)?;
+        let row = serde_json::to_value(protocol)?;
+        assert_eq!(row["completion"]["date"], unreadable("pending"));
+        assert_eq!(row["completion"]["unlisted_kind"], "ANTICIPATED");
+        Ok(())
+    }
+
+    #[test]
+    fn openfda_keeps_unreadable_label_effective_date() -> Check {
+        let reply = br#"{"meta":{"results":{"skip":0,"limit":1,"total":1}},"results":[{
+        "id":"22222222-2222-4222-8222-222222222222","set_id":"11111111-1111-4111-8111-111111111111",
+        "effective_time":"20260231","openfda":{"brand_name":["Synthetic label"]}
+    }]}"#;
+        let rows = biomcp_adapters::openfda_label::to_drugs(reply)?;
+        let row = serde_json::to_value(rows.first().ok_or("missing synthetic label")?)?;
+        assert_eq!(row["identity"]["effective_date"], unreadable("20260231"));
+        Ok(())
+    }
+
+    #[test]
+    fn clinvar_keeps_an_unreadable_evaluation_date() -> Check {
+        let archive = br#"<ClinVarResult-Set><VariationArchive VariationID="1" Accession="VCV000000001" Version="1">
+      <ClassifiedRecord><Classifications><GermlineClassification DateLastEvaluated="pending">
+        <Description>Benign</Description>
+      </GermlineClassification></Classifications></ClassifiedRecord>
+    </VariationArchive></ClinVarResult-Set>"#;
+        let rows = biomcp_adapters::clinvar::to_assertions(archive)?;
+        let row = serde_json::to_value(rows.first().ok_or("missing synthetic assertion")?)?;
+        assert_eq!(
+            row["statement"]["attribution"]["evaluated"],
+            unreadable("pending")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn ema_keeps_unreadable_authorisation_date_with_its_role() -> Check {
+        let reply = br#"{"meta":{"total_records":1,"timestamp":"2026-01-01"},
+            "data":[{"ema_product_number":"EMEA/H/C/000406","marketing_authorisation_date":"pending publication"}]}"#;
+        let records = biomcp_adapters::ema::to_authorizations(reply)?;
+        let (_, event, _) = records.first().ok_or("missing synthetic medicine")?;
+        let events = serde_json::to_value(event)?;
+        assert_eq!(
+            events["dates"],
+            json!([{
+                "role":"marketing_authorisation_date",
+                "date":unreadable("pending publication")
+            }])
+        );
+        Ok(())
+    }
+}

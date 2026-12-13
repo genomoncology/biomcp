@@ -58,19 +58,10 @@ fn parse(bytes: &[u8], id: &UniProtIsoform) -> Result<ProteinSequence, Reason> {
     let sequence = lines.collect::<String>();
     let sequence = AminoAcids::new(&sequence).map_err(|_| Reason::BadReply)?;
     let length = u32::try_from(sequence.as_str().len()).map_err(|_| Reason::BadReply)?;
-    Ok(ProteinSequence {
-        accession: id.clone(),
+    Ok(ProteinSequence::new(
+        id.clone(),
         sequence,
         length,
-        crc64: None,
-        md5: None,
-        audit: ProteinAudit {
-            entry_version: None,
-            sequence_version: None,
-            first_public: None,
-            last_annotation_update: None,
-            last_sequence_update: None,
-            release: None,
-        },
-    })
+        ProteinAudit::default(),
+    ))
 }

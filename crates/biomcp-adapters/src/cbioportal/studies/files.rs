@@ -114,14 +114,17 @@ impl Entry {
             })
     }
     fn mapped(self) -> StudyFile {
-        StudyFile {
-            name: self.name,
-            path: self.path,
-            html_url: self.html_url,
-            download_url: self.download_url,
-            sha: self.sha,
-            repository_blob_size: self.size,
-            kind: self.kind,
+        {
+            let mut record = StudyFile::new(
+                self.name,
+                self.path,
+                self.html_url,
+                self.sha,
+                self.size,
+                self.kind,
+            );
+            record.download_url = self.download_url;
+            record
         }
     }
 }

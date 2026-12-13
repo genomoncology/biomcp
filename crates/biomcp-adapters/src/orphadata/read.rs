@@ -82,29 +82,29 @@ fn item(
         attribution.version = None;
         attribution.release = None;
     }
-    let epidemiology = OrphanetEpidemiology {
-        label: cx.text("Name", first.and_then(|r| r.name.as_deref())),
-        disorder_type: cx.text(
+    let epidemiology = {
+        let mut record = OrphanetEpidemiology::new(id, attribution);
+        record.label = cx.text("Name", first.and_then(|r| r.name.as_deref()));
+        record.disorder_type = cx.text(
             "DisorderType",
             first.and_then(|r| r.disorder_type.as_deref()),
-        ),
-        prevalence: prevalence
+        );
+        record.prevalence = prevalence
             .into_iter()
             .flat_map(|r| &r.prevalence)
             .map(|row| estimate(row, &mut cx))
-            .collect(),
-        onset: ages
+            .collect();
+        record.onset = ages
             .into_iter()
             .flat_map(|r| &r.onset)
             .filter_map(|v| cx.text("AverageAgeOfOnset", Some(v)))
-            .collect(),
-        inheritance: ages
+            .collect();
+        record.inheritance = ages
             .into_iter()
             .flat_map(|r| &r.inheritance)
             .filter_map(|v| cx.text("TypeOfInheritance", Some(v)))
-            .collect(),
-        attribution,
-        id,
+            .collect();
+        record
     };
     problems.extend(cx.list);
     OrphanetEpidemiologyItem {
@@ -114,16 +114,12 @@ fn item(
     }
 }
 fn file_attribution(row: Option<&Native>, cx: &mut Problems) -> Attribution {
-    Attribution {
-        approved: None,
-        published: None,
-        source: SPEC.source.text(),
-        record: cx.record.clone(),
-        version: cx.text("JDBOR.version", row.and_then(|r| r.version.as_deref())),
-        release: cx.text("JDBOR.date", row.map(|r| r.date.as_str())),
-        submitter: None,
-        evaluated: None,
-        url: None,
+    {
+        let mut converted = Attribution::new(SPEC.source.text());
+        converted.record = cx.record.clone();
+        converted.version = cx.text("JDBOR.version", row.and_then(|r| r.version.as_deref()));
+        converted.release = cx.text("JDBOR.date", row.map(|r| r.date.as_str()));
+        converted
     }
 }
 
@@ -134,17 +130,18 @@ fn estimate(row: &NativePrevalence, cx: &mut Problems) -> OrphanetPrevalence {
         .value
         .as_deref()
         .filter(|v| !(class_only && *v == "0.0"));
-    OrphanetPrevalence {
-        id: cx.text("Prevalence.id", row.id.as_deref()),
-        kind: cx.text("PrevalenceType", row.kind.as_deref()),
-        qualification: cx.text("PrevalenceQualification", row.qualification.as_deref()),
-        class: cx.text("PrevalenceClass", row.class.as_deref()),
-        value: cx.text("ValMoy", value),
-        geography: cx.text("PrevalenceGeographic", row.geography.as_deref()),
-        source: cx.text("Source", row.source.as_deref()),
+    {
+        let mut record = OrphanetPrevalence::default();
         // PubMed IDs end an underscore-separated part as `NNNN[PMID]`, sometimes spaced or
         // after a label, such as `18442953 [PMID]` or `Source: 33080481[PMID]`.
-        pmids: row
+        record.id = cx.text("Prevalence.id", row.id.as_deref());
+        record.kind = cx.text("PrevalenceType", row.kind.as_deref());
+        record.qualification = cx.text("PrevalenceQualification", row.qualification.as_deref());
+        record.class = cx.text("PrevalenceClass", row.class.as_deref());
+        record.value = cx.text("ValMoy", value);
+        record.geography = cx.text("PrevalenceGeographic", row.geography.as_deref());
+        record.source = cx.text("Source", row.source.as_deref());
+        record.pmids = row
             .source
             .iter()
             .flat_map(|source| source.split('_'))
@@ -152,7 +149,8 @@ fn estimate(row: &NativePrevalence, cx: &mut Problems) -> OrphanetPrevalence {
             .filter_map(|id| id.trim_end().rsplit(|c: char| !c.is_ascii_digit()).next())
             .filter(|id| !id.is_empty())
             .filter_map(|id| cx.checked_text("Source", Some(id)))
-            .collect(),
-        validation: cx.text("PrevalenceValidationStatus", row.validation.as_deref()),
+            .collect();
+        record.validation = cx.text("PrevalenceValidationStatus", row.validation.as_deref());
+        record
     }
 }

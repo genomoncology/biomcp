@@ -470,10 +470,11 @@ pub(super) fn page(
                                     condition.id.is_none() && condition.accession.is_some()
                                 }))
                     })
-                    .map(|detail| AssertionDetail {
-                        conditions: detail.conditions,
-                        conditions_missing: detail.conditions_missing,
-                        ..Default::default()
+                    .map(|detail| {
+                        let mut record = AssertionDetail::default();
+                        record.conditions = detail.conditions;
+                        record.conditions_missing = detail.conditions_missing;
+                        record
                     });
                 statement.citations = Box::default();
                 // A summary without a document ID has no detail view for its criteria.

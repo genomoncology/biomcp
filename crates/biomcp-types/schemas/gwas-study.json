@@ -347,6 +347,7 @@
         "snp_count": {
           "description": "Number of SNPs the Catalog lists for the study; absent differs from zero.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -404,6 +405,7 @@
         "count": {
           "description": "Number of individuals in that ancestry category.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         }
@@ -1308,7 +1310,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.gwas-study/7",
+  "$id": "biomcp.gwas-study/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1385,7 +1387,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.gwas-study/7",
+      "const": "biomcp.gwas-study/8",
       "type": "string"
     },
     "sources": {

@@ -293,6 +293,7 @@
         "participant_total": {
           "description": "Actual participants in this exact complex, never a complex search total.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
@@ -1054,7 +1055,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.protein-complexes/6",
+  "$id": "biomcp.protein-complexes/7",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1131,7 +1132,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.protein-complexes/6",
+      "const": "biomcp.protein-complexes/7",
       "type": "string"
     },
     "sources": {

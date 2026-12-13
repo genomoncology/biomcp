@@ -18,7 +18,12 @@ pub(super) fn tumor(
     let id = text(raw.code, &id_field, cx)
         .and_then(|id| cx.optional(&id_field, Some(format!("ONCOTREE:{id}").parse())));
     let label = text(raw.name, &format!("{field}.name"), cx);
-    Some(DiseaseConcept { id, label })
+    Some({
+        let mut record = DiseaseConcept::default();
+        record.id = id;
+        record.label = label;
+        record
+    })
 }
 pub(super) fn drugs(
     raw: Option<Field<Vec<Field<raw::Drug>>>>,
@@ -33,7 +38,12 @@ pub(super) fn drugs(
             let id = text(raw.ncit_code, &id_field, cx)
                 .and_then(|id| cx.optional(&id_field, Some(format!("NCIT:{id}").parse())));
             let label = text(raw.drug_name, &format!("{field}.drugName"), cx);
-            DrugConcept { id, label }
+            {
+                let mut record = DrugConcept::default();
+                record.id = id;
+                record.label = label;
+                record
+            }
         })
         .collect()
 }
@@ -45,11 +55,13 @@ pub(super) fn abstracts(
     cx.fields(field, raw)
         .into_vec()
         .into_iter()
-        .map(|raw| TextCitation {
-            text: cx
+        .map(|raw| {
+            let mut record = TextCitation::default();
+            record.text = cx
                 .field(&format!("{field}.abstractContent"), raw.abstract_content)
-                .map(String::into_boxed_str),
-            link: cx.field(&format!("{field}.link"), raw.link),
+                .map(String::into_boxed_str);
+            record.link = cx.field(&format!("{field}.link"), raw.link);
+            record
         })
         .collect()
 }
@@ -74,8 +86,9 @@ pub(super) fn level(raw: Option<Field<Text>>, field: &str, cx: &mut Problems) ->
             None
         }
     };
-    Some(Term {
-        label,
-        codings: code.map(Coding::OncokbLevel).into_iter().collect(),
+    Some({
+        let mut record = Term::new(label);
+        record.codings = code.map(Coding::OncokbLevel).into_iter().collect();
+        record
     })
 }

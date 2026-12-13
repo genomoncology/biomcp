@@ -43,7 +43,7 @@ pub(super) fn map(
         let (Some(id), Some(allele_id)) = (id, allele_id) else {
             return Ok(None);
         };
-        members.push(ClinvarHaplotypeMember { id, allele_id });
+        members.push(ClinvarHaplotypeMember::new(id, allele_id));
     }
     let (Some(accession), Some(version), Some(chromosomes)) = (accession, version, chromosomes)
     else {

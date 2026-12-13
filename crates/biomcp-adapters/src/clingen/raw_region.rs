@@ -134,14 +134,15 @@ impl Region {
             ],
             self.triplo_disease,
         );
-        Some(biomcp_types::ClinGenRegion {
-            id,
-            name: problems.source_field("ISCA Region Name", self.name),
-            cytoband: problems.field("cytoBand", self.cytoband),
-            location: problems.field("Genomic Location", self.location),
-            haploinsufficiency,
-            triplosensitivity,
-            date: problems.field("Date Last Evaluated", self.date),
+        Some({
+            let mut record = biomcp_types::ClinGenRegion::new(id);
+            record.name = problems.source_field("ISCA Region Name", self.name);
+            record.cytoband = problems.field("cytoBand", self.cytoband);
+            record.location = problems.field("Genomic Location", self.location);
+            record.haploinsufficiency = haploinsufficiency;
+            record.triplosensitivity = triplosensitivity;
+            record.date = problems.field("Date Last Evaluated", self.date);
+            record
         })
     }
 }
@@ -157,10 +158,11 @@ fn dosage(
     let score = problems.field(&field, score)?;
     let score = problems.optional(&field, Some(score.as_str().parse::<u32>()))?;
     let pmids = dosage_pmids(problems, kind, pmids);
-    Some(biomcp_types::ClinGenRegionDosage {
-        score,
-        description: problems.source_field(&format!("{kind} Description"), description),
-        pmids,
-        disease_id: problems.field(&format!("{kind} Disease ID"), disease),
+    Some({
+        let mut record = biomcp_types::ClinGenRegionDosage::new(score);
+        record.description = problems.source_field(&format!("{kind} Description"), description);
+        record.pmids = pmids;
+        record.disease_id = problems.field(&format!("{kind} Disease ID"), disease);
+        record
     })
 }

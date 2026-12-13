@@ -6,6 +6,30 @@
 use biodata::PartialDate;
 use biomcp_decode::BadReply;
 
+/// Decode the publisher's JSON string independently of BioData's tagged reply wire form.
+#[derive(Debug, serde::Deserialize)]
+#[serde(from = "Box<str>")]
+pub(crate) struct InputDate(biodata::PublisherDate);
+
+#[cfg(feature = "fetch")]
+impl InputDate {
+    pub(crate) fn value(&self) -> &biodata::PublisherDate {
+        &self.0
+    }
+}
+
+impl From<Box<str>> for InputDate {
+    fn from(text: Box<str>) -> Self {
+        Self(biodata::PublisherDate::from_text(&text))
+    }
+}
+
+impl From<InputDate> for biodata::PublisherDate {
+    fn from(date: InputDate) -> Self {
+        date.0
+    }
+}
+
 const MONTHS: [&str; 12] = [
     "January",
     "February",

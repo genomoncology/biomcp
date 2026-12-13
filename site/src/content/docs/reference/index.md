@@ -23,4 +23,4 @@ Look up a command, a source or a reply field.
 - [Command map from 0.9](/reference/upgrade-map/): what happened to each 0.9 command.
 - [MCP tools](/reference/mcp-server/): the 3 tools the server offers.
 
-Run `biomcp help` to discover commands, or `biomcp help get gene` for one command. `biomcp schema ID` prints a reply's JSON schema, such as `biomcp schema biomcp.gene-cards/15`.
+Run `biomcp help` to discover commands, or `biomcp help get gene` for one command. `biomcp schema ID` prints a reply's JSON schema, such as `biomcp schema biomcp.gene-cards/16`.

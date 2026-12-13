@@ -67,26 +67,25 @@ fn gene(row: raw::Gene, f: &mut Fields) -> Option<Gene> {
             fields::mane(raw::cell(row.mane_select.as_deref())),
         )
     };
-    Some(Gene {
-        hgnc_id,
-        symbol,
-        name,
-        locus_group,
-        unlisted_locus_group,
-        status,
-        unlisted_status,
-        locus_type,
-        unlisted_locus_type,
-        mane: mane_select.into_iter().collect(),
-        location: (!raw::cell(row.location.as_deref()).is_empty())
-            .then(|| raw::cell(row.location.as_deref()).into()),
-        entrez_id: f.optional("entrez_id", raw::cell(row.entrez_id.as_deref())),
-        ensembl_id: f.optional("ensembl_id", raw::cell(row.ensembl_gene_id.as_deref())),
-        previous_symbols: f.list("previous_symbols", raw::cell(row.prev_symbol.as_deref())),
-        aliases: f.list("aliases", raw::cell(row.alias_symbol.as_deref())),
-        uniprot: f.list("uniprot", raw::cell(row.uniprot_ids.as_deref())),
-        omim: f.list("omim", raw::cell(row.omim_id.as_deref())),
-        spans: Box::new([]),
-        summary: None,
+    Some({
+        let mut record = Gene::new(hgnc_id, symbol);
+        record.name = name;
+        record.locus_group = locus_group;
+        record.unlisted_locus_group = unlisted_locus_group;
+        record.status = status;
+        record.unlisted_status = unlisted_status;
+        record.locus_type = locus_type;
+        record.unlisted_locus_type = unlisted_locus_type;
+        record.mane = mane_select.into_iter().collect();
+        record.location = (!raw::cell(row.location.as_deref()).is_empty())
+            .then(|| raw::cell(row.location.as_deref()).into());
+        record.entrez_id = f.optional("entrez_id", raw::cell(row.entrez_id.as_deref()));
+        record.ensembl_id = f.optional("ensembl_id", raw::cell(row.ensembl_gene_id.as_deref()));
+        record.previous_symbols = f.list("previous_symbols", raw::cell(row.prev_symbol.as_deref()));
+        record.aliases = f.list("aliases", raw::cell(row.alias_symbol.as_deref()));
+        record.uniprot = f.list("uniprot", raw::cell(row.uniprot_ids.as_deref()));
+        record.omim = f.list("omim", raw::cell(row.omim_id.as_deref()));
+
+        record
     })
 }

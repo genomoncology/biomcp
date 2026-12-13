@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get gene
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-13
 ---
 
 Get gene identities and source annotations. Sources: civic, clingen, clinvar, gencc, gnomad, hgnc, hpa, mygene, oncokb, reactome, uniprot.
@@ -61,7 +61,7 @@ biomcp get gene BRAF
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.gene-cards/15`](/reference/schemas/biomcp-gene-cards-15/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.gene-cards/16`](/reference/schemas/biomcp-gene-cards-16/), whose page lists its fields.
 
 ## Next
 

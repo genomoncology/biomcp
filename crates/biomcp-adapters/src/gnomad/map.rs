@@ -66,15 +66,15 @@ pub(super) fn constraint(
             .iter()
             .filter_map(|value| problems.text("flags", Some(value)))
             .collect();
-        Some(Constraint {
-            pli: problems.field("pli", raw.pli),
-            loeuf: problems.field("oe_lof_upper", raw.oe_lof_upper),
-            oe_lof: problems.field("oe_lof", raw.oe_lof),
-            mis_z: problems.field("mis_z", raw.mis_z),
-            syn_z: problems.field("syn_z", raw.syn_z),
-            flags,
-            transcript,
-            version,
+        Some({
+            let mut record = Constraint::new(transcript, version);
+            record.pli = problems.field("pli", raw.pli);
+            record.loeuf = problems.field("oe_lof_upper", raw.oe_lof_upper);
+            record.oe_lof = problems.field("oe_lof", raw.oe_lof);
+            record.mis_z = problems.field("mis_z", raw.mis_z);
+            record.syn_z = problems.field("syn_z", raw.syn_z);
+            record.flags = flags;
+            record
         })
     });
     Ok(Mapped {

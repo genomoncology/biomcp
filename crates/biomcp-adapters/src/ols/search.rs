@@ -156,15 +156,19 @@ pub(super) fn header(
     problems.record = id.as_ref().and_then(crate::mapped::record);
     let iri = problems.field("iri", hit.iri);
     let label = problems.source_field("label", hit.label);
-    let disease = biodata::Disease {
-        attribution: map::attribution(id.as_ref(), iri, ontology)
-            .map_err(|_| biomcp_fetch::InputError::Serialization)?,
-        concept: biodata::DiseaseConcept { id, label },
-        obsolete: problems.field("is_obsolete", hit.is_obsolete),
-        definition: None,
-        disorder_type: None,
-        consider: None,
-        replaced_by: None,
+    let disease = {
+        let mut record = biodata::Disease::new(
+            {
+                let mut record = biodata::DiseaseConcept::default();
+                record.id = id.clone();
+                record.label = label;
+                record
+            },
+            map::attribution(id.as_ref(), iri, ontology)
+                .map_err(|_| biomcp_fetch::InputError::Serialization)?,
+        );
+        record.obsolete = problems.field("is_obsolete", hit.is_obsolete);
+        record
     };
     Ok(DiseaseHeader::from_record(disease, ontology))
 }

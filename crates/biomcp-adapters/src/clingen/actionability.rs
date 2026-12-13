@@ -126,16 +126,19 @@ impl SummaryRow {
             return Err(BadReply);
         }
         let pair = self.pair()?;
-        Ok(ClinGenActionabilityRow {
-            disease: self.disease.into(),
-            status: self.status,
-            early_rule_out: self.early_rule_out,
-            report_url: Text::new(&format!(
-                "{}/ac/ui/{context}/ui/stg2SummaryRpt/{doc}",
-                SPEC.base
-            ))
-            .map_err(|_| BadReply)?,
-            pair,
+        Ok({
+            let mut record = ClinGenActionabilityRow::new(
+                self.disease.into(),
+                self.status,
+                self.early_rule_out,
+                Text::new(&format!(
+                    "{}/ac/ui/{context}/ui/stg2SummaryRpt/{doc}",
+                    SPEC.base
+                ))
+                .map_err(|_| BadReply)?,
+            );
+            record.pair = pair;
+            record
         })
     }
 
@@ -144,14 +147,14 @@ impl SummaryRow {
             return Ok(None);
         }
         let text = |value: &str| admit(value).map_err(|_| BadReply);
-        Ok(Some(ClinGenActionabilityPair {
-            outcome: text(&self.outcome)?,
-            intervention: text(&self.intervention)?,
-            severity: text(&self.severity)?,
-            likelihood: text(&self.likelihood)?,
-            nature_of_intervention: text(&self.nature_of_intervention)?,
-            effectiveness: text(&self.effectiveness)?,
-            overall: text(&self.overall)?,
-        }))
+        Ok(Some(ClinGenActionabilityPair::new(
+            text(&self.outcome)?,
+            text(&self.intervention)?,
+            text(&self.severity)?,
+            text(&self.likelihood)?,
+            text(&self.nature_of_intervention)?,
+            text(&self.effectiveness)?,
+            text(&self.overall)?,
+        )))
     }
 }

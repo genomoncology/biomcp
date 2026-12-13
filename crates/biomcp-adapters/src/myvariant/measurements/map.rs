@@ -158,9 +158,11 @@ impl Output {
             .filter_map(|raw| self.problems.field(path, Some(raw)))
             .collect();
         if !values.is_empty() {
-            self.context.push(PredictorContext {
-                field: Text::new(path).map_err(|_| super::super::leg_bad())?,
-                values,
+            self.context.push({
+                let mut record =
+                    PredictorContext::new(Text::new(path).map_err(|_| super::super::leg_bad())?);
+                record.values = values;
+                record
             });
         }
         Ok(())
@@ -203,29 +205,24 @@ impl Output {
             let Some(score) = self.problems.field(path, Some(raw)) else {
                 continue;
             };
-            self.scores.push(PredictorScore {
-                gene: None,
-                transcript: None,
-                subject: self.subject.clone(),
-                method: Text::new(&if array {
-                    format!("{path}[{index}]")
-                } else {
-                    path.to_owned()
-                })
-                .map_err(|_| super::super::leg_bad())?,
-                score,
-                label: if array { None } else { label.clone() },
-                attribution: Attribution {
-                    approved: None,
-                    published: None,
-                    source: Source::MyVariant.text(),
-                    record: Some(self.id.clone()),
-                    version: None,
-                    release: None,
-                    submitter: None,
-                    evaluated: None,
-                    url: None,
-                },
+            self.scores.push({
+                let mut record = PredictorScore::new(
+                    self.subject.clone(),
+                    Text::new(&if array {
+                        format!("{path}[{index}]")
+                    } else {
+                        path.to_owned()
+                    })
+                    .map_err(|_| super::super::leg_bad())?,
+                    score,
+                    {
+                        let mut record = Attribution::new(Source::MyVariant.text());
+                        record.record = Some(self.id.clone());
+                        record
+                    },
+                );
+                record.label = if array { None } else { label.clone() };
+                record
             });
         }
         Ok(())

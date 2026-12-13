@@ -32,7 +32,7 @@ impl ProteinFeatures {
 }
 
 impl ResponseBody for ProteinFeatures {
-    const SCHEMA: &'static str = "biomcp.protein-features/7";
+    const SCHEMA: &'static str = "biomcp.protein-features/8";
     type Query = ProteinFeaturesQuery;
 }
 

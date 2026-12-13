@@ -21,26 +21,25 @@ pub(in crate::uniprot) fn length(raw: &raw::Sequence, p: &mut Problems) -> Optio
     )
 }
 fn audit(raw: Option<Field<raw::Audit>>, p: &mut Problems) -> ProteinAudit {
-    let mut value = ProteinAudit {
-        entry_version: None,
-        sequence_version: None,
-        first_public: None,
-        last_annotation_update: None,
-        last_sequence_update: None,
-        release: None,
-    };
+    let mut value = ProteinAudit::default();
     if let Some(raw) = p.field("entryAudit", raw) {
         value.entry_version = p.field("entryAudit.entryVersion", raw.entry_version);
         value.sequence_version = p.field("entryAudit.sequenceVersion", raw.sequence_version);
-        value.first_public = p.field("entryAudit.firstPublicDate", raw.first_public_date);
-        value.last_annotation_update = p.field(
-            "entryAudit.lastAnnotationUpdateDate",
-            raw.last_annotation_update_date,
-        );
-        value.last_sequence_update = p.field(
-            "entryAudit.lastSequenceUpdateDate",
-            raw.last_sequence_update_date,
-        );
+        value.first_public = p
+            .field("entryAudit.firstPublicDate", raw.first_public_date)
+            .map(Into::into);
+        value.last_annotation_update = p
+            .field(
+                "entryAudit.lastAnnotationUpdateDate",
+                raw.last_annotation_update_date,
+            )
+            .map(Into::into);
+        value.last_sequence_update = p
+            .field(
+                "entryAudit.lastSequenceUpdateDate",
+                raw.last_sequence_update_date,
+            )
+            .map(Into::into);
     }
     value
 }
@@ -66,13 +65,11 @@ fn sequence(
             }
         }),
     )?;
-    Some(biodata::ProteinSequence {
-        accession: id.clone(),
-        sequence: residues,
-        length,
-        crc64,
-        md5,
-        audit: audit.clone(),
+    Some({
+        let mut record = biodata::ProteinSequence::new(id.clone(), residues, length, audit.clone());
+        record.crc64 = crc64;
+        record.md5 = md5;
+        record
     })
 }
 fn gene_names(raw: Option<Field<Vec<Field<raw::Gene>>>>, p: &mut Problems) -> Box<[Text]> {
@@ -129,20 +126,23 @@ pub(in crate::uniprot) fn entry(raw: raw::Entry, id: &UniProtIsoform) -> Mapped<
     let gene_names = gene_names(raw.genes, &mut p);
     let url = crate::mapped::text(&format!("https://www.uniprot.org/uniprotkb/{id}/entry"));
     let value = p.optional("url", Some(url)).map(|url| Entry {
-        header: ProteinHeader {
-            protein: Protein {
-                accession: raw.primary_accession,
-                name,
-                length,
-                function: Box::default(),
-                subcellular_locations: Box::default(),
-            },
-            entry_id,
-            gene_names,
-            gene_ids: Box::default(),
-            taxon: 9606,
-            reviewed: true,
-            url,
+        header: {
+            let mut record = ProteinHeader::new(
+                {
+                    let mut record = Protein::new(raw.primary_accession);
+                    record.name = name;
+                    record.length = length;
+
+                    record
+                },
+                9606,
+                true,
+                url,
+            );
+            record.entry_id = entry_id;
+            record.gene_names = gene_names;
+
+            record
         },
         audit,
         features,

@@ -155,21 +155,20 @@ fn member(
     if node.namespace.as_deref().is_none_or(str::is_empty) {
         p.required::<()>("genes.reference", None);
     }
-    Ok(Some(PathwayMember {
-        reference: PathwaySourceRef {
-            namespace: node
-                .namespace
-                .as_deref()
-                .and_then(|value| p.text("genes.namespace", Some(value)))
-                .into(),
-            id: value,
-        },
-        node_id,
-        name: p.text("genes.name", node.label.as_deref()),
-        source_url: None,
-        gene: None,
-        schema_class: Some(kind.parse().map_err(|_| invalid())?),
-        physical_context_count: 1,
-        participants: None,
+    Ok(Some({
+        let mut record = PathwayMember::new(
+            PathwaySourceRef::new(
+                node.namespace
+                    .as_deref()
+                    .and_then(|value| p.text("genes.namespace", Some(value)))
+                    .into(),
+                value,
+            ),
+            1,
+        );
+        record.node_id = node_id;
+        record.name = p.text("genes.name", node.label.as_deref());
+        record.schema_class = Some(kind.parse().map_err(|_| invalid())?);
+        record
     }))
 }

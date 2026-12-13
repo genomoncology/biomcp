@@ -136,18 +136,19 @@ impl CatalogRow {
             record: crate::mapped::record(&self.study_id),
             list: self.problems.clone(),
         };
-        let value = StudyHeader {
-            study_id: self.study_id.clone(),
-            name: self.name.clone(),
-            cancer_type_id: self.cancer_type_id.clone(),
-            all_sample_count: self.all_sample_count,
-            pmids: self.pmid.as_deref().map(|s| {
+        let value = {
+            let mut record = StudyHeader::new(self.study_id.clone());
+            record.name = self.name.clone();
+            record.cancer_type_id = self.cancer_type_id.clone();
+            record.all_sample_count = self.all_sample_count;
+            record.pmids = self.pmid.as_deref().map(|s| {
                 s.split(',')
                     .filter_map(|v| problems.optional("pmid", Some(v.trim().parse::<Pmid>())))
                     .collect()
-            }),
-            citation: self.citation.clone(),
-            reference_genome: self.reference_genome.clone(),
+            });
+            record.citation = self.citation.clone();
+            record.reference_genome = self.reference_genome.clone();
+            record
         };
         Ok(crate::Mapped {
             refusals: self.refusals,
@@ -172,19 +173,21 @@ impl CatalogRow {
     }
     pub(super) fn card(self) -> Result<crate::Mapped<Study>, BadReply> {
         let header = self.header()?;
-        let value = Study {
-            header: header.value,
-            description: self.description,
-            sequenced_sample_count: self.sequenced_sample_count,
-            cna_sample_count: self.cna_sample_count,
-            structural_variant_count: self.structural_variant_count,
-            treatment_count: self.treatment_count,
-            patient_count: None,
-            resource_counts: self.resource_counts,
-            import_date: self.import_date,
-            groups: self.groups,
-            read_permission: self.read_permission,
-            public_study: self.public_study,
+        let value = {
+            let mut record = Study::new(
+                header.value,
+                self.groups,
+                self.read_permission,
+                self.public_study,
+            );
+            record.description = self.description;
+            record.sequenced_sample_count = self.sequenced_sample_count;
+            record.cna_sample_count = self.cna_sample_count;
+            record.structural_variant_count = self.structural_variant_count;
+            record.treatment_count = self.treatment_count;
+            record.resource_counts = self.resource_counts;
+            record.import_date = self.import_date;
+            record
         };
         Ok(crate::Mapped {
             refusals: header.refusals,

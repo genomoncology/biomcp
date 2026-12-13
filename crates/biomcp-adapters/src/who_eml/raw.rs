@@ -97,9 +97,9 @@ fn date(
     field: &str,
     value: Option<Field<String>>,
     cx: &mut Problems,
-) -> Option<biodata::PartialDate> {
+) -> Option<biodata::PublisherDate> {
     let value = cx.field(field, value)?;
-    cx.optional(field, Some(value.parse::<biodata::PartialDate>()))
+    Some(biodata::PublisherDate::from_text(value.as_str()))
 }
 fn atc(code: Code, cx: &mut Problems) -> Option<Text> {
     let system = cx.field("guidelineSubject.code", code.system);
@@ -119,10 +119,11 @@ fn decisions(
         let Some(kind) = cx.required_source_field("history.@type", decision.kind) else {
             continue;
         };
-        let decision = DrugEssentialMedicineDecision {
-            decision: kind,
-            date: date("history.guidelineDate", decision.date, cx),
-            list: list_word(decision.list, cx),
+        let decision = {
+            let mut record = DrugEssentialMedicineDecision::new(kind);
+            record.date = date("history.guidelineDate", decision.date, cx);
+            record.list = list_word(decision.list, cx);
+            record
         };
         if !decisions.contains(&decision) {
             decisions.push(decision);
@@ -177,28 +178,30 @@ impl Recommendation {
         let added = decisions
             .iter()
             .filter(|d| d.decision.as_str() == "DecisionToAdd")
-            .filter_map(|d| d.date)
+            .filter_map(|d| d.date.as_ref()?.date())
             .min_by_key(|d| (d.year(), d.month(), d.day()));
         let status = cx.source_field("statusForIndication", self.status);
         if status.as_ref().map(Text::as_str) != Some(ADDED) {
             return None;
         }
         let committee = committee(self.evidence, cx);
-        Some(DrugEssentialMedicineListing {
-            id: crate::mapped::record(id)?,
-            url: cx.text("url", Some(url))?,
-            alternative_to,
-            list: list_word(self.list, cx),
-            section: cx
+        Some({
+            let mut record = DrugEssentialMedicineListing::new(
+                crate::mapped::record(id)?,
+                cx.text("url", Some(url))?,
+            );
+            record.alternative_to = alternative_to;
+            record.list = list_word(self.list, cx);
+            record.section = cx
                 .field("section", self.section)
-                .and_then(|s| cx.source_field("section.name", s.name)),
-            indication: cx.source_field("guidelineSubject.indication.name", indication),
-            icd11,
-            status,
-            added,
-            decisions,
-            children: cx.field("includedInEmlc", self.children),
-            alternatives: cx
+                .and_then(|s| cx.source_field("section.name", s.name));
+            record.indication = cx.source_field("guidelineSubject.indication.name", indication);
+            record.icd11 = icd11;
+            record.status = status;
+            record.added = added.map(Into::into);
+            record.decisions = decisions;
+            record.children = cx.field("includedInEmlc", self.children);
+            record.alternatives = cx
                 .fields("therapeuticEquivalents", self.equivalents)
                 .into_vec()
                 .into_iter()
@@ -206,20 +209,21 @@ impl Recommendation {
                     let drug = cx.field("therapeuticEquivalents.drug", e.drug)?;
                     cx.source_field("therapeuticEquivalents.drug", drug.name)
                 })
-                .collect(),
-            atc: cx
+                .collect();
+            record.atc = cx
                 .fields("guidelineSubject.code", codes)
                 .into_vec()
                 .into_iter()
                 .filter_map(|code| atc(code, cx))
-                .collect(),
-            formulations: cx
+                .collect();
+            record.formulations = cx
                 .fields("drugUnit", self.units)
                 .into_vec()
                 .into_iter()
                 .map(Into::into)
-                .collect(),
-            committee,
+                .collect();
+            record.committee = committee;
+            record
         })
     }
 }

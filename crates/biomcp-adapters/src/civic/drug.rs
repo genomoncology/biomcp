@@ -53,17 +53,17 @@ impl Therapy {
             matched_name: None,
             matched_sentence: None,
             currency_notice: None,
-            identity: biodata::DrugIdentity {
-                id: cx.optional("id", Some(id.to_string().parse()))?,
-                namespace: DrugSource::Civic.source().text(),
-                version: None,
-                effective_date: None,
-                application_numbers: Box::default(),
-                route: Box::default(),
-                name,
-                identity_level: DrugIdentityLevel::Unknown,
-                r#type: cx.optional("type", Some(Text::new("Therapy"))),
-                url: record.url,
+            identity: {
+                let mut converted = biodata::DrugIdentity::new(
+                    cx.optional("id", Some(id.to_string().parse()))?,
+                    DrugSource::Civic.source().text(),
+                    DrugIdentityLevel::Unknown,
+                );
+
+                converted.name = name;
+                converted.r#type = cx.optional("type", Some(Text::new("Therapy")));
+                converted.url = record.url;
+                converted
             },
         })
     }

@@ -17,23 +17,26 @@ pub type SubmissionRecord = (
 impl Product {
     /// Map a native product without associating it with any submission.
     pub(super) fn mapped(&self) -> DrugFdaProduct {
-        DrugFdaProduct {
-            product_number: self.product_number.clone(),
-            brand_name: self.brand_name.clone(),
-            active_ingredients: self
+        {
+            let mut converted = DrugFdaProduct::new(self.product_number.clone());
+            converted.brand_name = self.brand_name.clone();
+            converted.active_ingredients = self
                 .active_ingredients
                 .iter()
-                .map(|i| DrugFdaIngredient {
-                    name: i.name.clone(),
-                    strength: i.strength.clone().map(Into::into),
+                .map(|i| {
+                    let mut record = DrugFdaIngredient::default();
+                    record.name = i.name.clone();
+                    record.strength = i.strength.clone().map(Into::into);
+                    record
                 })
-                .collect(),
-            dosage_form: self.dosage_form.clone(),
-            route: self.route.clone(),
-            marketing_status: self.marketing_status.clone(),
-            reference_drug: self.reference_drug.clone(),
-            reference_standard: self.reference_standard.clone(),
-            te_code: self.te_code.clone(),
+                .collect();
+            converted.dosage_form = self.dosage_form.clone();
+            converted.route = self.route.clone();
+            converted.marketing_status = self.marketing_status.clone();
+            converted.reference_drug = self.reference_drug.clone();
+            converted.reference_standard = self.reference_standard.clone();
+            converted.te_code = self.te_code.clone();
+            converted
         }
     }
 }
@@ -44,65 +47,66 @@ impl Submission {
         &self,
         application: &RawApplication,
     ) -> Result<SubmissionRecord, BadReply> {
-        let submission = biodata::DrugFdaSubmission {
-            event: AuthorizationEvent {
-                record: application.application_number.clone(),
-                product_number: None,
-                jurisdiction: None,
-                status: self.submission_status.clone(),
-                kind: self.submission_type.clone(),
-                dates: self
-                    .submission_status_date
-                    .map(|date| {
-                        Ok(AuthorizationDate {
-                            role: "submission_status_date".parse().map_err(|_| BadReply)?,
-                            date,
+        let submission = {
+            let mut converted = biodata::DrugFdaSubmission::new(
+                {
+                    let mut record =
+                        AuthorizationEvent::new(application.application_number.clone(), {
+                            let mut record =
+                                Attribution::new("drugsfda".parse().map_err(|_| BadReply)?);
+                            record.record = Some(
+                                application
+                                    .application_number
+                                    .to_string()
+                                    .parse()
+                                    .map_err(|_| BadReply)?,
+                            );
+                            record.submitter = application.sponsor_name.clone();
+                            record
+                        });
+                    record.status = self.submission_status.clone();
+                    record.kind = self.submission_type.clone();
+                    record.dates = self
+                        .submission_status_date
+                        .clone()
+                        .map(|date| {
+                            Ok(AuthorizationDate::new(
+                                "submission_status_date".parse().map_err(|_| BadReply)?,
+                                date,
+                            ))
                         })
-                    })
-                    .transpose()?
-                    .into_iter()
-                    .collect(),
-                indication: None,
-                attribution: Attribution {
-                    approved: None,
-                    published: None,
-                    source: "drugsfda".parse().map_err(|_| BadReply)?,
-                    record: Some(
-                        application
-                            .application_number
-                            .to_string()
-                            .parse()
-                            .map_err(|_| BadReply)?,
-                    ),
-                    version: None,
-                    release: None,
-                    submitter: application.sponsor_name.clone(),
-                    evaluated: None,
-                    url: None,
+                        .transpose()?
+                        .into_iter()
+                        .collect();
+                    record
                 },
-            },
-            submission_number: self.submission_number.clone(),
-            review_priority: self.review_priority.clone(),
-            submission_class_code: self.submission_class_code.clone(),
-            submission_class_code_description: self
+                self.submission_number.clone(),
+            );
+            converted.review_priority = self.review_priority.clone();
+            converted.submission_class_code = self.submission_class_code.clone();
+            converted.submission_class_code_description = self
                 .submission_class_code_description
                 .clone()
-                .map(Into::into),
-            submission_property_type: self.submission_property_type.as_ref().map(|p| {
+                .map(Into::into);
+            converted.submission_property_type = self.submission_property_type.as_ref().map(|p| {
                 p.iter()
-                    .map(|p| DrugFdaProperty {
-                        code: p.code.clone(),
+                    .map(|p| {
+                        let mut record = DrugFdaProperty::default();
+                        record.code = p.code.clone();
+                        record
                     })
                     .collect()
-            }),
+            });
+            converted
         };
         let documents = self.application_docs.as_ref().map(|docs| {
             docs.iter()
-                .map(|d| biodata::DrugFdaDocument {
-                    id: d.id.clone(),
-                    url: d.url.clone(),
-                    date: d.date,
-                    r#type: d.r#type.clone(),
+                .map(|d| {
+                    let mut record = biodata::DrugFdaDocument::new(d.id.clone());
+                    record.url = d.url.clone();
+                    record.date = d.date.clone();
+                    record.r#type = d.r#type.clone();
+                    record
                 })
                 .collect()
         });

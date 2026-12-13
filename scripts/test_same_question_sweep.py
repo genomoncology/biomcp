@@ -17,18 +17,18 @@ def gene(*symbols, resolution='resolved'):
     else:
         answer = {'resolution': resolution,
                   'candidates': [{'gene': {'hgnc_id': symbol}} for symbol in symbols]}
-    return {'schema': 'biomcp.gene-cards/15', 'status': 'complete', 'query': {'input': ['X']},
+    return {'schema': 'biomcp.gene-cards/16', 'status': 'complete', 'query': {'input': ['X']},
             'result': {'items': [{'input': 'X', 'status': 'complete', 'answer': answer}]}}
 
 
 def page(total):
     """A search page reply in the shape `search trial --count-only` prints."""
-    return {'schema': 'biomcp.trial-page/20', 'status': 'complete', 'page': {'total': total},
+    return {'schema': 'biomcp.trial-page/21', 'status': 'complete', 'page': {'total': total},
             'result': {'items': []}}
 
 
 def variant(*records, resolution='resolved', ids=(), status='complete'):
-    return {'schema': 'biomcp.variant-card/17', 'status': status, 'page': {'total': len(records)},
+    return {'schema': 'biomcp.variant-card/18', 'status': status, 'page': {'total': len(records)},
             'result': {'resolution': resolution, 'source': 'myvariant',
                        'candidates': [{'identity': {'ids': list(ids)},
                                        'record': {'namespace': 'unknown', 'id': record}}
@@ -37,7 +37,7 @@ def variant(*records, resolution='resolved', ids=(), status='complete'):
 
 def counts(*values):
     """An aggregate reply in the shape `search adverse-event --aggregate reactions` prints."""
-    return {'schema': 'biomcp.adverse-event-page/8', 'status': 'complete',
+    return {'schema': 'biomcp.adverse-event-page/9', 'status': 'complete',
             'result': {'reaction_counts': {'items': [{'term': f'R{n}', 'count': value}
                                                      for n, value in enumerate(values)]}}}
 
@@ -45,14 +45,14 @@ def counts(*values):
 def drug(record, name_input, status='complete', offered=()):
     alternatives = [{'kind': 'disambiguate', 'args': ['get', 'drug', other, '--source', 'mychem']}
                     for other in offered]
-    return {'schema': 'biomcp.drug-card/8', 'status': status, 'query': {'input': record},
+    return {'schema': 'biomcp.drug-card/9', 'status': status, 'query': {'input': record},
             'result': {'header': {'name_resolution': {'input': name_input, 'basis': 'brand',
                                                       'alternatives': alternatives},
                                   'id': record, 'source': 'mychem'}}}
 
 
-ABSENT = {'schema': 'biomcp.variant-card/17', 'status': 'absent', 'result': {}}
-PARTIAL = {'schema': 'biomcp.drug-label-history/1', 'status': 'partial',
+ABSENT = {'schema': 'biomcp.variant-card/18', 'status': 'absent', 'result': {}}
+PARTIAL = {'schema': 'biomcp.drug-label-history/2', 'status': 'partial',
            'incomplete': [{'at': '/result/not_opened', 'source': 'drugsfda'}], 'result': {}}
 RATE_LIMITED = {'schema': 'biomcp.article-page/9', 'status': 'partial',
                 'incomplete': [{'source': 'pubmed', 'reason': 'rate-limited'}], 'result': {}}

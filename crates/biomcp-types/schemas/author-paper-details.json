@@ -111,6 +111,7 @@
         "citation_count": {
           "description": "Number of citations to this paper counted by Semantic Scholar.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -134,6 +135,7 @@
         "influential_citation_count": {
           "description": "Number of citations to this paper classified as influential by Semantic Scholar.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -161,7 +163,7 @@
         "publication_date": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_PartialDate"
+              "$ref": "#/$defs/Reply_PublisherDate"
             },
             {
               "type": "null"
@@ -182,6 +184,7 @@
         "reference_count": {
           "description": "Number of references cited by this paper that Semantic Scholar counts.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -652,6 +655,31 @@
         "record.declined",
         "filter.unsupported"
       ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Reply_Reason": {
       "description": "Why a source could not supply data.",
@@ -1325,7 +1353,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.author-paper-details/7",
+  "$id": "biomcp.author-paper-details/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -1402,7 +1430,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.author-paper-details/7",
+      "const": "biomcp.author-paper-details/8",
       "type": "string"
     },
     "sources": {

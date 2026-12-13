@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: trial document
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Read a trial PDF. Sources: ctgov.
@@ -43,7 +43,7 @@ biomcp trial document NCT04303780 SAP_001.pdf --save analysis.pdf --replace
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.trial-document-text/1`](/reference/schemas/biomcp-trial-document-text-1/), [`biomcp.trial-document/8`](/reference/schemas/biomcp-trial-document-8/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.trial-document-text/2`](/reference/schemas/biomcp-trial-document-text-2/), [`biomcp.trial-document/9`](/reference/schemas/biomcp-trial-document-9/), whose page lists its fields.
 
 ## Next
 

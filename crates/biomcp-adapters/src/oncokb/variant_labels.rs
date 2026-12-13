@@ -33,9 +33,10 @@ pub(super) fn records(
             subject.filter(|_| code.is_some()),
             release,
             "oncogenic",
-            Term {
-                label,
-                codings: code.map(Coding::OncokbOncogenicity).into_iter().collect(),
+            {
+                let mut record = Term::new(label);
+                record.codings = code.map(Coding::OncokbOncogenicity).into_iter().collect();
+                record
             },
             Proposition::Oncogenicity,
             Box::default(),
@@ -73,10 +74,7 @@ fn mutation(
             subject,
             release,
             "mutationEffect.knownEffect",
-            Term {
-                label,
-                codings: Box::default(),
-            },
+            Term::new(label),
             Proposition::FunctionalImpact,
             pmids,
         ));
@@ -103,34 +101,19 @@ fn classification(
 ) -> Record {
     if let Some(subject) = subject {
         Record::Statement {
-            statement: Box::new(Statement {
-                method: None,
-                mode_of_inheritance: None,
-                criteria_not_met: Box::default(),
-                status: None,
-                subject: subject.clone().into(),
-                proposition,
-                predicate: None,
-                direction: None,
-                classification,
-                strength: None,
-                condition: None,
-                therapies: Box::default(),
-                allele_origin: None,
-                gene_context: subject.gene().cloned(),
-                criteria: Box::default(),
-                citations,
-                attribution: Attribution {
-                    approved: None,
-                    published: None,
-                    source: Source::Oncokb.text(),
-                    record: None,
-                    version: None,
-                    release: release.cloned(),
-                    submitter: None,
-                    evaluated: None,
-                    url: None,
-                },
+            statement: Box::new({
+                let mut record =
+                    Statement::new(subject.clone().into(), proposition, classification, {
+                        let mut record = Attribution::new(Source::Oncokb.text());
+                        record.release = release.cloned();
+                        record
+                    });
+                record.criteria_not_met = Box::default();
+                record.therapies = Box::default();
+                record.gene_context = subject.gene().cloned();
+                record.criteria = Box::default();
+                record.citations = citations;
+                record
             }),
         }
     } else {

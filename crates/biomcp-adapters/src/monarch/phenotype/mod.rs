@@ -83,13 +83,13 @@ pub fn search(leg: &Leg<'_>, q: &PhenotypeSearch) -> Result<Page, RequestError> 
                 refusals = crate::Refusal::Refused;
                 return None;
             };
-            Some(attribution(&id).map(|attribution| PhenotypeHeader {
-                attribution,
-                id,
-                label: node.name,
-                match_score: node.score,
-                matched_field: node.matched_field,
-                match_type: node.match_type,
+            Some(attribution(&id).map(|attribution| {
+                let mut record = PhenotypeHeader::new(id, attribution);
+                record.label = node.name;
+                record.match_score = node.score;
+                record.matched_field = node.matched_field;
+                record.match_type = node.match_type;
+                record
             }))
         })
         .collect::<Result<Vec<_>, RequestError>>()?;
@@ -201,18 +201,13 @@ fn sections(node: &raw::Node) -> Vec<PhenotypeSection> {
 }
 fn attribution(id: &biodata::HpId) -> Result<Attribution, RequestError> {
     let text = |s: &str| Text::new(s).map_err(|_| InputError::Serialization);
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: text("monarch")?,
-        record: Some(text(id.as_str())?),
-        url: Some(text(&format!(
+    Ok({
+        let mut record = Attribution::new(text("monarch")?);
+        record.record = Some(text(id.as_str())?);
+        record.url = Some(text(&format!(
             "https://monarchinitiative.org/HP:{}/",
             id.as_str().trim_start_matches("HP:")
-        ))?),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
+        ))?);
+        record
     })
 }

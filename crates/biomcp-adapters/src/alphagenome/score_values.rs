@@ -64,13 +64,16 @@ fn value(
         };
         Some(gene)
     };
-    Ok(Some(AlphaGenomeValue {
-        tensor_index: [plane as u32, row as u32, track as u32],
-        value: AlphaGenomeScalar::from_float32(f32::from_le_bytes(
-            bytes.try_into().map_err(|_| BadReply)?,
-        ))
-        .map_err(|_| BadReply)?,
-        track: track_metadata,
-        gene,
+    Ok(Some({
+        let mut record = AlphaGenomeValue::new(
+            [plane as u32, row as u32, track as u32],
+            AlphaGenomeScalar::from_float32(f32::from_le_bytes(
+                bytes.try_into().map_err(|_| BadReply)?,
+            ))
+            .map_err(|_| BadReply)?,
+            track_metadata,
+        );
+        record.gene = gene;
+        record
     }))
 }

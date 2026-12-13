@@ -44,36 +44,39 @@ pub(super) fn members(
                 "participants.organismName",
                 r.organism_name,
             );
-            Ok(ProteinComplexMember {
-                id: crate::mapped::text(&r.identifier).map_err(|_| {
-                    biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200))
-                })?,
-                participant_type: crate::mapped::text(&r.interactor_type).map_err(|_| {
-                    biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200))
-                })?,
-                taxon: problems
+            Ok({
+                let mut converted = ProteinComplexMember::new(
+                    crate::mapped::text(&r.identifier).map_err(|_| {
+                        biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200))
+                    })?,
+                    crate::mapped::text(&r.interactor_type).map_err(|_| {
+                        biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200))
+                    })?,
+                );
+                converted.taxon = problems
                     .optional(
                         "participants.taxon",
                         organism.as_ref().map(|s| raw::taxon(s.as_str())),
                     )
-                    .flatten(),
-                organism,
-                name: crate::mapped::field_text(
+                    .flatten();
+                converted.organism = organism;
+                converted.name = crate::mapped::field_text(
                     &mut problems.list,
                     problems.source,
                     problems.record.clone(),
                     "participants.name",
                     r.name,
-                ),
-                stoichiometry: crate::mapped::field_code_text(
+                );
+                converted.stoichiometry = crate::mapped::field_code_text(
                     &mut problems.list,
                     problems.source,
                     problems.record.clone(),
                     "participants.stochiometry",
                     r.stochiometry,
-                ),
-                xrefs: xrefs.into(),
-                protein,
+                );
+                converted.xrefs = xrefs.into();
+                converted.protein = protein;
+                converted
             })
         })
         .collect()
@@ -96,27 +99,31 @@ pub(super) fn complex(
     if !members.iter().any(|m| m.protein.as_ref() == Some(anchor)) {
         return Ok(None);
     }
-    let header = ProteinComplexHeader {
-        id: raw.id.clone(),
-        name: crate::mapped::field_text(
+    let header = {
+        let mut converted = ProteinComplexHeader::new(
+            raw.id.clone(),
+            9606,
+            members.len() as u64,
+            crate::mapped::text(anchor.as_str()).map_err(|_| {
+                biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200))
+            })?,
+            crate::mapped::text(&format!(
+                "https://www.ebi.ac.uk/complexportal/complex/{}",
+                raw.id
+            ))
+            .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200)))?,
+        );
+        converted.name = crate::mapped::field_text(
             &mut problems.list,
             problems.source,
             problems.record.clone(),
             "name",
             raw.name,
-        ),
-        taxon: 9606,
-        predicted: raw
+        );
+        converted.predicted = raw
             .predicted_complex
-            .and_then(|v| problems.required("predictedComplex", v.value())),
-        participant_total: members.len() as u64,
-        matched_participant: crate::mapped::text(anchor.as_str())
-            .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200)))?,
-        url: crate::mapped::text(&format!(
-            "https://www.ebi.ac.uk/complexportal/complex/{}",
-            raw.id
-        ))
-        .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::ComplexPortal, Some(200)))?,
+            .and_then(|v| problems.required("predictedComplex", v.value()));
+        converted
     };
     Ok(Some(Complex {
         refusals,

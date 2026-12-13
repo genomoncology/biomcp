@@ -75,11 +75,14 @@ pub(super) fn map(
     } else {
         Section::Data {
             source: Source::Civic,
-            data: CivicGene {
-                id: cx.optional("id", Some(crate::mapped::identifier("CIViC", id)))?,
-                variant_count,
-                url,
-                description,
+            data: {
+                let mut record = CivicGene::new(
+                    cx.optional("id", Some(crate::mapped::identifier("CIViC", id)))?,
+                );
+                record.variant_count = variant_count;
+                record.url = url;
+                record.description = description;
+                record
             },
         }
     })

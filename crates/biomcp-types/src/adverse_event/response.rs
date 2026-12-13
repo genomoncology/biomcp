@@ -87,7 +87,7 @@ pub struct AdverseEventPage {
     pub components: Box<[ComponentLabel]>,
 }
 impl ResponseBody for AdverseEventPage {
-    const SCHEMA: &'static str = "biomcp.adverse-event-page/8";
+    const SCHEMA: &'static str = "biomcp.adverse-event-page/9";
     type Query = AdverseEventSearch;
 }
 /// FAERS card with native report-level facts and independent collection lengths.
@@ -121,7 +121,7 @@ pub struct AdverseEventFaersCard {
     pub components: Box<[ComponentLabel]>,
 }
 impl ResponseBody for AdverseEventFaersCard {
-    const SCHEMA: &'static str = "biomcp.adverse-event-faers-card/8";
+    const SCHEMA: &'static str = "biomcp.adverse-event-faers-card/9";
     type Query = AdverseEventGet;
 }
 /// MAUDE card; native device/patient counts remain separate from array lengths.
@@ -155,7 +155,7 @@ pub struct AdverseEventMaudeCard {
     pub components: Box<[ComponentLabel]>,
 }
 impl ResponseBody for AdverseEventMaudeCard {
-    const SCHEMA: &'static str = "biomcp.adverse-event-maude-card/7";
+    const SCHEMA: &'static str = "biomcp.adverse-event-maude-card/8";
     type Query = AdverseEventGet;
 }
 /// One complete-row page tied to the retained report snapshot.
@@ -201,7 +201,7 @@ section!(
     AdverseEventDrugs,
     AdverseEventDrug,
     drugs,
-    "biomcp.adverse-event-drugs/7"
+    "biomcp.adverse-event-drugs/8"
 );
 section!(
     AdverseEventReactions,
@@ -213,7 +213,7 @@ section!(
     AdverseEventDevices,
     AdverseEventDevice,
     devices,
-    "biomcp.adverse-event-devices/7"
+    "biomcp.adverse-event-devices/8"
 );
 section!(
     AdverseEventNarrative,

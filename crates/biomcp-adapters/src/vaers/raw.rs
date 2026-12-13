@@ -90,22 +90,25 @@ fn map(page: Node) -> Result<VaersTable, BadReply> {
             notice(node, kind, &mut notices);
         }
     }
-    Ok(VaersTable {
-        vaccine,
-        scope,
-        grouping,
-        dataset: dataset.attrs.clone(),
-        measures: measures.into(),
-        measure_metadata: response
+    Ok({
+        let mut record = VaersTable::new(
+            vaccine,
+            scope,
+            grouping,
+            dataset.attrs.clone(),
+            report_total,
+            footer,
+        );
+        record.measures = measures.into();
+        record.measure_metadata = response
             .child("measure-selections")?
             .children
             .iter()
             .map(|n| n.attrs.clone())
-            .collect(),
-        report_total,
-        footer,
-        rows: rows.into(),
-        notices: notices.into(),
+            .collect();
+        record.rows = rows.into();
+        record.notices = notices.into();
+        record
     })
 }
 fn row(node: &Node) -> Result<VaersRow, BadReply> {
@@ -118,18 +121,15 @@ fn row(node: &Node) -> Result<VaersRow, BadReply> {
     {
         return Err(BadReply);
     }
-    Ok(VaersRow {
-        label: label.attrs.clone(),
-        reports: reports.attrs.clone(),
-        percent: percent.attrs.clone(),
-    })
+    Ok(VaersRow::new(
+        label.attrs.clone(),
+        reports.attrs.clone(),
+        percent.attrs.clone(),
+    ))
 }
 fn notice(node: &Node, kind: &str, notices: &mut Vec<VaersNotice>) {
     if !node.text.trim().is_empty() {
-        notices.push(VaersNotice {
-            kind: kind.into(),
-            text: node.text.clone().into(),
-        });
+        notices.push(VaersNotice::new(kind.into(), node.text.clone().into()));
     }
     for child in &node.children {
         notice(child, kind, notices);
@@ -192,8 +192,5 @@ fn scope(dataset: &Node, request: &Node) -> Result<VaersScope, BadReply> {
     if !value.attrs.contains_key("label") {
         return Err(BadReply);
     }
-    Ok(VaersScope {
-        variable: variable.attrs.clone(),
-        value: value.attrs.clone(),
-    })
+    Ok(VaersScope::new(variable.attrs.clone(), value.attrs.clone()))
 }

@@ -38,21 +38,13 @@ pub(super) fn mapped(
     let synonyms = synonyms.map(|rows| {
         rows.into_vec()
             .into_iter()
-            .map(|value| PhenotypeSynonym {
-                value,
-                relationship: None,
-                attribution: attribution.clone(),
-            })
+            .map(|value| PhenotypeSynonym::new(value, attribution.clone()))
             .collect()
     });
     let xrefs = xrefs.map(|rows| {
         rows.into_vec()
             .into_iter()
-            .map(|id| PhenotypeXref {
-                id,
-                predicate: None,
-                attribution: attribution.clone(),
-            })
+            .map(|id| PhenotypeXref::new(id, attribution.clone()))
             .collect()
     });
     Ok(TermCard {
@@ -73,16 +65,11 @@ pub(super) fn mapped(
 
 fn attribution(id: &HpId) -> Result<Attribution, BadReply> {
     let text = |s: &str| Text::new(s).map_err(|_| BadReply);
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: text("hpo")?,
-        record: Some(text(id.as_str())?),
-        url: Some(text(&format!("https://hpo.jax.org/browse/term/{id}"))?),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
+    Ok({
+        let mut record = Attribution::new(text("hpo")?);
+        record.record = Some(text(id.as_str())?);
+        record.url = Some(text(&format!("https://hpo.jax.org/browse/term/{id}"))?);
+        record
     })
 }
 

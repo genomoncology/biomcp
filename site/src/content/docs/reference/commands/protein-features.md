@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein features
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-13
 ---
 
 Get protein features by residue or region. Sources: hgnc, uniprot.
@@ -43,7 +43,7 @@ biomcp protein features P00533 --limit 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-features/7`](/reference/schemas/biomcp-protein-features-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.protein-features/8`](/reference/schemas/biomcp-protein-features-8/), whose page lists its fields.
 
 ## Next
 

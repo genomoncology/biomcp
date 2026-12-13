@@ -140,10 +140,7 @@ pub fn in_band(leg: &Leg<'_>, prefix: &str) -> Result<Mapped<Vec<GeneHeader>>, R
                 .location
                 .as_ref()
                 .and_then(|band| Text::new(band.as_str()).ok())
-                .map(|text| GeneMatch {
-                    kind: MatchKind::Band,
-                    text,
-                }),
+                .map(|text| GeneMatch::new(MatchKind::Band, text)),
             gene: gene.into(),
         })
         .collect();

@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: author papers
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 List an author's research papers. Sources: orcid, semantic-scholar.
@@ -48,7 +48,7 @@ biomcp help author papers
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.author-paper-details/7`](/reference/schemas/biomcp-author-paper-details-7/), [`biomcp.author-papers/7`](/reference/schemas/biomcp-author-papers-7/), [`biomcp.orcid-works/9`](/reference/schemas/biomcp-orcid-works-9/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.author-paper-details/8`](/reference/schemas/biomcp-author-paper-details-8/), [`biomcp.author-papers/7`](/reference/schemas/biomcp-author-papers-7/), [`biomcp.orcid-works/10`](/reference/schemas/biomcp-orcid-works-10/), whose page lists its fields.
 
 ## Next
 

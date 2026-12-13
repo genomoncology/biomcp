@@ -128,7 +128,7 @@ pub fn counts(
     let mut months = BTreeMap::<(u16, u8), u64>::new();
     let mut updated = None;
     if let Response::Page { meta, results } = received.value {
-        updated = meta.last_updated;
+        updated = meta.last_updated();
         for day in results {
             let date = day_of(&day.time).map_err(|_| InputError::Serialization)?;
             let month = date.month().ok_or(InputError::Serialization)?;

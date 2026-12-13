@@ -136,7 +136,7 @@ fn canonical(cx: &Ctx<'_>, rows: &[VariantHeader], deadline: Deadline<'_>) -> Jo
 fn registry_indel(row: &VariantHeader) -> bool {
     row.identity.representations.iter().any(|r| {
         r.source == Source::AlleleRegistry.text()
-            && r.build == Some(Build::GRCh38)
+            && r.build() == Some(Build::GRCh38)
             && r.allele.as_ref().is_some_and(|a| {
                 a.reference().to_string().len() != 1 || a.alternate().to_string().len() != 1
             })

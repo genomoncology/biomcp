@@ -3,9 +3,9 @@ use super::profiles::{selected, structural_variant_profiles};
 use super::rows::{MAX_BYTES, acquired, gene, problems};
 use super::{Records, SPEC};
 use crate::raw::Field;
+use biodata::StudyStructuralVariant;
 use biodata::{NcbiGeneId, StudyId, StudyProfileId, Text};
 use biomcp_fetch::{BadReply, Freshness, Input, Leg, Read, Reply, RequestError};
-use biodata::StudyStructuralVariant;
 use biomcp_types::StudyGet;
 use serde::{Deserialize, Serialize};
 
@@ -85,12 +85,13 @@ pub fn structural_variants(
         .map(|r| {
             let row = problems.field("sampleId", Some(r.value))?;
             problems.record = Some(row.sample_id.clone());
-            Some(StudyStructuralVariant {
-                sample_id: row.sample_id,
-                site1_hugo_symbol: problems.field("site1HugoSymbol", row.site1_hugo_symbol),
-                site2_hugo_symbol: problems.field("site2HugoSymbol", row.site2_hugo_symbol),
-                variant_class: problems.field("variantClass", row.variant_class),
-                event_info: problems.field("eventInfo", row.event_info),
+            Some({
+                let mut record = StudyStructuralVariant::new(row.sample_id);
+                record.site1_hugo_symbol = problems.field("site1HugoSymbol", row.site1_hugo_symbol);
+                record.site2_hugo_symbol = problems.field("site2HugoSymbol", row.site2_hugo_symbol);
+                record.variant_class = problems.field("variantClass", row.variant_class);
+                record.event_info = problems.field("eventInfo", row.event_info);
+                record
             })
         })
         .collect();

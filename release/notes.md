@@ -28,6 +28,27 @@ The [upgrade table](../docs/upgrade.md#commands) maps 0.9 commands, options and 
 - Variant normalization uses `--source`, `--hgvs` and explicit builds. Variant source assertions, population and recurrence use their named commands. No source score becomes a clinical classification.
 
 
+## Publisher dates
+
+Readable dates still use strings at the precision the publisher gives. An unreadable date in the fields below is returned as `{"kind":"source_text","value":"…"}` with the publisher's text. Comparisons and date filters use checked calendar dates. A malformed date that affects a calculation still carries the corresponding problem.
+
+| Source | Fields that can carry publisher text |
+| --- | --- |
+| PubMed, Europe PMC and Semantic Scholar | `date`, `electronic_date` and author-paper `publication_date`, where supplied |
+| ORCID | Work `publication_date` from the source's year, month and day |
+| ClinicalTrials.gov and NCI | Dates in `start`, `primary_completion` and `completion`, plus `updated`, `results_first_posted` and document `date`, where supplied |
+| ClinVar and ClinGen Evidence Repository | Attribution `evaluated`, assertion detail `approved` and `published` |
+| UniProt | `first_public`, `last_annotation_update`, `last_sequence_update` and section attribution `evaluated` |
+| MyGene | RefSeq summary `dated` |
+| Cellosaurus and ChEMBL | Cell-line `created` and `updated`, and source release `updated` |
+| EMA and Drugs@FDA | Regulatory event `dates[].date`, application document `date`, latest submission `date` and the record `updated` date |
+| openFDA labels | `effective_date`, `revised` and `updated` |
+| FDA drug and device recalls | `initiated`, `reported` and device `classified` |
+| FDA companion diagnostics and safety communications | `row_date`, `date`, `issued` and `updated` |
+| WHO | `prequalified_on` and essential medicine decision `date` |
+
+Purple Book keeps its publisher date cells in the existing text fields. FDA withdrawal rows still retain their published date text. If an openFDA dataset date is unreadable, the source notice preserves it and page agreement uses the checked date only. A missing PubMed summary leaves its own reference page partial. Later pages report the summaries they actually received.
+
 ## Error reply schema
 
 CLI and MCP error replies use `biomcp.error/5`. Update validators that pin the earlier schema ID. The schema lists the error messages that BioMCP can emit.
@@ -37,6 +58,156 @@ CLI and MCP error replies use `biomcp.error/5`. Update validators that pin the e
 Open Targets indication replies now give drug identity and attribution once. ChEMBL indication rows retain their own claim attribution. To retrieve FDA application events by drug name, replace `indications` with `regulatory` in the Open Targets command. The FDA lookup preserves the application events and their dates, and its reply explains the name-only match.
 
 UniProt feature lists put entry attribution before the rows. A feature still carries the sequence on which its coordinates are defined. GTR gene and condition replies give the exact versioned `test_id` once for the list. Use the new schema versions to locate these fields.
+
+## BioData 1.0 contracts
+
+BioMCP uses BioData's checked record constructors. Variant representations reject a build that conflicts with a known publisher assembly. Unchecked notations retain the publisher's text, including legacy assemblies and cytogenetic syntax. Predicted coding changes are refused as coding-change search inputs. Versioned transcript references keep their stated version, and unversioned transcript references stay unversioned. The shared schemas constrain integer values to the range a JSON client can read exactly.
+
+For FAERS and MAUDE, readable report dates now use an ISO string in place of the earlier tagged date object. This applies to FAERS `received`, `latest_received`, `transmitted`, `start_date` and `end_date`, and to MAUDE `event_date`, `received`, `report_date`, `reported`, `reported_to_fda`, `implanted`, `removed` and `expiration_date`. Unreadable values keep their `source_text` form.
+
+NCI trial eligibility exposes one `unlisted_sex` property for an unrecognized publisher value.
+
+BioData schema IDs advanced as follows. Update validators that pin these IDs.
+
+| Schema | Previous major | Current major |
+| --- | ---: | ---: |
+| `biodata.authorization-date` | 3 | 4 |
+| `biodata.authorization-event` | 4 | 5 |
+| `biodata.disease-association` | 7 | 8 |
+| `biodata.disease-relation` | 4 | 5 |
+| `biodata.disease-statistic` | 4 | 5 |
+| `biodata.disease-synonym` | 3 | 4 |
+| `biodata.drug-identity` | 5 | 6 |
+| `biodata.drug-identity-relation` | 6 | 7 |
+| `biodata.drug-indication-claim` | 8 | 9 |
+| `biodata.drug-interaction-claim` | 8 | 9 |
+| `biodata.drug-label-reference` | 4 | 5 |
+| `biodata.drug-label-section` | 4 | 5 |
+| `biodata.drug-product` | 6 | 7 |
+| `biodata.drug-recall-header` | 3 | 4 |
+| `biodata.drug-target-relation` | 8 | 9 |
+| `biodata.drug-who-row` | 3 | 4 |
+| `biodata.expression` | 3 | 4 |
+| `biodata.expression-syntax` | 1 | 2 |
+| `biodata.gene` | 8 | 9 |
+| `biodata.gene-summary` | 3 | 4 |
+| `biodata.population-frequency` | 8 | 9 |
+| `biodata.representation` | 5 | 6 |
+| `biodata.statement` | 7 | 8 |
+| `biodata.variant` | 7 | 8 |
+
+BioMCP schema IDs also advanced for replies that embed the changed BioData records.
+
+| Previous ID | Current ID |
+| --- | --- |
+| `biomcp.adverse-event-devices/7` | `biomcp.adverse-event-devices/8` |
+| `biomcp.adverse-event-drugs/7` | `biomcp.adverse-event-drugs/8` |
+| `biomcp.adverse-event-faers-card/8` | `biomcp.adverse-event-faers-card/9` |
+| `biomcp.adverse-event-maude-card/7` | `biomcp.adverse-event-maude-card/8` |
+| `biomcp.adverse-event-page/8` | `biomcp.adverse-event-page/9` |
+| `biomcp.article-cards/11` | `biomcp.article-cards/12` |
+| `biomcp.article-edges/14` | `biomcp.article-edges/15` |
+| `biomcp.article-page/13` | `biomcp.article-page/14` |
+| `biomcp.article-recommendations/13` | `biomcp.article-recommendations/14` |
+| `biomcp.article/4` | `biomcp.article/5` |
+| `biomcp.author-card/7` | `biomcp.author-card/8` |
+| `biomcp.author-page/6` | `biomcp.author-page/7` |
+| `biomcp.author-paper-details/7` | `biomcp.author-paper-details/8` |
+| `biomcp.biomarker-page/5` | `biomcp.biomarker-page/6` |
+| `biomcp.biomarker-result/5` | `biomcp.biomarker-result/6` |
+| `biomcp.cell-line-assay-count/7` | `biomcp.cell-line-assay-count/8` |
+| `biomcp.cell-line-card/10` | `biomcp.cell-line-card/11` |
+| `biomcp.cell-line-chembl/8` | `biomcp.cell-line-chembl/9` |
+| `biomcp.cell-line-filtered-page/3` | `biomcp.cell-line-filtered-page/4` |
+| `biomcp.cell-line-identity/7` | `biomcp.cell-line-identity/8` |
+| `biomcp.cell-line-names/6` | `biomcp.cell-line-names/7` |
+| `biomcp.cell-line-page/9` | `biomcp.cell-line-page/10` |
+| `biomcp.cell-line-variants/8` | `biomcp.cell-line-variants/9` |
+| `biomcp.cell-line-xrefs/7` | `biomcp.cell-line-xrefs/8` |
+| `biomcp.diagnostic-card/5` | `biomcp.diagnostic-card/6` |
+| `biomcp.diagnostic-companion/6` | `biomcp.diagnostic-companion/7` |
+| `biomcp.diagnostic-page/7` | `biomcp.diagnostic-page/8` |
+| `biomcp.disease-card/7` | `biomcp.disease-card/8` |
+| `biomcp.disease-genes/10` | `biomcp.disease-genes/11` |
+| `biomcp.disease-hierarchy/6` | `biomcp.disease-hierarchy/7` |
+| `biomcp.disease-incidence/8` | `biomcp.disease-incidence/9` |
+| `biomcp.disease-page/6` | `biomcp.disease-page/7` |
+| `biomcp.disease-phenotypes/10` | `biomcp.disease-phenotypes/11` |
+| `biomcp.disease-prevalence/2` | `biomcp.disease-prevalence/3` |
+| `biomcp.disease-survival/8` | `biomcp.disease-survival/9` |
+| `biomcp.disease-synonyms/6` | `biomcp.disease-synonyms/7` |
+| `biomcp.disease-xrefs/6` | `biomcp.disease-xrefs/7` |
+| `biomcp.drug-approvals/9` | `biomcp.drug-approvals/10` |
+| `biomcp.drug-card/8` | `biomcp.drug-card/9` |
+| `biomcp.drug-civic/13` | `biomcp.drug-civic/14` |
+| `biomcp.drug-essential-medicines/1` | `biomcp.drug-essential-medicines/2` |
+| `biomcp.drug-fda-page/8` | `biomcp.drug-fda-page/9` |
+| `biomcp.drug-header/3` | `biomcp.drug-header/4` |
+| `biomcp.drug-indications/10` | `biomcp.drug-indications/11` |
+| `biomcp.drug-interactions/9` | `biomcp.drug-interactions/10` |
+| `biomcp.drug-label-history/1` | `biomcp.drug-label-history/2` |
+| `biomcp.drug-label/8` | `biomcp.drug-label/9` |
+| `biomcp.drug-markets/2` | `biomcp.drug-markets/3` |
+| `biomcp.drug-page/8` | `biomcp.drug-page/9` |
+| `biomcp.drug-recall-card/4` | `biomcp.drug-recall-card/5` |
+| `biomcp.drug-recall-page/5` | `biomcp.drug-recall-page/6` |
+| `biomcp.drug-regulatory/8` | `biomcp.drug-regulatory/9` |
+| `biomcp.drug-safety-communication/1` | `biomcp.drug-safety-communication/2` |
+| `biomcp.drug-safety-communications/1` | `biomcp.drug-safety-communications/2` |
+| `biomcp.drug-sections/4` | `biomcp.drug-sections/5` |
+| `biomcp.drug-targets/9` | `biomcp.drug-targets/10` |
+| `biomcp.drug-who-card/4` | `biomcp.drug-who-card/5` |
+| `biomcp.drug-who-page/6` | `biomcp.drug-who-page/7` |
+| `biomcp.drug-xrefs/6` | `biomcp.drug-xrefs/7` |
+| `biomcp.gene-cards/15` | `biomcp.gene-cards/16` |
+| `biomcp.gene-resolution/8` | `biomcp.gene-resolution/9` |
+| `biomcp.grant-page/1` | `biomcp.grant-page/2` |
+| `biomcp.gwas-ancestries/6` | `biomcp.gwas-ancestries/7` |
+| `biomcp.gwas-association/7` | `biomcp.gwas-association/8` |
+| `biomcp.gwas-page/9` | `biomcp.gwas-page/10` |
+| `biomcp.gwas-study-page/2` | `biomcp.gwas-study-page/3` |
+| `biomcp.gwas-study/7` | `biomcp.gwas-study/8` |
+| `biomcp.nci-trial-cards/14` | `biomcp.nci-trial-cards/15` |
+| `biomcp.nci-trial-page/16` | `biomcp.nci-trial-page/17` |
+| `biomcp.orcid-works/9` | `biomcp.orcid-works/10` |
+| `biomcp.organization-page/6` | `biomcp.organization-page/7` |
+| `biomcp.pathway-card/11` | `biomcp.pathway-card/12` |
+| `biomcp.pathway-events/7` | `biomcp.pathway-events/8` |
+| `biomcp.pathway-genes/10` | `biomcp.pathway-genes/11` |
+| `biomcp.pathway-page/9` | `biomcp.pathway-page/10` |
+| `biomcp.pgx-annotation/6` | `biomcp.pgx-annotation/7` |
+| `biomcp.pgx-annotations/6` | `biomcp.pgx-annotations/7` |
+| `biomcp.pgx-card/5` | `biomcp.pgx-card/6` |
+| `biomcp.pgx-discovery/1` | `biomcp.pgx-discovery/2` |
+| `biomcp.pgx-page/7` | `biomcp.pgx-page/8` |
+| `biomcp.pgx-recommendations/6` | `biomcp.pgx-recommendations/7` |
+| `biomcp.phenotype-card/6` | `biomcp.phenotype-card/7` |
+| `biomcp.phenotype-diseases/8` | `biomcp.phenotype-diseases/9` |
+| `biomcp.phenotype-genes/8` | `biomcp.phenotype-genes/9` |
+| `biomcp.phenotype-hierarchy/6` | `biomcp.phenotype-hierarchy/7` |
+| `biomcp.phenotype-search/6` | `biomcp.phenotype-search/7` |
+| `biomcp.phenotype-synonyms/5` | `biomcp.phenotype-synonyms/6` |
+| `biomcp.phenotype-xrefs/5` | `biomcp.phenotype-xrefs/6` |
+| `biomcp.protein-card/13` | `biomcp.protein-card/14` |
+| `biomcp.protein-complexes/6` | `biomcp.protein-complexes/7` |
+| `biomcp.protein-domains/9` | `biomcp.protein-domains/10` |
+| `biomcp.protein-features/7` | `biomcp.protein-features/8` |
+| `biomcp.protein-sequence/5` | `biomcp.protein-sequence/6` |
+| `biomcp.study-card/8` | `biomcp.study-card/9` |
+| `biomcp.study-files/4` | `biomcp.study-files/5` |
+| `biomcp.study-page/6` | `biomcp.study-page/7` |
+| `biomcp.study-sample-lists/5` | `biomcp.study-sample-lists/6` |
+| `biomcp.trial-cards/15` | `biomcp.trial-cards/16` |
+| `biomcp.trial-condition-resolution/4` | `biomcp.trial-condition-resolution/5` |
+| `biomcp.trial-document-text/1` | `biomcp.trial-document-text/2` |
+| `biomcp.trial-document/8` | `biomcp.trial-document/9` |
+| `biomcp.trial-header/7` | `biomcp.trial-header/8` |
+| `biomcp.trial-page/20` | `biomcp.trial-page/21` |
+| `biomcp.variant-assertions/10` | `biomcp.variant-assertions/11` |
+| `biomcp.variant-card/17` | `biomcp.variant-card/18` |
+| `biomcp.variant-page/18` | `biomcp.variant-page/19` |
+| `biomcp.variant-population/15` | `biomcp.variant-population/16` |
+| `biomcp.variant-recurrence/13` | `biomcp.variant-recurrence/14` |
 
 ## Variant shorthand
 
@@ -55,6 +226,12 @@ An exact PMID lookup for a book chapter returns the chapter citation and, when P
 ## HGNC gene name search
 
 Gene search matches words in HGNC current names, previous names and alias names, while exact symbols rank first. Pre-release 1.0 HGNC stores need their index rebuilt to include the added name fields. A sync that downloads the complete HGNC file rebuilds the index; an HTTP 304 response reuses the old index. Use a fresh store when the publisher keeps returning 304. No released 1.0 store requires migration.
+
+## ClinVar and CIViC references
+
+Single-assertion ClinVar replies give `detail.references` with each publisher ID, identifier system and role. Method references carry their method label when ClinVar groups them under one label. `statement.citations` contains only PubMed IDs cited in support of the classification. For example, SCV000605739 has five support PMIDs and lists PMID 24033266 as its method reference.
+
+`detail.observations` replaces `detail.origins` and preserves repeated observations. Each observation can carry its origin, species, affected status and collection method. CIViC evidence items add `references` with the original citation ID, including non-PubMed sources such as ASCO. The ClinVar list view still summarizes assertion records.
 
 ## Added population fields
 

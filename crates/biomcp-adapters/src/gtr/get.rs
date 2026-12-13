@@ -203,17 +203,16 @@ fn label_rows(
         Some(DiagnosticSection::Genes) => (
             labels
                 .into_iter()
-                .map(|label| GtrGeneRow {
-                    test_type: None,
-                    unlisted_test_type: None,
-                    object_name: label.as_str().into(),
-                    gene: GtrGeneReference {
-                        label: Some(label),
-                        ncbi_gene_id: None,
-                    },
-                    native_gene_or_snomed_ct_id: None,
-                    native_medgen: None,
-                    mim_number: "".into(),
+                .map(|label| {
+                    GtrGeneRow::new(
+                        {
+                            let mut record = GtrGeneReference::default();
+                            record.label = Some(label.clone());
+                            record
+                        },
+                        "".into(),
+                        label.as_str().into(),
+                    )
                 })
                 .collect(),
             Vec::new(),
@@ -222,15 +221,16 @@ fn label_rows(
             Vec::new(),
             labels
                 .into_iter()
-                .map(|label| GtrConditionRow {
-                    test_type: None,
-                    unlisted_test_type: None,
-                    condition: GtrConditionMention {
-                        id: None,
-                        label: Some(label),
-                    },
-                    mim_number: "".into(),
-                    snomed_ct_id: "".into(),
+                .map(|label| {
+                    GtrConditionRow::new(
+                        {
+                            let mut record = GtrConditionMention::default();
+                            record.label = Some(label);
+                            record
+                        },
+                        "".into(),
+                        "".into(),
+                    )
                 })
                 .collect(),
         ),

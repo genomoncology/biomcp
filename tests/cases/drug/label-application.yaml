@@ -48,7 +48,7 @@
       "exit": 0,
       "expect": {
         "/status": "complete",
-        "/schema": "biomcp.drug-page/8",
+        "/schema": "biomcp.drug-page/9",
         "/page/total": 2,
         "/result/items/*/id": [
           "fb832474-88d9-4e29-95cd-fbc446944cc4",

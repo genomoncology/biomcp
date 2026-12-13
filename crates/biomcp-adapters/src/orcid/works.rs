@@ -6,7 +6,7 @@ use crate::{
 };
 use biodata::{
     OrcidAssertionSource, OrcidClientId, OrcidExternalId, OrcidId, OrcidPublicVisibility,
-    OrcidWorkAssertion, OrcidWorkGroup, PartialDate, Text,
+    OrcidWorkAssertion, OrcidWorkGroup, Text,
 };
 use biomcp_fetch::{BadReply, Reply};
 use biomcp_types::Source;
@@ -46,16 +46,19 @@ impl Identifiers {
             .into_iter()
             .filter_map(|id| {
                 let id = problems.required("external_ids", id.value())?;
-                Some(OrcidExternalId {
-                    namespace: problems.field("external_ids", id.external_id_type).into(),
-                    id: id.external_id_value,
-                    relationship: optional(
+                Some({
+                    let mut record = OrcidExternalId::new(
+                        problems.field("external_ids", id.external_id_type).into(),
+                        id.external_id_value,
+                    );
+                    record.relationship = optional(
                         problems,
                         "external_ids.relationship",
                         id.external_id_relationship,
-                    ),
-                    url: optional(problems, "external_ids.url", id.external_id_url)
-                        .map(|v| v.value),
+                    );
+                    record.url =
+                        optional(problems, "external_ids.url", id.external_id_url).map(|v| v.value);
+                    record
                 })
             })
             .collect()
@@ -97,26 +100,36 @@ struct Date {
 }
 #[derive(Deserialize)]
 struct DatePart {
-    value: Text,
+    value: Box<str>,
 }
 impl Date {
-    fn convert(&self) -> Result<PartialDate, BadReply> {
-        PartialDate::new(
-            self.year.value.as_str().parse().map_err(|_| BadReply)?,
-            self.month
-                .as_ref()
-                .map(|v| v.value.as_str().parse())
-                .transpose()
-                .map_err(|_| BadReply)?,
-            self.day
-                .as_ref()
-                .map(|v| v.value.as_str().parse())
-                .transpose()
-                .map_err(|_| BadReply)?,
-        )
-        .map_err(|_| BadReply)
+    fn convert(self) -> biodata::PublisherDate {
+        let year = &*self.year.value;
+        let month = self.month.as_ref().map(|part| &*part.value);
+        let day = self.day.as_ref().map(|part| &*part.value);
+        let parsed = || {
+            biodata::PartialDate::new(
+                year.parse().map_err(|_| BadReply)?,
+                month.map(str::parse).transpose().map_err(|_| BadReply)?,
+                day.map(str::parse).transpose().map_err(|_| BadReply)?,
+            )
+            .map_err(|_| BadReply)
+        };
+        match parsed() {
+            Ok(date) => date.into(),
+            Err(_) => {
+                let text = match (month, day) {
+                    (Some(month), Some(day)) => format!("{year}-{month}-{day}"),
+                    (Some(month), None) => format!("{year}-{month}"),
+                    (None, Some(day)) => format!("{year}--{day}"),
+                    (None, None) => year.to_owned(),
+                };
+                biodata::PublisherDate::SourceText(text.into())
+            }
+        }
     }
 }
+
 #[derive(Deserialize)]
 struct Identity<T> {
     path: T,
@@ -133,31 +146,34 @@ struct Origin {
 }
 impl Origin {
     fn convert(self, problems: &mut Problems) -> OrcidAssertionSource {
-        OrcidAssertionSource {
-            source_orcid: optional(problems, "source.source_orcid", self.source_orcid)
-                .map(|v| v.path),
-            source_client_id: optional(problems, "source.source_client_id", self.source_client_id)
-                .map(|v| v.path),
-            source_name: optional(problems, "source.source_name", self.source_name)
-                .map(|v| v.value),
-            assertion_origin_orcid: optional(
+        {
+            let mut record = OrcidAssertionSource::default();
+            record.source_orcid =
+                optional(problems, "source.source_orcid", self.source_orcid).map(|v| v.path);
+            record.source_client_id =
+                optional(problems, "source.source_client_id", self.source_client_id)
+                    .map(|v| v.path);
+            record.source_name =
+                optional(problems, "source.source_name", self.source_name).map(|v| v.value);
+            record.assertion_origin_orcid = optional(
                 problems,
                 "source.assertion_origin_orcid",
                 self.assertion_origin_orcid,
             )
-            .map(|v| v.path),
-            assertion_origin_client_id: optional(
+            .map(|v| v.path);
+            record.assertion_origin_client_id = optional(
                 problems,
                 "source.assertion_origin_client_id",
                 self.assertion_origin_client_id,
             )
-            .map(|v| v.path),
-            assertion_origin_name: optional(
+            .map(|v| v.path);
+            record.assertion_origin_name = optional(
                 problems,
                 "source.assertion_origin_name",
                 self.assertion_origin_name,
             )
-            .map(|v| v.value),
+            .map(|v| v.value);
+            record
         }
     }
 }
@@ -179,22 +195,23 @@ impl Assertion {
                 )
             })
             .unwrap_or_default();
-        Some(OrcidWorkAssertion {
-            put_code,
-            title,
-            subtitle,
-            translated_title,
-            work_type: optional(problems, "work_type", self.work_type),
-            publication_date: optional(problems, "publication_date", self.publication_date)
-                .and_then(|v| problems.optional("publication_date", Some(v.convert()))),
-            journal_title: optional(problems, "journal_title", self.journal_title).map(|v| v.value),
-            url: optional(problems, "url", self.url).map(|v| v.value),
-            external_ids: optional(problems, "external_ids", self.external_ids)
+        Some({
+            let mut record = OrcidWorkAssertion::new(put_code, OrcidPublicVisibility::Public);
+            record.title = title;
+            record.subtitle = subtitle;
+            record.translated_title = translated_title;
+            record.work_type = optional(problems, "work_type", self.work_type);
+            record.publication_date =
+                optional(problems, "publication_date", self.publication_date).map(Date::convert);
+            record.journal_title =
+                optional(problems, "journal_title", self.journal_title).map(|v| v.value);
+            record.url = optional(problems, "url", self.url).map(|v| v.value);
+            record.external_ids = optional(problems, "external_ids", self.external_ids)
                 .map(|v| v.convert(problems))
-                .unwrap_or_default(),
-            source: optional(problems, "source", self.source).map(|v| v.convert(problems)),
-            visibility: OrcidPublicVisibility::Public,
-            display_index: optional(problems, "display_index", self.display_index),
+                .unwrap_or_default();
+            record.source = optional(problems, "source", self.source).map(|v| v.convert(problems));
+            record.display_index = optional(problems, "display_index", self.display_index);
+            record
         })
     }
 }
@@ -253,9 +270,11 @@ impl Works {
                     let external_ids = optional(&mut problems, "external_ids", g.external_ids)
                         .map(|v| v.convert(&mut problems))
                         .unwrap_or_default();
-                    Some(OrcidWorkGroup {
-                        external_ids,
-                        assertions,
+                    Some({
+                        let mut record = OrcidWorkGroup::default();
+                        record.external_ids = external_ids;
+                        record.assertions = assertions;
+                        record
                     })
                 }
             })

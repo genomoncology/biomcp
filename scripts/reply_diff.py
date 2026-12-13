@@ -10,10 +10,33 @@ from collections import Counter
 from reply_runtime import Bindings, align, context_roots, owner, pair
 
 
-def capture_kind(execution):
+CATALOG_CAPTURES = {
+    'typed-catalog/' + label
+    for label in ('local', 'local-excluded', 'academic', 'commercial', 'restricted',
+                  'instructions-', 'instructions-x-biomcp-use: academic\r\n',
+                  'instructions-x-biomcp-use: commercial\r\n')
+}
+TLS_LOG_CAPTURES = {
+    'trial/corporate-network/tls-log/untrusted',
+    'trial/corporate-network/tls-log/mismatched',
+}
+
+
+def capture_kind(execution, key):
     if not isinstance(execution, dict):
         raise ValueError("invalid execution shape")
     keys = set(execution)
+    if key in CATALOG_CAPTURES:
+        if (keys == {"jsonrpc", "id", "result"} and execution["jsonrpc"] == "2.0"
+                and isinstance(execution["result"], dict)):
+            return "typed-catalog"
+        raise ValueError("invalid typed catalog capture")
+    if key in TLS_LOG_CAPTURES:
+        if (keys == {"kind", "entries"} and execution["kind"] == "tls-log"
+                and isinstance(execution["entries"], list)
+                and all(isinstance(entry, dict) for entry in execution["entries"])):
+            return "tls-log"
+        raise ValueError("invalid TLS log capture")
     required = {"args", "stdout", "exit", "surface"}
     metadata = {"root", "checkout", "version", "executable", "sequence_start", "sequence_end", "replay_owner_root"}
     if required <= keys <= required | metadata and execution["surface"] in ("cli", "mcp"):
@@ -58,11 +81,12 @@ def load(directory):
                 raise ValueError(f"duplicate native request key: {key}")
             native[key] = record
             continue
-        owner(key)
+        if key not in CATALOG_CAPTURES and key not in TLS_LOG_CAPTURES:
+            owner(key)
         executions = record.get("executions")
         if not isinstance(executions, list) or not executions:
             raise ValueError("invalid executions")
-        kinds = {capture_kind(execution) for execution in executions}
+        kinds = {capture_kind(execution, key) for execution in executions}
         if len(kinds) != 1:
             raise ValueError("mixed execution shapes")
         (records if kinds == {"process"} else structured)[key] = record
@@ -198,7 +222,7 @@ def main():
             counts = Counter()
             records = Counter()
             for record in [*processes.values(), *structured.values()]:
-                kind = capture_kind(record["executions"][0])
+                kind = capture_kind(record["executions"][0], record["key"])
                 records[kind] += 1
                 counts[kind] += len(record["executions"])
             counts["native-request-batches"] = sum(len(r["executions"]) for r in native.values())
@@ -232,7 +256,7 @@ def main():
                 location = "/ missing in " + ("HEAD" if key in base_structured else "BASE")
             else:
                 before, after = base_structured[key], head_structured[key]
-                if capture_kind(before["executions"][0]) != capture_kind(after["executions"][0]):
+                if capture_kind(before["executions"][0], key) != capture_kind(after["executions"][0], key):
                     raise ValueError("structured execution category changed")
                 location = pointer(before, after)
             if location:

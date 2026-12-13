@@ -91,26 +91,26 @@ pub(super) fn rank(rows: Rows, terms: &[HpId], keep: usize) -> Ranking {
             .and_then(Field::value)
             .unwrap_or_default();
         let best_matches = best_matches(&best, terms, &mut found);
-        items.push(PhenotypeMatch {
-            rank: items.len() as u32 + 1,
-            id,
-            label: found.field("subject.name", subject.name),
-            category: found.field("subject.category", subject.category),
-            score,
-            subject_to_object_score: found
-                .field("subject_to_object_score", row.subject_to_object_score),
-            object_to_subject_score: found
-                .field("object_to_subject_score", row.object_to_subject_score),
-            best_matches: best_matches.into(),
+        items.push({
+            let mut record = PhenotypeMatch::new(items.len() as u32 + 1, id, score);
+            record.label = found.field("subject.name", subject.name);
+            record.category = found.field("subject.category", subject.category);
+            record.subject_to_object_score =
+                found.field("subject_to_object_score", row.subject_to_object_score);
+            record.object_to_subject_score =
+                found.field("object_to_subject_score", row.object_to_subject_score);
+            record.best_matches = best_matches.into();
+            record
         });
         problems.append(&mut found.list);
     }
     let unknown = unknown(terms, &labels, termset_seen);
     let terms = terms
         .iter()
-        .map(|term| PhenotypeMatchTerm {
-            id: term.clone(),
-            label: labels.get(term.as_str()).cloned().flatten(),
+        .map(|term| {
+            let mut record = PhenotypeMatchTerm::new(term.clone());
+            record.label = labels.get(term.as_str()).cloned().flatten();
+            record
         })
         .collect();
     (items, terms, unknown, empty, method, problems, refusals)

@@ -84,9 +84,10 @@ pub(super) fn render(
             continuation: continuation(query, id, TrialSection::Eligibility, pool, end, total),
             age_scope: (e.minimum_age.is_some() || e.maximum_age.is_some())
                 .then_some(TrialEligibilityAgeScope::StudyWide),
-            eligibility: biodata::TrialEligibility {
-                criteria,
-                ..e.clone()
+            eligibility: {
+                let mut record = e.clone();
+                record.criteria = criteria;
+                record
             },
             not_split,
             preamble,

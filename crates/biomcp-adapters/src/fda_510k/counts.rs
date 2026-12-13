@@ -61,10 +61,9 @@ pub fn product_codes(leg: &Leg<'_>, q: &DiagnosticSearch) -> Result<ProductCodes
     };
     for row in rows {
         match biodata::Text::new(&row.term) {
-            Ok(product_code) => out.items.push(DiagnosticProductCodeCount {
-                product_code,
-                count: row.count,
-            }),
+            Ok(product_code) => out
+                .items
+                .push(DiagnosticProductCodeCount::new(product_code, row.count)),
             Err(_) => out.without_product_code += row.count,
         }
     }

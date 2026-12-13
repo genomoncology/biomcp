@@ -230,10 +230,7 @@ fn header(gene: Gene, kind: Option<MatchKind>, text: &Text) -> GeneHeader {
                 .map(ToString::to_string),
             _ => None,
         }?;
-        Some(GeneMatch {
-            kind,
-            text: Text::new(&value).ok()?,
-        })
+        Some(GeneMatch::new(kind, Text::new(&value).ok()?))
     });
     GeneHeader {
         gene: gene.into(),

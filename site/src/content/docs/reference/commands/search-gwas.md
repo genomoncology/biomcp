@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search gwas
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Search genetic associations in GWAS Catalog. Sources: gwas.
@@ -52,7 +52,7 @@ biomcp search gwas --variant rs2981582
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.gwas-page/9`](/reference/schemas/biomcp-gwas-page-9/), [`biomcp.gwas-study-page/2`](/reference/schemas/biomcp-gwas-study-page-2/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.gwas-page/10`](/reference/schemas/biomcp-gwas-page-10/), [`biomcp.gwas-study-page/3`](/reference/schemas/biomcp-gwas-study-page-3/), whose page lists its fields.
 
 ## Next
 

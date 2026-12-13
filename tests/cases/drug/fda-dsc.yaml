@@ -1,6 +1,6 @@
 {
   "feature": "drug-fda-dsc",
-  "story": "An agent asks when FDA required boxed warning updates for tofacitinib and the other JAK inhibitors. `search drug tofacitinib --source fda-dsc` widens the name to Xeljanz and finds, newest first, the 2021-09-01 communication requiring warnings for JAK inhibitors, whose page links Xeljanz, Olumiant and Rinvoq, and the 2021-02-04 communication on the initial safety trial results, each with its dates and address; the reply says the list starts where FDA's index starts and names the index date FDA typed as 9-1-21 as unread. `get drug ID --source fda-dsc` reads that communication's text and its Drugs@FDA applications live. With no name, the search lists FDA's 44 communications newest first.",
+  "story": "An agent asks when FDA required boxed warning updates for tofacitinib and the other JAK inhibitors. `search drug tofacitinib --source fda-dsc` widens the name to Xeljanz and finds, newest first, the 2021-09-01 communication requiring warnings for JAK inhibitors, whose page links Xeljanz, Olumiant and Rinvoq, and the 2021-02-04 communication on the initial safety trial results, each with its dates and address; the reply says the list starts where FDA's index starts and preserves the index date FDA typed as 9-1-21. `get drug ID --source fda-dsc` reads that communication's text and its Drugs@FDA applications live. With no name, the search lists FDA's 44 communications newest first.",
   "live_check": "public",
   "verified": "FDA and MyChem replies recorded unchanged with biomcp --record; see tests/replies/drug/fda-dsc/README.md.",
   "replay": "drug/fda-dsc",
@@ -21,7 +21,7 @@
         "fda-dsc"
       ],
       "expect": {
-        "/schema": "biomcp.drug-safety-communications/1",
+        "/schema": "biomcp.drug-safety-communications/2",
         "/status": "complete",
         "/result/total": 2,
         "/result/list_starts": "2020-01-14",
@@ -44,11 +44,7 @@
           "Olumiant",
           "Rinvoq"
         ],
-        "/result/items/0": {
-          "omits": [
-            "date"
-          ]
-        },
+        "/result/items/0/date": {"equals": {"kind": "source_text", "value": " 9-1-21 "}},
         "/result/items/1/date": "2021-02-04",
         "/problems/0/record": "4ec3359d-b7fe-41ca-9724-9602b68d8ca6",
         "/problems/0/field": "date",
@@ -83,8 +79,9 @@
         "fda-dsc"
       ],
       "expect": {
-        "/schema": "biomcp.drug-safety-communication/1",
+        "/schema": "biomcp.drug-safety-communication/2",
         "/status": "complete",
+        "/result/header/date": {"equals": {"kind": "source_text", "value": " 9-1-21 "}},
         "/result/header/issued": "2021-09-01",
         "/result/header/updated": "2021-12-07",
         "/result/header/applications": [

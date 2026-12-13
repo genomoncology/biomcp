@@ -12,16 +12,12 @@ pub fn pathway_header(
     version: Option<Text>,
     revision: Option<Text>,
 ) -> Pathway {
-    Pathway {
-        id,
-        name,
-        species: PathwaySpecies::Human,
-        description: None,
-        summations: None,
-        references: None,
-        cited_in: None,
-        version,
-        revision,
+    {
+        let mut record = Pathway::new(id, PathwaySpecies::Human);
+        record.name = name;
+        record.version = version;
+        record.revision = revision;
+        record
     }
 }
 biodata::wire_enum! {
@@ -65,7 +61,7 @@ pub struct PathwayPage {
     pub items: Box<[Pathway]>,
 }
 impl ResponseBody for PathwayPage {
-    const SCHEMA: &'static str = "biomcp.pathway-page/9";
+    const SCHEMA: &'static str = "biomcp.pathway-page/10";
     type Query = PathwaySearch;
 }
 impl PathwayPage {
@@ -98,7 +94,7 @@ pub struct PathwayCard {
     pub events: Option<crate::Section<PathwayEvents>>,
 }
 impl ResponseBody for PathwayCard {
-    const SCHEMA: &'static str = "biomcp.pathway-card/11";
+    const SCHEMA: &'static str = "biomcp.pathway-card/12";
     type Query = PathwayGet;
 }
 
@@ -168,7 +164,7 @@ pub struct PathwayNamespaceCount {
     pub rows: u64,
 }
 impl ResponseBody for PathwayGenes {
-    const SCHEMA: &'static str = "biomcp.pathway-genes/10";
+    const SCHEMA: &'static str = "biomcp.pathway-genes/11";
     type Query = PathwayGenesQuery;
 }
 page!(
@@ -176,7 +172,7 @@ page!(
     PathwayEvents,
     PathwayEventRef,
     PathwayEventsQuery,
-    "biomcp.pathway-events/7",
+    "biomcp.pathway-events/8",
     "Independent source-ordered page of whole native references."
 );
 /// Receipt for one independently validated WikiPathways metadata catalog.

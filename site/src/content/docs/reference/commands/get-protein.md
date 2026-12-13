@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get protein
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Get protein details and source annotations. Sources: chembl, complex-portal, hgnc, interpro, string-db, uniprot.
@@ -58,7 +58,7 @@ biomcp get protein EGFR
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.protein-card/13`](/reference/schemas/biomcp-protein-card-13/), [`biomcp.protein-function/5`](/reference/schemas/biomcp-protein-function-5/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.protein-card/14`](/reference/schemas/biomcp-protein-card-14/), [`biomcp.protein-function/5`](/reference/schemas/biomcp-protein-function-5/), whose page lists its fields.
 
 ## Next
 

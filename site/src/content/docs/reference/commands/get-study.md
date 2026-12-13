@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get study
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Get cancer genomics study details. Sources: cbioportal.
@@ -60,7 +60,7 @@ biomcp get study skcm_tcga_pan_can_atlas_2018 all --gene BRAF \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.study-card/8`](/reference/schemas/biomcp-study-card-8/), [`biomcp.study-copy-number/1`](/reference/schemas/biomcp-study-copy-number-1/), [`biomcp.study-files/4`](/reference/schemas/biomcp-study-files-4/), [`biomcp.study-mutations/2`](/reference/schemas/biomcp-study-mutations-2/), [`biomcp.study-profiles/5`](/reference/schemas/biomcp-study-profiles-5/), [`biomcp.study-sample-lists/5`](/reference/schemas/biomcp-study-sample-lists-5/), [`biomcp.study-samples/2`](/reference/schemas/biomcp-study-samples-2/), [`biomcp.study-structural-variants/1`](/reference/schemas/biomcp-study-structural-variants-1/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.study-card/9`](/reference/schemas/biomcp-study-card-9/), [`biomcp.study-copy-number/1`](/reference/schemas/biomcp-study-copy-number-1/), [`biomcp.study-files/5`](/reference/schemas/biomcp-study-files-5/), [`biomcp.study-mutations/2`](/reference/schemas/biomcp-study-mutations-2/), [`biomcp.study-profiles/5`](/reference/schemas/biomcp-study-profiles-5/), [`biomcp.study-sample-lists/6`](/reference/schemas/biomcp-study-sample-lists-6/), [`biomcp.study-samples/2`](/reference/schemas/biomcp-study-samples-2/), [`biomcp.study-structural-variants/1`](/reference/schemas/biomcp-study-structural-variants-1/), whose page lists its fields.
 
 ## Next
 

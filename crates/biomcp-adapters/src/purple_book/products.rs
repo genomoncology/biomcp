@@ -45,44 +45,46 @@ fn product(
             .or_insert(0) += 1;
     }
     let applicant = rows.iter().find_map(|row| row.applicant.as_deref());
-    Some(PurpleBookProduct {
-        bla: first.bla.clone(),
-        name: first.name.clone(),
-        other_names: other(rows.iter().map(|row| row.name.as_ref()), Some(&first.name)),
-        proper_name: first.proper_name.clone(),
-        other_proper_names: other(
+    Some({
+        let mut record = PurpleBookProduct::new(
+            first.bla.clone(),
+            first.name.clone(),
+            first.proper_name.clone(),
+            rows.len() as u32,
+            counts
+                .into_iter()
+                .map(|((license_type, unlisted_license_type), count)| {
+                    let mut record = PurpleBookDesignationCount::new(count);
+                    record.license_type = license_type;
+                    record.unlisted_license_type = unlisted_license_type;
+                    record
+                })
+                .collect(),
+        );
+        record.other_names = other(rows.iter().map(|row| row.name.as_ref()), Some(&first.name));
+        record.other_proper_names = other(
             rows.iter().map(|row| row.proper_name.as_ref()),
             Some(&first.proper_name),
-        ),
-        applicant: applicant.map(Into::into),
-        other_applicants: other(
+        );
+        record.applicant = applicant.map(Into::into);
+        record.other_applicants = other(
             rows.iter().filter_map(|row| row.applicant.as_deref()),
             applicant,
-        ),
-        references: if multiple_references {
+        );
+        record.references = if multiple_references {
             references(rows)
         } else {
             Box::default()
-        },
-        presentation_count: rows.len() as u32,
-        designations: counts
-            .into_iter()
-            .map(
-                |((license_type, unlisted_license_type), count)| PurpleBookDesignationCount {
-                    license_type,
-                    unlisted_license_type,
-                    count,
-                },
-            )
-            .collect(),
-        earliest_approval_date: approval.earliest.clone(),
-        approval_date_unreported: approval.unreported,
-        approval_dates: approval.differing(),
-        earliest_interchangeability_date: interchangeability.earliest.clone(),
-        interchangeability_date_unreported: interchangeability.unreported,
-        interchangeability_dates: interchangeability.differing(),
-        first_interchangeable_exclusivity_expirations: expiration.values,
-        first_interchangeable_exclusivity_expiration_unreported: expiration.unreported,
+        };
+        record.earliest_approval_date = approval.earliest.clone();
+        record.approval_date_unreported = approval.unreported;
+        record.approval_dates = approval.differing();
+        record.earliest_interchangeability_date = interchangeability.earliest.clone();
+        record.interchangeability_date_unreported = interchangeability.unreported;
+        record.interchangeability_dates = interchangeability.differing();
+        record.first_interchangeable_exclusivity_expirations = expiration.values;
+        record.first_interchangeable_exclusivity_expiration_unreported = expiration.unreported;
+        record
     })
 }
 
@@ -109,11 +111,14 @@ fn references(rows: &[PurpleBookPresentation]) -> Box<[PurpleBookReference]> {
     }
     by_names
         .into_values()
-        .map(|row| PurpleBookReference {
-            name: row.reference_name.clone(),
-            proper_name: row.reference_proper_name.clone(),
-            bla: row.reference_bla.clone(),
-            bla_candidates: row.reference_bla_candidates.clone(),
+        .map(|row| {
+            let mut record = PurpleBookReference::new(
+                row.reference_name.clone(),
+                row.reference_proper_name.clone(),
+            );
+            record.bla = row.reference_bla.clone();
+            record.bla_candidates = row.reference_bla_candidates.clone();
+            record
         })
         .collect()
 }

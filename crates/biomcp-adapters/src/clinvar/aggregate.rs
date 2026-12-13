@@ -94,24 +94,27 @@ pub(super) fn aggregate(
                     }
                 }
             }
-            let detail = AssertionDetail {
-                impact_therapies: problems.text(
+            let detail = {
+                let mut record = AssertionDetail::default();
+                record.impact_therapies = problems.text(
                     "impact_therapies",
                     description.attr("DrugForTherapeuticAssertion")?.as_deref(),
-                ),
-                impact_assertion_type: problems.text(
+                );
+                record.impact_assertion_type = problems.text(
                     "impact_assertion_type",
                     description.attr("ClinicalImpactAssertionType")?.as_deref(),
-                ),
-                impact_clinical_significance: problems.text(
+                );
+                record.impact_clinical_significance = problems.text(
                     "impact_clinical_significance",
                     description
                         .attr("ClinicalImpactClinicalSignificance")?
                         .as_deref(),
-                ),
-                conditions_missing: kind == AssertionKind::Rcv && row_conditions.is_empty(),
-                conditions: row_conditions.into(),
-                ..Default::default()
+                );
+                record.conditions_missing = kind == AssertionKind::Rcv && row_conditions.is_empty();
+                record.conditions = row_conditions.into();
+                record.references =
+                    super::detail::classification_references(group, problems)?.into();
+                record
             };
             rows.push(crate::assertion::row(
                 kind,

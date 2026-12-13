@@ -67,11 +67,11 @@ impl CberProduct {
     /// The row as BioData's licence list row.
     pub fn record(self) -> biodata::PurpleBookLicensedProduct {
         let row = self.row();
-        biodata::PurpleBookLicensedProduct {
-            number: row.number.into(),
-            brand: row.brand.into(),
-            proper: row.proper.into(),
-        }
+        biodata::PurpleBookLicensedProduct::new(
+            row.number.into(),
+            row.brand.into(),
+            row.proper.into(),
+        )
     }
     /// Exact licence page, independent of the available local Purple Book search.
     pub fn url(self) -> String {

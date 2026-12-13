@@ -194,7 +194,7 @@ struct Status {
 }
 #[derive(Deserialize)]
 pub(in crate::ctgov) struct RawDate {
-    date: Option<Field<biodata::PartialDate>>,
+    date: Option<Field<crate::source_date::InputDate>>,
     #[serde(rename = "type")]
     kind: Option<Field<Box<str>>>,
 }

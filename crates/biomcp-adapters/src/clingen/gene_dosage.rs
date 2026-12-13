@@ -143,5 +143,10 @@ fn direction(
         .filter(|score| !matches!(score.as_str(), "Not yet evaluated" | "-1"))
         .and_then(|score| problems.optional(&field, Some(score.as_str().parse::<u32>())));
     let pmids = raw::dosage_pmids(problems, kind, cells);
-    (score.is_some() || !pmids.is_empty()).then_some(ClinGenGeneDosage { score, pmids })
+    (score.is_some() || !pmids.is_empty()).then_some({
+        let mut record = ClinGenGeneDosage::default();
+        record.score = score;
+        record.pmids = pmids;
+        record
+    })
 }

@@ -5,7 +5,7 @@ use crate::openfda::Item;
 #[cfg(feature = "fetch")]
 pub(super) type Response = Envelope<Application>;
 use crate::native_text::NativeText;
-use biodata::{DrugId, PartialDate, Text};
+use biodata::{DrugId, PartialDate, PublisherDate, Text};
 use biomcp_decode::BadReply;
 use serde::Deserialize;
 /// One exact native application with independent product and submission collections.
@@ -75,7 +75,7 @@ pub(super) struct Submission {
     /// Native historical status.
     pub submission_status: Option<Text>,
     /// Native YYYYMMDD status date, validated before cache admission.
-    pub submission_status_date: Option<PartialDate>,
+    pub submission_status_date: Option<PublisherDate>,
     /// Original review priority.
     pub review_priority: Option<Text>,
     /// Original submission class code.
@@ -101,7 +101,7 @@ pub(super) struct Document {
     /// Original document URL.
     pub url: Option<Text>,
     /// Native YYYYMMDD document date.
-    pub date: Option<PartialDate>,
+    pub date: Option<PublisherDate>,
     /// Native document kind.
     pub r#type: Option<Text>,
 }

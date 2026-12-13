@@ -116,9 +116,10 @@ pub fn transcript_fits(
                 .and_then(|locus| problems.field(&key, Some(locus)))
                 .and_then(|locus| problems.field(&key, Some(locus.hgvs_genomic_description)))
                 .map(|value| value.to_string().into());
-            fits.push(HgvsTranscriptFit {
-                hgvs: row.hgvs_transcript_variant.into(),
-                genomic,
+            fits.push({
+                let mut record = HgvsTranscriptFit::new(row.hgvs_transcript_variant.into());
+                record.genomic = genomic;
+                record
             });
         }
     }

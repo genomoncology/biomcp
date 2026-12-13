@@ -41,13 +41,14 @@ pub(super) fn context(
         cx,
     );
     Some((
-        CivicProfile {
-            record,
-            label,
-            raw_name,
-            subject: subject.clone(),
-            compound,
-            members: members.into(),
+        {
+            let mut record = CivicProfile::new(record);
+            record.label = label;
+            record.raw_name = raw_name;
+            record.subject = subject.clone();
+            record.compound = compound;
+            record.members = members.into();
+            record
         },
         subject,
     ))

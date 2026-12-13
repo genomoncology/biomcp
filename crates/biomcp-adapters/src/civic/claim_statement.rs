@@ -34,10 +34,7 @@ pub(super) fn common(
         .therapies
         .iter()
         .map(|therapy| match (&therapy.label, &therapy.id) {
-            (Some(label), _) => Some(Concept {
-                id: None,
-                label: label.clone(),
-            }),
+            (Some(label), _) => Some(Concept::new(label.clone())),
             (None, Some(id)) => {
                 let curie = format!("civic.tid:{}", id.id).parse::<Curie>();
                 concept(
@@ -52,9 +49,10 @@ pub(super) fn common(
         .collect::<Option<_>>()?;
     claim.allele_origin = row.native.allele_origin.clone();
     claim.citations = row.native.citations.clone();
-    Some(CivicCommonStatement {
-        claim,
-        therapy_interaction_type: row.interaction.clone(),
+    Some({
+        let mut record = CivicCommonStatement::new(claim);
+        record.therapy_interaction_type = row.interaction.clone();
+        record
     })
 }
 
@@ -70,5 +68,9 @@ fn concept(
         (None, Some(id)) => cx.optional(field, Some(Text::new(id.as_str())))?,
         (None, None) => return None,
     };
-    Some(Concept { id, label })
+    Some({
+        let mut record = Concept::new(label);
+        record.id = id;
+        record
+    })
 }

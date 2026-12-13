@@ -58,7 +58,7 @@ fn notation(row: &VariantHeader) -> Option<String> {
     let [representation] = &*row.identity.representations else {
         return None;
     };
-    if representation.build != Some(Build::GRCh38)
+    if representation.build() != Some(Build::GRCh38)
         || representation.expression.syntax() != ExpressionSyntax::HgvsG
     {
         return None;

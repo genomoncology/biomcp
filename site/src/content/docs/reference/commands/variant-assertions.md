@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: variant assertions
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-13
 ---
 
 Get genetic variant assertions from ClinVar or ClinGen. Sources: clinvar, erepo.
@@ -25,7 +25,7 @@ biomcp variant assertions [OPTIONS] --source <source> <input>
 
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
-| `--assertion` | string | no |  |  | Source assertion accession or document ID. Value form: string; example: --assertion PCER000001171. |
+| `--assertion` | string | no |  |  | Source assertion accession or document ID. Value form: string; example: --assertion SCV000605739. |
 | `--build` | string | no |  | `GRCh37`, `GRCh38` | Identity lookup assembly; omitted uses the shared GRCh38 default. Value form: string; example: --build GRCh37. |
 | `--kind` | string | no |  | `vcv`, `rcv`, `scv` | ClinVar record kind to keep: vcv, rcv or scv (one row per submission per classification area); the total counts only that kind. Only with --source clinvar. Value form: string; example: --kind scv. |
 | `--limit` | integer | no | min 1, max 200 |  | Assertions per page; omitted uses the source default. Value form: integer; example: --limit 50. |
@@ -50,7 +50,7 @@ biomcp variant assertions CA000434 --source erepo
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-assertions/10`](/reference/schemas/biomcp-variant-assertions-10/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-assertions/11`](/reference/schemas/biomcp-variant-assertions-11/), whose page lists its fields.
 
 ## Next
 

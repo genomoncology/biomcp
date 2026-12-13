@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search phenotype
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-13
 ---
 
 Search human phenotypes in HPO. Sources: monarch.
@@ -45,7 +45,7 @@ biomcp search phenotype HP:0001263,HP:0001252,HP:0001250 --limit 3
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.phenotype-matches/2`](/reference/schemas/biomcp-phenotype-matches-2/), [`biomcp.phenotype-search/6`](/reference/schemas/biomcp-phenotype-search-6/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.phenotype-matches/2`](/reference/schemas/biomcp-phenotype-matches-2/), [`biomcp.phenotype-search/7`](/reference/schemas/biomcp-phenotype-search-7/), whose page lists its fields.
 
 ## Next
 

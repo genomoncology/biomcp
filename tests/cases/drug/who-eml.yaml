@@ -19,7 +19,7 @@
         "essential-medicines"
       ],
       "expect": {
-        "/schema": "biomcp.drug-essential-medicines/1",
+        "/schema": "biomcp.drug-essential-medicines/2",
         "/status": "complete",
         "/result/identity/id": "479",
         "/result/identity/source": "who-eml",

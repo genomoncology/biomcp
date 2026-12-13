@@ -66,7 +66,7 @@ pub(super) fn temporal_properties_have_one_type_across_registered_schemas() -> R
     }
     check(&types)?;
     for (name, expected) in [
-        ("updated", "PartialDate"),
+        ("updated", "PublisherDate"),
         ("retrieved", "PartialDate"),
         ("source_updated", "SourceUpdated"),
         ("fetched", "integer:\"uint64\""),

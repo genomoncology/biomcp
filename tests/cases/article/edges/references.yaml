@@ -38,6 +38,22 @@
         "max_pages": 30
       },
       "max_bytes": 8843
+    },
+    {
+      "run": ["article", "references", "33123537", "--source", "semantic-scholar", "--offset", "100"],
+      "expect": {
+        "/status": "partial",
+        "/problems/0/record": "99100126",
+        "/incomplete/0/at": "/problems/0"
+      }
+    },
+    {
+      "run": ["article", "references", "33123537", "--source", "semantic-scholar", "--offset", "110"],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 6,
+        "": {"omits": ["incomplete"]}
+      }
     }
   ],
   "live_check": "synthetic authored or response-edited replies; no live provider observation"

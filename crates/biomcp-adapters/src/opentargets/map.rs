@@ -28,17 +28,17 @@ fn native_header(
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
-        identity: biodata::DrugIdentity {
-            id: id.parse()?,
-            namespace: DrugSource::Opentargets.source().text(),
-            name: field_text(&mut p.list, p.source, p.record.clone(), "name", name),
-            version: None,
-            effective_date: None,
-            application_numbers: Box::default(),
-            route: Box::default(),
-            identity_level: biodata::DrugIdentityLevel::Unknown,
-            r#type: Some("drug".parse()?),
-            url: Some(format!("https://platform.opentargets.org/drug/{id}").parse()?),
+        identity: {
+            let mut converted = biodata::DrugIdentity::new(
+                id.parse()?,
+                DrugSource::Opentargets.source().text(),
+                biodata::DrugIdentityLevel::Unknown,
+            );
+            converted.name = field_text(&mut p.list, p.source, p.record.clone(), "name", name);
+
+            converted.r#type = Some("drug".parse()?);
+            converted.url = Some(format!("https://platform.opentargets.org/drug/{id}").parse()?);
+            converted
         },
     })
 }
@@ -152,11 +152,10 @@ pub fn targets(
             let gene = symbol
                 .map(|label| SourceGeneRef::new(label, None, None, Some(id.clone())))
                 .transpose()?;
-            let native = DrugNativeTarget {
-                namespace: "opentargets".parse()?,
-                id: target.id.parse()?,
-                label,
-                url: None,
+            let native = {
+                let mut record = DrugNativeTarget::new("opentargets".parse()?, target.id.parse()?);
+                record.label = label;
+                record
             };
             values.push(Some(DrugTargetRelation::new(
                 drug.clone(),
@@ -201,32 +200,32 @@ pub fn indications(
             row.disease.name,
         );
         let stage = p.field("maxClinicalStage", row.max_clinical_stage);
-        let disease = DrugDiseaseReference {
-            namespace: row
-                .disease
-                .id
-                .split('_')
-                .next()
-                .unwrap_or("opentargets")
-                .parse()?,
-            id,
-            label: label.clone(),
+        let disease = {
+            let mut record = DrugDiseaseReference::new(
+                row.disease
+                    .id
+                    .split('_')
+                    .next()
+                    .unwrap_or("opentargets")
+                    .parse()?,
+                id,
+            );
+            record.label = label.clone();
+            record
         };
-        values.push(DrugIndicationClaim {
-            drug: drug.clone(),
-            attribution: attribution(drug)?,
-            statement: biodata::DrugIndication {
-                indication: label,
-                disease_references: Box::new([disease]),
-                stage: stage.map(|value| DrugStage {
-                    field: "maxClinicalStage".into(),
-                    value: value.into(),
-                }),
-                references: Box::default(),
-                population: None,
-                combination: Box::default(),
+        values.push(DrugIndicationClaim::new(
+            drug.clone(),
+            {
+                let mut record = biodata::DrugIndication::default();
+                record.indication = label;
+                record.disease_references = Box::new([disease]);
+                record.stage =
+                    stage.map(|value| DrugStage::new("maxClinicalStage".into(), value.into()));
+
+                record
             },
-        });
+            attribution(drug)?,
+        ));
     }
     Ok(Mapped {
         refusals,
@@ -235,16 +234,10 @@ pub fn indications(
     })
 }
 fn attribution(drug: &DrugIdentity) -> Result<Attribution, Error> {
-    Ok(Attribution {
-        approved: None,
-        published: None,
-        source: "opentargets".parse()?,
-        record: Some(drug.id.to_string().parse()?),
-        version: None,
-        release: None,
-        submitter: None,
-        evaluated: None,
-        url: None,
+    Ok({
+        let mut record = Attribution::new("opentargets".parse()?);
+        record.record = Some(drug.id.to_string().parse()?);
+        record
     })
 }
 

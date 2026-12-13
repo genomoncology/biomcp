@@ -10,7 +10,7 @@ use crate::{
     raw::Field,
 };
 pub use access::{Access, access};
-use biodata::{Doi, EuropePmcId, PartialDate, Pmcid, Pmid};
+use biodata::{Doi, EuropePmcId, Pmcid, Pmid};
 
 use biodata::ArticleCitation;
 use biomcp_fetch::{
@@ -113,7 +113,7 @@ struct Row {
     doi: Option<Field<Doi>>,
     title: Option<Field<NativeText>>,
     journal_title: Option<Field<NativeText>>,
-    first_publication_date: Option<Field<PartialDate>>,
+    first_publication_date: Option<Field<crate::source_date::InputDate>>,
     author_string: Option<Field<NativeText>>,
     is_open_access: Option<Field<String>>,
 }
@@ -170,26 +170,25 @@ impl Row {
             None => None,
         };
         let header = if pmid.is_none() {
-            title.map(|title| ArticleCitation {
-                pmid: None,
-                europepmc_id: Some(local),
-                doi,
-                pmcid,
-                title: Some(title),
-                journal,
-                date,
-                electronic_date: None,
-                types: Box::default(),
-                unlisted_types: Box::default(),
-                types_unknown: true,
-                first_author: authors
+            title.map(|title| {
+                let mut record = ArticleCitation::new(
+                    authors
+                        .as_ref()
+                        .map_or(0, |s| s.as_str().split(',').count() as u32),
+                );
+                record.europepmc_id = Some(local);
+                record.doi = doi;
+                record.pmcid = pmcid;
+                record.title = Some(title);
+                record.journal = journal;
+                record.date = date.map(Into::into);
+
+                record.types_unknown = true;
+                record.first_author = authors
                     .as_ref()
                     .and_then(|s| s.as_str().split(',').next())
-                    .and_then(|s| p.checked_text("first_author", Some(s.trim()))),
-                first_author_id: None,
-                author_count: authors
-                    .as_ref()
-                    .map_or(0, |s| s.as_str().split(',').count() as u32),
+                    .and_then(|s| p.checked_text("first_author", Some(s.trim())));
+                record
             })
         } else {
             None
@@ -203,9 +202,10 @@ impl Row {
             header,
             counts: None,
             open_access_source: open_access.map(|_| Source::EuropePmc),
-            access: biodata::ArticleAccess {
-                open_access,
-                license: None,
+            access: {
+                let mut record = biodata::ArticleAccess::default();
+                record.open_access = open_access;
+                record
             },
             open_access_not_checked: false,
             license_not_checked: false,

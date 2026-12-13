@@ -17,9 +17,10 @@ pub(super) fn drugs(
             index,
             identity_counts: counts(r.identifiers.as_ref()),
             // The identifier lists stay behind their named pages.
-            drug: FaersDrug {
-                identifiers: None,
-                ..r.clone()
+            drug: {
+                let mut record = r.clone();
+                record.identifiers = None;
+                record
             },
         })
         .collect()

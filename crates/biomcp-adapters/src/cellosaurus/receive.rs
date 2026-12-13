@@ -1,6 +1,6 @@
 //! Admit native metadata independently from primary accessions.
 use super::raw::{Accession, Comment, Name, Variation, Xref};
-use biodata::{PartialDate, Text};
+use biodata::{Text};
 use serde::Deserialize;
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -12,8 +12,8 @@ pub(super) struct ReceivedRecord {
     pub disease_list: Option<crate::raw::Field<Vec<crate::raw::Field<Xref>>>>,
     pub age: Option<crate::raw::Field<Text>>,
     pub sex: Option<crate::raw::Field<biodata::CellLineSex>>,
-    pub created: Option<crate::raw::Field<PartialDate>>,
-    pub last_updated: Option<crate::raw::Field<PartialDate>>,
+    pub created: Option<crate::raw::Field<crate::source_date::InputDate>>,
+    pub last_updated: Option<crate::raw::Field<crate::source_date::InputDate>>,
     pub entry_version: Option<crate::raw::Field<Text>>,
     pub comment_list: Option<crate::raw::Field<Vec<crate::raw::Field<ReceivedComment>>>>,
     pub xref_list: Option<crate::raw::Field<Vec<crate::raw::Field<Xref>>>>,
@@ -57,8 +57,8 @@ impl From<ReceivedRecord> for super::raw::Record {
             }),
             age: problems.field("age", row.age),
             sex: problems.field("sex", row.sex),
-            created: problems.field("created", row.created),
-            last_updated: problems.field("last-updated", row.last_updated),
+            created: problems.field("created", row.created).map(Into::into),
+            last_updated: problems.field("last-updated", row.last_updated).map(Into::into),
             entry_version: problems
                 .field("entry-version", row.entry_version)
                 .and_then(|v| {

@@ -140,13 +140,8 @@ pub(super) fn get(
 
 pub(super) fn candidate(query: &VariantGet, source: Source) -> VariantHeader {
     VariantHeader {
-        identity: Variant {
-            ids: Box::default(),
-            representations: Box::default(),
-            genes: Box::default(),
-            unchecked_representations: Box::default(),
-        },
-        label: Box::new(biodata::ClinvarVariationTitle { label: None }),
+        identity: Variant::default(),
+        label: Box::new(biodata::ClinvarVariationTitle::default()),
         requested: query.input().identity().cloned(),
         source,
         record: biomcp_types::SourceRecord::unstated(query.input().text().clone(), None),

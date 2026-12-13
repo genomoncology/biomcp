@@ -267,7 +267,7 @@ pub struct CellLineAssayCount {
     pub assay_count: u64,
 }
 impl ResponseBody for CellLinePage {
-    const SCHEMA: &'static str = "biomcp.cell-line-page/9";
+    const SCHEMA: &'static str = "biomcp.cell-line-page/10";
     type Query = CellLineSearch;
 }
 impl CellLinePage {
@@ -284,31 +284,31 @@ impl CellLinePage {
     ];
 }
 impl ResponseBody for CellLineCard {
-    const SCHEMA: &'static str = "biomcp.cell-line-card/10";
+    const SCHEMA: &'static str = "biomcp.cell-line-card/11";
     type Query = CellLineGet;
 }
 impl ResponseBody for CellLineNames {
-    const SCHEMA: &'static str = "biomcp.cell-line-names/6";
+    const SCHEMA: &'static str = "biomcp.cell-line-names/7";
     type Query = CellLineGet;
 }
 impl ResponseBody for CellLineIdentityPage {
-    const SCHEMA: &'static str = "biomcp.cell-line-identity/7";
+    const SCHEMA: &'static str = "biomcp.cell-line-identity/8";
     type Query = CellLineGet;
 }
 impl ResponseBody for CellLineXrefs {
-    const SCHEMA: &'static str = "biomcp.cell-line-xrefs/7";
+    const SCHEMA: &'static str = "biomcp.cell-line-xrefs/8";
     type Query = CellLineGet;
 }
 impl ResponseBody for CellLineVariants {
-    const SCHEMA: &'static str = "biomcp.cell-line-variants/8";
+    const SCHEMA: &'static str = "biomcp.cell-line-variants/9";
     type Query = CellLineGet;
 }
 impl ResponseBody for CellLineChembl {
-    const SCHEMA: &'static str = "biomcp.cell-line-chembl/8";
+    const SCHEMA: &'static str = "biomcp.cell-line-chembl/9";
     type Query = CellLineGet;
 }
 impl ResponseBody for CellLineAssayCount {
-    const SCHEMA: &'static str = "biomcp.cell-line-assay-count/7";
+    const SCHEMA: &'static str = "biomcp.cell-line-assay-count/8";
     type Query = CellLineAssayCountQuery;
 }
 
@@ -318,6 +318,6 @@ impl ResponseBody for CellLineAssayCount {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct CellLineFilteredPage(pub CellLinePage);
 impl ResponseBody for CellLineFilteredPage {
-    const SCHEMA: &'static str = "biomcp.cell-line-filtered-page/3";
+    const SCHEMA: &'static str = "biomcp.cell-line-filtered-page/4";
     type Query = super::CellLineSearchCommand;
 }

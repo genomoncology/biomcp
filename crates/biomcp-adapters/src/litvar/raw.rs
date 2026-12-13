@@ -52,8 +52,9 @@ impl Candidates {
             };
             value.push(super::Candidate {
                 id,
-                details: LitVarCandidate {
-                    rsid: problems.field("rsid", row.rsid).and_then(|value| {
+                details: {
+                    let mut record = LitVarCandidate::default();
+                    record.rsid = problems.field("rsid", row.rsid).and_then(|value| {
                         problems.optional(
                             "rsid",
                             Some(if super::is_rsid(value.as_str()) {
@@ -62,10 +63,11 @@ impl Candidates {
                                 Err(BadReply)
                             }),
                         )
-                    }),
-                    gene: problems.fields("gene", row.gene),
-                    name: problems.source_field("name", row.name),
-                    count: problems.field("pmids_count", row.pmids_count),
+                    });
+                    record.gene = problems.fields("gene", row.gene);
+                    record.name = problems.source_field("name", row.name);
+                    record.count = problems.field("pmids_count", row.pmids_count);
+                    record
                 },
             });
         }

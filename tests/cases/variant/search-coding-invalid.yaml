@@ -26,6 +26,30 @@
         "--gene",
         "PTEN",
         "--coding",
+        "c.(333G>T)"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "PTEN",
+        "--coding",
+        "c.(333G>T)"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/option": "--coding"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "PTEN",
+        "--coding",
         "c.333G>T",
         "--protein",
         "V600E"

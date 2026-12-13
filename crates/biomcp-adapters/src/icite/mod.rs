@@ -7,9 +7,9 @@ use serde::Deserialize;
 use std::collections::BTreeSet;
 fetch! {
 mod read;
-pub use read::{publications, references};
 use crate::quotas;
 use biomcp_fetch::{Endpoint, Freshness, KeyUse, Reply, SourceSpec};
+pub use read::{publications, references};
 use std::time::Duration;
 /// Conservative application quota; no provider rate is claimed.
 pub static SPEC: SourceSpec = SourceSpec {
@@ -199,11 +199,13 @@ impl Row {
         Publication {
             pmid: id,
             problems,
-            counts: ArticleCitationCounts {
-                cited_by: citing.as_ref().map(|ids| ids.len() as u64).or(count),
-                cited_by_clinical: clinical.map(|ids| ids.len() as u64),
-                references: references.as_ref().map(|ids| ids.len() as u64),
-                rcr: rcr.filter(|_| provisional == Some(false)),
+            counts: {
+                let mut record = ArticleCitationCounts::default();
+                record.cited_by = citing.as_ref().map(|ids| ids.len() as u64).or(count);
+                record.cited_by_clinical = clinical.map(|ids| ids.len() as u64);
+                record.references = references.as_ref().map(|ids| ids.len() as u64);
+                record.rcr = rcr.filter(|_| provisional == Some(false));
+                record
             },
             citing,
             references,

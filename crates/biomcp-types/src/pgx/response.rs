@@ -75,7 +75,7 @@ collection!(
     PgxPair,
     PgxHeader,
     PgxGeneSearch,
-    "biomcp.pgx-page/7"
+    "biomcp.pgx-page/8"
 );
 /// Drug or variant evidence from the selected source.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -102,7 +102,7 @@ pub enum PgxDiscovery {
     },
 }
 impl ResponseBody for PgxDiscovery {
-    const SCHEMA: &'static str = "biomcp.pgx-discovery/1";
+    const SCHEMA: &'static str = "biomcp.pgx-discovery/2";
     type Query = PgxSearch;
 }
 collection!(
@@ -142,7 +142,7 @@ pub enum PgxRecommendations {
     },
 }
 impl ResponseBody for PgxRecommendations {
-    const SCHEMA: &'static str = "biomcp.pgx-recommendations/6";
+    const SCHEMA: &'static str = "biomcp.pgx-recommendations/7";
     type Query = PgxGet;
 }
 /// Compact exact source gene identity, not a selected gene-drug pair.
@@ -155,7 +155,7 @@ pub struct PgxCard {
     pub identity: PgxGeneIdentity,
 }
 impl ResponseBody for PgxCard {
-    const SCHEMA: &'static str = "biomcp.pgx-card/5";
+    const SCHEMA: &'static str = "biomcp.pgx-card/6";
     type Query = PgxGet;
 }
 /// Every source-returned mapping for the exact declared expression.
@@ -209,7 +209,7 @@ pub enum PgxAnnotations {
     },
 }
 impl ResponseBody for PgxAnnotations {
-    const SCHEMA: &'static str = "biomcp.pgx-annotations/6";
+    const SCHEMA: &'static str = "biomcp.pgx-annotations/7";
     type Query = PgxGet;
 }
 /// Exact clinical annotation identity, distinct from any genomic allele identity.
@@ -231,6 +231,6 @@ pub struct PgxAnnotation {
     pub annotation: PgxAnnotationDetail,
 }
 impl ResponseBody for PgxAnnotation {
-    const SCHEMA: &'static str = "biomcp.pgx-annotation/6";
+    const SCHEMA: &'static str = "biomcp.pgx-annotation/7";
     type Query = PgxAnnotationGet;
 }

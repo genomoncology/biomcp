@@ -36,20 +36,21 @@ impl Row {
             .flatten()
             .filter_map(|(key, count)| {
                 let amino_acid = cx.text("variantAminoAcid.amino_acid", Some(&key))?;
-                Some(HotspotAlternate {
-                    amino_acid,
-                    count: cx.field("variantAminoAcid.count", Some(count)),
+                Some({
+                    let mut record = HotspotAlternate::new(amino_acid);
+                    record.count = cx.field("variantAminoAcid.count", Some(count));
+                    record
                 })
             })
             .collect();
         Some(HotspotCandidate {
             membership: HotspotMembership::Candidate,
-            record: HotspotRecord {
-                gene: symbol,
-                transcript: cx.field("transcriptId", self.transcript_id),
-                residue,
-                tumor_count: cx.field("tumorCount", self.tumor_count),
-                alternates,
+            record: {
+                let mut record = HotspotRecord::new(symbol, residue);
+                record.transcript = cx.field("transcriptId", self.transcript_id);
+                record.tumor_count = cx.field("tumorCount", self.tumor_count);
+                record.alternates = alternates;
+                record
             },
         })
     }
@@ -86,7 +87,10 @@ impl Reply for Rows {
     }
 }
 /// Read native gene rows as candidates until a transcript/consequence join is established.
-pub fn gene(leg: &Leg<'_>, gene: &GeneSymbol) -> Result<Mapped<Vec<HotspotCandidate>>, RequestError> {
+pub fn gene(
+    leg: &Leg<'_>,
+    gene: &GeneSymbol,
+) -> Result<Mapped<Vec<HotspotCandidate>>, RequestError> {
     let segment = PathSegment::new(gene.as_str()).map_err(RequestError::Input)?;
     let endpoint = GENE.clone().with_segments(&[segment]);
     let raw: Rows = leg

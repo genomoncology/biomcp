@@ -22,7 +22,7 @@ pub struct GwasPage {
     pub continuation: Option<GwasPageQuery>,
 }
 impl ResponseBody for GwasPage {
-    const SCHEMA: &'static str = "biomcp.gwas-page/9";
+    const SCHEMA: &'static str = "biomcp.gwas-page/10";
     type Query = GwasPageQuery;
 }
 /// Exact association card; no second association representation.
@@ -33,7 +33,7 @@ pub struct GwasAssociationCard {
     pub association: GwasAssociation,
 }
 impl ResponseBody for GwasAssociationCard {
-    const SCHEMA: &'static str = "biomcp.gwas-association/7";
+    const SCHEMA: &'static str = "biomcp.gwas-association/8";
     type Query = GwasGet;
 }
 /// One bounded locus section for an association.
@@ -70,7 +70,7 @@ impl std::ops::Deref for GwasStudy {
     }
 }
 impl ResponseBody for GwasStudy {
-    const SCHEMA: &'static str = "biomcp.gwas-study/7";
+    const SCHEMA: &'static str = "biomcp.gwas-study/8";
     type Query = GwasGet;
 }
 /// Bounded retained ancestry relation for one exact study.
@@ -88,7 +88,7 @@ pub struct GwasAncestries {
     pub continuation: Option<GwasGet>,
 }
 impl ResponseBody for GwasAncestries {
-    const SCHEMA: &'static str = "biomcp.gwas-ancestries/6";
+    const SCHEMA: &'static str = "biomcp.gwas-ancestries/7";
     type Query = GwasGet;
 }
 
@@ -116,7 +116,7 @@ pub struct GwasStudyPage {
     pub continuation: Option<GwasSearch>,
 }
 impl ResponseBody for GwasStudyPage {
-    const SCHEMA: &'static str = "biomcp.gwas-study-page/2";
+    const SCHEMA: &'static str = "biomcp.gwas-study-page/3";
     type Query = GwasSearch;
 }
 /// Source study metadata and the count from its association page.

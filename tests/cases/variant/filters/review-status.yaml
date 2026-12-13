@@ -18,7 +18,7 @@
         "no assertion criteria provided"
       ],
       "expect": {
-        "/schema": "biomcp.variant-page/18",
+        "/schema": "biomcp.variant-page/19",
         "/status": "complete",
         "/query": {
           "equals": {

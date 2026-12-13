@@ -1,10 +1,10 @@
 //! Source-scoped row collections; local windows retain exact native totals.
+use super::super::mutation_rows::{Mutation, mutation};
 use super::{Records, SPEC};
 use crate::{mapped::Problems, raw::Field};
 use biodata::{NcbiGeneId, StudyId, StudyProfileId, StudySampleListId, Text};
-use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, PathSegment, Read, Reply, RequestError};
-use super::super::mutation_rows::{Mutation, mutation};
 use biodata::{StudyMutation, StudySample};
+use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, PathSegment, Read, Reply, RequestError};
 use biomcp_types::{Source, StudyGet};
 use serde::{Deserialize, Serialize};
 
@@ -100,9 +100,10 @@ pub fn samples(leg: &Leg<'_>, q: &StudyGet) -> Result<Records<StudySample>, Requ
                 return None;
             }
             problems.record = Some(row.sample_id.clone());
-            Some(StudySample {
-                sample_id: row.sample_id,
-                sample_type: problems.field("sampleType", row.sample_type),
+            Some({
+                let mut record = StudySample::new(row.sample_id);
+                record.sample_type = problems.field("sampleType", row.sample_type);
+                record
             })
         })
         .collect();

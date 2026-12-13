@@ -43,19 +43,19 @@ impl Validity {
         problems.record = None;
         let id = problems.required_field("GENE ID (HGNC)", self.id)?;
         problems.record = crate::mapped::record(id);
-        Some((
-            id,
-            ClinGenValidity {
-                mondo_id: problems.required_field("DISEASE ID (MONDO)", self.mondo_id)?,
-                mode_of_inheritance: problems.required_field("MOI", self.mode_of_inheritance)?,
-                disease: problems.source_field("DISEASE LABEL", self.disease),
-                classification: problems.field("CLASSIFICATION", self.classification),
-                classification_date: problems
-                    .field("CLASSIFICATION DATE", self.classification_date),
-                expert_panel: problems.source_field("GCEP", self.expert_panel),
-                report_url: problems.url("ONLINE REPORT", self.report_url),
-            },
-        ))
+        Some((id, {
+            let mut record = ClinGenValidity::new(
+                problems.required_field("DISEASE ID (MONDO)", self.mondo_id)?,
+                problems.required_field("MOI", self.mode_of_inheritance)?,
+            );
+            record.disease = problems.source_field("DISEASE LABEL", self.disease);
+            record.classification = problems.field("CLASSIFICATION", self.classification);
+            record.classification_date =
+                problems.field("CLASSIFICATION DATE", self.classification_date);
+            record.expert_panel = problems.source_field("GCEP", self.expert_panel);
+            record.report_url = problems.url("ONLINE REPORT", self.report_url);
+            record
+        }))
     }
 }
 #[cfg(feature = "fetch")]
@@ -130,14 +130,14 @@ impl Dosage {
         problems.record = None;
         let id = problems.required_field("HGNC ID", self.id)?;
         problems.record = crate::mapped::record(id);
-        Some((
-            id,
-            biodata::ClinGenDosage {
-                haploinsufficiency: problems.field("HAPLOINSUFFICIENCY", self.haploinsufficiency),
-                triplosensitivity: problems.field("TRIPLOSENSITIVITY", self.triplosensitivity),
-                dosage_date: problems.field("DATE", self.date),
-            },
-        ))
+        Some((id, {
+            let mut record = biodata::ClinGenDosage::default();
+            record.haploinsufficiency =
+                problems.field("HAPLOINSUFFICIENCY", self.haploinsufficiency);
+            record.triplosensitivity = problems.field("TRIPLOSENSITIVITY", self.triplosensitivity);
+            record.dosage_date = problems.field("DATE", self.date);
+            record
+        }))
     }
 }
 #[cfg(feature = "fetch")]

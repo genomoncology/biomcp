@@ -94,6 +94,7 @@ pub(super) fn read<'a>(
                 out.include_refusals(mapped.refusals);
                 let source = status::source(Source::PubMed, report, None);
                 keep_source(out, &source);
+                // A refused summary belongs to this page's hydration, not the original pool.
                 let saved = crate::publish::keep(
                     store
                         .hydrate(
@@ -102,7 +103,7 @@ pub(super) fn read<'a>(
                             &mapped.value,
                             &mapped.problems,
                             Some(&source),
-                            out.dropped,
+                            false,
                         )
                         .map_err(Into::into),
                     out,

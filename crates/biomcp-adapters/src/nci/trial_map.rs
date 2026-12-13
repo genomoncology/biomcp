@@ -60,29 +60,33 @@ impl From<raw::Trial> for Trial {
     }
 }
 fn disease(row: raw::Disease, p: &mut Problems) -> biodata::TrialDisease {
-    biodata::TrialDisease {
-        name: p.source_field("diseases.name", row.name),
-        ncit_id: row.nci_thesaurus_concept_id,
-        inclusion: p.field("diseases.inclusion_indicator", row.inclusion_indicator),
-        lead: p.field("diseases.is_lead_disease", row.is_lead_disease),
-        kind: p.fields("diseases.type", row.kind),
-        parents: p.fields("diseases.parents", row.parents),
-        synonyms: p.fields("diseases.synonyms", row.synonyms),
+    {
+        let mut record = biodata::TrialDisease::new(
+            row.nci_thesaurus_concept_id,
+            p.fields("diseases.type", row.kind),
+        );
+        record.name = p.source_field("diseases.name", row.name);
+        record.inclusion = p.field("diseases.inclusion_indicator", row.inclusion_indicator);
+        record.lead = p.field("diseases.is_lead_disease", row.is_lead_disease);
+        record.parents = p.fields("diseases.parents", row.parents);
+        record.synonyms = p.fields("diseases.synonyms", row.synonyms);
+        record
     }
 }
 fn intervention(row: raw::Intervention, p: &mut Problems) -> biodata::TrialInterventionConcept {
-    biodata::TrialInterventionConcept {
-        name: p.source_field("arms.interventions.name", row.name),
-        description: p.field("arms.interventions.description", row.description),
-        ncit_id: row.nci_thesaurus_concept_id,
-        kind: p.field("arms.interventions.type", row.r#type),
-        category: p.field("arms.interventions.category", row.category),
-        inclusion: p.field(
+    {
+        let mut record = biodata::TrialInterventionConcept::new(row.nci_thesaurus_concept_id);
+        record.name = p.source_field("arms.interventions.name", row.name);
+        record.description = p.field("arms.interventions.description", row.description);
+        record.kind = p.field("arms.interventions.type", row.r#type);
+        record.category = p.field("arms.interventions.category", row.category);
+        record.inclusion = p.field(
             "arms.interventions.inclusion_indicator",
             row.inclusion_indicator,
-        ),
-        parents: p.fields("arms.interventions.parents", row.parents),
-        synonyms: p.fields("arms.interventions.synonyms", row.synonyms),
+        );
+        record.parents = p.fields("arms.interventions.parents", row.parents);
+        record.synonyms = p.fields("arms.interventions.synonyms", row.synonyms);
+        record
     }
 }
 /// NCI's outcome codes and the shared collection each names.
@@ -100,12 +104,14 @@ fn outcome_kind(code: &str) -> Option<biodata::TrialOutcomeKind> {
 #[cfg(feature = "fetch")]
 fn outcome(row: raw::Outcome, p: &mut Problems) -> biodata::TrialCodedOutcome {
     let kind_code = p.field("outcome_measures.type_code", row.type_code);
-    biodata::TrialCodedOutcome {
-        kind: kind_code.as_deref().and_then(outcome_kind),
-        kind_code,
-        measure: p.field("outcome_measures.name", row.name),
-        description: p.field("outcome_measures.description", row.description),
-        time_frame: p.field("outcome_measures.timeframe", row.timeframe),
+    {
+        let mut record = biodata::TrialCodedOutcome::default();
+        record.kind = kind_code.as_deref().and_then(outcome_kind);
+        record.kind_code = kind_code;
+        record.measure = p.field("outcome_measures.name", row.name);
+        record.description = p.field("outcome_measures.description", row.description);
+        record.time_frame = p.field("outcome_measures.timeframe", row.timeframe);
+        record
     }
 }
 /// A listed arm type fills kind; any other type NCI publishes is kept as unlisted_kind.
@@ -116,11 +122,13 @@ fn arm(
     p: &mut Problems,
 ) -> biodata::TrialCodedArm {
     let (kind, unlisted_kind) = crate::mapped::listed(p.field("arms.type", kind));
-    biodata::TrialCodedArm {
-        label: p.field("arms.name", name),
-        kind,
-        unlisted_kind,
-        description: p.field("arms.description", description),
+    {
+        let mut record = biodata::TrialCodedArm::default();
+        record.label = p.field("arms.name", name);
+        record.kind = kind;
+        record.unlisted_kind = unlisted_kind;
+        record.description = p.field("arms.description", description);
+        record
     }
 }
 fn arms(

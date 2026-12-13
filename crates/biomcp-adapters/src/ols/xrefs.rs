@@ -56,21 +56,26 @@ pub(super) fn map(
         let Some(id) = id else {
             continue;
         };
-        mapped.value.push(DiseaseXref {
-            relation: DiseaseRelation {
-                subject: DiseaseEndpoint {
-                    id: term.obo_id.clone(),
-                    label: match &term.label {
-                        Some(Field::Value(v)) => Some(v.clone().into()),
-                        _ => None,
+        mapped.value.push({
+            let mut record = DiseaseXref::new({
+                let mut record = DiseaseRelation::new(
+                    {
+                        let mut record = DiseaseEndpoint::new(term.obo_id.clone());
+                        record.label = match &term.label {
+                            Some(Field::Value(v)) => Some(v.clone().into()),
+                            _ => None,
+                        };
+                        record
                     },
-                },
-                predicate: predicate.clone(),
-                object: DiseaseEndpoint { id, label: None },
-                attribution: attribution.clone(),
-                description,
-            },
-            target_url,
+                    predicate.clone(),
+                    DiseaseEndpoint::new(id),
+                    attribution.clone(),
+                );
+                record.description = description;
+                record
+            });
+            record.target_url = target_url;
+            record
         });
     }
     mapped.problems.extend(metadata.list);

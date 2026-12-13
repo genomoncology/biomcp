@@ -25,6 +25,6 @@ pub const GRANT_HINT: &str = "page.total counts award rows: one per award and fi
     and other agencies.";
 
 impl ResponseBody for GrantPage {
-    const SCHEMA: &'static str = "biomcp.grant-page/1";
+    const SCHEMA: &'static str = "biomcp.grant-page/2";
     type Query = GrantSearch;
 }

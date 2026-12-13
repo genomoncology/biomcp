@@ -491,3 +491,24 @@ fn enum_field_scope_is_checked_metadata_without_a_schema_major_change() {
         assert!(check(&old, &new).is_err());
     }
 }
+
+#[test]
+fn representation_conflicts_are_checked_as_part_of_the_schema() {
+    let before = json!({
+        "$id":"biodata.example/1","type":"object",
+        "properties":{"build":{"type":"string"},"assembly":{"type":"string"}}
+    });
+    let mut constrained = before.clone();
+    constrained["not"] = json!({"anyOf":[{
+        "properties":{"assembly":{"enum":["NCBI36","GRCh38"]},"build":{"const":"GRCh37"}},
+        "required":["build","assembly"]
+    }]});
+    assert!(check(&constrained, &constrained).is_ok());
+    assert!(check(&before, &constrained).is_err());
+    assert!(check(&constrained, &before).is_err());
+    let mut changed = constrained.clone();
+    changed["not"]["anyOf"][0]["properties"]["build"]["const"] = json!("GRCh38");
+    assert!(check(&constrained, &changed).is_err());
+    constrained["$id"] = json!("biodata.example/2");
+    assert!(check(&before, &constrained).is_ok());
+}

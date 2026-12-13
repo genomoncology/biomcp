@@ -94,16 +94,13 @@ pub fn site_count(
         facilities: rows
             .into_iter()
             .map(|((facility, city, country), trials)| TrialSiteCount {
-                site: TrialLocation {
-                    facility: Some(facility),
-                    city,
-                    state: None,
-                    zip: None,
-                    country,
-                    status: None,
-                    unlisted_status: None,
-                    coordinates: None,
-                    contacts: Box::default(),
+                site: {
+                    let mut record = TrialLocation::default();
+                    record.facility = Some(facility);
+                    record.city = city;
+                    record.country = country;
+
+                    record
                 },
                 trials,
             })

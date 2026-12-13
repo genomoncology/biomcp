@@ -20,14 +20,13 @@ pub(super) fn identity(row: &mut raw::Record) -> Result<Option<CellLineIdentity>
     let (Some(name), Some(category)) = (row.name().cloned(), row.category.clone()) else {
         return Ok(None);
     };
-    Ok(Some(CellLineIdentity {
-        accession,
-        name,
-        category,
-        species: row.species_list.take().unwrap_or_default().0,
-        diseases: row.disease_list.take().unwrap_or_default().0,
-        age: row.age.take(),
-        sex: row.sex.take(),
+    Ok(Some({
+        let mut record = CellLineIdentity::new(accession, name, category);
+        record.species = row.species_list.take().unwrap_or_default().0;
+        record.diseases = row.disease_list.take().unwrap_or_default().0;
+        record.age = row.age.take();
+        record.sex = row.sex.take();
+        record
     }))
 }
 /// A search row's header, or `None` when its identity is incomplete.
@@ -65,10 +64,12 @@ pub(super) fn card(mut row: raw::Record) -> Result<CellLineCard, RequestError> {
             variations: None,
         }),
         candidates: Box::default(),
-        dates: Some(CellLineEntryDates {
-            created: row.created,
-            updated: row.last_updated,
-            version,
+        dates: Some({
+            let mut record = CellLineEntryDates::default();
+            record.created = row.created;
+            record.updated = row.last_updated;
+            record.version = version;
+            record
         }),
         warnings: Some(capped(warnings, 3)),
         url: Some(
@@ -98,9 +99,6 @@ pub(super) fn card(mut row: raw::Record) -> Result<CellLineCard, RequestError> {
 pub(super) fn warnings(rows: &[raw::Comment]) -> Vec<CellLineWarning> {
     rows.iter()
         .filter(|r| matches!(r.category.as_str(), "Problematic cell line" | "Caution"))
-        .map(|r| CellLineWarning {
-            scope: r.category.clone(),
-            text: r.value.clone(),
-        })
+        .map(|r| CellLineWarning::new(r.category.clone(), r.value.clone()))
         .collect()
 }

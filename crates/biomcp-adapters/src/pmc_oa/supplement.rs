@@ -1,7 +1,7 @@
+use biodata::SupplementFile;
 use biodata::Text;
 use biomcp_fetch::{Arg, Leg, RequestError};
 use biomcp_fetch::{Input, Read};
-use biodata::SupplementFile;
 /// Source-confirmed supplement with a confined bucket location.
 #[derive(Debug)]
 pub struct Supplement {
@@ -49,9 +49,10 @@ pub(super) fn select(
             let url = Text::new(&public)
                 .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::PmcOa, None))?;
             out.push(Supplement {
-                file: SupplementFile {
-                    url: Some(url.into()),
-                    ..item.clone()
+                file: {
+                    let mut record = item.clone();
+                    record.url = Some(url.into());
+                    record
                 },
                 location,
             });

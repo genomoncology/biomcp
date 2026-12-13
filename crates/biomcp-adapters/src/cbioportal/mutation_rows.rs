@@ -15,10 +15,11 @@ pub(crate) struct Mutation {
 pub(crate) fn mutation(problems: &mut Problems, value: Field<Mutation>) -> Option<StudyMutation> {
     let row = problems.field("sampleId", Some(value))?;
     problems.record = Some(row.sample_id.clone());
-    Some(StudyMutation {
-        sample_id: row.sample_id,
-        protein_change: problems.field("proteinChange", row.protein_change),
-        mutation_type: problems.field("mutationType", row.mutation_type),
+    Some({
+        let mut record = StudyMutation::new(row.sample_id);
+        record.protein_change = problems.field("proteinChange", row.protein_change);
+        record.mutation_type = problems.field("mutationType", row.mutation_type);
+        record
     })
 }
 /// Turn a saved cBioPortal molecular-profile mutation reply (`.../mutations/fetch` or

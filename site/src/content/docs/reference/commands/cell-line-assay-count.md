@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: cell-line assay-count
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Get a cell line's ChEMBL assay count. Sources: chembl.
@@ -36,7 +36,7 @@ biomcp cell-line assay-count CHEMBL3706573 --fresh
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.cell-line-assay-count/7`](/reference/schemas/biomcp-cell-line-assay-count-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.cell-line-assay-count/8`](/reference/schemas/biomcp-cell-line-assay-count-8/), whose page lists its fields.
 
 ## Next
 

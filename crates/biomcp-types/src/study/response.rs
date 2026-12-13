@@ -28,7 +28,7 @@ pub struct StudyPage {
     pub snapshot: StudySnapshot,
 }
 impl ResponseBody for StudyPage {
-    const SCHEMA: &'static str = "biomcp.study-page/6";
+    const SCHEMA: &'static str = "biomcp.study-page/7";
     type Query = StudySearch;
 }
 /// Exact card with independent live section states and catalog provenance.
@@ -59,7 +59,7 @@ pub struct StudyCard {
     pub samples: Option<Section<StudySamples>>,
 }
 impl ResponseBody for StudyCard {
-    const SCHEMA: &'static str = "biomcp.study-card/8";
+    const SCHEMA: &'static str = "biomcp.study-card/9";
     type Query = StudyGet;
 }
 
@@ -76,7 +76,7 @@ page!(
     StudySampleLists,
     StudySampleList,
     StudyGet,
-    "biomcp.study-sample-lists/5",
+    "biomcp.study-sample-lists/6",
     "One independently acquired, bounded native metadata collection."
 );
 /// One native repository directory page; blob sizes do not describe data content.
@@ -103,7 +103,7 @@ pub struct StudyFiles {
     pub license_notice: Option<Text>,
 }
 impl ResponseBody for StudyFiles {
-    const SCHEMA: &'static str = "biomcp.study-files/4";
+    const SCHEMA: &'static str = "biomcp.study-files/5";
     type Query = StudyGet;
 }
 

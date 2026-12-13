@@ -76,7 +76,7 @@
       "type": "object"
     },
     "ExpressionSyntax": {
-      "description": "Published syntax label for a source-preserved expression.",
+      "description": "Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.",
       "enum": [
         "hgvs.g",
         "hgvs.c",
@@ -87,8 +87,7 @@
         "hgvs.o",
         "spdi",
         "gnomad",
-        "vcf",
-        "iscn"
+        "vcf"
       ],
       "type": "string",
       "x-enum-descriptions": [
@@ -101,8 +100,7 @@
         " HGVS circular genomic description.",
         " NCBI SPDI interbase description.",
         " gnomAD chromosome-position-reference-alternate identifier.",
-        " Padded VCF chromosome-position-reference-alternate text.",
-        " Source-preserved cytogenetic notation."
+        " Padded VCF chromosome-position-reference-alternate text."
       ],
       "x-enum-open": true
     },
@@ -167,7 +165,50 @@
       "type": "string"
     },
     "Representation": {
-      "description": "One source's own expression, assembly and optional source-stated interbase allele.",
+      "description": "One source's own expression, assembly and optional source-stated interbase allele; a build never disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly.",
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "assembly": {
+                "description": "Stated assembly other than GRCh37.",
+                "enum": [
+                  "GRCh38",
+                  "NCBI36"
+                ]
+              },
+              "build": {
+                "const": "GRCh37",
+                "description": "Caller build GRCh37."
+              }
+            },
+            "required": [
+              "build",
+              "assembly"
+            ]
+          },
+          {
+            "properties": {
+              "assembly": {
+                "description": "Stated assembly other than GRCh38.",
+                "enum": [
+                  "GRCh37",
+                  "NCBI36"
+                ]
+              },
+              "build": {
+                "const": "GRCh38",
+                "description": "Caller build GRCh38."
+              }
+            },
+            "required": [
+              "build",
+              "assembly"
+            ]
+          }
+        ],
+        "description": "A build that disagrees with the known assembly the source states."
+      },
       "properties": {
         "allele": {
           "anyOf": [
@@ -200,7 +241,7 @@
               "type": "null"
             }
           ],
-          "description": "Assembly stated by the source, omitted when absent."
+          "description": "Build the caller placed this form on, omitted when absent; it matches a GRCh37 or GRCh38 stated assembly and is absent beside NCBI36."
         },
         "expression": {
           "$ref": "#/$defs/Expression",
@@ -310,7 +351,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.variant/7",
+  "$id": "biodata.variant/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Variant entity with source-stated identities, forms and genes; no disclosure policy.",
   "properties": {

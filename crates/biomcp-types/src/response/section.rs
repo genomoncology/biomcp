@@ -13,10 +13,11 @@ impl SourceRecord {
     /// Name a source's own record whose authority the source did not state.
     pub fn unstated(id: Text, url: Option<Text>) -> Self {
         Self {
-            entry: biodata::PublisherRecord {
-                namespace: biodata::IdentifierNamespace::Unknown,
-                id,
-                url,
+            entry: {
+                let mut record =
+                    biodata::PublisherRecord::new(biodata::IdentifierNamespace::Unknown, id);
+                record.url = url;
+                record
             },
         }
     }
@@ -24,14 +25,13 @@ impl SourceRecord {
     /// identifier does not carry one, such as `UniProt` `P33981` or `HGNC:1097`.
     pub fn asked(namespace: Option<&str>, id: impl std::fmt::Display) -> Option<Self> {
         Some(Self {
-            entry: biodata::PublisherRecord {
-                namespace: match namespace {
+            entry: biodata::PublisherRecord::new(
+                match namespace {
                     Some(namespace) => Text::new(namespace).ok()?.into(),
                     None => biodata::IdentifierNamespace::Unknown,
                 },
-                id: Text::new(&id.to_string()).ok()?,
-                url: None,
-            },
+                Text::new(&id.to_string()).ok()?,
+            ),
         })
     }
 }

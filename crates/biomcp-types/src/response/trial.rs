@@ -81,7 +81,7 @@ fn site_count_fields(schema: &mut schemars::Schema) {
     }
 }
 impl super::ResponseBody for TrialPage {
-    const SCHEMA: &'static str = "biomcp.trial-page/20";
+    const SCHEMA: &'static str = "biomcp.trial-page/21";
     type Query = crate::TrialSearch;
 }
 

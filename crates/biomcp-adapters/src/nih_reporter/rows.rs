@@ -97,14 +97,16 @@ pub(super) fn grant(p: &mut Problems, row: Row, refusals: &mut crate::Refusal) -
     )?;
     let fiscal_year = p.member("fiscal_year", row.fiscal_year.ok_or(()), refusals)?;
     let organization = row.organization.as_ref().and_then(|org| {
-        let organization = GrantOrganization {
-            name: p.text("organization.org_name", present(org.org_name.as_ref())),
-            city: p.text("organization.org_city", present(org.org_city.as_ref())),
-            state: p.text("organization.org_state", present(org.org_state.as_ref())),
-            country: p.text(
+        let organization = {
+            let mut record = GrantOrganization::default();
+            record.name = p.text("organization.org_name", present(org.org_name.as_ref()));
+            record.city = p.text("organization.org_city", present(org.org_city.as_ref()));
+            record.state = p.text("organization.org_state", present(org.org_state.as_ref()));
+            record.country = p.text(
                 "organization.org_country",
                 present(org.org_country.as_ref()),
-            ),
+            );
+            record
         };
         (organization != GrantOrganization::default()).then_some(organization)
     });
@@ -113,9 +115,10 @@ pub(super) fn grant(p: &mut Problems, row: Row, refusals: &mut crate::Refusal) -
             "agency_ic_admin.abbreviation",
             present(ic.abbreviation.as_ref()),
         )?;
-        Some(GrantInstitute {
-            abbreviation,
-            name: p.text("agency_ic_admin.name", present(ic.name.as_ref())),
+        Some({
+            let mut record = GrantInstitute::new(abbreviation);
+            record.name = p.text("agency_ic_admin.name", present(ic.name.as_ref()));
+            record
         })
     });
     let investigators = row
@@ -123,32 +126,34 @@ pub(super) fn grant(p: &mut Problems, row: Row, refusals: &mut crate::Refusal) -
         .iter()
         .flatten()
         .filter_map(|pi| {
-            Some(GrantInvestigator {
-                name: p.text(
+            Some({
+                let mut record = GrantInvestigator::new(p.text(
                     "principal_investigators.full_name",
                     present(pi.full_name.as_ref()),
-                )?,
-                contact: pi.is_contact_pi == Some(true),
-                profile_id: pi.profile_id,
+                )?);
+                record.contact = pi.is_contact_pi == Some(true);
+                record.profile_id = pi.profile_id;
+                record
             })
         })
         .collect();
-    Some(Grant {
-        project,
-        subproject: p.checked_text("subproject_id", present(row.subproject_id.as_ref())),
-        core_project: p.checked_text("core_project_num", present(row.core_project_num.as_ref())),
-        fiscal_year,
-        title: p.text("project_title", present(row.project_title.as_ref())),
-        activity: p.checked_text("activity_code", present(row.activity_code.as_ref())),
-        institute,
-        organization,
-        award_amount: row.award_amount,
-        start: p.checked_text("project_start_date", date(row.project_start_date.as_ref())),
-        end: p.checked_text("project_end_date", date(row.project_end_date.as_ref())),
-        investigators,
-        url: p.checked_text(
+    Some({
+        let mut record = Grant::new(project, fiscal_year);
+        record.subproject = p.checked_text("subproject_id", present(row.subproject_id.as_ref()));
+        record.core_project =
+            p.checked_text("core_project_num", present(row.core_project_num.as_ref()));
+        record.title = p.text("project_title", present(row.project_title.as_ref()));
+        record.activity = p.checked_text("activity_code", present(row.activity_code.as_ref()));
+        record.institute = institute;
+        record.organization = organization;
+        record.award_amount = row.award_amount;
+        record.start = p.checked_text("project_start_date", date(row.project_start_date.as_ref()));
+        record.end = p.checked_text("project_end_date", date(row.project_end_date.as_ref()));
+        record.investigators = investigators;
+        record.url = p.checked_text(
             "project_detail_url",
             present(row.project_detail_url.as_ref()),
-        ),
+        );
+        record
     })
 }

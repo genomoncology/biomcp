@@ -3,10 +3,7 @@ use crate::mapped::Problems;
 use biodata::{Attribution, DiseaseConcept, Term, Text};
 use biomcp_types::{CivicNativeClaim, CivicTherapy, DrugHeader, DrugSource, Source};
 pub(super) fn term(value: &str, cx: &mut Problems) -> Option<Term> {
-    cx.text("significance", Some(value)).map(|label| Term {
-        label,
-        codings: Box::default(),
-    })
+    cx.text("significance", Some(value)).map(Term::new)
 }
 pub(super) fn condition(
     raw: Option<crate::raw::Field<raw::Disease>>,
@@ -17,7 +14,12 @@ pub(super) fn condition(
     let id = cx
         .field("disease.doid", raw.doid)
         .and_then(|id| cx.optional("disease.doid", Some(format!("DOID:{id}").parse())));
-    Some(DiseaseConcept { id, label })
+    Some({
+        let mut record = DiseaseConcept::default();
+        record.id = id;
+        record.label = label;
+        record
+    })
 }
 pub(super) fn therapies(
     raw: Option<crate::raw::Field<Vec<crate::raw::Field<raw::Therapy>>>>,
@@ -42,46 +44,40 @@ pub(super) fn therapies(
                 matched_name: None,
                 matched_sentence: None,
                 currency_notice: None,
-                identity: biodata::DrugIdentity {
-                    id,
-                    namespace: DrugSource::Civic.source().text(),
-                    name: label.clone(),
-                    identity_level: biodata::DrugIdentityLevel::Unknown,
-                    r#type: None,
-                    version: None,
-                    effective_date: None,
-                    application_numbers: Box::default(),
-                    route: Box::default(),
-                    url: None,
+                identity: {
+                    let mut record = biodata::DrugIdentity::new(
+                        id,
+                        DrugSource::Civic.source().text(),
+                        biodata::DrugIdentityLevel::Unknown,
+                    );
+                    record.name = label.clone();
+
+                    record
                 },
             });
         }
-        native.push(CivicTherapy {
-            id: id.map(|id| biodata::Identifier {
-                namespace: cx.text("therapies.id.namespace", Some("CIViC")).into(),
-                id,
-            }),
-            label,
+        native.push({
+            let mut record = CivicTherapy::default();
+            record.id = id.map(|id| biodata::Identifier::new(biodata::text!("CIViC"), id));
+            record.label = label;
+            record
         });
     }
     (native.into(), headers.into())
 }
-pub(super) fn citations(
+pub(super) fn reference(
     raw: Option<crate::raw::Field<raw::Citation>>,
     cx: &mut Problems,
-) -> Box<[biodata::Pmid]> {
-    let Some(raw) = cx.field("source", raw) else {
-        return Box::default();
-    };
-    let kind = cx.field("source.sourceType", raw.source_type);
-    let id = cx.field("source.citationId", raw.citation_id);
-    if kind.as_ref().is_some_and(|kind| kind.as_str() == "PUBMED") {
-        cx.optional("source.citationId", id.map(|id| id.as_str().parse()))
-            .into_iter()
-            .collect()
-    } else {
-        Box::default()
-    }
+) -> Option<biodata::SourceReference> {
+    let raw = cx.field("source", raw)?;
+    let system = cx.field("source.sourceType", raw.source_type);
+    let id = cx.field("source.citationId", raw.citation_id)?;
+    Some(crate::assertion::reference(
+        biodata::SourceReferenceRole::ClassificationSupport,
+        system,
+        id,
+        cx,
+    ))
 }
 pub(super) fn evidence_level(label: Text, cx: &mut Problems) -> Term {
     use biodata::CivicEvidenceLevelCode as L;
@@ -96,12 +92,13 @@ pub(super) fn evidence_level(label: Text, cx: &mut Problems) -> Term {
             None
         }
     };
-    Term {
-        label,
-        codings: code
+    {
+        let mut record = Term::new(label);
+        record.codings = code
             .map(biodata::Coding::CivicEvidenceLevel)
             .into_iter()
-            .collect(),
+            .collect();
+        record
     }
 }
 pub(super) fn native(
@@ -112,23 +109,14 @@ pub(super) fn native(
     allele_origin: Option<Term>,
     citations: Box<[biodata::Pmid]>,
 ) -> CivicNativeClaim {
-    CivicNativeClaim {
-        classification,
-        strength,
-        condition,
-        therapies: therapies.into(),
-        allele_origin,
-        citations,
-        attribution: Attribution {
-            approved: None,
-            published: None,
-            source: Source::Civic.text(),
-            record: None,
-            version: None,
-            release: None,
-            submitter: None,
-            evaluated: None,
-            url: None,
-        },
+    {
+        let mut record = CivicNativeClaim::new(Attribution::new(Source::Civic.text()));
+        record.classification = classification;
+        record.strength = strength;
+        record.condition = condition;
+        record.therapies = therapies.into();
+        record.allele_origin = allele_origin;
+        record.citations = citations;
+        record
     }
 }

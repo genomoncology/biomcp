@@ -96,9 +96,11 @@ pub fn read(
             supplements,
             license,
             license_stated,
-            version: biodata::PmcRecordVersion {
-                processing_version: Some(version),
-                manuscript,
+            version: {
+                let mut record = biodata::PmcRecordVersion::default();
+                record.processing_version = Some(version);
+                record.manuscript = manuscript;
+                record
             },
             problems: problems.list.clone(),
             body,
