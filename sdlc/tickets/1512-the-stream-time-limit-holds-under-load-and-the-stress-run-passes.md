@@ -1,6 +1,7 @@
 # 1512 — The stream time limit holds under load and the stress run passes
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: a44ddac2489a8218f45a937cb01912c610ddff3a
 
 ## Outcome
 

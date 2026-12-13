@@ -153,6 +153,7 @@ impl Row for Slow {
                 .strip_prefix("<i>")
                 .and_then(|l| l.strip_suffix("</i>"))
             {
+                SLOW_ROWS.lock().unwrap().push(std::time::Instant::now());
                 std::thread::sleep(ROW_CHECK);
                 emit(Some(format!("{{\"symbol\":\"{symbol}\"}}")));
             }
@@ -167,10 +168,18 @@ impl Row for Slow {
     }
 }
 const ROW_CHECK: Duration = Duration::from_millis(100);
+/// When each row of the slow part started its check; only the time-limit test reads `Slow`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "Count the rows a streamed source checks from its row callback"
+)]
+static SLOW_ROWS: std::sync::Mutex<Vec<std::time::Instant>> = std::sync::Mutex::new(Vec::new());
 
 /// The sync time limit holds while a streamed part is checked, not only after it (1429): a
-/// 30-row part that takes three seconds to check stops soon after a half-second limit, with
-/// `deadline-exceeded`.
+/// 30-row part that takes three seconds to check stops with `deadline-exceeded` once its
+/// half-second limit passes. A row takes at least a tenth of a second, so at most five rows
+/// start within the limit and one more as it passes, however loaded the host is; wall time
+/// would also count the host's delays, which the limit does not control (1512).
 #[test]
 fn a_streamed_part_check_stops_at_the_sync_time_limit() {
     let server = support::Server::new();
@@ -202,6 +211,7 @@ fn a_streamed_part_check_stops_at_the_sync_time_limit() {
         row: PhantomData,
     };
     let started = std::time::Instant::now();
+    let budget = fetch.sync_budget();
     std::thread::scope(|scope| {
         let call = scope.spawn(|| fetch.sync_set(&slow));
         reply(&server, &body);
@@ -211,9 +221,17 @@ fn a_streamed_part_check_stops_at_the_sync_time_limit() {
                 if e.reason == biomcp_types::Reason::DeadlineExceeded
         ));
     });
+    let rows: Vec<Duration> = SLOW_ROWS
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|row| row.duration_since(started))
+        .collect();
+    let within = usize::try_from(budget.as_millis() / ROW_CHECK.as_millis()).unwrap();
     assert!(
-        started.elapsed() < ROW_CHECK * 20,
-        "the check ran on past the time limit: {:?}",
+        rows.len() <= within + 1,
+        "{} of 30 rows were checked, so the check ran on past the time limit; rows started at {rows:?}, call took {:?}",
+        rows.len(),
         started.elapsed()
     );
 }
