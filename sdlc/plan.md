@@ -29,7 +29,7 @@ What it found:
 3. Each ticket that changes a reply updates its docs pages and saved replies in the same change; site examples are re-recorded once after the last wave.
 4. Qualification on the final commit: the full suite, the nightly live check, one stress run, and one spot check of six persona cases.
 5. Hosting re-pins to that commit and the final docs commit (hosting 0058) and prepares both images.
-6. Ian's go (2026-12-10, via Jarvis question 862): "happy to publish it once everything's passing and it goes through another adversarial review." So once final qualification passes, a fresh reviewer runs `skills/adversarial-project-review`, blockers are fixed, then: join the public history and tag (0294), deploy hosting, publish the site.
+6. Ian's go (2026-12-10, via Jarvis question 862): "happy to publish it once everything's passing and it goes through another adversarial review." So once final qualification passes, a fresh reviewer runs `skills/adversarial-project-review`, blockers are fixed, then, in one release session: deploy hosting from the approved candidate, check that biomcp.org serves the 1.0 installer (`release/check_installer.py`, which the tag workflow requires), join the public history and tag (0294), publish the site. The 2026-12-12 adversarial review (finding R1) found the earlier order, tag before deploy, could not publish.
 
 ## How work lands
 
@@ -42,9 +42,9 @@ What it found:
 
 Hosted stays restricted for 1.0 (Ian, 2026-12-10, question 879: "That's fine. Let's keep it in restricted mode.")
 
-Ian answered the publish decisions on 2026-12-10 (Jarvis question 866): the LICENSE names the company (ticket 1466); the hosted legal pages follow GenomOncology's website terms and privacy policy, which the privacy officer and CFO reviewed (hosting 0165); the sign-in provider's test clients are cleaned up just before the deploy; Ian signs in to AWS when the release is tagged; internal names in public history stay; the old local `biomcp` folder is archived after 1.0.
+Ian answered the publish decisions on 2026-12-10 (Jarvis question 866): the LICENSE names the company (ticket 1466); the hosted legal pages follow GenomOncology's website terms and privacy policy, which the privacy officer and CFO reviewed (hosting 0165); the sign-in provider's test clients are cleaned up just before the deploy; Ian signs in to AWS when the release is tagged (now proposed: at the start of the release session, since the deploy precedes the tag; asked through Jarvis); internal names in public history stay; the old local `biomcp` folder is archived after 1.0.
 
-- Whether BioMCP's own policies v1.2 (2025-06-18; Ohio law and JAMS, as drafted) are the reviewed hosted legal text: asked through Jarvis (question 1004); hosting 0167 waits on it.
+- BioMCP's own policies v1.2 (2025-06-18) are the hosted legal text: Ian approved on 2026-12-11 (Jarvis question 1258); hosting 0167 landed.
 
 
 ## Publication
