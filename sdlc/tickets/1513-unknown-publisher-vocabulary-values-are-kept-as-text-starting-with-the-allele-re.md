@@ -17,6 +17,7 @@ Status: OPEN.
 - Schema changes are expected; re-cut the 1.0.0 baseline with the re-cut path from its own ticket, listing any major bump in the release notes.
 - PM decision 2026-12-13 (Relay question 2035): scope is every vocabulary site, not only the audit's. This ticket covers the Allele Registry assembly and notations, the VariantValidator assembly key, the HGNC locus group and type, the ClinicalTrials.gov roles, site status and reference kind, GTR test type, UniProt isoform status, PubMed publication types, and the NCI phase that keeps its text but still raises a problem. Publisher dates that fail `PartialDate`, the FDA recall dates included, go to ticket 1514, stacked on this one.
 - Identifiers BioMCP fetches, joins or links with stay rule 2.
+- PM decision 2026-12-13 (Relay question 2054): PubMed's article `types` is a deliberate projection of 23 clinically useful MeSH publication types, not a parse of an unknown value, so the others are not kept and no `unlisted_types` list is added for PubMed; no reply byte budget is raised for this rule. Document the projection where `types` is described.
 - Teach the audit test to catch a vocabulary value dropped through the shared problems helper or a closed enum, so these sites cannot come back.
 - No check, limit or allow list is loosened.
 
