@@ -25,3 +25,4 @@ The three submissions replayed through the converter and single-assertion detail
 ## Depends on
 
 BioData 0061.
+Depends on: 1518 (the BioData 1.0 repin; build on its branch and land together)

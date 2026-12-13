@@ -32,3 +32,4 @@ Nothing.
 
 Depends on: 1513
 BioData 0059 (the publisher date value).
+Depends on: 1518 (the BioData 1.0 repin; build on its branch and land together)
