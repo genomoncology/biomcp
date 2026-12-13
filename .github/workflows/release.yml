@@ -57,6 +57,11 @@ jobs:
           # The scan is a superset of HEAD: equal counts mean equal scope.
           test "$candidate_commits" = "$scan_commits"
           test "$candidate_objects" = "$scan_objects"
+      - name: Check the tagged merge's files equal its qualified second parent
+        # A tag names the merge onto public main; its files must be the qualified candidate's,
+        # not public main's old paths kept by a plain merge.
+        if: github.event_name == 'push'
+        run: python3 release/workflow.py tagged-merge
       - name: Read release tool pins
         id: tools
         shell: bash

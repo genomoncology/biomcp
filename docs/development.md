@@ -102,7 +102,9 @@ A calibration that hits the cap before all selected mutants finish is incomplete
 
 ## Publish an approved release
 
-Date the release before selecting the main commit for [qualification](../release/qualification.md), so the commit that is qualified, rehearsed and tagged is the same: the first heading of `CHANGELOG.md` reads `## VERSION (YYYY-MM-DD)` and `CITATION.cff` carries `date-released: 'YYYY-MM-DD'` with the same date. The tag workflow refuses a release without both.
+Date the release before selecting the main commit for [qualification](../release/qualification.md), so the commit that is qualified and rehearsed carries the date: the first heading of `CHANGELOG.md` reads `## VERSION (YYYY-MM-DD)` and `CITATION.cff` carries `date-released: 'YYYY-MM-DD'` with the same date. The tag workflow refuses a release without both.
+
+The tag does not name that commit. It names a merge on the public repository whose first parent is current public main and whose second parent is the qualified commit, and whose files equal the qualified commit's, so public history and old tags stay. A plain merge would keep public main's old files; the tag workflow refuses any tagged commit that is not a two-parent merge with its second parent's files. Before pushing the tag, check the local merge with the append merge check in [qualification](../release/qualification.md): its second parent is the recorded qualified commit, and the merged history passes the secret scan and the public-history ledger tests with none skipped.
 
 Before pushing the tag, run this from the checkout of the exact commit to be tagged:
 

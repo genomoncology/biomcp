@@ -61,6 +61,96 @@ class Publication(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn('publication identity', result.stderr)
 
+    def test_container_publication_never_re_points_a_published_version(self):
+        # A fake docker keeps a registry in a state file: pushes add tags, and imagetools reads them.
+        program = r'''import hashlib, json, os, sys
+path = os.environ['DOCKER_STATE']
+state = json.load(open(path))
+args = sys.argv[1:]
+state['calls'].append(args)
+def digest(text):
+    return 'sha256:' + hashlib.sha256(text.encode()).hexdigest()
+def save():
+    json.dump(state, open(path, 'w'))
+registry = state['registry']
+if args[:2] == ['image', 'inspect']:
+    print(state['local'][args[-1].split(':')[1]])
+elif args[0] == 'tag':
+    state['tags'][args[2]] = state['local'][args[1].split(':')[1]]
+elif args[0] == 'push':
+    config = state['tags'][args[1]]
+    entry = {'digest': digest('manifest ' + config), 'raw': {'config': {'digest': config}}}
+    registry[args[1]] = registry[args[1].rsplit(':', 1)[0] + '@' + entry['digest']] = entry
+elif args[:2] == ['manifest', 'create']:
+    state['index'] = args[3:]
+elif args[:2] == ['manifest', 'push']:
+    manifests = [{'digest': registry[name]['digest'], 'platform': {'architecture': name.rsplit('-', 1)[1]}}
+                 for name in state['index']]
+    registry[args[2]] = {'digest': digest(json.dumps(manifests)), 'raw': {'manifests': manifests}}
+    print(registry[args[2]]['digest'])
+elif args[:3] == ['buildx', 'imagetools', 'inspect']:
+    entry = registry.get(args[3])
+    if entry is None:
+        save()
+        sys.exit('ERROR: ' + args[3] + ': not found')
+    if state.get('unreadable'):
+        save()
+        sys.exit('ERROR: denied')
+    print(json.dumps({'digest': entry['digest']} if '--format' in args else entry['raw']))
+save()
+'''
+        image = 'ghcr.io/genomoncology/biomcp:1.0.0'
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            staged = root / 'staged'
+            staged.mkdir()
+            (staged / 'candidate.json').write_text(json.dumps({'version': '1.0.0', 'revision': 'a' * 40}))
+            tools = root / 'tools'
+            tools.mkdir()
+            (tools / 'docker').write_text('#!' + sys.executable + '\n' + program)
+            (tools / 'docker').chmod(0o700)
+            state = root / 'state.json'
+            env = {**os.environ, 'PATH': str(tools) + os.pathsep + os.defpath, 'DOCKER_STATE': str(state),
+                   'GITHUB_REPOSITORY': 'genomoncology/biomcp', 'GITHUB_EVENT_NAME': 'push',
+                   'GITHUB_REF': 'refs/tags/v1.0.0', 'GITHUB_SHA': 'a' * 40}
+            first = {'amd64': 'sha256:' + '1' * 64, 'arm64': 'sha256:' + '2' * 64}
+
+            def publish(local, registry, unreadable=False):
+                state.write_text(json.dumps({'local': local, 'registry': registry, 'tags': {},
+                                             'calls': [], 'unreadable': unreadable}))
+                result = subprocess.run([sys.executable, 'release/publication.py', 'ghcr', '--staged', str(staged)],
+                                        env=env, capture_output=True, text=True, timeout=machine_wait(30))
+                after = json.loads(state.read_text())
+                pushes = [call for call in after['calls'] if call[0] == 'push' or call[:2] == ['manifest', 'push']]
+                return result, after['registry'], pushes
+
+            result, published, pushes = publish(first, {})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(pushes), 3)
+            digest = published[image]['digest']
+            self.assertEqual(result.stdout, 'digest=' + digest + '\n')
+
+            # A rerun of the same staged images reuses the published digest and pushes nothing.
+            result, after, pushes = publish(first, published)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((result.stdout, pushes, after), ('digest=' + digest + '\n', [], published))
+
+            changed = {**first, 'arm64': 'sha256:' + '3' * 64}
+            for name, registry, unreadable in [
+                    ('different images under the version', published, False),
+                    ('different image under one architecture tag',
+                     {key: value for key, value in published.items() if key != image}, False),
+                    # The absent amd64 tag must not be pushed before the arm64 refusal.
+                    ('different image under a later architecture tag',
+                     {key: value for key, value in published.items() if key not in (image, image + '-amd64')},
+                     False),
+                    ('registry unreadable', published, True)]:
+                with self.subTest(name):
+                    result, after, pushes = publish(changed, registry, unreadable)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('denied' if unreadable else 'never re-points a version tag', result.stderr)
+                    self.assertEqual((pushes, after), ([], registry))
+
     def test_installer_bytes_compare_a_served_file_with_the_staged_file(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

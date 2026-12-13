@@ -1,6 +1,9 @@
 """Release staging contracts exercised through the operator command."""
+from contextlib import redirect_stderr
 import hashlib
+import io
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -212,6 +215,120 @@ class Staging(unittest.TestCase):
                                         capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertFalse(output.exists())
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def append_merge(root, merged_files):
+    """A scratch repository whose HEAD merges an unrelated public main with a candidate.
+
+    Returns the candidate commit. merged_files is the merge's tree: the candidate's alone, or with
+    public main's old path kept, as a plain unrelated-histories merge would keep it; "single" makes
+    HEAD an ordinary commit on the candidate instead of a merge."""
+    env = {"PATH": os.environ["PATH"], "HOME": str(root), "GIT_CONFIG_NOSYSTEM": "1",
+           "GIT_AUTHOR_NAME": "Release", "GIT_AUTHOR_EMAIL": "release@example.org",
+           "GIT_COMMITTER_NAME": "Release", "GIT_COMMITTER_EMAIL": "release@example.org"}
+
+    def git(*args, stdin=None):
+        return subprocess.run(["git", "-C", str(root), *args], env=env, input=stdin, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def commit(files, *parents):
+        for name in git("ls-files").splitlines():
+            (root / name).unlink()
+        for name, text in files.items():
+            (root / name).write_text(text)
+        git("add", "--all")
+        tree = git("write-tree")
+        return git("commit-tree", tree, *[flag for parent in parents for flag in ("-p", parent)], stdin="commit\n")
+
+    git("init", "--quiet")
+    public = commit({"pyproject.toml": "old\n"})
+    candidate = commit({"Cargo.toml": "new\n"})
+    files = {"Cargo.toml": "new\n", **({"pyproject.toml": "old\n"} if merged_files == "both" else {})}
+    parents = (candidate,) if merged_files == "single" else (public, candidate)
+    git("update-ref", "HEAD", commit(files, *parents))
+    return candidate
+
+
+class TaggedMerge(unittest.TestCase):
+    def tagged_merge(self, root, *args):
+        return subprocess.run([sys.executable, str(ROOT / "release/workflow.py"), "tagged-merge", *args],
+                              cwd=root, capture_output=True, text=True)
+
+    def test_tag_refuses_a_merge_whose_files_differ_from_the_qualified_candidate(self):
+        for merged, accepted, reason in [("candidate", True, ""),
+                                         ("both", False, "files differ from its second parent"),
+                                         ("single", False, "HEAD has 1 parents, not 2")]:
+            with self.subTest(merged=merged), tempfile.TemporaryDirectory() as temporary:
+                candidate = append_merge(Path(temporary), merged)
+                result = self.tagged_merge(temporary)
+                if accepted:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(candidate, result.stderr)
+                    self.assertEqual(self.tagged_merge(temporary, "--qualified", candidate).returncode, 0)
+                    wrong = self.tagged_merge(temporary, "--qualified", "f" * 40)
+                    self.assertNotEqual(wrong.returncode, 0)
+                    self.assertIn("is not the qualified commit " + "f" * 40, wrong.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(reason, result.stderr)
+
+    def test_candidate_job_checks_the_tagged_merge_before_scanning_or_building(self):
+        workflow = Path(".github/workflows/release.yml").read_text()
+        candidate = workflow.split("\n  candidate:\n", 1)[1].split("\n  qualify:\n", 1)[0]
+        step = re.search(r"      - name: Check the tagged merge's files equal its qualified second parent\n(.*?)(?=      - )",
+                         candidate, re.S)
+        self.assertIsNotNone(step)
+        self.assertIn("        if: github.event_name == 'push'\n", step[1])
+        self.assertIn("run: python3 release/workflow.py tagged-merge\n", step[1])
+        self.assertNotIn("continue-on-error", step[1])
+        self.assertLess(step.start(), candidate.index("make audit"))
+        self.assertLess(step.start(), candidate.index("make secrets-full"))
+
+
+class AppendCheck(unittest.TestCase):
+    def test_release_session_check_refuses_any_skipped_ledger_test(self):
+        from release.append_check import LEDGER_TESTS, ledger
+
+        class Ledger(unittest.TestCase):
+            def test_runs(self):
+                self.assertTrue(os.environ["BIOMCP_APPEND_HISTORY"])
+
+            def test_skips(self):
+                self.skipTest("requires the complete public append ancestry")
+
+        before = os.environ.get("BIOMCP_APPEND_HISTORY")
+        self.assertEqual(LEDGER_TESTS, ("release.test_checks.ReviewedPublicHistory",
+                                        "release.test_checks.ReviewedSiblingHistory"))
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(ledger(ROOT, ROOT / "findings.json", unittest.TestSuite([Ledger("test_runs")])), 1)
+            # unittest counts a skipped test as run.
+            with self.assertRaisesRegex(ValueError, "2 ran, 0 failed, 1 skipped"):
+                ledger(ROOT, ROOT / "findings.json", unittest.TestSuite([Ledger("test_runs"), Ledger("test_skips")]))
+            with self.assertRaisesRegex(ValueError, "0 ran"):
+                ledger(ROOT, ROOT / "findings.json", unittest.TestSuite())
+            # The real ledger tests cannot pass on a history that is not there.
+            with self.assertRaisesRegex(ValueError, "must run and pass"):
+                ledger(ROOT / "absent-history", ROOT / "absent-findings.json")
+        self.assertEqual(os.environ.get("BIOMCP_APPEND_HISTORY"), before)
+
+    def test_release_session_check_refuses_a_merge_of_another_candidate_before_scanning(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            candidate = append_merge(root, "candidate")
+            (root / "findings.json").write_text("[]")
+            env = {**os.environ, "PYTHONPATH": str(ROOT)}
+            command = [sys.executable, "-m", "release.append_check", "--findings", "findings.json", "--qualified"]
+            result = subprocess.run([*command, "f" * 40], cwd=root, env=env, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("is not the qualified commit", result.stderr)
+            self.assertNotIn("secrets", result.stdout + result.stderr)
+            # With the right commit it goes on to the scan, which this scratch checkout cannot run.
+            result = subprocess.run([*command, candidate], cwd=root, env=env, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("secrets-full", result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

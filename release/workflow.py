@@ -68,6 +68,30 @@ def identity(args):
     print("matrix=" + json.dumps({"include": PLATFORMS}, separators=(",", ":")))
 
 
+def tagged_merge(root=".", qualified=None):
+    """A release tag names one merge onto public main whose files equal its second parent, the qualified candidate.
+
+    Public main keeps paths the candidate lacks, and a plain merge would keep them; see
+    sdlc/decisions/2026-10-27-append-history-to-biomcp.md. Replacement refs could fake the parents,
+    so Git reads the real objects."""
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", "-C", str(root), *args], text=True).strip()
+    parents = git("rev-list", "--parents", "--max-count=1", "HEAD").split()[1:]
+    if len(parents) != 2:
+        raise ValueError(f"a release tag must name the merge of public main and the qualified candidate; "
+                         f"HEAD has {len(parents)} parents, not 2")
+    if git("rev-parse", "HEAD^{tree}") != git("rev-parse", parents[1] + "^{tree}"):
+        raise ValueError("the tagged merge's files differ from its second parent, the qualified candidate")
+    if qualified is not None and parents[1] != qualified:
+        raise ValueError(f"the merge's second parent {parents[1]} is not the qualified commit {qualified}")
+    return parents[1]
+
+
+def merge(args):
+    candidate = tagged_merge(".", args.qualified)
+    print(f"The tagged merge's files equal its second parent {candidate}", file=sys.stderr)
+
+
 def candidates(args):
     records = {}
     for path in args.artifacts.glob("*/release.json"):
@@ -238,15 +262,17 @@ def main():
         payloads.add_argument("--" + name, type=Path, required=True)
     for name in ["version", "revision"]:
         payloads.add_argument("--" + name, required=True)
+    tagged = commands.add_parser("tagged-merge", help="refuse unless HEAD merges public main with the candidate's files")
+    tagged.add_argument("--qualified", help="the full qualified commit the merge's second parent must be")
     attest = commands.add_parser("subjects")
     attest.add_argument("--artifacts", type=Path, required=True)
     attest.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    {"identity": identity, "stage": stage, "subjects": subjects}[args.command](args)
+    {"identity": identity, "stage": stage, "subjects": subjects, "tagged-merge": merge}[args.command](args)
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (KeyError, ValueError, OSError) as error:
+    except (KeyError, ValueError, OSError, subprocess.CalledProcessError) as error:
         sys.exit(str(error))

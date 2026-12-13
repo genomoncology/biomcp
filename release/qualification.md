@@ -47,6 +47,8 @@ Paths and environment inputs must exist on that job's host. A missing artifact, 
 | --- | --- | --- |
 | Full suite | `make full-suite` | Any Linux or macOS host; complete selected-main history, not a shallow archive; manifest-pinned `cargo-deny`, `cargo-llvm-cov`, `actionlint` and Node installed first. The backstop workflow (`.github/workflows/backstop.yml`) runs it on GitHub |
 | MCP client check | `make plain-cli-build mcp-interop` | Any Linux or macOS host with curl and uv; selected main. The full suite runs it too; run it alone after a fix |
+| Nightly live check | `make nightly-live-check SWEEP_FLAGS=--release` | Any host that reaches the public sources; selected main, no source keys. Runs the live commands and the same-question sweep in release mode and reports both. Passes only when both pass and the sweep's last line reads `0 of N groups fail, 0 on the allow list`, so no group is accepted for release. The sweep row below reruns the sweep alone |
+| Persona spot check | Six persona cases, once each, through an MCP client: `pv-2`, `ra-3`, `msl-3`, `to-3`, `tb-2b` and `pv-3b` | The executable built from selected main. Two graders mark every fact against the case's answer key, and a top model reviews each run for correctness and tool efficiency, as [the 1.0 decision](../sdlc/decisions/2026-11-12-1-0-is-done-when-tools-are-efficient-and-personas-reach-a-minus.md) says. Passes only when every case grades A− or better with no wrong fact. Record the cases, calls and grades as [the December 9 spot check](../sdlc/records/2026-12-09-terra-spot-check.md) does |
 | Stress run | `make stress` | Any Linux host; selected main. One run is enough; it does not repeat at every landing |
 | Live same-question sweep | `make same-question-sweep SWEEP_FLAGS=--release` | Any host that reaches the public sources; selected main, no source keys. A release demands zero groups on the allow list `tests/same-question-known.json`: with `--release` every listed group fails unless its entry is marked accepted for release, `"release": {"accepted_by": WHO, "reason": WHY}`. No entry is accepted today (PM, 1415 review, 2026-12-08). Record the accepted and unsettled groups with the section |
 | Release schema comparison | `make schema-release-check` | Any Linux or macOS host; selected main and its committed schema baseline/reviews; does not update the baseline |
@@ -159,6 +161,16 @@ gh attestation verify "$ARTIFACT" --repo genomoncology/biomcp-release-rehearsal 
 Use the actual full source ref and require the certified run to match the retained run. Every staged regular file must appear exactly once in the subject inventory. Checksums alone do not establish signed provenance. If screening stops staging before signing, subjects and downstream jobs are not run; native successes alone do not make the rehearsal pass.
 
 The six downstream channel jobs cover GitHub assets, GHCR, PyPI, Homebrew, the installer site and MCP Registry. Dispatch skips their authentication and publication steps. The five post-publication install jobs are also no-ops, and latest-pointer promotion stays unchanged. Record these boundaries: their summaries do not prove real public-channel installation, registry acceptance or promotion. Publication still needs Ian's approval.
+
+### 6. The local append merge, in the release session
+
+The tag names a merge, not selected main. In the release session, before pushing the tag, prepare the local merge with current public main as first parent and selected main as second, whose files equal selected main's, as [the development guide](../docs/development.md#publish-an-approved-release) says. Run this section from that merge's checkout.
+
+| Section | Command | Host and inputs |
+| --- | --- | --- |
+| Append merge check | `python3 -m release.append_check --qualified "$MAIN_REVISION" --findings "$APPEND_FINDINGS"` | Any Linux or macOS host; the complete merged history, not a shallow clone. `APPEND_FINDINGS` is the retained receipt of the public history's scan findings: blob, file, line and rule for each, never a value. Refuses unless the merge's files equal its second parent and that parent is `MAIN_REVISION`, then runs `make secrets-full` on the merged history and the reviewed public-history ledger tests in `release/test_checks.py` with `BIOMCP_APPEND_HISTORY` set. A skipped test fails it |
+
+The tag workflow repeats the file check and the history scan on the pushed merge. It cannot run the ledger tests, which need the receipt, so this row is their only run before the tag.
 
 ## Tooling checks do not qualify product
 

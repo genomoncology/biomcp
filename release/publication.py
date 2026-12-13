@@ -38,19 +38,60 @@ def github(staged, version):
          '--latest=false', *assets])
 
 
+def registry(reference, *options):
+    """Read a reference from the registry, or None when the registry holds no such tag."""
+    result = subprocess.run(['docker', 'buildx', 'imagetools', 'inspect', reference, *options],
+                            capture_output=True, text=True)
+    if result.returncode:
+        if 'not found' in result.stderr.lower():
+            return None
+        raise ValueError('cannot read ' + reference + ' from the registry: ' + result.stderr.strip())
+    return json.loads(result.stdout)
+
+
+def same_image(reference, local):
+    """Whether the registry's image at reference is the loaded image whose ID is local; None when absent.
+
+    Docker's classic store names an image by its config digest and the containerd store by its
+    manifest digest, so either one identifies the same bytes."""
+    described = registry(reference, '--format', '{{json .Manifest}}')
+    if described is None:
+        return None
+    return local in (described['digest'], registry(reference, '--raw')['config']['digest'])
+
+
 def ghcr(staged, version):
-    references = []
+    loaded = {}
     for arch in ('amd64', 'arm64'):
         subprocess.run(['docker', 'load', '--input', str(staged / ('biomcp-container-' + arch + '.tar'))],
                        check=True, stdout=sys.stderr)
-        reference = IMAGE + ':' + version + '-' + arch
-        subprocess.run(['docker', 'tag', 'biomcp-candidate:' + arch, reference], check=True)
-        subprocess.run(['docker', 'push', reference], check=True, stdout=sys.stderr)
-        references.append(reference)
+        loaded[arch] = run(['docker', 'image', 'inspect', '--format', '{{.Id}}', 'biomcp-candidate:' + arch]).strip()
     tag = IMAGE + ':' + version
-    subprocess.run(['docker', 'manifest', 'create', tag, *references], check=True, stdout=sys.stderr)
-    output = run(['docker', 'manifest', 'push', tag])
-    digest = output.strip().splitlines()[-1]
+    # A published version tag is never re-pointed. A rerun after a push reuses the same images.
+    existing = registry(tag, '--format', '{{json .Manifest}}')
+    if existing is not None:
+        index = registry(tag, '--raw')
+        published = {entry.get('platform', {}).get('architecture'): IMAGE + '@' + entry['digest']
+                     for entry in index.get('manifests', [])}
+        if (len(published) != len(index.get('manifests', [])) or set(published) != set(loaded)
+                or not all(same_image(published[arch], loaded[arch]) for arch in loaded)):
+            raise ValueError(tag + ' is already published with different images; a release never re-points a version tag')
+        digest = existing['digest']
+    else:
+        # Read every architecture tag before pushing any, so a refusal leaves the registry unchanged.
+        references = {arch: IMAGE + ':' + version + '-' + arch for arch in ('amd64', 'arm64')}
+        found = {arch: same_image(reference, loaded[arch]) for arch, reference in references.items()}
+        for arch, same in found.items():
+            if same is False:
+                raise ValueError(references[arch] + ' is already published with a different image; '
+                                 'a release never re-points a version tag')
+        for arch, reference in references.items():
+            if found[arch] is None:
+                subprocess.run(['docker', 'tag', 'biomcp-candidate:' + arch, reference], check=True)
+                subprocess.run(['docker', 'push', reference], check=True, stdout=sys.stderr)
+        subprocess.run(['docker', 'manifest', 'create', tag, *references.values()], check=True, stdout=sys.stderr)
+        output = run(['docker', 'manifest', 'push', tag])
+        digest = output.strip().splitlines()[-1]
     if not re.fullmatch(r'sha256:[0-9a-f]{64}', digest):
         raise ValueError('registry did not return the pushed manifest digest')
     # The action attests this returned registry digest, never a saved image tar.
