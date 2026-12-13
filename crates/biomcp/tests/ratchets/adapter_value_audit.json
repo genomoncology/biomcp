@@ -108,17 +108,17 @@
       "path": "crates/biomcp-adapters/src/ctgov/detail.rs",
       "site": "adapter serde refusal: [ serde ( deny_unknown_fields ) ] pub struct Detail { pub problems : Vec < biomcp_types : :",
       "maximum": 1,
-      "class": "pending_audit",
+      "class": "identity_refusal",
       "owner": "ctgov",
-      "reason": "Existing adapter violation awaits its family audit"
+      "reason": "Detail is BioMCP's own trial snapshot, written to and read back from its cache, never a registry reply; a stored snapshot with a field this shape does not know is refused rather than read as complete"
     },
     {
       "path": "crates/biomcp-adapters/src/ctgov/raw.rs",
       "site": "check: > { let studies = self . studies . as_deref ( ) . unwrap_or_default ( )",
       "maximum": 1,
-      "class": "pending_audit",
+      "class": "legitimate_absence",
       "owner": "ctgov",
-      "reason": "Existing adapter violation awaits its family audit"
+      "reason": "The registry omits studies only for a successful zero count; the same check refuses an absent array unless totalCount is explicitly 0, so the empty default never reads as a complete page"
     },
     {
       "path": "crates/biomcp-adapters/src/ddinter/bundle.rs",

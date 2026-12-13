@@ -68,7 +68,7 @@ pub(super) fn check_inventory_mutations() -> Check {
         "path": "crates/biomcp-adapters/src/example/details.rs",
         "site": "new pending identity",
         "maximum": 1,
-        "class": "pending_audit",
+        "class": "migrated",
         "owner": "example",
         "reason": "Planted new entry"
     }]});
@@ -94,6 +94,13 @@ pub(super) fn check_inventory_mutations() -> Check {
     assert!(
         validate(&current.to_string()).is_err(),
         "increased ceiling passed"
+    );
+    // Every entry carries its reviewed class; an entry parked for a later audit is refused.
+    let mut current: serde_json::Value = serde_json::from_str(original)?;
+    audit_site(&mut current)?.insert("class".into(), "pending_audit".into());
+    assert!(
+        validate(&current.to_string()).is_err(),
+        "parked pending_audit entry passed"
     );
     let mut current: serde_json::Value = serde_json::from_str(original)?;
     audit_site(&mut current)?.insert("owner".into(), "other_adapter".into());
@@ -125,7 +132,7 @@ fn check_inventory_counts() -> Check {
     assert!(slack.contains("lower the allowance from 1"), "{slack}");
     let path = "crates/biomcp-adapters/src/example/details.rs";
     let config = serde_json::json!({"sites":[{"path":path, "site":"file line limit", "maximum":302,
-        "class":"pending_audit", "owner":"example", "reason":"Planted known allowance"}]});
+        "class":"migrated", "owner":"example", "reason":"Planted known allowance"}]});
     let check = || compare(serde_json::from_value(config.clone())?, sites(root)?);
     put(root, path, &"// Adapter line\n".repeat(302))?;
     check()?;

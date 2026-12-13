@@ -70,9 +70,6 @@ fn check() -> Result<(), String> {
             })
         }
     };
-    if mode != Mode::Live {
-        failures.extend(stale_live_only(&pages)?);
-    }
     failures.sort();
     if !keyed.is_empty() {
         use std::io::Write as _;
@@ -99,33 +96,6 @@ fn check() -> Result<(), String> {
     } else {
         Err(failures.join("\n"))
     }
-}
-
-/// Examples that run only in the nightly live check because their replies could not be saved or
-/// replayed in time, by command with the reason; a source whose terms forbid saved replies needs
-/// no entry here.
-const LIVE_ONLY: &str = "help-examples-live-only.json";
-
-fn live_only() -> Result<std::collections::BTreeMap<String, String>, String> {
-    let path = launch::fixtures().join(LIVE_ONLY);
-    match std::fs::read(&path) {
-        Ok(bytes) => serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", path.display())),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(Default::default()),
-        Err(error) => Err(format!("{}: {error}", path.display())),
-    }
-}
-
-/// Live-only entries that name no published example.
-fn stale_live_only(pages: &[Page]) -> Result<Vec<String>, String> {
-    let shown: std::collections::BTreeSet<String> = pages
-        .iter()
-        .flat_map(|(_, examples)| examples.iter().map(|example| example.join(" ")))
-        .collect();
-    Ok(live_only()?
-        .into_keys()
-        .filter(|command| !shown.contains(command))
-        .map(|command| format!("tests/{LIVE_ONLY} names {command:?}, which no help page shows"))
-        .collect())
 }
 
 /// Every help page with examples: the published catalog's, then saved help's.
@@ -253,20 +223,8 @@ fn run_page(
         }
     }
     let live = matches!(replies, Replies::Live);
-    let listed = if live {
-        Default::default()
-    } else {
-        match live_only() {
-            Ok(listed) => listed,
-            Err(error) => return (vec![error], keyed),
-        }
-    };
     for (index, example) in examples.iter().enumerate() {
         let shown = format!("help {page}: biomcp {}", example.join(" "));
-        if let Some(reason) = listed.get(&example.join(" ")) {
-            keyed.push(format!("{shown}: {reason}; the nightly live check runs it"));
-            continue;
-        }
         let globals = replies.globals(&env, &format!("{index:03}"));
         let mut outcome = run(&env, example, &globals);
         if !live && let Some(sources) = unsynced(&outcome) {

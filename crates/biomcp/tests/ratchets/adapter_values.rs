@@ -84,7 +84,7 @@ pub(crate) fn validate(text: &str) -> Result<Audit, Box<dyn std::error::Error>> 
             || entry.reason.is_empty()
             || !matches!(
                 entry.class.as_str(),
-                "migrated" | "identity_refusal" | "legitimate_absence" | "pending_audit"
+                "migrated" | "identity_refusal" | "legitimate_absence"
             )
             || !(initial_entry(entry) || reviewed_absence(entry))
         {
