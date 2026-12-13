@@ -18,6 +18,6 @@ Option A (every parse site keeps text) and option C (only whole records keep tex
 
 ## Scope
 
-The adapter parse sites are listed with a reason each in `crates/biomcp/tests/ratchets/adapter_value_audit.json`. Each site that drops a vocabulary value moves to rule 1; each site that refuses a calculated value keeps rule 2 and says so in its reason.
+Every adapter site that reads a publisher's vocabulary value, whether or not `crates/biomcp/tests/ratchets/adapter_value_audit.json` lists it: the audit catches only `.ok()`-style drops, not drops through the shared problems helper or closed enums. Identifiers BioMCP fetches, joins or links with (cross-references, PMIDs, HGNC, Ensembl and RefSeq IDs, symbols) are values it calculates with and keep rule 2 (PM, 2026-12-13, Relay question 2035).
 
 This lands before the 1.0 tag. The 1.0 schema baseline is already cut, so the schema changes need a re-cut that the release tooling does not offer yet; that is its own ticket and lands first.

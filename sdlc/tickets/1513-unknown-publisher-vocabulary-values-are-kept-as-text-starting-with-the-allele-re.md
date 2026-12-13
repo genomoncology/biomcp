@@ -15,6 +15,9 @@ Status: OPEN.
 - PM decision 2026-12-13: first classify every audit site as vocabulary (rule 1: keep the text) or calculated (rule 2: refuse with a flagged problem), and tell the PM the count and any site you can't place before changing code. Record the class in each site's reason.
 - `Representation.build` stays the `Build` BioMCP maps chromosomes with; the representation gains the registry's stated assembly as BioData's new native vocabulary value. An unparsed notation is kept in BioData's unchecked notation text, never dropped.
 - Schema changes are expected; re-cut the 1.0.0 baseline with the re-cut path from its own ticket, listing any major bump in the release notes.
+- PM decision 2026-12-13 (Relay question 2035): scope is every vocabulary site, not only the audit's. This ticket covers the Allele Registry assembly and notations, the VariantValidator assembly key, the FDA recall dates, the HGNC locus group and type, the ClinicalTrials.gov roles, site status and reference kind, GTR test type, UniProt isoform status, PubMed publication types, and the NCI phase that keeps its text but still raises a problem. Publisher dates that fail `PartialDate` in the other adapters go to ticket 1514, stacked on this one.
+- Identifiers BioMCP fetches, joins or links with stay rule 2.
+- Teach the audit test to catch a vocabulary value dropped through the shared problems helper or a closed enum, so these sites cannot come back.
 - No check, limit or allow list is loosened.
 
 ## Keeps
