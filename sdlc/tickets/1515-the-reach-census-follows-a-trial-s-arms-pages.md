@@ -1,6 +1,7 @@
 # 1515 — The reach census follows a trial's arms pages
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 2ab60af14e722769059f43bc9ebc7cbe9a38ea71
 
 ## Outcome
 

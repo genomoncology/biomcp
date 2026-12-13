@@ -99,6 +99,40 @@ class WeeklyReachCensusTest(unittest.TestCase):
         self.assertEqual(rows, {"review status/no classification for the single variant": (1, 1, 1),
                                 "variation type/Haplotype (directly interpreted)": (1, 1, 1)})
 
+    def test_trial_intervention_on_a_later_arms_page_is_reached(self):
+        """The arms byte budget can leave a trial's interventions on its next page (1515)."""
+        trial = "NCT00000001"
+        later = ["get", "trial", trial, "arms", "--pool", "synthetic-token"]
+
+        def page(kinds, more):
+            arms = [{"data": {"kind": kind}} for kind in kinds]
+            data = {"items": arms}
+            reply = {"status": "complete", "result": {"items": [{
+                "card": {"id": {"id": trial}}, "sections": {"arms": {"state": "data", "data": data}}}]}}
+            if more:
+                data["continuation"] = {"input": [trial], "section": ["arms"], "offset": len(kinds),
+                                        "pool": "synthetic-token"}
+                reply["next"] = [{"kind": "page", "args": later}]
+            return reply
+
+        asked = []
+
+        def answer(args):
+            asked.append(list(args))
+            return 0, page(["DIAGNOSTIC_TEST"], False) if list(args) == later else page(["ARM"] * 8, True)
+
+        class Trials(FakeBinary):
+            def native(self, url, params, headers=None, payload=None):
+                return {"totalCount": 1, "studies": [
+                    {"protocolSection": {"identificationModule": {"nctId": trial}}}]}, {}
+
+        with patch.dict(providers.TRIAL_CLASSES, {"InterventionType": ("DIAGNOSTIC_TEST", "DRUG")},
+                        clear=True):
+            measured = dict(providers.ctgov(Trials(answer)))
+        self.assertEqual(measured["InterventionType/DIAGNOSTIC_TEST"], Measurement(1, 1, 1))
+        self.assertEqual(measured["InterventionType/DRUG"], Measurement(1, 0, 1))
+        self.assertEqual(asked.count(later), 2, "each probe follows the next arms page once")
+
     def test_raised_floors_reject_a_lost_sampled_record(self):
         floors = json.loads(FLOORS.read_text())
         for source, group, sampled in (

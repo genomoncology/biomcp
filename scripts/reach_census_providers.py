@@ -17,6 +17,9 @@ UNIPROT = "https://rest.uniprot.org/uniprotkb/search"
 INTERPRO = "https://www.ebi.ac.uk/interpro/api"
 OPEN_TARGETS = "https://api.platform.opentargets.org/api/v4/graphql"
 
+# Arms pages one trial's probe follows before the census stops as broken.
+MAX_ARMS_PAGES = 20
+
 TRIAL_CLASSES = {
     "OverallStatus": ("NOT_YET_RECRUITING", "RECRUITING", "ENROLLING_BY_INVITATION",
                       "ACTIVE_NOT_RECRUITING", "COMPLETED", "SUSPENDED", "TERMINATED",
@@ -44,11 +47,14 @@ def ctgov(census):
                 args = ("get", "trial", identifier)
                 if field == "InterventionType":
                     args += ("arms", "--section-limit", "50")
-                items = read(census.reply(args), "result", "items") or []
-                for item in items:
+                reply = census.reply(args)
+                # The arms section's byte budget can leave interventions for later pages (1515).
+                for _ in range(MAX_ARMS_PAGES):
+                    item = next((item for item in read(reply, "result", "items") or []
+                                 if (read(item, "card", "id") or {}).get("id") == identifier), None)
+                    if item is None:
+                        return False
                     card = item.get("card", {})
-                    if (card.get("id") or {}).get("id") != identifier:
-                        continue
                     if field == "OverallStatus":
                         return card.get("status") == member
                     if field == "StudyType":
@@ -56,8 +62,16 @@ def ctgov(census):
                     if field == "Phase":
                         return member in card.get("phases", [])
                     arms = read(item, "sections", "arms", "data", "items") or []
-                    return any(read(arm, "data", "kind") == member for arm in arms)
-                return False
+                    if any(read(arm, "data", "kind") == member for arm in arms):
+                        return True
+                    page = next((step["args"] for step in reply.get("next", [])
+                                 if step.get("kind") == "page"
+                                 and step.get("args", [])[:4] == ["get", "trial", identifier, "arms"]),
+                                None)
+                    if page is None:
+                        return False
+                    reply = census.reply(page)
+                raise CensusError(f"{identifier} arms run past {MAX_ARMS_PAGES} pages")
 
             # The registry uses sequential cursors. Sample from its first native page.
             yield label, sample_rows(label, rows, probe, body["totalCount"])
