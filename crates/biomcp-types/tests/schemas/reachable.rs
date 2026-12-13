@@ -5,11 +5,6 @@
 use serde_json::{Map, Value, json};
 use std::collections::BTreeSet;
 
-/// Documents BioData publishes and core serves unchanged, which still carry definitions no
-/// field reaches. BioData's own generator must drop them; core never rewrites BioData's bytes.
-/// Each entry names one exact version: the check fails once that version is clean or gone.
-const BIODATA_UNREACHED: &[&str] = &["biodata.statement/7"];
-
 /// Drop every definition that no `$ref` reaches from the root, directly or through kept ones.
 pub(super) fn prune(schema: &mut Value) {
     let kept = reached(schema);
@@ -124,8 +119,8 @@ pub(super) fn checked_in_schemas_carry_only_reached_definitions()
         "no checked-in schemas under {}",
         root.display()
     );
-    let (mut found, mut fixed) = (Vec::new(), Vec::new());
-    let mut stale: BTreeSet<&str> = BIODATA_UNREACHED.iter().copied().collect();
+    // BioData's generator drops unreached definitions too, so core serves its bytes unchanged.
+    let mut found = Vec::new();
     for path in paths {
         let schema: Value = serde_json::from_str(&std::fs::read_to_string(&path)?)?;
         let id = schema
@@ -134,11 +129,7 @@ pub(super) fn checked_in_schemas_carry_only_reached_definitions()
             .unwrap_or_default()
             .to_owned();
         let dead = unreached(&schema);
-        let excepted = BIODATA_UNREACHED.contains(&id.as_str());
-        stale.remove(id.as_str());
-        if excepted && dead.is_empty() {
-            fixed.push(id);
-        } else if !excepted && !dead.is_empty() {
+        if !dead.is_empty() {
             let name = path.file_name().unwrap_or_default().to_string_lossy();
             found.push(format!("{name} ({id}): {}", dead.join(", ")));
         }
@@ -147,14 +138,6 @@ pub(super) fn checked_in_schemas_carry_only_reached_definitions()
         found.is_empty(),
         "published schemas carry definitions no field reaches; run make schema-generate:\n{}",
         found.join("\n")
-    );
-    assert!(
-        fixed.is_empty(),
-        "BioData now drops the unreached definitions of {fixed:?}; remove them from BIODATA_UNREACHED"
-    );
-    assert!(
-        stale.is_empty(),
-        "no checked-in schema is {stale:?} any more; remove them from BIODATA_UNREACHED"
     );
     Ok(())
 }
