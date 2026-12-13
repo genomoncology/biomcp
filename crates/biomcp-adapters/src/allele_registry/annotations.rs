@@ -37,8 +37,8 @@ pub(super) fn ids(raw: Option<Field<raw::External>>, fields: &mut Problems) -> V
 pub(super) fn forms(
     raw: Option<Field<Vec<Field<raw::Transcript>>>>,
     fields: &mut Problems,
-) -> Vec<Representation> {
-    let mut representations = Vec::new();
+    out: &mut super::map::Forms,
+) {
     for t in fields.fields("transcriptAlleles", raw) {
         if let Some(m) = fields.field("transcriptAlleles.MANE", t.mane) {
             for forms in [m.nucleotide, m.protein].into_iter().flatten() {
@@ -48,20 +48,20 @@ pub(super) fn forms(
                         let hgvs = form.and_then(|form| {
                             fields.field("transcriptAlleles.MANE.hgvs", Some(form.hgvs))
                         });
-                        if let Some(expression) = fields
-                            .optional("transcriptAlleles.MANE.hgvs", hgvs.map(Expression::hgvs))
-                        {
-                            representations.push(Representation {
+                        let Some(hgvs) = hgvs else { continue };
+                        match Expression::hgvs(hgvs.clone()) {
+                            Ok(expression) => out.checked.push(Representation {
                                 source: Source::AlleleRegistry.text(),
                                 expression,
                                 build: None,
+                                assembly: None,
                                 allele: None,
-                            });
+                            }),
+                            Err(_) => out.unchecked(&hgvs, None),
                         }
                     }
                 }
             }
         }
     }
-    representations
 }

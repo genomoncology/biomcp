@@ -19,12 +19,10 @@
       "is_error": true,
       "expect": {
         "/status": "failed",
-        "/problems/*/field": {
-          "excludes": "GRCh38_allele"
-        },
         "": {
           "omits": [
-            "next"
+            "next",
+            "problems"
           ]
         },
         "/sources/1/reason": "bad-reply",
@@ -45,12 +43,10 @@
         "/result/resolution": "resolved",
         "/result/candidates/0/identity/ids/0": "CA180574",
         "/result/candidates/0/sections/population/reason": "bad-reply",
-        "/problems/*/field": {
-          "excludes": "GRCh38_allele"
-        },
         "": {
           "omits": [
-            "next"
+            "next",
+            "problems"
           ]
         }
       }

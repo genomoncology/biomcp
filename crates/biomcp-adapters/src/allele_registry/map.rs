@@ -4,7 +4,10 @@ use super::{
 };
 use crate::Mapped;
 use crate::mapped::problem;
-use biodata::{Allele, Build, Expression, Representation, SequenceLocation, Span0, Text, Variant};
+use biodata::{
+    Allele, Build, Expression, ReferenceAssembly, Representation, SequenceLocation, Span0, Text,
+    UncheckedNotation, UncheckedRepresentation, Variant,
+};
 
 use biomcp_types::{Problem, Source, SourceRecord, VariantHeader};
 pub(super) fn allele(raw: RawAllele, expected: Option<&str>) -> Resolution {
@@ -23,19 +26,20 @@ pub(super) fn allele(raw: RawAllele, expected: Option<&str>) -> Resolution {
     let mut ids = vec![id];
     ids.extend(super::annotations::ids(raw.external, &mut fields));
     let mut problems = Vec::new();
-    let mut representations = Vec::new();
+    let mut forms = Forms::default();
     for g in fields.fields("genomicAlleles", raw.genomic) {
-        genomic(g, &record, &mut representations, &mut problems);
+        genomic(g, &record, &mut forms, &mut problems);
     }
-    representations.extend(super::annotations::forms(raw.transcripts, &mut fields));
+    super::annotations::forms(raw.transcripts, &mut fields, &mut forms);
     problems.extend(fields.list);
     let value = VariantHeader {
         label: Box::new(biodata::ClinvarVariationTitle { label: None }),
         requested: None,
         identity: Variant {
             ids: ids.into(),
-            representations: representations.into(),
+            representations: forms.checked.into(),
             genes: Box::default(),
+            unchecked_representations: forms.unchecked.into(),
         },
         source: Source::AlleleRegistry,
         record: SourceRecord::unstated(record, Some(url)),
@@ -70,27 +74,40 @@ fn rejection(raw: &RawAllele, error: &Text) -> Resolution {
     }
 }
 
-fn expression_problem(record: &Text, problems: &mut Vec<Problem>) {
-    let field = "representations.expression";
-    if !problems
-        .iter()
-        .any(|problem| problem.field.as_ref() == field)
-    {
-        problems.push(problem(Source::AlleleRegistry, Some(record.clone()), field));
+/// The registry's published forms: notations that pass the `Expression` check, and the rest
+/// kept as the registry wrote them.
+#[derive(Default)]
+pub(super) struct Forms {
+    pub(super) checked: Vec<Representation>,
+    pub(super) unchecked: Vec<UncheckedRepresentation>,
+}
+impl Forms {
+    /// Keep a notation that is not an `Expression` as the registry wrote it.
+    pub(super) fn unchecked(&mut self, notation: &Text, assembly: Option<ReferenceAssembly>) {
+        self.unchecked.push(UncheckedRepresentation {
+            source: Source::AlleleRegistry.text(),
+            notation: UncheckedNotation::from(notation.as_str()),
+            assembly,
+        });
     }
 }
 
-fn genomic(g: Genomic, record: &Text, out: &mut Vec<Representation>, problems: &mut Vec<Problem>) {
+/// The registry names each genomic form's assembly (`GRCh38`, `GRCh37`, `NCBI36`); the name is
+/// kept as written, and only a `Build` BioMCP maps chromosomes with fills `build`.
+fn genomic(g: Genomic, record: &Text, out: &mut Forms, problems: &mut Vec<Problem>) {
     let mut fields = crate::mapped::Problems {
         source: Source::AlleleRegistry,
         record: Some(record.clone()),
         list: Vec::new(),
     };
-    let assembly = fields.field("representations.build", g.assembly);
-    let build = fields.optional(
-        "representations.build",
-        assembly.map(|a| a.as_str().parse::<Build>()),
-    );
+    let stated = fields.field("representations.build", g.assembly);
+    let assembly = stated
+        .as_ref()
+        .map(|a| ReferenceAssembly::from(a.as_str().to_owned()));
+    let build = match stated.map(|a| a.as_str().parse::<Build>()) {
+        Some(Ok(build)) => Some(build),
+        _ => None,
+    };
     let chromosome = fields.field("representations.chromosome", g.chromosome);
     let notations = fields.fields("genomicAlleles.hgvs", g.hgvs);
     let coordinates = fields.field("genomicAlleles.coordinates", g.coordinates);
@@ -99,7 +116,7 @@ fn genomic(g: Genomic, record: &Text, out: &mut Vec<Representation>, problems: &
         let expression = match Expression::hgvs(notation.clone()) {
             Ok(value) => value,
             Err(_) => {
-                expression_problem(record, problems);
+                out.unchecked(&notation, assembly.clone());
                 continue;
             }
         };
@@ -147,10 +164,11 @@ fn genomic(g: Genomic, record: &Text, out: &mut Vec<Representation>, problems: &
                 "representations.allele",
             ));
         }
-        out.push(Representation {
+        out.checked.push(Representation {
             source: Source::AlleleRegistry.text(),
             expression,
             build,
+            assembly: assembly.clone(),
             allele: allele.filter(|_| agrees),
         });
     }

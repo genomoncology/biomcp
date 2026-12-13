@@ -159,6 +159,12 @@ fn section_context(env: &Environment) -> Result<(), String> {
             != Some(&json!("Isoform 2"))
         || all.pointer("/result/items/0/sections/isoforms/data/items/0/ids/0")
             != Some(&json!("Q8N726"))
+        // An isoform status outside UniProt's list is kept as written, never dropped.
+        || all.pointer("/result/items/0/sections/isoforms/data/items/0/unlisted_sequence_status")
+            != Some(&json!("Synthetic later status"))
+        || all
+            .pointer("/result/items/0/sections/isoforms/data/items/0/sequence_status")
+            .is_some()
         || all
             .pointer("/result/items/0/sections/structures/data/items/0/properties")
             .is_some()

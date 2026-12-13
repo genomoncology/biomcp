@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.trial-cards/15
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-13
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get trial`](/reference/commands/get-trial/) replies with `schema` set to `biomcp.trial-cards/15`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -204,6 +204,7 @@ A registry contact with its source role and original contact details.
 | `phone` | string or null | Source telephone number, without normalization. Optional. |
 | `phone_ext` | string or null | Source extension, kept separate from the number. Optional. |
 | `role` | [Reply_TrialContactRole](#reply_trialcontactrole) or null | Source contact role, absent if the registry omitted it. Optional. |
+| `unlisted_role` | string or null | Contact role outside the listed roles, kept as the registry wrote it while role stays<br />empty. Optional. |
 
 ### Reply_TrialContactRecord
 
@@ -404,6 +405,7 @@ One source site, kept whole during pagination.
 | `facility` | string or null | Source facility name, absent only when not supplied. Optional. |
 | `state` | string or null | Source state or region. Optional. |
 | `status` | [Reply_TrialSiteStatus](/reference/schemas/types/#reply_trialsitestatus) or null | Recruitment status reported for the individual site. Optional. |
+| `unlisted_status` | string or null | Site status outside the listed statuses, kept as the registry wrote it while status<br />stays empty. Optional. |
 | `zip` | string or null | Source postal code. Optional. |
 
 ### Reply_TrialOfficial
@@ -415,6 +417,7 @@ An overall official, distinct from a central or site contact.
 | `affiliation` | string or null | Source organization. Optional. |
 | `name` | string or null | Registered name. Optional. |
 | `role` | [Reply_TrialOfficialRole](#reply_trialofficialrole) or null | Source official role. Optional. |
+| `unlisted_role` | string or null | Official role outside the listed roles, kept as the registry wrote it while role stays<br />empty. Optional. |
 
 ### Reply_TrialOfficialRole
 
@@ -592,6 +595,7 @@ An unchanged registry reference in source order.
 | `citation` | string or null | Complete bibliographic citation as supplied by the registry. Optional. |
 | `kind` | [Reply_TrialReferenceKind](#reply_trialreferencekind) or null | Registry category for why the citation is attached to the study. Optional. |
 | `pmid` | [Reply_Pmid](/reference/schemas/types/#reply_pmid) or null | Registry-supplied PubMed identity, when present. Optional. |
+| `unlisted_kind` | string or null | Reference category outside the listed kinds, kept as the registry wrote it while kind<br />stays empty. Optional. |
 
 ### Reply_TrialReferenceKind
 

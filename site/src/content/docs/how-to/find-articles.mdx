@@ -52,7 +52,7 @@ A filter a source cannot apply is refused with `usage.unsupported_filter`, not i
 
 <Example id="lit-get" />
 
-The card holds the title, authors, journal, dates, abstract and publication types. Sections add more: `fulltext`, `supplements`, `annotations` (PubTator3 gene, disease, chemical and variant mentions), `citations` (iCite counts), `tldr` (a Semantic Scholar summary), `indexing` (MeSH terms) and `pdf` (the publisher PDF link).
+The card holds the title, authors, journal, dates, abstract and publication types. Its publication types are the 23 clinically useful ones BioMCP lists, such as reviews, trials and case reports; PubMed's other types, such as Journal Article, are left out by design. Sections add more: `fulltext`, `supplements`, `annotations` (PubTator3 gene, disease, chemical and variant mentions), `citations` (iCite counts), `tldr` (a Semantic Scholar summary), `indexing` (MeSH terms) and `pdf` (the publisher PDF link).
 
 Name several sections in one call. The card stays even when one section's source fails:
 

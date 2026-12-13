@@ -176,7 +176,7 @@
                 {
                   "name": "MD",
                   "affiliation": "Amgen",
-                  "role": "STUDY_DIRECTOR"
+                  "role": "SYNTHETIC_OFFICIAL_ROLE"
                 }
               ],
               "locations": [
@@ -186,6 +186,13 @@
                   "state": "California",
                   "zip": "92801",
                   "country": "United States",
+                  "status": "SYNTHETIC_SITE_STATUS",
+                  "contacts": [
+                    {
+                      "name": "Synthetic Site Contact",
+                      "role": "SYNTHETIC_CONTACT_ROLE"
+                    }
+                  ],
                   "geoPoint": {
                     "lat": 33.83529,
                     "lon": -117.9145
@@ -2959,7 +2966,7 @@
                 },
                 {
                   "pmid": "36764316",
-                  "type": "DERIVED",
+                  "type": "SYNTHETIC_REFERENCE_KIND",
                   "citation": "de Langen AJ, Johnson ML, Mazieres J, Dingemans AC, Mountzios G, Pless M, Wolf J, Schuler M, Lena H, Skoulidis F, Yoneshima Y, Kim SW, Linardou H, Novello S, van der Wekken AJ, Chen Y, Peters S, Felip E, Solomon BJ, Ramalingam SS, Dooms C, Lindsay CR, Ferreira CG, Blais N, Obiozor CC, Wang Y, Mehta B, Varrieur T, Ngarmchamnanrith G, Stollenwerk B, Waterhouse D, Paz-Ares L; CodeBreaK 200 Investigators. Sotorasib versus docetaxel for previously treated non-small-cell lung cancer with KRASG12C mutation: a randomised, open-label, phase 3 trial. Lancet. 2023 Mar 4;401(10378):733-746. doi: 10.1016/S0140-6736(23)00221-0. Epub 2023 Feb 7."
                 }
               ],

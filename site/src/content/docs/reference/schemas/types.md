@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: Shared types
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-13
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. Every reply has the same outer fields, the **[envelope](/reference/schemas/types/)**: `schema`, `status`, `query`, `result`, `sources` and `next`. This page defines those fields and every type that more than one reply uses. Each [reply schema](/reference/schemas/) page shows a real reply and the types only that reply has.
@@ -376,6 +376,7 @@ Bibliographic metadata for a publication.
 | `title` | [Reply_Text](#reply_text) | Whole source title. Optional. |
 | `types` | list of [Reply_PublicationType](#reply_publicationtype) | Clinical publication types. Optional. |
 | `types_unknown` | boolean | The provider does not supply checked publication types. Optional. |
+| `unlisted_types` | list of [Reply_Text](#reply_text) | Publication categories outside the listed types, kept as the source wrote them. Optional. |
 
 ### Reply_ArticleCitationCounts
 
@@ -2559,6 +2560,8 @@ Human gene identity and whole source annotations, independent of response cards.
 | `summary` | [Reply_Summary](#reply_summary) or null | Whole attributed summary, if stated. Optional. |
 | `symbol` | [Reply_GeneSymbol](#reply_genesymbol) | Source-preserved symbol. |
 | `uniprot` | list of [Reply_UniProtAcc](#reply_uniprotacc) | All stated UniProt base accessions. Optional. |
+| `unlisted_locus_group` | [Reply_Text](#reply_text) or null | HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group<br />stays empty. Optional. |
+| `unlisted_locus_type` | [Reply_Text](#reply_text) or null | HGNC locus type outside the listed types, kept as HGNC spells it while locus_type<br />stays empty. Optional. |
 | `unlisted_status` | [Reply_Text](#reply_text) or null | HGNC record status outside the listed statuses, kept as HGNC spells it while status<br />stays empty. Optional. |
 
 ### Reply_GeneHeader
@@ -2574,6 +2577,7 @@ Enough gene identity to choose a search result.
 | `name` | [Reply_Text](#reply_text) or null | Gene name. Optional. |
 | `status` | [Reply_GeneStatus](#reply_genestatus) or null | HGNC record status, absent if HGNC gave one outside the listed statuses. Optional. |
 | `symbol` | [Reply_GeneSymbol](#reply_genesymbol) | Source-preserved symbol. |
+| `unlisted_locus_group` | [Reply_Text](#reply_text) or null | HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group<br />stays empty. Optional. |
 | `unlisted_status` | [Reply_Text](#reply_text) or null | HGNC record status outside the listed statuses, kept as HGNC spells it while status<br />stays empty. Optional. |
 
 ### Reply_GeneIdentity
@@ -4020,6 +4024,7 @@ One source alternative-product row; all stated identifiers stay together.
 | `sequence_ids` | list of [Reply_Text](#reply_text) | Source VSP sequence identifiers. Optional. |
 | `sequence_status` | [Reply_ProteinIsoformStatus](#reply_proteinisoformstatus) or null | How UniProt identifies the isoform's sequence, such as the displayed sequence or an external sequence. Optional. |
 | `synonyms` | list of [Reply_Text](#reply_text) | Every source synonym. Optional. |
+| `unlisted_sequence_status` | string or null | Sequence status outside the listed statuses, kept as the source wrote it while<br />sequence_status stays empty. Optional. |
 
 ### Reply_ProteinIsoformStatus
 
@@ -4174,6 +4179,12 @@ Why a source could not supply data.
 
 Type: string.
 
+### Reply_ReferenceAssembly
+
+Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36;
+
+Type: string.
+
 ### Reply_Region
 
 A numbered exon or intron with its stated total.
@@ -4215,6 +4226,7 @@ One source's own expression, assembly and optional source-stated interbase allel
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `allele` | [Reply_Allele](#reply_allele) or null | Source-supplied allele, without local normalization or equivalence inference. Optional. |
+| `assembly` | [Reply_ReferenceAssembly](#reply_referenceassembly) or null | Assembly as the source names it, kept even when it is not a Build. Optional. |
 | `build` | [Reply_Build](#reply_build) or null | Assembly stated by the source, omitted when absent. Optional. |
 | `expression` | [Reply_Expression](#reply_expression) | Published notation kept unchanged. |
 | `source` | [Reply_Text](#reply_text) | Source asserting this form. |
@@ -5374,6 +5386,22 @@ Zero-based interbase span retaining uncertain boundary ranges.
 | `end` | [Reply_Bound](#reply_bound) | Range for the excluded end boundary in zero-based interbase coordinates. |
 | `start` | [Reply_Bound](#reply_bound) | Range for the included start boundary in zero-based interbase coordinates. |
 
+### Reply_UncheckedNotation
+
+A published sequence notation kept exactly as the source wrote it; it was not checked and is not an Expression.
+
+Type: string.
+
+### Reply_UncheckedRepresentation
+
+One source's published notation that did not pass the `Expression` check.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `assembly` | [Reply_ReferenceAssembly](#reply_referenceassembly) or null | Assembly as the source names it. Optional. |
+| `notation` | [Reply_UncheckedNotation](#reply_uncheckednotation) | Published notation kept as written and never checked. |
+| `source` | [Reply_Text](#reply_text) | Source asserting this form. |
+
 ### Reply_UniProtAcc
 
 A whole UniProt base accession, without an isoform suffix.
@@ -5445,6 +5473,7 @@ Variant entity with source-stated identities, forms and genes; no disclosure pol
 | `genes` | list of [Reply_GeneRef](#reply_generef) | Genes stated by the sources. Optional. |
 | `ids` | list of [Reply_VariantId](#reply_variantid) | All source identifiers, without inferred aliases. Optional. |
 | `representations` | list of [Reply_Representation](#reply_representation) | Every source-qualified representation. Optional. |
+| `unchecked_representations` | list of [Reply_UncheckedRepresentation](#reply_uncheckedrepresentation) | Published notations that are not a checked Expression, kept as the sources wrote them. Optional. |
 
 ### Reply_VariantAlphaGenome
 

@@ -112,10 +112,12 @@ fn candidate(
                 source: Source::MyVariant.text(),
                 expression,
                 build,
+                assembly: None,
                 allele: None,
             }]
             .into(),
             genes: genes.into(),
+            unchecked_representations: Box::default(),
         },
         source: Source::MyVariant,
         record: SourceRecord::unstated(hit.id, None),

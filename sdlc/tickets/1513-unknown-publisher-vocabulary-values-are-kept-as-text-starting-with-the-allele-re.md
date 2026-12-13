@@ -1,6 +1,7 @@
 # 1513 — Unknown publisher vocabulary values are kept as text, starting with the Allele Registry's NCBI36 forms
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 63650af1d4b7a0fcadd825ec6413ee66c52cc05f
 
 ## Outcome
 

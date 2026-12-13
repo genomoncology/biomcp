@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.diagnostic-page/7
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-13
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp search diagnostic`](/reference/commands/search-diagnostic/) replies with `schema` set to `biomcp.diagnostic-page/7`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -94,6 +94,7 @@ One GTR condition row for a test version, with the condition's identifier and la
 | `snomed_ct_id` | string | SNOMED CT identifier for the condition, including a blank cell. |
 | `test_id` | [Reply_GtrTestId](/reference/schemas/types/#reply_gtrtestid) | Complete owning test accession/version. |
 | `test_type` | [Reply_GtrTestType](/reference/schemas/types/#reply_gtrtesttype) or null | Test category reported on the condition relation row. Optional. |
+| `unlisted_test_type` | string or null | Test category outside the listed types, kept as GTR wrote it while test_type stays<br />empty. Optional. |
 
 ### Reply_GtrGeneRelation
 
@@ -108,6 +109,7 @@ One GTR gene row for a test version. Its numeric gene identifier comes from that
 | `object_name` | string | Complete object name as text. |
 | `test_id` | [Reply_GtrTestId](/reference/schemas/types/#reply_gtrtestid) | Complete owning test accession/version. |
 | `test_type` | [Reply_GtrTestType](/reference/schemas/types/#reply_gtrtesttype) or null | Test category reported on the gene relation row. Optional. |
+| `unlisted_test_type` | string or null | Test category outside the listed types, kept as GTR wrote it while test_type stays<br />empty. Optional. |
 
 ### Reply_GtrNameMatch
 

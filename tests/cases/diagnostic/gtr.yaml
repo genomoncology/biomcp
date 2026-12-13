@@ -1,7 +1,7 @@
 {
   "live_check": "synthetic authored or response-edited replies; no live provider observation",
   "feature": "diagnostic-gtr",
-  "story": "A complete synthetic GTR pair preserves exact selectors, quoted cells, native relations, conflicts, orphan rows and independent method lists; the card skips a mailing address marked Public=\"0\" and a certification without a name, and reads XSD booleans written as 1 or 0.",
+  "story": "A complete synthetic GTR pair preserves exact selectors, quoted cells, native relations, conflicts, orphan rows and independent method lists; the card skips a mailing address marked Public=\"0\" and a certification without a name, reads XSD booleans written as 1 or 0, and keeps a test type GTR adds later as written.",
   "replay": "diagnostic/gtr-synthetic",
   "steps": [
     {
@@ -69,6 +69,23 @@
       "expect": {
         "/page/total": 1,
         "/result/items/0/header/id": "GTR000000005.1"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "BRCA1"
+      ],
+      "expect": {
+        "/page/total": 8,
+        "/result/items/3/header/id": "GTR000000004.1",
+        "/result/items/3/matched/relation/unlisted_test_type": "Synthetic Later Type",
+        "/result/items/3/matched/relation": {"omits": ["test_type"]},
+        "": {"omits": ["problems"]}
       }
     },
     {

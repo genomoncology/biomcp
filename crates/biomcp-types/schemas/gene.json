@@ -453,6 +453,28 @@
       },
       "type": "array"
     },
+    "unlisted_locus_group": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group\nstays empty."
+    },
+    "unlisted_locus_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "HGNC locus type outside the listed types, kept as HGNC spells it while locus_type\nstays empty."
+    },
     "unlisted_status": {
       "anyOf": [
         {

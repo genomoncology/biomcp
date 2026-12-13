@@ -531,6 +531,10 @@
       ],
       "type": "object"
     },
+    "Reply_ReferenceAssembly": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36; ",
+      "type": "string"
+    },
     "Reply_Representation": {
       "description": "One source's own expression, assembly and optional source-stated interbase allele.",
       "properties": {
@@ -544,6 +548,17 @@
             }
           ],
           "description": "Source-supplied allele, without local normalization or equivalence inference."
+        },
+        "assembly": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ReferenceAssembly"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Assembly as the source names it, kept even when it is not a Build."
         },
         "build": {
           "anyOf": [
@@ -1480,6 +1495,39 @@
       "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
     },
+    "Reply_UncheckedNotation": {
+      "description": "A published sequence notation kept exactly as the source wrote it; it was not checked and is not an Expression.",
+      "type": "string"
+    },
+    "Reply_UncheckedRepresentation": {
+      "description": "One source's published notation that did not pass the `Expression` check.",
+      "properties": {
+        "assembly": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ReferenceAssembly"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Assembly as the source names it."
+        },
+        "notation": {
+          "$ref": "#/$defs/Reply_UncheckedNotation",
+          "description": "Published notation kept as written and never checked."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Source asserting this form."
+        }
+      },
+      "required": [
+        "source",
+        "notation"
+      ],
+      "type": "object"
+    },
     "Reply_Use": {
       "description": "Reviewed source-use category, without inferring rights in individual records.",
       "enum": [
@@ -1512,6 +1560,13 @@
           "description": "Every source-qualified representation.",
           "items": {
             "$ref": "#/$defs/Reply_Representation"
+          },
+          "type": "array"
+        },
+        "unchecked_representations": {
+          "description": "Published notations that are not a checked Expression, kept as the sources wrote them.",
+          "items": {
+            "$ref": "#/$defs/Reply_UncheckedRepresentation"
           },
           "type": "array"
         }

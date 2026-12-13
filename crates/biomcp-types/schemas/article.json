@@ -385,6 +385,13 @@
         "$ref": "#/$defs/Reply_PublicationType"
       },
       "type": "array"
+    },
+    "unlisted_types": {
+      "description": "Publication categories outside the listed types, kept as the source wrote them.",
+      "items": {
+        "$ref": "#/$defs/Reply_Text"
+      },
+      "type": "array"
     }
   },
   "required": [

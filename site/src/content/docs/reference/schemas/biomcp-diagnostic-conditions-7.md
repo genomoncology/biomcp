@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.diagnostic-conditions/7
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-13
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get diagnostic`](/reference/commands/get-diagnostic/) replies with `schema` set to `biomcp.diagnostic-conditions/7`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -57,6 +57,7 @@ One condition listed for a GTR test version, without the version's identifier. A
 | `mim_number` | string | Mendelian Inheritance in Man identifier cell, which can be blank. |
 | `snomed_ct_id` | string | SNOMED CT identifier for the condition, including a blank cell. |
 | `test_type` | [Reply_GtrTestType](/reference/schemas/types/#reply_gtrtesttype) or null | Test category reported on the condition row. Optional. |
+| `unlisted_test_type` | string or null | Test category outside the listed types, kept as GTR wrote it while test_type stays<br />empty. Optional. |
 
 </details>
 

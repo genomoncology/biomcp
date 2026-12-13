@@ -175,6 +175,7 @@
           "facility",
           "state",
           "status",
+          "unlisted_status",
           "zip"
         ],
         "/next/0/args/0": "--fields=city,zip",

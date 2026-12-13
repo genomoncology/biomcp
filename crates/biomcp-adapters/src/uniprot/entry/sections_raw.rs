@@ -1,5 +1,5 @@
 use crate::{native_text::NativeText, raw::Field};
-use biodata::{AminoAcids, ProteinIsoformStatus, ProteinStructureProperty, Text, UniProtIsoform};
+use biodata::{AminoAcids, ProteinStructureProperty, Text, UniProtIsoform};
 use serde::Deserialize;
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -65,7 +65,7 @@ pub(in crate::uniprot) struct Isoform {
     pub synonyms: Option<Field<Vec<Field<super::raw::Value>>>>,
     pub isoform_ids: Option<Field<Vec<Field<UniProtIsoform>>>>,
     pub sequence_ids: Option<Field<Vec<Field<NativeText>>>>,
-    pub isoform_sequence_status: Option<Field<ProteinIsoformStatus>>,
+    pub isoform_sequence_status: Option<Field<Box<str>>>,
 }
 #[derive(Debug, Deserialize)]
 pub(in crate::uniprot) struct CrossReference {

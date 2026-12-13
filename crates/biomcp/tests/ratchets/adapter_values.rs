@@ -81,7 +81,7 @@ pub(crate) fn validate(text: &str) -> Result<Audit, Box<dyn std::error::Error>> 
         if !seen.insert((&entry.path, &entry.site))
             || entry.maximum == 0
             || entry.owner != adapter
-            || entry.reason.is_empty()
+            || !RULES.iter().any(|rule| entry.reason.starts_with(rule))
             || !matches!(
                 entry.class.as_str(),
                 "migrated" | "identity_refusal" | "legitimate_absence"
@@ -97,6 +97,14 @@ pub(crate) fn validate(text: &str) -> Result<Audit, Box<dyn std::error::Error>> 
     }
     Ok(audit)
 }
+// Each reason opens with the vocabulary rule its site follows
+// (decision 2026-12-13-unknown-publisher-vocabulary-values-are-kept-as-text).
+const RULES: &[&str] = &[
+    "Rule 1, vocabulary: ",
+    "Rule 2, calculated: ",
+    "Rule 2, identity: ",
+    "Neither rule, not a publisher value: ",
+];
 // These reviewed absences are not additions to the frozen migration debt. Each one's
 // audit entry states why the dropped error cannot make a partial answer read as complete.
 fn reviewed_absence(entry: &Site) -> bool {

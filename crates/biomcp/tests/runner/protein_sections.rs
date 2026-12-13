@@ -35,7 +35,7 @@ fn entry() -> Value {
         "modifier":"EXACT"}}}],"comments":[{"commentType":"FUNCTION","texts":[{"value":"Whole synthetic paragraph."}]},
         {"commentType":"FUNCTION","molecule":"Isoform 2","texts":[{"value":"Separate qualified paragraph."}]},
         {"commentType":"ALTERNATIVE PRODUCTS","isoforms":[{"name":{"value":"External"},"isoformIds":["Q8N726"],
-        "isoformSequenceStatus":"External"}]}],"uniProtKBCrossReferences":[{"database":"PDB","id":"1ABC"}]}
+        "isoformSequenceStatus":"Synthetic later status"}]}],"uniProtKBCrossReferences":[{"database":"PDB","id":"1ABC"}]}
     )
 }
 fn call(

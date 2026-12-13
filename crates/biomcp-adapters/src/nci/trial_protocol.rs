@@ -8,7 +8,7 @@ use biodata::{
     Identifier, Markdown, PartialDate, TrialDate, TrialIdentifier, TrialProtocol,
     TrialProtocolSummary,
 };
-use biomcp_types::{NciArmRecord, Problem, ProblemCode, Source};
+use biomcp_types::{NciArmRecord, Source};
 
 pub(super) fn protocol(
     row: &mut super::trial_raw::Trial,
@@ -64,19 +64,9 @@ pub(super) fn protocol(
 /// The row values NCI states. Its trial record names no sponsor (its lead organization is a
 /// different role), no primary completion date and no last-update date, so those stay empty.
 fn summary(row: &mut super::trial_raw::Trial, problems: &mut Problems) -> TrialProtocolSummary {
+    // A phase outside NCI's published list is kept as sent, with no problem: it is NCI's own
+    // vocabulary, not a value BioMCP calculates with.
     let phase = problems.field("phase", row.phase.take());
-    // A phase outside NCI's published list is kept as sent and named as unknown.
-    if phase
-        .as_ref()
-        .is_some_and(|phase| phase.as_str().parse::<biodata::NciTrialPhase>().is_err())
-    {
-        problems.list.push(Problem {
-            source: Source::Nci,
-            record: Some(row.nci_id.clone()),
-            field: "phase".into(),
-            code: ProblemCode::ValueUnknown,
-        });
-    }
     TrialProtocolSummary {
         title: problems
             .source_field("brief_title", row.brief_title.take())

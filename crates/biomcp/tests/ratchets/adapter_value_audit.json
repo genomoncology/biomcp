@@ -6,7 +6,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
-      "reason": "The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
+      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
     },
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
@@ -14,7 +14,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
-      "reason": "The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
+      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
     },
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
@@ -22,7 +22,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
-      "reason": "The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
+      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
     },
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
@@ -30,7 +30,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
-      "reason": "A failed accession parse cannot establish chromosome agreement; canonical allele construction subsequently names representations.allele and omits that projection"
+      "reason": "Rule 2, calculated: A failed accession parse cannot establish chromosome agreement; canonical allele construction subsequently names representations.allele and omits that projection"
     },
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
@@ -38,7 +38,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
-      "reason": "The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
+      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
     },
     {
       "path": "crates/biomcp-adapters/src/allele_registry/map.rs",
@@ -46,7 +46,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "allele_registry",
-      "reason": "The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
+      "reason": "Rule 2, calculated: The canonical allele projection is omitted with representations.allele when its checked sequence, span, reference or alternate identity cannot be constructed; the independent HGVS expression remains available"
     },
     {
       "path": "crates/biomcp-adapters/src/cbioportal/studies/mod.rs",
@@ -54,7 +54,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cbioportal",
-      "reason": "Bundle acquisition is internal transport provenance; nonnegative conversion cannot hide a provider field. Catalog metadata now maps through field problems."
+      "reason": "Neither rule, not a publisher value: Bundle acquisition is internal transport provenance; nonnegative conversion cannot hide a provider field. Catalog metadata now maps through field problems."
     },
     {
       "path": "crates/biomcp-adapters/src/fda_cdx/date.rs",
@@ -62,7 +62,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "fda_cdx",
-      "reason": "A device-cell date that is not a real calendar day leaves the row undated; the original cell is kept and the row is named in problems with field date, so nothing reads as dated."
+      "reason": "Rule 1, vocabulary: A device-cell date that is not a real calendar day leaves the row undated; the original cell is kept and the row is named in problems with field date, so nothing reads as dated. The row date orders rows, so rule 3 applies: the cell text stays and only the calculated date is empty."
     },
     {
       "path": "crates/biomcp-adapters/src/cellosaurus/map.rs",
@@ -70,7 +70,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cellosaurus",
-      "reason": "Absent optional native collections produce empty projections after present fields and members have been admitted with problems."
+      "reason": "Neither rule, not a publisher value: Absent optional native collections produce empty projections after present fields and members have been admitted with problems."
     },
     {
       "path": "crates/biomcp-adapters/src/cellosaurus/map.rs",
@@ -78,7 +78,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cellosaurus",
-      "reason": "Absent optional native collections produce empty projections after present fields and members have been admitted with problems."
+      "reason": "Neither rule, not a publisher value: Absent optional native collections produce empty projections after present fields and members have been admitted with problems."
     },
     {
       "path": "crates/biomcp-adapters/src/cellosaurus/map.rs",
@@ -86,7 +86,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cellosaurus",
-      "reason": "Absent optional native collections produce empty projections after present fields and members have been admitted with problems."
+      "reason": "Neither rule, not a publisher value: Absent optional native collections produce empty projections after present fields and members have been admitted with problems."
     },
     {
       "path": "crates/biomcp-adapters/src/cellosaurus/mod.rs",
@@ -94,7 +94,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "cellosaurus",
-      "reason": "Parsing the caller query only chooses an exact-accession selector versus literal-name search; malformed source row identities are isolated with problems."
+      "reason": "Neither rule, not a publisher value: Parsing the caller query only chooses an exact-accession selector versus literal-name search; malformed source row identities are isolated with problems."
     },
     {
       "path": "crates/biomcp-adapters/src/complex_portal/map.rs",
@@ -102,7 +102,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "complex_portal",
-      "reason": "Protein projection and cross-reference parsing feed Problems::required with their participant field; invalid values are omitted with a problem"
+      "reason": "Rule 2, identity: Protein projection and cross-reference parsing feed Problems::required with their participant field; invalid values are omitted with a problem"
     },
     {
       "path": "crates/biomcp-adapters/src/ctgov/detail.rs",
@@ -110,7 +110,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "ctgov",
-      "reason": "Detail is BioMCP's own trial snapshot, written to and read back from its cache, never a registry reply; a stored snapshot with a field this shape does not know is refused rather than read as complete"
+      "reason": "Neither rule, not a publisher value: Detail is BioMCP's own trial snapshot, written to and read back from its cache, never a registry reply; a stored snapshot with a field this shape does not know is refused rather than read as complete"
     },
     {
       "path": "crates/biomcp-adapters/src/ctgov/raw.rs",
@@ -118,7 +118,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "ctgov",
-      "reason": "The registry omits studies only for a successful zero count; the same check refuses an absent array unless totalCount is explicitly 0, so the empty default never reads as a complete page"
+      "reason": "Neither rule, not a publisher value: The registry omits studies only for a successful zero count; the same check refuses an absent array unless totalCount is explicitly 0, so the empty default never reads as a complete page"
     },
     {
       "path": "crates/biomcp-adapters/src/ddinter/bundle.rs",
@@ -126,7 +126,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "ddinter",
-      "reason": "The optional revision comes from internal bundle provenance; it is not an upstream row field."
+      "reason": "Neither rule, not a publisher value: The optional revision comes from internal bundle provenance; it is not an upstream row field."
     },
     {
       "path": "crates/biomcp-adapters/src/ddinter/bundle.rs",
@@ -134,7 +134,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "ddinter",
-      "reason": "The optional revision comes from internal bundle provenance; it is not an upstream row field."
+      "reason": "Neither rule, not a publisher value: The optional revision comes from internal bundle provenance; it is not an upstream row field."
     },
     {
       "path": "crates/biomcp-adapters/src/ema/mod.rs",
@@ -142,7 +142,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "ema",
-      "reason": "EMA metadata, date roles and release timestamps preserve the medicine and disclose one source-field problem; generated record identifiers are checked drug identities."
+      "reason": "Neither rule, not a publisher value: EMA metadata, date roles and release timestamps preserve the medicine and disclose one source-field problem; generated record identifiers are checked drug identities."
     },
     {
       "path": "crates/biomcp-adapters/src/fda_cdx/identity.rs",
@@ -150,7 +150,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "fda_cdx",
-      "reason": "Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
+      "reason": "Rule 2, identity: Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
     },
     {
       "path": "crates/biomcp-adapters/src/fda_cdx/identity.rs",
@@ -158,7 +158,7 @@
       "maximum": 2,
       "class": "legitimate_absence",
       "owner": "fda_cdx",
-      "reason": "Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
+      "reason": "Rule 2, identity: Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
     },
     {
       "path": "crates/biomcp-adapters/src/fda_cdx/identity.rs",
@@ -166,7 +166,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "fda_cdx",
-      "reason": "Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
+      "reason": "Rule 2, identity: Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
     },
     {
       "path": "crates/biomcp-adapters/src/fda_cdx/identity.rs",
@@ -174,7 +174,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "fda_cdx",
-      "reason": "Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
+      "reason": "Rule 2, identity: Native cell wording is retained intact; scanning ordinary words for optional derived source identifiers admits only matching native authority spellings and does not drop any physical cell value"
     },
     {
       "path": "crates/biomcp-adapters/src/fda_cdx/raw.rs",
@@ -182,7 +182,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "fda_cdx",
-      "reason": "The stored physical row has a fixed internal shape"
+      "reason": "Neither rule, not a publisher value: The stored physical row has a fixed internal shape"
     },
     {
       "path": "crates/biomcp-adapters/src/fda_cdx/search.rs",
@@ -190,7 +190,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "fda_cdx",
-      "reason": "Problem provenance is formed locally from the checked snapshot and physical table row position; this conversion never admits or drops a source cell value"
+      "reason": "Neither rule, not a publisher value: Problem provenance is formed locally from the checked snapshot and physical table row position; this conversion never admits or drops a source cell value"
     },
     {
       "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
@@ -198,7 +198,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "fda_drug_recall",
-      "reason": "Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting"
+      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
     },
     {
       "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
@@ -206,7 +206,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "fda_drug_recall",
-      "reason": "Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting"
+      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
     },
     {
       "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
@@ -214,7 +214,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "fda_drug_recall",
-      "reason": "Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting"
+      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
     },
     {
       "path": "crates/biomcp-adapters/src/fda_drug_recall/map.rs",
@@ -222,7 +222,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "fda_drug_recall",
-      "reason": "Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting"
+      "reason": "Rule 1, vocabulary: Malformed optional recall date values emit a source problem for the exact recall and date field; the native-card-and-problem case checks omission and reporting. The date text is dropped today; under rule 1 it is kept (1514)."
     },
     {
       "path": "crates/biomcp-adapters/src/gnomad/raw.rs",
@@ -230,7 +230,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gnomad",
-      "reason": "GraphQL successful responses may omit errors (https://spec.graphql.org/October2021/#sec-Errors); absent errors is empty only after alias count and exact missing-gene/error agreement checks"
+      "reason": "Neither rule, not a publisher value: GraphQL successful responses may omit errors (https://spec.graphql.org/October2021/#sec-Errors); absent errors is empty only after alias count and exact missing-gene/error agreement checks"
     },
     {
       "path": "crates/biomcp-adapters/src/gtr/map.rs",
@@ -238,7 +238,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gtr",
-      "reason": "The native gene-or-SNOMED cell is retained as native_gene_or_snomed_ct_id when it is not a GeneID; the independent checked gene label remains, and a row without either gene identity is refused with gene_symbol."
+      "reason": "Rule 2, identity: The native gene-or-SNOMED cell is retained as native_gene_or_snomed_ct_id when it is not a GeneID; the independent checked gene label remains, and a row without either gene identity is refused with gene_symbol."
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/map.rs",
@@ -246,7 +246,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/map.rs",
@@ -254,7 +254,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/map.rs",
@@ -262,7 +262,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/raw.rs",
@@ -270,7 +270,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
-      "reason": "An absent embedded association collection means an empty protocol page; strict counts, page number, size and self-link checks still validate that absence."
+      "reason": "Neither rule, not a publisher value: An absent embedded association collection means an empty protocol page; strict counts, page number, size and self-link checks still validate that absence."
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/raw.rs",
@@ -278,7 +278,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "gwas",
-      "reason": "Bad present association/study/context metadata is omitted with source-record field problems. Exact p-value admission excludes only unprovable threshold candidates and retains native received offsets."
+      "reason": "Rule 2, calculated: Bad present association/study/context metadata is omitted with source-record field problems. Exact p-value admission excludes only unprovable threshold candidates and retains native received offsets."
     },
     {
       "path": "crates/biomcp-adapters/src/gwas/search/identity.rs",
@@ -286,7 +286,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "gwas",
-      "reason": "UTF-8 decoding belongs to native request self-link identity; a malformed value fails cache admission rather than silently removing metadata."
+      "reason": "Neither rule, not a publisher value: UTF-8 decoding belongs to native request self-link identity; a malformed value fails cache admission rather than silently removing metadata."
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/fields.rs",
@@ -294,7 +294,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "hgnc",
-      "reason": "The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
+      "reason": "Rule 2, identity: The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/fields.rs",
@@ -302,7 +302,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "hgnc",
-      "reason": "The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
+      "reason": "Rule 2, identity: The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/fields.rs",
@@ -310,7 +310,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "hgnc",
-      "reason": "The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
+      "reason": "Rule 2, identity: The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/fields.rs",
@@ -318,7 +318,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "hgnc",
-      "reason": "The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
+      "reason": "Rule 2, identity: The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/map.rs",
@@ -326,7 +326,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "hgnc",
-      "reason": "The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
+      "reason": "Rule 1, vocabulary: The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/map.rs",
@@ -334,7 +334,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/map.rs",
@@ -342,7 +342,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/mod.rs",
@@ -350,7 +350,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "hgnc",
-      "reason": "The band match text derives from a location already admitted to the band index as a checked cytoband"
+      "reason": "Neither rule, not a publisher value: The band match text derives from a location already admitted to the band index as a checked cytoband"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/raw.rs",
@@ -358,7 +358,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/raw.rs",
@@ -366,7 +366,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/raw.rs",
@@ -374,7 +374,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/raw.rs",
@@ -382,7 +382,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/icite/mod.rs",
@@ -390,7 +390,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "icite",
-      "reason": "The problem record is derived from an already checked nonzero PMID; converting its canonical spelling cannot reject provider metadata"
+      "reason": "Neither rule, not a publisher value: The problem record is derived from an already checked nonzero PMID; converting its canonical spelling cannot reject provider metadata"
     },
     {
       "path": "crates/biomcp-adapters/src/interpro/map.rs",
@@ -398,7 +398,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "interpro",
-      "reason": "A malformed present fragment collection reaches Problems::required; an absent collection becomes empty while valid location identities remain"
+      "reason": "Rule 2, calculated: A malformed present fragment collection reaches Problems::required; an absent collection becomes empty while valid location identities remain"
     },
     {
       "path": "crates/biomcp-adapters/src/mapped.rs",
@@ -406,7 +406,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "mapped.rs",
-      "reason": "Shared policy owner records rejected optional values; missing problem provenance stays absent"
+      "reason": "Rule 2, calculated: The shared helper refuses a field its caller could not parse and records the problem. Vocabulary fields that reach it today (1513's list) move to native vocabulary types, so only calculated values and identities are refused here."
     },
     {
       "path": "crates/biomcp-adapters/src/mapped.rs",
@@ -414,7 +414,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "mapped.rs",
-      "reason": "Shared policy owner records rejected optional values; missing problem provenance stays absent"
+      "reason": "Neither rule, not a publisher value: Shared policy owner records rejected optional values; missing problem provenance stays absent"
     },
     {
       "path": "crates/biomcp-adapters/src/monarch/map.rs",
@@ -422,7 +422,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "monarch",
-      "reason": "Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
+      "reason": "Neither rule, not a publisher value: Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
     },
     {
       "path": "crates/biomcp-adapters/src/monarch/map.rs",
@@ -430,7 +430,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "monarch",
-      "reason": "Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
+      "reason": "Neither rule, not a publisher value: Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
     },
     {
       "path": "crates/biomcp-adapters/src/monarch/map.rs",
@@ -438,7 +438,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "monarch",
-      "reason": "Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
+      "reason": "Neither rule, not a publisher value: Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
     },
     {
       "path": "crates/biomcp-adapters/src/monarch/map.rs",
@@ -446,7 +446,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "monarch",
-      "reason": "Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
+      "reason": "Neither rule, not a publisher value: Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
     },
     {
       "path": "crates/biomcp-adapters/src/monarch/map.rs",
@@ -454,7 +454,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "monarch",
-      "reason": "Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
+      "reason": "Neither rule, not a publisher value: Collection defaults represent absent optional metadata after wrapped fields and members have been mapped with precise problems; requested endpoint closure checks stay strict."
     },
     {
       "path": "crates/biomcp-adapters/src/mychem/map.rs",
@@ -462,7 +462,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "mychem",
-      "reason": "Optional alias and reference collections are absent only after component fields and members have been normalized with source-record problems."
+      "reason": "Neither rule, not a publisher value: Optional alias and reference collections are absent only after component fields and members have been normalized with source-record problems."
     },
     {
       "path": "crates/biomcp-adapters/src/mychem/map.rs",
@@ -470,7 +470,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "mychem",
-      "reason": "Optional alias and reference collections are absent only after component fields and members have been normalized with source-record problems."
+      "reason": "Neither rule, not a publisher value: Optional alias and reference collections are absent only after component fields and members have been normalized with source-record problems."
     },
     {
       "path": "crates/biomcp-adapters/src/mydisease/map.rs",
@@ -478,7 +478,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "mydisease",
-      "reason": "The xref_id caller reports each failed target parse with its component-qualified xref field before omitting that reference"
+      "reason": "Rule 2, identity: The xref_id caller reports each failed target parse with its component-qualified xref field before omitting that reference"
     },
     {
       "path": "crates/biomcp-adapters/src/mydisease/map.rs",
@@ -486,7 +486,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "mydisease",
-      "reason": "The xref_id caller reports each failed target parse with its component-qualified xref field before omitting that reference"
+      "reason": "Rule 2, identity: The xref_id caller reports each failed target parse with its component-qualified xref field before omitting that reference"
     },
     {
       "path": "crates/biomcp-adapters/src/mygene/map.rs",
@@ -494,7 +494,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "mygene",
-      "reason": "A rejected HGNC value or interval member reaches its owning field problem; invalid optional strand is omitted independently of the accepted interval"
+      "reason": "Rule 2, calculated: A rejected HGNC value or interval member reaches its owning field problem; invalid optional strand is omitted independently of the accepted interval"
     },
     {
       "path": "crates/biomcp-adapters/src/mygene/map.rs",
@@ -502,7 +502,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "mygene",
-      "reason": "A rejected HGNC value or interval member reaches its owning field problem; invalid optional strand is omitted independently of the accepted interval"
+      "reason": "Rule 2, identity: A rejected HGNC value or interval member reaches its owning field problem; invalid optional strand is omitted independently of the accepted interval"
     },
     {
       "path": "crates/biomcp-adapters/src/mygene/map.rs",
@@ -510,7 +510,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "mygene",
-      "reason": "The returned NCBI Gene identity must match the submitted join key; failure refuses that source record with entrez_id disclosure"
+      "reason": "Rule 2, identity: The returned NCBI Gene identity must match the submitted join key; failure refuses that source record with entrez_id disclosure"
     },
     {
       "path": "crates/biomcp-adapters/src/myvariant/map.rs",
@@ -518,7 +518,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "myvariant",
-      "reason": "This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
+      "reason": "Neither rule, not a publisher value: This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
     },
     {
       "path": "crates/biomcp-adapters/src/myvariant/map.rs",
@@ -526,7 +526,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "myvariant",
-      "reason": "This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
+      "reason": "Neither rule, not a publisher value: This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
     },
     {
       "path": "crates/biomcp-adapters/src/myvariant/measurements/map.rs",
@@ -534,7 +534,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "myvariant",
-      "reason": "A failed reference qualification refuses measurement rows and unqualified() emits subject_qualification; the source record is not represented with a guessed subject"
+      "reason": "Rule 2, calculated: A failed reference qualification refuses measurement rows and unqualified() emits subject_qualification; the source record is not represented with a guessed subject"
     },
     {
       "path": "crates/biomcp-adapters/src/myvariant/population.rs",
@@ -542,7 +542,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "myvariant",
-      "reason": "A malformed nested CA identity is omitted with the existing clingen.caid field problem; the checked MyVariant record and other identities remain available"
+      "reason": "Rule 2, identity: A malformed nested CA identity is omitted with the existing clingen.caid field problem; the checked MyVariant record and other identities remain available"
     },
     {
       "path": "crates/biomcp-adapters/src/myvariant/search_build.rs",
@@ -550,7 +550,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "myvariant",
-      "reason": "Only literal single-base substitutions qualify the source chromosome spelling under this repo rule; unsupported or overflowing positions retain unknown build and the caller emits representations.build"
+      "reason": "Rule 2, calculated: Only literal single-base substitutions qualify the source chromosome spelling under this repo rule; unsupported or overflowing positions retain unknown build and the caller emits representations.build"
     },
     {
       "path": "crates/biomcp-adapters/src/myvariant/transcripts.rs",
@@ -558,7 +558,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "myvariant",
-      "reason": "This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
+      "reason": "Neither rule, not a publisher value: This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
     },
     {
       "path": "crates/biomcp-adapters/src/myvariant/transcripts.rs",
@@ -566,7 +566,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "myvariant",
-      "reason": "This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
+      "reason": "Neither rule, not a publisher value: This conversion uses checked static component declarations and fixed literal labels only, never provider values; the optional component label is absent when no matching component identity is present"
     },
     {
       "path": "crates/biomcp-adapters/src/nci/mod.rs",
@@ -574,7 +574,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "nci",
-      "reason": "This value is a locally constructed request page size, not an upstream record field; the explicit default bounds native page admission"
+      "reason": "Neither rule, not a publisher value: This value is a locally constructed request page size, not an upstream record field; the explicit default bounds native page admission"
     },
     {
       "path": "crates/biomcp-adapters/src/pmc_oa/location.rs",
@@ -582,7 +582,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pmc_oa",
-      "reason": "Listing keys outside canonical positive processing-version metadata names are unselected objects; version selects the latest matching record"
+      "reason": "Rule 2, calculated: Listing keys outside canonical positive processing-version metadata names are unselected objects; version selects the latest matching record"
     },
     {
       "path": "crates/biomcp-adapters/src/pubmed/map.rs",
@@ -590,7 +590,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "pubmed",
-      "reason": "The shared problem context reports malformed collection shapes and members; month parsing returns a checked date error through that context"
+      "reason": "Neither rule, not a publisher value: The shared problem context reports malformed collection shapes and members; month parsing returns a checked date error through that context"
     },
     {
       "path": "crates/biomcp-adapters/src/pubmed/map.rs",
@@ -598,7 +598,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "pubmed",
-      "reason": "The shared problem context reports malformed collection shapes and members; month parsing returns a checked date error through that context"
+      "reason": "Neither rule, not a publisher value: The shared problem context reports malformed collection shapes and members; month parsing returns a checked date error through that context"
     },
     {
       "path": "crates/biomcp-adapters/src/pubmed/map.rs",
@@ -606,7 +606,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "pubmed",
-      "reason": "Required summary PMID and matching key refuse the item"
+      "reason": "Rule 2, identity: Required summary PMID and matching key refuse the item"
     },
     {
       "path": "crates/biomcp-adapters/src/pubmed/map.rs",
@@ -614,7 +614,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pubmed",
-      "reason": "Bounded collection length or month-table index conversion cannot reject optional provider text"
+      "reason": "Neither rule, not a publisher value: Bounded collection length or month-table index conversion cannot reject optional provider text"
     },
     {
       "path": "crates/biomcp-adapters/src/pubmed/map.rs",
@@ -622,7 +622,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "pubmed",
-      "reason": "The shared problem context reports malformed collection shapes and members; month parsing returns a checked date error through that context"
+      "reason": "Neither rule, not a publisher value: The shared problem context reports malformed collection shapes and members; month parsing returns a checked date error through that context"
     },
     {
       "path": "crates/biomcp-adapters/src/pubtator/map.rs",
@@ -630,7 +630,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "pubtator",
-      "reason": "The optional identifier conversion is followed by its explicit named problem when admission fails"
+      "reason": "Rule 2, identity: The optional identifier conversion is followed by its explicit named problem when admission fails"
     },
     {
       "path": "crates/biomcp-adapters/src/pubtator/map.rs",
@@ -638,7 +638,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "pubtator",
-      "reason": "The optional identifier conversion is followed by its explicit named problem when admission fails"
+      "reason": "Rule 2, identity: The optional identifier conversion is followed by its explicit named problem when admission fails"
     },
     {
       "path": "crates/biomcp-adapters/src/reactome/discovery.rs",
@@ -646,7 +646,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "reactome",
-      "reason": "Problem record text derives from an already validated ReactomeId; it does not discard received optional metadata"
+      "reason": "Neither rule, not a publisher value: Problem record text derives from an already validated ReactomeId; it does not discard received optional metadata"
     },
     {
       "path": "crates/biomcp-adapters/src/reactome/map.rs",
@@ -654,7 +654,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "reactome",
-      "reason": "Header, name, version, metadata and literature parse results feed Problems::required or optional with the received field; valid sibling values remain"
+      "reason": "Rule 2, identity: Header, name, version, metadata and literature parse results feed Problems::required or optional with the received field; valid sibling values remain"
     },
     {
       "path": "crates/biomcp-adapters/src/reactome/map.rs",
@@ -662,7 +662,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "reactome",
-      "reason": "Header, name, version, metadata and literature parse results feed Problems::required or optional with the received field; valid sibling values remain"
+      "reason": "Rule 2, identity: Header, name, version, metadata and literature parse results feed Problems::required or optional with the received field; valid sibling values remain"
     },
     {
       "path": "crates/biomcp-adapters/src/reactome/relations.rs",
@@ -670,7 +670,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "reactome",
-      "reason": "A malformed native stable event identity refuses that event with events.id disclosure while sibling events remain"
+      "reason": "Rule 2, identity: A malformed native stable event identity refuses that event with events.id disclosure while sibling events remain"
     },
     {
       "path": "crates/biomcp-adapters/src/reactome/relations.rs",
@@ -678,7 +678,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "reactome",
-      "reason": "Problem record text derives from an already validated ReactomeId; it does not discard received optional metadata"
+      "reason": "Neither rule, not a publisher value: Problem record text derives from an already validated ReactomeId; it does not discard received optional metadata"
     },
     {
       "path": "crates/biomcp-adapters/src/received.rs",
@@ -686,7 +686,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "received.rs",
-      "reason": "Calendar enumeration skips impossible day/month combinations while converting internal transport provenance; no provider value is silently dropped."
+      "reason": "Neither rule, not a publisher value: Calendar enumeration skips impossible day/month combinations while converting internal transport provenance; no provider value is silently dropped."
     },
     {
       "path": "crates/biomcp-adapters/src/registry/records.rs",
@@ -694,7 +694,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "registry",
-      "reason": "Percent encoding writes hexadecimal bytes to an owned String; its formatting write cannot fail and drops no provider field."
+      "reason": "Neither rule, not a publisher value: Percent encoding writes hexadecimal bytes to an owned String; its formatting write cannot fail and drops no provider field."
     },
     {
       "path": "crates/biomcp-adapters/src/sheet/mod.rs",
@@ -702,7 +702,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "sheet",
-      "reason": "A workbook sheet whose name is empty keeps every row and only lacks a SupplementSheet; the supplement overview reports it as a sheets.N.name problem, and searches and row reads still cover it."
+      "reason": "Neither rule, not a publisher value: A workbook sheet whose name is empty keeps every row and only lacks a SupplementSheet; the supplement overview reports it as a sheets.N.name problem, and searches and row reads still cover it."
     },
     {
       "path": "crates/biomcp-adapters/src/uniprot/entry/sections_map.rs",
@@ -710,7 +710,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "uniprot",
-      "reason": "Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
+      "reason": "Rule 2, calculated: Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
     },
     {
       "path": "crates/biomcp-adapters/src/uniprot/entry/sections_map.rs",
@@ -718,7 +718,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "uniprot",
-      "reason": "Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
+      "reason": "Rule 2, calculated: Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
     },
     {
       "path": "crates/biomcp-adapters/src/uniprot/entry/sections_map.rs",
@@ -726,7 +726,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "uniprot",
-      "reason": "Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
+      "reason": "Rule 2, calculated: Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
     },
     {
       "path": "crates/biomcp-adapters/src/uniprot/entry/sections_map.rs",
@@ -734,7 +734,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "uniprot",
-      "reason": "Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
+      "reason": "Rule 2, calculated: Invalid native feature boundaries reach features.location disclosure and refuse only that coordinate-bearing feature member"
     },
     {
       "path": "crates/biomcp-adapters/src/wikipathways/gpml_raw.rs",
@@ -742,7 +742,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "wikipathways",
-      "reason": "The GPML revision must be a positive exact native revision matching the requested pathway before raw HTTP caching"
+      "reason": "Rule 2, identity: The GPML revision must be a positive exact native revision matching the requested pathway before raw HTTP caching"
     },
     {
       "path": "crates/biomcp-query/src/adverse_event.rs",
@@ -750,7 +750,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "adverse_event.rs",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/adverse_event.rs",
@@ -758,7 +758,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "adverse_event.rs",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/adverse_event/get.rs",
@@ -766,7 +766,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "adverse_event",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/adverse_event_maude.rs",
@@ -774,7 +774,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "adverse_event_maude.rs",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/adverse_event_maude/record.rs",
@@ -782,7 +782,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "adverse_event_maude",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/article/evidence/graph.rs",
@@ -790,7 +790,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "article",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/article/get.rs",
@@ -798,7 +798,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/article/named.rs",
@@ -806,7 +806,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/article/named.rs",
@@ -814,7 +814,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/article/named.rs",
@@ -822,7 +822,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/article/preprint.rs",
@@ -830,7 +830,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/article/save.rs",
@@ -838,7 +838,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/article/sections/fulltext.rs",
@@ -846,7 +846,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "article",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/article/sections/fulltext.rs",
@@ -854,7 +854,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "article",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/article/semantic_edges.rs",
@@ -862,7 +862,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/article/semantic_scholar.rs",
@@ -870,7 +870,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/article/sources.rs",
@@ -878,7 +878,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/article/sources.rs",
@@ -886,7 +886,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/article/sources.rs",
@@ -894,7 +894,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/article/supplement.rs",
@@ -902,7 +902,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "article",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",
@@ -910,7 +910,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "article",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",
@@ -918,7 +918,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",
@@ -926,7 +926,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",
@@ -934,7 +934,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",
@@ -942,7 +942,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/author/get.rs",
@@ -950,7 +950,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "author",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/biomarker/get.rs",
@@ -958,7 +958,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "biomarker",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/chembl.rs",
@@ -966,7 +966,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/chembl.rs",
@@ -974,7 +974,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "cell_line",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/chembl.rs",
@@ -982,7 +982,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/chembl.rs",
@@ -990,7 +990,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/chembl.rs",
@@ -998,7 +998,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "cell_line",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/get.rs",
@@ -1006,7 +1006,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Neither rule, not a publisher value: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/get.rs",
@@ -1014,7 +1014,7 @@
       "maximum": 3,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/mod.rs",
@@ -1022,7 +1022,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/mod.rs",
@@ -1030,7 +1030,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "cell_line",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/mod.rs",
@@ -1038,7 +1038,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "A typed gene that is not a gene symbol, or an Entrez GeneID, is not looked up in HGNC; the command reads it as typed, as before the gene rule (1427)."
+      "reason": "Neither rule, not a publisher value: A typed gene that is not a gene symbol, or an Entrez GeneID, is not looked up in HGNC; the command reads it as typed, as before the gene rule (1427)."
     },
     {
       "path": "crates/biomcp-query/src/cell_line/provenance.rs",
@@ -1046,7 +1046,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "cell_line",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/diagnostic/companion.rs",
@@ -1054,7 +1054,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "diagnostic",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/diagnostic/mod.rs",
@@ -1062,7 +1062,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "diagnostic",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/diagnostic/mod.rs",
@@ -1070,7 +1070,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "diagnostic",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/diagnostic/recall.rs",
@@ -1078,7 +1078,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "diagnostic",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/diagnostic/who.rs",
@@ -1086,7 +1086,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "diagnostic",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/disease/mydisease.rs",
@@ -1094,7 +1094,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "disease",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/disease/ols.rs",
@@ -1102,7 +1102,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "disease",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/disease/seer.rs",
@@ -1110,7 +1110,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "disease",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/drug.rs",
@@ -1118,7 +1118,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug.rs",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/drug/civic.rs",
@@ -1126,7 +1126,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/drug/civic.rs",
@@ -1134,7 +1134,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/drug/ddinter.rs",
@@ -1142,7 +1142,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/drug/native.rs",
@@ -1150,7 +1150,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/drug/native/sections.rs",
@@ -1158,7 +1158,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/drug/next.rs",
@@ -1166,7 +1166,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/drug/next.rs",
@@ -1174,7 +1174,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/drug/next.rs",
@@ -1182,7 +1182,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/drug/next.rs",
@@ -1190,7 +1190,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Rule 2, calculated: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/drug/recall.rs",
@@ -1198,7 +1198,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/drug/recall.rs",
@@ -1206,7 +1206,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/drug/who.rs",
@@ -1214,7 +1214,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/drug/who.rs",
@@ -1222,7 +1222,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "drug",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/gene/get.rs",
@@ -1230,7 +1230,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gene",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/gene/resolve.rs",
@@ -1238,7 +1238,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gene",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/gene/search.rs",
@@ -1246,7 +1246,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gene",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/gene/sections/civic.rs",
@@ -1254,7 +1254,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gene",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/gene/name_rule.rs",
@@ -1262,7 +1262,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gene",
-      "reason": "A typed name that is not a gene symbol cannot be a UniProt gene-name synonym; the reply keeps HGNC's own answer for it."
+      "reason": "Neither rule, not a publisher value: A typed name that is not a gene symbol cannot be a UniProt gene-name synonym; the reply keeps HGNC's own answer for it."
     },
     {
       "path": "crates/biomcp-query/src/gwas/next.rs",
@@ -1270,7 +1270,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/gwas/threshold.rs",
@@ -1278,7 +1278,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gwas",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/gwas/threshold.rs",
@@ -1286,7 +1286,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "gwas",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/pathway/gpml_membership.rs",
@@ -1294,7 +1294,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pathway",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, identity: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/pathway/gpml_membership.rs",
@@ -1302,7 +1302,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pathway",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, identity: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/pathway/gpml_membership.rs",
@@ -1310,7 +1310,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "pathway",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Rule 2, identity: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/pathway/membership.rs",
@@ -1318,7 +1318,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pathway",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Rule 2, identity: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/pathway/relation.rs",
@@ -1326,7 +1326,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "pathway",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/pathway/union.rs",
@@ -1334,7 +1334,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pathway",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/pathway/wikipathways.rs",
@@ -1342,7 +1342,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pathway",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/ancestors.rs",
@@ -1350,7 +1350,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "phenotype",
-      "reason": "The OLS transport timestamp converts to an optional unsigned value; on overflow the reply omits only its fetched time, and the ancestor rows and source status stay."
+      "reason": "Neither rule, not a publisher value: The OLS transport timestamp converts to an optional unsigned value; on overflow the reply omits only its fetched time, and the ancestor rows and source status stay."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/ancestors.rs",
@@ -1358,7 +1358,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "phenotype",
-      "reason": "The optional problem record parses an already checked HP identifier. Its absence does not remove the OLS reply, its ancestor rows or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional problem record parses an already checked HP identifier. Its absence does not remove the OLS reply, its ancestor rows or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/associations.rs",
@@ -1366,7 +1366,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "phenotype",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/associations.rs",
@@ -1374,7 +1374,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "phenotype",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/associations.rs",
@@ -1382,7 +1382,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "phenotype",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/mod.rs",
@@ -1390,7 +1390,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "phenotype",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/mod.rs",
@@ -1398,7 +1398,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "phenotype",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/record.rs",
@@ -1406,7 +1406,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "phenotype",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/phenotype/record.rs",
@@ -1414,7 +1414,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "phenotype",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/prepare.rs",
@@ -1422,7 +1422,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "prepare.rs",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/protein/mod.rs",
@@ -1430,7 +1430,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "protein",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/protein/relations.rs",
@@ -1438,7 +1438,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "protein",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Neither rule, not a publisher value: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/protein/sections.rs",
@@ -1446,7 +1446,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "protein",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/protein/sequence.rs",
@@ -1454,7 +1454,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "protein",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/protein/source_relations.rs",
@@ -1462,7 +1462,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "protein",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/protein/source_sections.rs",
@@ -1470,7 +1470,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "protein",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/protein/source_sections.rs",
@@ -1478,7 +1478,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "protein",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/protein/get.rs",
@@ -1486,7 +1486,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "protein",
-      "reason": "An accession that is not also shaped like a gene symbol is never read as a gene; the accession's own answer stands unchanged."
+      "reason": "Neither rule, not a publisher value: An accession that is not also shaped like a gene symbol is never read as a gene; the accession's own answer stands unchanged."
     },
     {
       "path": "crates/biomcp-query/src/study/get.rs",
@@ -1494,7 +1494,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "study",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/study/get.rs",
@@ -1502,7 +1502,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "study",
-      "reason": "A typed gene that is not a gene symbol, or an Entrez GeneID, is not looked up in HGNC; the command reads it as typed, as before the gene rule (1427)."
+      "reason": "Neither rule, not a publisher value: A typed gene that is not a gene symbol, or an Entrez GeneID, is not looked up in HGNC; the command reads it as typed, as before the gene rule (1427)."
     },
     {
       "path": "crates/biomcp-query/src/trial/portable_continuation.rs",
@@ -1510,7 +1510,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "An authenticated but undecodable cursor receives first-page restart guidance before any resolver or registry request."
+      "reason": "Neither rule, not a publisher value: An authenticated but undecodable cursor receives first-page restart guidance before any resolver or registry request."
     },
     {
       "path": "crates/biomcp-query/src/trial/condition.rs",
@@ -1518,7 +1518,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "A lower, title or sentence case form of a checked condition that is not valid text is not searched; the typed spelling always is, so no source record is dropped (1416)."
+      "reason": "Neither rule, not a publisher value: A lower, title or sentence case form of a checked condition that is not valid text is not searched; the typed spelling always is, so no source record is dropped (1416)."
     },
     {
       "path": "crates/biomcp-query/src/trial.rs",
@@ -1526,7 +1526,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial.rs",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/trial.rs",
@@ -1534,7 +1534,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial.rs",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/trial.rs",
@@ -1542,7 +1542,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "trial.rs",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/trial/condition.rs",
@@ -1550,7 +1550,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/trial/condition.rs",
@@ -1558,7 +1558,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/trial/condition.rs",
@@ -1566,7 +1566,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/trial/condition.rs",
@@ -1574,7 +1574,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, identity: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/trial/get.rs",
@@ -1582,7 +1582,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/trial/get/page.rs",
@@ -1590,7 +1590,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/trial/nci.rs",
@@ -1598,7 +1598,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/trial/nci.rs",
@@ -1606,7 +1606,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/trial/nci.rs",
@@ -1614,7 +1614,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "trial",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/trial/nci/get.rs",
@@ -1622,7 +1622,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
+      "reason": "Neither rule, not a publisher value: A local size, offset or signed transport timestamp converts to an optional bounded representation; the owning caller retains the existing absence or local failure path on overflow."
     },
     {
       "path": "crates/biomcp-query/src/variant/alphagenome.rs",
@@ -1630,7 +1630,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/variant/alphagenome.rs",
@@ -1638,7 +1638,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/variant/gwas.rs",
@@ -1646,7 +1646,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "variant",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/variant/gwas.rs",
@@ -1654,7 +1654,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/variant/hotspots.rs",
@@ -1662,7 +1662,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/variant/mod.rs",
@@ -1670,7 +1670,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/variant/mod.rs",
@@ -1678,7 +1678,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/variant/oncokb.rs",
@@ -1686,7 +1686,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Rule 2, calculated: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/variant/oncokb.rs",
@@ -1694,7 +1694,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Rule 2, calculated: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/variant/oncokb.rs",
@@ -1702,7 +1702,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "variant",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Rule 2, calculated: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/variant/population.rs",
@@ -1710,7 +1710,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Rule 2, calculated: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/variant/recurrence/matching.rs",
@@ -1718,7 +1718,7 @@
       "maximum": 2,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Rule 2, calculated: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/variant/recurrence/matching.rs",
@@ -1726,7 +1726,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
+      "reason": "Rule 2, calculated: An optional specialized lookup or exact-match projection rejects an unsupported checked input. The caller retains its existing unavailable or unmatched path rather than inventing a source value."
     },
     {
       "path": "crates/biomcp-query/src/variant/recurrence/matching.rs",
@@ -1734,7 +1734,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
+      "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
       "path": "crates/biomcp-query/src/variant/search.rs",
@@ -1742,7 +1742,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-query/src/variant/search.rs",
@@ -1750,7 +1750,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "variant",
-      "reason": "This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
     },
     {
       "path": "crates/biomcp-query/src/variant/search.rs",
@@ -1758,7 +1758,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
+      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
     },
     {
       "path": "crates/biomcp-adapters/src/civic/variant_protein.rs",
@@ -1766,7 +1766,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "civic",
-      "reason": "Protein notation that is not a simple substitution, such as a frameshift, has no CIViC name to search, so that transcript row offers no other allele to join. The exact allele join still runs and its result is reported unchanged."
+      "reason": "Rule 2, calculated: Protein notation that is not a simple substitution, such as a frameshift, has no CIViC name to search, so that transcript row offers no other allele to join. The exact allele join still runs and its result is reported unchanged."
     },
     {
       "path": "crates/biomcp-adapters/src/article_rights/policy.rs",
@@ -1774,7 +1774,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article_rights",
-      "reason": "An invalid optional PMID hint cannot establish a record license. Body text is withheld without dropping the paper; the source mapper still reports invalid native identity fields. Existing recorded reply and continuation rights cases cover the fail-closed policy."
+      "reason": "Rule 2, identity: An invalid optional PMID hint cannot establish a record license. Body text is withheld without dropping the paper; the source mapper still reports invalid native identity fields. Existing recorded reply and continuation rights cases cover the fail-closed policy."
     },
     {
       "path": "crates/biomcp-adapters/src/article_rights/policy.rs",
@@ -1782,7 +1782,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article_rights",
-      "reason": "A rejected reading URL constructed from checked article identity leaves the existing text refusal intact. This optional destination cannot grant any text rights or discard the paper; the recorded rights cases verify refusal identities and reading links."
+      "reason": "Neither rule, not a publisher value: A rejected reading URL constructed from checked article identity leaves the existing text refusal intact. This optional destination cannot grant any text rights or discard the paper; the recorded rights cases verify refusal identities and reading links."
     },
     {
       "path": "crates/biomcp-adapters/src/gnomad/map.rs",
@@ -1790,7 +1790,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "gnomad",
-      "reason": "No transcript and no constraint block means gnomAD published no constraint for this gene; the arm above refuses when a constraint is present."
+      "reason": "Neither rule, not a publisher value: No transcript and no constraint block means gnomAD published no constraint for this gene; the arm above refuses when a constraint is present."
     },
     {
       "path": "crates/biomcp-query/src/article/semantic_edges.rs",
@@ -1798,7 +1798,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "article",
-      "reason": "The pubmed source row already carries this failure as its status, and failure() then records the unresolved input in the reply."
+      "reason": "Neither rule, not a publisher value: The pubmed source row already carries this failure as its status, and failure() then records the unresolved input in the reply."
     },
     {
       "path": "crates/biomcp-query/src/pathway/get.rs",
@@ -1806,7 +1806,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pathway",
-      "reason": "The error stays in the error variable and reaches the Reactome source row with status::source, so the reply shows the failed source."
+      "reason": "Neither rule, not a publisher value: The error stays in the error variable and reaches the Reactome source row with status::source, so the reply shows the failed source."
     },
     {
       "path": "crates/biomcp-query/src/trial/condition.rs",
@@ -1814,7 +1814,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial",
-      "reason": "The error is kept above and reaches the MyDisease source row and out.local, so the reply shows the failed resolution."
+      "reason": "Neither rule, not a publisher value: The error is kept above and reaches the MyDisease source row and out.local, so the reply shows the failed resolution."
     },
     {
       "path": "crates/biomcp-query/src/variant/gwas.rs",
@@ -1822,7 +1822,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "The rsID and the query were both checked before this rebuild, so it cannot fail on real input, and the page still reports its total beside its rows."
+      "reason": "Neither rule, not a publisher value: The rsID and the query were both checked before this rebuild, so it cannot fail on real input, and the page still reports its total beside its rows."
     },
     {
       "path": "crates/biomcp-query/src/variant/gwas.rs",
@@ -1830,7 +1830,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "The rsID and the query were both checked before this rebuild, so it cannot fail on real input, and the page still reports its total beside its rows."
+      "reason": "Neither rule, not a publisher value: The rsID and the query were both checked before this rebuild, so it cannot fail on real input, and the page still reports its total beside its rows."
     },
     {
       "path": "crates/biomcp-query/src/variant/mod.rs",
@@ -1838,7 +1838,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "variant",
-      "reason": "An accession outside the primary chromosomes has no MyVariant join key, so the candidate stays with its own representations and nothing failed."
+      "reason": "Rule 2, calculated: An accession outside the primary chromosomes has no MyVariant join key, so the candidate stays with its own representations and nothing failed."
     },
     {
       "path": "crates/biomcp-adapters/src/oncokb/variant.rs",
@@ -1846,7 +1846,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "oncokb",
-      "reason": "This date only feeds the source-age field; mapping keeps lastUpdate unchanged in the reply, so an unreadable date loses no source value."
+      "reason": "Rule 1, vocabulary: This date only feeds the source-age field; mapping keeps lastUpdate unchanged in the reply, so an unreadable date loses no source value. Rule 3 is already met: the publisher's lastUpdate text stays and only the source age is empty."
     },
     {
       "path": "crates/biomcp-query/src/drug/name_fit.rs",
@@ -1854,7 +1854,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A salt form whose molecule part is not valid text is not sent to a ranked provider; the other names are, and the notice counts the terms sent (1450)."
+      "reason": "Neither rule, not a publisher value: A salt form whose molecule part is not valid text is not sent to a ranked provider; the other names are, and the notice counts the terms sent (1450)."
     },
     {
       "path": "crates/biomcp-query/src/drug/name_gather.rs",
@@ -1862,7 +1862,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A salt name whose molecule part is not valid text gives no molecule form; the search keeps every name the source stated and searches the typed name as before (1405)."
+      "reason": "Neither rule, not a publisher value: A salt name whose molecule part is not valid text gives no molecule form; the search keeps every name the source stated and searches the typed name as before (1405)."
     },
     {
       "path": "crates/biomcp-query/src/drug/name_gather.rs",
@@ -1870,7 +1870,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A fallback name whose molecule part is not valid text adds no molecule name; every name the source stated is still searched (1450)."
+      "reason": "Neither rule, not a publisher value: A fallback name whose molecule part is not valid text adds no molecule name; every name the source stated is still searched (1450)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolver.rs",
@@ -1878,7 +1878,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A bracketed brand whose plain name is not valid text adds no name; the record's stated names are still searched (1420 review)."
+      "reason": "Neither rule, not a publisher value: A bracketed brand whose plain name is not valid text adds no name; the record's stated names are still searched (1420 review)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolver.rs",
@@ -1886,7 +1886,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A name with no salt word, or one whose base is not valid text, has no molecule form; the record's own names are searched instead (1420)."
+      "reason": "Neither rule, not a publisher value: A name with no salt word, or one whose base is not valid text, has no molecule form; the record's own names are searched instead (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolver.rs",
@@ -1894,7 +1894,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A failed phrase read settles no structure; the walk reads the same failure from the phrase read and reports it as before 1420."
+      "reason": "Neither rule, not a publisher value: A failed phrase read settles no structure; the walk reads the same failure from the phrase read and reports it as before 1420."
     },
     {
       "path": "crates/biomcp-query/src/pgx/names.rs",
@@ -1902,7 +1902,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pgx",
-      "reason": "A lower-cased name that is not valid text is not sent to ClinPGx; the other names still are (1420)."
+      "reason": "Neither rule, not a publisher value: A lower-cased name that is not valid text is not sent to ClinPGx; the other names still are (1420)."
     },
     {
       "path": "crates/biomcp-query/src/pgx/names.rs",
@@ -1910,7 +1910,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pgx",
-      "reason": "A CPIC drug name that is not valid text gives no name to read pairs under; the reply then lists the names tried (1420)."
+      "reason": "Rule 2, identity: A CPIC drug name that is not valid text gives no name to read pairs under; the reply then lists the names tried (1420)."
     },
     {
       "path": "crates/biomcp-query/src/pgx/names.rs",
@@ -1918,7 +1918,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pgx",
-      "reason": "A salt name whose base is not valid text adds no molecule name; the stated names are still tried (1420)."
+      "reason": "Neither rule, not a publisher value: A salt name whose base is not valid text adds no molecule name; the stated names are still tried (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolve/products.rs",
@@ -1926,7 +1926,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A typed code whose hyphenated form cannot form a checked name keeps the reply the typed code already gave, absent or otherwise; nothing is admitted or dropped (1420)."
+      "reason": "Neither rule, not a publisher value: A typed code whose hyphenated form cannot form a checked name keeps the reply the typed code already gave, absent or otherwise; nothing is admitted or dropped (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolve/products.rs",
@@ -1934,7 +1934,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A typed code whose hyphenated form cannot form a drug request keeps the reply the typed code already gave; nothing is admitted or dropped (1420)."
+      "reason": "Neither rule, not a publisher value: A typed code whose hyphenated form cannot form a drug request keeps the reply the typed code already gave; nothing is admitted or dropped (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolve/products.rs",
@@ -1942,7 +1942,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A brand's single product ingredient that cannot form a checked name keeps the existing product-only card; no source record is admitted or dropped (1405, moved from named.rs in 1420)."
+      "reason": "Neither rule, not a publisher value: A brand's single product ingredient that cannot form a checked name keeps the existing product-only card; no source record is admitted or dropped (1405, moved from named.rs in 1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolve/products.rs",
@@ -1950,7 +1950,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A brand's single product ingredient that cannot form a drug request keeps the existing product-only card; no source record is admitted or dropped (1405, moved from named.rs in 1420)."
+      "reason": "Neither rule, not a publisher value: A brand's single product ingredient that cannot form a drug request keeps the existing product-only card; no source record is admitted or dropped (1405, moved from named.rs in 1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/aliases/chembl_key.rs",
@@ -1958,7 +1958,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A ChEMBL ID whose cross-reference read fails keeps the ChEMBL-keyed record the typed ID opened, which answers that ID exactly; no record is dropped (1420)."
+      "reason": "Rule 2, identity: A ChEMBL ID whose cross-reference read fails keeps the ChEMBL-keyed record the typed ID opened, which answers that ID exactly; no record is dropped (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/aliases/chembl_key.rs",
@@ -1966,7 +1966,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A cross-referenced record key that cannot form a drug request keeps the ChEMBL-keyed record the typed ID opened (1420)."
+      "reason": "Rule 2, identity: A cross-referenced record key that cannot form a drug request keeps the ChEMBL-keyed record the typed ID opened (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/aliases/chembl_key.rs",
@@ -1974,7 +1974,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "No record or several records stating the ChEMBL ID leave the ChEMBL-keyed record the typed ID opened; only one other record can be the same drug (1420)."
+      "reason": "Rule 2, identity: No record or several records stating the ChEMBL ID leave the ChEMBL-keyed record the typed ID opened; only one other record can be the same drug (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/aliases/chembl_key.rs",
@@ -1982,7 +1982,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A cross-referenced key that is no valid drug ID keeps the ChEMBL-keyed record the typed ID opened (1420)."
+      "reason": "Rule 2, identity: A cross-referenced key that is no valid drug ID keeps the ChEMBL-keyed record the typed ID opened (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolve/combination.rs",
@@ -1990,7 +1990,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A failed Drugs@FDA read is returned as its source row with the error, and the name keeps the reply it already had; it is not read as a combination (1420)."
+      "reason": "Neither rule, not a publisher value: A failed Drugs@FDA read is returned as its source row with the error, and the name keeps the reply it already had; it is not read as a combination (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolve/named.rs",
@@ -1998,7 +1998,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A typed name that cannot form a name search answers with a usage error for the input, not an empty result (1420)."
+      "reason": "Neither rule, not a publisher value: A typed name that cannot form a name search answers with a usage error for the input, not an empty result (1420)."
     },
     {
       "path": "crates/biomcp-query/src/drug/resolver.rs",
@@ -2006,7 +2006,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A failed phrase read has no rows to narrow; its error stays in the result and is reported as the name lookup's failure (1420)."
+      "reason": "Neither rule, not a publisher value: A failed phrase read has no rows to narrow; its error stays in the result and is reported as the name lookup's failure (1420)."
     },
     {
       "path": "crates/biomcp-query/src/pathway/search.rs",
@@ -2014,7 +2014,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "pathway",
-      "reason": "A typed gene that is not a gene symbol, or an Entrez GeneID, is not looked up in HGNC; the command reads it as typed, as before the gene rule (1427)."
+      "reason": "Neither rule, not a publisher value: A typed gene that is not a gene symbol, or an Entrez GeneID, is not looked up in HGNC; the command reads it as typed, as before the gene rule (1427)."
     },
     {
       "path": "crates/biomcp-query/src/drug/aliases/named_get.rs",
@@ -2022,7 +2022,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A synonym-field read that fails keeps the reply the typed name already gave, absent; the read's failure is not turned into a record (1428)."
+      "reason": "Neither rule, not a publisher value: A synonym-field read that fails keeps the reply the typed name already gave, absent; the read's failure is not turned into a record (1428)."
     },
     {
       "path": "crates/biomcp-query/src/drug/aliases/named_get.rs",
@@ -2030,7 +2030,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "A stated own name that is not valid text opens nothing; the typed name's absent reply stands (1428)."
+      "reason": "Neither rule, not a publisher value: A stated own name that is not valid text opens nothing; the typed name's absent reply stands (1428)."
     },
     {
       "path": "crates/biomcp-query/src/drug/aliases/named_get.rs",
@@ -2038,7 +2038,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug",
-      "reason": "An own name that cannot form a drug request opens nothing; the typed name's absent reply stands (1428)."
+      "reason": "Neither rule, not a publisher value: An own name that cannot form a drug request opens nothing; the typed name's absent reply stands (1428)."
     },
     {
       "path": "crates/biomcp-query/src/drug.rs",
@@ -2046,7 +2046,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug.rs",
-      "reason": "Typed text that is no application number once its spaces are removed stays a name and resolves as one (1428)."
+      "reason": "Neither rule, not a publisher value: Typed text that is no application number once its spaces are removed stays a name and resolves as one (1428)."
     },
     {
       "path": "crates/biomcp-query/src/drug.rs",
@@ -2054,7 +2054,7 @@
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "drug.rs",
-      "reason": "An application number that cannot form a native request stays a name and resolves as one (1428)."
+      "reason": "Neither rule, not a publisher value: An application number that cannot form a native request stays a name and resolves as one (1428)."
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/withdrawn.rs",
@@ -2062,7 +2062,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/withdrawn.rs",
@@ -2070,7 +2070,7 @@
       "maximum": 1,
       "class": "identity_refusal",
       "owner": "hgnc",
-      "reason": "Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
+      "reason": "Rule 2, identity: Typed IDs, symbols and source indexing admit record or lookup identities; optional metadata is disclosed by the mapper"
     },
     {
       "path": "crates/biomcp-adapters/src/hgnc/withdrawn.rs",
@@ -2078,7 +2078,7 @@
       "maximum": 1,
       "class": "migrated",
       "owner": "hgnc",
-      "reason": "The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
+      "reason": "Rule 2, identity: The received metadata parse result feeds Fields::required or optional and reports its field without refusing the gene identity"
     }
   ],
   "fields": [

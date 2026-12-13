@@ -36,8 +36,8 @@ debug = false
 [workspace.dependencies]
 lopdf = { version = "=0.47.0", default-features = false }
 biomcp-test-support = { version = "=1.0.0", path = "crates/biomcp-test-support" }
-# Pin BioData's v1.1.1 release tag: its move list is closed and versioned, and its schemas carry only reached definitions.
-biodata = { version = "=1.1.1", git = "https://github.com/genomoncology/biodata", rev = "3f40f24fd8f07ffcd5eae7854acd6b7578dee3a5", features = ["schema"] }
+# Pin BioData at an exact commit; it is 1.0.0-dev until its first release.
+biodata = { version = "=1.0.0-dev.1", git = "https://github.com/genomoncology/biodata", rev = "0f3a992f1d3ba5ac1bc962103d4e56b3ec306269", features = ["schema"] }
 biomcp-adapters = { version = "=1.0.0", path = "crates/biomcp-adapters", default-features = false }
 biomcp-decode = { version = "=1.0.0", path = "crates/biomcp-decode" }
 biomcp-fetch = { version = "=1.0.0", path = "crates/biomcp-fetch" }

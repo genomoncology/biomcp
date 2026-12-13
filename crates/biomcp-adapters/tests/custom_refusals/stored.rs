@@ -42,10 +42,15 @@ fn stored_gtr_relations_distinguish_declined_identity_and_optional_values() -> C
         assert_eq!(row.refusals, expected, "GTR lost actual relation refusal");
         assert!(row.card.is_some());
         if expected == Refusal::None {
-            assert!(!row.relations.is_empty());
+            let Some(biodata::GtrTestRelation::Gene(gene)) = row.relations.first() else {
+                return Err("expected the GTR gene relation".into());
+            };
+            // A test type GTR adds later is its own vocabulary: kept as written, no problem.
+            assert_eq!(gene.unlisted_test_type.as_deref(), Some("Unknown"));
+            assert!(gene.test_type.is_none());
             assert!(
-                !row.problems.is_empty(),
-                "optional native value control must disclose its problem"
+                !row.problems.iter().any(|p| &*p.field == "test_type"),
+                "an unlisted test type is not a problem"
             );
         }
     }

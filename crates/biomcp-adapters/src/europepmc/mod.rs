@@ -180,6 +180,7 @@ impl Row {
                 date,
                 electronic_date: None,
                 types: Box::default(),
+                unlisted_types: Box::default(),
                 types_unknown: true,
                 first_author: authors
                     .as_ref()

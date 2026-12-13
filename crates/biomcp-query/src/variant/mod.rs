@@ -245,7 +245,7 @@ pub(crate) fn resolve(
                 car(allele_registry::hgvs(leg, input)?, problems, dropped)
             }
             biomcp_types::VariantResolver::Mutalyzer => match mutalyzer::resolve(leg, input)? {
-                mutalyzer::Resolution::Found(row) => Ok((vec![row], None)),
+                mutalyzer::Resolution::Found(row) => Ok((vec![*row], None)),
                 mutalyzer::Resolution::Refused(fields) => {
                     *dropped = true;
                     problems.extend(fields);

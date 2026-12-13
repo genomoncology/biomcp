@@ -1,15 +1,23 @@
 {
   "feature": "trial-nci",
   "live_check": "missing nightly NCI user-owned API key; the synthetic reply uses an isolated replay key",
-  "story": "A new or missing NCI value never drops a record or loses NCI's text. The synthetic reply gives one outcome a new collection code and another none, the arm a new type and the structured eligibility a new sex; every outcome is kept, the new values stay as published, and the arm and outcome sections stay tables in Markdown.",
+  "story": "A new or missing NCI value never drops a record or loses NCI's text. The synthetic reply gives one outcome a new collection code and another none, the arm a new type, the structured eligibility a new sex and the trial a new phase; every outcome is kept, the new values stay as published, and the arm and outcome sections stay tables in Markdown.",
   "replay": "trial/nci/unlisted-codes",
   "config": {
     "keys": {
       "nci_api_key": "synthetic-nci-replay"
     }
   },
-  "verified": "Synthetic edit of the 2026-10-24 NCI public-tier reply for NCT05136196; the four changed values are listed in the NCI replies README.",
+  "verified": "Synthetic edit of the 2026-10-24 NCI public-tier reply for NCT05136196; the five changed values are listed in the NCI replies README.",
   "steps": [
+    {
+      "run": ["get", "trial", "NCT05136196", "--source", "nci"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/phases": ["SYNTHETIC_PHASE"],
+        "": {"omits": ["problems"]}
+      }
+    },
     {
       "run": ["get", "trial", "NCT05136196", "outcomes", "--source", "nci"],
       "expect": {

@@ -1143,6 +1143,13 @@
             }
           ],
           "description": "Test category reported on the condition relation row."
+        },
+        "unlisted_test_type": {
+          "description": "Test category outside the listed types, kept as GTR wrote it while test_type stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -1228,6 +1235,13 @@
             }
           ],
           "description": "Test category reported on the gene relation row."
+        },
+        "unlisted_test_type": {
+          "description": "Test category outside the listed types, kept as GTR wrote it while test_type stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [

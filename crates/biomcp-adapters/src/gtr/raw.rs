@@ -22,6 +22,14 @@ pub(super) fn specimens_key(id: &GtrTestId) -> String {
 pub(super) fn lab_key(lab_id: &str) -> String {
     format!("gtr-lab:{lab_id}")
 }
+/// GTR's test type: a type on its published list, or the cell as GTR wrote it.
+pub(super) fn test_type(cell: Option<&str>) -> (Option<GtrTestType>, Option<Box<str>>) {
+    match cell.map(|text| (text, text.parse::<GtrTestType>())) {
+        None => (None, None),
+        Some((_, Ok(kind))) => (Some(kind), None),
+        Some((text, Err(_))) => (None, Some(text.into())),
+    }
+}
 /// Keep only actual native keys for a scoped identity refusal.
 #[derive(Debug, Deserialize)]
 pub(super) struct Refused {
@@ -34,7 +42,7 @@ pub(super) struct Refused {
     object_id: Option<crate::raw::Field<Box<str>>>,
     #[serde(rename = "GTR_identifier")]
     medgen: Option<crate::raw::Field<Box<str>>>,
-    test_type: Option<crate::raw::Field<GtrTestType>>,
+    test_type: Option<crate::raw::Field<Box<str>>>,
     lab_test_name: Option<crate::raw::Field<Box<str>>>,
     condition_identifiers: Option<crate::raw::Field<Box<str>>>,
 }
@@ -64,7 +72,8 @@ impl Refused {
         };
         selected
             && q.test_type().is_none_or(|kind| {
-                self.test_type.as_ref().and_then(crate::raw::Field::as_ref) == Some(&kind)
+                test_type(self.test_type.as_ref().and_then(crate::raw::Field::as_ref).map(|v| &**v)).0
+                    == Some(kind)
             })
             && self.named(q)
     }
@@ -102,7 +111,7 @@ impl Refused {
 pub(super) struct Relation {
     #[serde(rename = "#accession_version")]
     pub id: GtrTestId,
-    pub test_type: Option<crate::raw::Field<GtrTestType>>,
+    pub test_type: Option<crate::raw::Field<Box<str>>>,
     pub object: Object,
     #[serde(rename = "GTR_identifier")]
     pub medgen: Box<str>,
@@ -180,7 +189,7 @@ impl Row for Native {
         };
         if let Some((object, symbol, object_id, medgen, kind)) = relation {
             exact.push((KeyKind::Band, "relations".into()));
-            if let Some(kind) = kind {
+            if let (Some(kind), _) = test_type(kind.map(|v| &**v)) {
                 exact.push((KeyKind::Alias, kind.as_str().into()));
             }
             if object == Some(&Object::Gene) {

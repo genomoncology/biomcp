@@ -39,6 +39,22 @@ impl Fields {
                 .map(|text| (None, Some(text))),
         }
     }
+    /// A value on HGNC's published list is typed; any other value is kept as HGNC spells it.
+    /// An empty cell is absent, and only text that is not valid text is a problem.
+    pub(super) fn listed<T>(
+        &mut self,
+        field: &str,
+        value: &str,
+        known: fn(&str) -> Option<T>,
+    ) -> (Option<T>, Option<Text>) {
+        if value.is_empty() {
+            return (None, None);
+        }
+        match known(value) {
+            Some(listed) => (Some(listed), None),
+            None => (None, self.optional(field, value)),
+        }
+    }
     pub(super) fn list<T: FromStr>(&mut self, field: &str, value: &str) -> Box<[T]> {
         super::raw::parts(value)
             .filter_map(|v| self.optional(field, v))

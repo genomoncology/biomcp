@@ -1,8 +1,5 @@
 use biodata::License;
-use biodata::{
-    NctId, PartialDate, Pmid, Text, TrialDocument, TrialReference, TrialReferenceKind,
-    TrialUploadTime,
-};
+use biodata::{NctId, PartialDate, Pmid, Text, TrialDocument, TrialReference, TrialUploadTime};
 
 use crate::{mapped::Problems, raw::Field};
 use serde::Deserialize;
@@ -14,14 +11,16 @@ pub(super) struct References {
 pub(super) struct Reference {
     pmid: Option<Field<Pmid>>,
     #[serde(rename = "type")]
-    kind: Option<Field<TrialReferenceKind>>,
+    kind: Option<Field<Box<str>>>,
     citation: Option<Field<Box<str>>>,
 }
 impl Reference {
     pub(super) fn mapped(self, problems: &mut Problems) -> TrialReference {
+        let (kind, unlisted_kind) = super::listed("references.kind", self.kind, problems);
         TrialReference {
             pmid: problems.field("references.pmid", self.pmid),
-            kind: problems.field("references.kind", self.kind),
+            kind,
+            unlisted_kind,
             citation: problems.required_native_text("references.citation", self.citation),
         }
     }

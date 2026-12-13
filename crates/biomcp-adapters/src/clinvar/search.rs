@@ -243,6 +243,7 @@ fn mapped_page(page: Page, summaries: Option<Summaries>, matched: Option<&Matche
                     ids: ids.into(),
                     representations: Box::default(),
                     genes: Box::default(),
+                    unchecked_representations: Box::default(),
                 },
                 requested: None,
                 label: Box::new(biodata::ClinvarVariationTitle { label }),

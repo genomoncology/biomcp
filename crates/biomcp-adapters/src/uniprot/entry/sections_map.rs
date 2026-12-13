@@ -2,8 +2,8 @@ use super::sections_raw as raw;
 use crate::mapped::Problems;
 use biodata::{
     Attribution, Bound, ProteinAudit, ProteinCoordinateConvention, ProteinFeature, ProteinFunction,
-    ProteinIsoform, ProteinSequenceAvailability, ProteinStructureRef, Term, Text, UncertainSpan0,
-    UniProtFeature, UniProtIsoform,
+    ProteinIsoform, ProteinIsoformStatus, ProteinSequenceAvailability, ProteinStructureRef, Term,
+    Text, UncertainSpan0, UniProtFeature, UniProtIsoform,
 };
 
 pub(super) fn evidence(rows: Vec<raw::Evidence>, p: &mut Problems) -> Box<[Text]> {
@@ -138,12 +138,20 @@ pub(super) fn comments(
                     .into_iter()
                     .map(Into::into)
                     .collect();
+                // A status outside UniProt's published list is kept as written.
+                let status = p.field("isoforms.isoformSequenceStatus", r.isoform_sequence_status);
+                let (sequence_status, unlisted_sequence_status) =
+                    match status.as_deref().map(str::parse::<ProteinIsoformStatus>) {
+                        None => (None, None),
+                        Some(Ok(listed)) => (Some(listed), None),
+                        Some(Err(_)) => (None, status),
+                    };
                 isoforms.push(ProteinIsoform {
                     ids: p.fields("isoforms.isoformIds", r.isoform_ids),
                     name,
                     synonyms,
-                    sequence_status: p
-                        .field("isoforms.isoformSequenceStatus", r.isoform_sequence_status),
+                    sequence_status,
+                    unlisted_sequence_status,
                     sequence_ids,
                     direct_sequence: ProteinSequenceAvailability::NotChecked,
                 });

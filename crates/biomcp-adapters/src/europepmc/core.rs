@@ -172,6 +172,7 @@ pub(super) fn article(
         date: p.field("date", raw.first_publication_date),
         electronic_date: None,
         types,
+        unlisted_types: Box::default(),
         authors,
         abstract_parts,
         corrections: Box::default(),

@@ -2688,6 +2688,14 @@
           "diagnostic",
           "--source",
           "gtr",
+          "--gene",
+          "BRCA1"
+        ],
+        [
+          "search",
+          "diagnostic",
+          "--source",
+          "gtr",
           "--condition-id",
           "MedGen:C2676676"
         ]
@@ -2745,7 +2753,7 @@
         },
         {
           "name": "--section-limit",
-          "description": "Maximum source rows; omitted means five rows, or one regulatory fragment. Value form: integer; example: --section-limit 70.",
+          "description": "Maximum source rows; omitted means five rows, or one regulatory fragment. Value form: integer; example: --section-limit 2.",
           "value_type": "integer",
           "required": false,
           "minimum": 1,
@@ -2823,7 +2831,10 @@
           "diagnostic",
           "GTR000006692.3",
           "--source",
-          "gtr"
+          "gtr",
+          "methods",
+          "--section-limit",
+          "2"
         ]
       ]
     },

@@ -14,4 +14,4 @@ steps:
       /status: complete
       "": {omits: [incomplete]}
       /result/population/data/exome/ac: 2
-      /problems/*/code: [value.unknown, value.unknown, value.unknown]
+      /problems/*/code: [value.unknown]

@@ -1,14 +1,13 @@
 use super::{efetch_book, map::publication_type};
 use crate::mapped::{Problems, record};
 use crate::xml_element::{Element, body_nodes};
-use biodata::{PartialDate, Pmid, Text};
-use biomcp_decode::BadReply;
-use biomcp_types::{Problem, Source};
-
 use biodata::{
     AbstractPart, PublicationRelation as Correction,
     PublicationRelationDirection as CorrectionRelation, PublicationRelationKind as CorrectionKind,
 };
+use biodata::{PartialDate, Pmid, Text};
+use biomcp_decode::BadReply;
+use biomcp_types::{Problem, Source};
 fetch! {
 use super::SPEC;
 use biomcp_fetch::{
@@ -188,6 +187,7 @@ fn article(root: Element<'_>) -> Result<FetchedArticle, BadReply> {
                 date,
                 electronic_date: electronic_date(row, date, &mut problems)?,
                 types: types.into(),
+                unlisted_types: Box::default(),
                 corrections: corrections(citation, &mut problems)?.into(),
                 authors: authors(row, &mut problems)?.into(),
                 abstract_parts: abstracts(row, &mut problems)?.into(),

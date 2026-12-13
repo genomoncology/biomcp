@@ -344,14 +344,20 @@ fn first_row(value: &Value) -> Option<Value> {
     }
 }
 
-/// Every value under this key anywhere in the reply's result, without stamps.
+/// Every requested section with this key, without stamps. Section data can reuse section
+/// names for its own fields, such as `contacts` inside a trial location.
 fn under(reply: &Value, key: &str) -> Vec<Value> {
     fn walk(value: &Value, key: &str, out: &mut Vec<Value>) {
         match value {
             Value::Object(map) => {
                 for (name, inner) in map {
-                    if name == key {
-                        out.push(unstamped(inner));
+                    if matches!(
+                        inner.get("state").and_then(Value::as_str),
+                        Some("data" | "empty" | "unavailable" | "skipped" | "not-applicable")
+                    ) {
+                        if name == key {
+                            out.push(unstamped(inner));
+                        }
                     } else {
                         walk(inner, key, out);
                     }

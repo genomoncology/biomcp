@@ -46,22 +46,19 @@ fn gene(row: raw::Gene, f: &mut Fields) -> Option<Gene> {
             crate::native_text::admit(raw::cell(row.name.as_deref())).ok(),
         )
     };
-    let locus_group = row
-        .locus_group
-        .as_deref()
-        .filter(|v| !v.is_empty())
-        .and_then(|group| f.required("locus_group", fields::group(group)));
+    let (locus_group, unlisted_locus_group) = f.listed(
+        "locus_group",
+        raw::cell(row.locus_group.as_deref()),
+        fields::group,
+    );
     let status = f.status(raw::cell(row.status.as_deref()));
     // All required fields are checked before dropping a record.
     let (hgnc_id, symbol, (status, unlisted_status)) = (id?, symbol?, status?);
-    let locus_type = if raw::cell(row.locus_type.as_deref()).is_empty() {
-        None
-    } else {
-        f.required(
-            "locus_type",
-            fields::locus(raw::cell(row.locus_type.as_deref())),
-        )
-    };
+    let (locus_type, unlisted_locus_type) = f.listed(
+        "locus_type",
+        raw::cell(row.locus_type.as_deref()),
+        fields::locus,
+    );
     let mane_select = if raw::cell(row.mane_select.as_deref()).is_empty() {
         None
     } else {
@@ -75,9 +72,11 @@ fn gene(row: raw::Gene, f: &mut Fields) -> Option<Gene> {
         symbol,
         name,
         locus_group,
+        unlisted_locus_group,
         status,
         unlisted_status,
         locus_type,
+        unlisted_locus_type,
         mane: mane_select.into_iter().collect(),
         location: (!raw::cell(row.location.as_deref()).is_empty())
             .then(|| raw::cell(row.location.as_deref()).into()),

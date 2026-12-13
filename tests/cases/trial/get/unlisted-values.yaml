@@ -1,6 +1,6 @@
 {
   "feature": "trial-get",
-  "story": "A trial keeps every registry value that is not on a published list as written: status, study type, enrollment, date and update qualifiers on the card, the sex restriction in eligibility, and arm and intervention types in arms. The card also shows the registry's official title, primary purpose and results flag.",
+  "story": "A trial keeps every registry value that is not on a published list as written: status, study type, enrollment, date and update qualifiers on the card, the sex restriction in eligibility, arm and intervention types in arms, official and site contact roles, site status, and reference types. The card also shows the registry's official title, primary purpose and results flag.",
   "replay": "trial/unlisted-values",
   "verified": "Synthetic edit of the NCT04303780 recording; the changed values are listed in tests/replies/trial/unlisted-values/README.md.",
   "steps": [
@@ -30,6 +30,21 @@
         "/result/items/0/sections/arms/data/items/3/record": "intervention",
         "/result/items/0/sections/arms/data/items/3/data/unlisted_kind": "SYNTHETIC_INTERVENTION",
         "/result/items/0/sections/arms/data/items/0/data/kind": "EXPERIMENTAL"
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT04303780", "contacts", "references", "locations"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/contacts/data/items/0/data/unlisted_role": "SYNTHETIC_OFFICIAL_ROLE",
+        "/result/items/0/sections/contacts/data/items/0/data": {"omits": ["role"]},
+        "/result/items/0/sections/references/data/items/5/unlisted_kind": "SYNTHETIC_REFERENCE_KIND",
+        "/result/items/0/sections/references/data/items/5": {"omits": ["kind"]},
+        "/result/items/0/sections/references/data/items/0/kind": "BACKGROUND",
+        "/result/items/0/sections/locations/data/items/0/facility": "Pacific Cancer Medical Center Inc",
+        "/result/items/0/sections/locations/data/items/0/unlisted_status": "SYNTHETIC_SITE_STATUS",
+        "/result/items/0/sections/locations/data/items/0/contacts/0/unlisted_role": "SYNTHETIC_CONTACT_ROLE",
+        "": {"omits": ["problems"]}
       }
     }
   ]

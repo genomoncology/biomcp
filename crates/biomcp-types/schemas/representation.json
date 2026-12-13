@@ -101,6 +101,10 @@
       ],
       "x-enum-open": true
     },
+    "ReferenceAssembly": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36; ",
+      "type": "string"
+    },
     "Sequence": {
       "description": "A literal IUPAC DNA sequence; empty sequences express insertions or deletions.",
       "pattern": "^[ACGTNRYSWKMBDHV]*$",
@@ -170,6 +174,17 @@
         }
       ],
       "description": "Source-supplied allele, without local normalization or equivalence inference."
+    },
+    "assembly": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceAssembly"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Assembly as the source names it, kept even when it is not a Build."
     },
     "build": {
       "anyOf": [

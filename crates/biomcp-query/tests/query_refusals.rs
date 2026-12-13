@@ -60,13 +60,15 @@ fn query_resolution() -> Check {
                 "HGNC query aggregation lost a retained gene or its actual refusal fact".into(),
             );
         }
+        // A locus group HGNC adds later is its own vocabulary: kept as written, with no problem.
         if !refused
-            && !mapped
+            && (mapped
                 .problems
                 .iter()
                 .any(|p| p.field.as_ref() == "locus_group")
+                || !format!("{:?}", mapped.body).contains("invalid optional locus group"))
         {
-            return Err("HGNC optional-field control did not reach its problem".into());
+            return Err("HGNC dropped an unlisted locus group or raised a problem for it".into());
         }
     }
     Ok(())

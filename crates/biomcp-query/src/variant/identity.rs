@@ -274,9 +274,13 @@ fn canonical(cx: &Ctx<'_>, deadline: Deadline<'_>, found: &mut Identity) {
         Ok(allele_registry::Resolution::Found(mapped)) => {
             found.dropped |= mapped.refusals == biomcp_adapters::Refusal::Refused;
             found.problems.extend(mapped.problems);
+            let identity = mapped.value.identity;
             let mut representations = row.identity.representations.to_vec();
-            representations.extend(mapped.value.identity.representations);
+            representations.extend(identity.representations);
             row.identity.representations = representations.into();
+            let mut unchecked = row.identity.unchecked_representations.to_vec();
+            unchecked.extend(identity.unchecked_representations);
+            row.identity.unchecked_representations = unchecked.into();
         }
         Ok(allele_registry::Resolution::Rejected(_)) => found.reason = Some(Reason::Rejected),
         Ok(allele_registry::Resolution::Refused(problems)) => found.problems.extend(problems),

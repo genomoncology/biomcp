@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get diagnostic
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-13
 ---
 
 Get diagnostic test or device details. Sources: fda-510k, fda-device-recall, fda-pma, gtr, who-ivd.
@@ -28,7 +28,7 @@ biomcp get diagnostic [OPTIONS] --source <source> <id> [section]
 | --- | --- | --- | --- | --- | --- |
 | `--bundle-revision` | string | no |  |  | Immutable stored [bundle](/concepts/glossary/#bundle) revision retained by a continuation. Value form: string; example: --bundle-revision &lt;bundle-revision&gt; (syntax; replace the placeholder with your retained value). |
 | `--find` | string | no |  |  | PMA summary: case-insensitive exact text to find; section offset then counts passages. Value form: string; example: --find 'PBLAC score of ≥ 150 for 3 months prior to study enrollment; OR PBLAC score ≥ 150 for one month'. |
-| `--section-limit` | integer | no | min 1, max 200 |  | Maximum source rows; omitted means five rows, or one regulatory fragment. Value form: integer; example: --section-limit 70. |
+| `--section-limit` | integer | no | min 1, max 200 |  | Maximum source rows; omitted means five rows, or one regulatory fragment. Value form: integer; example: --section-limit 2. |
 | `--section-offset` | integer | no | min 0 |  | Zero-based source row or fragment offset. Value form: integer; example: --section-offset 9. |
 | `--source` | string | yes |  | `gtr`, `who-ivd`, `fda-pma`, `fda-510k`, `fda-device-recall` | Explicit source: GTR accession with optional version, WHO Product ID, PMA P number,<br />510(k) K or De Novo DEN number or device recall Z-NNNN-YYYY or Z-NNNN-YY. Value form: string; example: --source gtr. |
 | `--supplement` | string | no |  |  | Exact source PMA supplement; absent selects the base row. Value form: string; example: --supplement S020. |
@@ -64,7 +64,7 @@ biomcp sync gtr
 ```
 
 ```sh
-biomcp get diagnostic GTR000006692.3 --source gtr
+biomcp get diagnostic GTR000006692.3 --source gtr methods --section-limit 2
 ```
 
 ## Reply

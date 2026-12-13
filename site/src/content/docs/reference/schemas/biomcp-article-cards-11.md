@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.article-cards/11
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-13
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get article`](/reference/commands/get-article/) and [`biomcp article text`](/reference/commands/article-text/) reply with `schema` set to `biomcp.article-cards/11`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -102,6 +102,7 @@ Publication content and the result of applying text access terms.
 | `text_withheld` | [Reply_WithheldArticleText](/reference/schemas/types/#reply_withheldarticletext) or null | Text access notice for this reply. Optional. |
 | `title` | [Reply_Text](/reference/schemas/types/#reply_text) | Whole title with inline text preserved. Optional. |
 | `types` | list of [Reply_PublicationType](/reference/schemas/types/#reply_publicationtype) | Publication categories supplied by the source. Optional. |
+| `unlisted_types` | list of [Reply_Text](/reference/schemas/types/#reply_text) | Publication categories outside the listed types, kept as the source wrote them. Optional. |
 
 ### Reply_ArticleBodyPartKind
 

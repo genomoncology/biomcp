@@ -2399,6 +2399,13 @@
             }
           ],
           "description": "Source contact role, absent if the registry omitted it."
+        },
+        "unlisted_role": {
+          "description": "Contact role outside the listed roles, kept as the registry wrote it while role stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "type": "object"
@@ -3409,6 +3416,13 @@
           ],
           "description": "Recruitment status reported for the individual site."
         },
+        "unlisted_status": {
+          "description": "Site status outside the listed statuses, kept as the registry wrote it while status\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "zip": {
           "description": "Source postal code.",
           "type": [
@@ -3446,6 +3460,13 @@
             }
           ],
           "description": "Source official role."
+        },
+        "unlisted_role": {
+          "description": "Official role outside the listed roles, kept as the registry wrote it while role stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "type": "object"
@@ -4222,6 +4243,13 @@
             }
           ],
           "description": "Registry-supplied PubMed identity, when present."
+        },
+        "unlisted_kind": {
+          "description": "Reference category outside the listed kinds, kept as the registry wrote it while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "type": "object"

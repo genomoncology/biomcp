@@ -1,5 +1,7 @@
 #[path = "adapter_values.rs"]
 pub(super) mod adapter_values;
+#[path = "adapter_vocabulary.rs"]
+mod adapter_vocabulary;
 #[path = "mapped_refusals.rs"]
 mod mapped_refusals;
 use super::Check;
@@ -158,6 +160,7 @@ pub(super) fn check(root: &Path) -> Check {
     super::diagnostics(vec![
         super::placement::check(root),
         adapter_values::check(root),
+        adapter_vocabulary::check(root),
         mapped_refusals::check(root),
         super::transport_sources::check(root),
         files::check(root),

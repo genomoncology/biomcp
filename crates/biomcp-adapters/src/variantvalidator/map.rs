@@ -4,7 +4,10 @@ use super::{
     raw::{Loci, Response},
 };
 use crate::mapped::Problems;
-use biodata::{Build, Expression, Representation, Variant};
+use biodata::{
+    Build, Expression, ReferenceAssembly, Representation, UncheckedNotation,
+    UncheckedRepresentation, Variant,
+};
 use biomcp_types::{Source, SourceRecord, VariantHeader};
 
 pub(super) fn resolve(raw: Response, input: &str) -> Resolution {
@@ -32,18 +35,21 @@ pub(super) fn resolve(raw: Response, input: &str) -> Resolution {
                 source: Source::VariantValidator.text(),
                 expression,
                 build: None,
+                assembly: None,
                 allele: None,
             }];
+            let mut unchecked = Vec::new();
             assembly_representations(
                 row.primary_assembly_loci,
                 &mut problems,
-                &mut representations,
+                (&mut representations, &mut unchecked),
             );
             candidates.push(VariantHeader {
                 identity: Variant {
                     ids: Box::default(),
                     representations: representations.into(),
                     genes: Box::default(),
+                    unchecked_representations: unchecked.into(),
                 },
                 source: Source::VariantValidator,
                 record: SourceRecord::unstated(key, None),
@@ -64,10 +70,13 @@ pub(super) fn resolve(raw: Response, input: &str) -> Resolution {
     }
 }
 
+/// Each locus is keyed by the assembly as VariantValidator names it (`grch38`, `hg19`); the key
+/// is kept as written, and only a build BioMCP maps chromosomes with fills `build`. A genomic
+/// description that is not an `Expression` is kept as written.
 fn assembly_representations(
     loci: Option<crate::raw::Field<Loci>>,
     problems: &mut Problems,
-    representations: &mut Vec<Representation>,
+    (representations, unchecked): (&mut Vec<Representation>, &mut Vec<UncheckedRepresentation>),
 ) {
     if let Some(loci) = problems.field("primary_assembly_loci", loci) {
         for (assembly, raw) in loci {
@@ -78,8 +87,17 @@ fn assembly_representations(
             let Some(value) = problems.field(&field, Some(locus.hgvs_genomic_description)) else {
                 continue;
             };
-            let Some(expression) = problems.optional(&field, Some(Expression::hgvs(value))) else {
-                continue;
+            let stated = Some(ReferenceAssembly::from(assembly.clone()));
+            let expression = match Expression::hgvs(value.clone()) {
+                Ok(expression) => expression,
+                Err(_) => {
+                    unchecked.push(UncheckedRepresentation {
+                        source: Source::VariantValidator.text(),
+                        notation: UncheckedNotation::from(value.as_str()),
+                        assembly: stated,
+                    });
+                    continue;
+                }
             };
             let build = match assembly.as_str() {
                 "grch37" | "hg19" => Some(Build::GRCh37),
@@ -90,6 +108,7 @@ fn assembly_representations(
                 source: Source::VariantValidator.text(),
                 expression,
                 build,
+                assembly: stated,
                 allele: None,
             });
         }

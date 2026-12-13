@@ -101,6 +101,7 @@ pub fn site_count(
                     zip: None,
                     country,
                     status: None,
+                    unlisted_status: None,
                     coordinates: None,
                     contacts: Box::default(),
                 },

@@ -1,4 +1,5 @@
-//! Provider contacts and sites mapped once into source-preserving values.
+//! Provider contacts and sites mapped once into source-preserving values. A role or site
+//! status outside the registry's published list is kept as written beside the empty value.
 use biodata::{TrialContact, TrialCoordinates, TrialLocation, TrialOfficial};
 
 use crate::{mapped::Problems, raw::Field};
@@ -14,7 +15,7 @@ pub(super) struct ContactsLocations {
 #[serde(rename_all = "camelCase")]
 struct Contact {
     name: Option<Field<Box<str>>>,
-    role: Option<Field<biodata::TrialContactRole>>,
+    role: Option<Field<Box<str>>>,
     phone: Option<Field<Box<str>>>,
     phone_ext: Option<Field<Box<str>>>,
     email: Option<Field<Box<str>>>,
@@ -23,7 +24,7 @@ struct Contact {
 struct Official {
     name: Option<Field<Box<str>>>,
     affiliation: Option<Field<Box<str>>>,
-    role: Option<Field<biodata::TrialOfficialRole>>,
+    role: Option<Field<Box<str>>>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -33,7 +34,7 @@ struct Location {
     state: Option<Field<Box<str>>>,
     zip: Option<Field<Box<str>>>,
     country: Option<Field<Box<str>>>,
-    status: Option<Field<biodata::TrialSiteStatus>>,
+    status: Option<Field<Box<str>>>,
     // Coordinate aliases belong to this provider's shape, not the shared domain value.
     geo_point: Option<Field<Point>>,
     contacts: Option<Field<Vec<Field<Contact>>>>,
@@ -69,10 +70,14 @@ impl ContactsLocations {
         )
         .into_vec()
         .into_iter()
-        .map(|v| TrialOfficial {
-            name: problems.native_text("overallOfficials.name", v.name),
-            affiliation: problems.native_text("overallOfficials.affiliation", v.affiliation),
-            role: problems.field("overallOfficials.role", v.role),
+        .map(|v| {
+            let (role, unlisted_role) = super::listed("overallOfficials.role", v.role, problems);
+            TrialOfficial {
+                name: problems.native_text("overallOfficials.name", v.name),
+                affiliation: problems.native_text("overallOfficials.affiliation", v.affiliation),
+                role,
+                unlisted_role,
+            }
         })
         .collect();
         (locations, contacts, officials)
@@ -81,9 +86,11 @@ impl ContactsLocations {
 
 impl Contact {
     fn mapped(self, problems: &mut Problems) -> TrialContact {
+        let (role, unlisted_role) = super::listed("role", self.role, problems);
         TrialContact {
             name: problems.native_text("name", self.name),
-            role: problems.field("role", self.role),
+            role,
+            unlisted_role,
             phone: problems.checked_native_text("phone", self.phone),
             phone_ext: problems.checked_native_text("phoneExt", self.phone_ext),
             email: problems.checked_native_text("email", self.email),
@@ -92,13 +99,15 @@ impl Contact {
 }
 impl Location {
     fn mapped(self, problems: &mut Problems, refusals: &mut crate::Refusal) -> TrialLocation {
+        let (status, unlisted_status) = super::listed("locations.status", self.status, problems);
         TrialLocation {
             facility: problems.native_text("facility", self.facility),
             city: problems.native_text("city", self.city),
             state: problems.native_text("state", self.state),
             zip: problems.checked_native_text("zip", self.zip),
             country: problems.native_text("country", self.country),
-            status: problems.field("locations.status", self.status),
+            status,
+            unlisted_status,
             coordinates: problems.field("geoPoint", self.geo_point).map(|v| v.0),
             contacts: super::super::refusals::records(
                 problems,

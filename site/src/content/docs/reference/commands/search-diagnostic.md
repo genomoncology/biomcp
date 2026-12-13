@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search diagnostic
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-13
 ---
 
 Search diagnostic laboratory tests and devices. FDA CDx rows of both tables start with row_date, diagnostic, indication, device and drug; individual-table rows add biomarker and biomarker_details. Sources: fda-510k, fda-cdx, fda-device-recall, fda-pma, gtr, who-ivd.
@@ -66,6 +66,10 @@ biomcp search diagnostic [OPTIONS] --source <source>
 
 ```sh
 biomcp sync gtr
+```
+
+```sh
+biomcp search diagnostic --source gtr --gene BRCA1
 ```
 
 ```sh

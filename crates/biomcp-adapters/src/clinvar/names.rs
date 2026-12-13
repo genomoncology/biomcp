@@ -170,6 +170,7 @@ fn rows<'a>(
                 .into(),
                 representations: Box::default(),
                 genes: Box::default(),
+                unchecked_representations: Box::default(),
             },
             requested: None,
             label: Box::new(biodata::ClinvarVariationTitle { label }),

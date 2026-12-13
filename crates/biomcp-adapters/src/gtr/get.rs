@@ -205,6 +205,7 @@ fn label_rows(
                 .into_iter()
                 .map(|label| GtrGeneRow {
                     test_type: None,
+                    unlisted_test_type: None,
                     object_name: label.as_str().into(),
                     gene: GtrGeneReference {
                         label: Some(label),
@@ -223,6 +224,7 @@ fn label_rows(
                 .into_iter()
                 .map(|label| GtrConditionRow {
                     test_type: None,
+                    unlisted_test_type: None,
                     condition: GtrConditionMention {
                         id: None,
                         label: Some(label),

@@ -144,6 +144,7 @@ pub(super) fn candidate(query: &VariantGet, source: Source) -> VariantHeader {
             ids: Box::default(),
             representations: Box::default(),
             genes: Box::default(),
+            unchecked_representations: Box::default(),
         },
         label: Box::new(biodata::ClinvarVariationTitle { label: None }),
         requested: query.input().identity().cloned(),

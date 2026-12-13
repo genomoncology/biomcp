@@ -97,12 +97,12 @@ pub(super) fn relation(
     refusals: &mut crate::Refusal,
 ) -> Option<GtrTestRelation> {
     cx.record = crate::mapped::record(&r.id);
-    let test_type = cx.optional(
+    let (test_type, unlisted_test_type) = super::raw::test_type(cx.optional(
         "test_type",
         r.test_type
             .as_ref()
-            .map(|value| value.as_ref().copied().ok_or(())),
-    );
+            .map(|value| value.as_ref().map(|v| &**v).ok_or(())),
+    ));
     let medgen = cx.optional(
         "GTR_identifier",
         (!r.medgen.is_empty()).then(|| format!("MedGen:{}", r.medgen).parse()),
@@ -122,6 +122,7 @@ pub(super) fn relation(
         Some(GtrTestRelation::Gene(GtrGeneRelation {
             test_id: r.id.clone(),
             test_type,
+            unlisted_test_type,
             gene: GtrGeneReference {
                 label,
                 ncbi_gene_id: gene_id,
@@ -144,6 +145,7 @@ pub(super) fn relation(
         Some(GtrTestRelation::Condition(GtrConditionRelation {
             test_id: r.id.clone(),
             test_type,
+            unlisted_test_type,
             condition: GtrConditionReference { id, label },
             mim_number: r.mim.clone(),
             snomed_ct_id: r.object_id.clone(),

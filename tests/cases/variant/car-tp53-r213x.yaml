@@ -1,0 +1,19 @@
+feature: variant-identity
+story: The registry's TP53 R213X record keeps each assembly as the registry names it, NCBI36 included, and its GenBank chromosome notations as unchecked notations, with no problem for either; only GRCh38 and GRCh37 set a build.
+replay: variant/car-tp53-r213x
+verified: Public keyless Allele Registry reply for CA000301 recorded 2026-12-13 by biomcp --record; no byte was edited.
+steps:
+  - run: [get, variant, CA000301, --disable-sources, myvariant]
+    expect:
+      /result/resolution: resolved
+      /result/candidates/0/identity/representations/0/expression/value: 'NC_000017.11:g.7674894G>A'
+      /result/candidates/0/identity/representations/0/assembly: GRCh38
+      /result/candidates/0/identity/representations/0/build: GRCh38
+      /result/candidates/0/identity/representations/2/expression/value: 'NC_000017.9:g.7518937G>A'
+      /result/candidates/0/identity/representations/2/assembly: NCBI36
+      /result/candidates/0/identity/representations/2: {omits: [build]}
+      /result/candidates/0/identity/unchecked_representations:
+        equals:
+          - {source: car, notation: 'CM000679.2:g.7674894G>A', assembly: GRCh38}
+          - {source: car, notation: 'CM000679.1:g.7578212G>A', assembly: GRCh37}
+      "": {omits: [problems]}

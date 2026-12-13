@@ -184,7 +184,10 @@ fn condition(r: &Relation, id: &str) -> bool {
 }
 fn matches(r: &Relation, q: &DiagnosticSearch) -> bool {
     q.test_type()
-        .is_none_or(|v| r.test_type.as_ref().and_then(crate::raw::Field::as_ref) == Some(&v))
+        .is_none_or(|v| {
+            let cell = r.test_type.as_ref().and_then(crate::raw::Field::as_ref);
+            super::raw::test_type(cell.map(|v| &**v)).0 == Some(v)
+        })
         && q.gene()
             .is_none_or(|v| r.object == Object::Gene && &*r.gene_symbol == v.as_str())
         && q.gene_id()

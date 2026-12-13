@@ -19,10 +19,12 @@ fn variant_consumer_reads_coding_representations_statements_and_frequencies() ->
                 Some(Text::new("21.1")?),
             )?,
             build: None,
+            assembly: None,
             allele: None,
         }]
         .into(),
         genes: vec![SourceGeneRef::try_from(GeneSymbol::new("EGFR")?)?].into(),
+        unchecked_representations: Box::default(),
     };
     let coding = variant
         .representations

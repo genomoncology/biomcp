@@ -53,6 +53,7 @@ pub(super) fn chapter(root: Element<'_>) -> Result<Option<FetchedArticle>, BadRe
                 date: pubdate(document.child("ContributionDate")?, "date", &mut problems)?,
                 electronic_date: None,
                 types: types.into(),
+                unlisted_types: Box::default(),
                 corrections: Box::default(),
                 authors: authors(document, &mut problems)?.into(),
                 abstract_parts: Box::default(),

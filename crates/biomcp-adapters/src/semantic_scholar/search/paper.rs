@@ -87,6 +87,7 @@ impl Stated {
             electronic_date: None,
             date,
             types: Box::default(),
+            unlisted_types: Box::default(),
             types_unknown: true,
             first_author: first.and_then(|a| a.name.clone()),
             first_author_id: first.and_then(|a| a.id.clone()),

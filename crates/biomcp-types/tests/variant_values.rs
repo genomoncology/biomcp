@@ -477,6 +477,7 @@ fn identifier_lists_preserve_published_text_and_roundtrip() -> Result<(), Box<dy
             ids: Box::new([id]),
             representations: Box::default(),
             genes: Box::default(),
+            unchecked_representations: Box::default(),
         };
         let value = serde_json::to_value(&variant)?;
         assert_eq!(value, json!({"ids":[published]}));
