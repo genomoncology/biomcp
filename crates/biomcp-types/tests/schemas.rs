@@ -33,6 +33,10 @@ fn search_and_recommendation_rows_offer_only_filled_fields() -> Result<(), Strin
     article_rows::rows_offer_only_filled_fields()
 }
 #[test]
+fn a_schema_file_no_contract_writes_is_refused() -> std::io::Result<()> {
+    generation::a_schema_file_no_contract_writes_is_refused()
+}
+#[test]
 fn checked_in_schemas_carry_only_reached_definitions() -> Result<(), Box<dyn std::error::Error>> {
     reachable::checked_in_schemas_carry_only_reached_definitions()
 }
@@ -307,6 +311,7 @@ fn checked_in_schemas_match_types() {
     if update {
         fs::create_dir_all(&root).expect("create schema directory");
     }
+    generation::refuse_stray_files(&root, pending.iter().map(|(path, _)| path));
     for (path, bytes) in pending {
         if update {
             fs::write(&path, bytes).expect("write contract");

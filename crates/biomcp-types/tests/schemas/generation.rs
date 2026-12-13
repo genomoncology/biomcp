@@ -2,6 +2,10 @@
 use super::{generate, policy::ContractKind};
 use schemars::JsonSchema;
 use serde_json::Value;
+use std::{
+    collections::BTreeSet,
+    path::{Path, PathBuf},
+};
 
 pub(super) fn reply<T: JsonSchema>() -> Value {
     let mut schema = generate::<T>();
@@ -210,5 +214,58 @@ pub(super) fn section_rules_keep_the_complete_source_owned_prose() -> Result<(),
             ));
         }
     }
+    Ok(())
+}
+
+/// Refuse a file in the schema folder that no contract writes: the server serves every `.json`
+/// there with an `$id`, so a stray one would be published as a schema.
+pub(super) fn refuse_stray_files<'a>(root: &Path, written: impl Iterator<Item = &'a PathBuf>) {
+    let stray = stray_files(root, &written.collect());
+    assert!(
+        stray.as_ref().is_ok_and(Vec::is_empty),
+        "schema files no contract writes: {stray:?}; delete them or register a contract"
+    );
+}
+
+#[expect(
+    clippy::disallowed_methods,
+    reason = "Schema contract tests own file I/O outside the pure library"
+)]
+fn stray_files(root: &Path, written: &BTreeSet<&PathBuf>) -> std::io::Result<Vec<String>> {
+    let mut stray = Vec::new();
+    for entry in std::fs::read_dir(root)? {
+        let path = entry?.path();
+        if !written.contains(&path) {
+            stray.push(path.display().to_string());
+        }
+    }
+    stray.sort();
+    Ok(stray)
+}
+
+#[expect(
+    clippy::disallowed_methods,
+    reason = "The stray-file proof writes its own temporary schema folder"
+)]
+pub(super) fn a_schema_file_no_contract_writes_is_refused() -> std::io::Result<()> {
+    let root = std::env::temp_dir().join(format!("biomcp-stray-schemas-{}", std::process::id()));
+    std::fs::create_dir_all(&root)?;
+    let (kept, stray) = (root.join("gene-card.json"), root.join("stray.json"));
+    for path in [&kept, &stray] {
+        std::fs::write(path, "{\"$id\":\"biomcp.stray/1\"}\n")?;
+    }
+    let found = stray_files(&root, &BTreeSet::from([&kept]));
+    let all_written = stray_files(&root, &BTreeSet::from([&kept, &stray]));
+    std::fs::remove_dir_all(&root)?;
+    assert_eq!(
+        found?,
+        vec![stray.display().to_string()],
+        "a file no contract writes is stray"
+    );
+    assert_eq!(
+        all_written?,
+        Vec::<String>::new(),
+        "written files are not stray"
+    );
     Ok(())
 }

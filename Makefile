@@ -302,12 +302,20 @@ docs-generate: plain-cli-build
 help-route-check:
 	cargo test --locked -p biomcp --bin biomcp grammar::reference::published_help_routes_exist -- --exact --ignored --nocapture
 
-.PHONY: schema-generate schema-release-check changed-schema-release-check
+.PHONY: schema-generate schema-release-check schema-release-exact schema-baseline-cut changed-schema-release-check
 schema-generate:
 	$(PYTHON) scripts/schema_release.py --generate
 
 schema-release-check:
 	$(PYTHON) scripts/schema_release.py
+
+# The tag workflow's share: the comparison, then generated schemas equal to the baseline byte for byte.
+schema-release-exact:
+	$(PYTHON) scripts/schema_release.py --exact
+
+# Once per release, before the tag: SOURCE_COMMIT is the main commit whose schemas the baseline holds.
+schema-baseline-cut:
+	$(PYTHON) scripts/schema_release.py --cut "$(SOURCE_COMMIT)"
 
 # The landing gate's share: the comparison runs only when the branch changed its inputs (0997).
 changed-schema-release-check:

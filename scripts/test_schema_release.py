@@ -105,8 +105,9 @@ class SchemaRelease(unittest.TestCase):
                     for schema in schemas:
                         baseline_tree.add(schema, arcname=schema.name)
                 baseline = candidate / "mechanism-baseline.json"
+                # Another version than the workspace's, so the gate compares for compatibility only.
                 baseline.write_text(json.dumps({
-                    "version": "1.0.0", "status": "provisional-candidate",
+                    "version": "0.0.0", "status": "provisional-candidate",
                     "source_commit": subprocess.check_output(
                         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     "archive": baseline_archive.name,
@@ -153,6 +154,17 @@ class SchemaRelease(unittest.TestCase):
                              "printf 'test %s ... ok\\ntest result: ok. 1 passed; 0 failed; 0 ignored; "
                              "0 measured; 3 filtered out\\n' \"$9\"\n")
             cargo.chmod(0o755)
+            # A baseline of another version than the workspace's, so the comparison is not exact.
+            archive = io.BytesIO()
+            with tarfile.open(fileobj=archive, mode="w:gz") as tree:
+                member = tarfile.TarInfo("a.json"); member.size = 2
+                tree.addfile(member, io.BytesIO(b"{}"))
+            (Path(folder) / "baseline.tar.gz").write_bytes(archive.getvalue())
+            baseline = Path(folder) / "baseline.json"
+            baseline.write_text(json.dumps({
+                "version": "0.0.0", "status": "released", "source_commit": "0" * 40,
+                "archive": "baseline.tar.gz", "sha256": hashlib.sha256(archive.getvalue()).hexdigest(),
+                "schemas": ["a.json"]}))
             # The fixture repository must not see the checkout's own Git settings.
             env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
             env.update(PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder,
@@ -181,13 +193,15 @@ class SchemaRelease(unittest.TestCase):
                     git("checkout", "-q", "-b", f"ticket-{number}", "main")
                     commit(path)
                     calls.write_text("")
-                    result = subprocess.run([sys.executable, str(ROOT / "scripts/schema_release.py"), "--changed"],
+                    result = subprocess.run([sys.executable, str(ROOT / "scripts/schema_release.py"), "--changed",
+                                             "--baseline", str(baseline)],
                                             cwd=root, env=env, capture_output=True, text=True)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertIn("schema-release base=", result.stdout)
                     self.assertEqual(calls.read_text().split(), ran)
             calls.write_text("")
-            result = subprocess.run([sys.executable, str(ROOT / "scripts/schema_release.py"), "--changed"],
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/schema_release.py"), "--changed",
+                                     "--baseline", str(baseline)],
                                     cwd=root, env=dict(env, SCHEMA_RELEASE_BASE="missing"),
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -196,12 +210,111 @@ class SchemaRelease(unittest.TestCase):
             # Main at release is its own base, so no branch narrows the inputs.
             git("checkout", "-q", "main")
             calls.write_text("")
-            result = subprocess.run([sys.executable, str(ROOT / "scripts/schema_release.py"), "--changed"],
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/schema_release.py"), "--changed",
+                                     "--baseline", str(baseline)],
                                     cwd=root, env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("HEAD is main itself", result.stdout)
             self.assertEqual(calls.read_text().split(), compared)
 
+
+    def test_cut_writes_the_baseline_that_exact_requires(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, tools = Path(folder) / "repo", Path(folder) / "bin"
+            (root / "scripts").mkdir(parents=True); tools.mkdir()
+            shutil.copyfile(ROOT / "scripts/schema_release.py", root / "scripts/schema_release.py")
+            # A schema test run that passes unless CARGO_EXIT says otherwise; the name is the ninth argument.
+            (tools / "cargo").write_text("#!/bin/sh\nprintf 'test %s ... ok\\ntest result: ok. 1 passed; "
+                                         "0 failed; 0 ignored; 0 measured; 3 filtered out\\n' \"$9\"\n"
+                                         "exit \"${CARGO_EXIT:-0}\"\n")
+            (tools / "cargo").chmod(0o755)
+            env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+            env.update(PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder, GIT_CONFIG_NOSYSTEM="1")
+            schemas, release = root / "crates/biomcp-types/schemas", root / "release"
+            schemas.mkdir(parents=True); release.mkdir()
+            version = lambda number: (root / "Cargo.toml").write_text(f'[workspace.package]\nversion = "{number}"\n')
+            version("1.2.3")
+            for name in ("b.json", "a.json"):
+                (schemas / name).write_text(json.dumps({"$id": name}) + "\n")
+
+            def git(*args):
+                return subprocess.run(["git", "-C", str(root), *args], env=env, check=True,
+                                      capture_output=True, text=True).stdout.strip()
+
+            def run(*args, **extra):
+                return subprocess.run([sys.executable, str(root / "scripts/schema_release.py"), *args],
+                                      cwd=root, env=dict(env, **extra), capture_output=True, text=True)
+
+            git("init", "-q", "-b", "main")
+            git("config", "user.name", "Fixture"); git("config", "user.email", "fixture@example.invalid")
+            git("add", "."); git("commit", "-qm", "Schemas")
+            # The previous release's baseline, holding a.json only, with a review.
+            previous = io.BytesIO()
+            with tarfile.open(fileobj=previous, mode="w:gz") as tree:
+                tree.add(schemas / "a.json", arcname="a.json")
+            (release / "schema-baseline.tar.gz").write_bytes(previous.getvalue())
+            (release / "schema-baseline.json").write_text(json.dumps({
+                "version": "1.2.2", "status": "released", "source_commit": git("rev-parse", "HEAD"),
+                "archive": "schema-baseline.tar.gz", "schemas": ["a.json"],
+                "sha256": hashlib.sha256(previous.getvalue()).hexdigest()}))
+            (release / "schema-reviews.json").write_text('{"successors": []}\n')
+            git("add", "."); git("commit", "-qm", "Previous baseline")
+            source = git("rev-parse", "HEAD")
+            # An empty commit, as make passes when SOURCE_COMMIT is unset, refuses instead of comparing.
+            result = run("--cut", "")
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn("pass SOURCE_COMMIT", result.stderr)
+            self.assertEqual(git("status", "--porcelain"), "", "a refused cut writes nothing")
+            # The cut refuses when the schemas fail the comparison with the previous baseline.
+            result = run("--cut", "main", CARGO_EXIT="1")
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(git("status", "--porcelain"), "", "a refused cut writes nothing")
+            result = run("--cut", "main")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("comparing with the previous baseline", result.stdout)
+            manifest = json.loads((release / "schema-baseline.json").read_text())
+            archive = (release / "schema-baseline.tar.gz").read_bytes()
+            self.assertEqual(manifest, {
+                "version": "1.2.3", "status": "release-candidate", "source_commit": source,
+                "archive": "schema-baseline.tar.gz", "sha256": hashlib.sha256(archive).hexdigest(),
+                "schemas": ["a.json", "b.json"]})
+            self.assertEqual(json.loads((release / "schema-reviews.json").read_text()), {})
+            self.assertEqual(run("--cut", "main").returncode, 0)
+            self.assertEqual((release / "schema-baseline.tar.gz").read_bytes(), archive, "the cut is deterministic")
+            git("add", "."); git("commit", "-qm", "Cut")
+            # The default comparison is exact once the baseline names the workspace version.
+            for args in (["--exact"], []):
+                result = run(*args)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("equals the generated schemas: 2 files", result.stdout)
+            git("checkout", "-q", "-b", "elsewhere"); (root / "notes.md").write_text("x\n")
+            git("add", "."); git("commit", "-qm", "Elsewhere")
+            self.assertEqual(run("--cut", "elsewhere").returncode, 0)
+            git("add", "."); git("commit", "-qm", "Cut elsewhere"); git("checkout", "-q", "main")
+            both, explicit = (["--exact"], []), (["--exact"],)
+            for change, error, modes in (
+                    (lambda: git("checkout", "-q", "elsewhere", "--", "release"), "is not an ancestor of HEAD", both),
+                    (lambda: (schemas / "c.json").write_text("{}\n"), "1 differ: c.json", both),
+                    (lambda: (schemas / "a.json").write_text("{}\n"), "1 differ: a.json", both),
+                    (lambda: (release / "schema-reviews.json").write_text('{"successors": []}\n'),
+                     "schema-reviews.json must be {}", both),
+                    (lambda: version("1.2.4"), "is not the workspace version 1.2.4", explicit)):
+                with self.subTest(error=error):
+                    change()
+                    for args in modes:
+                        result = run(*args)
+                        self.assertNotEqual(result.returncode, 0, result.stdout)
+                        self.assertIn(error, result.stderr)
+                    git("checkout", "-q", "HEAD", "--", "."); git("clean", "-qfd", "--", str(schemas))
+            # A baseline of an earlier version only needs compatibility.
+            version("1.2.4")
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("equals the generated schemas", result.stdout)
+            (schemas / "a.json").write_text("{}\n")
+            result = run("--cut", source)
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn(f"not those of {source}; 1 differ: a.json", result.stderr)
 
 if __name__ == "__main__":
     unittest.main()

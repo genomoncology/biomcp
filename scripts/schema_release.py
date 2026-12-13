@@ -1,7 +1,14 @@
 """Generate checked-in schemas or compare them with the release schema set.
 
 Print a baseline summary and the selected Rust contract test result.
-Generation checks compatibility before writing. No baseline update occurs.
+Generation checks compatibility before writing. Only --cut writes a baseline.
+
+With --cut COMMIT, as each release does once before its tag (release/qualification.md), write the
+baseline from the checked-in schemas and empty the reviews. The cut refuses unless COMMIT's schemas
+are the same bytes and the schemas pass the comparison with the previous baseline and its reviews.
+With --exact, as the tag workflow runs it, also fail unless the baseline names the workspace
+version and an ancestor of HEAD, no review remains, and the generated schemas equal the baseline
+byte for byte. Once the baseline names the workspace version, the gates' comparison is exact.
 
 With --changed, as the landing gate runs it (0997), compare only when the branch changed
 the comparison's inputs since it left main: the reply types and their checked-in schemas
@@ -10,6 +17,7 @@ workspace manifest, lock file, toolchain or Makefile. When no base can be found,
 base itself, as main is at release, it compares (1415).
 """
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -19,9 +27,11 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BASELINE = ROOT / "release/schema-baseline.json"
+SCHEMAS = "crates/biomcp-types/schemas"
 # The schema checks are the schemas module of the types crate's one test program (1454).
 GENERATION_TEST = "schemas::checked_in_schemas_match_types"
 BASE_REF = os.environ.get("SCHEMA_RELEASE_BASE", "origin/main")
@@ -140,18 +150,130 @@ def check(path):
         run_schema_test(GENERATION_TEST, environment)
 
 
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
+
+
+def folder_schemas(folder):
+    """Every file in a schema folder, by name."""
+    return {path.name: path.read_bytes() for path in sorted(folder.iterdir()) if path.is_file()}
+
+
+def committed_schemas(commit):
+    """Every file in a commit's schema folder, by name."""
+    data = git("archive", "--format=tar", commit, SCHEMAS)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as tree:
+        return {Path(member.name).name: tree.extractfile(member).read()
+                for member in tree.getmembers() if member.isfile()}
+
+
+def workspace_version():
+    with (ROOT / "Cargo.toml").open("rb") as manifest:
+        version = tomllib.load(manifest).get("workspace", {}).get("package", {}).get("version")
+    if not isinstance(version, str):
+        raise ValueError("Cargo.toml names no workspace package version")
+    return version
+
+
+def differences(old, new):
+    names = sorted(name for name in old.keys() | new.keys() if old.get(name) != new.get(name))
+    return f"{len(names)} differ: {', '.join(names[:5])}{', ...' if len(names) > 5 else ''}"
+
+
+def pack(schemas):
+    """A tar.gz of the schemas whose bytes depend only on their names and contents."""
+    raw = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as packed:
+        with tarfile.open(fileobj=packed, mode="w", format=tarfile.USTAR_FORMAT) as tree:
+            for name, data in sorted(schemas.items()):
+                member = tarfile.TarInfo(name)
+                member.size, member.mode = len(data), 0o644
+                tree.addfile(member, io.BytesIO(data))
+    return raw.getvalue()
+
+
+def cut(path, commit):
+    if not commit:
+        raise ValueError("the cut needs the main commit whose schemas it holds; pass SOURCE_COMMIT")
+    source = git("rev-parse", "--verify", f"{commit}^{{commit}}").decode().strip()
+    schemas, committed = folder_schemas(ROOT / SCHEMAS), committed_schemas(source)
+    if not schemas or committed != schemas:
+        raise ValueError(f"the checked-in schemas are not those of {source}; {differences(committed, schemas)}")
+    print("schema-release: comparing with the previous baseline before the cut", flush=True)
+    check(path)
+    archive = pack(schemas)
+    name = f"{path.stem}.tar.gz"
+    (path.parent / name).write_bytes(archive)
+    metadata = {
+        "version": workspace_version(), "status": "release-candidate", "source_commit": source,
+        "archive": name, "sha256": hashlib.sha256(archive).hexdigest(), "schemas": sorted(schemas),
+    }
+    path.write_text(json.dumps(metadata, indent=2) + "\n")
+    path.with_name("schema-reviews.json").write_text("{}\n")
+    load_baseline(path)
+    print(f"Schema baseline cut: {len(schemas)} schemas from {source}; reviews emptied", flush=True)
+
+
+def released_here(path):
+    """Refuse a baseline that is not this version's cut, made from this commit's history, with no review."""
+    metadata, _ = load_baseline(path)
+    if metadata["version"] != workspace_version():
+        raise ValueError(f"baseline version {metadata['version']} is not the workspace version "
+                         f"{workspace_version()}; cut the release baseline")
+    reviews = path.with_name("schema-reviews.json")
+    if not reviews.exists() or json.loads(reviews.read_text()) != {}:
+        raise ValueError(f"{reviews.name} must be {{}} once the baseline is cut; cut the release baseline")
+    source = metadata["source_commit"]
+    found = subprocess.run(["git", "merge-base", "--is-ancestor", source, "HEAD"], cwd=ROOT,
+                           capture_output=True, text=True)
+    if found.returncode == 1:
+        raise ValueError(f"baseline source commit {source} is not an ancestor of HEAD")
+    if found.returncode:
+        raise ValueError(f"cannot tell whether {source} is an ancestor of HEAD: {found.stderr.strip()}; "
+                         "fetch the full history")
+
+
+def exact(path):
+    released_here(path)
+    check(path)
+    metadata, data = load_baseline(path)
+    with tempfile.TemporaryDirectory(prefix="biomcp-schema-baseline-") as folder:
+        extract_baseline(metadata, data, Path(folder))
+        baseline, generated = folder_schemas(Path(folder)), folder_schemas(ROOT / SCHEMAS)
+    # The check above showed the checked-in schemas are the generated ones.
+    if baseline != generated:
+        raise ValueError(f"generated schemas are not the baseline's; {differences(baseline, generated)}")
+    print(f"Schema baseline equals the generated schemas: {len(generated)} files", flush=True)
+
+
+def compare(path):
+    """The gates' comparison: exact once the baseline names the workspace version (1495)."""
+    if load_baseline(path)[0]["version"] == workspace_version():
+        exact(path)
+    else:
+        check(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=DEFAULT_BASELINE)
     parser.add_argument("--generate", action="store_true", help="regenerate checked-in schemas")
     parser.add_argument("--changed", action="store_true",
                         help="compare only when the branch changed the comparison's inputs")
+    parser.add_argument("--cut", metavar="COMMIT",
+                        help="write the baseline from the checked-in schemas, which must equal COMMIT's")
+    parser.add_argument("--exact", action="store_true",
+                        help="also require the generated schemas to equal the baseline")
     args = parser.parse_args()
     try:
         if args.generate:
             generate()
+        elif args.cut is not None:
+            cut(args.baseline, args.cut)
+        elif args.exact:
+            exact(args.baseline)
         elif not args.changed or changed():
-            check(args.baseline)
+            compare(args.baseline)
     except (OSError, ValueError, tarfile.TarError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"schema release gate: {error}\n")
 

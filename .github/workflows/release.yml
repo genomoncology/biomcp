@@ -105,6 +105,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          # The schema comparison checks that the baseline's source commit is an ancestor.
+          fetch-depth: ${{ matrix.platform == 'manylinux_2_28_x86_64' && 2147483647 || 1 }}
+          fetch-tags: false
       - name: Read release tool pins
         id: tools
         shell: bash
@@ -167,9 +170,9 @@ jobs:
         env:
           BUILD_IMAGE: ${{ matrix.image }}
         run: make release-linux
-      - name: Compare the candidate schemas with the released baseline
+      - name: Compare the candidate schemas with the release baseline, byte for byte
         if: matrix.platform == 'manylinux_2_28_x86_64'
-        run: make schema-release-check
+        run: make schema-release-exact
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-${{ matrix.platform }}
