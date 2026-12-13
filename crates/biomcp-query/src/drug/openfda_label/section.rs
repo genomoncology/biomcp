@@ -77,11 +77,23 @@ pub(super) fn select(
     let offset = query.section_offset().unwrap_or(0);
     let limit = fragment_limit(query);
     let identity = record.label_header()?;
+    let mut matching = Box::default();
     let (data, subsection_hint) = if let Some(asked) = subsection {
-        subsection_text(record, query, heading, asked, cx.label_bytes, &identity)?
+        subsection_text(
+            record,
+            query,
+            heading,
+            asked,
+            cx.label_bytes,
+            &identity,
+            &mut matching,
+        )?
     } else {
         (record.label(heading, offset, limit, cx.label_bytes)?, None)
     };
+    if !matching.is_empty() {
+        ambiguous(out);
+    }
     let label = section_page(query, cx.fresh, fetched, data, out);
     let hint = if let Some(message) = subsection_hint {
         Some(
@@ -97,7 +109,7 @@ pub(super) fn select(
         hint,
         outline: biodata::DrugLabelOutline {
             recent_major_changes,
-            sections: Box::default(),
+            sections: matching,
         },
         label,
     })
@@ -105,6 +117,23 @@ pub(super) fn select(
     Ok(())
 }
 
+/// BioMCP's own pointer to the headings an ambiguous subsection matched, which the reply lists
+/// in `sections`; it quotes none of them.
+const AMBIGUOUS: &str = "More than one subsection matches; sections lists them. To read one, set \
+    label_section (--label-section on the command line) to the section name, a colon and that \
+    subsection's number.";
+
+/// A subsection that matches several headings is an unsettled lookup, as an ambiguous name is
+/// elsewhere: the reply is `partial` and names the listed headings as what is missing.
+fn ambiguous(out: &mut Outcome) {
+    if out.status() == biomcp_types::Status::Complete {
+        crate::status::item(out, true, false, true);
+    }
+    crate::status::missing(out, biodata::text!("/result/sections"), SOURCE, None);
+}
+
+/// The selected subsection's text, or the hint saying why there is none. When several
+/// subsections match, `matching` receives each of their headings as the label prints it.
 fn subsection_text(
     record: &source::Record,
     query: &DrugGet,
@@ -112,6 +141,7 @@ fn subsection_text(
     asked: &str,
     budget: usize,
     identity: &biomcp_types::DrugHeader,
+    matching: &mut Box<[biodata::Text]>,
 ) -> Result<(Option<DrugLabelText>, Option<String>), RequestError> {
     let offset = query.section_offset().unwrap_or(0);
     let limit = fragment_limit(query);
@@ -126,20 +156,8 @@ fn subsection_text(
             )),
         ),
         SubsectionPage::Ambiguous(matches) => {
-            let shown = matches
-                .iter()
-                .take(2)
-                .map(|heading| heading.heading.as_str())
-                .collect::<Vec<_>>()
-                .join(", ");
-            let more = if matches.len() > 2 { " and others" } else { "" };
-            (
-                None,
-                Some(format!(
-                    "In {}, subsection {asked:?} is ambiguous in {heading}: {shown}{more}",
-                    label_name(identity)
-                )),
-            )
+            *matching = matches.into_iter().map(|heading| heading.heading).collect();
+            (None, Some(AMBIGUOUS.to_owned()))
         }
     })
 }

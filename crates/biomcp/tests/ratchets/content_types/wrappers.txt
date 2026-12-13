@@ -547,7 +547,7 @@ crates/biomcp-types/src/drug/response.rs::DrugCivic | section-holder | seeded: r
 crates/biomcp-types/src/drug/response.rs::DrugInteractions | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/response.rs::DrugInteractions.hint | BioMCP's sentence on what DDInter's files hold and whether they name the caller's partner drug
 crates/biomcp-types/src/drug/response.rs::DrugLabel | section-holder | seeded: reply card, page, section or computed aggregate
-crates/biomcp-types/src/drug/response.rs::DrugLabel.hint | BioMCP's sentence on how to read a section, which requested section the label lacks, or why none returned text; it may name the label and, for an ambiguous subsection, quote up to two of its headings so the caller can pick one
+crates/biomcp-types/src/drug/response.rs::DrugLabel.hint | BioMCP's sentence on how to read a section, which requested section the label lacks, or why none returned text; it may name the label; for an ambiguous subsection it is one fixed sentence pointing to the matching headings listed in sections, and quotes none of them
 crates/biomcp-types/src/drug/response.rs::DrugLabelFragment | text-window | a window over text BioMCP read, with offsets
 crates/biomcp-types/src/drug/response.rs::DrugLabelFragment.characters | a position in the text BioMCP pages
 crates/biomcp-types/src/drug/response.rs::DrugLabelFragment.source_offset | a position in the text BioMCP pages
@@ -586,7 +586,7 @@ crates/biomcp-types/src/drug/sections.rs::DrugCivicPart | section-holder | seede
 crates/biomcp-types/src/drug/sections.rs::DrugInteractionsPart | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/sections.rs::DrugInteractionsPart.hint | BioMCP's sentence on what DDInter's files hold and whether they name the caller's partner drug
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart | section-holder | seeded: reply card, page, section or computed aggregate
-crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.hint | BioMCP's sentence on how to read a section, which requested section the label lacks, or why none returned text; it may name the label and, for an ambiguous subsection, quote up to two of its headings so the caller can pick one
+crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.hint | BioMCP's sentence on how to read a section, which requested section the label lacks, or why none returned text; it may name the label; for an ambiguous subsection it is one fixed sentence pointing to the matching headings listed in sections, and quotes none of them
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.label_section | the label heading the caller asked for, as given: the request
 crates/biomcp-types/src/drug/sections.rs::DrugRegulatoryPart | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/sections.rs::DrugSectionPart | section-holder | seeded: reply card, page, section or computed aggregate
