@@ -1221,13 +1221,6 @@ Options:
           [default: false]
           [possible values: true, false]
 
-      --expand-drug-names[=<expand_drug_names>]
-          FAERS no-op.
-          FAERS: accepted for one release and changes nothing; FAERS widens drug names by default.
-
-          [default: false]
-          [possible values: true, false]
-
       --limit <limit>
           Report headers, reaction terms or VAERS rows; default five.
 
@@ -1239,17 +1232,11 @@ Options:
           FAERS name snapshot.
           Keep the returned FAERS name resolution and filters.
 
-      --offline[=<offline>]
-          Read local data without source requests.
-
-          [default: false]
-          [possible values: true, false]
-
       --offset <offset>
           Report row offset; counts need zero. VAERS needs its snapshot.
 
-      --fresh[=<fresh>]
-          Request fresh source data instead of cached replies.
+      --offline[=<offline>]
+          Read local data without source requests.
 
           [default: false]
           [possible values: true, false]
@@ -1257,6 +1244,12 @@ Options:
       --problem <problem>
           MAUDE product problem.
           MAUDE phrase on source product_problems.
+
+      --fresh[=<fresh>]
+          Request fresh source data instead of cached replies.
+
+          [default: false]
+          [possible values: true, false]
 
       --product-code <product_code>...
           MAUDE product codes; OR.
@@ -1307,8 +1300,6 @@ Any (default) counts all roles, including concomitant. Suspect checks whole name
 MAUDE report event type on source event_type: malfunction, injury, death or other. Reports with an empty or "No answer provided" event type match no value and fall outside every event-type count. Value form: string; example: --event-type malfunction.
 - `--exact-term`: Search typed drug names only.
 FAERS searches other names by default. This keeps the typed names, as MAUDE and VAERS always do. Value form: boolean; example: --exact-term.
-- `--expand-drug-names`: FAERS no-op.
-FAERS: accepted for one release and changes nothing; FAERS widens drug names by default. Value form: boolean; example: --expand-drug-names.
 - `--limit`: Report headers, reaction terms or VAERS rows; default five. Value form: integer; example: --limit 1.
 - `--manufacturer`: MAUDE manufacturer.
 MAUDE manufacturer phrase on device.manufacturer_d_name. A report may list several devices; filters may match different devices. Value form: string; example: --manufacturer 'Synthetic maker'.
@@ -1479,17 +1470,14 @@ Options:
           [default: false]
           [possible values: true, false]
 
-      --expand-drug-names[=<expand_drug_names>]
-          Accepted for one release. Name widening is already automatic where supported.
-
-          [default: false]
-          [possible values: true, false]
-
       --firm <firm>
           Exact phrase in the published recall firm name.
 
       --indication <indication>
           Exact Indications and Usage wording. No disease synonyms. Drug names narrow results.
+
+      --initiated-from <initiated_from>
+          Earliest recall initiation day, inclusive (YYYY-MM-DD).
 
       --offline[=<offline>]
           Read local data without source requests.
@@ -1502,9 +1490,6 @@ Options:
 
           [default: false]
           [possible values: true, false]
-
-      --initiated-from <initiated_from>
-          Earliest recall initiation day, inclusive (YYYY-MM-DD).
 
       --initiated-to <initiated_to>
           Latest recall initiation day, inclusive (YYYY-MM-DD).
@@ -1569,7 +1554,6 @@ Paging: --limit and --offset.
 - `--classification`: FDA recall classification. Value form: string; example: 'Class II'; only with --source fda-drug-recall.
 - `--device`: FDA presentation device. Ignores case. Value form: string; example: Autoinjector; only with --source purple-book.
 - `--exact-term`: Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA. Value form: boolean; example: --exact-term.
-- `--expand-drug-names`: Accepted for one release. Name widening is already automatic where supported. Value form: boolean; example: --expand-drug-names.
 - `--firm`: Exact phrase in the published recall firm name. Value form: string; example: Apotex; only with --source fda-drug-recall.
 - `--indication`: Exact Indications and Usage wording. No disease synonyms. Drug names narrow results. Value form: string; example: melanoma; only with --source openfda-label.
 - `--initiated-from`: Earliest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-01-01; only with --source fda-drug-recall.

@@ -3577,10 +3577,6 @@
           "description": "Search typed drug names only.\nFAERS searches other names by default. This keeps the typed names, as MAUDE and VAERS always do.",
           "type": "boolean"
         },
-        "expand_drug_names": {
-          "description": "FAERS no-op.\nFAERS: accepted for one release and changes nothing; FAERS widens drug names by default.",
-          "type": "boolean"
-        },
         "limit": {
           "default": 5,
           "description": "Report headers, reaction terms or VAERS rows; default five.",
@@ -4096,10 +4092,6 @@
         },
         "exact_term": {
           "description": "Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA.",
-          "type": "boolean"
-        },
-        "expand_drug_names": {
-          "description": "Accepted for one release. Name widening is already automatic where supported.",
           "type": "boolean"
         },
         "firm": {

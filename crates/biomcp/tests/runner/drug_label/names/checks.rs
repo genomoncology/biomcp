@@ -74,23 +74,9 @@ fn snapshots(env: &Environment, first: &Value) -> Check {
     *changed.get_mut(field + 1).ok_or("indication value")? = "Changed".into();
     let failed = invoke(env, changed, 3)?;
     crate::runner::action(&failed, "restart")?;
-    for input in ["NDA202155", "095a08ac-cf0e-497e-a682-ddef38d6b29c"] {
-        let mut native = args(true);
-        *native.get_mut(2).ok_or("input")? = input.into();
-        invoke(env, native, 2)?;
-    }
     let mut bad = args(false);
     bad.extend(["--name-snapshot".into(), "synthetic-missing".into()]);
     invoke(env, bad, 2)?;
-    for source in ["mychem", "chembl"] {
-        let mut bad = args(true);
-        let field = bad
-            .iter()
-            .position(|word| word == "--source")
-            .ok_or("source")?;
-        *bad.get_mut(field + 1).ok_or("source value")? = source.into();
-        invoke(env, bad, 2)?;
-    }
     Ok(())
 }
 pub(super) fn controls() -> Check {
@@ -196,7 +182,7 @@ fn typed(env: &Environment) -> Check {
             json!({
                 "name":"drug", "arguments":{"action":"search", "search":{
                     "query":"Typed drug", "source":"openfda-label", "limit":1,
-                    "expand_drug_names":true, "indication":"Synthetic indication"
+                    "indication":"Synthetic indication"
                 }}
             }),
         )],
@@ -233,9 +219,7 @@ fn identities(env: &Environment, first: &Value, second: &Value) -> Check {
             return Err(format!("native SPL identity or version changed: {value}"));
         }
         let get = crate::runner::action(value, "disambiguate")?;
-        if get.get(2).map(String::as_str) != Some(id)
-            || get.iter().any(|s| s == "--expand-drug-names")
-        {
+        if get.get(2).map(String::as_str) != Some(id) {
             return Err(format!("SPL read was expanded: {get:?}"));
         }
         let card = invoke(env, get, 0)?;

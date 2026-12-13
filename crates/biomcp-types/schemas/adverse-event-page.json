@@ -279,10 +279,6 @@
           "description": "Search typed drug names only.\nFAERS searches other names by default. This keeps the typed names, as MAUDE and VAERS always do.",
           "type": "boolean"
         },
-        "expand_drug_names": {
-          "description": "FAERS no-op.\nFAERS: accepted for one release and changes nothing; FAERS widens drug names by default.",
-          "type": "boolean"
-        },
         "limit": {
           "default": 5,
           "description": "Report headers, reaction terms or VAERS rows; default five.",

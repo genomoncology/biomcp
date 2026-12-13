@@ -161,7 +161,6 @@ pub(crate) const FAERS_REACTION: (&str, &[&str]) = (
 pub(crate) const FAERS_NAMES: (&str, &[&str]) = (
     "adverse-event-search/explicit-aliases-and-frozen-pages",
     &[
-        "option search adverse-event --expand-drug-names",
         "option search adverse-event --exact-term",
         "option search adverse-event --name-snapshot",
     ],
@@ -213,7 +212,6 @@ pub(crate) const HOTSPOTS: (&str, &[&str]) = (
 pub(crate) const LABEL_NAMES: (&str, &[&str]) = (
     "drug-label/explicit-alias-native-union",
     &[
-        "option search drug --expand-drug-names",
         "option search drug --exact-term",
         "option search drug --name-snapshot",
     ],

@@ -128,7 +128,6 @@ Search five report headers by default. MAUDE accepts device text or a manufactur
 | `drug_role` | [Reply_AdverseEventDrugRole](#reply_adverseeventdrugrole) or null | FAERS drug role.<br />Any (default) counts all roles, including concomitant. Suspect checks whole names on suspect entries. Narrow by receipt date. Report searches only for suspect. Optional. |
 | `event_type` | [Reply_MaudeEventType](#reply_maudeeventtype) or null | MAUDE event type.<br />MAUDE report event type on native event_type: malfunction, injury, death or other. Reports with an empty or "No answer provided" event type match no value and fall outside every event-type count. Optional. |
 | `exact_term` | boolean | Search typed drug names only.<br />FAERS searches other names by default. This keeps the typed names, as MAUDE and VAERS always do. Optional. |
-| `expand_drug_names` | boolean | FAERS no-op.<br />FAERS: accepted for one release and changes nothing; FAERS widens drug names by default. Optional. |
 | `limit` | integer (uint32) | Report headers, reaction terms or VAERS rows; default five. Optional. |
 | `manufacturer` | [Reply_Text](#reply_text) or null | MAUDE manufacturer.<br />MAUDE manufacturer phrase on device.manufacturer_d_name. A report may list several devices; filters may match different devices. Optional. |
 | `name_snapshot` | [Reply_Text](#reply_text) or null | FAERS name snapshot.<br />Keep the returned FAERS name resolution and filters. Optional. |
@@ -2372,7 +2371,6 @@ Search one drug source. FDA drug recalls accept a name or native firm, classific
 | `classification` | [Reply_DrugRecallClassification](#reply_drugrecallclassification) or null | FDA recall classification. Optional. |
 | `device` | [Reply_Text](#reply_text) or null | FDA presentation device. Ignores case. Optional. |
 | `exact_term` | boolean | Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA. Optional. |
-| `expand_drug_names` | boolean | Accepted for one release. Name widening is already automatic where supported. Optional. |
 | `firm` | [Reply_Text](#reply_text) or null | Exact phrase in the published recall firm name. Optional. |
 | `indication` | [Reply_Text](#reply_text) | Exact Indications and Usage wording. No disease synonyms. Drug names narrow results. Optional. |
 | `initiated_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest recall initiation day, inclusive (YYYY-MM-DD). Optional. |

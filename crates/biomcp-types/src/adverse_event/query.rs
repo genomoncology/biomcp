@@ -55,9 +55,6 @@ struct SearchFields {
         Suspect checks whole names on suspect entries. Narrow by receipt date. Report searches only for suspect."]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     drug_role: Option<AdverseEventDrugRole>,
-    #[doc = "FAERS no-op.\nFAERS: accepted for one release and changes nothing; FAERS widens drug names by default."]
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    expand_drug_names: bool,
     #[doc = "Search typed drug names only.\nFAERS searches other names by default. This keeps the typed names, as MAUDE and VAERS always do."]
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     exact_term: bool,
@@ -318,7 +315,6 @@ impl AdverseEventSearch {
             text: None,
             drug: Vec::new(),
             drug_role: None,
-            expand_drug_names: false,
             exact_term: false,
             name_snapshot: None,
             manufacturer: None,

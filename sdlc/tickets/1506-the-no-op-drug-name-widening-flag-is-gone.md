@@ -1,6 +1,7 @@
 # 1506 — The no-op drug-name widening flag is gone
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 4d4a21c5a04da064f423c4912e69751a5f119596
 
 ## Outcome
 

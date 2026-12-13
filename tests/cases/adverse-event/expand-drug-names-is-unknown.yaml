@@ -1,0 +1,30 @@
+{
+  "feature": "query-validation",
+  "live_check": "local-only validation; no source requests",
+  "story": "FAERS widens drug names by default, so there is no --expand-drug-names option: adverse-event search refuses it as an unknown option and offers the same call without it.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "apixaban",
+        "--source",
+        "faers",
+        "--expand-drug-names"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--expand-drug-names",
+        "/error/message": "Unknown option --expand-drug-names. Use an option listed in valid_values or follow the suggested call.",
+        "/next/0/args": [
+          "search",
+          "adverse-event",
+          "apixaban"
+        ]
+      }
+    }
+  ]
+}

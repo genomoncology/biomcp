@@ -72,9 +72,6 @@ struct SearchFields {
     )]
     #[cfg_attr(feature = "schema", schemars(with = "Text"))]
     query: Option<Text>,
-    /// Accepted for one release. Name widening is already automatic where supported.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    expand_drug_names: bool,
     /// Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     exact_term: bool,
@@ -315,7 +312,6 @@ impl DrugSearch {
     pub fn named(query: Text, source: DrugSource, limit: u32) -> Result<Self, QueryInvalid> {
         SearchFields {
             query: Some(query),
-            expand_drug_names: false,
             exact_term: false,
             name_snapshot: None,
             indication: None,
@@ -548,12 +544,6 @@ fn widens(fields: &SearchFields) -> bool {
 
 fn validate_names(query: &DrugSearch) -> Result<(), QueryInvalid> {
     let fields = &query.0;
-    if fields.expand_drug_names && fields.exact_term {
-        return Err(QueryInvalid::new(&["expand_drug_names", "exact_term"]));
-    }
-    if fields.expand_drug_names && !widens(fields) {
-        return Err(QueryInvalid::new(&["source", "query", "expand_drug_names"]));
-    }
     if fields.name_snapshot.is_some() && !widens(fields) {
         return Err(QueryInvalid::new(&["exact_term", "name_snapshot"]));
     }

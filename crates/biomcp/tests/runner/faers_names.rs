@@ -134,15 +134,10 @@ fn args(expand: bool) -> Vec<String> {
     let mut words = ["search", "adverse-event", "Typed drug", "--limit", "1"]
         .map(str::to_owned)
         .to_vec();
-    // The retired opt-in is still accepted and changes nothing; the opt-out searches as typed.
-    words.push(
-        if expand {
-            "--expand-drug-names"
-        } else {
-            "--exact-term"
-        }
-        .into(),
-    );
+    // Names widen by default; the opt-out searches as typed.
+    if !expand {
+        words.push("--exact-term".into());
+    }
     words
 }
 
@@ -293,11 +288,6 @@ fn controls() -> Check {
         return Err("disabled name lookup ran".into());
     }
     let (env, stub, _) = setup(0, json!({}))?;
-    for source in ["vaers", "maude"] {
-        let mut words = args(true);
-        words.extend(["--source".into(), source.into()]);
-        invoke(&env, words, 2)?;
-    }
     let first = invoke(&env, args(true), 0)?;
     snapshots(&env, &first)?;
     let mut changed = super::action(&first, "page")?;

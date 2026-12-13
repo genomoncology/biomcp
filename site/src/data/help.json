@@ -2885,13 +2885,6 @@
           "required": false
         },
         {
-          "name": "--expand-drug-names",
-          "default": "false",
-          "description": "FAERS no-op.\nFAERS: accepted for one release and changes nothing; FAERS widens drug names by default. Value form: boolean; example: --expand-drug-names.",
-          "value_type": "boolean",
-          "required": false
-        },
-        {
           "name": "--limit",
           "default": "5",
           "description": "Report headers, reaction terms or VAERS rows; default five. Value form: integer; example: --limit 1.",
@@ -3568,13 +3561,6 @@
           "name": "--exact-term",
           "default": "false",
           "description": "Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA. Value form: boolean; example: --exact-term.",
-          "value_type": "boolean",
-          "required": false
-        },
-        {
-          "name": "--expand-drug-names",
-          "default": "false",
-          "description": "Accepted for one release. Name widening is already automatic where supported. Value form: boolean; example: --expand-drug-names.",
           "value_type": "boolean",
           "required": false
         },

@@ -1,6 +1,6 @@
 {
   "feature": "adverse-event-search",
-  "story": "FAERS widens a drug name by default, leaving out the names openFDA cannot take or that name another product, lists each with its reason in one notice on FAERS, and the search completes with the native report total; the retired --expand-drug-names flag changes nothing.",
+  "story": "FAERS widens a drug name by default, leaving out the names openFDA cannot take or that name another product, lists each with its reason in one notice on FAERS, and the search completes with the native report total.",
   "live_check": "public",
   "verified": "The actual CLI recorded these replies from the public sources on 2026-11-11 with --record (job j38138). Before this change the apixaban search failed outright because openFDA rejected the query holding \"apixabán\" and \"Eliquis&reg;\"; it now finds 282,308 reports against 69,029 for the typed name alone. Valsartan's ChEMBL record states 19 names, 13 of them \"component of\" names. FAERS rows keep only report identity, version, seriousness and receipt date; totals and metadata are unchanged. The valsartan MyChem page keeps three of its 50 product rows and its total of 175: the lookup reads a partial page as unsettled either way and moves on to ChEMBL's record. That record is read from MyChem's copy of ChEMBL, recorded from the public source on 2026-11-12 for ticket 0843; it states the same 19 names in the same order as ChEMBL's own API did. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: valsartan's record adds cardopan and valsartanin (271,006 reports) and still leaves out its 13 \"component of\" names; apixaban finds 282,309.",
   "replay": "adverse-event/faers-widened-names",
@@ -44,8 +44,7 @@
         "--source",
         "faers",
         "--limit",
-        "1",
-        "--expand-drug-names"
+        "1"
       ],
       "expect": {
         "/status": "complete",

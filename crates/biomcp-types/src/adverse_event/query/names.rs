@@ -2,12 +2,6 @@
 use super::{AdverseEventSearch, AdverseEventSource, QueryInvalid, SearchFields, Text};
 
 pub(super) fn validate(fields: &SearchFields) -> Result<(), QueryInvalid> {
-    if fields.expand_drug_names && fields.source() != AdverseEventSource::Faers {
-        return Err(QueryInvalid::new(&["source", "expand_drug_names"]));
-    }
-    if fields.expand_drug_names && fields.exact_term {
-        return Err(QueryInvalid::new(&["expand_drug_names", "exact_term"]));
-    }
     if fields.name_snapshot.is_some() && !widens(fields) {
         return Err(QueryInvalid::new(&["exact_term", "name_snapshot"]));
     }
@@ -46,7 +40,6 @@ impl AdverseEventSearch {
             .map(|name| name.text().clone())
             .filter(|name| fields.text.as_ref().is_none_or(|text| text != name))
             .collect();
-        fields.expand_drug_names = false;
         fields.exact_term = true;
         fields.name_snapshot = None;
         Self::try_from(fields).map(crate::ResolvedSearch::stated)

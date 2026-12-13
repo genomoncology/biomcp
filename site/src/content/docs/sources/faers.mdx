@@ -48,7 +48,7 @@ FAERS refuses a `--drug` value containing a standalone OR between names, regardl
 
 FAERS widens a drug name by default: it looks up the drug's other names through the drug-name resolver and searches them with the typed name in one [native](/concepts/glossary/#native) OR query. The reply carries one notice on FAERS that lists the names searched and each name left out with its reason. FAERS supplies the report total for that one query, never a sum of per-name counts, and the names found do not claim every report for the drug.
 
-Add `--exact-term` to search only the typed names. `--expand-drug-names` is still accepted for one release and changes nothing, except that it is refused with `--exact-term`. Caller source/component exclusions and name/query limits still apply. Failed name sources appear as skipped, including when a later source supplies names. If no source resolves a name after a lookup failure, FAERS searches that name as typed and returns a partial result with an incomplete entry.
+Add `--exact-term` to search only the typed names. Caller source/component exclusions and name/query limits still apply. Failed name sources appear as skipped, including when a later source supplies names. If no source resolves a name after a lookup failure, FAERS searches that name as typed and returns a partial result with an incomplete entry.
 
 Returned pages carry `--name-snapshot` to keep their first page's names and evidence without repeating the lookup; keep the filters unchanged. Missing, expired or newly disallowed snapshots offer a restart. Reaction aggregates use the same names. MAUDE and VAERS search the text as typed: MAUDE has no drug field and VAERS takes fixed vaccine codes.
 

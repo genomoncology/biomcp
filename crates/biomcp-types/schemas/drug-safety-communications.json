@@ -361,10 +361,6 @@
           "description": "Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA.",
           "type": "boolean"
         },
-        "expand_drug_names": {
-          "description": "Accepted for one release. Name widening is already automatic where supported.",
-          "type": "boolean"
-        },
         "firm": {
           "anyOf": [
             {

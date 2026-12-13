@@ -32,7 +32,6 @@ biomcp search drug [OPTIONS] [query]
 | `--classification` | string | no |  | `Class I`, `Class II`, `Class III` | FDA recall classification. Value form: string; example: 'Class II'; only with --source fda-drug-recall. |
 | `--device` | string | no |  |  | FDA presentation device. Ignores case. Value form: string; example: Autoinjector; only with --source purple-book. |
 | `--exact-term` | boolean | no |  |  | Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA. Value form: boolean; example: --exact-term. |
-| `--expand-drug-names` | boolean | no |  |  | Accepted for one release. Name widening is already automatic where supported. Value form: boolean; example: --expand-drug-names. |
 | `--firm` | string | no |  |  | Exact phrase in the published recall firm name. Value form: string; example: Apotex; only with --source fda-drug-recall. |
 | `--indication` | string | no |  |  | Exact Indications and Usage wording. No disease synonyms. Drug names narrow results. Value form: string; example: melanoma; only with --source openfda-label. |
 | `--initiated-from` | string | no |  |  | Earliest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-01-01; only with --source fda-drug-recall. |

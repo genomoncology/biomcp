@@ -1,0 +1,54 @@
+{
+  "feature": "query-validation",
+  "live_check": "local-only validation; no source requests",
+  "story": "Drug names widen by default where a source supports it, so there is no --expand-drug-names option: drug search refuses it as an unknown option, from the CLI and from a typed tool call, and offers the same call without it.",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "apixaban",
+        "--source",
+        "openfda-label",
+        "--expand-drug-names"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--expand-drug-names",
+        "/error/message": "Unknown option --expand-drug-names. Use an option listed in valid_values or follow the suggested call.",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "apixaban",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "apixaban",
+            "source": "openfda-label",
+            "expand_drug_names": true
+          }
+        }
+      },
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "expand_drug_names"
+      }
+    }
+  ]
+}
