@@ -45,5 +45,6 @@ source_pacing:
       rate: { requests: 1, seconds: 2 }
       keyed_rate: { requests: 5, seconds: 1 }
       in_flight: 1
+source_timeout_seconds: { default: Each source's declared limit, example: { europepmc: 40, all: 20 } }
 sync_timeout_seconds: { from: biomcp-fetch/src/config_default.rs#sync_budget, example: 900 }
 transcript_fit_seconds: { from: biomcp-query/src/context.rs#FIT_DEADLINE, example: 12 }

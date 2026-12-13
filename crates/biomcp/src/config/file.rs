@@ -120,6 +120,7 @@ pub(crate) struct ConfigFile {
     pub(super) source_data_max_age_days: Option<u32>,
     pub(super) sync_timeout_seconds: Option<std::num::NonZeroU32>,
     pub(super) command_timeout_seconds: Option<std::num::NonZeroU32>,
+    pub(super) source_timeout_seconds: Option<BTreeMap<String, std::num::NonZeroU32>>,
     pub(super) drug_approvals_limit: Option<u32>,
     pub(super) article_access_lookup: Option<bool>,
     pub(super) drug_search_name_limit: Option<std::num::NonZeroUsize>,
@@ -255,6 +256,11 @@ fn diagnose(bytes: &[u8]) -> Result<ConfigFile, ConfigError> {
         source_data_max_age_days: take(&mut map, "source_data_max_age_days")?,
         sync_timeout_seconds: take(&mut map, "sync_timeout_seconds")?,
         command_timeout_seconds: take(&mut map, "command_timeout_seconds")?,
+        source_timeout_seconds: map
+            .remove("source_timeout_seconds")
+            .filter(|v| !v.is_null())
+            .map(source_timeouts)
+            .transpose()?,
         drug_approvals_limit: take(&mut map, "drug_approvals_limit")?,
         article_access_lookup: take(&mut map, "article_access_lookup")?,
         drug_search_name_limit: take(&mut map, "drug_search_name_limit")?,
@@ -346,6 +352,19 @@ pub(crate) fn pacing(
         .into_iter()
         .map(|(name, value)| {
             let field = format!("source_pacing.{name}");
+            serde_json::from_value(value)
+                .map(|value| (name, value))
+                .map_err(|_| ConfigError::field(&field))
+        })
+        .collect()
+}
+
+/// Decode one source's time limit at a time so an error names that source (1516).
+fn source_timeouts(value: Value) -> Result<BTreeMap<String, std::num::NonZeroU32>, ConfigError> {
+    object(value, "source_timeout_seconds")?
+        .into_iter()
+        .map(|(name, value)| {
+            let field = format!("source_timeout_seconds.{name}");
             serde_json::from_value(value)
                 .map(|value| (name, value))
                 .map_err(|_| ConfigError::field(&field))

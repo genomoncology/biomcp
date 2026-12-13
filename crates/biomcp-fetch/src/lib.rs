@@ -163,6 +163,8 @@ pub struct FetchConfig {
     pub source_data_max_age_days: u32,
     /// Per-source budget overrides.
     pub source_deadlines: BTreeMap<biomcp_types::Source, Duration>,
+    /// Budget for every source without its own override; each source's declared one when unset.
+    pub source_deadline_all: Option<Duration>,
     /// Where hostile input is read outside this process; none reads it in this process.
     pub isolate: Option<std::sync::Arc<Isolator>>,
 }
@@ -419,11 +421,6 @@ impl Fetch {
             fresh: matches!(self.mode, Mode::Live { fresh: true }),
         }
     }
-    /// The source's own time limit: the user's setting, else its declared one.
-    fn source_limit(&self, spec: &SourceSpec) -> Duration {
-        let limits = &self.config.source_deadlines;
-        limits.get(&spec.source).copied().unwrap_or(spec.deadline)
-    }
 }
 
 /// One source's requests under a shared absolute deadline.
@@ -500,6 +497,8 @@ pub struct LegReport {
     pub cache_problems: Vec<CacheError>,
     /// A license lookup did not settle every paper, so this leg stored no reply.
     pub license_unchecked: bool,
+    /// The source's own time limit, when it ended this leg's wait before the command's did (1516).
+    pub source_limit: Option<Duration>,
 }
 mod data_age;
 pub use data_age::ReplyMetadata;
@@ -576,12 +575,14 @@ impl Leg<'_> {
     /// Drain one read's report while retaining the source deadline and refreshed bundles.
     /// Call only after all requests contributing to that read have joined.
     pub fn take_report(&self) -> LegReport {
-        std::mem::take(
+        let mut report = std::mem::take(
             &mut *self
                 .report
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner),
-        )
+        );
+        report.source_limit = self.binding_source_limit();
+        report
     }
 }
 

@@ -49,6 +49,7 @@ All top-level settings are optional. [Write config.json](/getting-started/api-ke
 | `reply_cache_max_bytes` | nonnegative integer | 2147483648 | `{"reply_cache_max_bytes":536870912}` | Byte budget for cached replies. |
 | `source_data_max_age_days` | nonnegative integer | 365 | `{"source_data_max_age_days":90}` | Maximum publisher-data age used by [the store](/concepts/glossary/#store). |
 | `source_pacing` | object | Each source's registered limits | `{"source_pacing":{"ncbi-eutils":{"rate":{"requests":1,"seconds":2},"keyed_rate":{"requests":5,"seconds":1},"in_flight":1}}}` | Source-specific limits for request rate, keyed rate and concurrent requests. |
+| `source_timeout_seconds` | object | Each source's declared limit | `{"source_timeout_seconds":{"europepmc":40,"all":20}}` | Each source's request time limit, in seconds, by source name; `all` sets every source without its own entry. See [command deadlines](/getting-started/api-keys/config-file/#give-a-slow-source-more-time). |
 | `sync_timeout_seconds` | positive integer | 600 | `{"sync_timeout_seconds":900}` | Time budget for a bundle sync, in seconds. |
 | `transcript_fit_seconds` | positive integer | 8 | `{"transcript_fit_seconds":12}` | Per-request budget for VariantValidator transcript fitting, in seconds. |
 

@@ -494,7 +494,7 @@ fn query_context<'a>(
         ncbi_email: crate::config::ncbi_email(settings)
             .map_err(|_| io::Error::other("local configuration failed"))?,
         fetch,
-        budget: crate::config::budget(settings),
+        budget: crate::config::timeouts::command_budget(settings),
         fresh,
         drug_name_limit: crate::config::drug_name_limit(settings),
         drug_name_lookup: crate::config::drug_name_lookup(settings),

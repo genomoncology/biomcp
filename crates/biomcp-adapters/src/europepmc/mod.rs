@@ -35,7 +35,9 @@ pub static SPEC: SourceSpec = SourceSpec {
     base: "https://www.ebi.ac.uk/europepmc/webservices/rest",
     key: KeyUse::None,
     quota: &quotas::EUROPEPMC,
-    deadline: Duration::from_secs(15),
+    // Raised from 15 s for issue 297 to the default command budget, the most a default
+    // command allows (1516).
+    deadline: Duration::from_secs(20),
     command_budget: None,
 };
 const SEARCH: Endpoint = SPEC.get("/search").fresh(Freshness::Days(1));

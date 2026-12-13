@@ -352,6 +352,15 @@ pub fn status(items: impl Iterator<Item = Status>) -> Status {
         Status::Complete
     }
 }
+/// Name the source's own time limit and the setting that changes it (1516).
+fn source_limit_notice(source: Source, limit: std::time::Duration) -> String {
+    let seconds = limit.as_secs() + u64::from(limit.subsec_nanos() != 0);
+    format!(
+        "BioMCP stopped waiting for {} at its {seconds} s limit for this source. To wait longer, \
+         set source_timeout_seconds.{source} (or source_timeout_seconds.all) in config.json.",
+        biomcp_adapters::registry::display_name(source)
+    )
+}
 pub(crate) fn source(
     source: Source,
     report: LegReport,
@@ -396,6 +405,11 @@ pub(crate) fn source(
         outcome
             .notices
             .push(biomcp_adapters::article_rights::unchecked_notice());
+    }
+    if reason == Some(biomcp_types::Reason::DeadlineExceeded)
+        && let Some(limit) = report.source_limit
+    {
+        outcome.guide(source_limit_notice(source, limit));
     }
     outcome
         .notices

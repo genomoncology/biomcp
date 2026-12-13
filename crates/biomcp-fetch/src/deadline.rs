@@ -424,3 +424,23 @@ impl crate::Leg<'_> {
         self.budget().remaining()
     }
 }
+
+impl crate::Fetch {
+    /// The source's own time limit: the user's setting for it, else for all sources, else its
+    /// declared one (1516).
+    pub(crate) fn source_limit(&self, spec: &crate::SourceSpec) -> Duration {
+        let limits = &self.config.source_deadlines;
+        limits
+            .get(&spec.source)
+            .copied()
+            .or(self.config.source_deadline_all)
+            .unwrap_or(spec.deadline)
+    }
+}
+
+impl crate::Leg<'_> {
+    /// The source's own limit when it, not the deadline the leg opened under, ends the leg's wait.
+    pub(crate) fn binding_source_limit(&self) -> Option<Duration> {
+        (self.deadline.end() < self.opened_end).then(|| self.fetch.source_limit(self.spec))
+    }
+}

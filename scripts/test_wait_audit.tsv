@@ -277,6 +277,7 @@ scripts/source_capture.py	1	sleep(plan['spacing_seconds']	tool policy: keeps the
 scripts/test_nightly_live_check.py	2	'--timeout' '1'	product python/test_nightly_live_check: passes the real command timeout to the CLI to verify how a hung command is reported
 scripts/test_source_capture_plan.py	1	deadline_seconds:min(machine_wait(2), MAX_REQUEST_DEADLINE_SECONDS)	machine forwarded: lets the loopback fixture respond within the allowed plan schema range
 tests/cases/article/fulltext/pmid-detail-deadline.yaml	1	command_timeout_seconds 1	product cases/article-fulltext/article/fulltext/pmid-detail-deadline.yaml: exercises the configured deadline in replay
+tests/cases/article/search/europepmc-source-limit.yaml	1	command_timeout_seconds 60	virtual: the command budget, Europe PMC's 20-second limit and the replayed 25-second delay all run on the replay clock, so the larger budget leaves the source's own limit to end the wait
 tests/cases/drug/sync-time-limit-raised.yaml	1	sync_timeout_seconds 3	product cases/bundle-sync-time-limit/drug/sync-time-limit-raised.yaml: exercises the configured deadline in replay
 tests/cases/drug/sync-time-limit.yaml	1	sync_timeout_seconds 1	product cases/bundle-sync-time-limit/drug/sync-time-limit.yaml: exercises the configured deadline in replay
 tests/cases/drug/who-pq-chembl-stalled.yaml	1	command_timeout_seconds 15	product cases/drug-who-medicines/drug/who-pq-chembl-stalled.yaml: exercises the configured deadline in replay

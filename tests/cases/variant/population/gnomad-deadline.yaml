@@ -24,7 +24,7 @@
         "/sources/1/state": "failed",
         "/sources/1/reason": "deadline-exceeded"
       },
-      "max_bytes": 446
+      "max_bytes": 715
     },
     {
       "run": [

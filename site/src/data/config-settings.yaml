@@ -36,5 +36,6 @@ proxy: Explicit HTTP or HTTPS proxy. See [network settings](/getting-started/api
 reply_cache_max_bytes: Byte budget for cached replies.
 source_data_max_age_days: Maximum publisher-data age used by the store.
 source_pacing: Source-specific limits for request rate, keyed rate and concurrent requests.
+source_timeout_seconds: Each source's request time limit, in seconds, by source name; `all` sets every source without its own entry. See [command deadlines](/getting-started/api-keys/config-file/#give-a-slow-source-more-time).
 sync_timeout_seconds: Time budget for a bundle sync, in seconds.
 transcript_fit_seconds: Per-request budget for VariantValidator transcript fitting, in seconds.

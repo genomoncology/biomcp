@@ -4,6 +4,7 @@ pub(crate) use mcp::{hosted_bundle_refresh, mcp_catalog, mcp_skills, mcp_typed_b
 pub(crate) mod credentials;
 pub(crate) mod key_file;
 mod pacing;
+pub(crate) mod timeouts;
 use crate::grammar::Globals;
 use biomcp_fetch::{
     Fetch, FetchConfig, Mode, ReplayCache, Secret, SecretName, Secrets, TrialCursorKey,
@@ -367,7 +368,7 @@ fn fetch_using(
             .unwrap_or_else(|| FetchConfig::default().source_data_max_age_days),
         proxy: file.and_then(|file| file.proxy.clone()).map(Secret::new),
         isolate: Some(file::pdf_reader(file, globals.hosted, executable().ok())),
-        ..file::bundle_settings(file)
+        ..timeouts::with_source_limits(file, file::bundle_settings(file))?
     })
     .map_err(|error| match error {
         biomcp_fetch::FetchError::Cache(biomcp_fetch::CacheError::Corrupt) => local_cache

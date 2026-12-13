@@ -48,6 +48,14 @@ Operators who share a source's limit, or who were asked to send fewer requests, 
 
 <Example id="source-pacing" />
 
+## Give a slow source more time
+
+Each source has its own time limit for a request. When a source runs out of time, its outcome says `deadline-exceeded`, names the limit in seconds and names the setting that raises it. Set `source_timeout_seconds` to a limit in whole seconds by source name, or use `all` for every source without its own entry. A limit longer than `command_timeout_seconds` also lengthens the command's budget to match. A hosted server keeps its own deadline for each call.
+
+```json
+{"source_timeout_seconds": {"europepmc": 40, "reactome": 20}}
+```
+
 ## Check the file
 
 BioMCP rejects a file with an unknown or misspelled setting. Commands that load that file stop with `local.failure` and exit code 5:

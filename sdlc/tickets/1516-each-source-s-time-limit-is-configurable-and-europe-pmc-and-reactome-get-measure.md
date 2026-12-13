@@ -1,6 +1,7 @@
 # 1516 — Each source's time limit is configurable and Europe PMC and Reactome get measured defaults
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f451054d9b506ecc5cb779d92b2c61ebcff15f78
 
 ## Outcome
 
@@ -32,3 +33,16 @@ A case with a replayed slow source that fails at its default and passes with `so
 ## Defers
 
 Nothing.
+
+## Measurements (2026-12-13)
+
+From the nightly live check's own attempt records (`live-check-attempt` rows, elapsed milliseconds per command, about 38 nightly runs each):
+
+| Command | Runs | Median | 90th percentile | Slowest | Deadline outcomes |
+| --- | --- | --- | --- | --- | --- |
+| `search pathway 'Signaling by EGFR'` (Reactome) | 38 | 254 ms | 369 ms | 8,072 ms | 1, Reactome at its 8 s limit |
+| `get pathway R-HSA-5673001 summary` (Reactome) | 38 | 617 ms | 723 ms | 8,067 ms | 1, Reactome at its 8 s limit |
+| `search article AKT1 E17K` (Europe PMC among others) | 39 | 1,833 ms | 4,165 ms | 7,266 ms | 2 for Europe PMC, both ending near 3.4-4.2 s, under its 15 s limit |
+| `article citations 17611497` | 37 | 2,032 ms | 5,798 ms | 10,240 ms | none |
+
+Every successful Reactome reply arrived within 1.5 s; each Reactome failure ran the full 8 s, so it was a stalled request, not a slow answer a longer limit would have caught. No recorded Europe PMC request ran out of its 15 s limit, and the nightly records hold no run of `get article PPR1295425 fulltext`. The nightly evidence alone supports no raise. Per the PM decision of 2026-12-13 (the public reply to issue 297 promises a longer default), Europe PMC rises from 15 s to 20 s, the default command budget, which is the most a default command allows without giving Europe PMC its own command budget. Reactome stays at 8 s. `source_timeout_seconds` lets a user who sees the 7-30 s answers in issue 297 wait longer.

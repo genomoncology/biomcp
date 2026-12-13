@@ -24,6 +24,7 @@ impl Default for FetchConfig {
             network: Network::default(),
             max_body: 8 * 1024 * 1024,
             source_deadlines: BTreeMap::new(),
+            source_deadline_all: None,
             // Fits GTR, the largest sync (252 MB, 782,774 rows), on a 1 MB/s connection: about
             // 250 seconds to download plus 49 seconds for a release build or 181 for a debug
             // build to check and store it (1429, measured on the build machine).
