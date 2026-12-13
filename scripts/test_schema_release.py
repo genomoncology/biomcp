@@ -315,6 +315,98 @@ class SchemaRelease(unittest.TestCase):
             result = run("--cut", source)
             self.assertNotEqual(result.returncode, 0, result.stdout)
             self.assertIn(f"not those of {source}; 1 differ: a.json", result.stderr)
+    def test_recut_lets_a_schema_change_land_after_the_cut(self):
+        """A branch that changes a schema after the cut re-cuts, and its squash passes exact (1511)."""
+        with tempfile.TemporaryDirectory() as folder:
+            root, tools = Path(folder) / "repo", Path(folder) / "bin"
+            (root / "scripts").mkdir(parents=True); tools.mkdir()
+            shutil.copyfile(ROOT / "scripts/schema_release.py", root / "scripts/schema_release.py")
+            # The comparison passes unless NEEDS_REVIEW is set and the reviews hold none, as a major
+            # bump with no review fails; the name is the ninth argument.
+            (tools / "cargo").write_text(
+                "#!/bin/sh\nif [ -n \"$NEEDS_REVIEW\" ] && "
+                "! grep -q successors \"${BIOMCP_SCHEMA_REVIEWS:-/dev/null}\"; "
+                "then echo 'incompatible contract: a.json needs a review'; exit 1; fi\n"
+                "printf 'test %s ... ok\\ntest result: ok. 1 passed; 0 failed; 0 ignored; "
+                "0 measured; 3 filtered out\\n' \"$9\"\n")
+            (tools / "cargo").chmod(0o755)
+            env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+            env.update(PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder, GIT_CONFIG_NOSYSTEM="1",
+                       SCHEMA_RELEASE_BASE="main")
+            schemas, release = root / "crates/biomcp-types/schemas", root / "release"
+            schemas.mkdir(parents=True); release.mkdir()
+            version = lambda number: (root / "Cargo.toml").write_text(f'[workspace.package]\nversion = "{number}"\n')
+            version("1.2.3")
+            for name in ("a.json", "b.json"):
+                (schemas / name).write_text(json.dumps({"$id": name}) + "\n")
+
+            def git(*args):
+                return subprocess.run(["git", "-C", str(root), *args], env=env, check=True,
+                                      capture_output=True, text=True).stdout.strip()
+
+            def run(*args, **extra):
+                return subprocess.run([sys.executable, str(root / "scripts/schema_release.py"), *args],
+                                      cwd=root, env=dict(env, **extra), capture_output=True, text=True)
+
+            def refused(error, *args, **extra):
+                result = run("--recut", *args, **extra)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn(error, result.stdout + result.stderr)
+                self.assertEqual(git("status", "--porcelain"), "", "a refused re-cut writes nothing")
+
+            git("init", "-q", "-b", "main")
+            git("config", "user.name", "Fixture"); git("config", "user.email", "fixture@example.invalid")
+            git("add", "."); git("commit", "-qm", "Schemas")
+            # This version's cut, from a previous release's baseline holding the same schemas.
+            previous = io.BytesIO()
+            with tarfile.open(fileobj=previous, mode="w:gz") as tree:
+                for name in ("a.json", "b.json"):
+                    tree.add(schemas / name, arcname=name)
+            (release / "schema-baseline.tar.gz").write_bytes(previous.getvalue())
+            (release / "schema-baseline.json").write_text(json.dumps({
+                "version": "1.2.2", "status": "released", "source_commit": git("rev-parse", "HEAD"),
+                "archive": "schema-baseline.tar.gz", "schemas": ["a.json", "b.json"],
+                "sha256": hashlib.sha256(previous.getvalue()).hexdigest()}))
+            (release / "schema-reviews.json").write_text("{}\n")
+            git("add", "."); git("commit", "-qm", "Previous baseline")
+            cut_source = git("rev-parse", "HEAD")
+            self.assertEqual(run("--cut", "main").returncode, 0)
+            git("add", "."); git("commit", "-qm", "Cut")
+            # A ticket branch changes a schema in a way that needs a review; main moves on meanwhile.
+            base = git("rev-parse", "HEAD")
+            git("checkout", "-q", "-b", "ticket")
+            (schemas / "a.json").write_text(json.dumps({"$id": "a.json", "type": "string"}) + "\n")
+            git("add", "."); git("commit", "-qm", "Change a schema")
+            git("checkout", "-q", "main"); (root / "notes.md").write_text("x\n")
+            git("add", "."); git("commit", "-qm", "Elsewhere"); git("checkout", "-q", "ticket")
+            for args in (["--exact"], []):
+                result = run(*args)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn("1 differ: a.json", result.stderr)
+            refused("incompatible contract", NEEDS_REVIEW="1")
+            (release / "schema-reviews.json").write_text('{"successors": []}\n')
+            result = run("--recut", NEEDS_REVIEW="1")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("comparing with the 1.2.3 baseline and the branch's reviews", result.stdout)
+            manifest = json.loads((release / "schema-baseline.json").read_text())
+            archive = (release / "schema-baseline.tar.gz").read_bytes()
+            self.assertEqual(manifest, {
+                "version": "1.2.3", "status": "release-candidate", "source_commit": base,
+                "archive": "schema-baseline.tar.gz", "sha256": hashlib.sha256(archive).hexdigest(),
+                "schemas": ["a.json", "b.json"], "recut_from": cut_source})
+            self.assertEqual(json.loads((release / "schema-reviews.json").read_text()), {})
+            git("add", "."); git("commit", "-qm", "Re-cut")
+            self.assertEqual(run("--exact").returncode, 0)
+            # The landing squashes the branch onto main; the merge base stays an ancestor.
+            git("checkout", "-q", "main"); git("merge", "--squash", "ticket"); git("commit", "-qm", "Land ticket")
+            for args in (["--exact"], []):
+                result = run(*args)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("equals the generated schemas: 2 files", result.stdout)
+            # A re-cut follows this version's cut; a baseline of an older version is cut instead.
+            version("1.2.4"); git("add", "."); git("commit", "-qm", "Next version")
+            refused("is not the workspace version 1.2.4; a re-cut follows this version's cut, so cut instead")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 """Generate checked-in schemas or compare them with the release schema set.
 
 Print a baseline summary and the selected Rust contract test result.
-Generation checks compatibility before writing. Only --cut writes a baseline.
+Generation checks compatibility before writing. Only --cut and --recut write a baseline.
 
 With --cut COMMIT, as each release does once before its tag (release/qualification.md), write the
 baseline from the checked-in schemas and empty the reviews. The cut refuses unless COMMIT's schemas
@@ -9,6 +9,13 @@ are the same bytes and the schemas pass the comparison with the previous baselin
 With --exact, as the tag workflow runs it, also fail unless the baseline names the workspace
 version and an ancestor of HEAD, no review remains, and the generated schemas equal the baseline
 byte for byte. Once the baseline names the workspace version, the gates' comparison is exact.
+
+With --recut, as a ticket that changes a schema after the cut runs it on its branch (1511), write
+the baseline again from the checked-in schemas. It refuses unless the baseline already names the
+workspace version and the schemas pass the comparison with that baseline and the branch's reviews,
+so a major bump still needs its review. The new baseline names the branch's merge base with main
+as its source commit, which stays an ancestor once the branch is squashed onto main, and records
+the source commit it replaced; the reviews are emptied.
 
 With --changed, as the landing gate runs it (0997), compare only when the branch changed
 the comparison's inputs since it left main: the reply types and their checked-in schemas
@@ -93,7 +100,7 @@ def load_baseline(path):
     if not isinstance(metadata, dict):
         raise ValueError("baseline manifest must be an object")
     required = {"version", "status", "source_commit", "archive", "sha256", "schemas"}
-    if set(metadata) != required:
+    if set(metadata) - {"recut_from"} != required:
         raise ValueError("baseline manifest fields differ")
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", str(metadata.get("version"))):
         raise ValueError("invalid baseline version")
@@ -101,6 +108,8 @@ def load_baseline(path):
         raise ValueError("baseline status must identify a provisional candidate, release candidate or released set")
     if not re.fullmatch(r"[0-9a-f]{40}", str(metadata.get("source_commit"))):
         raise ValueError("invalid baseline source commit")
+    if "recut_from" in metadata and not re.fullmatch(r"[0-9a-f]{40}", str(metadata["recut_from"])):
+        raise ValueError("invalid baseline re-cut source commit")
     archive = metadata.get("archive")
     if not isinstance(archive, str) or Path(archive).name != archive:
         raise ValueError("baseline archive must be a sibling filename")
@@ -201,6 +210,29 @@ def cut(path, commit):
         raise ValueError(f"the checked-in schemas are not those of {source}; {differences(committed, schemas)}")
     print("schema-release: comparing with the previous baseline before the cut", flush=True)
     check(path)
+    write_baseline(path, schemas, source)
+    print(f"Schema baseline cut: {len(schemas)} schemas from {source}; reviews emptied", flush=True)
+
+
+def recut(path):
+    """Cut this version's baseline again on a branch whose schemas changed after the cut (1511)."""
+    previous = load_baseline(path)[0]
+    if previous["version"] != workspace_version():
+        raise ValueError(f"baseline version {previous['version']} is not the workspace version "
+                         f"{workspace_version()}; a re-cut follows this version's cut, so cut instead")
+    schemas = folder_schemas(ROOT / SCHEMAS)
+    if not schemas:
+        raise ValueError(f"no checked-in schemas in {SCHEMAS}")
+    base = git("merge-base", "HEAD", BASE_REF).decode().strip()
+    print(f"schema-release: comparing with the {previous['version']} baseline and the branch's "
+          "reviews before the re-cut", flush=True)
+    check(path)
+    write_baseline(path, schemas, base, recut_from=previous["source_commit"])
+    print(f"Schema baseline re-cut: {len(schemas)} schemas, source commit {base} (merge base with "
+          f"{BASE_REF}), replacing {previous['source_commit']}; reviews emptied", flush=True)
+
+
+def write_baseline(path, schemas, source, recut_from=None):
     archive = pack(schemas)
     name = f"{path.stem}.tar.gz"
     (path.parent / name).write_bytes(archive)
@@ -208,10 +240,11 @@ def cut(path, commit):
         "version": workspace_version(), "status": "release-candidate", "source_commit": source,
         "archive": name, "sha256": hashlib.sha256(archive).hexdigest(), "schemas": sorted(schemas),
     }
+    if recut_from is not None:
+        metadata["recut_from"] = recut_from
     path.write_text(json.dumps(metadata, indent=2) + "\n")
     path.with_name("schema-reviews.json").write_text("{}\n")
     load_baseline(path)
-    print(f"Schema baseline cut: {len(schemas)} schemas from {source}; reviews emptied", flush=True)
 
 
 def released_here(path):
@@ -262,6 +295,8 @@ def main():
                         help="compare only when the branch changed the comparison's inputs")
     parser.add_argument("--cut", metavar="COMMIT",
                         help="write the baseline from the checked-in schemas, which must equal COMMIT's")
+    parser.add_argument("--recut", action="store_true",
+                        help="cut this version's baseline again from a branch whose schemas changed")
     parser.add_argument("--exact", action="store_true",
                         help="also require the generated schemas to equal the baseline")
     args = parser.parse_args()
@@ -270,6 +305,8 @@ def main():
             generate()
         elif args.cut is not None:
             cut(args.baseline, args.cut)
+        elif args.recut:
+            recut(args.baseline)
         elif args.exact:
             exact(args.baseline)
         elif not args.changed or changed():

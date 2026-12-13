@@ -1,6 +1,7 @@
 # 1511 — A schema change can land after the release baseline is cut
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 29ce31af152387eb2407fa259e0a16732cfbc442
 
 ## Outcome
 
