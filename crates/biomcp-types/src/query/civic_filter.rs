@@ -45,7 +45,7 @@ impl CivicEvidenceFilter {
 }
 // The caller's filter choices map onto BioData's CIViC vocabularies here and nowhere else.
 impl CivicEvidenceLevel {
-    /// BioData's code for this CIViC evidence level.
+    /// Typed code for this CIViC evidence level.
     pub const fn code(self) -> biodata::CivicEvidenceLevelCode {
         use biodata::CivicEvidenceLevelCode as Code;
         match self {
@@ -58,7 +58,7 @@ impl CivicEvidenceLevel {
     }
 }
 impl CivicEvidenceStatus {
-    /// CIViC's curation status this choice selects, as BioData holds it.
+    /// CIViC's curation status this choice selects.
     pub fn status(self) -> biodata::CivicStatus {
         use biodata::CivicStatus as Status;
         match self {
@@ -69,7 +69,7 @@ impl CivicEvidenceStatus {
     }
 }
 impl CivicEvidenceSignificance {
-    /// CIViC's evidence significance this choice selects, as BioData holds it.
+    /// CIViC's evidence significance this choice selects.
     pub fn significance(self) -> biodata::CivicSignificance {
         use biodata::CivicSignificance as Significance;
         match self {

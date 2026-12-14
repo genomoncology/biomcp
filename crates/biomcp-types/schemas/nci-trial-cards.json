@@ -568,7 +568,7 @@
               "type": "null"
             }
           ],
-          "description": "Outcomes in BioData's shared fields, each keeping the registry's own collection code."
+          "description": "Outcomes in BioMCP's shared trial fields, each keeping the registry's own collection code."
         },
         "summary": {
           "anyOf": [
@@ -692,7 +692,7 @@
           "description": "Why the field value was not accepted."
         },
         "field": {
-          "description": "The biodata field name.",
+          "description": "The name of the rejected field.",
           "type": "string"
         },
         "record": {

@@ -1,4 +1,4 @@
-//! NCI trial cards hold BioData trial records; BioMCP adds the site match, previews and paging.
+//! NCI trial cards hold shared trial records; BioMCP adds the site match, previews and paging.
 use crate::{NctId, TrialGet, TrialSearch};
 use serde::{Deserialize, Serialize};
 /// NCI trial card without registry status or phase coercion.

@@ -1950,7 +1950,7 @@ Values: `newest`, `original-approval`.
 
 ### Reply_DrugFdaSubmission
 
-One application-owned submission: BioData's Drugs@FDA submission, the application documents with letter text BioMCP read for a selected one, and the purpose a linked letter states.
+One application-owned submission: the Drugs@FDA submission record, the application documents with letter text BioMCP read for a selected one, and the purpose a linked letter states.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -2350,7 +2350,7 @@ Native FDA events beside phase facts, without an indication-level assertion.
 
 ### Reply_DrugSafetyCommunication
 
-One FDA Drug Safety Communication: BioData's record, whether BioMCP has read its page, and where the search name matched.
+One FDA Drug Safety Communication record, whether BioMCP has read its page, and where the search name matched.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -3217,7 +3217,7 @@ Type: string.
 
 ### Reply_OncokbVariantRecord
 
-One row of the annotation: a BioData statement, citation or implication, or a window of narrative text.
+One row of the annotation: a statement, citation or implication record, or a window of narrative text.
 
 One of these forms:
 
@@ -3924,7 +3924,7 @@ Values: `one_based_inclusive`.
 
 ### Reply_ProteinDomainFragment
 
-One matched protein segment expressed in BioData coordinates.
+One matched protein segment in interbase coordinates.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -5536,7 +5536,7 @@ Paged native scorer results with explicit request provenance.
 
 ### Reply_VariantAssertion
 
-One assertion row: BioData's assertion with BioMCP's match to the accession the caller asked for and its check of evidence-repository outcomes.
+One assertion row: the publisher's assertion with BioMCP's match to the accession the caller asked for and its check of evidence-repository outcomes.
 
 | Field | Type | Meaning |
 | --- | --- | --- |

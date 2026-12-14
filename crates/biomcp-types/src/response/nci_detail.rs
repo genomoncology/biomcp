@@ -1,4 +1,4 @@
-//! NCI trial sections hold BioData trial records; BioMCP adds paging and record positions.
+//! NCI trial sections hold shared trial records; BioMCP adds paging and record positions.
 use crate::{Section, TrialRecords};
 use serde::{Deserialize, Serialize};
 /// Independently paged native collections from one immutable source record.
@@ -11,7 +11,7 @@ pub struct NciTrialSections {
     /// Source criteria and structured eligibility.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub eligibility: Option<Section<NciEligibilityPage>>,
-    /// Outcomes in BioData's shared fields, each keeping the registry's own collection code.
+    /// Outcomes in BioMCP's shared trial fields, each keeping the registry's own collection code.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub outcomes: Option<Section<TrialRecords<biodata::TrialCodedOutcome>>>,
     /// Arm headers and their attached intervention records.

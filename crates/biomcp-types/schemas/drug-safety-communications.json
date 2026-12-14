@@ -120,7 +120,7 @@
       ]
     },
     "Reply_DrugSafetyCommunication": {
-      "description": "One FDA Drug Safety Communication: BioData's record, whether BioMCP has read its page, and\nwhere the search name matched.",
+      "description": "One FDA Drug Safety Communication record, whether BioMCP has read its page, and\nwhere the search name matched.",
       "properties": {
         "applications": {
           "description": "Drugs@FDA application numbers the page links, as FDA links them (digits only).",
@@ -697,7 +697,7 @@
           "description": "Why the field value was not accepted."
         },
         "field": {
-          "description": "The biodata field name.",
+          "description": "The name of the rejected field.",
           "type": "string"
         },
         "record": {

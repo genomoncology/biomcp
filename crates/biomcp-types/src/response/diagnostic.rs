@@ -107,7 +107,7 @@ pub struct GtrCard {
 pub enum DiagnosticCard {
     /// Exact native medical device recall with an optional exact enforcement classification.
     DeviceRecall {
-        /// The BioData recall, with its fields at the card's top level.
+        /// The device recall record, with its fields at the card's top level.
         #[serde(flatten)]
         recall: Box<biodata::DeviceRecall>,
     },

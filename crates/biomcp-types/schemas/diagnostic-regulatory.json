@@ -547,7 +547,7 @@
           "description": "Why the field value was not accepted."
         },
         "field": {
-          "description": "The biodata field name.",
+          "description": "The name of the rejected field.",
           "type": "string"
         },
         "record": {

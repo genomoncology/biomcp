@@ -3,8 +3,7 @@ import { markdownRoute } from '../src/lib/markdown-route.mjs';
 // The site checks that run on the built site:
 //   front matter is complete, no two files make one page, the word list holds, prose never
 //   types the version, the README's install lines match, no broken internal link or anchor,
-//   every page has an incoming link, BioData filter links resolve and site search holds no
-//   BioData field names, the agent and host files exist (with no raw component
+//   every page has an incoming link, the agent and host files exist (with no raw component
 //   tag in a Markdown twin or the llms files, and llms-full.txt within its size), every old address
 //   (and its Markdown twin) still resolves, and each redirect lands on a built page.
 // The other checks run earlier in npm run build: examples, generated reference, astro warnings.
@@ -13,7 +12,6 @@ import { markdownRoute } from '../src/lib/markdown-route.mjs';
 //                                      (product.hostFiles), once they are placed in dist/
 import fs from 'node:fs';
 import path from 'node:path';
-import zlib from 'node:zlib';
 import YAML from 'yaml';
 import product from '../product.config.mjs';
 import site from '../src/data/site.json' with { type: 'json' };
@@ -176,40 +174,6 @@ for (const p of all) {
   }
 }
 for (const [route, n] of incoming) if (n === 0 && route !== '/') errors.push(`${route}: no page links here`);
-
-// The BioData filter links straight to type headings and field rows in the built pages.
-const bioIndex = fileFor('/biodata/index.json');
-if (!bioIndex) errors.push('dist: BioData filter index missing');
-else {
-  for (const [family, types] of JSON.parse(fs.readFileSync(bioIndex, 'utf8'))) {
-    const route = `/biodata/${family}/`;
-    const file = fileFor(route);
-    const seen = new Set();
-    for (const [, anchor, fields] of types) {
-      for (const id of [anchor, ...fields.map(([, field]) => field)]) {
-        if (!file || !anchorOk(file, id)) errors.push(`BioData filter: ${route}#${id} is missing`);
-        if (seen.has(id)) errors.push(`BioData filter: ${route}#${id} is duplicated`);
-        seen.add(id);
-      }
-    }
-  }
-  // Site search holds each family page's type names only, never its field names or descriptions.
-  const fragments = path.join(dist, 'pagefind', 'fragment');
-  const indexed = new Map();
-  for (const f of fs.existsSync(fragments) ? fs.readdirSync(fragments).filter((f) => f.endsWith('.pf_fragment')) : []) {
-    const fragment = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(fragments, f))).toString('utf8').replace(/^pagefind_dcd/, ''));
-    indexed.set(fragment.url, fragment.content);
-  }
-  if (!indexed.size) errors.push('dist: site search fragments missing');
-  for (const [family, types] of indexed.size ? JSON.parse(fs.readFileSync(bioIndex, 'utf8')) : []) {
-    const route = `/biodata/${family}/`;
-    const fields = new Set(types.flatMap(([, , list]) => list.map(([label]) => label.split(/[.[ ]/).at(-1))));
-    const words = new Set((indexed.get(route) ?? '').split(/[^A-Za-z0-9_]+/));
-    const leaked = [...fields].filter((field) => /^[a-z]/.test(field) && words.has(field));
-    if (!indexed.has(route)) errors.push(`${route}: missing from site search`);
-    else if (leaked.length) errors.push(`${route}: site search indexes field names (${leaked.slice(0, 5).join(', ')}); keep type sections inside data-pagefind-ignore`);
-  }
-}
 
 // Agent files.
 const llms = path.join(dist, 'llms.txt');

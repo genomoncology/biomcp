@@ -43,7 +43,7 @@ pub struct DrugCard {
     pub next: Box<[Step]>,
 }
 /// Write a card's names partitioned by kind: each name once, as official, else brand, else code,
-/// else among the other names, as BioData's `DrugRecordDetails` describes them. In memory the
+/// else among the other names, as `DrugRecordDetails` describes them. In memory the
 /// other names keep every name in the source's order, which BioMCP's name matching reads.
 fn partitioned<S: serde::Serializer>(
     details: &DrugRecordDetails,

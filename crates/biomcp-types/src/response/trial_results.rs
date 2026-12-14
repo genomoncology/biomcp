@@ -1,4 +1,4 @@
-//! A trial card: BioData's registry protocol plus BioMCP's pointer to the full identifier list.
+//! A trial card: the registry protocol record plus BioMCP's pointer to the full identifier list.
 use serde::{Deserialize, Serialize};
 
 /// The registry protocol card, with its enrollment, stop reason and results date.

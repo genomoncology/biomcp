@@ -502,7 +502,7 @@
           "description": "Why the field value was not accepted."
         },
         "field": {
-          "description": "The biodata field name.",
+          "description": "The name of the rejected field.",
           "type": "string"
         },
         "record": {
@@ -1306,7 +1306,7 @@
       ]
     },
     "Reply_VaersSummary": {
-      "description": "One CDC WONDER summary table as BioData's record, with BioMCP's reading boundary.",
+      "description": "One CDC WONDER summary table record, with BioMCP's reading boundary.",
       "properties": {
         "dataset": {
           "additionalProperties": {

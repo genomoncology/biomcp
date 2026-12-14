@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct GeneHeader {
-    /// HGNC's values for the row, as BioData states them.
+    /// HGNC's values for the row.
     #[serde(flatten)]
     pub gene: GeneSearchRow,
     /// Match information when this header answers an input.
@@ -53,7 +53,7 @@ pub enum GeneResolution {
     },
     /// The original withdrawn identity, its stated HGNC status and stated successors.
     Withdrawn {
-        /// HGNC's withdrawn record, as BioData states it.
+        /// HGNC's withdrawn record.
         #[serde(flatten)]
         record: WithdrawnGene,
     },

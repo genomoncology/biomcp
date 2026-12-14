@@ -28,7 +28,7 @@ pub struct VariantOncokb {
     pub next: Option<VariantGet>,
 }
 
-/// One row of the annotation: a BioData statement, citation or implication, or a window of narrative text.
+/// One row of the annotation: a statement, citation or implication record, or a window of narrative text.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "kebab-case")]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

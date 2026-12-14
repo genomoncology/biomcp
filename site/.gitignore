@@ -4,5 +4,3 @@ dist/
 .example-runs/
 landing-report.json
 landing-shots/
-/src/content/docs/biodata/
-/public/biodata/index.json

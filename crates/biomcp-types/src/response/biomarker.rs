@@ -1,4 +1,4 @@
-//! NCI biomarker pages hold BioData biomarker concepts without interpretation.
+//! NCI biomarker pages hold typed biomarker concepts without interpretation.
 use serde::{Deserialize, Serialize};
 /// Local page of a complete bounded source observation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

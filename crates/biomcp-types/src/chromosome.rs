@@ -4,7 +4,7 @@ use biodata::{Chromosome, parse_chromosome, without_chr_prefix};
 /// Recognize a primary chromosome in an optional source coordinate or reference join.
 ///
 /// Other labels can name scaffolds or accessions. They supply no primary chromosome
-/// for that join. Use BioData's fallible parser when the field requires a primary chromosome.
+/// for that join. Use `parse_chromosome` when the field requires a primary chromosome.
 pub fn primary_chromosome(value: &str) -> Option<Chromosome> {
     parse_chromosome(value).ok()
 }

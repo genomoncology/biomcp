@@ -1976,7 +1976,7 @@
       "type": "object"
     },
     "Reply_DrugFdaSubmission": {
-      "description": "One application-owned submission: BioData's Drugs@FDA submission, the application documents\nwith letter text BioMCP read for a selected one, and the purpose a linked letter states.",
+      "description": "One application-owned submission: the Drugs@FDA submission record, the application documents\nwith letter text BioMCP read for a selected one, and the purpose a linked letter states.",
       "properties": {
         "application_docs": {
           "description": "Native documents; document dates remain separate from the submission status date.",
@@ -5331,7 +5331,7 @@
           "description": "Why the field value was not accepted."
         },
         "field": {
-          "description": "The biodata field name.",
+          "description": "The name of the rejected field.",
           "type": "string"
         },
         "record": {

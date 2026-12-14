@@ -295,7 +295,7 @@ fn header_carries(schema: &mut schemars::Schema, fields: &[(&str, &str)]) {
         describe_property(schema, field, &text);
     }
 }
-/// Replace the description of one property that a flattened BioData record brought in.
+/// Replace the description of one property that a flattened record brought in.
 #[cfg(feature = "schema")]
 pub(crate) fn describe_property(schema: &mut schemars::Schema, field: &str, text: &str) {
     if let Some(property) = schema

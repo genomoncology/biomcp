@@ -18,7 +18,7 @@ pub enum DrugSafetyMatch {
     Text,
 }
 
-/// One FDA Drug Safety Communication: BioData's record, whether BioMCP has read its page, and
+/// One FDA Drug Safety Communication record, whether BioMCP has read its page, and
 /// where the search name matched.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

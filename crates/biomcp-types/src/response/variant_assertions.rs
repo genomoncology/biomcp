@@ -24,7 +24,7 @@ impl super::ResponseBody for VariantAssertions {
     const SCHEMA: &'static str = "biomcp.variant-assertions/12";
     type Query = VariantAssertionsGet;
 }
-/// One assertion row: BioData's assertion with BioMCP's match to the accession the caller asked
+/// One assertion row: the publisher's assertion with BioMCP's match to the accession the caller asked
 /// for and its check of evidence-repository outcomes.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

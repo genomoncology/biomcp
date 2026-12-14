@@ -2,7 +2,7 @@
 use serde::{Deserialize, Serialize};
 mod date_time;
 mod updated;
-/// The checked timestamp texts are BioData values, kept under their names here.
+/// Checked timestamp values re-exported under their shared names.
 pub use biodata::{SourceLocalTimestampValue, SourceTimestampValue};
 pub use date_time::{SourceDateTime, SourceDateTimeValue};
 pub use updated::SourceUpdated;

@@ -98,7 +98,7 @@ pub fn vaers_vaccine_code(text: &str) -> Option<&'static str> {
             .find_map(|(code, _)| text.eq_ignore_ascii_case(code).then_some(*code))
     }
 }
-/// One CDC WONDER summary table as BioData's record, with BioMCP's reading boundary.
+/// One CDC WONDER summary table record, with BioMCP's reading boundary.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(transform = summary_schema))]

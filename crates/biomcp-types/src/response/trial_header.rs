@@ -1,4 +1,4 @@
-//! A trial search row: BioData's protocol summary, the condition and intervention names capped
+//! A trial search row: the protocol summary record, the condition and intervention names capped
 //! by BioMCP, and the arms BioMCP matched.
 use crate::{NctId, Text};
 use serde::{Deserialize, Serialize};

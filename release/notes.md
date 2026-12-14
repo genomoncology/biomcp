@@ -59,49 +59,15 @@ Open Targets indication replies now give drug identity and attribution once. ChE
 
 UniProt feature lists put entry attribution before the rows. A feature still carries the sequence on which its coordinates are defined. GTR gene and condition replies give the exact versioned `test_id` once for the list. Use the new schema versions to locate these fields.
 
-## BioData 1.0 contracts
+## Record and schema contracts
 
-BioMCP uses BioData's checked record constructors. Variant representations reject a build that conflicts with a known publisher assembly. Unchecked notations retain the publisher's text, including legacy assemblies and cytogenetic syntax. Predicted coding changes are refused as coding-change search inputs. Versioned transcript references keep their stated version, and unversioned transcript references stay unversioned. The shared schemas constrain integer values to the range a JSON client can read exactly.
+BioMCP validates reply records with checked constructors. Variant representations reject a build that conflicts with a known publisher assembly. Unchecked notations retain the publisher's text, including legacy assemblies and cytogenetic syntax. Predicted coding changes are refused as coding-change search inputs. Versioned transcript references keep their stated version, and unversioned transcript references stay unversioned. Reply schemas constrain integer values to the range a JSON client can read exactly.
 
 For FAERS and MAUDE, readable report dates now use an ISO string in place of the earlier tagged date object. This applies to FAERS `received`, `latest_received`, `transmitted`, `start_date` and `end_date`, and to MAUDE `event_date`, `received`, `report_date`, `reported`, `reported_to_fda`, `implanted`, `removed` and `expiration_date`. Unreadable values keep their `source_text` form.
 
 NCI trial eligibility exposes one `unlisted_sex` property for an unrecognized publisher value.
 
-BioData schema IDs advanced as follows. Update validators that pin these IDs.
-
-| Schema | Previous major | Current major |
-| --- | ---: | ---: |
-| `biodata.assertion-detail` | 2 | 3 |
-| `biodata.authorization-date` | 3 | 4 |
-| `biodata.authorization-event` | 4 | 5 |
-| `biodata.civic-statement` | 2 | 3 |
-| `biodata.disease-association` | 7 | 8 |
-| `biodata.disease-relation` | 4 | 5 |
-| `biodata.disease-statistic` | 4 | 5 |
-| `biodata.disease-synonym` | 3 | 4 |
-| `biodata.drug-identity` | 5 | 6 |
-| `biodata.drug-identity-relation` | 6 | 7 |
-| `biodata.drug-indication-claim` | 8 | 9 |
-| `biodata.drug-interaction-claim` | 8 | 9 |
-| `biodata.drug-label-reference` | 4 | 5 |
-| `biodata.drug-label-section` | 4 | 5 |
-| `biodata.drug-product` | 6 | 7 |
-| `biodata.drug-recall-header` | 3 | 4 |
-| `biodata.drug-target-relation` | 8 | 9 |
-| `biodata.drug-who-row` | 3 | 4 |
-| `biodata.expression` | 3 | 4 |
-| `biodata.expression-syntax` | 1 | 2 |
-| `biodata.gene` | 8 | 9 |
-| `biodata.gene-summary` | 3 | 4 |
-| `biodata.population-frequency` | 8 | 9 |
-| `biodata.representation` | 5 | 6 |
-| `biodata.source-reference` | 1 | 2 |
-| `biodata.source-reference-role` | 1 | 2 |
-| `biodata.statement` | 7 | 8 |
-| `biodata.variant` | 7 | 8 |
-| `biodata.variant-assertion` | 2 | 3 |
-
-BioMCP schema IDs also advanced for replies that embed the changed BioData records.
+BioMCP schema IDs advanced as follows. Update validators that pin these IDs.
 
 | Previous ID | Current ID |
 | --- | --- |
@@ -311,7 +277,7 @@ Devices and diagnostics:
 
 Adverse events:
 
-- FAERS coded values (sex, age unit, reporter qualification, drug role, action taken, reaction outcome and the report-level `serious` on every search row and section header) are objects holding the source `code` and the `meaning` openFDA publishes, or `unrecognized` for a code off its list; every seriousness flag carries its status beside its code. Cards hold the report's own fields under BioData's names, such as `received` and `received_format`. `case_event_date` holds the case event date; openFDA's public FAERS data has no case narrative.
+- FAERS coded values (sex, age unit, reporter qualification, drug role, action taken, reaction outcome and the report-level `serious` on every search row and section header) are objects holding the source `code` and the `meaning` openFDA publishes, or `unrecognized` for a code off its list; every seriousness flag carries its status beside its code. Cards hold the report's own fields under BioMCP's shared field names, such as `received` and `received_format`. `case_event_date` holds the case event date; openFDA's public FAERS data has no case narrative.
 - MAUDE device rows name `model_number` and `catalog_number`, and narrative rows give their text type as `kind_code`.
 - `--aggregate received-year` or `received-month`, with `--received-from` and `--received-to`, counts FAERS or MAUDE reports by FDA receipt period.
 - FAERS replies say that all names, typed or found, go in one query, so a report naming several counts once, and a `--serious death` count with `--reaction` says it counts reports flagged death that list the reaction, not deaths caused by it.

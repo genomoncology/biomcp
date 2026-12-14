@@ -29,7 +29,7 @@ pub struct Problem {
     /// it names the record by a source key, such as `event_id:100178`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub record: Option<Text>,
-    /// The biodata field name.
+    /// The name of the rejected field.
     pub field: Box<str>,
     /// Why the field value was not accepted.
     pub code: ProblemCode,

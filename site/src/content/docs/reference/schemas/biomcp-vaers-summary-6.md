@@ -22,7 +22,7 @@ A field marked Optional, or optional in a list of forms, can be missing from a r
 
 ### Reply_VaersSummary
 
-One CDC WONDER summary table as BioData's record, with BioMCP's reading boundary.
+One CDC WONDER summary table record, with BioMCP's reading boundary.
 
 | Field | Type | Meaning |
 | --- | --- | --- |

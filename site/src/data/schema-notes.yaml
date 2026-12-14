@@ -47,7 +47,6 @@ glosses:
   "Fixed expiry wall time in Unix seconds.": "When the stored search expires, in Unix seconds."
   "Opaque snapshot identifier.": "The stored search's ID. Pass it back to BioMCP as it is."
   "Number of ordered identities.": "How many records the stored search holds."
-  "The biodata field name.": "The name of the rejected field."
   "The record's canonical identifier, when known.": "The record's identifier, when known."
   "A command argument list spelled from a typed action.": "A command you can run next. `args` is the command without the leading `biomcp`; `kind` says what it does."
   "CLI and MCP arguments.": "The command's words without the leading `biomcp`. The same list works as the MCP tool's arguments."
@@ -103,3 +102,5 @@ glosses:
 gloss_patterns:
   - match: "^Native `([^`]+)`; literal source value\\.$"
     plain: "The source's own `$1` value, unchanged."
+  - match: "^One matched protein segment expressed in [A-Za-z]+ coordinates\\.$"
+    plain: "One matched protein segment in interbase coordinates."

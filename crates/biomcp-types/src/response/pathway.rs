@@ -4,7 +4,7 @@ use crate::{
 };
 use biodata::{Pathway, PathwayEventRef, PathwayId, PathwayMember, PathwaySpecies, Text};
 use serde::{Deserialize, Serialize};
-/// A search or relation header: BioData's pathway as the source names it, without the potentially
+/// A search or relation header: the pathway record as the source names it, without the potentially
 /// long description, summaries or references a card carries.
 pub fn pathway_header(
     id: PathwayId,

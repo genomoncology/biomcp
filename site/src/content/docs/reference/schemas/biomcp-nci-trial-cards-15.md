@@ -77,7 +77,7 @@ Independently paged native collections from one immutable source record.
 | `arms` | [Reply_Section_TrialRecords_NciArmRecord](#reply_section_trialrecords_nciarmrecord) or null | Arm headers and their attached intervention records. Optional. |
 | `diseases` | [Reply_Section_TrialRecords_TrialDisease](#reply_section_trialrecords_trialdisease) or null | Every source disease concept in unchanged order. Optional. |
 | `eligibility` | [Reply_Section_NciEligibilityPage](#reply_section_ncieligibilitypage) or null | Source criteria and structured eligibility. Optional. |
-| `outcomes` | [Reply_Section_TrialRecords_TrialCodedOutcome](#reply_section_trialrecords_trialcodedoutcome) or null | Outcomes in BioData's shared fields, each keeping the registry's own collection code. Optional. |
+| `outcomes` | [Reply_Section_TrialRecords_TrialCodedOutcome](#reply_section_trialrecords_trialcodedoutcome) or null | Outcomes in BioMCP's shared trial fields, each keeping the registry's own collection code. Optional. |
 | `summary` | [Reply_Section_NciTextPage](#reply_section_ncitextpage) or null | Complete native summary with character continuations. Optional. |
 
 ### Reply_Section_NciEligibilityPage

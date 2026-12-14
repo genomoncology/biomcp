@@ -21,8 +21,8 @@ export default {
   // Keyless requests to some sources are rate limited; a failed example runs again after a pause.
   exampleRetries: 2,
   exampleRetryDelayMs: 20000,
-  // Pages written by the reference, answer and BioData generators, under src/content/docs.
-  generatedPages: '^(reference|answers|biodata)(/|$)|^sources/(?!index\\.)',
+  // Pages written by the reference and answer generators, under src/content/docs.
+  generatedPages: '^(reference|answers)(/|$)|^sources/(?!index\\.)',
   // Old addresses the build does not make; the publishing step must serve each. npm run check:publish fails while one is missing from dist/.
   hostFiles: {
     '/install.sh': "The site build copies release/install.sh to the site root.",
@@ -55,7 +55,6 @@ export default {
   // pattern matches the path under src/content/docs.
   landing: {
     generators: [
-      { pattern: '^biodata/', generator: 'scripts/gen-biodata.mjs', template: 'BioData reference', source: 'checked-in schemas at the Cargo.toml BioData revision' },
       { pattern: '^answers/', generator: 'scripts/gen-answers.mjs', template: 'answers page', source: 'the question list entry in questions/' },
       { pattern: '^reference/schemas/', generator: 'scripts/gen-reference.mjs', template: 'schema page', source: "the program's JSON schemas, written by the generator" },
       { pattern: '^reference/commands/', generator: 'scripts/gen-reference.mjs', template: 'command page', source: "the program's help text, written by the generator" },
@@ -70,7 +69,7 @@ export default {
     'diseases-and-phenotypes', 'studies-and-cell-lines',
     'sources', 'getting-started/api-keys', 'local-data', 'getting-started/remote-http', 'troubleshooting', 'upgrade-from-0-9', 'reference',
   ],
-  sectionNames: { biodata: 'BioData', answers: 'Answers', reference: 'Reference', blog: 'Blog', articles: 'Articles', 'user-guide': 'Entities', sources: 'Sources', 'how-to': 'How-to', 'getting-started': 'Getting started', concepts: 'Concepts' },
+  sectionNames: { answers: 'Answers', reference: 'Reference', blog: 'Blog', articles: 'Articles', 'user-guide': 'Entities', sources: 'Sources', 'how-to': 'How-to', 'getting-started': 'Getting started', concepts: 'Concepts' },
   sidebar: [
     { label: 'Start', items: ['getting-started/use-the-mcp', 'getting-started/installation', 'getting-started/first-query',
       { label: 'Connect an agent', collapsed: true, items: ['getting-started/mcp-clients', 'getting-started/mcp-clients/claude-desktop', 'getting-started/mcp-clients/claude-code', 'getting-started/mcp-clients/chatgpt', 'getting-started/mcp-clients/codex', 'getting-started/mcp-clients/cursor', 'getting-started/mcp-clients/vs-code', 'getting-started/mcp-clients/check-connection', 'getting-started/mcp-clients/agent-skill', 'getting-started/mcp-clients/what-the-tool-can-change'] }] },
@@ -81,7 +80,6 @@ export default {
     { label: 'Sources', collapsed: true, items: [{ autogenerate: { directory: 'sources' } }] },
     { label: 'Reference', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
     { label: 'How-to', collapsed: true, items: ['how-to', 'how-to/clinvar-classification', 'how-to/gnomad-frequency', 'how-to/faers-reports', 'how-to/pgx-guidelines', 'how-to/companion-diagnostics', 'how-to/saved-work', 'how-to/guide-workflows'] },
-    { label: 'BioData', collapsed: true, items: [{ autogenerate: { directory: 'biodata' } }] },
     { label: 'Answers', link: '/answers/' },
     { label: 'Blog', collapsed: true, items: [{ autogenerate: { directory: 'blog' } }] },
     { label: 'Articles', collapsed: true, items: [{ autogenerate: { directory: 'articles' } }] },

@@ -1,7 +1,7 @@
-//! A drug search row or selected identity: BioData's `DrugIdentity` with the reply's own fields.
+//! A drug search row or selected identity: `DrugIdentity` with the reply's own fields.
 //!
-//! The identity's namespace is always a drug source's spelling, so replies name it `source`, as
-//! they did before the identity moved to BioData; nothing else about the identity's JSON changes.
+//! The identity's namespace is always a drug source's spelling, so replies name it `source`,
+//! while keeping the rest of the identity's JSON unchanged.
 use super::header_source as sourced;
 use super::{DrugNameMatch, DrugNameResolution, DrugSource};
 use biodata::{DrugId, DrugIdentity, DrugIdentityLevel, Text};

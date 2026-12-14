@@ -4,7 +4,7 @@ pub use biodata::{
     DrugFdaProperty,
 };
 use serde::{Deserialize, Serialize};
-/// One application-owned submission: BioData's Drugs@FDA submission, the application documents
+/// One application-owned submission: the Drugs@FDA submission record, the application documents
 /// with letter text BioMCP read for a selected one, and the purpose a linked letter states.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

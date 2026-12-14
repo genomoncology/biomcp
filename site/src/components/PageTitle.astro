@@ -1,8 +1,0 @@
----
-import Default from '@astrojs/starlight/components/PageTitle.astro';
-
-const { entry } = Astro.locals.starlightRoute;
-const biodata = entry.id === 'biodata' || entry.id.startsWith('biodata/');
----
-{/* Keep the real heading and skip link. Pagefind uses its title without creating a sub-result. */}
-{biodata ? <div data-pagefind-ignore="index"><Default /></div> : <Default />}

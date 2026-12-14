@@ -59,8 +59,8 @@ if (optional.length) llms += `\n## Optional\n\n${optional.map(line).join('\n')}\
 fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
 
 const ordered = [...spine, ...[...sections.values()].flat(), ...optional];
-// Generated pages: the command, schema and setting reference, the source pages and BioData.
-const isReference = (p) => ['reference', 'sources', 'biodata'].includes(p.slug.split('/')[0]);
+// Generated pages: the command, schema and setting reference, and the source pages.
+const isReference = (p) => ['reference', 'sources'].includes(p.slug.split('/')[0]);
 const full = (title, ps) => `# ${product.name} ${site.version}: ${title}\n\n` +
   ps.map((p) => `<page url="${abs(p.route)}">\n\n# ${p.data.title}\n\n${bodyMarkdown(p.body)}\n\n</page>`).join('\n\n') + '\n';
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), full(`full guides; the reference is in ${abs('/llms-reference.txt')}`, ordered.filter((p) => !isReference(p))));

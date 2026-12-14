@@ -1,6 +1,7 @@
 # 1526 — Keep BioData unpublicized in BioMCP documentation and metadata
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: c216476661b4109b07314a97231963169da345d8
 
 ## Outcome
 

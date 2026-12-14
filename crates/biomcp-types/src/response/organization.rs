@@ -1,4 +1,4 @@
-//! Organization rows hold BioData's organization record without inventing an identity.
+//! Organization rows hold the shared organization record without inventing an identity.
 use serde::{Deserialize, Serialize};
 /// One NCI organization search row and the trial search BioMCP offers for its exact name.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

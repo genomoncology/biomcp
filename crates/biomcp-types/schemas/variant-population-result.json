@@ -3523,7 +3523,7 @@
       "type": "string"
     },
     "Reply_OncokbVariantRecord": {
-      "description": "One row of the annotation: a BioData statement, citation or implication, or a window of narrative text.",
+      "description": "One row of the annotation: a statement, citation or implication record, or a window of narrative text.",
       "oneOf": [
         {
           "description": "A complete source statement with its original label.",
@@ -4217,7 +4217,7 @@
           "description": "Why the field value was not accepted."
         },
         "field": {
-          "description": "The biodata field name.",
+          "description": "The name of the rejected field.",
           "type": "string"
         },
         "record": {
@@ -7870,7 +7870,7 @@
       "type": "object"
     },
     "Reply_VariantAssertion": {
-      "description": "One assertion row: BioData's assertion with BioMCP's match to the accession the caller asked\nfor and its check of evidence-repository outcomes.",
+      "description": "One assertion row: the publisher's assertion with BioMCP's match to the accession the caller asked\nfor and its check of evidence-repository outcomes.",
       "properties": {
         "detail": {
           "anyOf": [

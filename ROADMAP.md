@@ -1,6 +1,6 @@
 # Roadmap
 
-BioMCP 1.0 rebuilds search and get on typed biodata entities. This page lists every entity, every source and the foundations as checklists. A box is ticked only in the commit that lands the work, so the roadmap never claims more than main holds. The release plan defines the remaining work. The architecture is in `sdlc/planning/architecture.md`, and the slice method is in `sdlc/planning/slices.md`.
+BioMCP 1.0 rebuilds search and get on typed biomedical entities. This page lists every entity, every source and the foundations as checklists. A box is ticked only in the commit that lands the work, so the roadmap never claims more than main holds. The release plan defines the remaining work. The architecture is in `sdlc/planning/architecture.md`, and the slice method is in `sdlc/planning/slices.md`.
 
 Source tags: **bundle** is a local data file queried like an API. **keyed** runs only with the user's own key. **optional key** works without a key and runs faster or with higher limits with one. **dropped** is not carried into 1.0, with the reason in the slice design. **investigate** waits for the entity's slice to decide.
 
@@ -37,8 +37,8 @@ The ledger uses released 0.9.3 as its fixed historical baseline. The agent compa
 
 - [x] Workspace and six crates with enforced dependency direction
 - [x] Rust standards, lints and ratchets in the gate
-- [x] Minimal biodata core types and conventions
-- [x] Every record a publisher states is a BioData type; BioMCP's own types are listed wrappers that hold BioData values plus what BioMCP adds, and a ratchet refuses a new type that is neither
+- [x] Minimal shared record types and conventions
+- [x] Every record a publisher states is a shared record type; BioMCP's own types are listed wrappers that hold those values plus what BioMCP adds, and a ratchet refuses a new type that is neither
 - [x] Transport: deadlines, source-key rate limits, retries, keyed sources, reply checks, cache
 - [x] Record, replay and offline modes
 - [x] SQLite store: reply cache, pools, bundle rows
@@ -57,7 +57,7 @@ The ledger uses released 0.9.3 as its fixed historical baseline. The agent compa
 - [x] Source terms of use, on by default, with sources switched off by name or by group and component fields switched off by group for commercial use
 - [x] Scheduled live check of real commands, with one readable line per failure
 - Before each publication: an install test of every release artifact on each platform, run on the final candidate.
-- Deferred: one variant and annotation model shared with other biodata consumers, with common public test variants; see the [shared-model settlement](sdlc/planning/biodata-variants-and-annotations.md#5-merge-and-wire-style).
+- Deferred: one variant and annotation model shared across biomedical consumers, with common public test variants.
 
 ## Every entity's checklist
 
@@ -65,7 +65,7 @@ Each entity below repeats these steps.
 
 1. Investigation: real examples, source checks, 0.9 probe
 2. Design questions resolved
-3. Biodata types and schema
+3. Typed records and schema
 4. Search
 5. Get and sections
 6. Outside-in cases with stories and verified answers
@@ -80,7 +80,7 @@ Each entity below repeats these steps.
 
 - [x] Investigation
 - [x] Design questions resolved
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -152,7 +152,7 @@ Live source checks:
 
 - [x] Investigation
 - [x] Design questions resolved
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -183,7 +183,7 @@ The OncoKB variant source proof uses an approved demo capture. The product requi
 
 - [x] Investigation
 - [x] Design questions resolved
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -203,7 +203,7 @@ Sources:
 
 - [x] Investigation
 - [x] Design questions resolved
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -227,7 +227,7 @@ The drug output budget uses measured CLI/MCP envelopes, qualified bounded 0.9 fi
 
 ### Disease
 
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -253,7 +253,7 @@ Each entity below carries the same ten-step checklist when its slice starts.
 - [x] Slice complete
 - [x] Investigation
 - [x] Question set answered from source records
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -276,7 +276,7 @@ Dropped: `--all-species` under human-health scope.
 - [x] Slice complete
 - [x] Investigation
 - [x] Question set answered from source records
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -298,7 +298,7 @@ The cases enforce measured CLI and MCP byte ceilings. The complete measured enve
 - [x] Slice complete, with docs and accounting
 - [x] Investigation
 - [x] Question set answered from source records; [source answers](sdlc/planning/slices/pharmacogenomics.md)
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -320,7 +320,7 @@ The output budget uses complete measured CLI/MCP envelopes and states why no con
 - [x] Slice complete, with docs and accounting
 - [x] Investigation
 - [x] Question set answered from source records; [source answers](sdlc/planning/slices/diagnostic.md)
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -343,7 +343,7 @@ The diagnostic slice preserves exact source identities, complete native rows and
 - [x] Slice complete, with docs and accounting
 - [x] Investigation
 - [x] Question set answered from source records; [source answers](sdlc/planning/slices/adverse-event.md)
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -363,7 +363,7 @@ The FAERS, MAUDE and VAERS accounting records retained commands and explicit ret
 - [x] Slice complete
 - [x] Investigation
 - [x] Question set answered from source records
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -387,7 +387,7 @@ Assay totals count assays. They imply no activity, sensitivity or treatment resp
 - [x] Slice complete (accepted retrieval scope with recorded partial and unanswered questions)
 - [x] Investigation
 - [x] Question set answered from source records
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -405,7 +405,7 @@ Provider-qualified records remain separate. Native counts describe one provider 
 ### Phenotype
 
 - [x] Investigation
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -424,7 +424,7 @@ Term lookup answers terminology. Associations retain publisher assertions and es
 ### GWAS
 
 - [x] Investigation
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
@@ -444,7 +444,7 @@ The output budget uses retained complete CLI/MCP envelopes and records why a con
 ### Study
 
 - [x] Investigation
-- [x] Biodata types and schema
+- [x] Typed records and schema
 - [x] Search
 - [x] Get and sections
 - [x] Outside-in cases
