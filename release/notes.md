@@ -234,7 +234,9 @@ Gene search matches words in HGNC current names, previous names and alias names,
 
 ## ClinVar and CIViC references
 
-Single-assertion ClinVar replies give `detail.references` with each publisher ID, identifier system and role. References under the classification are `classification_support`. References under the assertion or observation method are `method` and carry the method label when supplied. Other submission citations are `cited`. The reply preserves ClinVar's `citation_type` and `abbreviation` when supplied, and keeps each ID where it occurs. `statement.citations` contains only PubMed IDs from `classification_support` references. For example, SCV000893740 lists PMID 25741868 under the ACMG assessment method and as a cited practice guideline. It has zero support PMIDs.
+Single-assertion ClinVar replies give `detail.references` with each citation ID, identifier system and role. References under the classification are `classification_support`. References under the assertion or observation method are `method` and carry the method label when supplied. Other submission citations are `cited`. The reply preserves ClinVar's `citation_type` and `abbreviation` when supplied, and keeps each ID where it occurs. A full bibliography is outside the scope of this field. BioMCP omits every ClinVar citation without an ID element, including citations with only a URL or only free text.
+
+`statement.citations` contains only PubMed IDs from `classification_support` references. For example, SCV000893740 lists PMID 25741868 under the ACMG assessment method and as a cited practice guideline. It has zero support PMIDs.
 
 `detail.observations` replaces `detail.origins` and preserves repeated observations. Each observation can carry its origin, species, affected status and collection method. CIViC evidence items add `references` with the original citation ID, including non-PubMed sources such as ASCO. The ClinVar list view still summarizes assertion records.
 

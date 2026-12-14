@@ -4,7 +4,7 @@ description: Use BioMCP 1.0 to find a variant from a gene and protein change, no
 goal: The reader turns BRAF V600E into exact identifiers, normalizes its HGVS, and reads source assertions and population counts with their sources.
 reader: A researcher, variant curator or agent builder who starts from a gene and protein change or an HGVS string
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-14
 ---
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
@@ -56,6 +56,8 @@ Each row keeps ClinVar's own domain, classification and record. The full reply a
 Some ClinVar records describe a haplotype, several alleles on one chromosome, rather than one allele. `variant assertions` keeps ClinVar's own kind, version, chromosome count and member alleles in order. `--assertion` and `--version` read one archived record version:
 
 <Example id="variant-haplotype" />
+
+For a single ClinVar assertion, BioMCP returns citation IDs in `detail.references`, with the identifier system and a role based on where ClinVar lists each ID. Citations under the classification are `classification_support`, citations under an assertion or observation method are `method`, and other submission citations are `cited`. A full bibliography is outside the scope of this field. BioMCP omits every ClinVar citation without an ID element, including citations with only a URL or only free text.
 
 ## 5. Read CIViC molecular profiles
 

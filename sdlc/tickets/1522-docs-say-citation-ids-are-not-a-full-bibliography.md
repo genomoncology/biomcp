@@ -1,6 +1,7 @@
 # 1522 — Docs say citation IDs are not a full bibliography
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 286df4268e15abaeb335d9d57f2aec92891a20c3
 
 ## Outcome
 
