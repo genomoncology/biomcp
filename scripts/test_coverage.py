@@ -76,17 +76,20 @@ def main():
         env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ['PATH'],
                    PROOF_PROFILES=str(root / 'profiles'), PROOF_CALLS=str(root / 'calls'),
                    PROOF_LLVM=str(tools.parent), RUST_TEST_THREADS='3')
-        result = invoke(root, env)
+        result = invoke(root, env, BIOMCP_JOB_WORKERS='4')
         assert result.returncode == 0, result.stdout + result.stderr
         assert 'cases; product binary source' in result.stdout, result.stdout
         calls = (root / 'calls').read_text().splitlines()
+        for tool in ('llvm-profdata merge', 'llvm-cov report'):
+            assert '--num-threads=4' in next(call.split() for call in calls if call.startswith(tool)), calls
         ratchets = 'cargo test --locked -p biomcp --test ratchets'
         cases = 'cargo test --locked -p biomcp --test cases -- --test-threads 3'
         assert calls.index(ratchets) < calls.index(cases), calls
         assert not any('contracts' in call or '--lib' in call for call in calls), calls
         assert list((root / 'profiles').glob('harness-*.profraw'))
-        report = invoke(root, env, 'report')
+        report = invoke(root, env, 'report', BIOMCP_JOB_WORKERS='')
         assert report.returncode == 0, report.stdout + report.stderr
+        assert '--num-threads' not in (root / 'calls').read_text().splitlines()[-1]
         unreached = invoke(root, env, 'unreached')
         assert unreached.returncode == 0, unreached.stdout + unreached.stderr
         low = invoke(root, env, 'report', PROOF_COVERAGE='1.0')

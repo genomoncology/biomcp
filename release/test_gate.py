@@ -108,16 +108,17 @@ class InstalledCli(unittest.TestCase):
                 self.assertEqual(later_suite_timeout(0), 60)
                 self.assertEqual(later_suite_timeout(400), 1200)
                 self.assertEqual(later_suite_timeout(2000), 2400)
-                for elapsed, limit in [(400, None), (640, 1200)]:
+                for elapsed, limit, workers in [(400, None, '4'), (640, 1200, '1')]:
                     def complete(command, *, timeout, **kwargs):
                         if timeout is not None and elapsed > timeout:
                             raise subprocess.TimeoutExpired(command, timeout)
                         return subprocess.CompletedProcess(command, 0, summary, '')
                     with patch('release.smoke.subprocess.run', side_effect=complete) as run, patch(
-                            'release.smoke.time.monotonic', side_effect=[0, elapsed]):
+                            'release.smoke.time.monotonic', side_effect=[0, elapsed]), patch.dict(
+                            'os.environ', BIOMCP_JOB_WORKERS=workers):
                         completed = case_suite(['runner'], None, root, root, limit)
                     self.assertEqual(completed['elapsed_seconds'], elapsed)
-                    run.assert_called_once_with(['runner', '--test-threads', '2'], env=None,
+                    run.assert_called_once_with(['runner', '--test-threads', '1' if workers == '1' else '2'], env=None,
                                                 cwd=root, capture_output=True, text=True, timeout=limit)
 
     def test_suite_limit_stops_real_hung_child(self):
@@ -273,6 +274,8 @@ else:
                 tool.chmod(0o755)
                 env = {**os.environ, 'ONCOKB_API_KEY': 'synthetic-must-not-inherit'}
                 # Homebrew has separate installation proof; this fixture uses the shared gate on five channels.
+                if 'BIOMCP_JOB_WORKERS' in env:
+                    env['BIOMCP_TEST_FIRST_OPENS'] = env['BIOMCP_JOB_WORKERS']
                 env['PATH'] = os.defpath
                 result = subprocess.run([sys.executable, 'release/gate.py', '--prepared', '--artifacts', str(output),
                                          '--scratch', str(scratch), '--python', str(selected_python)], env=env,

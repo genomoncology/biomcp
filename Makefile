@@ -20,14 +20,25 @@ export PATH := $(PYTHON_SHIM):$(PATH)
 endif
 BIOMCP_DEBUG = $(if $(CARGO_TARGET_DIR),$(CARGO_TARGET_DIR),target)/debug/biomcp
 
-# Cargo and the test harnesses do not interpret pm's fractional core booking.
-ifneq ($(strip $(PM_JOB_CORES)),)
-PM_WORKERS := $(shell $(PYTHON) -c 'import math,os; print(max(1, math.floor(float(os.environ["PM_JOB_CORES"]))))')
-ifeq ($(PM_WORKERS),)
-$(error PM_JOB_CORES must be a finite number)
+# A booking bounds the suite's worker pools. Floor fractional legacy bookings,
+# and let callers choose fewer workers when a machine needs less contention.
+CORE_BOOKING := $(if $(strip $(RELAY_JOB_CORES)),RELAY_JOB_CORES,$(if $(strip $(PM_JOB_CORES)),PM_JOB_CORES))
+ifneq ($(CORE_BOOKING),)
+override BIOMCP_JOB_WORKERS := $(shell $(PYTHON) -c 'import math,os; print(max(1, math.floor(float(os.environ["$(CORE_BOOKING)"]))))')
+ifeq ($(BIOMCP_JOB_WORKERS),)
+$(error $(CORE_BOOKING) must be a finite number)
 endif
-export CARGO_BUILD_JOBS ?= $(PM_WORKERS)
-export RUST_TEST_THREADS ?= $(PM_WORKERS)
+export BIOMCP_JOB_WORKERS
+booked_workers = $(if $(strip $1),$(shell $(PYTHON) -c 'import sys; cap, workers = sys.argv[1:]; print(min(int(cap), int(workers)) if workers.isascii() and workers.isdecimal() and int(workers) > 0 else cap)' '$(BIOMCP_JOB_WORKERS)' '$(subst ','"'"',$1)'),$(BIOMCP_JOB_WORKERS))
+override CARGO_BUILD_JOBS := $(call booked_workers,$(CARGO_BUILD_JOBS))
+override RUST_TEST_THREADS := $(call booked_workers,$(RUST_TEST_THREADS))
+override UV_THREADPOOL_SIZE := $(call booked_workers,$(UV_THREADPOOL_SIZE))
+override GOMAXPROCS := $(call booked_workers,$(GOMAXPROCS))
+override RAYON_NUM_THREADS := $(call booked_workers,$(RAYON_NUM_THREADS))
+export CARGO_BUILD_JOBS RUST_TEST_THREADS UV_THREADPOOL_SIZE GOMAXPROCS RAYON_NUM_THREADS
+
+# Each recipe may use the whole booking, so run prerequisites in series too.
+.NOTPARALLEL:
 endif
 TEST_THREADS = $(if $(strip $(RUST_TEST_THREADS)),-- --test-threads $(RUST_TEST_THREADS))
 
@@ -203,7 +214,7 @@ docs-check:
 ifneq ($(wildcard site/astro.config.mjs),)
 	+$(MAKE) --no-print-directory help-route-check
 	cargo test --locked -p biomcp --bin biomcp grammar::reference_contract:: $(TEST_THREADS)
-	cargo test --locked -p biomcp --test cases schema-discovery/help-examples -- --exact --ignored
+	cargo test --locked -p biomcp --test cases schema-discovery/help-examples -- --exact --ignored $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS))
 endif
 	cargo test --locked -p biomcp --test cases readme/ $(TEST_THREADS)
 	cargo test --locked -p biomcp --bin biomcp grammar::reference::reference_matches_grammar $(TEST_THREADS)

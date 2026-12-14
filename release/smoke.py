@@ -19,6 +19,7 @@ else:
     from test_wait import WAIT_MULTIPLIER, machine_wait
 
 SCHEMA_ID = "biomcp.problem/2"
+FIRST_OPEN_PROCESSES = 8
 
 
 def configured_timeout_seconds(name, default):
@@ -75,8 +76,8 @@ def environment(root):
     return env
 
 
-def cache_first_opens(binary, root):
-    """Eight real installed commands share one fresh cache, with no lock observer."""
+def cache_first_opens(binary, root, workers=FIRST_OPEN_PROCESSES):
+    """Real installed commands share one fresh cache, with no lock observer."""
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True)
     env = environment(root)
@@ -85,8 +86,8 @@ def cache_first_opens(binary, root):
     configuration = root / "config/biomcp"
     configuration.mkdir()
     (configuration / "config.json").write_text(json.dumps({"disable_sources": ["open", "noncommercial", "licensed"]}))
-    barrier = threading.Barrier(9, timeout=machine_wait(60))
-    for index in range(8):
+    barrier = threading.Barrier(workers + 1, timeout=machine_wait(60))
+    for index in range(workers):
         (root / f"{index:02}-sqlite.jsonl").write_bytes(b"")
 
     def run(index):
@@ -105,8 +106,8 @@ def cache_first_opens(binary, root):
         (root / f"{index:02}-exec.json").write_text(json.dumps(record) + "\n")
         return record
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [pool.submit(run, index) for index in range(8)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(run, index) for index in range(workers)]
         empty = not any((root / "cache").iterdir())
         release = {"monotonic_ns": time.monotonic_ns(), "unix_ns": time.time_ns(),
                    "host_load": os.getloadavg() if hasattr(os, "getloadavg") else None,
@@ -114,7 +115,7 @@ def cache_first_opens(binary, root):
         barrier.wait()
         records = [future.result() for future in futures]
     (root / "barrier.json").write_text(json.dumps(release) + "\n")
-    diagnostics = [json.loads(line) for index in range(8)
+    diagnostics = [json.loads(line) for index in range(workers)
                    for line in (root / f"{index:02}-sqlite.jsonl").read_text().splitlines()]
     record = {"host_load": release["host_load"], "empty_cache_before_release": empty,
               "dispatch_spread_ms": (max(row["dispatch_start_ns"] for row in records) - min(row["dispatch_start_ns"] for row in records)) / 1e6,
@@ -146,8 +147,11 @@ def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=Non
         evidence.mkdir(parents=True, exist_ok=True)
         first_open = Path(tempfile.mkdtemp(prefix="installed-cache-first-open-", dir=evidence))
         phase("concurrent-first-opens")
-        opened = cache_first_opens(binary, first_open)
-        require(opened["empty_cache_before_release"] and opened["exits"] == [0] * 8,
+        # Only the synthetic release fixtures scale down. Installed qualification
+        # and the first-open stress campaign exercise all eight contenders.
+        workers = min(FIRST_OPEN_PROCESSES, int(os.environ.get("BIOMCP_TEST_FIRST_OPENS", FIRST_OPEN_PROCESSES)))
+        opened = cache_first_opens(binary, first_open, workers)
+        require(opened["empty_cache_before_release"] and opened["exits"] == [0] * workers,
                 "installed concurrent first opens failed; retained evidence: " + str(first_open))
         require(any((first_open / "cache").rglob("*.sqlite")), "concurrent first opens did not create the cache")
         shutil.rmtree(first_open)
@@ -177,7 +181,8 @@ def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=Non
 def case_suite(command, env, root, fixtures, timeout=None, expected_filtered=None):
     started = time.monotonic()
     try:
-        result = subprocess.run(command + ["--test-threads", "2"], env=env, cwd=root,
+        threads = min(2, int(os.environ.get("BIOMCP_JOB_WORKERS", "2")))
+        result = subprocess.run(command + ["--test-threads", str(threads)], env=env, cwd=root,
                                 capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         raise ValueError(f"installed cases did not finish within the {timeout:.0f} second limit "

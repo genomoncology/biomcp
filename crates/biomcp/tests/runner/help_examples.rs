@@ -131,11 +131,17 @@ fn run_pages_keeping(
     pages: &[Page],
     each: impl Fn(&str, &[Vec<String>]) -> Outcome + Sync,
 ) -> Outcomes {
+    // The harness sees the whole catalog as one trial, so it cannot limit this pool.
+    let width = std::env::var("BIOMCP_JOB_WORKERS")
+        .ok()
+        .and_then(|value| value.parse::<usize>().ok())
+        .unwrap_or(PARALLEL_PAGES)
+        .clamp(1, PARALLEL_PAGES);
     std::thread::scope(|scope| {
         let each = &each;
-        let workers: Vec<_> = (0..PARALLEL_PAGES)
+        let workers: Vec<_> = (0..width)
             .map(|worker| {
-                let share: Vec<&Page> = pages.iter().skip(worker).step_by(PARALLEL_PAGES).collect();
+                let share: Vec<&Page> = pages.iter().skip(worker).step_by(width).collect();
                 scope.spawn(move || {
                     let mut found = (Vec::new(), Vec::new(), Vec::new());
                     for (page, examples) in share {

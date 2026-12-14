@@ -3,6 +3,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -17,6 +18,15 @@ spec.loader.exec_module(load)
 
 
 class FailedRun(unittest.TestCase):
+    def test_first_open_stress_keeps_eight_contenders_on_a_small_booking(self):
+        from release.smoke import cache_first_opens
+        with tempfile.TemporaryDirectory() as directory, \
+                mock.patch.dict(os.environ, BIOMCP_JOB_WORKERS='2'), \
+                mock.patch('release.smoke.subprocess.run', return_value=subprocess.CompletedProcess([], 0)) as run:
+            record = cache_first_opens('candidate', directory)
+            self.assertEqual(run.call_count, 8)
+            self.assertEqual(record['exits'], [0] * 8)
+
     def run_check(self, script, rounds=3):
         with tempfile.TemporaryDirectory(dir=load.ROOT / 'target' if (load.ROOT / 'target').exists() else load.ROOT) as folder, \
                 mock.patch.object(load, 'OUTPUT', Path(folder)), \

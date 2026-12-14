@@ -428,6 +428,8 @@ def screen(mode, target, cache, since, progress):
                "GIT_CONFIG_KEY_0": "core.hooksPath", "GIT_CONFIG_VALUE_0": os.devnull,
                "GIT_CONFIG_KEY_1": "core.fsmonitor", "GIT_CONFIG_VALUE_1": "false"}
         progress["stage"] = "scanner-preparation"
+        if os.environ.get("BIOMCP_JOB_WORKERS"):
+            env["GOMAXPROCS"] = os.environ.get("GOMAXPROCS") or os.environ["BIOMCP_JOB_WORKERS"]
         binary = scanner(cache.resolve(), root)
         progress["stage"] = "artifact-preparation"
         staging, mapping = prepare(target, mode, root, env, since, progress)

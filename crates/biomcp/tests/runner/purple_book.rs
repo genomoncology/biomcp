@@ -66,8 +66,9 @@ fn every_name() -> Result<(), Box<dyn std::error::Error>> {
         return Err(format!("the shipped release lists only {} names", names.len()).into());
     }
     let env = Environment::new()?;
-    // One server takes 32 running and 128 waiting calls at once.
-    for batch in names.chunks(128) {
+    // Keep this sweep within one harness worker and its queue short under coverage.
+    env.config(&json!({"mcp_max_calls": 1}))?;
+    for batch in names.chunks(16) {
         let frames: Vec<_> = batch
             .iter()
             .enumerate()
@@ -80,15 +81,14 @@ fn every_name() -> Result<(), Box<dyn std::error::Error>> {
                 )
             })
             .collect();
+        let mut pending: BTreeMap<_, _> = batch.iter().enumerate().collect();
         for reply in exchange_with_globals(&env, &frames, &["--offline".into()])? {
-            let id = reply
+            let (name, owners) = reply
                 .get("id")
                 .and_then(Value::as_u64)
-                .ok_or("MCP reply id")?;
-            let (name, owners) = usize::try_from(id)
-                .ok()
-                .and_then(|id| batch.get(id))
-                .ok_or("MCP id")?;
+                .and_then(|id| usize::try_from(id).ok())
+                .and_then(|id| pending.remove(&id))
+                .ok_or("unknown or duplicate MCP reply id")?;
             let value = one_value(
                 reply
                     .get("result")
@@ -109,6 +109,9 @@ fn every_name() -> Result<(), Box<dyn std::error::Error>> {
             if let Some(missing) = owners.iter().find(|bla| !found.contains(bla.as_str())) {
                 return Err(format!("{name} did not find {missing}: {value}").into());
             }
+        }
+        if let Some((name, _)) = pending.into_values().next() {
+            return Err(format!("missing MCP reply for {name}").into());
         }
     }
     Ok(())

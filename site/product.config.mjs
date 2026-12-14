@@ -9,7 +9,7 @@ export default {
   versionArgs: ['version', '--verbose'],
   exampleMode: 'live',
   exampleEnv: {},
-  exampleWorkers: 3,
+  exampleWorkers: Math.min(3, Math.max(1, Number.parseInt(process.env.BIOMCP_JOB_WORKERS, 10) || 3)),
   // The bundle-sizes example downloads every bundle, about 100 MB, which takes longer than two minutes.
   exampleTimeoutMs: 300000,
   // SITE_EXAMPLE_CONFIG, when set, is copied here inside the examples' own config folder.

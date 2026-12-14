@@ -50,6 +50,7 @@ selected_source() {
         [ ! -d "$crate/src" ] || set -- "$@" "$crate/src"
     done
     python3 - "$mode" "$llvm_tools/llvm-cov" "$binary" "$profdata" "$ignore" "$@" <<'PYREPORT'
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -57,6 +58,8 @@ import sys
 mode, tool, binary, profile, ignore, *directories = sys.argv[1:]
 sources = sorted(str(path) for directory in directories for path in Path(directory).rglob('*.rs'))
 options = ['--show-line-counts-or-regions'] if mode == 'show' else []
+if workers := os.environ.get('BIOMCP_JOB_WORKERS'):
+    options.append('--num-threads=' + workers)
 subprocess.run([tool, mode, '--object', binary, '--instr-profile', profile,
                 '--ignore-filename-regex', ignore, *options, '--sources', *sources], check=True)
 PYREPORT
@@ -91,16 +94,17 @@ case "${1:-run}" in
             echo 'coverage: cases collection incomplete because its suite failed' >&2
             exit 1
         fi
-        python3 - "$llvm_tools/llvm-profdata" "$profile_dir" "$profdata" <<'PYMERGE'
+        python3 - "$llvm_tools/llvm-profdata" "$profile_dir" "$profdata" "${BIOMCP_JOB_WORKERS:-}" <<'PYMERGE'
 from pathlib import Path
 import subprocess
 import sys
 
-tool, directory, output = sys.argv[1:]
+tool, directory, output, workers = sys.argv[1:]
 profiles = sorted(str(path) for path in Path(directory).glob('bin-*.profraw'))
 if not profiles:
     raise SystemExit('coverage: cases produced no product binary profiles')
-subprocess.run([tool, 'merge', '-sparse', '-o', output, '--input-files=-'],
+options = ['--num-threads=' + workers] if workers else []
+subprocess.run([tool, 'merge', '-sparse', '-o', output, '--input-files=-', *options],
                input='\n'.join(profiles) + '\n', text=True, check=True)
 PYMERGE
         if [ "$(inputs)" != "$collected_inputs" ]; then

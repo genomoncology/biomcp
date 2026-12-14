@@ -180,12 +180,17 @@ else:
             tool.write_text(runner.read_text())
             tool.chmod(0o755)
             script = "from release.smoke import smoke\nimport json, sys\nprint(json.dumps(smoke(*sys.argv[1:])))"
+            workers = min(8, int(os.environ.get("BIOMCP_JOB_WORKERS", "8")))
+            env = os.environ.copy()
+            if workers < 8:
+                env["BIOMCP_TEST_FIRST_OPENS"] = str(workers)
             result = subprocess.run([sys.executable, "-O", "-c", script, str(binary), str(runner), str(root), "1"],
+                                    env=env,
                                     capture_output=True, text=True, timeout=machine_wait(30))
             self.assertEqual(result.returncode, 0, result.stderr)
             completed = json.loads(result.stdout.splitlines()[-1])
             commands = [json.loads(line) for line in log.read_text().splitlines()]
-            self.assertEqual(commands, ["schema", "help"] + ["health"] * 8 + ["serve", "--proofs", "--test-threads"])
+            self.assertEqual(commands, ["schema", "help"] + ["health"] * workers + ["serve", "--proofs", "--test-threads"])
             self.assertEqual(completed["checks"], ["schemas", "help", "concurrent-first-opens", "version", "mcp-all-stdout",
                              "ordinary-cache-created", "runner-proofs", "all-cases-and-trials"])
             self.assertEqual(completed["tools"], ["biomcp"])
@@ -193,7 +198,7 @@ else:
             self.assertEqual(completed["timeout_seconds"], later_suite_timeout(completed["elapsed_seconds"]))
             tool.unlink()
             missing = subprocess.run([sys.executable, "-O", "-c", script, str(binary), str(runner), str(root), "1"],
-                                     capture_output=True, text=True, timeout=machine_wait(30))
+                                     env=env, capture_output=True, text=True, timeout=machine_wait(30))
             self.assertNotEqual(missing.returncode, 0)
             self.assertIn("tool-runner", missing.stderr)
 
