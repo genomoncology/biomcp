@@ -18,9 +18,9 @@ pub(crate) use pool::{Pool, StoredItem};
 use rusqlite::{Connection, OptionalExtension, params};
 #[expect(
     clippy::disallowed_types,
-    reason = "Bound command-owned SQLite work with its wall clock and stable snapshot timestamp"
+    reason = "Use wall time for snapshot creation and expiry"
 )]
-use std::time::{Instant, SystemTime, UNIX_EPOCH};
+use std::time::{SystemTime, UNIX_EPOCH};
 /// Query schema version, independent of the cache filename.
 pub(crate) const VERSION: u32 = 7;
 /// Version 7 keys pool rows by BioData's `ArticleIdentity`; pools stored by an older version
@@ -42,28 +42,17 @@ pub const OWNER: SchemaOwner = SchemaOwner {
         "trial_snapshot",
     ],
 };
-/// One command's owned connection, retaining the replay directory capability.
+/// One command's store, retaining the replay directory capability.
 #[derive(Debug)]
-#[expect(
-    clippy::disallowed_types,
-    reason = "Bound command-owned SQLite work with its wall clock and stable snapshot timestamp"
-)]
 pub(crate) struct Store<'a> {
     deadline: Deadline<'a>,
-    wall_end: Instant,
     _access: CacheAccess,
 }
 impl<'a> Store<'a> {
-    #[expect(
-        clippy::disallowed_types,
-        reason = "Bound command-owned SQLite work with its wall clock and stable snapshot timestamp"
-    )]
     pub(crate) fn open(access: CacheAccess, deadline: Deadline<'a>) -> Result<Self, CacheError> {
         if deadline.expired() {
             return Err(CacheError::Busy);
         }
-        let started = Instant::now();
-        let wall_end = started.checked_add(deadline.remaining()).unwrap_or(started);
         with_connection(&access, deadline, |connection| {
             biomcp_fetch::check_owners(
                 connection,
@@ -112,7 +101,6 @@ impl<'a> Store<'a> {
         })?;
         Ok(Self {
             deadline,
-            wall_end,
             _access: access,
         })
     }
@@ -148,17 +136,14 @@ impl<'a> Store<'a> {
     pub(crate) fn set_deadline(&mut self, deadline: Deadline<'a>) {
         self.deadline = deadline;
     }
-    #[expect(
-        clippy::disallowed_types,
-        reason = "Bound command-owned SQLite work with its wall clock and stable snapshot timestamp"
-    )]
+    /// Live deadlines already use wall time. In replay, keep the command clock across
+    /// page reads. Cache admission bounds its own waits and SQLite refuses locks immediately.
     pub(crate) fn deadline(&self) -> Deadline<'a> {
         self.deadline
-            .child(self.wall_end.saturating_duration_since(Instant::now()))
     }
     #[expect(
         clippy::disallowed_types,
-        reason = "Bound command-owned SQLite work with its wall clock and stable snapshot timestamp"
+        reason = "Use wall time for snapshot creation and expiry"
     )]
     pub(crate) fn now() -> i64 {
         SystemTime::now()

@@ -1,6 +1,7 @@
 # 1525 — Keep article search usable when drug name lookup runs out of time
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 71d805846e98ed77444cf84b7ba2f39b4088c82d
 
 ## Outcome
 
