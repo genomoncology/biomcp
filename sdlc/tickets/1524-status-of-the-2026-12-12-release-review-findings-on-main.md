@@ -1,6 +1,8 @@
 # 1524 — Status of the 2026-12-12 release review findings on main
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Read-only review complete. Findings are in Relay question 2378 and Jarvis received the summary in 2379.
 
 ## Outcome
 
