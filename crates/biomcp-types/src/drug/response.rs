@@ -272,7 +272,7 @@ impl ResponseBody for DrugTargets {
     type Query = DrugGet;
 }
 impl ResponseBody for DrugCivic {
-    const SCHEMA: &'static str = "biomcp.drug-civic/14";
+    const SCHEMA: &'static str = "biomcp.drug-civic/15";
     type Query = DrugGet;
 }
 impl ResponseBody for DrugApprovals {

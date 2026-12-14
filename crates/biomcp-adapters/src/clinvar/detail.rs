@@ -1,7 +1,7 @@
-use crate::xml_element::{Element, body_nodes};
+use crate::xml_element::{Element, body_nodes, descendants};
 use biodata::{
     AssertionCondition, AssertionConditionRelationship, AssertionDetail, AssertionObservation,
-    SourceReference, SourceReferenceRole, Text,
+    SourceReference, SourceReferenceRole, SourceText, Text,
 };
 use biomcp_decode::BadReply;
 pub(super) fn rcv_conditions(
@@ -64,8 +64,10 @@ pub(super) fn submission(
             }
             "AttributeSet" => {
                 let mut group = Vec::new();
+                let mut assertion_method = false;
                 for attribute in node.children("Attribute")? {
                     if attribute.attr("Type")?.as_deref() == Some("AssertionMethod") {
+                        assertion_method = true;
                         group.extend(problems.text("methods", Some(&attribute.text()?)));
                     }
                 }
@@ -74,28 +76,26 @@ pub(super) fn submission(
                     [method] => Some(method),
                     _ => None,
                 };
-                for citation in node.children("Citation")? {
-                    add_references(
-                        citation,
-                        SourceReferenceRole::Method,
-                        method,
-                        problems,
-                        &mut references,
-                    )?;
-                }
+                let role = if assertion_method {
+                    SourceReferenceRole::Method
+                } else {
+                    SourceReferenceRole::Cited
+                };
+                add_citations(node, role, method, problems, &mut references)?;
                 methods.extend(group);
             }
             "ObservedInList" => {
                 for observation in node.children("ObservedIn")? {
-                    observations.push(observed(observation, problems)?);
-                    references.extend(classification_references(observation, problems)?);
-                    for data in observation.children("ObservedData")? {
-                        references.extend(classification_references(data, problems)?);
-                    }
+                    observations.push(observed(observation, problems, &mut references)?);
                 }
             }
-            "Citation" => add_references(node, support, None, problems, &mut references)?,
-            _ => {}
+            _ => add_citations(
+                node,
+                SourceReferenceRole::Cited,
+                None,
+                problems,
+                &mut references,
+            )?,
         }
     }
     detail.methods = methods.into();
@@ -109,6 +109,7 @@ pub(super) fn submission(
 fn observed(
     node: Element<'_>,
     problems: &mut crate::mapped::Problems,
+    references: &mut Vec<SourceReference>,
 ) -> Result<AssertionObservation, BadReply> {
     let mut row = AssertionObservation::default();
     row.origin = problems.text(
@@ -123,10 +124,33 @@ fn observed(
         "observations.affected_status",
         node.value(&["Sample", "AffectedStatus"])?.as_deref(),
     );
-    row.method = problems.text(
-        "observations.method",
-        node.value(&["Method", "MethodType"])?.as_deref(),
-    );
+    let mut first_method = true;
+    for (name, child) in body_nodes(node.0)? {
+        if name == "Method" {
+            let method = problems.text(
+                "observations.method",
+                child.value(&["MethodType"])?.as_deref(),
+            );
+            add_citations(
+                child,
+                SourceReferenceRole::Method,
+                method.as_ref(),
+                problems,
+                references,
+            )?;
+            if std::mem::take(&mut first_method) {
+                row.method = method;
+            }
+        } else {
+            add_citations(
+                child,
+                SourceReferenceRole::Cited,
+                None,
+                problems,
+                references,
+            )?;
+        }
+    }
     Ok(row)
 }
 
@@ -135,16 +159,27 @@ pub(super) fn classification_references(
     problems: &mut crate::mapped::Problems,
 ) -> Result<Vec<SourceReference>, BadReply> {
     let mut references = Vec::new();
-    for citation in node.children("Citation")? {
-        add_references(
-            citation,
-            SourceReferenceRole::ClassificationSupport,
-            None,
-            problems,
-            &mut references,
-        )?;
-    }
+    add_citations(
+        node,
+        SourceReferenceRole::ClassificationSupport,
+        None,
+        problems,
+        &mut references,
+    )?;
     Ok(references)
+}
+
+fn add_citations(
+    node: Element<'_>,
+    role: SourceReferenceRole,
+    method: Option<&Text>,
+    problems: &mut crate::mapped::Problems,
+    references: &mut Vec<SourceReference>,
+) -> Result<(), BadReply> {
+    for citation in descendants(node.0, "Citation")? {
+        add_references(citation, role, method, problems, references)?;
+    }
+    Ok(())
 }
 
 fn add_references(
@@ -154,12 +189,16 @@ fn add_references(
     problems: &mut crate::mapped::Problems,
     references: &mut Vec<SourceReference>,
 ) -> Result<(), BadReply> {
+    let citation_type = citation.attr("Type")?.map(SourceText::from);
+    let abbreviation = citation.attr("Abbrev")?.map(SourceText::from);
     for id in citation.children("ID")? {
         let system = id.attr("Source")?;
         let system = problems.text("references.system_name", system.as_deref());
         if let Some(id) = problems.text("references.id", Some(&id.text()?)) {
             let mut reference = crate::assertion::reference(role, system, id, problems);
             reference.method = method.cloned();
+            reference.citation_type = citation_type.clone();
+            reference.abbreviation = abbreviation.clone();
             references.push(reference);
         }
     }

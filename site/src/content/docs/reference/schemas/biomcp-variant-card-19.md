@@ -1,18 +1,18 @@
 ---
-title: Reply of biomcp get variant (biomcp.variant-card/18)
+title: Reply of biomcp get variant (biomcp.variant-card/19)
 description: "The JSON reply BioMCP 1.0.0 prints for biomcp get variant: the
-  fields of schema biomcp.variant-card/18."
-goal: "Parse the biomcp.variant-card/18 reply: see what each field means."
+  fields of schema biomcp.variant-card/19."
+goal: "Parse the biomcp.variant-card/19 reply: see what each field means."
 reader: A developer or agent parsing BioMCP JSON
 sidebar:
-  label: biomcp.variant-card/18
+  label: biomcp.variant-card/19
 kind: reference
 verified: 2026-12-13
 ---
 
-BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get variant`](/reference/commands/get-variant/) replies with `schema` set to `biomcp.variant-card/18`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
+BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get variant`](/reference/commands/get-variant/) replies with `schema` set to `biomcp.variant-card/19`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
 
-`biomcp schema biomcp.variant-card/18` prints the full JSON Schema.
+`biomcp schema biomcp.variant-card/19` prints the full JSON Schema.
 
 ## Fields
 

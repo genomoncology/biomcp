@@ -53,6 +53,6 @@ pub struct VariantPopulationResult {
     pub candidates: Box<[crate::VariantHeader]>,
 }
 impl super::ResponseBody for VariantPopulationResult {
-    const SCHEMA: &'static str = "biomcp.variant-population/16";
+    const SCHEMA: &'static str = "biomcp.variant-population/17";
     type Query = crate::VariantPopulationQueryEcho;
 }

@@ -56,7 +56,7 @@ biomcp search variant --gene CHEK2 --protein Arg117Gly --build GRCh37
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-page/19`](/reference/schemas/biomcp-variant-page-19/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-page/20`](/reference/schemas/biomcp-variant-page-20/), whose page lists its fields.
 
 ## Next
 

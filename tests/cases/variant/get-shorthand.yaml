@@ -15,7 +15,7 @@
         "BRAF V600E"
       ],
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "complete",
         "/query/input": "BRAF V600E",
         "/result/resolution": "resolved",
@@ -45,7 +45,7 @@
         "V600E"
       ],
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "complete",
         "/query/input": "BRAF V600E",
         "/result/resolution": "resolved",
@@ -65,7 +65,7 @@
         }
       },
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "complete",
         "/query/input": "BRAF V600E",
         "/result/resolution": "resolved",
@@ -85,7 +85,7 @@
         }
       },
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "complete",
         "/query/input": "BRAF V600E",
         "/result/resolution": "resolved",
@@ -108,7 +108,7 @@
         }
       },
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "complete",
         "/query/input": "BRAF V600E",
         "/result/resolution": "resolved",
@@ -134,7 +134,7 @@
         "GRCh37"
       ],
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "complete",
         "/query/input": "TP53 R249S",
         "/result/resolution": "candidates",
@@ -165,7 +165,7 @@
         "GRCh37"
       ],
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "complete",
         "/result/resolution": "candidates",
         "/page/total": 2,
@@ -276,7 +276,7 @@
       "exit": 4,
       "is_error": true,
       "expect": {
-        "/schema": "biomcp.variant-card/18",
+        "/schema": "biomcp.variant-card/19",
         "/status": "failed",
         "/sources/1/state": "skipped",
         "/sources/1/reason": "disabled",

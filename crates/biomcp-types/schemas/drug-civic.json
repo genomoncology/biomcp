@@ -3493,6 +3493,28 @@
     "Reply_SourceReference": {
       "description": "One reference a publisher gives for an assertion, with the role the publisher gives it and\nits original identifier.",
       "properties": {
+        "abbreviation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Short citation label supplied by the publisher."
+        },
+        "citation_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher's own category for the citation, such as a practice guideline."
+        },
         "id": {
           "$ref": "#/$defs/Reply_Text",
           "description": "Reference identifier exactly as the publisher wrote it."
@@ -3506,11 +3528,11 @@
               "type": "null"
             }
           ],
-          "description": "Assessment method label the reference documents, when the publisher groups it under one."
+          "description": "Assessment or observation method label, when the publisher groups the reference under one."
         },
         "role": {
           "$ref": "#/$defs/Reply_SourceReferenceRole",
-          "description": "Whether the reference supports the classification or documents the assessment method."
+          "description": "Where the publisher attached the citation in the assertion."
         },
         "system": {
           "$ref": "#/$defs/Reply_SourceReferenceSystem",
@@ -3536,15 +3558,17 @@
       "type": "object"
     },
     "Reply_SourceReferenceRole": {
-      "description": "Role a publisher gives a reference: support for the classification or documentation of the method.",
+      "description": "Citation role based on where the publisher places the reference.",
       "enum": [
         "classification_support",
-        "method"
+        "method",
+        "cited"
       ],
       "type": "string",
       "x-enum-descriptions": [
-        " Cited in support of the classification.",
-        " Cited for the assessment method, never as support."
+        " Cited with the classification itself.",
+        " Cited with an assessment or observation method.",
+        " Cited elsewhere in the publisher's record."
       ]
     },
     "Reply_SourceReferenceSystem": {
@@ -3583,6 +3607,10 @@
         "failed",
         "skipped"
       ],
+      "type": "string"
+    },
+    "Reply_SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
       "type": "string"
     },
     "Reply_Span0": {
@@ -5162,7 +5190,7 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.drug-civic/14",
+  "$id": "biomcp.drug-civic/15",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
   "properties": {
@@ -5239,7 +5267,7 @@
       "description": "Answer when available."
     },
     "schema": {
-      "const": "biomcp.drug-civic/14",
+      "const": "biomcp.drug-civic/15",
       "type": "string"
     },
     "sources": {

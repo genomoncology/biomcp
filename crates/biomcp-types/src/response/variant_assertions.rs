@@ -21,7 +21,7 @@ pub struct VariantAssertions {
     pub next: Option<VariantAssertionsGet>,
 }
 impl super::ResponseBody for VariantAssertions {
-    const SCHEMA: &'static str = "biomcp.variant-assertions/11";
+    const SCHEMA: &'static str = "biomcp.variant-assertions/12";
     type Query = VariantAssertionsGet;
 }
 /// One assertion row: BioData's assertion with BioMCP's match to the accession the caller asked

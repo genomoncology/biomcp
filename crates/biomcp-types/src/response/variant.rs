@@ -16,7 +16,7 @@ pub struct VariantCard {
     pub rejection: Option<Text>,
 }
 impl super::ResponseBody for VariantCard {
-    const SCHEMA: &'static str = "biomcp.variant-card/18";
+    const SCHEMA: &'static str = "biomcp.variant-card/19";
     type Query = crate::VariantGetQuery;
 }
 
@@ -151,7 +151,7 @@ biodata::wire_enum! {
 }
 
 impl super::ResponseBody for VariantPage {
-    const SCHEMA: &'static str = "biomcp.variant-page/19";
+    const SCHEMA: &'static str = "biomcp.variant-page/20";
     type Query = crate::VariantSearch;
 }
 

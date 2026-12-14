@@ -1,6 +1,7 @@
 # 1520 — ClinVar citations take their role from where the source places them
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ac7941fd632938bd82a3e00d34ac7f28485b2ec6
 
 ## Outcome
 
@@ -26,3 +27,9 @@ SCV000893740 replayed through converter, CLI and typed MCP with zero support PMI
 ## Depends on
 
 BioData 0071.
+
+## Report
+
+The combined job `m5:1195` reproduced the extra support PMID on the pre-change converter. With BioData 0071 pinned at `4fb9a7a`, all 80 converter tests and 20 focused replay cases passed, including the CLI and typed MCP guideline replies and the ClinVar and CIViC controls. The job re-cut the 327-schema baseline, regenerated the reference documentation, and passed `make docs-check`.
+
+The fast check `m5:1196` reached the structural test and stopped at the converter file's line limit. The synthetic observation archive now lives in an XML fixture, with the same converter call and expectations. The focused recheck covers the structural rule and converter tests on the corrected tip.

@@ -17,7 +17,7 @@
         "indications_and_usage,dosage_and_administration,warnings_and_cautions"
       ],
       "expect": {
-        "/schema": "biomcp.drug-sections/5",
+        "/schema": "biomcp.drug-sections/6",
         "/status": "complete",
         "/result/parts/0/reply/page/returned": 4,
         "/result/parts/0/reply/result/label/data": {

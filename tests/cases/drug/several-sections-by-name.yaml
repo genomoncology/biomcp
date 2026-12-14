@@ -23,7 +23,7 @@
         "--fresh"
       ],
       "expect": {
-        "/schema": "biomcp.drug-sections/5",
+        "/schema": "biomcp.drug-sections/6",
         "/status": "complete",
         "/query/input": "11111111-1111-1111-1111-111111111111",
         "/result/identity/id": "11111111-1111-1111-1111-111111111111",

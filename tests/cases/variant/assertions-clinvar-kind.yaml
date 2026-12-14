@@ -168,15 +168,16 @@
       "expect": {
         "/result/total": 1,
         "/result/assertions/0/record": "SCV002025914",
-        "/result/assertions/0/detail/references/0": {
-          "equals": {
-            "id": "10.3389/fgene.2022.834265",
-            "role": "classification_support",
-            "system": "doi"
-          }
+        "/result/assertions/0/statement": {
+          "omits": ["citations"]
         },
         "/result/assertions/0/detail/references": {
-          "count": 4
+          "equals": [
+            {"id": "10.3389/fgene.2022.834265", "role": "classification_support", "system": "doi", "citation_type": "general"},
+            {"id": "25741868", "role": "method", "system": "pubmed", "method": "ACMG Guidelines, 2015"},
+            {"id": "10.3389/fgene.2022.834265", "role": "cited", "system": "doi", "citation_type": "general"},
+            {"id": "10.3389/fgene.2022.834265", "role": "cited", "system": "doi", "citation_type": "general"}
+          ]
         }
       }
     },
@@ -213,6 +214,19 @@
               "affected_status": "yes",
               "method": "clinical testing"
             }
+          ]
+        }
+      }
+    },
+    {
+      "run": ["variant", "assertions", "clinvar:37636", "--source", "clinvar", "--assertion", "SCV000301436"],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000301436",
+        "/result/assertions/0/statement": {"omits": ["citations"]},
+        "/result/assertions/0/detail/references": {
+          "equals": [
+            {"id": "27495310", "role": "cited", "system": "pubmed", "citation_type": "general"}
           ]
         }
       }

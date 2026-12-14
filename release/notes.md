@@ -71,8 +71,10 @@ BioData schema IDs advanced as follows. Update validators that pin these IDs.
 
 | Schema | Previous major | Current major |
 | --- | ---: | ---: |
+| `biodata.assertion-detail` | 2 | 3 |
 | `biodata.authorization-date` | 3 | 4 |
 | `biodata.authorization-event` | 4 | 5 |
+| `biodata.civic-statement` | 2 | 3 |
 | `biodata.disease-association` | 7 | 8 |
 | `biodata.disease-relation` | 4 | 5 |
 | `biodata.disease-statistic` | 4 | 5 |
@@ -93,8 +95,11 @@ BioData schema IDs advanced as follows. Update validators that pin these IDs.
 | `biodata.gene-summary` | 3 | 4 |
 | `biodata.population-frequency` | 8 | 9 |
 | `biodata.representation` | 5 | 6 |
+| `biodata.source-reference` | 1 | 2 |
+| `biodata.source-reference-role` | 1 | 2 |
 | `biodata.statement` | 7 | 8 |
 | `biodata.variant` | 7 | 8 |
+| `biodata.variant-assertion` | 2 | 3 |
 
 BioMCP schema IDs also advanced for replies that embed the changed BioData records.
 
@@ -139,7 +144,7 @@ BioMCP schema IDs also advanced for replies that embed the changed BioData recor
 | `biomcp.disease-xrefs/6` | `biomcp.disease-xrefs/7` |
 | `biomcp.drug-approvals/9` | `biomcp.drug-approvals/10` |
 | `biomcp.drug-card/8` | `biomcp.drug-card/9` |
-| `biomcp.drug-civic/13` | `biomcp.drug-civic/14` |
+| `biomcp.drug-civic/13` | `biomcp.drug-civic/15` |
 | `biomcp.drug-essential-medicines/1` | `biomcp.drug-essential-medicines/2` |
 | `biomcp.drug-fda-page/8` | `biomcp.drug-fda-page/9` |
 | `biomcp.drug-header/3` | `biomcp.drug-header/4` |
@@ -154,7 +159,7 @@ BioMCP schema IDs also advanced for replies that embed the changed BioData recor
 | `biomcp.drug-regulatory/8` | `biomcp.drug-regulatory/9` |
 | `biomcp.drug-safety-communication/1` | `biomcp.drug-safety-communication/2` |
 | `biomcp.drug-safety-communications/1` | `biomcp.drug-safety-communications/2` |
-| `biomcp.drug-sections/4` | `biomcp.drug-sections/5` |
+| `biomcp.drug-sections/4` | `biomcp.drug-sections/6` |
 | `biomcp.drug-targets/9` | `biomcp.drug-targets/10` |
 | `biomcp.drug-who-card/4` | `biomcp.drug-who-card/5` |
 | `biomcp.drug-who-page/6` | `biomcp.drug-who-page/7` |
@@ -203,10 +208,10 @@ BioMCP schema IDs also advanced for replies that embed the changed BioData recor
 | `biomcp.trial-document/8` | `biomcp.trial-document/9` |
 | `biomcp.trial-header/7` | `biomcp.trial-header/8` |
 | `biomcp.trial-page/20` | `biomcp.trial-page/21` |
-| `biomcp.variant-assertions/10` | `biomcp.variant-assertions/11` |
-| `biomcp.variant-card/17` | `biomcp.variant-card/18` |
-| `biomcp.variant-page/18` | `biomcp.variant-page/19` |
-| `biomcp.variant-population/15` | `biomcp.variant-population/16` |
+| `biomcp.variant-assertions/10` | `biomcp.variant-assertions/12` |
+| `biomcp.variant-card/17` | `biomcp.variant-card/19` |
+| `biomcp.variant-page/18` | `biomcp.variant-page/20` |
+| `biomcp.variant-population/15` | `biomcp.variant-population/17` |
 | `biomcp.variant-recurrence/13` | `biomcp.variant-recurrence/14` |
 
 ## Variant shorthand
@@ -229,7 +234,7 @@ Gene search matches words in HGNC current names, previous names and alias names,
 
 ## ClinVar and CIViC references
 
-Single-assertion ClinVar replies give `detail.references` with each publisher ID, identifier system and role. Method references carry their method label when ClinVar groups them under one label. `statement.citations` contains only PubMed IDs cited in support of the classification. For example, SCV000605739 has five support PMIDs and lists PMID 24033266 as its method reference.
+Single-assertion ClinVar replies give `detail.references` with each publisher ID, identifier system and role. References under the classification are `classification_support`. References under the assertion or observation method are `method` and carry the method label when supplied. Other submission citations are `cited`. The reply preserves ClinVar's `citation_type` and `abbreviation` when supplied, and keeps each ID where it occurs. `statement.citations` contains only PubMed IDs from `classification_support` references. For example, SCV000893740 lists PMID 25741868 under the ACMG assessment method and as a cited practice guideline. It has zero support PMIDs.
 
 `detail.observations` replaces `detail.origins` and preserves repeated observations. Each observation can carry its origin, species, affected status and collection method. CIViC evidence items add `references` with the original citation ID, including non-PubMed sources such as ASCO. The ClinVar list view still summarizes assertion records.
 

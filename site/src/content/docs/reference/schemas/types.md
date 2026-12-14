@@ -4628,20 +4628,23 @@ One reference a publisher gives for an assertion, with the role the publisher gi
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `abbreviation` | [Reply_SourceText](#reply_sourcetext) or null | Short citation label supplied by the publisher. Optional. |
+| `citation_type` | [Reply_SourceText](#reply_sourcetext) or null | Publisher's own category for the citation, such as a practice guideline. Optional. |
 | `id` | [Reply_Text](#reply_text) | Reference identifier exactly as the publisher wrote it. |
-| `method` | [Reply_Text](#reply_text) or null | Assessment method label the reference documents, when the publisher groups it under one. Optional. |
-| `role` | [Reply_SourceReferenceRole](#reply_sourcereferencerole) | Whether the reference supports the classification or documents the assessment method. |
+| `method` | [Reply_Text](#reply_text) or null | Assessment or observation method label, when the publisher groups the reference under one. Optional. |
+| `role` | [Reply_SourceReferenceRole](#reply_sourcereferencerole) | Where the publisher attached the citation in the assertion. |
 | `system` | [Reply_SourceReferenceSystem](#reply_sourcereferencesystem) | Identifier system of the reference: PubMed, DOI, Bookshelf or other. |
 | `system_name` | [Reply_Text](#reply_text) or null | Publisher's own name for an identifier system outside the listed ones, such as ASCO. Optional. |
 
 ### Reply_SourceReferenceRole
 
-Role a publisher gives a reference: support for the classification or documentation of the method.
+Citation role based on where the publisher places the reference.
 
 | Value | Meaning |
 | --- | --- |
-| `classification_support` | Cited in support of the classification. |
-| `method` | Cited for the assessment method, never as support. |
+| `classification_support` | Cited with the classification itself. |
+| `method` | Cited with an assessment or observation method. |
+| `cited` | Cited elsewhere in the publisher's record. |
 
 ### Reply_SourceReferenceSystem
 

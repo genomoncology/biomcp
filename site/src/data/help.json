@@ -3756,7 +3756,7 @@
       "reply_schemas": [
         "biomcp.drug-approvals/10",
         "biomcp.drug-card/9",
-        "biomcp.drug-civic/14",
+        "biomcp.drug-civic/15",
         "biomcp.drug-essential-medicines/2",
         "biomcp.drug-indications/11",
         "biomcp.drug-interactions/10",
@@ -3766,7 +3766,7 @@
         "biomcp.drug-recall-card/5",
         "biomcp.drug-regulatory/9",
         "biomcp.drug-safety-communication/2",
-        "biomcp.drug-sections/5",
+        "biomcp.drug-sections/6",
         "biomcp.drug-targets/10",
         "biomcp.drug-who-card/5",
         "biomcp.drug-xrefs/7"
@@ -5914,12 +5914,12 @@
       ],
       "description": "Get genetic variant assertions from ClinVar or ClinGen. Sources: clinvar, erepo.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.",
       "reply_schemas": [
-        "biomcp.variant-assertions/11"
+        "biomcp.variant-assertions/12"
       ],
       "arguments": [
         {
           "name": "--assertion",
-          "description": "Source assertion accession or document ID. Value form: string; example: --assertion SCV000605739.",
+          "description": "Source assertion accession or document ID. Value form: string; example: --assertion SCV000893740.",
           "value_type": "string",
           "required": false
         },
@@ -6008,7 +6008,7 @@
       ],
       "description": "Get genetic variants. Sources: alphagenome, car, civic, clinvar, dbsnp, erepo, gnomad, gwas, hotspots, mutalyzer, myvariant, oncokb, variantvalidator.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset page the named section, else the candidates; --candidate-limit and --candidate-offset page the candidates when a section is named.",
       "reply_schemas": [
-        "biomcp.variant-card/18"
+        "biomcp.variant-card/19"
       ],
       "arguments": [
         {
@@ -6289,7 +6289,7 @@
       ],
       "description": "gnomad_r4 release 4.1.0 (GRCh38). Sources: car, gnomad, mutalyzer, myvariant, variantvalidator.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.",
       "reply_schemas": [
-        "biomcp.variant-population/16"
+        "biomcp.variant-population/17"
       ],
       "arguments": [
         {
@@ -6370,7 +6370,7 @@
       ],
       "description": "Search genetic variants by gene, change or region. Sources: clinvar, myvariant.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.",
       "reply_schemas": [
-        "biomcp.variant-page/19"
+        "biomcp.variant-page/20"
       ],
       "arguments": [
         {
@@ -7309,7 +7309,7 @@
         "biomcp.study-page/7",
         "biomcp.trial-page/21",
         "biomcp.vaers-summary/6",
-        "biomcp.variant-page/19"
+        "biomcp.variant-page/20"
       ],
       "examples": [
         [
@@ -7366,7 +7366,7 @@
         "biomcp.disease-xrefs/7",
         "biomcp.drug-approvals/10",
         "biomcp.drug-card/9",
-        "biomcp.drug-civic/14",
+        "biomcp.drug-civic/15",
         "biomcp.drug-essential-medicines/2",
         "biomcp.drug-indications/11",
         "biomcp.drug-interactions/10",
@@ -7376,7 +7376,7 @@
         "biomcp.drug-recall-card/5",
         "biomcp.drug-regulatory/9",
         "biomcp.drug-safety-communication/2",
-        "biomcp.drug-sections/5",
+        "biomcp.drug-sections/6",
         "biomcp.drug-targets/10",
         "biomcp.drug-who-card/5",
         "biomcp.drug-xrefs/7",
@@ -7412,7 +7412,7 @@
         "biomcp.study-samples/2",
         "biomcp.study-structural-variants/1",
         "biomcp.trial-cards/16",
-        "biomcp.variant-card/18"
+        "biomcp.variant-card/19"
       ],
       "examples": [
         [
@@ -7544,9 +7544,9 @@
       ],
       "description": "Read source variant assertions, populations and recurrence.",
       "reply_schemas": [
-        "biomcp.variant-assertions/11",
+        "biomcp.variant-assertions/12",
         "biomcp.variant-normalization/9",
-        "biomcp.variant-population/16",
+        "biomcp.variant-population/17",
         "biomcp.variant-recurrence/14"
       ],
       "examples": [

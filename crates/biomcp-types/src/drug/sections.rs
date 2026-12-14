@@ -272,6 +272,6 @@ impl DrugSectionBody for DrugInteractions {
 }
 
 impl ResponseBody for DrugSections {
-    const SCHEMA: &'static str = "biomcp.drug-sections/5";
+    const SCHEMA: &'static str = "biomcp.drug-sections/6";
     type Query = DrugGet;
 }

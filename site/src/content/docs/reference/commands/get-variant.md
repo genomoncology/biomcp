@@ -78,7 +78,7 @@ biomcp get variant CA000434 erepo
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-card/18`](/reference/schemas/biomcp-variant-card-18/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-card/19`](/reference/schemas/biomcp-variant-card-19/), whose page lists its fields.
 
 ## Next
 

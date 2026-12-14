@@ -16,7 +16,7 @@
         "50"
       ],
       "expect": {
-        "/schema": "biomcp.variant-page/19",
+        "/schema": "biomcp.variant-page/20",
         "/status": "complete",
         "/query/protein": "p.Ala613=",
         "/result/source_query": "BARD1[GENE] AND \"p.Ala613=\"[VRNM]",
@@ -57,7 +57,7 @@
         "50"
       ],
       "expect": {
-        "/schema": "biomcp.variant-page/19",
+        "/schema": "biomcp.variant-page/20",
         "/status": "complete",
         "/query/protein": "p.Ala613=",
         "/result/source_query": "BARD1[GENE] AND \"p.Ala613=\"[VRNM]",

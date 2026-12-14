@@ -44,7 +44,7 @@ biomcp variant population CA123643 --detail --offset 10
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-population/16`](/reference/schemas/biomcp-variant-population-16/), whose page lists its fields.
+The reply is one JSON object. Its schema is [`biomcp.variant-population/17`](/reference/schemas/biomcp-variant-population-17/), whose page lists its fields.
 
 ## Next
 

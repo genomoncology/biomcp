@@ -538,29 +538,44 @@ fn clinvar_references_keep_their_roles_and_observations_repeat() {
 }
 
 #[test]
-fn clinvar_does_not_pair_a_method_with_a_different_methods_citation() {
-    let archive = format!(
-        r#"{ARCHIVE_START}<ClassifiedRecord><ClinicalAssertionList><ClinicalAssertion>
-            <ClinVarAccession Accession="SCV000000001" Version="1"/>
-            <Classification>{SINGLE}<GermlineClassification>Benign</GermlineClassification>
-              <Citation><ID Source="PubMed">12345</ID></Citation>
-            </Classification>
-            <AttributeSet><Attribute Type="AssertionMethod">ACMG Guidelines, 2015</Attribute>
-              <Citation><ID Source="PubMed">11111</ID></Citation></AttributeSet>
-            <AttributeSet><Attribute Type="AssertionMethod">Another method</Attribute>
-              <Citation><ID Source="PubMed">25741868</ID></Citation></AttributeSet>
-        </ClinicalAssertion></ClinicalAssertionList></ClassifiedRecord></VariationArchive></ClinVarResult-Set>"#
+fn clinvar_submission_guideline_is_cited_alongside_the_assertion_method() {
+    let rows = clinvar::to_assertions(&reply(
+        "variant/round-two-population/clinvar/b25ef81d6ac8695f628c2eb26eaed6ceb66bfbb3791253fc93b5caeb1c41bb1e.json",
+    ).unwrap()).unwrap();
+    let guideline = rows
+        .iter()
+        .find(|row| {
+            row.record
+                .as_ref()
+                .is_some_and(|id| id.as_str() == "SCV000893740")
+        })
+        .unwrap();
+    assert!(guideline.statement.as_ref().unwrap().citations.is_empty());
+    let detail = record(guideline.detail.as_ref().unwrap()).unwrap();
+    assert_eq!(
+        detail["references"],
+        json!([
+            {"id":"25741868", "system":"pubmed", "role":"method", "method":"ACMG Guidelines, 2015"},
+            {"id":"25741868", "system":"pubmed", "role":"cited", "citation_type":"practice guideline", "abbreviation":"ACMG, 2015"},
+            {"id":"4544753", "system":"other", "system_name":"pmc", "role":"cited", "citation_type":"practice guideline", "abbreviation":"ACMG, 2015"},
+            {"id":"10.1038/gim.2015.30", "system":"doi", "role":"cited", "citation_type":"practice guideline", "abbreviation":"ACMG, 2015"},
+        ])
     );
-    let rows = clinvar::to_assertions(archive.as_bytes()).unwrap();
+}
+
+#[test]
+fn clinvar_does_not_pair_a_method_with_a_different_methods_citation() {
+    let archive = include_bytes!("variant_replies/clinvar-observation-method.xml");
+    let rows = clinvar::to_assertions(archive).unwrap();
     let row = rows
         .iter()
         .find(|row| row.kind == biodata::AssertionKind::Scv)
         .unwrap();
     let statement = row.statement.as_ref().unwrap();
     assert!(statement.classification.codings.is_empty());
-    assert_eq!(statement.citations[0].to_string(), "12345");
+    assert_eq!(record(&statement.citations).unwrap(), json!(["12345"]));
     let references = &row.detail.as_ref().unwrap().references;
-    assert_eq!(references.len(), 3);
+    assert_eq!(references.len(), 6);
     assert_eq!(
         references[1].method.as_ref().unwrap().as_str(),
         "ACMG Guidelines, 2015"
@@ -571,4 +586,12 @@ fn clinvar_does_not_pair_a_method_with_a_different_methods_citation() {
         "Another method"
     );
     assert_eq!(references[2].id.as_str(), "25741868");
+    assert_eq!(
+        record(&references[3..]).unwrap(),
+        json!([
+            {"id":"12345", "system":"pubmed", "role":"method", "method":"clinical testing"},
+            {"id":"31275557", "system":"pubmed", "role":"method", "method":"clinical testing"},
+            {"id":"67890", "system":"pubmed", "role":"cited", "citation_type":"future type"},
+        ])
+    );
 }

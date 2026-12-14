@@ -410,7 +410,7 @@
     "schemas": [
       "biomcp.drug-approvals/10",
       "biomcp.drug-card/9",
-      "biomcp.drug-civic/14",
+      "biomcp.drug-civic/15",
       "biomcp.drug-essential-medicines/2",
       "biomcp.drug-indications/11",
       "biomcp.drug-interactions/10",
@@ -420,7 +420,7 @@
       "biomcp.drug-recall-card/5",
       "biomcp.drug-regulatory/9",
       "biomcp.drug-safety-communication/2",
-      "biomcp.drug-sections/5",
+      "biomcp.drug-sections/6",
       "biomcp.drug-targets/10",
       "biomcp.drug-who-card/5",
       "biomcp.drug-xrefs/7"
@@ -562,7 +562,7 @@
     "route": "/reference/commands/variant-assertions/",
     "description": "Lists the assertions one source makes about a variant, a page at a time.",
     "schemas": [
-      "biomcp.variant-assertions/11"
+      "biomcp.variant-assertions/12"
     ]
   },
   {
@@ -571,7 +571,7 @@
     "route": "/reference/commands/get-variant/",
     "description": "Reads a variant by rsID, ClinVar ID, CAid or HGVS, and optionally sections such as ClinVar or population.",
     "schemas": [
-      "biomcp.variant-card/18"
+      "biomcp.variant-card/19"
     ]
   },
   {
@@ -580,7 +580,7 @@
     "route": "/reference/commands/variant-population/",
     "description": "Lists gnomAD population frequency details for one variant.",
     "schemas": [
-      "biomcp.variant-population/16"
+      "biomcp.variant-population/17"
     ]
   },
   {
@@ -589,7 +589,7 @@
     "route": "/reference/commands/search-variant/",
     "description": "Finds variants by gene, protein change, region or another single selector.",
     "schemas": [
-      "biomcp.variant-page/19"
+      "biomcp.variant-page/20"
     ]
   },
   {
@@ -816,7 +816,7 @@
       "biomcp.study-page/7",
       "biomcp.trial-page/21",
       "biomcp.vaers-summary/6",
-      "biomcp.variant-page/19"
+      "biomcp.variant-page/20"
     ]
   },
   {
@@ -863,7 +863,7 @@
       "biomcp.disease-xrefs/7",
       "biomcp.drug-approvals/10",
       "biomcp.drug-card/9",
-      "biomcp.drug-civic/14",
+      "biomcp.drug-civic/15",
       "biomcp.drug-essential-medicines/2",
       "biomcp.drug-indications/11",
       "biomcp.drug-interactions/10",
@@ -873,7 +873,7 @@
       "biomcp.drug-recall-card/5",
       "biomcp.drug-regulatory/9",
       "biomcp.drug-safety-communication/2",
-      "biomcp.drug-sections/5",
+      "biomcp.drug-sections/6",
       "biomcp.drug-targets/10",
       "biomcp.drug-who-card/5",
       "biomcp.drug-xrefs/7",
@@ -909,7 +909,7 @@
       "biomcp.study-samples/2",
       "biomcp.study-structural-variants/1",
       "biomcp.trial-cards/16",
-      "biomcp.variant-card/18"
+      "biomcp.variant-card/19"
     ]
   },
   {
@@ -988,9 +988,9 @@
     "route": "/reference/commands/variant/",
     "description": "Read source variant assertions, populations and recurrence.",
     "schemas": [
-      "biomcp.variant-assertions/11",
+      "biomcp.variant-assertions/12",
       "biomcp.variant-normalization/9",
-      "biomcp.variant-population/16",
+      "biomcp.variant-population/17",
       "biomcp.variant-recurrence/14"
     ]
   },

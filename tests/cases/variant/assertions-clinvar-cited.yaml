@@ -1,0 +1,25 @@
+feature: variant-assertions
+replay: variant/round-two-population
+story: A ClinVar practice guideline stays both a method reference and a cited guideline, with no classification-support PMIDs.
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [variant, assertions, "clinvar:48692", --source, clinvar, --assertion, SCV000893740]
+    expect: &guideline
+      /status: complete
+      /result/total: 1
+      /result/assertions/0/record: SCV000893740
+      /result/assertions/0/statement: {omits: [citations]}
+      /result/assertions/0/detail/references:
+        equals:
+          - {id: "25741868", role: method, system: pubmed, method: "ACMG Guidelines, 2015"}
+          - {id: "25741868", role: cited, system: pubmed, citation_type: practice guideline, abbreviation: "ACMG, 2015"}
+          - {id: "4544753", role: cited, system: other, system_name: pmc, citation_type: practice guideline, abbreviation: "ACMG, 2015"}
+          - {id: "10.1038/gim.2015.30", role: cited, system: doi, citation_type: practice guideline, abbreviation: "ACMG, 2015"}
+  - mcp_call:
+      name: variant
+      arguments:
+        action: assertions
+        assertions: {id: "clinvar:48692", source: clinvar, assertion: SCV000893740}
+    expect: *guideline

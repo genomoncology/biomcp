@@ -1,0 +1,39 @@
+<!-- Synthetic citation placement for the public ClinVar converter. -->
+<ClinVarResult-Set>
+  <VariationArchive VariationID="1" Accession="VCV000000001" Version="1">
+    <ClassifiedRecord>
+      <ClinicalAssertionList>
+        <ClinicalAssertion>
+          <ClinVarAccession Accession="SCV000000001" Version="1"/>
+          <Classification>
+            <ReviewStatus>criteria provided, single submitter</ReviewStatus>
+            <GermlineClassification>Benign</GermlineClassification>
+            <Citation><ID Source="PubMed">12345</ID></Citation>
+          </Classification>
+          <AttributeSet>
+            <Attribute Type="AssertionMethod">ACMG Guidelines, 2015</Attribute>
+            <Citation><ID Source="PubMed">11111</ID></Citation>
+          </AttributeSet>
+          <AttributeSet>
+            <Attribute Type="AssertionMethod">Another method</Attribute>
+            <Citation><ID Source="PubMed">25741868</ID></Citation>
+          </AttributeSet>
+          <ObservedInList>
+            <ObservedIn>
+              <Method>
+                <MethodType>clinical testing</MethodType>
+                <Citation>
+                  <ID Source="PubMed">12345</ID>
+                  <ID Source="PubMed">31275557</ID>
+                </Citation>
+              </Method>
+              <ObservedData>
+                <Citation Type="future type"><ID Source="PubMed">67890</ID></Citation>
+              </ObservedData>
+            </ObservedIn>
+          </ObservedInList>
+        </ClinicalAssertion>
+      </ClinicalAssertionList>
+    </ClassifiedRecord>
+  </VariationArchive>
+</ClinVarResult-Set>
