@@ -178,10 +178,24 @@ static SLOW_ROWS: std::sync::Mutex<Vec<std::time::Instant>> = std::sync::Mutex::
 /// The sync time limit holds while a streamed part is checked, not only after it (1429): a
 /// 30-row part that takes three seconds to check stops with `deadline-exceeded` once its
 /// half-second limit passes. A row takes at least a tenth of a second, so at most five rows
-/// start within the limit and one more as it passes, however loaded the host is; wall time
-/// would also count the host's delays, which the limit does not control (1512).
+/// start within the limit and one more as it passes, however loaded the host is (1512).
 #[test]
 fn a_streamed_part_check_stops_at_the_sync_time_limit() {
+    use std::sync::mpsc::{self, RecvTimeoutError};
+
+    let (finished, completion) = mpsc::channel();
+    // An unscoped worker lets the test fail even if setup, sync, or cleanup never returns.
+    let worker = std::thread::spawn(move || {
+        check_streamed_part_sync_time_limit();
+        let _ = finished.send(());
+    });
+    match completion.recv_timeout(Duration::from_secs(15)) {
+        Ok(()) | Err(RecvTimeoutError::Disconnected) => worker.join().unwrap(),
+        Err(RecvTimeoutError::Timeout) => panic!("streamed time-limit test exceeded 15 seconds"),
+    }
+}
+
+fn check_streamed_part_sync_time_limit() {
     let server = support::Server::new();
     let dir = tempfile::tempdir().unwrap();
     let fetch = Fetch::open(FetchConfig {
@@ -215,11 +229,15 @@ fn a_streamed_part_check_stops_at_the_sync_time_limit() {
     std::thread::scope(|scope| {
         let call = scope.spawn(|| fetch.sync_set(&slow));
         reply(&server, &body);
-        assert!(matches!(
-            call.join().unwrap(),
-            Err(biomcp_fetch::RequestError::Source(e))
-                if e.reason == biomcp_types::Reason::DeadlineExceeded
-        ));
+        let result = call.join().unwrap();
+        assert!(
+            matches!(
+                &result,
+                Err(biomcp_fetch::RequestError::Source(e))
+                    if e.reason == biomcp_types::Reason::DeadlineExceeded
+            ),
+            "expected deadline-exceeded from the streamed sync, got {result:?}"
+        );
     });
     let rows: Vec<Duration> = SLOW_ROWS
         .lock()
