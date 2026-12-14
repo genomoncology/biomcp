@@ -1,6 +1,7 @@
 # 1521 — The reach census reaches every sampled phase-3 drug
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 56a79dde33c9d61f2e8a32954cce0d3c9a9f9b90
 
 ## Outcome
 

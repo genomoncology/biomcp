@@ -184,8 +184,9 @@ def chembl_molecules(census, by_name):
             if by_name:
                 def check(reply):
                     header = read(reply, "result", "header") or {}
-                    names = [header.get("name") or "",
-                             *(read(reply, "result", "alternate_names") or [])]
+                    names = [header.get("name") or ""]
+                    for field in ("alternate_names", "official_names", "brand_names", "code_names"):
+                        names.extend(read(reply, "result", field) or [])
                     reached = bool(header.get("id")) and row["pref_name"].casefold() in {
                         name.casefold() for name in names
                     }

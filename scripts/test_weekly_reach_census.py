@@ -10,7 +10,8 @@ from unittest.mock import patch
 from reach_census_common import Census, CensusError, Measurement
 import reach_census_providers as providers
 from weekly_reach_census import (
-    CHEMBL, CLINVAR_ALLELES, CLINVAR_INCLUDED, FLOORS, NCBI, compare, mychem, run,
+    CHEMBL, CHEMBL_CLASSES, CLINVAR_ALLELES, CLINVAR_INCLUDED, FLOORS, NCBI, compare,
+    mychem, run,
 )
 
 
@@ -283,6 +284,23 @@ class WeeklyReachCensusTest(unittest.TestCase):
                               "(BioMCP could not observe the source: partial section)",
                               output.getvalue())
                 self.assertNotIn(f'"class": "{label}"', output.getvalue())
+
+    def test_mychem_reaches_phase_3_drug_by_its_code_name(self):
+        molecule = {"molecule_chembl_id": "CHEMBL1738699", "pref_name": "N6022"}
+
+        def answer(args):
+            self.assertEqual(args, ("get", "drug", "N6022"))
+            return 0, {"status": "complete", "result": {
+                "header": {"id": "YVPGZQLRPAGKLA-UHFFFAOYSA-N", "name": "N-6022"},
+                "alternate_names": ["N-6022"],
+                "code_names": ["N6022"],
+            }}
+
+        census = FakeBinary(answer)
+        census.native = lambda *_: ({"page_meta": {"total_count": 1},
+                                     "molecules": [molecule]}, {})
+        with patch.dict(CHEMBL_CLASSES, {"phase-3": {"max_phase": 3}}, clear=True):
+            self.assertEqual(dict(mychem(census)), {"phase-3": Measurement(1, 1, 1)})
 
     def test_name_check_misses_are_outages_only_when_mychem_failed(self):
         molecule = {"molecule_chembl_id": "CHEMBL941", "pref_name": "IMATINIB"}
