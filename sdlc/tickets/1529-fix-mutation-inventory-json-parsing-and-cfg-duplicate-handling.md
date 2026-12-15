@@ -1,6 +1,7 @@
 # 1529 — Fix mutation inventory JSON parsing and cfg-duplicate handling
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 9cce9c444c9b5c7ed47d229117cc0a46802eb0c3
 
 ## Outcome
 

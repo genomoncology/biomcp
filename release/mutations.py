@@ -1,6 +1,7 @@
 """Run bounded native mutation shards. Prints one summary; raw logs stay in output."""
 import argparse
 from collections import deque
+from contextlib import ExitStack
 import fnmatch
 import json
 import math
@@ -79,7 +80,7 @@ def stop(child):
     child.wait()
 
 
-def execute(command, deadline, log, extra_env=None):
+def execute(command, deadline, log, extra_env=None, stderr_log=None):
     """Stop every owned child group on the shared cap or caller cancellation."""
     remaining = deadline - time.time()
     if remaining <= 0:
@@ -89,10 +90,13 @@ def execute(command, deadline, log, extra_env=None):
     handlers = {number: signal.signal(number, cancel) for number in (signal.SIGTERM, signal.SIGINT)}
     child = None
     try:
-        with log.open('w') as stream:
+        with ExitStack() as stack:
+            stream = stack.enter_context(log.open('w'))
+            stderr = (stack.enter_context(stderr_log.open('w'))
+                      if stderr_log is not None else subprocess.STDOUT)
             env = dict(os.environ, CARGO_BUILD_JOBS='2', RUST_TEST_THREADS='2')
             env.update(extra_env or {})
-            child = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT,
+            child = subprocess.Popen(command, stdout=stream, stderr=stderr,
                                      start_new_session=True, env=env)
             try:
                 return child.wait(timeout=remaining)
@@ -158,6 +162,22 @@ def changed_line_ranges(previous, candidate, files):
     return ranges
 
 
+def dedupe_mutants(rows):
+    """Collapse exact-duplicate rows from cfg-gated double-mounted files; reject collisions."""
+    unique = []
+    seen = {}
+    for row in rows:
+        name = row['name']
+        canonical = json.dumps(row, sort_keys=True)
+        previous = seen.get(name)
+        if previous is None:
+            seen[name] = canonical
+            unique.append(row)
+        elif previous != canonical:
+            raise ValueError('Native mutation inventory has duplicate names')
+    return unique
+
+
 def select_mutants(inventory, files, changed, ranges, limit):
     overlapping = set()
     grouped = {path: [] for path in files}
@@ -214,15 +234,15 @@ def plan(args):
     if not files:
         raise ValueError('Mutation scope has no product files')
     command = native_args() + [arg for p in files for arg in ('--file', p)]
-    code = execute(command + ['--list', '--json'], args.started + CAP_SECONDS,
-                   args.output / 'inventory.json')
+    code = execute(command + ['--list', '--json', '--level', 'error'],
+                   args.started + CAP_SECONDS,
+                   args.output / 'inventory.json',
+                   stderr_log=args.output / 'inventory.stderr.log')
     if code != 0:
         raise ValueError('Mutation discovery failed or reached the cap')
-    inventory = read(args.output / 'inventory.json')
+    inventory = dedupe_mutants(read(args.output / 'inventory.json'))
     inventory.sort(key=lambda row: files.index(row['file']))
     names = [row['name'] for row in inventory]
-    if len(names) != len(set(names)):
-        raise ValueError('Native mutation inventory has duplicate names')
     remaining = max(0, args.started + CAP_SECONDS - time.time() - args.baseline_seconds)
     limit = CALIBRATION_SIZE if args.measure else math.floor(remaining / args.cost_seconds)
     if args.measure and len(names) < CALIBRATION_SIZE:
@@ -255,17 +275,18 @@ def shard(args):
         raise ValueError('Shard index is outside the plan')
     # Rust regex does not accept every Python re.escape escape; escape its metacharacters only.
     escaped = [re.sub(r'([\\.^$|?*+()\[\]{}])', r'\\\1', name) for name in value['selected']]
-    inventory = {row['name']: row for row in read(args.plan.parent / 'inventory.json')}
+    inventory = {row['name']: row for row in dedupe_mutants(read(args.plan.parent / 'inventory.json'))}
     expected = {name: inventory[name] for name in value['selected']}
     files = sorted({row['file'] for row in expected.values()})
     command = native_args() + [arg for path in files for arg in ('--file', path)]
     command += ['--re', '^(' + '|'.join(escaped) + ')$']
     if time.time() < value['deadline']:
-        discovery = command + ['--list', '--json']
-        code = execute(discovery, value['deadline'], output / 'selection.json')
+        discovery = command + ['--list', '--json', '--level', 'error']
+        code = execute(discovery, value['deadline'], output / 'selection.json',
+                       stderr_log=output / 'selection.stderr.log')
         if code != 0:
             raise ValueError('Shard discovery failed or reached the cap')
-        rows = read(output / 'selection.json')
+        rows = dedupe_mutants(read(output / 'selection.json'))
         observed = {row['name']: row for row in rows}
         exact = observed == expected and len(rows) == len(expected)
         save(output / 'selection-check.json', dict(argv=discovery, exact=exact,
@@ -296,7 +317,7 @@ def collect(args):
                   baseline_phases=[])
     if 'selection' in value:
         report['selection'] = value['selection']
-    seen = set()
+    seen = {}
     elapsed = []
     interrupted = False
     for index in range(value['shards']):
@@ -320,7 +341,7 @@ def collect(args):
             add_outcomes(rows, value, report, seen)
         elif invocation['exit'] is not None:
             report['errors'].append(f'Shard {index} has no native outcomes')
-    if not interrupted and not report['errors'] and set(value['selected']) - seen:
+    if not interrupted and not report['errors'] and set(value['selected']) - set(seen):
         report['errors'].append('Native shards omitted selected mutant outcomes')
     report['unrun'] = [name for name in value['inventory'] if name not in seen]
     report['completed'] = sum(len(report[key]) for key in ('caught', 'survivors', 'unviable'))
@@ -338,7 +359,7 @@ def collect(args):
                       ('caught', 'survivors', 'unviable', 'timeouts', 'unrun', 'errors')}))
     # A candidate fails on what it missed; a calibration only measures cost.
     missed = not value['calibration'] and (report['survivors'] or report['timeouts']
-                                           or set(value['selected']) - seen)
+                                           or set(value['selected']) - set(seen))
     return int(bool(report['errors'] or missed))
 
 
@@ -350,14 +371,24 @@ def add_outcomes(outcomes, plan_value, report, seen):
             if row['summary'] != 'Success':
                 report['errors'].append('Native baseline did not pass')
             continue
-        name = scenario['Mutant']['name']
-        if name not in plan_value['selected'] or name in seen:
+        mutant = scenario['Mutant']
+        name = mutant['name']
+        if name not in plan_value['selected']:
             raise ValueError('Unexpected or repeated native mutant: ' + name)
-        category = CATEGORIES.get(row['summary'])
+        canonical = json.dumps(mutant, sort_keys=True)
+        summary = row['summary']
+        previous = seen.get(name)
+        if previous is not None:
+            if previous[0] != canonical:
+                raise ValueError('Unexpected or repeated native mutant: ' + name)
+            if previous[1] != summary:
+                raise ValueError('Conflicting native outcomes for repeated mutant: ' + name)
+            continue
+        category = CATEGORIES.get(summary)
         if category is None:
             report['errors'].append('Unrecognized native outcome: ' + name)
             continue
-        seen.add(name)
+        seen[name] = (canonical, summary)
         report[category].append(name)
         report['phases'].append(dict(mutant=name, results=row['phase_results']))
 

@@ -33,7 +33,14 @@ if '--exclude-re' in args:
 selected = ([row for row in names if re.search(args[args.index('--re') + 1], row['name'])]
             if '--re' in args else names)
 if '--list' in args:
-    print(json.dumps(names if os.environ.get('FAKE_MODE') == 'selection-drift' else selected))
+    if os.environ.get('FAKE_LIST_STDERR'):
+        print(os.environ['FAKE_LIST_STDERR'], file=sys.stderr)
+    rows = names if os.environ.get('FAKE_MODE') == 'selection-drift' else list(selected)
+    if os.environ.get('FAKE_MODE') == 'selection-collision' and '--re' in args and rows:
+        mutated = json.loads(json.dumps(rows[0]))
+        mutated['span']['end']['column'] += 1
+        rows.append(mutated)
+    print(json.dumps(rows))
     sys.exit(0)
 output = pathlib.Path(args[args.index('--output') + 1]) / 'mutants.out'
 output.mkdir()
@@ -54,9 +61,12 @@ if mode == 'baseline-failure':
     outcomes = [baseline]
 else:
     outcomes = [baseline]
-    summaries = ['CaughtMutant', 'MissedMutant', 'Unviable', 'Timeout']
-    if mode not in ('interrupted', 'omitted'):
-        summaries.extend(['CaughtMutant'] * (len(selected) - len(summaries)))
+    if mode == 'caught-only':
+        summaries = ['CaughtMutant'] * len(selected)
+    else:
+        summaries = ['CaughtMutant', 'MissedMutant', 'Unviable', 'Timeout']
+        if mode not in ('interrupted', 'omitted'):
+            summaries.extend(['CaughtMutant'] * (len(selected) - len(summaries)))
     for mutant, summary in zip(selected, summaries):
         outcomes.append(dict(scenario=dict(Mutant=mutant), summary=summary,
                              phase_results=[phase(2)]))
@@ -64,7 +74,7 @@ else:
 (output / 'outcomes.json.tmp').replace(output / 'outcomes.json')
 if mode == 'interrupted':
     threading.Event().wait()
-sys.exit(4 if mode == 'baseline-failure' else 2)
+sys.exit(4 if mode == 'baseline-failure' else 0 if mode == 'caught-only' else 2)
 '''
 
 DEADLINE_RUNNER = r'''import json, os, pathlib, runpy, subprocess, sys, time
@@ -77,10 +87,10 @@ current = {}
 def record(value):
     with open('deadline-waits.jsonl', 'a') as stream:
         stream.write(json.dumps(value) + '\n')
-def observed_execute(command, deadline, log, extra_env=None):
+def observed_execute(command, deadline, log, extra_env=None, stderr_log=None):
     current.update(deadline=deadline, before=time.time())
     record(dict(kind='execute', **current))
-    return execute(command, deadline, log, extra_env)
+    return execute(command, deadline, log, extra_env, stderr_log)
 state['execute'] = observed_execute
 class ReadyChild(subprocess.Popen):
     expired = False
@@ -124,6 +134,7 @@ class MutationCommands(unittest.TestCase):
                         GIT_CONFIG_NOSYSTEM='1')
         self.env.pop('FAKE_MODE', None)
         self.env.pop('FAKE_VERSION', None)
+        self.env.pop('FAKE_LIST_STDERR', None)
         self.script = str(release / 'mutations.py')
         self.output = self.root / 'result'
         self.plan = self.output / 'plan.json'
@@ -507,6 +518,149 @@ class MutationCommands(unittest.TestCase):
         self.source('crates/biomcp-query/src/status.rs', 'fn broken() {}\n')
         result = self.call('shard', '--plan', self.plan, '--index', 0, ok=False)
         self.assertIn('source differs', result.stderr)
+
+    def test_list_stderr_warnings_stay_out_of_json_and_go_to_stderr_log(self):
+        warning = ' WARN referent of mod not found definition_site="crates/biomcp-adapters/src/civic/conversions.rs:3:1"'
+        self.env['FAKE_LIST_STDERR'] = warning
+        value = self.prepare('--measure')
+        self.assertEqual(len(value['selected']), 20)
+        self.assertIsInstance(json.loads((self.output / 'inventory.json').read_text()), list)
+        self.assertIn(warning, (self.output / 'inventory.stderr.log').read_text())
+        self.call('shard', '--plan', self.plan, '--index', 0)
+        self.assertIsInstance(json.loads((self.output / 'shard-0/selection.json').read_text()), list)
+        self.assertIn(warning, (self.output / 'shard-0/selection.stderr.log').read_text())
+        calls = [json.loads(line)['args'] for line in (self.root / 'cargo-calls.jsonl').read_text().splitlines()]
+        list_calls = [args for args in calls if '--list' in args]
+        self.assertEqual(len(list_calls), 2)
+        for args in list_calls:
+            self.assertIn('--level', args)
+            self.assertEqual(args[args.index('--level') + 1], 'error')
+
+    def test_exact_duplicate_mutants_deduplicate_across_plan_shard_and_collect(self):
+        inventory = json.loads((self.root / 'native-inventory.json').read_text())
+        for row in inventory:
+            row.update(replacement='false', diff='--- a\n+++ b\n',
+                       function=dict(function_name='x', return_type='-> bool',
+                                     span=dict(start=dict(line=1, column=1), end=dict(line=2, column=1))))
+        # Repeat four rows identically, as cargo-mutants emits for cfg-gated #[path] modules.
+        with_duplicates = inventory + [json.loads(json.dumps(row)) for row in inventory[:4]]
+        (self.root / 'native-inventory.json').write_text(json.dumps(with_duplicates))
+        value = self.prepare('--measure')
+        self.assertEqual(len(value['inventory']), 24)
+        self.assertEqual(len(set(value['inventory'])), 24)
+        self.assertEqual(len(value['selected']), 20)
+        by_file = {row['file']: row for row in value['selection']['files']}
+        self.assertEqual(by_file['crates/biomcp-query/src/status.rs']['eligible'], 12)
+        self.assertEqual(by_file['crates/biomcp-adapters/src/mapped.rs']['eligible'], 12)
+        self.env['FAKE_MODE'] = 'caught-only'
+        self.call('shard', '--plan', self.plan, '--index', 0)
+        check = json.loads((self.output / 'shard-0/selection-check.json').read_text())
+        self.assertEqual((check['expected'], check['observed'], check['exact']), (20, 20, True))
+        self.call('collect', '--plan', self.plan)
+        report = self.report()
+        self.assertEqual(len(report['caught']), 20)
+        self.assertEqual(report['completed'], 20)
+        self.assertTrue(report['calibration_complete'])
+        self.assertEqual(len(report['unrun']), 4)
+        self.assertFalse(report['errors'])
+
+    def test_duplicate_name_with_differing_fields_still_fails_plan_and_shard(self):
+        base = json.loads((self.root / 'native-inventory.json').read_text())
+        for field, mutate in (
+            ('span', lambda row: row['span']['end'].__setitem__('column', row['span']['end']['column'] + 1)),
+            ('replacement', lambda row: row.__setitem__('replacement', 'true')),
+        ):
+            with self.subTest(field=field):
+                rows = json.loads(json.dumps(base))
+                conflict = json.loads(json.dumps(rows[0]))
+                mutate(conflict)
+                rows.append(conflict)
+                (self.root / 'native-inventory.json').write_text(json.dumps(rows))
+                result = self.call('plan', '--previous', self.previous,
+                                   '--output', self.root / f'conflict-{field}',
+                                   '--started', time.time(), '--measure', ok=False)
+                self.assertIn('Native mutation inventory has duplicate names', result.stderr)
+        (self.root / 'native-inventory.json').write_text(json.dumps(base))
+        self.prepare('--measure')
+        self.env['FAKE_MODE'] = 'selection-collision'
+        result = self.call('shard', '--plan', self.plan, '--index', 0, ok=False)
+        self.assertIn('Native mutation inventory has duplicate names', result.stderr)
+        calls = [json.loads(line) for line in (self.root / 'cargo-calls.jsonl').read_text().splitlines()]
+        self.assertFalse(any('--shard' in row['args'] for row in calls))
+
+    def test_collect_handles_duplicate_outcomes_without_hiding_failures_or_conflicts(self):
+        value = self.prepare('--cost-seconds', '10', '--baseline-seconds', '10', '--shards', '2')
+        self.plan.write_text(json.dumps(dict(value, calibration=False)))
+        self.env['FAKE_MODE'] = 'caught-only'
+        self.call('shard', '--plan', self.plan, '--index', 0)
+        self.call('shard', '--plan', self.plan, '--index', 1)
+        outcomes_0 = self.output / 'shard-0/mutants.out/outcomes.json'
+        outcomes_1 = self.output / 'shard-1/mutants.out/outcomes.json'
+        original_0 = json.loads(outcomes_0.read_text())['outcomes']
+        original_1 = json.loads(outcomes_1.read_text())['outcomes']
+
+        # Identical duplicate CaughtMutant within a shard and across shards succeeds without double counting.
+        dup_row = json.loads(json.dumps(original_0[1]))
+        dup_row['phase_results'][0]['duration'] = 3
+        outcomes_0.write_text(json.dumps(dict(outcomes=original_0 + [dup_row])))
+        self.call('collect', '--plan', self.plan)
+        report = self.report()
+        self.assertEqual(len(report['caught']), len(value['selected']))
+        self.assertEqual(report['completed'], len(value['selected']))
+        self.assertFalse(report['errors'] or report['survivors'] or report['timeouts'] or report['unrun'])
+
+        # Identical duplicate MissedMutant still fails candidate collection and stays in survivors once.
+        survivor_rows = json.loads(json.dumps(original_0))
+        survivor_rows[1]['summary'] = 'MissedMutant'
+        survivor_dup = json.loads(json.dumps(survivor_rows[1]))
+        outcomes_0.write_text(json.dumps(dict(outcomes=survivor_rows + [survivor_dup])))
+        survivor_1 = json.loads(json.dumps(original_1))
+        survivor_1[1]['summary'] = 'MissedMutant'
+        outcomes_1.write_text(json.dumps(dict(outcomes=survivor_1)))
+        self.call('collect', '--plan', self.plan, ok=False)
+        report = self.report()
+        self.assertEqual(report['survivors'], [survivor_rows[1]['scenario']['Mutant']['name']])
+        self.assertFalse(report['errors'])
+
+        # Identical duplicate Timeout still fails candidate collection and stays in timeouts once.
+        timeout_rows = json.loads(json.dumps(original_0))
+        timeout_rows[1]['summary'] = 'Timeout'
+        timeout_dup = json.loads(json.dumps(timeout_rows[1]))
+        outcomes_0.write_text(json.dumps(dict(outcomes=timeout_rows + [timeout_dup])))
+        timeout_1 = json.loads(json.dumps(original_1))
+        timeout_1[1]['summary'] = 'Timeout'
+        outcomes_1.write_text(json.dumps(dict(outcomes=timeout_1)))
+        self.call('collect', '--plan', self.plan, ok=False)
+        report = self.report()
+        self.assertEqual(report['timeouts'], [timeout_rows[1]['scenario']['Mutant']['name']])
+        self.assertFalse(report['errors'])
+
+        # Conflicting duplicate outcomes (CaughtMutant vs MissedMutant, CaughtMutant vs Timeout) must fail.
+        for other_summary in ('MissedMutant', 'Timeout'):
+            with self.subTest(conflict=other_summary):
+                outcomes_0.write_text(json.dumps(dict(outcomes=original_0)))
+                conflict_1 = json.loads(json.dumps(original_1))
+                conflict_1[1]['summary'] = other_summary
+                outcomes_1.write_text(json.dumps(dict(outcomes=conflict_1)))
+                result = self.call('collect', '--plan', self.plan, ok=False)
+                self.assertIn('Conflicting native outcomes', result.stderr)
+
+        # Duplicate name with differing mutant metadata must still fail.
+        outcomes_0.write_text(json.dumps(dict(outcomes=original_0)))
+        diff_mutant = json.loads(json.dumps(original_1))
+        diff_mutant[1]['scenario']['Mutant']['span']['end']['column'] += 1
+        outcomes_1.write_text(json.dumps(dict(outcomes=diff_mutant)))
+        result = self.call('collect', '--plan', self.plan, ok=False)
+        self.assertIn('Unexpected or repeated native mutant', result.stderr)
+
+        # Duplicate outcome for one mutant cannot hide an unrun selected mutant.
+        missing_rows = json.loads(json.dumps(original_0[:-1])) + [dup_row]
+        outcomes_0.write_text(json.dumps(dict(outcomes=missing_rows)))
+        outcomes_1.write_text(json.dumps(dict(outcomes=missing_rows)))
+        self.call('collect', '--plan', self.plan, ok=False)
+        report = self.report()
+        self.assertIn(original_0[-1]['scenario']['Mutant']['name'], report['unrun'])
+        self.assertIn('omitted selected', ' '.join(report['errors']))
 
 
 if __name__ == '__main__':
