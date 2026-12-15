@@ -1,6 +1,7 @@
 # 1528 — Date 1.0.0 release metadata and cut final schema baseline
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 395fbd212b98ed26321bcc8d1b62dbc33fb41fbb
 
 ## Outcome
 
