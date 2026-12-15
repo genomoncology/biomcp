@@ -33,12 +33,24 @@ pub(super) fn rows(section: TrialSection, results: &[TrialResultRecord]) -> Vec<
         .collect()
 }
 
+/// Per-section posted-results byte cap: single-trial reads keep 40,000 bytes; multi-trial
+/// batches cap each trial's posted results at the batch reply budget so one trial cannot
+/// push a batch past the client truncation cap (1535).
+fn budget(query: &TrialGet, batch_bytes: usize) -> usize {
+    if query.input().len() > 1 {
+        RESULTS_BUDGET.min(batch_bytes)
+    } else {
+        RESULTS_BUDGET
+    }
+}
+
 pub(super) fn render(
     query: &TrialGet,
     snapshot: &Snapshot,
     pool: Option<&Text>,
     sections: &mut TrialSections,
     out: &mut Outcome,
+    batch_bytes: usize,
 ) -> Result<(), RequestError> {
     let all = query.sections().contains(&TrialSection::All);
     // Flow and baseline are already inside results, so `all` does not repeat them.
@@ -52,7 +64,12 @@ pub(super) fn render(
         }
         let id = snapshot.detail.nct_id;
         let part_rows = rows(part, &snapshot.detail.results);
-        let mut page = records(query, &part_rows, RESULTS_BUDGET, serde_json::to_vec)?;
+        let mut page = records(
+            query,
+            &part_rows,
+            budget(query, batch_bytes),
+            serde_json::to_vec,
+        )?;
         continue_records(&mut page, query, id, part, pool);
         advance(
             query,

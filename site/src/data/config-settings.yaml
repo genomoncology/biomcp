@@ -39,3 +39,4 @@ source_pacing: Source-specific limits for request rate, keyed rate and concurren
 source_timeout_seconds: Each source's request time limit, in seconds, by source name; `all` sets every source without its own entry. See [command deadlines](/getting-started/api-keys/config-file/#give-a-slow-source-more-time).
 sync_timeout_seconds: Time budget for a bundle sync, in seconds.
 transcript_fit_seconds: Per-request budget for VariantValidator transcript fitting, in seconds.
+trial_batch_bytes: Total item bytes allowed in one multi-trial get reply.

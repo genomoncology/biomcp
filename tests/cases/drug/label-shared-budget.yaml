@@ -2,7 +2,7 @@
   "verified": "tests/replies/drug/label-shared-budget/provenance.json records the live openFDA reply of 2026-11-13 (job j39151) and its body hash.",
   "live_check": "public",
   "feature": "drug-label",
-  "story": "Label sections named in one call share one reply's text budget in order: Keytruda's indications come back whole, and dosage and warnings, left without room, return no text, say why in their hint, say all four fragments remain and offer their first page; read alone, dosage comes back whole.",
+  "story": "Label sections named in one call share one reply's text budget in order: Keytruda's indications take the default 16 KiB budget with two fragments remaining, and dosage and warnings, left without room, return no text, say why in their hint, say all four fragments remain and offer their first page; read alone, dosage returns its first two fragments under 18 KiB.",
   "replay": "drug/label-shared-budget",
   "steps": [
     {
@@ -19,12 +19,8 @@
       "expect": {
         "/schema": "biomcp.drug-sections/6",
         "/status": "complete",
-        "/result/parts/0/reply/page/returned": 4,
-        "/result/parts/0/reply/result/label/data": {
-          "omits": [
-            "remaining"
-          ]
-        },
+        "/result/parts/0/reply/page/returned": 2,
+        "/result/parts/0/reply/result/label/data/remaining": 2,
         "/result/parts/1/reply/result/label_section": "dosage_and_administration",
         "/result/parts/1/reply/page/returned": 0,
         "/result/parts/1/reply/result/label/data/remaining": 4,
@@ -42,7 +38,7 @@
         "/result/parts/1/reply/result/hint": "No text: earlier sections in this reply used the label budget; follow next to read this section.",
         "/result/parts/2/reply/result/hint": "No text: earlier sections in this reply used the label budget; follow next to read this section."
       },
-      "max_bytes": 32222
+      "max_bytes": 18432
     },
     {
       "run": [
@@ -59,19 +55,15 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/returned": 4,
-        "/result/label/data": {
-          "omits": [
-            "remaining"
-          ]
-        },
+        "/page/returned": 2,
+        "/result/label/data/remaining": 2,
         "/result": {
           "omits": [
             "hint"
           ]
         }
       },
-      "max_bytes": 32222
+      "max_bytes": 18432
     }
   ]
 }

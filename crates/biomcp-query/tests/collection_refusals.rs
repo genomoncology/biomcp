@@ -87,6 +87,7 @@ fn query_page(section: &str, offset: u32, refused: bool) -> Check {
             drug_name_limit: biomcp_query::DRUG_NAME_LIMIT,
             drug_name_lookup: biomcp_query::DRUG_NAME_LOOKUP,
             label_bytes: biomcp_query::LABEL_BYTES,
+            trial_batch_bytes: biomcp_query::TRIAL_BATCH_BYTES,
             fit_deadline: biomcp_query::FIT_DEADLINE,
             ncbi_email: None,
         },

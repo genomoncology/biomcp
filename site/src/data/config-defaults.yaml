@@ -48,3 +48,4 @@ source_pacing:
 source_timeout_seconds: { default: Each source's declared limit, example: { europepmc: 40, all: 20 } }
 sync_timeout_seconds: { from: biomcp-fetch/src/config_default.rs#sync_budget, example: 900 }
 transcript_fit_seconds: { from: biomcp-query/src/context.rs#FIT_DEADLINE, example: 12 }
+trial_batch_bytes: { from: biomcp-query/src/context.rs#TRIAL_BATCH_BYTES, example: 32768 }

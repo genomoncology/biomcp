@@ -2,7 +2,7 @@
 use super::{GET, SEARCH, recording};
 use biodata::HgncId;
 use biomcp_fetch::{Fetch, FetchConfig, Mode, ReplayCache};
-use biomcp_query::{Ctx, DRUG_NAME_LIMIT, FIT_DEADLINE, LABEL_BYTES};
+use biomcp_query::{Ctx, DRUG_NAME_LIMIT, FIT_DEADLINE, LABEL_BYTES, TRIAL_BATCH_BYTES};
 use biomcp_test_support::wait::machine_wait;
 use biomcp_types::{HELD_PAGE_MAX, Paged, PathwayGenesQuery, ReplyData, Request, Status};
 use serde_json::{Value, json};
@@ -63,6 +63,7 @@ pub(super) fn run() -> Result<(), Error> {
         drug_name_limit: DRUG_NAME_LIMIT,
         drug_name_lookup: biomcp_query::DRUG_NAME_LOOKUP,
         label_bytes: LABEL_BYTES,
+        trial_batch_bytes: TRIAL_BATCH_BYTES,
         fit_deadline: FIT_DEADLINE,
     };
     let (mut hits, mut total) = (0, 0);

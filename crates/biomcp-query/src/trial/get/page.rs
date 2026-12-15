@@ -34,6 +34,7 @@ pub(super) fn render(
     pool: Option<Text>,
     out: &mut Outcome,
     arm_projection: Option<&TrialArmProjection<'_>>,
+    batch_bytes: usize,
 ) -> Result<TrialCardItem, RequestError> {
     let requested = |section| {
         query.sections().contains(&section) || query.sections().contains(&TrialSection::All)
@@ -43,7 +44,14 @@ pub(super) fn render(
     if requested(TrialSection::Eligibility) {
         sections.eligibility = Some(eligibility::render(query, &snapshot, pool.as_ref(), out));
     }
-    results::render(query, &snapshot, pool.as_ref(), &mut sections, out)?;
+    results::render(
+        query,
+        &snapshot,
+        pool.as_ref(),
+        &mut sections,
+        out,
+        batch_bytes,
+    )?;
     records_sections(
         query,
         &snapshot,
@@ -54,23 +62,7 @@ pub(super) fn render(
     )?;
     sites::render(query, &snapshot, pool.as_ref(), &mut sections, out)?;
     publications::render(query, &snapshot, pool.as_ref(), &mut sections, out)?;
-    let more_ids = !query.sections().is_empty()
-        && !query.sections().contains(&TrialSection::All)
-        && snapshot
-            .detail
-            .card
-            .secondary_ids
-            .as_ref()
-            .is_some_and(|ids| !ids.is_empty());
-    if more_ids {
-        snapshot.detail.card.secondary_ids = None;
-        out.next.push(crate::next::Step::run(
-            StepKind::Section,
-            &[query.source().source()],
-            Request::GetTrial(TrialGet::single(id, None, query.limit())),
-            false,
-        ));
-    }
+    let more_ids = prepare_card(query, id, &mut snapshot.detail.card, out);
     for section in biomcp_types::TrialSource::Ctgov
         .sections()
         .iter()
@@ -113,6 +105,48 @@ pub(super) fn render(
         failure: None,
     })
 }
+/// Trim repeated card prose on multi-trial section reads or omit secondary IDs on single-trial reads.
+fn prepare_card(
+    query: &TrialGet,
+    id: NctId,
+    card: &mut biodata::TrialProtocol,
+    out: &mut Outcome,
+) -> bool {
+    let section_only =
+        !query.sections().is_empty() && !query.sections().contains(&TrialSection::All);
+    if !section_only {
+        return false;
+    }
+    if query.input().len() > 1 {
+        compact_card(card);
+        return false;
+    }
+    let more_ids = card
+        .secondary_ids
+        .as_ref()
+        .is_some_and(|ids| !ids.is_empty());
+    if more_ids {
+        card.secondary_ids = None;
+        out.next.push(crate::next::Step::run(
+            StepKind::Section,
+            &[query.source().source()],
+            Request::GetTrial(TrialGet::single(id, None, query.limit())),
+            false,
+        ));
+    }
+    more_ids
+}
+
+/// Keep only identity, concise title, acronym, status and phases in repeated batch section cards.
+fn compact_card(card: &mut biodata::TrialProtocol) {
+    let mut summary = biodata::TrialProtocolSummary::default();
+    summary.title = card.summary.title.take();
+    summary.acronym = card.summary.acronym.take();
+    summary.status = card.summary.status.take();
+    summary.phases = std::mem::take(&mut card.summary.phases);
+    *card = biodata::TrialProtocol::new(card.id.clone(), summary);
+}
+
 pub(in crate::trial) fn records<T: Clone>(
     query: &TrialGet,
     rows: &[T],

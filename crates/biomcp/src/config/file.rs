@@ -126,6 +126,7 @@ pub(crate) struct ConfigFile {
     pub(super) drug_search_name_limit: Option<std::num::NonZeroUsize>,
     pub(super) drug_name_lookup_seconds: Option<std::num::NonZeroU32>,
     pub(super) drug_label_bytes: Option<usize>,
+    pub(super) trial_batch_bytes: Option<usize>,
     pub(super) transcript_fit_seconds: Option<std::num::NonZeroU32>,
     pub(super) source_pacing: Option<BTreeMap<String, biomcp_fetch::PacingOverride>>,
     pub(super) mcp_max_calls: Option<std::num::NonZeroUsize>,
@@ -190,6 +191,11 @@ fn decode(bytes: &[u8]) -> Result<ConfigFile, ConfigError> {
         .is_some_and(|n| !(6144..=biomcp_query::MAX_LABEL_BYTES).contains(&n))
     {
         return Err(ConfigError::field("drug_label_bytes"));
+    }
+    if file.trial_batch_bytes.is_some_and(|n| {
+        !(biomcp_query::MIN_TRIAL_BATCH_BYTES..=biomcp_query::MAX_TRIAL_BATCH_BYTES).contains(&n)
+    }) {
+        return Err(ConfigError::field("trial_batch_bytes"));
     }
     if file
         .pdf_memory_limit_mib
@@ -266,6 +272,7 @@ fn diagnose(bytes: &[u8]) -> Result<ConfigFile, ConfigError> {
         drug_search_name_limit: take(&mut map, "drug_search_name_limit")?,
         drug_name_lookup_seconds: take(&mut map, "drug_name_lookup_seconds")?,
         drug_label_bytes: take(&mut map, "drug_label_bytes")?,
+        trial_batch_bytes: take(&mut map, "trial_batch_bytes")?,
         transcript_fit_seconds: take(&mut map, "transcript_fit_seconds")?,
         source_pacing: map
             .remove("source_pacing")
@@ -391,4 +398,12 @@ pub(super) fn bundle_settings(file: Option<&ConfigFile>) -> biomcp_fetch::FetchC
         }
     }
     settings
+}
+
+pub(crate) fn trial_batch_bytes(settings: &super::Settings) -> usize {
+    match settings {
+        Ok(Some(file)) => file.trial_batch_bytes,
+        _ => None,
+    }
+    .unwrap_or(biomcp_query::TRIAL_BATCH_BYTES)
 }

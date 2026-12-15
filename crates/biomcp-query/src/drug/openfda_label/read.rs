@@ -110,6 +110,7 @@ fn sharing<'a>(cx: &Ctx<'a>, label_bytes: usize) -> Ctx<'a> {
         drug_name_limit: cx.drug_name_limit,
         drug_name_lookup: cx.drug_name_lookup,
         label_bytes,
+        trial_batch_bytes: cx.trial_batch_bytes,
         fit_deadline: cx.fit_deadline,
     }
 }

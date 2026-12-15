@@ -17,6 +17,8 @@ pub struct Ctx<'a> {
     pub drug_name_lookup: Duration,
     /// Most escaped bytes of label section text one reply returns, across all its sections.
     pub label_bytes: usize,
+    /// Most serialized item bytes one multi-trial `get trial` reply returns before paginating.
+    pub trial_batch_bytes: usize,
     /// Longest wait for each VariantValidator call of the transcript-fit check.
     pub fit_deadline: Duration,
 }
@@ -26,14 +28,21 @@ pub const DRUG_NAME_LIMIT: usize = 30;
 /// ruling of 2026-12-08 for 1420. Resolving a common name through the get drug record took
 /// 6.6 to 9.6 seconds live on 2026-12-08.
 pub const DRUG_NAME_LOOKUP: Duration = Duration::from_secs(8);
-/// Default for [`Ctx::label_bytes`]: Keytruda's Indications and Usage, the largest measured
-/// on 2026-11-13 at 23,683 bytes, takes four whole 6,144-byte fragments (24,576); that plus
-/// 15 percent is 28,262, rounded up to whole KiB
-/// (sdlc/tickets/0884-label-pages-fill-their-budget.md).
-/// One reply shares it across the label sections it names.
-pub const LABEL_BYTES: usize = 28 * 1024;
-/// The PM ruling of 2026-11-13 allows label section text up to 32 KiB a reply.
+/// Default for [`Ctx::label_bytes`]: amended on 2026-12-15 (ticket 1535, revisiting 0884)
+/// from 28 KiB to 16 KiB so default label replies (text plus envelope, identity and next step)
+/// stay below typical ~20.5 KiB MCP client truncation caps. One reply shares it across the
+/// label sections it names; remaining fragments stay reachable via `section_offset`.
+pub const LABEL_BYTES: usize = 16 * 1024;
+/// The PM ruling of 2026-11-13 allows label section text up to 32 KiB a reply when configured.
 pub const MAX_LABEL_BYTES: usize = 32 * 1024;
+/// Default for [`Ctx::trial_batch_bytes`]: 16 KiB of serialized trial items keeps multi-trial
+/// `get trial` replies (items plus envelope, notices and next step) under ~18 KiB, below typical
+/// ~20.5 KiB MCP client truncation caps (ticket 1535).
+pub const TRIAL_BATCH_BYTES: usize = 16 * 1024;
+/// Lowest accepted value for `trial_batch_bytes` in `config.json`.
+pub const MIN_TRIAL_BATCH_BYTES: usize = 4 * 1024;
+/// Highest accepted value for `trial_batch_bytes` in `config.json`.
+pub const MAX_TRIAL_BATCH_BYTES: usize = 256 * 1024;
 /// Default for [`Ctx::fit_deadline`], the limit for each VariantValidator call of the fit
 /// check: the transcript list, then each group of up to 20 transcripts. Measured 2026-11-13:
 /// the transcript list took at most 1.46 s; a fit query on 20 transcripts of CAMK2D, ANK2 or

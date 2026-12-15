@@ -42,6 +42,42 @@ pub(crate) fn get(
     command.finish(deadline.remaining());
     out
 }
+type FetchRow = Result<(ctgov::detail::Detail, biomcp_fetch::ReplyMetadata), RequestError>;
+
+struct FetchedBatch {
+    rows: Vec<(NctId, FetchRow)>,
+    deferred_from: Option<usize>,
+}
+
+fn fetch_rows(
+    cx: &Ctx<'_>,
+    query: &TrialGet,
+    leg: &biomcp_fetch::Leg<'_>,
+    arm_projection: Option<&TrialArmProjection<'_>>,
+) -> Result<FetchedBatch, RequestError> {
+    let batch = query.input().len() > 1;
+    let mut rows = Vec::with_capacity(query.input().len());
+    let mut batch_bytes = 0usize;
+    for (index, id) in query.input().iter().enumerate() {
+        let row = ctgov::detail::get_with_alias(leg, *id);
+        if batch {
+            let size = preview_item_bytes(query, *id, &row, cx.trial_batch_bytes, arm_projection)?;
+            if !rows.is_empty() && batch_bytes + size > cx.trial_batch_bytes {
+                return Ok(FetchedBatch {
+                    rows,
+                    deferred_from: Some(index),
+                });
+            }
+            batch_bytes += size;
+        }
+        rows.push((*id, row));
+    }
+    Ok(FetchedBatch {
+        rows,
+        deferred_from: None,
+    })
+}
+
 fn fetch(
     cx: &Ctx<'_>,
     query: &TrialGet,
@@ -53,13 +89,15 @@ fn fetch(
         .fetch
         .paced_leg(&ctgov::SPEC, deadline, query.input().len())
         .fresh(cx.fresh);
-    let rows: Vec<_> = query
-        .input()
+    let FetchedBatch {
+        rows: fetched,
+        deferred_from,
+    } = fetch_rows(cx, query, &leg, arm_projection)?;
+    let version = fetched
         .iter()
-        .map(|id| ctgov::detail::get_with_alias(&leg, *id))
-        .collect();
-    let version = rows.iter().any(Result::is_ok).then(|| ctgov::version(&leg));
-    let error = batch_error(&rows, version.as_ref());
+        .any(|(_, row)| row.is_ok())
+        .then(|| ctgov::version(&leg));
+    let error = batch_error(&fetched, version.as_ref());
     let source = status::source(Source::ClinicalTrialsGov, leg.finish(), error);
     let publisher_wait = source.publisher_wait();
     out.local = error.and_then(status::local);
@@ -71,14 +109,14 @@ fn fetch(
     let source_updated = version.and_then(|version| version.value);
     let mut items = Vec::new();
     let mut unread = Vec::new();
-    for (id, row) in query.input().iter().zip(rows) {
+    for (id, row) in fetched {
         match row {
             Ok((detail, metadata)) => {
                 let canonical = detail.nct_id;
-                if *id != canonical
+                if id != canonical
                     && let Some(source) = out.sources.last_mut()
                 {
-                    source.notices.push(ctgov::alias_notice(*id, canonical));
+                    source.notices.push(ctgov::alias_notice(id, canonical));
                 }
                 let mut own_source = source.clone();
                 if own_source.state == SourceState::Failed && source_updated.is_some() {
@@ -99,30 +137,131 @@ fn fetch(
                 let pool = keep_section_snapshot(cx, query, &snapshot, out, deadline)?;
                 items.push(page::render(
                     query,
-                    *id,
+                    id,
                     snapshot,
                     pool,
                     out,
                     arm_projection,
+                    cx.trial_batch_bytes,
                 )?);
             }
             Err(e) if not_found(e) => items.push(unresolved(
-                *id,
+                id,
                 crate::status::item_status(false, false, false),
             )),
             Err(e) => {
                 let reason = status::reason(e);
                 let retry = can_retry(reason, publisher_wait);
-                unread.push((*id, reason, retry));
-                let mut item = unresolved(*id, crate::status::item_status(false, true, false));
+                unread.push((id, reason, retry));
+                let mut item = unresolved(id, crate::status::item_status(false, true, false));
                 item.failure = Some(failure(reason, retry));
                 items.push(item);
             }
         }
     }
     say_unread(query, &unread, out);
+    if let Some(remaining) = deferred_from.and_then(|index| query.input().get(index..)) {
+        say_deferred(cx, query, items.len(), remaining, out);
+    }
     finish(query, items, source_updated, out);
     Ok(())
+}
+/// Measure one batch item's serialized byte footprint before deciding whether it fits this page.
+fn preview_item_bytes(
+    query: &TrialGet,
+    id: NctId,
+    row: &FetchRow,
+    batch_bytes: usize,
+    arm_projection: Option<&TrialArmProjection<'_>>,
+) -> Result<usize, RequestError> {
+    let item = match row {
+        Ok((detail, metadata)) => {
+            let snapshot = Snapshot {
+                detail: detail.clone(),
+                fetched: metadata.fetched.map(|_| 1_700_000_000),
+                version: None,
+                processing_problems: Vec::new(),
+                sources: Vec::new(),
+            };
+            let mut scratch = empty(query);
+            page::render(
+                query,
+                id,
+                snapshot,
+                None,
+                &mut scratch,
+                arm_projection,
+                batch_bytes,
+            )?
+        }
+        Err(e) if not_found(*e) => unresolved(id, crate::status::item_status(false, false, false)),
+        Err(e) => {
+            let reason = status::reason(*e);
+            let mut item = unresolved(id, crate::status::item_status(false, true, false));
+            item.failure = Some(failure(reason, can_retry(reason, false)));
+            item
+        }
+    };
+    Ok(serde_json::to_vec(&item)
+        .map_err(|_| CacheError::Encoding)?
+        .len()
+        + 1)
+}
+/// Record batch pagination metadata, guidance and a next-page continuation for remaining trial IDs.
+fn say_deferred(
+    cx: &Ctx<'_>,
+    query: &TrialGet,
+    returned: usize,
+    remaining: &[NctId],
+    out: &mut Outcome,
+) {
+    if remaining.is_empty() {
+        return;
+    }
+    let mut page = crate::status::page_info(0, returned as u32, query.input().len() as u64);
+    page.truncated = Some(true);
+    out.page = Some(page);
+    let ids = remaining
+        .iter()
+        .map(ToString::to_string)
+        .collect::<Vec<_>>()
+        .join(", ");
+    let noun = if remaining.len() == 1 {
+        "trial"
+    } else {
+        "trials"
+    };
+    let message = format!(
+        "Returned {returned} of {} requested trials within the {}-byte batch reply limit; \
+         follow the page step for the remaining {} {noun} ({ids}).",
+        query.input().len(),
+        cx.trial_batch_bytes,
+        remaining.len()
+    );
+    if let Some(source) = out
+        .sources
+        .iter_mut()
+        .find(|source| source.source == Source::ClinicalTrialsGov)
+    {
+        source
+            .notices
+            .push(biomcp_types::SourceNotice::RequestGuidance {
+                data_date: None,
+                message: message.into(),
+                retry_after_seconds: None,
+            });
+    }
+    // Keep the batch continuation clear and compact by omitting unrequested per-trial section links.
+    out.next.retain(|step| step.0 != StepKind::Section);
+    out.next.insert(
+        0,
+        crate::next::Step::run(
+            StepKind::Page,
+            &[Source::ClinicalTrialsGov],
+            Request::GetTrial(query.identity().with_input(remaining.to_vec())),
+            cx.fresh,
+        ),
+    );
 }
 fn keep_section_snapshot(
     cx: &Ctx<'_>,
@@ -148,10 +287,10 @@ fn keep_section_snapshot(
 /// Name a publisher wait first, since it applies to the whole batch. Otherwise name the
 /// interruption the batch can recover from when it offers a retry.
 fn batch_error<T, V>(
-    rows: &[Result<T, RequestError>],
+    rows: &[(NctId, Result<T, RequestError>)],
     version: Option<&Result<V, RequestError>>,
 ) -> Option<RequestError> {
-    let mut errors = rows.iter().filter_map(|row| {
+    let mut errors = rows.iter().filter_map(|(_, row)| {
         row.as_ref()
             .err()
             .copied()
@@ -350,6 +489,7 @@ fn restore(
         query.pool().cloned(),
         out,
         arm_projection,
+        cx.trial_batch_bytes,
     )?;
     finish(query, vec![item], version, out);
     Ok(())

@@ -29,6 +29,7 @@ fn search(fetch: &Fetch, adjust: fn(ArticleSearch) -> ArticleSearch) -> biomcp_q
             drug_name_limit: biomcp_query::DRUG_NAME_LIMIT,
             drug_name_lookup: biomcp_query::DRUG_NAME_LOOKUP,
             label_bytes: biomcp_query::LABEL_BYTES,
+            trial_batch_bytes: biomcp_query::TRIAL_BATCH_BYTES,
             fit_deadline: biomcp_query::FIT_DEADLINE,
         },
         &Request::SearchArticle(adjust(
@@ -140,6 +141,7 @@ fn assert_withheld_fulltext(fetch: &Fetch) {
             drug_name_limit: biomcp_query::DRUG_NAME_LIMIT,
             drug_name_lookup: biomcp_query::DRUG_NAME_LOOKUP,
             label_bytes: biomcp_query::LABEL_BYTES,
+            trial_batch_bytes: biomcp_query::TRIAL_BATCH_BYTES,
             fit_deadline: biomcp_query::FIT_DEADLINE,
         },
         &Request::ArticleText(query),
@@ -190,6 +192,7 @@ fn restricted_continuation_keeps_legacy_pool_rank_and_removes_disallowed_text() 
             drug_name_limit: biomcp_query::DRUG_NAME_LIMIT,
             drug_name_lookup: biomcp_query::DRUG_NAME_LOOKUP,
             label_bytes: biomcp_query::LABEL_BYTES,
+            trial_batch_bytes: biomcp_query::TRIAL_BATCH_BYTES,
             fit_deadline: biomcp_query::FIT_DEADLINE,
         },
         &Request::SearchArticle(query),

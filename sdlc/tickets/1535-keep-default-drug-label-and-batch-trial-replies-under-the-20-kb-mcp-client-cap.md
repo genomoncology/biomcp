@@ -1,6 +1,7 @@
 # 1535 — Keep default drug label and batch trial replies under the 20 KB MCP client cap
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: eea3cf2d5d0321cb6e1edbb82dd384106ee39a8a
 
 ## Outcome
 

@@ -91,5 +91,8 @@
         ]
       }
     }
-  ]
+  ],
+  "config": {
+    "trial_batch_bytes": 262144
+  }
 }

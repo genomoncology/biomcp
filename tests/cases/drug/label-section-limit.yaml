@@ -14,7 +14,7 @@
         "/status": "complete",
         "/sources/0/source": "openfda-label",
         "/sources/0/state": "ok",
-        "/page/returned": 4
+        "/page/returned": 2
       }
     },
     {
@@ -26,7 +26,7 @@
       "exit": 0,
       "expect": {
         "/status": "complete",
-        "/page/returned": 4
+        "/page/returned": 2
       }
     }
   ]
