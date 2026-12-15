@@ -27,13 +27,6 @@ pub(super) fn validate_sections(fields: &GetFields) -> Result<(), QueryInvalid> 
     }
     let approvals = fields.source == Some(DrugSource::Drugsfda)
         && fields.section.as_ref() == [DrugSection::Approvals];
-    if fields
-        .section_limit
-        .is_some_and(|n| !(1..=section_limit(fields)).contains(&n))
-    {
-        return Err(QueryInvalid::new(&["section_limit"]));
-    }
-    validate_window(fields, approvals)?;
     if fields.section.is_empty()
         && (fields.section_limit.is_some() || fields.section_offset.is_some())
     {
@@ -43,11 +36,24 @@ pub(super) fn validate_sections(fields: &GetFields) -> Result<(), QueryInvalid> 
             "section_offset",
         ]));
     }
+    validate_window(fields, approvals)?;
     if fields.every_version && fields.section.as_ref() == [DrugSection::Label] {
         return Err(QueryInvalid::new(&["every_version"])
             .with_message(crate::ErrorMessage::DrugLabelEveryVersion));
     }
     validate_label_options(fields)?;
+    let cap = section_cap(fields);
+    if fields
+        .section_limit
+        .is_some_and(|n| !(1..=cap).contains(&n))
+    {
+        let err = QueryInvalid::new(&["section_limit"]);
+        return Err(if cap < crate::HELD_PAGE_MAX {
+            err.with_message(crate::ErrorMessage::DrugSectionLimitFifty)
+        } else {
+            err
+        });
+    }
     if fields.product_number.is_some() && !fields.section.contains(&DrugSection::Approvals) {
         return Err(QueryInvalid::new(&["product_number", "section"]));
     }
@@ -73,19 +79,18 @@ pub(super) fn validate_sections(fields: &GetFields) -> Result<(), QueryInvalid> 
     }
     Ok(())
 }
-fn section_limit(fields: &GetFields) -> u32 {
-    let held = !fields.section.is_empty()
-        && fields.section.iter().all(|section| {
-            matches!(
-                section,
-                DrugSection::Approvals
-                    | DrugSection::Interactions
-                    | DrugSection::Label
-                    | DrugSection::Regulatory
-                    | DrugSection::Xrefs
-                    | DrugSection::EssentialMedicines
-            )
-        });
+pub(super) fn section_cap(fields: &GetFields) -> u32 {
+    let held = fields.section.iter().any(|section| {
+        matches!(
+            section,
+            DrugSection::Approvals
+                | DrugSection::Interactions
+                | DrugSection::Label
+                | DrugSection::Regulatory
+                | DrugSection::Xrefs
+                | DrugSection::EssentialMedicines
+        )
+    });
     let civic_claims = fields.source == Some(DrugSource::Civic)
         && fields.section.as_ref() == [DrugSection::Civic]
         && fields.civic_kind.is_some();
@@ -118,7 +123,11 @@ fn validate_window(fields: &GetFields, approvals: bool) -> Result<(), QueryInval
     use DrugSection::{Approvals, LabelHistory};
 
     let history_search = fields.source == Some(DrugSource::Drugsfda)
-        && fields.section.as_ref() == [LabelHistory]
+        && fields.section.contains(&LabelHistory)
+        && fields
+            .section
+            .iter()
+            .all(|section| matches!(section, Approvals | LabelHistory))
         && !fields.find.is_empty();
     let window = (fields.decision_from, fields.decision_to);
     if window.0.zip(window.1).is_some_and(|(from, to)| {

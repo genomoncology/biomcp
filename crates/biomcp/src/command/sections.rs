@@ -5,8 +5,9 @@
 use super::{Encoding, Outcome, ResponseMeta};
 use biomcp_types::{
     DrugApprovals, DrugCivic, DrugGet, DrugHeader, DrugIndications, DrugInteractions, DrugLabel,
-    DrugRegulatory, DrugSection, DrugSectionBody, DrugSectionPart, DrugSectionReply, DrugSections,
-    DrugTargets, DrugXrefs, Envelope, Reply, ReplyBody, ReplyData, Request, Status, UsageError,
+    DrugLabelHistory, DrugRegulatory, DrugSection, DrugSectionBody, DrugSectionPart,
+    DrugSectionReply, DrugSections, DrugTargets, DrugXrefs, Envelope, Reply, ReplyBody, ReplyData,
+    Request, Status, UsageError,
 };
 use std::io;
 
@@ -22,6 +23,7 @@ pub(super) fn run(
     let mut parts = Vec::new();
     let mut identity = None;
     let mut statuses = Vec::new();
+    let mut incomplete = Vec::new();
     let mut local = false;
     let batch = !query.label_batch().is_empty();
     let requested = requested(query).map_err(io::Error::other)?;
@@ -42,7 +44,7 @@ pub(super) fn run(
             Request::GetDrug(query) if batch => Some(query.input().clone()),
             _ => None,
         };
-        let (meta, body) = super::finished(
+        let (mut meta, body) = super::finished(
             fetch,
             &request,
             result,
@@ -51,12 +53,16 @@ pub(super) fn run(
             encoding,
             allow_fresh,
         )?;
+        note_clamped_limit(&request, &mut meta);
+        let part_index = parts.len();
         parts.push(
             body.visit(Part {
                 meta,
                 input,
+                part_index,
                 identity: &mut identity,
                 statuses: &mut statuses,
+                incomplete: &mut incomplete,
             })
             .ok_or_else(|| io::Error::other("drug section reply"))?,
         );
@@ -86,8 +92,43 @@ pub(super) fn run(
             }
         }
     }
-    crate::incomplete::settle(&mut envelope, Vec::new());
-    encoding.encode(envelope, exit)
+    crate::incomplete::settle(&mut envelope, incomplete);
+    encode_sections(envelope, query, globals, encoding, exit)
+}
+
+/// Apply any chosen `--fields` to the multi-section reply before encoding.
+fn encode_sections(
+    mut envelope: Envelope<DrugSections>,
+    query: &DrugGet,
+    globals: &crate::grammar::Globals,
+    encoding: Encoding,
+    exit: crate::exit::Status,
+) -> io::Result<Outcome> {
+    let Some(fields) =
+        crate::fields::Chosen::new(&Request::GetDrug(query.clone()), &globals.fields)
+    else {
+        return encoding.encode(envelope, exit);
+    };
+    envelope.fields.clone_from(&fields.names);
+    let mut value = serde_json::to_value(envelope)?;
+    crate::fields::project(&mut value, &fields)?;
+    encoding.encode(value, exit)
+}
+
+/// Tell the caller when a mixed-section call clamped a lower-cap section's limit.
+fn note_clamped_limit(request: &Request, meta: &mut ResponseMeta) {
+    if let Request::GetDrug(part_query) = request
+        && let (Some(asked), Some(cap)) =
+            (part_query.asked_section_limit(), part_query.section_limit())
+        && asked > cap
+        && let Some(section) = part_query.sections().first().copied()
+        && section != DrugSection::LabelHistory
+        && let Some(source) = meta.sources.first_mut()
+    {
+        source.guide(format!(
+            "--section-limit {asked} was reduced to {cap} for {section}."
+        ));
+    }
 }
 
 /// Expand known SPL sets in caller order, retaining the same heading selection for each.
@@ -112,6 +153,7 @@ fn sectioned(body: &ReplyData) -> bool {
             | ReplyData::DrugIndications { .. }
             | ReplyData::DrugCivic { .. }
             | ReplyData::DrugLabel { .. }
+            | ReplyData::DrugLabelHistory { .. }
             | ReplyData::DrugApprovals { .. }
             | ReplyData::DrugRegulatory { .. }
             | ReplyData::DrugInteractions { .. }
@@ -123,9 +165,12 @@ fn sectioned(body: &ReplyData) -> bool {
 struct Part<'a> {
     meta: ResponseMeta,
     input: Option<biodata::Text>,
+    part_index: usize,
     identity: &'a mut Option<DrugHeader>,
     /// Each part's status after the envelope owner settled it.
     statuses: &'a mut Vec<Status>,
+    /// Each part's incomplete pointers, re-rooted under `/result/parts/{part_index}/reply`.
+    incomplete: &'a mut Vec<biomcp_types::Incomplete>,
 }
 impl Part<'_> {
     fn wrap<B, P>(
@@ -151,6 +196,16 @@ impl Part<'_> {
             (Some(identity), Some(top)) if identity == *top => None,
             (identity, _) => identity,
         };
+        let part_identity = identity.is_some();
+        for mut item in envelope.incomplete {
+            if let Some(rerooted) =
+                reroot_incomplete(item.at.as_str(), self.part_index, part_identity)
+                && let Ok(at) = rerooted.parse()
+            {
+                item.at = at;
+                self.incomplete.push(item);
+            }
+        }
         Some(variant(Box::new(DrugSectionReply {
             input: self.input,
             status: envelope.status,
@@ -204,8 +259,9 @@ impl Reply for Part<'_> {
             DrugSection::Markets => None,
             // The WHO eEML serves only this section, so it never shares a reply with another.
             DrugSection::EssentialMedicines => None,
-            // A label history reads one section alone, so it never shares a reply either.
-            DrugSection::LabelHistory => None,
+            DrugSection::LabelHistory => {
+                self.wrap::<DrugLabelHistory, _>(query, None, DrugSectionPart::LabelHistory)
+            }
         }
     }
     fn drug_xrefs(self, query: DrugGet, body: Option<DrugXrefs>) -> Self::Output {
@@ -223,6 +279,9 @@ impl Reply for Part<'_> {
     fn drug_label(self, query: DrugGet, body: Option<DrugLabel>) -> Self::Output {
         self.wrap(query, body, DrugSectionPart::Label)
     }
+    fn drug_label_history(self, query: DrugGet, body: Option<DrugLabelHistory>) -> Self::Output {
+        self.wrap(query, body, DrugSectionPart::LabelHistory)
+    }
     fn drug_approvals(self, query: DrugGet, body: Option<DrugApprovals>) -> Self::Output {
         self.wrap(query, body, DrugSectionPart::Approvals)
     }
@@ -232,4 +291,26 @@ impl Reply for Part<'_> {
     fn drug_interactions(self, query: DrugGet, body: Option<DrugInteractions>) -> Self::Output {
         self.wrap(query, body, DrugSectionPart::Interactions)
     }
+}
+
+/// Re-root one part's incomplete JSON pointer into the multi-section envelope: hoisted identity
+/// pointers stay at `/result/identity...`, distinct per-part identities move under
+/// `/result/parts/{part_index}/reply/identity...`, `/query...` stays at the envelope root, and
+/// all other part pointers move under `/result/parts/{part_index}/reply`.
+fn reroot_incomplete(at: &str, part_index: usize, part_identity: bool) -> Option<String> {
+    if !at.starts_with('/') {
+        return None;
+    }
+    let prefix = format!("/result/parts/{part_index}/reply");
+    if at == "/result/identity" || at.starts_with("/result/identity/") {
+        return Some(if part_identity {
+            format!("{prefix}{}", &at["/result".len()..])
+        } else {
+            at.to_owned()
+        });
+    }
+    if at == "/query" || at.starts_with("/query/") {
+        return Some(at.to_owned());
+    }
+    Some(format!("{prefix}{at}"))
 }

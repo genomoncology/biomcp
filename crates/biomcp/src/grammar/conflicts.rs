@@ -57,6 +57,14 @@ fn next(
 }
 
 fn drug(fields: &mut Map<String, Value>, cause: &QueryInvalid) -> Option<ErrorMessage> {
+    if let Some(message @ ErrorMessage::DrugSectionLimitFifty) = cause.message() {
+        let asked = fields.get("section_limit")?.as_u64()?;
+        if asked > 50 {
+            fields.insert("section_limit".into(), json!(50));
+            return Some(message);
+        }
+        return None;
+    }
     if let Some(message @ ErrorMessage::DrugFindLimit) = cause.message() {
         fields
             .get_mut("find")?
@@ -82,8 +90,11 @@ fn drug(fields: &mut Map<String, Value>, cause: &QueryInvalid) -> Option<ErrorMe
         remove(fields, &["section_limit", "section_offset"]);
         return Some(message);
     }
-    match fields.get("section")?.as_array()?.as_slice() {
-        [section] if section == "label-history" => history(fields, cause),
+    let sections = fields.get("section")?.as_array()?;
+    if sections.iter().any(|section| section == "label-history") {
+        return history(fields, cause);
+    }
+    match sections.as_slice() {
         [section] if section == "label" => current_label(fields, cause),
         [section]
             if section == "approvals"
@@ -99,17 +110,17 @@ fn drug(fields: &mut Map<String, Value>, cause: &QueryInvalid) -> Option<ErrorMe
 }
 
 fn history(fields: &mut Map<String, Value>, cause: &QueryInvalid) -> Option<ErrorMessage> {
-    // Text or a section is missing: the correction stays a label-history call (1388, 1434).
+    // Text or a section is missing: the correction stays a label-history call (1388, 1434, 1533).
     if let Some(
-        message @ (ErrorMessage::DrugHistoryLimitNeedsText | ErrorMessage::DrugHistoryNeedsSection),
+        message @ (ErrorMessage::DrugHistoryLimitNeedsText
+        | ErrorMessage::DrugHistoryNeedsTextAndLimit
+        | ErrorMessage::DrugHistoryNeedsSection
+        | ErrorMessage::DrugHistoryNeedsSectionAndLimit),
     ) = cause.message()
     {
         return Some(history_search(fields, message));
     }
-    let metadata = !present(fields, "find") && !present(fields, "label_section");
-    if metadata && exact(cause, &["section", "find", "label_section"]) && application(fields)
-        || exact(cause, &["document_id", "source", "section"])
-    {
+    if exact(cause, &["document_id", "source", "section"]) {
         return Some(history_approvals(
             fields,
             ErrorMessage::DrugHistoryApprovals,
@@ -171,25 +182,35 @@ fn history_search(fields: &mut Map<String, Value>, message: ErrorMessage) -> Err
     let heading = heading(fields)
         .and_then(|name| name.parse::<LabelHistorySection>().ok())
         .unwrap_or(LabelHistorySection::BoxedWarning);
-    fields.insert("section".into(), json!(["label-history"]));
+    let keep_approvals = fields
+        .get("section")
+        .and_then(Value::as_array)
+        .is_some_and(|sections| {
+            sections.iter().any(|s| s == "approvals")
+                && sections.iter().any(|s| s == "label-history")
+                && sections
+                    .iter()
+                    .all(|s| s == "approvals" || s == "label-history")
+        });
+    if !keep_approvals {
+        fields.insert("section".into(), json!(["label-history"]));
+        if fields
+            .get("section_limit")
+            .and_then(Value::as_u64)
+            .is_some_and(|limit| limit > 50)
+        {
+            fields.insert("section_limit".into(), json!(50));
+        }
+    }
+    if fields.get("section_limit").and_then(Value::as_u64) == Some(0) {
+        fields.remove("section_limit");
+    }
     fields.insert("source".into(), json!(DrugSource::Drugsfda));
     fields.insert("label_section".into(), json!(heading));
     if !present(fields, "find") {
         fields.insert("find".into(), json!(["warning"]));
     }
     message
-}
-
-/// A bare history request implies submissions only with an FDA source or application ID.
-fn application(fields: &Map<String, Value>) -> bool {
-    let source = fields.get("source").and_then(Value::as_str);
-    source == Some(DrugSource::Drugsfda.as_str())
-        || source.is_none()
-            && fields
-                .get("input")
-                .and_then(Value::as_str)
-                .and_then(|input| input.parse::<biodata::DrugId>().ok())
-                .is_some_and(|id| DrugSource::Drugsfda.accepts(&id))
 }
 
 fn current_label(fields: &mut Map<String, Value>, cause: &QueryInvalid) -> Option<ErrorMessage> {

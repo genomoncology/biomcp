@@ -80,7 +80,10 @@ pub(crate) fn projected_purpose(reply: &mut Value) {
         .filter_map(|(index, item)| {
             let at = item.get("at")?.as_str()?;
             let row = at.strip_suffix("/supplement_purpose")?;
-            if !row.starts_with("/result/approvals/data/records/") || reply.pointer(at).is_some() {
+            let approvals_row = row.starts_with("/result/approvals/data/records/")
+                || (row.starts_with("/result/parts/")
+                    && row.contains("/reply/result/approvals/data/records/"));
+            if !approvals_row || reply.pointer(at).is_some() {
                 return None;
             }
             let submission = format!("{row}/submission_number");

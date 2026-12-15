@@ -40,9 +40,9 @@ pub use response::{
 pub use search::{DrugFdaSort, DrugSearch, LabelApplicationType};
 mod sections;
 pub use sections::{
-    DrugApprovalsPart, DrugCivicPart, DrugInteractionsPart, DrugLabelPart, DrugRegulatoryPart,
-    DrugSectionBody, DrugSectionPart, DrugSectionReply, DrugSections, DrugTargetsPart,
-    DrugXrefsPart,
+    DrugApprovalsPart, DrugCivicPart, DrugInteractionsPart, DrugLabelHistoryPart, DrugLabelPart,
+    DrugRegulatoryPart, DrugSectionBody, DrugSectionPart, DrugSectionReply, DrugSections,
+    DrugTargetsPart, DrugXrefsPart,
 };
 
 pub use source::DrugSource;

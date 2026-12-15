@@ -585,6 +585,13 @@ crates/biomcp-types/src/drug/sections.rs::DrugApprovalsPart.order | the order Bi
 crates/biomcp-types/src/drug/sections.rs::DrugCivicPart | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/sections.rs::DrugInteractionsPart | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/sections.rs::DrugInteractionsPart.hint | BioMCP's sentence on what DDInter's files hold and whether they name the caller's partner drug
+crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart | aggregate | an answer BioMCP computes by reading
+crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.answer | BioMCP's own statement of what the label versions it read establish
+crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.method | how BioMCP chose the versions it read, and the assumption its answer rests on
+crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.not_opened | a count of the versions BioMCP did not open
+crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.on_or_before | whether a version BioMCP could not read leaves its answer open
+crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.stopped | whether BioMCP stopped at its read bound or time limit
+crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.versions | a count of the label versions BioMCP found listed for the application
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.hint | BioMCP's sentence on how to read a section, which requested section the label lacks, or why none returned text; it may name the label; for an ambiguous subsection it is one fixed sentence pointing to the matching headings listed in sections, and quotes none of them
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.label_section | the label heading the caller asked for, as given: the request

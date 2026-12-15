@@ -2020,7 +2020,7 @@
           "x-positional": 1
         },
         "section_limit": {
-          "description": "Page size. History: up to 10 PDFs. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims. Else 50.",
+          "description": "Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).\nElse 1–50; label-history opens at most 10 PDFs.",
           "format": "uint32",
           "maximum": 200,
           "minimum": 1,
@@ -2564,6 +2564,80 @@
         "source_part",
         "source_offset",
         "characters"
+      ],
+      "type": "object"
+    },
+    "Reply_DrugLabelHistoryPart": {
+      "description": "Label history without the identity.",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "What the versions read establish about when the text appeared."
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LabelVersion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The latest version before `first` whose section was read and holds no searched text."
+        },
+        "first": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LabelVersionMatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The earliest confirmed match read, if the reply can establish one."
+        },
+        "method": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "How versions were chosen, and the assumption the answer rests on when it rests on one."
+        },
+        "not_opened": {
+          "description": "Versions this call never opened. An unopened version leaves the answer open if it\nprecedes the earliest match or if no match was found.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "on_or_before": {
+          "description": "True when any version older than `first` was unreadable or unopened.\nThe first appearance could be earlier than `first`.",
+          "type": "boolean"
+        },
+        "read": {
+          "description": "Every version opened, oldest first, with what reading it found.",
+          "items": {
+            "$ref": "#/$defs/Reply_LabelVersion"
+          },
+          "type": "array"
+        },
+        "section": {
+          "$ref": "#/$defs/Reply_LabelHistorySection",
+          "description": "The section searched."
+        },
+        "stopped": {
+          "description": "True when the call stopped at its read bound or time limit before the search finished;\nthe reply's next step continues with `--every-version` and `--section-offset`.",
+          "type": "boolean"
+        },
+        "versions": {
+          "description": "Label versions Drugs@FDA lists for the application: one per distinct label PDF.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "section",
+        "answer",
+        "method",
+        "versions",
+        "read"
       ],
       "type": "object"
     },
@@ -3677,6 +3751,23 @@
           "type": "object"
         },
         {
+          "description": "Label history.",
+          "properties": {
+            "reply": {
+              "$ref": "#/$defs/Reply_DrugSectionReply_DrugLabelHistoryPart"
+            },
+            "section": {
+              "const": "label-history",
+              "type": "string"
+            }
+          },
+          "required": [
+            "section",
+            "reply"
+          ],
+          "type": "object"
+        },
+        {
           "description": "Regulator events.",
           "properties": {
             "reply": {
@@ -4044,6 +4135,95 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Reply_DrugInteractionsPart"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Answer when available."
+        },
+        "sources": {
+          "description": "Sources actually asked.",
+          "items": {
+            "$ref": "#/$defs/Reply_SourceOutcome"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/Reply_Status",
+          "description": "This part's outcome."
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "Reply_DrugSectionReply_DrugLabelHistoryPart": {
+      "description": "One part's own outcome, paging and next calls.",
+      "properties": {
+        "identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_DrugHeader"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The drug this part describes, only when it differs from the reply's identity."
+        },
+        "input": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The requested SPL set ID for this part of a label batch, even when unread."
+        },
+        "local_error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_CacheProblem"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Bounded local cache failure, independent of provider outcomes."
+        },
+        "next": {
+          "description": "Available next commands for this part.",
+          "items": {
+            "$ref": "#/$defs/Reply_Step"
+          },
+          "type": "array"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PageInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Section page metadata."
+        },
+        "problems": {
+          "description": "Rejected source fields.",
+          "items": {
+            "$ref": "#/$defs/Reply_Problem"
+          },
+          "type": "array"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_DrugLabelHistoryPart"
             },
             {
               "type": "null"
@@ -5006,6 +5186,177 @@
         "source"
       ],
       "type": "object"
+    },
+    "Reply_LabelHistorySection": {
+      "description": "A prescribing-information section, named as openFDA names its label fields.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The boxed warning.",
+        " Section 1, Indications and Usage.",
+        " Section 4, Contraindications.",
+        " Section 5, Warnings and Precautions; WARNINGS and PRECAUTIONS in older labels.",
+        " Section 6, Adverse Reactions, including any postmarketing subsection.",
+        " Section 7, Drug Interactions.",
+        " Section 8, Use in Specific Populations."
+      ],
+      "x-extensible-enum": [
+        "boxed_warning",
+        "indications_and_usage",
+        "contraindications",
+        "warnings_and_cautions",
+        "adverse_reactions",
+        "drug_interactions",
+        "use_in_specific_populations"
+      ]
+    },
+    "Reply_LabelVersion": {
+      "description": "One label version: the supplement whose approval it came with, and what reading it found.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Status date the regulator gives the supplement's approval."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the label document archived for the supplement.",
+          "format": "uri"
+        },
+        "letter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the approval letter archived for the supplement.",
+          "format": "uri"
+        },
+        "state": {
+          "$ref": "#/$defs/Reply_LabelVersionState",
+          "description": "What reading this version found."
+        },
+        "submission": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Submission type and number, such as `SUPPL 4`."
+        }
+      },
+      "required": [
+        "submission",
+        "state"
+      ],
+      "type": "object"
+    },
+    "Reply_LabelVersionMatch": {
+      "description": "The first matching version and the sentences that hold the searched text.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Status date the regulator gives the supplement's approval."
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The subsection heading above the passage, as the label's contents name it, such as `6.2 Postmarketing Experience`; absent when the label names none."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the label document archived for the supplement.",
+          "format": "uri"
+        },
+        "letter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the approval letter archived for the supplement.",
+          "format": "uri"
+        },
+        "private_use": {
+          "description": "True when the section's text holds private-use characters, which stand for symbols,\ndigits or letters the PDF's fonts do not name; a searched text with them may be missed.",
+          "type": "boolean"
+        },
+        "sentences": {
+          "description": "At most two distinct sentences holding a searched text, each at most 300 characters,\nas the PDF's text gives them.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        },
+        "state": {
+          "$ref": "#/$defs/Reply_LabelVersionState",
+          "description": "What reading this version found."
+        },
+        "submission": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Submission type and number, such as `SUPPL 4`."
+        }
+      },
+      "required": [
+        "submission",
+        "state",
+        "sentences"
+      ],
+      "type": "object"
+    },
+    "Reply_LabelVersionState": {
+      "description": "What reading one label version found.",
+      "enum": [
+        "match",
+        "no-match",
+        "section-absent",
+        "not-prescribing-information",
+        "section-not-bounded",
+        "older-format",
+        "no-text",
+        "too-large",
+        "garbled",
+        "partial",
+        "damaged",
+        "refused",
+        "not-fetched",
+        "private-use"
+      ],
+      "type": "string"
     },
     "Reply_Method": {
       "description": "Source-stated method or guideline.",

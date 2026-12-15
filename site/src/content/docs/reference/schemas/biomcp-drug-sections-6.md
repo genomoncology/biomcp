@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.drug-sections/6
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get drug`](/reference/commands/get-drug/) replies with `schema` set to `biomcp.drug-sections/6`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -31,10 +31,10 @@ Several sections of one drug or a current-label batch, one part per requested he
 
 ### Other types in this reply
 
-17 more types appear only in this reply: [Reply_DrugApprovalsPart](#reply_drugapprovalspart), [Reply_DrugCivicPart](#reply_drugcivicpart), [Reply_DrugIndicationsPart](#reply_drugindicationspart), [Reply_DrugInteractionsPart](#reply_druginteractionspart), [Reply_DrugLabelPart](#reply_druglabelpart), [Reply_DrugRegulatoryPart](#reply_drugregulatorypart), [Reply_DrugSectionPart](#reply_drugsectionpart), [Reply_DrugSectionReply_DrugApprovalsPart](#reply_drugsectionreply_drugapprovalspart), [Reply_DrugSectionReply_DrugCivicPart](#reply_drugsectionreply_drugcivicpart), [Reply_DrugSectionReply_DrugIndicationsPart](#reply_drugsectionreply_drugindicationspart), [Reply_DrugSectionReply_DrugInteractionsPart](#reply_drugsectionreply_druginteractionspart), [Reply_DrugSectionReply_DrugLabelPart](#reply_drugsectionreply_druglabelpart), [Reply_DrugSectionReply_DrugRegulatoryPart](#reply_drugsectionreply_drugregulatorypart), [Reply_DrugSectionReply_DrugTargetsPart](#reply_drugsectionreply_drugtargetspart), [Reply_DrugSectionReply_DrugXrefsPart](#reply_drugsectionreply_drugxrefspart), [Reply_DrugTargetsPart](#reply_drugtargetspart), [Reply_DrugXrefsPart](#reply_drugxrefspart). Open the list below to read their fields.
+19 more types appear only in this reply: [Reply_DrugApprovalsPart](#reply_drugapprovalspart), [Reply_DrugCivicPart](#reply_drugcivicpart), [Reply_DrugIndicationsPart](#reply_drugindicationspart), [Reply_DrugInteractionsPart](#reply_druginteractionspart), [Reply_DrugLabelHistoryPart](#reply_druglabelhistorypart), [Reply_DrugLabelPart](#reply_druglabelpart), [Reply_DrugRegulatoryPart](#reply_drugregulatorypart), [Reply_DrugSectionPart](#reply_drugsectionpart), [Reply_DrugSectionReply_DrugApprovalsPart](#reply_drugsectionreply_drugapprovalspart), [Reply_DrugSectionReply_DrugCivicPart](#reply_drugsectionreply_drugcivicpart), [Reply_DrugSectionReply_DrugIndicationsPart](#reply_drugsectionreply_drugindicationspart), [Reply_DrugSectionReply_DrugInteractionsPart](#reply_drugsectionreply_druginteractionspart), [Reply_DrugSectionReply_DrugLabelHistoryPart](#reply_drugsectionreply_druglabelhistorypart), [Reply_DrugSectionReply_DrugLabelPart](#reply_drugsectionreply_druglabelpart), [Reply_DrugSectionReply_DrugRegulatoryPart](#reply_drugsectionreply_drugregulatorypart), [Reply_DrugSectionReply_DrugTargetsPart](#reply_drugsectionreply_drugtargetspart), [Reply_DrugSectionReply_DrugXrefsPart](#reply_drugsectionreply_drugxrefspart), [Reply_DrugTargetsPart](#reply_drugtargetspart), [Reply_DrugXrefsPart](#reply_drugxrefspart). Open the list below to read their fields.
 
 <details>
-<summary>Fields of the 17 other types</summary>
+<summary>Fields of the 19 other types</summary>
 
 ### Reply_DrugApprovalsPart
 
@@ -76,6 +76,23 @@ Interactions without the identity.
 | `levels` | list of [Reply_DrugLevelCount](/reference/schemas/types/#reply_druglevelcount) | Pairs per DDInter level across every listed pair, not only this page; most severe first. Optional. |
 | `partners` | list of [Reply_DrugHeader](/reference/schemas/types/#reply_drugheader) | DDInter identities the requested partner names; empty when DDInter's files name no such drug. Optional. |
 
+### Reply_DrugLabelHistoryPart
+
+Label history without the identity.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `answer` | [Reply_Text](/reference/schemas/types/#reply_text) | What the versions read establish about when the text appeared. |
+| `before` | [Reply_LabelVersion](/reference/schemas/types/#reply_labelversion) or null | The latest version before `first` whose section was read and holds no searched text. Optional. |
+| `first` | [Reply_LabelVersionMatch](/reference/schemas/types/#reply_labelversionmatch) or null | The earliest confirmed match read, if the reply can establish one. Optional. |
+| `method` | [Reply_Text](/reference/schemas/types/#reply_text) | How versions were chosen, and the assumption the answer rests on when it rests on one. |
+| `not_opened` | integer (uint32) | Versions this call never opened. An unopened version leaves the answer open if it<br />precedes the earliest match or if no match was found. Optional. |
+| `on_or_before` | boolean | True when any version older than `first` was unreadable or unopened.<br />The first appearance could be earlier than `first`. Optional. |
+| `read` | list of [Reply_LabelVersion](/reference/schemas/types/#reply_labelversion) | Every version opened, oldest first, with what reading it found. |
+| `section` | [Reply_LabelHistorySection](/reference/schemas/types/#reply_labelhistorysection) | The section searched. |
+| `stopped` | boolean | True when the call stopped at its read bound or time limit before the search finished;<br />the reply's next step continues with `--every-version` and `--section-offset`. Optional. |
+| `versions` | integer (uint32) | Label versions Drugs@FDA lists for the application: one per distinct label PDF. |
+
 ### Reply_DrugLabelPart
 
 One label heading without the identity.
@@ -110,6 +127,7 @@ One of these forms:
 - `section` is `"civic"`: CIViC context. Fields: `reply` ([Reply_DrugSectionReply_DrugCivicPart](#reply_drugsectionreply_drugcivicpart)).
 - `section` is `"label"`: One label heading. Fields: `reply` ([Reply_DrugSectionReply_DrugLabelPart](#reply_drugsectionreply_druglabelpart)).
 - `section` is `"approvals"`: Approvals. Fields: `reply` ([Reply_DrugSectionReply_DrugApprovalsPart](#reply_drugsectionreply_drugapprovalspart)).
+- `section` is `"label-history"`: Label history. Fields: `reply` ([Reply_DrugSectionReply_DrugLabelHistoryPart](#reply_drugsectionreply_druglabelhistorypart)).
 - `section` is `"regulatory"`: Regulator events. Fields: `reply` ([Reply_DrugSectionReply_DrugRegulatoryPart](#reply_drugsectionreply_drugregulatorypart)).
 - `section` is `"interactions"`: Interactions. Fields: `reply` ([Reply_DrugSectionReply_DrugInteractionsPart](#reply_drugsectionreply_druginteractionspart)).
 
@@ -174,6 +192,22 @@ One part's own outcome, paging and next calls.
 | `page` | [Reply_PageInfo](/reference/schemas/types/#reply_pageinfo) or null | Section page metadata. Optional. |
 | `problems` | list of [Reply_Problem](/reference/schemas/types/#reply_problem) | Fields BioMCP could not accept from a source record, each with its reason. Optional. |
 | `result` | [Reply_DrugInteractionsPart](#reply_druginteractionspart) or null | The data the command found. Missing when there is none to return. Optional. |
+| `sources` | list of [Reply_SourceOutcome](/reference/schemas/types/#reply_sourceoutcome) | One entry for each source the command asked, with what happened. Optional. |
+| `status` | [Reply_Status](/reference/schemas/types/#reply_status) | This part's outcome. |
+
+### Reply_DrugSectionReply_DrugLabelHistoryPart
+
+One part's own outcome, paging and next calls.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `identity` | [Reply_DrugHeader](/reference/schemas/types/#reply_drugheader) or null | The drug this part describes, only when it differs from the reply's identity. Optional. |
+| `input` | [Reply_Text](/reference/schemas/types/#reply_text) or null | The requested SPL set ID for this part of a label batch, even when unread. Optional. |
+| `local_error` | [Reply_CacheProblem](/reference/schemas/types/#reply_cacheproblem) or null | A problem with BioMCP's local cache: `busy`, `database` or `version`. The sources may still have answered. Optional. |
+| `next` | list of [Reply_Step](/reference/schemas/types/#reply_step) | Available next commands for this part. Optional. |
+| `page` | [Reply_PageInfo](/reference/schemas/types/#reply_pageinfo) or null | Section page metadata. Optional. |
+| `problems` | list of [Reply_Problem](/reference/schemas/types/#reply_problem) | Fields BioMCP could not accept from a source record, each with its reason. Optional. |
+| `result` | [Reply_DrugLabelHistoryPart](#reply_druglabelhistorypart) or null | The data the command found. Missing when there is none to return. Optional. |
 | `sources` | list of [Reply_SourceOutcome](/reference/schemas/types/#reply_sourceoutcome) | One entry for each source the command asked, with what happened. Optional. |
 | `status` | [Reply_Status](/reference/schemas/types/#reply_status) | This part's outcome. |
 

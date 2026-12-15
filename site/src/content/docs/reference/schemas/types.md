@@ -1963,7 +1963,7 @@ A source-selected drug request echoed with a native ID after name resolution, ot
 | `partner` | [Reply_Text](#reply_text) or null | Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.<br />Only with section interactions. Optional. |
 | `product_number` | [Reply_Text](#reply_text) or null | Application product number. Only with --source drugsfda. Only with section approvals. Optional. |
 | `section` | list of [Reply_DrugSection](#reply_drugsection) | Named disclosures of the selected source, each its own part of one reply; empty means identity only. Optional. |
-| `section_limit` | integer or null | Page size. History: up to 10 PDFs. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims. Else 50. Optional. |
+| `section_limit` | integer or null | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Optional. |
 | `section_offset` | integer or null | Zero-based section offset. History needs --every-version or --limit. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) |  |
 
@@ -2980,6 +2980,45 @@ Type: string.
 An openFDA label's FDA application type, read from the prefix of openFDA's application_number.
 
 Values: `nda`, `anda`, `bla`.
+
+### Reply_LabelHistorySection
+
+A prescribing-information section, named as openFDA names its label fields.
+
+Type: string.
+
+### Reply_LabelVersion
+
+One label version: the supplement whose approval it came with, and what reading it found.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `approved` | [Reply_PublisherDate](#reply_publisherdate) or null | Status date the regulator gives the supplement's approval. Optional. |
+| `label` | [Reply_Text](#reply_text) or null | Web address of the label document archived for the supplement. Optional. |
+| `letter` | [Reply_Text](#reply_text) or null | Web address of the approval letter archived for the supplement. Optional. |
+| `state` | [Reply_LabelVersionState](#reply_labelversionstate) | What reading this version found. |
+| `submission` | [Reply_Text](#reply_text) | Submission type and number, such as `SUPPL 4`. |
+
+### Reply_LabelVersionMatch
+
+The first matching version and the sentences that hold the searched text.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `approved` | [Reply_PublisherDate](#reply_publisherdate) or null | Status date the regulator gives the supplement's approval. Optional. |
+| `heading` | [Reply_Text](#reply_text) or null | The subsection heading above the passage, as the label's contents name it, such as `6.2 Postmarketing Experience`; absent when the label names none. Optional. |
+| `label` | [Reply_Text](#reply_text) or null | Web address of the label document archived for the supplement. Optional. |
+| `letter` | [Reply_Text](#reply_text) or null | Web address of the approval letter archived for the supplement. Optional. |
+| `private_use` | boolean | True when the section's text holds private-use characters, which stand for symbols,<br />digits or letters the PDF's fonts do not name; a searched text with them may be missed. Optional. |
+| `sentences` | list of [Reply_Text](#reply_text) | At most two distinct sentences holding a searched text, each at most 300 characters,<br />as the PDF's text gives them. |
+| `state` | [Reply_LabelVersionState](#reply_labelversionstate) | What reading this version found. |
+| `submission` | [Reply_Text](#reply_text) | Submission type and number, such as `SUPPL 4`. |
+
+### Reply_LabelVersionState
+
+What reading one label version found.
+
+Values: `match`, `no-match`, `section-absent`, `not-prescribing-information`, `section-not-bounded`, `older-format`, `no-text`, `too-large`, `garbled`, `partial`, `damaged`, `refused`, `not-fetched`, `private-use`.
 
 ### Reply_License
 

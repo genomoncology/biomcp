@@ -16,6 +16,10 @@ pub struct DrugGet {
     native_id: NativeDrugId,
     #[serde(skip)]
     implicit_source: bool,
+    /// When a mixed-section call clamps a part's section_limit to that section's cap, remember
+    /// the caller's original value for accurate reduction notices.
+    #[serde(skip)]
+    requested_section_limit: Option<u32>,
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum NativeDrugId {
@@ -41,7 +45,8 @@ pub(super) struct GetFields {
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(title = "Source sections.", extend("x-positional" = 1)))]
     pub(super) section: Box<[DrugSection]>,
-    /// Page size. History: up to 10 PDFs. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims. Else 50.
+    /// Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).
+    /// Else 1–50; label-history opens at most 10 PDFs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(range(min = 1, max = crate::HELD_PAGE_MAX)))]
     pub(super) section_limit: Option<u32>,
@@ -175,6 +180,7 @@ impl TryFrom<GetFields> for DrugGet {
             fields,
             native_id,
             implicit_source,
+            requested_section_limit: None,
         })
     }
 }
@@ -188,6 +194,7 @@ impl DrugGet {
             fields,
             native_id: self.native_id.clone(),
             implicit_source: self.implicit_source,
+            requested_section_limit: self.requested_section_limit,
         })
     }
     /// Whether this input can require exact source name resolution.
@@ -225,6 +232,7 @@ impl DrugGet {
         if get.native_id == NativeDrugId::NameOrKey {
             get.native_id = NativeDrugId::Other;
         }
+        get.requested_section_limit = self.requested_section_limit;
         Ok(get)
     }
     /// FDA recall identity retained by the checked boundary.
@@ -275,7 +283,9 @@ impl DrugGet {
     pub fn with_name(&self, input: Text) -> Result<Self, QueryInvalid> {
         let mut fields = self.fields.clone();
         fields.input = input;
-        fields.try_into()
+        let mut get = Self::try_from(fields)?;
+        get.requested_section_limit = self.requested_section_limit;
+        Ok(get)
     }
     /// Continue one native claim collection while preserving selected drug, source and section paging.
     pub fn with_civic_page(
@@ -341,11 +351,17 @@ impl DrugGet {
     pub fn section_limit(&self) -> Option<u32> {
         self.fields.section_limit
     }
+    /// Original page bound before mixed-section splitting clamped a lower-cap part.
+    pub fn asked_section_limit(&self) -> Option<u32> {
+        self.requested_section_limit.or(self.fields.section_limit)
+    }
     /// Set a checked section page size without changing the selected source or disclosure.
     pub fn with_section_limit(&self, limit: u32) -> Result<Self, QueryInvalid> {
         let mut fields = self.fields.clone();
         fields.section_limit = Some(limit);
-        self.with_fields(fields)
+        let mut updated = self.with_fields(fields)?;
+        updated.requested_section_limit = None;
+        Ok(updated)
     }
     /// Explicit section continuation offset.
     pub fn section_offset(&self) -> Option<u32> {
@@ -392,13 +408,31 @@ impl DrugGet {
                     .map(|heading| Text::new(heading.trim()).map(Some))
                     .collect::<Result<Vec<_>, _>>()
                     .map_err(|_| QueryInvalid::new(&["label_section"]))?,
+                (DrugSection::LabelHistory, heading) => vec![heading.clone()],
                 _ => vec![None],
             };
             for heading in headings {
                 let mut fields = self.fields.clone();
                 fields.section = vec![*section].into();
                 fields.label_section = heading;
-                parts.push(self.with_fields(fields)?);
+                if !matches!(section, DrugSection::Label | DrugSection::LabelHistory) {
+                    fields.find = Box::default();
+                    fields.every_version = false;
+                }
+                if *section != DrugSection::Approvals {
+                    fields.product_number = None;
+                }
+                let mut requested = self.requested_section_limit;
+                if let Some(limit) = fields.section_limit {
+                    let cap = super::query_validation::section_cap(&fields);
+                    if limit > cap {
+                        requested = requested.or(Some(limit));
+                        fields.section_limit = Some(cap);
+                    }
+                }
+                let mut part = self.with_fields(fields)?;
+                part.requested_section_limit = requested;
+                parts.push(part);
             }
         }
         if parts.len() <= 1 {

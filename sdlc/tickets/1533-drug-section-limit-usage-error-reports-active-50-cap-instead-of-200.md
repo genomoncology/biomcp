@@ -1,6 +1,7 @@
 # 1533 — Make drug section_limit user-friendly across mixed sections and label-history
 
-Status: OPEN (scheduled for 1.0.1, after BioMCP 1.0 ships).
+Status: COMPLETE.
+Landed: 7b756769dbf17ffddef2403f2e0dff5d42693ece
 
 ## Outcome
 

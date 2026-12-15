@@ -76,7 +76,7 @@ pub(super) fn select(
     } else {
         resume(&found, path)
     };
-    let bounds = bounds(query.section_limit(), &found, body.not_opened);
+    let bounds = bounds(query.asked_section_limit(), &found, body.not_opened);
     drop(found);
     merge(leg, out, bounds);
     if open && body.not_opened > 0 {

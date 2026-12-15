@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get drug
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
@@ -39,7 +39,7 @@ biomcp get drug [OPTIONS] <input> [section]...
 | `--label-section` | string | no |  |  | SPL field or section number.<br />Comma-separated. Omit to list fields.<br />Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.<br />warnings_and_precautions reads warnings_and_cautions.<br />For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,<br />warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.<br />Only with section label or label-history. Value form: string; example: --label-section warnings_and_cautions. |
 | `--partner` | string | no |  |  | Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.<br />Only with section interactions. Value form: string; example: --partner DDInter9005; only with --source ddinter. |
 | `--product-number` | string | no |  |  | Application product number. Only with --source drugsfda. Only with section approvals. Value form: string; example: --product-number 001. |
-| `--section-limit` | integer | no | min 1, max 200 |  | Page size. History: up to 10 PDFs. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims. Else 50. Value form: integer; example: --section-limit 2. |
+| `--section-limit` | integer | no | min 1, max 200 |  | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2. |
 | `--section-offset` | integer | no | min 0 |  | Zero-based section offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35. |
 | `--source` | string | no |  | `who-pq`, `fda-drug-recall`, `mychem`, `chembl`, `opentargets`, `civic`, `openfda-label`, `drugsfda`, `ema`, `ddinter`, `who-eml`, `fda-dsc` | Omit to infer the source from the section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema. |
 | `input` (position 1) | string | yes |  |  | Source ID or full brand or generic name (fda-dsc requires the communication UUID). Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines<br />Form: get drug INPUT SECTION...; not --input. |

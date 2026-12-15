@@ -85,8 +85,16 @@ singleton! {
  DrugHistoryDatesNeedText => "label-history needs --find and --label-section. Next keeps your decision dates and lists FDA submissions.",
  DrugHistoryLimitNeedsText => "label-history needs --find TEXT and a supported --label-section. Next adds --find warning \
   as an example and keeps your section if supported, or uses boxed_warning.",
+ DrugHistoryNeedsTextAndLimit => "label-history needs --find TEXT and a supported --label-section, and accepts \
+  --section-limit 1 to 50 (at most 10 label PDFs open per call). Next uses --section-limit 50, adds --find warning \
+  as an example, and keeps your section if supported, or uses boxed_warning.",
  DrugHistoryNeedsSection => "label-history needs --label-section with one of the sections in valid_values. Next is the same \
   label-history call with --label-section boxed_warning as an example; replace it with the section to search.",
+ DrugHistoryNeedsSectionAndLimit => "label-history needs --label-section with one of the sections in valid_values, \
+  and accepts --section-limit 1 to 50 (at most 10 label PDFs open per call). Next uses --section-limit 50 \
+  and --label-section boxed_warning as an example; replace it with the section to search.",
+ DrugSectionLimitFifty => "--section-limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). \
+  Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200.",
  DrugLabelEveryVersion => "--every-version reads archived labels through label-history. Next uses that route. When omitted, \
   it uses --label-section boxed_warning or --find warning as examples.",
  DrugGetOneId => "drug get takes one ID per call. Use the individual calls in next.",

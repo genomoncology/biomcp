@@ -72,9 +72,9 @@ impl LabelVersionState {
     }
 }
 
-/// Whether a get's label-history options fit together: the section alone, from Drugs@FDA and
-/// with at least one text to find and one of its section names; `--every-version` only
-/// with it.
+/// Whether a get's label-history options fit together: alone or beside Drugs@FDA approvals,
+/// from Drugs@FDA and with at least one text to find and one of its section names;
+/// `--every-version` only with it.
 fn valid(
     sections: &[super::DrugSection],
     drugsfda: bool,
@@ -83,7 +83,13 @@ fn valid(
     if !sections.contains(&super::DrugSection::LabelHistory) {
         return find.is_empty() && !every;
     }
-    sections.len() == 1 && drugsfda && !find.is_empty() && self::section(section).is_some()
+    let allowed = sections.iter().all(|s| {
+        matches!(
+            s,
+            super::DrugSection::LabelHistory | super::DrugSection::Approvals
+        )
+    });
+    allowed && drugsfda && !find.is_empty() && self::section(section).is_some()
 }
 
 /// Validate the selectors and allow offsets on ordered pages.
@@ -93,17 +99,24 @@ pub(super) fn checked(
     (limit, offset): (Option<u32>, Option<u32>),
     options: (&[Text], bool, Option<&Text>),
 ) -> Result<(), crate::QueryInvalid> {
-    // A label history alone names every cause in one refusal: an offset without every
-    // version, which also needs --find and a section, or a section it does not read (1081).
-    if sections == [super::DrugSection::LabelHistory] {
+    let history_only = sections == [super::DrugSection::LabelHistory];
+    let history_group = sections.contains(&super::DrugSection::LabelHistory)
+        && sections.iter().all(|s| {
+            matches!(
+                s,
+                super::DrugSection::LabelHistory | super::DrugSection::Approvals
+            )
+        });
+    // A label history names every cause in one refusal: an offset without every
+    // version, which also needs --find and a section, a section it does not read,
+    // or missing --find / --label-section (with any over-50 limit reported together).
+    if history_group {
         use crate::ErrorMessage::{
-            LabelHistoryOffset, LabelHistoryOffsetIncomplete, LabelHistoryOffsetSection,
-            LabelHistorySectionUnknown,
+            DrugHistoryLimitNeedsText, DrugHistoryNeedsSection, DrugHistoryNeedsSectionAndLimit,
+            DrugHistoryNeedsTextAndLimit, LabelHistoryOffset, LabelHistoryOffsetIncomplete,
+            LabelHistoryOffsetSection, LabelHistorySectionUnknown,
         };
-        if limit.is_some() && options.0.is_empty() {
-            return Err(crate::QueryInvalid::new(&["find", "label_section"])
-                .with_message(crate::ErrorMessage::DrugHistoryLimitNeedsText));
-        }
+        let over_limit = history_only && limit.is_some_and(|n| n > 50);
         let offset = offset.is_some() && !options.1 && limit.is_none();
         let unknown = options.2.is_some() && section(options.2).is_none();
         // Without --find, the refusal that names it also names the sections to choose from.
@@ -126,10 +139,22 @@ pub(super) fn checked(
         if let Some((names, message)) = refused {
             return Err(crate::QueryInvalid::new(names).with_message(message));
         }
+        if options.0.is_empty() {
+            let message = if over_limit {
+                DrugHistoryNeedsTextAndLimit
+            } else {
+                DrugHistoryLimitNeedsText
+            };
+            return Err(crate::QueryInvalid::new(&["find", "label_section"]).with_message(message));
+        }
         // Text without a section is still a history request: name the one thing missing (1434).
-        if !options.0.is_empty() && options.2.is_none() {
-            return Err(crate::QueryInvalid::new(&["label_section"])
-                .with_message(crate::ErrorMessage::DrugHistoryNeedsSection));
+        if options.2.is_none() {
+            let message = if over_limit {
+                DrugHistoryNeedsSectionAndLimit
+            } else {
+                DrugHistoryNeedsSection
+            };
+            return Err(crate::QueryInvalid::new(&["label_section"]).with_message(message));
         }
     }
     if !valid(sections, drugsfda, options) {

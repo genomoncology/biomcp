@@ -1,8 +1,10 @@
 //! Several named drug sections read in one call: the drug once, then one part per section.
 use super::{
     DrugApprovals, DrugCivic, DrugCivicStreams, DrugFdaProduct, DrugFdaSubmission, DrugGet,
-    DrugHeader, DrugIndications, DrugIndicationsPart, DrugInteractions, DrugLabel, DrugLabelText,
-    DrugLevelCount, DrugRecords, DrugRegulatory, DrugRegulatoryContext, DrugTargets, DrugXrefs,
+    DrugHeader, DrugIndications, DrugIndicationsPart, DrugInteractions, DrugLabel,
+    DrugLabelHistory, DrugLabelText, DrugLevelCount, DrugRecords, DrugRegulatory,
+    DrugRegulatoryContext, DrugTargets, DrugXrefs, LabelHistorySection, LabelVersion,
+    LabelVersionMatch,
 };
 use crate::{CacheProblem, PageInfo, Problem, ResponseBody, Section, SourceOutcome, Status, Step};
 use biodata::{
@@ -39,6 +41,8 @@ pub enum DrugSectionPart {
     Label(Box<DrugSectionReply<DrugLabelPart>>),
     /// Approvals.
     Approvals(Box<DrugSectionReply<DrugApprovalsPart>>),
+    /// Label history.
+    LabelHistory(Box<DrugSectionReply<DrugLabelHistoryPart>>),
     /// Regulator events.
     Regulatory(Box<DrugSectionReply<DrugRegulatoryPart>>),
     /// Interactions.
@@ -133,6 +137,42 @@ pub struct DrugApprovalsPart {
     pub approvals: Section<DrugRecords<DrugFdaSubmission>>,
     /// Presentation order of application submissions, without interpreting their statuses.
     pub order: Box<str>,
+}
+/// Label history without the identity.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct DrugLabelHistoryPart {
+    /// The section searched.
+    pub section: LabelHistorySection,
+    /// What the versions read establish about when the text appeared.
+    pub answer: Text,
+    /// How versions were chosen, and the assumption the answer rests on when it rests on one.
+    pub method: Text,
+    /// Label versions Drugs@FDA lists for the application: one per distinct label PDF.
+    pub versions: u32,
+    /// The earliest confirmed match read, if the reply can establish one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub first: Option<LabelVersionMatch>,
+    /// The latest version before `first` whose section was read and holds no searched text.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub before: Option<LabelVersion>,
+    /// True when any version older than `first` was unreadable or unopened.
+    /// The first appearance could be earlier than `first`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub on_or_before: bool,
+    /// Versions this call never opened. An unopened version leaves the answer open if it
+    /// precedes the earliest match or if no match was found.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub not_opened: u32,
+    /// True when the call stopped at its read bound or time limit before the search finished;
+    /// the reply's next step continues with `--every-version` and `--section-offset`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub stopped: bool,
+    /// Every version opened, oldest first, with what reading it found.
+    pub read: Box<[LabelVersion]>,
+}
+fn is_zero(value: &u32) -> bool {
+    *value == 0
 }
 /// Regulator events without the identity.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -239,6 +279,39 @@ impl DrugSectionBody for DrugApprovals {
                 source_updated,
                 approvals,
                 order,
+            },
+        )
+    }
+}
+impl DrugSectionBody for DrugLabelHistory {
+    type Part = DrugLabelHistoryPart;
+    fn split(self, _: &DrugGet) -> (DrugHeader, Self::Part) {
+        let Self {
+            identity,
+            section,
+            answer,
+            method,
+            versions,
+            first,
+            before,
+            on_or_before,
+            not_opened,
+            stopped,
+            read,
+        } = self;
+        (
+            identity,
+            DrugLabelHistoryPart {
+                section,
+                answer,
+                method,
+                versions,
+                first,
+                before,
+                on_or_before,
+                not_opened,
+                stopped,
+                read,
             },
         )
     }

@@ -58,6 +58,29 @@
         "/incomplete/0/at": "/result/identity/name_resolution/reason"
       },
       "max_bytes": 5400
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Coumadin",
+        "label",
+        "--label-section",
+        "boxed_warning,contraindications"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+        "/result/parts": {
+          "count": 2
+        },
+        "/incomplete": {
+          "count": 2
+        },
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/incomplete/1/at": "/result/identity/name_resolution/reason"
+      }
     }
   ]
 }
