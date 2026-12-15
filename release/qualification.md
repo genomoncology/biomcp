@@ -170,7 +170,7 @@ The tag names a merge, not selected main. In the release session, before pushing
 
 | Section | Command | Host and inputs |
 | --- | --- | --- |
-| Append merge check | `python3 -m release.append_check --qualified "$MAIN_REVISION" --findings "$APPEND_FINDINGS"` | Any Linux or macOS host; the complete merged history, not a shallow clone. `APPEND_FINDINGS` is the retained receipt of the public history's scan findings: blob, file, line and rule for each, never a value. Refuses unless the merge's files equal its second parent and that parent is `MAIN_REVISION`, then runs `make secrets-full` on the merged history and the reviewed public-history ledger tests in `release/test_checks.py` with `BIOMCP_APPEND_HISTORY` set. A skipped test fails it |
+| Append merge check | `python3 -m release.append_check --qualified "$MAIN_REVISION" --findings "$APPEND_FINDINGS"` | Any Linux or macOS host; the complete merged history, not a shallow clone. `APPEND_FINDINGS` is the retained receipt of the public history's scan findings: blob, file, line and rule for each, never a value. Refuses unless the merge's files equal its second parent and that parent is `MAIN_REVISION`, then runs `make secrets-full` on the merged history and the reviewed public-history ledger tests in `release/test_append_history.py` with `BIOMCP_APPEND_HISTORY` set. A skipped test fails it |
 
 The tag workflow repeats the file check and the history scan on the pushed merge. It cannot run the ledger tests, which need the receipt, so this row is their only run before the tag.
 

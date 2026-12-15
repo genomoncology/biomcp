@@ -237,8 +237,8 @@ endif
 	$(GATE_DEDUP_VARS) $(PYTHON) -m unittest $(RELEASE_TEST_SUITES)
 	+$(MAKE) --no-print-directory first-read-check
 	+$(MAKE) --no-print-directory rights
-	+$(MAKE) --no-print-directory $(GATE_DEDUP_VARS) script-tests
-	$(PYTHON) -m unittest release.test_checks.ReviewedPublicHistory release.test_checks.ReviewedSiblingHistory release.test_security
+	+$(GATE_DEDUP_VARS) $(MAKE) --no-print-directory script-tests
+	$(PYTHON) -m unittest release.test_security
 
 # Run the same script checks in the landing gate and standalone docs check. The landing gate runs
 # them when the change's paths can break them (scripts/check-paths.json, 1481).
@@ -295,7 +295,7 @@ nightly-live-check:
 	+$(MAKE) --no-print-directory --keep-going live-commands same-question-sweep
 
 live-commands:
-	$(PYTHON) scripts/nightly_live_check.py
+	$(PYTHON) scripts/nightly_live_check.py $(LIVE_CHECK_FLAGS)
 
 # Ask each question of the sweep several ways against live sources; fails when answers differ.
 # Release qualification passes SWEEP_FLAGS=--release, which also fails every allow-listed group not accepted for release.
@@ -400,7 +400,7 @@ ifeq ($(filter --list,$(STRESS_ARGS)),)
 	cargo test --locked -p biomcp --bin biomcp --no-run \
 		--message-format=json >> target/stress/build.jsonl
 endif
-	$(PYTHON) scripts/cache_process_load.py target/stress/build.jsonl $(STRESS_ARGS)
+	$(if $(strip $(ROUNDS)),ROUNDS="$(ROUNDS)") $(PYTHON) scripts/cache_process_load.py target/stress/build.jsonl $(STRESS_ARGS)
 
 .PHONY: hosted-http-load
 hosted-http-load:

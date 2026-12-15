@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import shlex
 import subprocess
 import sqlite3
@@ -63,6 +64,25 @@ TLS_MESSAGES = {
 }
 REASON_LIMIT = 200
 RETRY_WAIT = 30  # Pauses to wait before the second try.
+DEFAULT_MAX_UPSTREAM_OUTAGES = 3
+OUTAGE_REASONS = frozenset((
+    'unavailable',
+    'deadline-exceeded',
+    'rate-limited',
+    'timeout',
+    'connection-reset',
+    'connection-refused',
+    'connection-error',
+))
+HTTP_5XX = re.compile(r'^http-5\d\d$')
+
+
+def is_outage_reason(value):
+    """Return True when a source failure reason reflects a transient upstream outage or timeout."""
+    if not isinstance(value, str):
+        return False
+    token = value.strip().lower()
+    return token in OUTAGE_REASONS or bool(HTTP_5XX.fullmatch(token))
 
 
 def one_line(text):
@@ -96,6 +116,8 @@ def build_products():
     if result.returncode or not executable:
         lines = result.stderr.strip().splitlines()
         raise ValueError(error or (lines[-1] if lines else 'exit ' + str(result.returncode)))
+    if not os.path.isfile(executable) or not os.access(executable, os.X_OK):
+        raise ValueError('missing or non-executable binary: ' + executable)
     return executable, libraries
 
 
@@ -122,33 +144,50 @@ def civic_reason(reply):
     return f'missing mapped CIViC statement for {CIVIC_EVIDENCE}'
 
 
-def reason(result, args):
-    """Name why a command failed from its reply, or return None when it answered."""
+def classify(result, args):
+    """Classify one command reply as ('ok', None), ('outage', reason), or ('fail', reason)."""
     try:
         reply = json.loads(result.stdout)
     except ValueError:
         reply = None
     if not isinstance(reply, dict):
-        return 'exit {}: malformed reply'.format(result.returncode)
-    failed = [row['source'] + ': ' + row.get('reason', 'failed') for row in reply.get('sources', [])
-              if row.get('state') == 'failed']
-    if failed:
-        return ', '.join(failed)
+        return 'fail', 'exit {}: malformed reply'.format(result.returncode)
+    status = reply.get('status')
     error = reply.get('error')
+    if status == 'usage':
+        if isinstance(error, dict):
+            return 'fail', error.get('message', error.get('code', 'error reply'))
+        return 'fail', 'exit {}, status usage'.format(result.returncode)
+    failed_rows = [row for row in reply.get('sources', [])
+                   if isinstance(row, dict) and row.get('state') == 'failed']
+    if failed_rows:
+        detail = ', '.join(row.get('source', 'unknown') + ': ' + row.get('reason', 'failed')
+                           for row in failed_rows)
+        if (status in ('failed', 'partial') and result.returncode in (0, 4)
+                and all(is_outage_reason(row.get('reason')) for row in failed_rows)):
+            return 'outage', detail
+        return 'fail', detail
     if isinstance(error, dict):
-        return error.get('message', error.get('code', 'error reply'))
-    if result.returncode or reply.get('status') != 'complete':
-        return 'exit {}, status {}'.format(result.returncode, reply.get('status'))
+        return 'fail', error.get('message', error.get('code', 'error reply'))
+    if result.returncode or status != 'complete':
+        return 'fail', 'exit {}, status {}'.format(result.returncode, status)
     page = reply.get('page')
     if isinstance(page, dict) and page.get('returned') == 0:
-        return 'no results'
+        return 'fail', 'no results'
     # Some searches have no top-level page, and an empty list may be left out of the reply.
     body = reply.get('result')
     if args[0] == 'search' and not (isinstance(body, dict) and body.get('items')):
-        return 'no results'
+        return 'fail', 'no results'
     if args == CIVIC_CHECK:
-        return civic_reason(reply)
-    return None
+        detail = civic_reason(reply)
+        return ('fail', detail) if detail is not None else ('ok', None)
+    return 'ok', None
+
+
+def reason(result, args):
+    """Name why a command failed from its reply, or return None when it answered."""
+    kind, detail = classify(result, args)
+    return None if kind == 'ok' else detail
 
 
 def source_diagnostic(source):
@@ -214,18 +253,22 @@ def check(executable, args, environment, timeout, attempt):
                                 capture_output=True, text=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
         attempt_record(args, attempt, started, failure='timeout')
-        return 'no reply in {} seconds'.format(timeout)
+        return 'outage', 'no reply in {} seconds'.format(timeout)
     except OSError as error:
         attempt_record(args, attempt, started, failure=type(error).__name__)
-        return str(error)
+        return 'fail', str(error)
     attempt_record(args, attempt, started, result=result)
-    return reason(result, args)
+    return classify(result, args)
 
 
-def check_hosted_store(path, libraries):
+def check_hosted_store(path, libraries, required=False):
     """Return the hosted store's failure lines and a note when it has none."""
     if path is None:
+        if required:
+            return ['FAIL hosted store: missing required BIOMCP_HOSTED_STORE'], None
         return [], 'hosted store: not checked, set BIOMCP_HOSTED_STORE or pass --hosted-store'
+    if not str(path).strip():
+        return ['FAIL hosted store: hosted store path is empty'], None
     try:
         with tempfile.TemporaryDirectory(prefix='biomcp-store-check-') as folder:
             failures = stale_copies(path, hosted_bundles(libraries, folder), time.time())
@@ -234,10 +277,10 @@ def check_hosted_store(path, libraries):
     return failures, None if failures else 'hosted store: stored copies are within their refresh periods'
 
 
-def check_help_examples(timeout):
+def check_help_examples(timeout, catalog=HELP_CATALOG):
     """Return one failure line per published help example that failed live, and a note."""
-    if not os.path.exists(HELP_CATALOG):
-        return [], 'help examples: not checked, this checkout has no help catalog'
+    if not catalog or not os.path.isfile(catalog):
+        return ['FAIL help examples: missing required help catalog: ' + str(catalog)], None
     environment = {**os.environ, 'BIOMCP_HELP_EXAMPLES': 'live'}
     try:
         result = subprocess.run(HELP_EXAMPLES, env=environment, capture_output=True, text=True,
@@ -275,24 +318,33 @@ def main():
     parser.add_argument('--timeout', type=float, default=120.0, help='Seconds for one command')
     parser.add_argument('--hosted-store', default=os.environ.get('BIOMCP_HOSTED_STORE'),
                         help='Hosted store SQLite file (or set BIOMCP_HOSTED_STORE)')
+    parser.add_argument('--require-hosted-store', action='store_true',
+                        help='Fail closed when BIOMCP_HOSTED_STORE / --hosted-store is not set')
+    parser.add_argument('--help-catalog', default=HELP_CATALOG,
+                        help='Path to site help.json required for live help examples')
+    parser.add_argument('--max-upstream-outages', type=int, default=DEFAULT_MAX_UPSTREAM_OUTAGES,
+                        help='Maximum transient upstream outages allowed before exiting non-zero')
     parser.add_argument('--help-timeout', type=float, default=3600.0,
                         help='Seconds to build and run every published help example')
     args = parser.parse_args()
+    if args.max_upstream_outages < 0:
+        parser.error('--max-upstream-outages must be >= 0')
     try:
         executable, libraries = build_products()
     except (OSError, ValueError) as error:
         print('FAIL {}: {}'.format(shlex.join(BUILD), one_line(error)))
         print('live check: not run, the build failed')
         return 1
-    failures, retries, started = [], [], time.monotonic()
+    passed, outages, failures, retries, started = 0, [], [], [], time.monotonic()
     with tempfile.TemporaryDirectory(prefix='biomcp-live-check-') as home:
         environment = {name: os.environ[name] for name in PASSED_ENVIRONMENT if name in os.environ}
         environment.update(HOME=home, XDG_CACHE_HOME=home + '/cache', XDG_CONFIG_HOME=home + '/config')
         for index, row in enumerate(CHECKS):
             if index:
                 time.sleep(args.pause)
-            problem = check(executable, row, environment, args.timeout, 1)
-            if problem is None:
+            kind, problem = check(executable, row, environment, args.timeout, 1)
+            if kind == 'ok':
+                passed += 1
                 print('ok ' + shlex.join(('biomcp', *row)), flush=True)
             else:
                 retries.append((row, problem))
@@ -301,22 +353,31 @@ def main():
             time.sleep(args.pause * RETRY_WAIT)
         for row, first in retries:
             command = shlex.join(('biomcp', *row))
-            problem = check(executable, row, environment, args.timeout, 2)
-            if problem is None:
+            kind, problem = check(executable, row, environment, args.timeout, 2)
+            if kind == 'ok':
+                passed += 1
                 print('ok {} on its second try, first: {}'.format(command, one_line(first)), flush=True)
+            elif kind == 'outage':
+                outages.append('UNSETTLED {} [upstream-outage (unsettled)]: {}'.format(
+                    command, one_line(problem)))
             else:
                 failures.append('FAIL {}: {}'.format(command, one_line(problem)))
+    command_failures = len(failures)
+    if len(outages) > args.max_upstream_outages:
+        failures.append('FAIL live check: {} upstream outages exceed max {}'.format(
+            len(outages), args.max_upstream_outages))
     # Failures come last because the failure mail carries only the end of the log.
-    help_failures, help_note = check_help_examples(args.help_timeout)
+    help_failures, help_note = check_help_examples(args.help_timeout, args.help_catalog)
     if help_note:
         print(help_note)
-    store_failures, store_note = check_hosted_store(args.hosted_store, libraries)
+    store_failures, store_note = check_hosted_store(
+        args.hosted_store, libraries, required=args.require_hosted_store)
     if store_note:
         print(store_note)
-    for line in (*help_failures, *store_failures, *failures):
+    for line in (*outages, *help_failures, *store_failures, *failures):
         print(line)
-    print('live check: {} of {} commands failed in {:.0f} seconds'.format(
-        len(failures), len(CHECKS), time.monotonic() - started))
+    print('live check: {} passed, {} upstream-outage (unsettled), {} failed of {} commands in {:.0f} seconds'.format(
+        passed, len(outages), command_failures, len(CHECKS), time.monotonic() - started))
     return int(bool(help_failures or store_failures or failures))
 
 

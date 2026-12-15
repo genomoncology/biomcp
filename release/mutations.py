@@ -32,6 +32,18 @@ TEST_PACKAGES = ('biomcp', 'biomcp-fetch', 'biomcp-query',
                  'biomcp-adapters', 'biomcp-types', 'biodata-convert-example')
 TEST_PROGRAMS = ('cases', 'fetch', 'query', 'query_refusals',
                  'adapters', 'mapped_refusals', 'types', 'convert_example')
+CRATE_TEST_PROGRAMS = {
+    'biomcp': (),
+    'biomcp-fetch': ('fetch',),
+    'biomcp-query': ('query', 'query_refusals'),
+    'biomcp-adapters': ('adapters', 'mapped_refusals'),
+    'biomcp-types': ('types',),
+    'biomcp-decode': (),
+    'biodata-convert-example': ('convert_example',),
+}
+LIB_PACKAGES = frozenset(('biomcp-fetch', 'biomcp-query', 'biomcp-adapters',
+                          'biomcp-types', 'biomcp-decode'))
+BIN_TARGETS = {'biomcp': 'biomcp', 'biodata-convert-example': 'biodata-convert-example'}
 
 
 def save(path, value):
@@ -117,10 +129,40 @@ def execute(command, deadline, log, extra_env=None, stderr_log=None):
             signal.signal(number, handler)
 
 
-def native_args():
+def packages_for_files(files):
+    """Map crates/<pkg>/... paths to their workspace package names in stable order."""
+    found = set()
+    for path in files:
+        parts = Path(path).parts
+        if len(parts) >= 2 and parts[0] == 'crates':
+            found.add(parts[1])
+    ordered = [pkg for pkg in CRATE_TEST_PROGRAMS if pkg in found]
+    ordered.extend(sorted(found - set(ordered)))
+    return tuple(ordered)
+
+
+def native_args(scope='full', files=()):
     # READ_WRITE and URI have disjoint bits: OR and XOR produce identical flags.
     equivalent = (r'^crates/biomcp-fetch/src/cache\.rs:76:47: replace \| with \^ '
                   r'in Cache::owned_connection$')
+    if scope == 'crate':
+        packages = packages_for_files(files)
+        if not packages:
+            raise ValueError('Crate-local mutation scope requires at least one crate file')
+        programs = tuple(prog for pkg in packages for prog in CRATE_TEST_PROGRAMS.get(pkg, ()))
+        cargo_args = ['--cargo-arg=--locked']
+        if any(pkg in LIB_PACKAGES for pkg in packages):
+            cargo_args.append('--cargo-arg=--lib')
+        for pkg in packages:
+            if pkg in BIN_TARGETS:
+                cargo_args.append(f'--cargo-arg=--bin={BIN_TARGETS[pkg]}')
+        cargo_args.extend(f'--cargo-arg=--test={name}' for name in programs)
+        cargo_args.extend(f'--cargo-arg=--package={pkg}' for pkg in packages)
+        return ['cargo', 'mutants', '--no-shuffle',
+                *[arg for pkg in packages for arg in ('--test-package', pkg)],
+                '--exclude-re', equivalent, *cargo_args]
+    if scope != 'full':
+        raise ValueError(f'Unknown mutation scope: {scope}')
     return ['cargo', 'mutants', '--no-shuffle',
             *[arg for pkg in TEST_PACKAGES for arg in ('--test-package', pkg)],
             '--exclude-re', equivalent,
@@ -238,7 +280,7 @@ def plan(args):
         files.extend(p for p in product if fnmatch.fnmatchcase(p, pattern) and p not in files)
     if not files:
         raise ValueError('Mutation scope has no product files')
-    command = native_args() + [arg for p in files for arg in ('--file', p)]
+    command = native_args(args.scope, files) + [arg for p in files for arg in ('--file', p)]
     code = execute(command + ['--list', '--json', '--level', 'error'],
                    args.started + CAP_SECONDS,
                    args.output / 'inventory.json',
@@ -258,7 +300,7 @@ def plan(args):
     value = dict(candidate=candidate, previous=previous, files=files, inventory=names,
                  selected=selected, shards=args.shards, started=args.started,
                  deadline=args.started + CAP_SECONDS, tool=manifest()['cargo-mutants'],
-                 calibration=args.measure, cost_seconds=args.cost_seconds,
+                 calibration=args.measure, scope=args.scope, cost_seconds=args.cost_seconds,
                  baseline_seconds=args.baseline_seconds, selection=selection)
     save(args.output / 'plan.json', value)
     print(json.dumps(dict(candidate=candidate, selected=len(selected), scope=len(names),
@@ -283,7 +325,7 @@ def shard(args):
     inventory = {row['name']: row for row in dedupe_mutants(read(args.plan.parent / 'inventory.json'))}
     expected = {name: inventory[name] for name in value['selected']}
     files = sorted({row['file'] for row in expected.values()})
-    command = native_args() + [arg for path in files for arg in ('--file', path)]
+    command = native_args(value.get('scope', 'full'), files) + [arg for path in files for arg in ('--file', path)]
     command += ['--re', '^(' + '|'.join(escaped) + ')$']
     if time.time() < value['deadline']:
         discovery = command + ['--list', '--json', '--level', 'error']
@@ -326,6 +368,7 @@ def collect(args):
     value = read(args.plan)
     report = dict(candidate=value['candidate'], previous=value['previous'],
                   tool=value['tool'], calibration=value['calibration'],
+                  scope=value.get('scope', 'full'),
                   started=value['started'], deadline=value['deadline'],
                   caught=[], survivors=[], unviable=[], timeouts=[], errors=[], phases=[],
                   baseline_phases=[], extra_unfilterable=[])
@@ -375,10 +418,12 @@ def collect(args):
     save(args.plan.parent / 'mutation-report.json', report)
     print(json.dumps({key: len(report[key]) for key in
                       ('caught', 'survivors', 'unviable', 'timeouts', 'unrun', 'errors')}))
-    # A candidate fails on what it missed; a calibration only measures cost.
+    # Fail closed on incomplete calibration, zero viable mutants, errors, or missed candidate mutants.
+    incomplete_calibration = value['calibration'] and not report['calibration_complete']
+    no_viable = viable == 0
     missed = not value['calibration'] and (report['survivors'] or report['timeouts']
                                            or set(value['selected']) - set(seen))
-    return int(bool(report['errors'] or missed))
+    return int(bool(report['errors'] or incomplete_calibration or no_viable or missed))
 
 
 def add_outcomes(outcomes, plan_value, report, seen, extra_struct_field=(), seen_extra=None):
@@ -441,6 +486,10 @@ def main():
     size.add_argument('--measure', action='store_true', help='Select the initial calibration shard')
     size.add_argument('--cost-seconds', type=float, help='Measured wall seconds per viable mutant')
     prepare.add_argument('--shards', type=int, default=1)
+    prepare.add_argument('--scope', choices=('full', 'crate'), default='full',
+                         help='Test scope per mutant: full workspace tests or crate-local tests')
+    prepare.add_argument('--crate-local', action='store_const', const='crate', dest='scope',
+                         help='Shorthand for --scope crate (run only mutated crate unit/integration tests)')
     prepare.add_argument('--baseline-seconds', type=float, default=0,
                          help='Measured baseline overhead reserved across all shards')
     run = commands.add_parser('shard', help='Run a planned shard; baseline always runs')

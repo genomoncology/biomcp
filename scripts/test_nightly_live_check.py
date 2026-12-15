@@ -120,7 +120,8 @@ CIVIC_COMPLETE = {
 
 
 class LiveCheck(unittest.TestCase):
-    def run_check(self, replies=None, build=None, extra=(), hosted=None, help_examples=None):
+    def run_check(self, replies=None, build=None, extra=(), hosted=None, help_examples=None,
+                  extra_env=None, remove_binary=False):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             seen = root / 'seen.jsonl'
@@ -132,6 +133,8 @@ class LiveCheck(unittest.TestCase):
                 path = root / name
                 path.write_text(body)
                 path.chmod(path.stat().st_mode | stat.S_IXUSR)
+            if remove_binary:
+                (root / 'biomcp').unlink()
             env = {**os.environ, 'PATH': str(root) + os.pathsep + os.environ['PATH'],
                    'FAKE_BIOMCP': str(root / 'biomcp'),
                    'RUSTC': str(root / 'rustc'),
@@ -144,6 +147,8 @@ class LiveCheck(unittest.TestCase):
             if hosted is not None:
                 env['BIOMCP_HOSTED_STORE'] = str(root / 'hosted.sqlite')
                 write_store(env['BIOMCP_HOSTED_STORE'], hosted)
+            if extra_env:
+                env.update(extra_env)
             result = subprocess.run(
                 [sys.executable, 'scripts/nightly_live_check.py', '--pause', '0', *extra],
                 cwd=ROOT, env=env, capture_output=True, text=True, check=False)
@@ -158,7 +163,8 @@ class LiveCheck(unittest.TestCase):
         lines = result.stdout.splitlines()
         self.assertEqual(lines[-2], 'FAIL hosted store: hgnc (hgnc) retrieved 2026-11-03 is past its refresh date')
         self.assertNotIn('ddinter', result.stdout)
-        self.assertTrue(lines[-1].startswith('live check: 0 of '), lines[-1])
+        self.assertTrue(lines[-1].startswith(
+            f'live check: {len(CHECKS)} passed, 0 upstream-outage (unsettled), 0 failed of {len(CHECKS)}'), lines[-1])
         self.assertEqual(len(rows), len(CHECKS))
 
     def test_hosted_copies_within_their_refresh_date_pass(self):
@@ -187,8 +193,9 @@ class LiveCheck(unittest.TestCase):
         result, rows = self.run_check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(len(rows), len(CHECKS))
-        self.assertIn('live check: 0 of {} commands failed in '.format(len(CHECKS)),
-                      result.stdout.splitlines()[-1])
+        self.assertIn(
+            f'live check: {len(CHECKS)} passed, 0 upstream-outage (unsettled), 0 failed of {len(CHECKS)} commands in ',
+            result.stdout.splitlines()[-1])
         self.assertIn('ok biomcp ' + CIVIC_COMMAND, result.stdout)
 
     def test_published_help_examples_run_live(self):
@@ -209,11 +216,12 @@ class LiveCheck(unittest.TestCase):
         lines = result.stdout.splitlines()
         self.assertEqual(lines[-2],
                          'FAIL help get gene: biomcp get gene BRAF: exit status: 1: hgnc: http-503')
-        self.assertTrue(lines[-1].startswith('live check: 0 of '), lines[-1])
+        self.assertTrue(lines[-1].startswith(
+            f'live check: {len(CHECKS)} passed, 0 upstream-outage (unsettled), 0 failed of {len(CHECKS)}'), lines[-1])
 
     def test_civic_requires_a_successful_read_and_the_expected_mapped_claim(self):
-        failed = {'status': 'failed', 'sources': [
-            {'source': 'civic', 'state': 'failed', 'reason': 'unavailable'}]}
+        rejected = {'status': 'failed', 'sources': [
+            {'source': 'civic', 'state': 'failed', 'reason': 'rejected'}]}
         empty = {**CIVIC_COMPLETE, 'result': {'candidates': []}}
         native_only = deepcopy(CIVIC_COMPLETE)
         profiles = native_only['result']['candidates'][0]['sections']['civic']['data']['profiles']
@@ -221,7 +229,7 @@ class LiveCheck(unittest.TestCase):
         del claim['statement']
         claim['statement_unmapped'] = True
         for code, body, reason in (
-                (4, failed, 'civic: unavailable'),
+                (4, rejected, 'civic: rejected'),
                 (0, {**CIVIC_COMPLETE, 'sources': []}, 'no successful CIViC source read'),
                 (0, empty, 'missing CIViC profile 12 evidence EID79'),
                 (0, native_only, 'missing mapped CIViC statement for EID79'),
@@ -241,9 +249,11 @@ class LiveCheck(unittest.TestCase):
         })
         self.assertEqual(result.returncode, 1)
         lines = result.stdout.splitlines()
-        self.assertIn('live check: 5 of {} commands failed in '.format(len(CHECKS)), lines[-1])
+        self.assertIn(
+            f'live check: {len(CHECKS) - 5} passed, 1 upstream-outage (unsettled), 4 failed of {len(CHECKS)} commands in ',
+            lines[-1])
         self.assertEqual(lines[-6:-1], [
-            'FAIL biomcp get gene BRAF: gnomad: timeout',
+            'UNSETTLED biomcp get gene BRAF [upstream-outage (unsettled)]: gnomad: timeout',
             "FAIL biomcp search article 'AKT1 E17K': pubmed: proxy",
             'FAIL biomcp search trial --condition melanoma --limit 1: no results',
             'FAIL biomcp get trial NCT04303780: expected a supported command',
@@ -256,11 +266,85 @@ class LiveCheck(unittest.TestCase):
         self.assertIn("FAIL biomcp search pathway 'Signaling by EGFR': no results", result.stdout)
         self.assertIn('FAIL biomcp search cell-line MOLM13: no results', result.stdout)
 
-    def test_a_hung_command_fails_alone_and_the_run_continues(self):
+    def test_a_hung_command_is_unsettled_outage_and_the_run_continues(self):
         result, rows = self.run_check({'MOLM13': [0, 'hang']}, extra=('--timeout', '1'))
-        self.assertEqual(result.returncode, 1)
-        self.assertIn('FAIL biomcp search cell-line MOLM13: no reply in 1.0 seconds', result.stdout)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(
+            'UNSETTLED biomcp search cell-line MOLM13 [upstream-outage (unsettled)]: no reply in 1.0 seconds',
+            result.stdout)
         self.assertEqual(len(rows), len(CHECKS) + 1)
+
+    def test_upstream_outages_separate_from_product_failures_and_enforce_limit(self):
+        chembl_503 = {'status': 'failed', 'sources': [
+            {'source': 'chembl', 'state': 'failed', 'reason': 'http-503'}]}
+        reactome_down = {'status': 'failed', 'sources': [
+            {'source': 'reactome', 'state': 'failed', 'reason': 'unavailable'}]}
+        uniprot_slow = {'status': 'failed', 'sources': [
+            {'source': 'uniprot', 'state': 'failed', 'reason': 'deadline-exceeded'}]}
+        ols_429 = {'status': 'failed', 'sources': [
+            {'source': 'ols', 'state': 'failed', 'reason': 'rate-limited'}]}
+        # Within default max (3): transient upstream outages report unsettled and exit 0.
+        result, _ = self.run_check({
+            'CHEMBL941': [4, chembl_503],
+            'R-HSA-5673001': [4, reactome_down],
+        })
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('UNSETTLED biomcp get drug CHEMBL941 indications --source chembl --section-limit 1 '
+                      '[upstream-outage (unsettled)]: chembl: http-503', result.stdout)
+        self.assertIn('UNSETTLED biomcp get pathway R-HSA-5673001 summary '
+                      '[upstream-outage (unsettled)]: reactome: unavailable', result.stdout)
+        self.assertIn(
+            f'live check: {len(CHECKS) - 2} passed, 2 upstream-outage (unsettled), 0 failed of {len(CHECKS)} commands in ',
+            result.stdout.splitlines()[-1])
+
+        # Exceeding --max-upstream-outages fails closed with exit 1.
+        result, _ = self.run_check({
+            'CHEMBL941': [4, chembl_503],
+            'R-HSA-5673001': [4, reactome_down],
+            'P00533': [4, uniprot_slow],
+            'breast cancer': [4, ols_429],
+        })
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('FAIL live check: 4 upstream outages exceed max 3', result.stdout)
+
+        # Strict limit 0 fails on a single upstream outage.
+        result, _ = self.run_check({'CHEMBL941': [4, chembl_503]}, extra=('--max-upstream-outages', '0'))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('FAIL live check: 1 upstream outages exceed max 0', result.stdout)
+
+        # A mixed source reply containing a product/contract failure (bad-reply) still hard-fails.
+        mixed = {'status': 'failed', 'sources': [
+            {'source': 'chembl', 'state': 'failed', 'reason': 'unavailable'},
+            {'source': 'openfda-label', 'state': 'failed', 'reason': 'bad-reply'},
+        ]}
+        result, _ = self.run_check({'CHEMBL941': [4, mixed]})
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('FAIL biomcp get drug CHEMBL941 indications --source chembl --section-limit 1: '
+                      'chembl: unavailable, openfda-label: bad-reply', result.stdout)
+
+    def test_missing_required_inputs_fail_closed(self):
+        # Missing help.json fails closed instead of silently skipping.
+        with tempfile.TemporaryDirectory() as folder:
+            missing_catalog = Path(folder) / 'missing-help.json'
+            result, _ = self.run_check(extra=('--help-catalog', str(missing_catalog)))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('FAIL help examples: missing required help catalog:', result.stdout)
+
+        # --require-hosted-store fails closed when BIOMCP_HOSTED_STORE is unset.
+        result, _ = self.run_check(extra=('--require-hosted-store',))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('FAIL hosted store: missing required BIOMCP_HOSTED_STORE', result.stdout)
+
+        # Empty BIOMCP_HOSTED_STORE env var fails closed instead of skipping.
+        result, _ = self.run_check(extra_env={'BIOMCP_HOSTED_STORE': '  '})
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('FAIL hosted store: hosted store path is empty', result.stdout)
+
+        # Missing built binary fails closed immediately and runs no commands.
+        result, rows = self.run_check(remove_binary=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(rows, [])
+        self.assertIn('missing or non-executable binary:', result.stdout)
 
     def test_a_command_that_recovers_on_its_second_try_does_not_fail_the_run(self):
         slow = {'schema': 'biomcp.protein-page/1', 'status': 'failed',
@@ -278,11 +362,11 @@ class LiveCheck(unittest.TestCase):
 
     def test_both_attempts_keep_their_distinct_source_failure(self):
         second = {**FAILED_SOURCE, 'sources': [
-            {'source': 'pubmed', 'state': 'failed', 'reason': 'unavailable'}]}
+            {'source': 'pubmed', 'state': 'failed', 'reason': 'rejected'}]}
         result, _ = self.run_check({'AKT1 E17K': [0, [[4, FAILED_SOURCE], [4, second]], 'sequence']})
         attempts = self.attempts(result, ['search', 'article', 'AKT1 E17K'])
         self.assertEqual([row['attempt'] for row in attempts], [1, 2])
-        self.assertEqual([row['sources'][0]['reason'] for row in attempts], ['proxy', 'unavailable'])
+        self.assertEqual([row['sources'][0]['reason'] for row in attempts], ['proxy', 'rejected'])
         self.assertEqual([row['exit_code'] for row in attempts], [4, 4])
         self.assertTrue(all(row['elapsed_ms'] >= 0 for row in attempts))
         self.assertEqual(result.returncode, 1)

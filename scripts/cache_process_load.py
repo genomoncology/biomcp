@@ -17,7 +17,7 @@ from release.test_wait import machine_wait
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'target/stress'
 LOAD_PER_CORE = 1.5
-ROUNDS = 10
+ROUNDS = 5
 CACHE_PROCESS_ROUNDS = 12
 CACHE_PROCESS_AT_ONCE = 4
 HANG_GUARD_SECONDS = 3600
@@ -25,19 +25,6 @@ CACHE_PROCESS = 'cache::cache_process::concurrent_first_opens_and_distinct_write
 # Each name is a module of its crate's one test program (1454).
 FETCH_TESTS = ('cache', 'retries', 'transport', 'quotas', 'grpc_worker', 'grpc_persistence', 'bundle', 'batch', 'double_gzip', 'record', 'post')
 QUERY_TESTS = ('article_rights', 'article_search', 'gene_resolution', 'health')
-PYTHON_MODULES = (
-    'release.test_toolchain', 'release.test_tools', 'release.test_linux', 'release.test_mutations',
-    'release.test_installer', 'release.test_checks', 'release.test_gate', 'release.test_windows',
-    'release.test_artifacts.ReleaseCommands', 'release.test_workflow', 'release.test_security',
-    'release.test_licenses', 'release.test_docs', 'release.test_source_revision',
-    'release.test_workflow_contracts', 'release.test_publication', 'release.test_promotion',
-)
-PYTHON_SCRIPTS = (
-    'test_article_licenses', 'test_docs', 'test_source_capture', 'test_source_capture_plan',
-    'test_coverage', 'test_reply_diff', 'test_schema_release', 'test_gate_stages',
-    'test_build_workers', 'test_trials', 'test_linux_fixture_cache',
-    'test_nightly_live_check', 'test_installed_smoke_section',
-)
 CASE_TRIALS = (
     'adverse-event-get/late-store-lock-keeps-fetched-faers-record',
     'article-fulltext/article/fulltext/pmid-detail-deadline.yaml',
@@ -149,8 +136,7 @@ LINUX_ONLY_CHECKS = {
 
 
 def checks():
-    """Name every check, cheapest first; a name selects it with --only."""
-    python = sys.executable
+    """Name every concurrency, SQLite, timeout, and resource-limit check; --only selects by prefix."""
     listed = {'first-open': None, 'cache-process': None}
     listed.update({f'fetch/{name}': ('fetch', name) for name in FETCH_TESTS})
     listed.update({f'query/{name}': ('query', name) for name in QUERY_TESTS})
@@ -163,11 +149,51 @@ def checks():
         'biomcp_query', 'public_stores_remain_shared_and_legacy_licensed_rows_require_ownership')
     listed['query/sqlite-wait-cap'] = (
         'biomcp_query', 'query_connections_keep_virtual_sqlite_waits_zero_and_live_waits_bounded')
-    listed.update({f'python/{name}': [python, '-m', 'unittest', name] for name in PYTHON_MODULES})
-    listed.update({f'python/{name}': ['env', 'PYTHONPATH=.', python, f'scripts/{name}.py'] for name in PYTHON_SCRIPTS})
     listed.update({f'cases/{name}': ('cases', name) for name in CASE_TRIALS})
     listed.update({f'tools/{name}': ('tools', name) for name in TOOL_TRIALS})
     return listed
+
+
+def booked_cores(environ=None):
+    """Honor RELAY_JOB_CORES before legacy PM_JOB_CORES, falling back to CPU count."""
+    env = os.environ if environ is None else environ
+    for key in ('RELAY_JOB_CORES', 'PM_JOB_CORES'):
+        raw = env.get(key, '').strip()
+        if raw:
+            value = float(raw)
+            if not math.isfinite(value) or value <= 0:
+                raise ValueError(f'{key} must be a positive finite number')
+            return value
+    return float(os.cpu_count() or 1)
+
+
+def bounded_threads(cores, environ=None):
+    """Bound per-binary Rust test threads to the booked cores and any narrower caller limit."""
+    env = os.environ if environ is None else environ
+    cap = max(1, math.floor(cores))
+    raw = env.get('RUST_TEST_THREADS', '').strip()
+    if raw.isascii() and raw.isdecimal() and int(raw) > 0:
+        return min(cap, int(raw))
+    return cap
+
+
+def configured_rounds(cli_rounds, environ=None):
+    """Return CLI --rounds, else ROUNDS env var when set, else default ROUNDS."""
+    if cli_rounds is not None:
+        if cli_rounds < 1:
+            raise ValueError('--rounds must be at least 1')
+        return cli_rounds, True
+    env = os.environ if environ is None else environ
+    raw = env.get('ROUNDS', '').strip()
+    if not raw:
+        return ROUNDS, False
+    try:
+        value = int(raw)
+    except ValueError as error:
+        raise ValueError('ROUNDS must be an integer >= 1') from error
+    if value < 1:
+        raise ValueError('ROUNDS must be an integer >= 1')
+    return value, True
 
 
 def executables(build):
@@ -186,7 +212,7 @@ def executable_key(row):
     return target['name']
 
 
-def command(name, spec, built, binary):
+def command(name, spec, built, binary, threads=2):
     if name == 'first-open':
         target = Path(binary or built['biomcp']).resolve(strict=True)
         digest = hashlib.sha256(target.read_bytes()).hexdigest()
@@ -201,12 +227,32 @@ def command(name, spec, built, binary):
         return spec
     kind, value = spec
     if kind in ('fetch', 'query'):
-        return [built[kind], '--exact', *module_tests(built[kind], value), '--test-threads', '2']
+        return [built[kind], '--exact', *module_tests(built[kind], value), '--test-threads', str(threads)]
     if kind == 'cases':
         return [built['cases'], value, '--exact']
+    if kind == 'cases-batch':
+        return [built['cases'], '--test-threads', str(threads)]
     if kind == 'tools':
         return [built['tools'], '--proofs', value, '--exact']
-    return [built[kind], value]
+    return [built[kind], value, '--test-threads', str(threads)]
+
+
+def execution_plan(selected):
+    """Batch multiple cases/* trials into one cases invocation per round via BIOMCP_CASE_FILTERS."""
+    case_names = [spec[1] for spec in selected.values()
+                  if isinstance(spec, tuple) and spec[0] == 'cases']
+    if len(case_names) <= 1:
+        return [(name, spec, 1, 1) for name, spec in selected.items()]
+    plan, inserted = [], False
+    for name, spec in selected.items():
+        if isinstance(spec, tuple) and spec[0] == 'cases':
+            if not inserted:
+                plan.append(('cases/batch', ('cases-batch', tuple(case_names)),
+                             len(case_names), len(case_names)))
+                inserted = True
+        else:
+            plan.append((name, spec, 1, 1))
+    return plan
 
 
 def module_tests(program, module):
@@ -233,11 +279,15 @@ def sqlite_steps(log, diagnostics):
     return sorted(steps, key=str)
 
 
-def run_once(name, argv, path):
+def run_once(name, argv, path, threads=None, extra_env=None, min_tests=1):
     diagnostics = path.with_suffix('.sqlite.jsonl')
     path.parent.mkdir(parents=True, exist_ok=True)
     diagnostics.write_bytes(b'')
     env = dict(os.environ, BIOMCP_SQLITE_DIAGNOSTICS=str(diagnostics))
+    if threads is not None:
+        env['RUST_TEST_THREADS'] = str(threads)
+    if extra_env:
+        env.update(extra_env)
     started = time.monotonic()
     with path.open('wb') as output:
         try:
@@ -245,11 +295,12 @@ def run_once(name, argv, path):
                                     timeout=machine_wait(HANG_GUARD_SECONDS)).returncode
         except subprocess.TimeoutExpired:
             status = 'hang-guard'
-    # A libtest filter that matches nothing exits 0, so a check that ran no test fails.
+    # A libtest filter that matches fewer than min_tests fails closed.
     rust_check = name == 'cache-process' or name.startswith(('fetch/', 'query/', 'cases/', 'tools/'))
-    if rust_check and not status and not re.search(
-            r'running [1-9]\d* tests?', path.read_text(errors='replace')):
-        status = 'no-tests'
+    if rust_check and not status:
+        match = re.search(r'running ([1-9]\d*) tests?', path.read_text(errors='replace'))
+        if not match or int(match.group(1)) < min_tests:
+            status = 'no-tests'
     record = {'check': name, 'exit': status, 'elapsed_seconds': round(time.monotonic() - started, 3),
               'host_load': os.getloadavg(), 'log': str(path.relative_to(ROOT))}
     print(json.dumps(record), flush=True)
@@ -263,26 +314,52 @@ def run_once(name, argv, path):
     return bool(status)
 
 
-def run_check(name, spec, rounds, built, binary):
+def run_check(name, spec, rounds, built, binary, threads=2, min_tests=1):
     """Run one check, stopping at its first failure: a failure is never retried."""
     at_once = CACHE_PROCESS_AT_ONCE if name == 'cache-process' else 1
     folder = OUTPUT / name
+    extra_env = ({'BIOMCP_CASE_FILTERS': ' '.join(spec[1])}
+                 if isinstance(spec, tuple) and spec[0] == 'cases-batch' else None)
     with concurrent.futures.ThreadPoolExecutor(max_workers=at_once) as pool:
         for first in range(0, rounds, at_once):
             indexes = range(first, min(first + at_once, rounds))
-            runs = [(index, command(name, spec, built, binary)) for index in indexes]
-            if any(pool.map(lambda run: run_once(name, run[1], folder / f'{run[0]:02}.log'), runs)):
+            runs = [(index, command(name, spec, built, binary, threads=threads)) for index in indexes]
+            if any(pool.map(lambda run: run_once(name, run[1], folder / f'{run[0]:02}.log',
+                                                 threads=threads, extra_env=extra_env, min_tests=min_tests), runs)):
                 return False
     return True
 
 
-def start_load(cores):
+SMALL_HOST_CPU_THRESHOLD = 8
+SMALL_HOST_MAX_LOAD_WORKERS = 2
+
+
+def load_worker_count(cores, host_cpus=None, environ=None):
+    """Cap default load burners at 2 on small (<8-core) hosts; allow LOAD_WORKERS override."""
+    env = os.environ if environ is None else environ
+    raw = env.get('LOAD_WORKERS', '').strip()
+    if raw:
+        try:
+            value = int(raw)
+        except ValueError as error:
+            raise ValueError('LOAD_WORKERS must be an integer >= 0') from error
+        if value < 0:
+            raise ValueError('LOAD_WORKERS must be an integer >= 0')
+        return value
+    cpus = (os.cpu_count() or 1) if host_cpus is None else host_cpus
+    count = math.ceil(cores * LOAD_PER_CORE)
+    if cpus < SMALL_HOST_CPU_THRESHOLD:
+        return min(SMALL_HOST_MAX_LOAD_WORKERS, count)
+    return count
+
+
+def start_load(cores, workers=None):
     """Hold the job's booked cores at the set load, leaving the rest of the machine alone."""
     pinned = None
     if hasattr(os, 'sched_setaffinity'):
         pinned = sorted(os.sched_getaffinity(0))[:max(1, math.floor(cores))]
         os.sched_setaffinity(0, pinned)
-    count = math.ceil(cores * LOAD_PER_CORE)
+    count = load_worker_count(cores) if workers is None else workers
     burners = [subprocess.Popen([sys.executable, '-c', 'while True: pass']) for _ in range(count)]
     return burners, pinned
 
@@ -292,12 +369,14 @@ def main(arguments=None):
     parser.add_argument('build', nargs='?', help='Cargo JSON build output naming the executables')
     parser.add_argument('--only', nargs='*', default=[], metavar='NAME',
                         help='whole name or prefix; the cases/ prefix is optional; --list shows the names')
-    parser.add_argument('--rounds', type=int, help=f'repeats of each check; default {ROUNDS}')
+    parser.add_argument('--rounds', type=int, help=f'repeats of each check; default ROUNDS env or {ROUNDS}')
     parser.add_argument('--binary', help='run first-open against this installed binary')
     parser.add_argument('--list', action='store_true', help='print check names and stop')
     args = parser.parse_args(arguments)
-    if args.rounds is not None and args.rounds < 1:
-        parser.error('--rounds must be at least 1')
+    try:
+        base_rounds, explicit_rounds = configured_rounds(args.rounds)
+    except ValueError as error:
+        parser.error(str(error))
     listed = checks()
     if args.list:
         print('\n'.join(listed))
@@ -322,20 +401,27 @@ def main(arguments=None):
                 return 1
             print(f'stress: skipping {name} (Linux only)', flush=True)
             del selected[name]
-    cores = float(os.environ.get('PM_JOB_CORES', os.cpu_count() or 1))
-    burners, pinned = start_load(cores) if selected else ([], None)
-    print(json.dumps({'checks': len(selected), 'rounds': args.rounds or ROUNDS, 'cores': cores,
-                      'burners': len(burners), 'pinned': pinned, 'host_load': os.getloadavg()}), flush=True)
+    try:
+        cores = booked_cores()
+        workers = load_worker_count(cores)
+    except ValueError as error:
+        parser.error(str(error))
+    threads = bounded_threads(cores)
+    burners, pinned = start_load(cores, workers=workers) if selected else ([], None)
+    print(json.dumps({'checks': len(selected), 'rounds': base_rounds, 'cores': cores,
+                      'test_threads': threads, 'burners': len(burners), 'pinned': pinned,
+                      'host_load': os.getloadavg()}), flush=True)
     finished = 0
     try:
-        for name, spec in selected.items():
+        for name, spec, count, min_tests in execution_plan(selected):
             # first-open repeats fifty rounds of eight processes itself.
-            rounds = 1 if name == 'first-open' else args.rounds or (
-                CACHE_PROCESS_ROUNDS if name == 'cache-process' else ROUNDS)
-            if not run_check(name, spec, rounds, built, args.binary):
+            rounds = 1 if name == 'first-open' else (
+                base_rounds if explicit_rounds else (
+                    CACHE_PROCESS_ROUNDS if name == 'cache-process' else base_rounds))
+            if not run_check(name, spec, rounds, built, args.binary, threads=threads, min_tests=min_tests):
                 print(f'stress: failed at {name} after {finished} passed checks', flush=True)
                 return 1
-            finished += 1
+            finished += count
     finally:
         for burner in burners:
             burner.terminate()

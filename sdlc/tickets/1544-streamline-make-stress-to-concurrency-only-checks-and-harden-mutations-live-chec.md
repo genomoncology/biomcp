@@ -1,6 +1,7 @@
 # 1544 — Streamline make stress to concurrency-only checks and harden mutations, live checks, and append tests
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 09903e884b3af43bf0dd7b5ff8dcd282933bba1a
 
 ## Outcome
 

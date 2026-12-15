@@ -89,6 +89,11 @@ else:
     else:
         if mode == 'caught-only':
             summaries = ['CaughtMutant'] * len(selected)
+        elif mode == 'all-unviable':
+            summaries = ['Unviable'] * len(selected)
+        elif mode == 'calibration-survivor':
+            summaries = ['CaughtMutant', 'MissedMutant', 'Unviable']
+            summaries.extend(['CaughtMutant'] * max(0, len(selected) - len(summaries)))
         else:
             summaries = ['CaughtMutant', 'MissedMutant', 'Unviable', 'Timeout']
             if mode not in ('interrupted', 'omitted'):
@@ -288,6 +293,7 @@ class MutationCommands(unittest.TestCase):
         self.assertEqual(calls[0]['cargo_home'], str(self.root / 'setup' / 'cargo-home'))
 
     def test_calibration_survivors_do_not_fail_and_scope_preserves_all_unrun_mutants(self):
+        self.env['FAKE_MODE'] = 'calibration-survivor'
         value = self.prepare('--measure')
         self.assertEqual(len(value['selected']), 20)
         self.assertIn('mapped.rs', value['selected'][0])
@@ -295,9 +301,9 @@ class MutationCommands(unittest.TestCase):
         self.call('collect', '--plan', self.plan)
         report = self.report()
         self.assertEqual([len(report[k]) for k in ('caught', 'survivors', 'unviable', 'timeouts', 'unrun')],
-                         [17, 1, 1, 1, 4])
-        self.assertEqual(report['completed'], 19)
-        self.assertFalse(report['calibration_complete'])
+                         [18, 1, 1, 0, 4])
+        self.assertEqual(report['completed'], 20)
+        self.assertTrue(report['calibration_complete'])
         self.assertEqual(report['baseline_seconds'], 40)
         self.assertEqual(report['candidate'], self.git('rev-parse', 'HEAD').stdout.strip())
         self.assertEqual(set(report['unrun']), set(value['inventory']) - set(
@@ -373,6 +379,7 @@ class MutationCommands(unittest.TestCase):
                   '--started', value['started'], '--measure')
         self.assertEqual(json.loads((other / 'plan.json').read_text())['selected'],
                          value['selected'])
+        self.env['FAKE_MODE'] = 'calibration-survivor'
         self.call('shard', '--plan', self.plan, '--index', 0)
         self.call('collect', '--plan', self.plan)
         report = self.report()
@@ -491,6 +498,7 @@ class MutationCommands(unittest.TestCase):
         self.assertIn('--file', check['argv'])
 
     def test_rehearsal_records_calibration_survivors_and_collection_errors(self):
+        self.env['FAKE_MODE'] = 'calibration-survivor'
         self.prepare('--measure')
         self.call('shard', '--plan', self.plan, '--index', 0)
         stage = self.root / 'stage.json'
@@ -526,9 +534,10 @@ class MutationCommands(unittest.TestCase):
                                 cwd=self.root, env=self.env, capture_output=True, text=True, timeout=machine_wait(15))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assert_shared_deadline_wait()
-        self.call('collect', '--plan', self.plan)
+        self.call('collect', '--plan', self.plan, ok=False)
         report = self.report()
         self.assertEqual(report['completed'], 3)
+        self.assertFalse(report['calibration_complete'])
         self.assertEqual(len(report['unrun']), 20)
         command = json.loads((self.output / 'shard-0/command.json').read_text())
         self.assertIsNone(command['exit'])
@@ -556,9 +565,10 @@ class MutationCommands(unittest.TestCase):
         value['deadline'] = time.time() - 1
         self.plan.write_text(json.dumps(value))
         self.call('shard', '--plan', self.plan, '--index', 0)
-        self.call('collect', '--plan', self.plan)
+        self.call('collect', '--plan', self.plan, ok=False)
         self.assertEqual(len(self.report()['unrun']), 24)
         self.assertEqual(self.report()['completed'], 0)
+        self.assertFalse(self.report()['calibration_complete'])
 
     def test_candidate_scope_reserves_setup_and_baseline_cost(self):
         value = self.prepare('--cost-seconds', 100, '--baseline-seconds', 4000,
@@ -899,6 +909,74 @@ class MutationCommands(unittest.TestCase):
         outcomes_path.write_text(json.dumps(dict(outcomes=passing)))
         result = self.call('collect', '--plan', self.plan, ok=False)
         self.assertIn('Unexpected or repeated native mutant', result.stderr)
+
+    def test_incomplete_calibration_and_zero_viable_mutants_exit_nonzero(self):
+        # A calibration with a Timeout mutant leaves calibration_complete false and must exit non-zero.
+        self.prepare('--measure')
+        self.env['FAKE_MODE'] = 'mixed'
+        self.call('shard', '--plan', self.plan, '--index', 0)
+        self.call('collect', '--plan', self.plan, ok=False)
+        report = self.report()
+        self.assertEqual(report['completed'], 19)
+        self.assertFalse(report['calibration_complete'])
+
+        # A calibration where all mutants are Unviable has 0 viable mutants and must exit non-zero.
+        unviable_cal = self.root / 'unviable-cal'
+        self.call('plan', '--previous', self.previous, '--output', unviable_cal,
+                  '--started', time.time(), '--measure')
+        self.env['FAKE_MODE'] = 'all-unviable'
+        self.call('shard', '--plan', unviable_cal / 'plan.json', '--index', 0)
+        self.call('collect', '--plan', unviable_cal / 'plan.json', ok=False)
+        cal_report = json.loads((unviable_cal / 'mutation-report.json').read_text())
+        self.assertEqual(cal_report['completed'], 20)
+        self.assertIsNone(cal_report['seconds_per_viable_mutant'])
+        self.assertFalse(cal_report['calibration_complete'])
+
+        # A candidate run with 0 viable mutants must also fail closed instead of exiting 0.
+        unviable_cand = self.root / 'unviable-cand'
+        self.call('plan', '--previous', self.previous, '--output', unviable_cand,
+                  '--started', time.time(), '--cost-seconds', '1000', '--baseline-seconds', '1000')
+        self.call('shard', '--plan', unviable_cand / 'plan.json', '--index', 0)
+        self.call('collect', '--plan', unviable_cand / 'plan.json', ok=False)
+        cand_report = json.loads((unviable_cand / 'mutation-report.json').read_text())
+        self.assertEqual(cand_report['errors'], [])
+        self.assertEqual(cand_report['survivors'], [])
+        self.assertEqual(cand_report['timeouts'], [])
+        self.assertEqual(len(cand_report['unviable']), 4)
+
+    def test_crate_local_scope_targets_only_mutated_crates_without_cases(self):
+        # Select 4 mutants from mapped.rs only, with --crate-local (alias for --scope crate).
+        value = self.prepare('--cost-seconds', '1000', '--baseline-seconds', '1000', '--crate-local')
+        self.assertEqual(value['scope'], 'crate')
+        self.env['FAKE_MODE'] = 'caught-only'
+        self.call('shard', '--plan', self.plan, '--index', 0)
+        self.call('collect', '--plan', self.plan)
+        self.assertEqual(self.report()['scope'], 'crate')
+        calls = [json.loads(line)['args'] for line in (self.root / 'cargo-calls.jsonl').read_text().splitlines()]
+        shard_run = next(args for args in calls if '--shard' in args)
+        self.assertEqual([shard_run[i + 1] for i, arg in enumerate(shard_run) if arg == '--test-package'],
+                         ['biomcp-adapters'])
+        cargo_args = [arg.removeprefix('--cargo-arg=') for arg in shard_run if arg.startswith('--cargo-arg=')]
+        self.assertEqual(cargo_args, ['--locked', '--lib', '--test=adapters',
+                                      '--test=mapped_refusals', '--package=biomcp-adapters'])
+        self.assertNotIn('--test=cases', cargo_args)
+
+        # Direct arg construction for bin-only and mixed crates omits --test=cases.
+        sys.path.insert(0, str(ROOT / 'release'))
+        try:
+            import mutations as mod
+            bin_args = mod.native_args('crate', ['crates/biomcp/src/spell.rs'])
+            self.assertEqual([bin_args[i + 1] for i, a in enumerate(bin_args) if a == '--test-package'], ['biomcp'])
+            self.assertEqual([a.removeprefix('--cargo-arg=') for a in bin_args if a.startswith('--cargo-arg=')],
+                             ['--locked', '--bin=biomcp', '--package=biomcp'])
+            example_args = mod.native_args('crate', ['crates/biodata-convert-example/src/main.rs'])
+            self.assertEqual([a.removeprefix('--cargo-arg=') for a in example_args if a.startswith('--cargo-arg=')],
+                             ['--locked', '--bin=biodata-convert-example', '--test=convert_example',
+                              '--package=biodata-convert-example'])
+            full_args = mod.native_args('full', ['crates/biomcp-adapters/src/mapped.rs'])
+            self.assertIn('--cargo-arg=--test=cases', full_args)
+        finally:
+            sys.path.remove(str(ROOT / 'release'))
 
 
 if __name__ == '__main__':

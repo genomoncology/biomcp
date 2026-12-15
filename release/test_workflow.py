@@ -300,8 +300,11 @@ class AppendCheck(unittest.TestCase):
                 self.skipTest("requires the complete public append ancestry")
 
         before = os.environ.get("BIOMCP_APPEND_HISTORY")
-        self.assertEqual(LEDGER_TESTS, ("release.test_checks.ReviewedPublicHistory",
-                                        "release.test_checks.ReviewedSiblingHistory"))
+        self.assertEqual(LEDGER_TESTS, ("release.test_append_history.ReviewedPublicHistory",
+                                        "release.test_append_history.ReviewedSiblingHistory"))
+        makefile = (ROOT / "Makefile").read_text()
+        self.assertNotIn("ReviewedPublicHistory", makefile)
+        self.assertNotIn("ReviewedSiblingHistory", makefile)
         with redirect_stderr(io.StringIO()):
             self.assertEqual(ledger(ROOT, ROOT / "findings.json", unittest.TestSuite([Ledger("test_runs")])), 1)
             # unittest counts a skipped test as run.
@@ -312,6 +315,12 @@ class AppendCheck(unittest.TestCase):
             # The real ledger tests cannot pass on a history that is not there.
             with self.assertRaisesRegex(ValueError, "must run and pass"):
                 ledger(ROOT / "absent-history", ROOT / "absent-findings.json")
+            # Running the append-history suite without BIOMCP_APPEND_HISTORY fails closed instead of skipping.
+            bare = unittest.defaultTestLoader.loadTestsFromNames(LEDGER_TESTS)
+            self.assertEqual(bare.countTestCases(), 4)
+            bare_result = unittest.TextTestRunner(stream=io.StringIO()).run(bare)
+            self.assertEqual(bare_result.skipped, [])
+            self.assertFalse(bare_result.wasSuccessful())
         self.assertEqual(os.environ.get("BIOMCP_APPEND_HISTORY"), before)
 
     def test_release_session_check_refuses_a_merge_of_another_candidate_before_scanning(self):

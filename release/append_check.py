@@ -18,7 +18,8 @@ from unittest.mock import patch
 
 from release.workflow import tagged_merge
 
-LEDGER_TESTS = ("release.test_checks.ReviewedPublicHistory", "release.test_checks.ReviewedSiblingHistory")
+LEDGER_TESTS = ("release.test_append_history.ReviewedPublicHistory",
+                "release.test_append_history.ReviewedSiblingHistory")
 
 
 def ledger(root, findings, suite=None):

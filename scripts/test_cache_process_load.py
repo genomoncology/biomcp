@@ -62,6 +62,7 @@ class FailedRun(unittest.TestCase):
 
     def test_load_follows_booked_cores(self):
         with mock.patch.object(load.subprocess, 'Popen') as start, \
+                mock.patch.object(load.os, 'cpu_count', return_value=12), \
                 mock.patch.object(load.os, 'sched_setaffinity', create=True) as pin, \
                 mock.patch.object(load.os, 'sched_getaffinity', create=True, return_value={0, 1, 2, 3, 4, 5}):
             burners, pinned = load.start_load(2.0)
@@ -69,6 +70,28 @@ class FailedRun(unittest.TestCase):
         self.assertEqual(start.call_count, 3)
         self.assertEqual(pinned, [0, 1])
         pin.assert_called_once_with(0, [0, 1])
+
+    def test_load_workers_cap_on_small_hosts_and_allow_override(self):
+        # Hosts with < 8 CPUs cap default burners at 2 even when 4 cores are booked.
+        self.assertEqual(load.load_worker_count(4.0, host_cpus=4, environ={}), 2)
+        self.assertEqual(load.load_worker_count(1.0, host_cpus=4, environ={}), 2)
+        # Hosts with >= 8 CPUs scale with booked RELAY_JOB_CORES.
+        self.assertEqual(load.load_worker_count(4.0, host_cpus=8, environ={}), 6)
+        self.assertEqual(load.load_worker_count(4.0, host_cpus=18, environ={}), 6)
+        # Explicit LOAD_WORKERS overrides the default cap on any host.
+        self.assertEqual(load.load_worker_count(4.0, host_cpus=4, environ={'LOAD_WORKERS': '0'}), 0)
+        self.assertEqual(load.load_worker_count(4.0, host_cpus=4, environ={'LOAD_WORKERS': '5'}), 5)
+        with self.assertRaises(ValueError):
+            load.load_worker_count(4.0, host_cpus=4, environ={'LOAD_WORKERS': '-1'})
+        with self.assertRaises(ValueError):
+            load.load_worker_count(4.0, host_cpus=4, environ={'LOAD_WORKERS': 'bad'})
+        with mock.patch.object(load.subprocess, 'Popen') as start, \
+                mock.patch.object(load.os, 'cpu_count', return_value=4), \
+                mock.patch.object(load.os, 'sched_setaffinity', create=True), \
+                mock.patch.object(load.os, 'sched_getaffinity', create=True, return_value={0, 1, 2, 3}):
+            burners, _ = load.start_load(4.0)
+        self.assertEqual(len(burners), 2)
+        self.assertEqual(start.call_count, 2)
 
     def test_module_check_runs_only_its_own_module(self):
         listing = 'bundle::set_record::writes: test\nrecord::reads: test\nrecord::slow: test\nrecord_bench: benchmark\n'
@@ -83,14 +106,78 @@ class FailedRun(unittest.TestCase):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             load.main(['--only', 'no-such-check'])
 
+    def test_stress_lists_only_concurrency_and_resource_rust_checks(self):
+        listed = load.checks()
+        self.assertFalse(hasattr(load, 'PYTHON_MODULES'))
+        self.assertFalse(hasattr(load, 'PYTHON_SCRIPTS'))
+        self.assertEqual([name for name in listed if name.startswith('python/')], [])
+        self.assertEqual(load.ROUNDS, 5)
+        self.assertIn('first-open', listed)
+        self.assertIn('cache-process', listed)
+        self.assertIn('cases/' + load.CASE_TRIALS[0], listed)
+        self.assertIn('tools/' + load.TOOL_TRIALS[0], listed)
+
+    def test_booked_cores_honors_relay_before_pm_and_bounds_threads(self):
+        self.assertEqual(load.booked_cores({'RELAY_JOB_CORES': '4', 'PM_JOB_CORES': '2'}), 4.0)
+        self.assertEqual(load.booked_cores({'RELAY_JOB_CORES': ' ', 'PM_JOB_CORES': '2.5'}), 2.5)
+        with self.assertRaises(ValueError):
+            load.booked_cores({'RELAY_JOB_CORES': '0'})
+        with self.assertRaises(ValueError):
+            load.booked_cores({'RELAY_JOB_CORES': 'nan'})
+        self.assertEqual(load.bounded_threads(4.0, {}), 4)
+        self.assertEqual(load.bounded_threads(4.0, {'RUST_TEST_THREADS': '2'}), 2)
+        self.assertEqual(load.bounded_threads(2.0, {'RUST_TEST_THREADS': '8'}), 2)
+        self.assertEqual(load.bounded_threads(0.5, {}), 1)
+        unit_argv = load.command('fetch/cache-contention', ('biomcp_fetch', 'cache::contention'),
+                                 {'biomcp_fetch': 'fetch-unit'}, None, threads=3)
+        self.assertEqual(unit_argv, ['fetch-unit', 'cache::contention', '--test-threads', '3'])
+
+    def test_rounds_env_overrides_default_and_cli_wins(self):
+        self.assertEqual(load.configured_rounds(None, {}), (5, False))
+        self.assertEqual(load.configured_rounds(None, {'ROUNDS': '1'}), (1, True))
+        self.assertEqual(load.configured_rounds(3, {'ROUNDS': '1'}), (3, True))
+        with self.assertRaises(ValueError):
+            load.configured_rounds(None, {'ROUNDS': '0'})
+        with self.assertRaises(ValueError):
+            load.configured_rounds(None, {'ROUNDS': 'abc'})
+
+    def test_multiple_case_trials_batch_into_one_cases_invocation(self):
+        selected = {
+            'first-open': None,
+            'cases/a': ('cases', 'a'),
+            'cases/b': ('cases', 'b'),
+            'tools/t': ('tools', 't'),
+        }
+        plan = load.execution_plan(selected)
+        self.assertEqual(plan, [
+            ('first-open', None, 1, 1),
+            ('cases/batch', ('cases-batch', ('a', 'b')), 2, 2),
+            ('tools/t', ('tools', 't'), 1, 1),
+        ])
+        self.assertEqual(load.command('cases/batch', ('cases-batch', ('a', 'b')), {'cases': 'cases-bin'}, None, threads=4),
+                         ['cases-bin', '--test-threads', '4'])
+        single = load.execution_plan({'cases/a': ('cases', 'a')})
+        self.assertEqual(single, [('cases/a', ('cases', 'a'), 1, 1)])
+
 
 class PlatformSelection(unittest.TestCase):
     def run_cases(self, platform, selector, extra=(), everywhere=()):
-        def cases(argv, *, stdout=None, **kwargs):
+        def exists(name):
+            return name in ('fda-document-text/pdf-read-stopped-at-time-limit', *everywhere) or (
+                platform == 'linux' and name == 'fda-document-text/pdf-read-stopped-at-memory-cap')
+
+        def cases(argv, *, stdout=None, env=None, **kwargs):
+            if argv[1:2] == ['--test-threads']:
+                filters = (env or {}).get('BIOMCP_CASE_FILTERS', '').split()
+                missing = [name for name in filters if not exists(name)]
+                if missing:
+                    stdout.write(f'cases: BIOMCP_CASE_FILTERS entry "{missing[0]}" selected no tests'.encode())
+                    return subprocess.CompletedProcess(argv, 1)
+                stdout.write(f'running {len(filters)} tests'.encode())
+                return subprocess.CompletedProcess(argv, 0)
             _, name, exact, *listing = argv
             self.assertEqual(exact, '--exact')
-            found = name in ('fda-document-text/pdf-read-stopped-at-time-limit', *everywhere) or (
-                platform == 'linux' and name == 'fda-document-text/pdf-read-stopped-at-memory-cap')
+            found = exists(name)
             if listing == ['--list']:
                 return subprocess.CompletedProcess(argv, 0 if found else 1)
             text = 'running 1 test' if found else f'cases: filter "{name}" selected no tests'
