@@ -52,14 +52,6 @@ fn shared_test_owner() -> Check {
         manifest,
         "[package]\nname='biomcp-test-support'\npublish=false\n",
     )?;
-    for content in [format!("//! {}", "x".repeat(161)), "\n".repeat(601)] {
-        super::put(root, source, &content)?;
-        assert!(
-            super::check(root).is_err(),
-            "shared fixture size or width limit passed"
-        );
-    }
-    super::put(root, source, fixture)?;
     super::put(
         root,
         "crates/other-private/Cargo.toml",

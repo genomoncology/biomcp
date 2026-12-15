@@ -5,6 +5,7 @@ use super::{
 };
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn source_registry_accepts_directory_and_file_modules_and_names_missing_entry() -> Check {
     let tree = tree()?;
     let declaration = registry_fixture(tree.path())?;
@@ -64,6 +65,7 @@ fn source_registry_accepts_directory_and_file_modules_and_names_missing_entry() 
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn source_declaration_rejects_wrong_source_and_missing_dispatch() -> Check {
     let tree = tree()?;
     put(
@@ -99,6 +101,7 @@ fn source_declaration_rejects_wrong_source_and_missing_dispatch() -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn source_policy_rejects_aliased_and_computed_identity() -> Check {
     for identity in [
         "WRONG_SOURCE",
@@ -128,6 +131,7 @@ fn source_policy_rejects_aliased_and_computed_identity() -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn generic_source_constructor_rejects_unnamed_provider_facts() -> Check {
     for (path, name, base) in [
         ("other.rs", "other", "carrier.base"),
@@ -161,6 +165,7 @@ fn generic_source_constructor_rejects_unnamed_provider_facts() -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn transport_source_names_have_no_legacy_exceptions() -> Check {
     for file in ["secret.rs", "cache/schema.rs", "bundle/transfer.rs"] {
         super::proof_support::rejects(
@@ -204,6 +209,7 @@ fn registry_fixture(root: &std::path::Path) -> Result<&'static str, Box<dyn std:
 
 // `Err(_) => None` drops a failure the same way `.ok()` does.
 #[test]
+#[ignore = "ratchet self-proof"]
 fn dropped_error_arm_requires_its_own_classification() -> Check {
     for source in [
         "fn map() { let title = match input.parse() { Ok(v) => Some(v), Err(_) => None }; }",

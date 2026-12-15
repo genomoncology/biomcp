@@ -65,6 +65,26 @@ fn trials(arguments: Vec<String>) -> Result<(Arguments, Vec<Trial>), String> {
         &trials,
         directory == runner::launch::fixtures().join("cases"),
     )?;
+    if let Ok(raw) = std::env::var("BIOMCP_CASE_FILTERS") {
+        let filters: Vec<&str> = raw.split_whitespace().collect();
+        if !filters.is_empty() {
+            let matches = |trial: &Trial, filter: &str| {
+                if filter == "protocol" {
+                    !trial.name().contains(".yaml")
+                } else {
+                    trial.name().contains(filter)
+                }
+            };
+            for filter in &filters {
+                if !trials.iter().any(|trial| matches(trial, filter)) {
+                    return Err(format!(
+                        "BIOMCP_CASE_FILTERS entry {filter:?} selected no tests"
+                    ));
+                }
+            }
+            trials.retain(|trial| filters.iter().any(|filter| matches(trial, filter)));
+        }
+    }
     tool_only! { trials.extend(super::tool_trials()?); }
     let arguments = Arguments::from_iter(cargo_args);
     tool_only! {

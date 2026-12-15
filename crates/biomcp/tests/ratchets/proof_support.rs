@@ -125,11 +125,6 @@ fn check_inventory_counts() -> Check {
     use super::source::adapter_values::{compare, sites};
     let tree = tree()?;
     let root = tree.path();
-    let slack = super::module_shape::limits(root, 0, 1)
-        .err()
-        .ok_or("unused module doc allowance must fail")?
-        .to_string();
-    assert!(slack.contains("lower the allowance from 1"), "{slack}");
     let path = "crates/biomcp-adapters/src/example/details.rs";
     let config = serde_json::json!({"sites":[{"path":path, "site":"file line limit", "maximum":302,
         "class":"migrated", "owner":"example", "reason":"Planted known allowance"}]});
@@ -299,16 +294,17 @@ pub(super) fn independent_structural_failures() -> Check {
     put(
         tree.path(),
         "crates/biomcp-adapters/src/example/raw.rs",
-        &format!(
-            "#[serde(default)] struct Raw;\nfn text() {{}}\n//{}\n",
-            "x".repeat(161)
-        ),
+        "#[serde(default)] struct Raw;\nfn text() {}\n#[allow(clippy::all)] fn extra() {}\n",
     )?;
     let failure = match super::source::check(tree.path()) {
         Ok(()) => return Err("independent violations passed".into()),
         Err(error) => error.to_string(),
     };
-    for category in ["raw serde default", "line width", "mapping helpers belong"] {
+    for category in [
+        "raw serde default",
+        "allow attributes forbidden",
+        "mapping helpers belong",
+    ] {
         assert!(failure.contains(category), "missing {category}: {failure}");
     }
     Ok(())

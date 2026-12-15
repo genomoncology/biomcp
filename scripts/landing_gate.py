@@ -25,19 +25,20 @@ LANDING = (
     ('rights', False),
     ('audit', False),
     ('secrets', True),
-    ('script-tests', False),
+    ('script-tests', True),
     ('pre-job', False),
-    ('release-tests', False),
+    ('ratchets-proofs', True),
+    ('release-tests', True),
     ('first-read-check', False),
     ('workflow-lint', False),
     ('cases', True),
-    ('changed-tool-proofs', True),
+    ('changed-tool-proofs', False),
     ('changed-library-tests', True),
     ('changed-schema-release-check', False),
     ('site-build', True),
 )
 # At landing these targets run inside pre-job's check-cheap.
-HANDOFF_PRECHECKS = ('fmt', 'ratchets', 'lint-workspace', 'lint-tools')
+HANDOFF_PRECHECKS = ('fmt', 'ratchets', 'lint-workspace')
 FULL = ('audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
         'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
         'site-build', 'coverage')
@@ -51,11 +52,13 @@ DOCS_TESTS = 'docs-tests'
 HOLD_DOCS_TESTS = {'script-tests', 'release-tests'}
 
 
-def chosen(listed, landing, stages, filters):
+def chosen(listed, landing, stages, filters, secret_base=None):
     """(stage, make arguments) to run: every listed stage, or those the change's paths select (1453)."""
+    secret_args = [f'SECRET_SCAN_BASE={secret_base}'] if secret_base else []
     if stages is None:
-        run = list(listed) if landing else [DOCS, DOCS_TESTS, *listed]
-        return [(stage, []) for stage in run]
+        docs_tests = [DOCS_TESTS] if not landing and not HOLD_DOCS_TESTS <= set(listed) else []
+        run = list(listed) if landing else [DOCS, *docs_tests, *listed]
+        return [(stage, secret_args if stage == 'secrets' else []) for stage in run]
     prechecks = bool(stages & set(HANDOFF_PRECHECKS))
     run = [stage for stage in listed if stage in ALWAYS or stage in stages
            or (landing and stage == 'pre-job' and prechecks)]
@@ -65,7 +68,7 @@ def chosen(listed, landing, stages, filters):
     if landing and filters is not None and 'reach-check' in stages and 'cases' in run:
         run.insert(run.index('cases') + 1, 'reach-check')
     cases = ['CASE_FILTERS=' + ' '.join(filters)] if filters is not None else []
-    return [(stage, cases if stage == 'cases' else []) for stage in run]
+    return [(stage, cases if stage == 'cases' else secret_args if stage == 'secrets' else []) for stage in run]
 
 
 def main():
@@ -74,11 +77,11 @@ def main():
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
         print(f'handoff commit={commit}', flush=True)
         listed = (*HANDOFF_PRECHECKS, *(stage for stage, at_handoff in LANDING if at_handoff))
-        stages = chosen(listed, False, *check_paths.select())
+        stages = chosen(listed, False, *check_paths.select_with_base())
     elif mode == ['--full']:
         stages = [(stage, []) for stage in FULL]
     else:
-        stages = chosen([stage for stage, _ in LANDING], True, *check_paths.select())
+        stages = chosen([stage for stage, _ in LANDING], True, *check_paths.select_with_base())
     started = time.monotonic()
     status = 0
     try:

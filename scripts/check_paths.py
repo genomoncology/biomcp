@@ -28,8 +28,8 @@ TYPES = Path('crates/biomcp-types/src')
 TOP_ITEM = re.compile(r'^pub(?:\([^)]*\))?\s+(?:(?:async|const|unsafe)\s+)*(?:struct|enum|fn|const|static|type|trait)\s+(\w+)',
                       re.M)
 ROOT_USE = re.compile(r'^pub use (\w+)::(\{[^}]*\}|\*|\w+)', re.M)
-# Every Rust protocol trial in the case runner: no trial name but a YAML case's holds .yaml.
-PROTOCOL = '--skip=.yaml'
+# Selector for every Rust protocol trial in the case runner (no YAML case name lacks .yaml).
+PROTOCOL = 'protocol'
 REPLAY = re.compile(r'(?:^|[{,\s])"?replay"?\s*:\s*"?([^"\s,}]+)', re.M)
 
 
@@ -230,10 +230,10 @@ def family_cases(family, rules):
 def split(chosen, rules):
     """(stages, case filters): filters is None when every case runs, else case runner selectors.
 
-    A narrowed run has one trial-name filter per case folder and runs every protocol trial,
-    since those trials are named for their feature, not for a case folder.
+    A narrowed run has one trial-name filter per case folder. Protocol trials run only when
+    cases-protocol is selected (runner code) or when every case runs (mcp/fetch/shared).
     """
-    stages, filters, every = set(), set(), False
+    stages, filters, protocol, every = set(), set(), False, False
     for check in chosen:
         kind, _, value = check.partition(':')
         if kind == 'cases-in':
@@ -242,6 +242,8 @@ def split(chosen, rules):
             folders = (adapter_cases if kind == 'cases-using' else family_cases)(value, rules)
             filters |= folders
             every = every or not folders
+        elif check == 'cases-protocol':
+            protocol = True
         elif check == 'cases':
             every = True
         else:
@@ -251,7 +253,7 @@ def split(chosen, rules):
     # A case's trial name is its feature, then its path under tests/cases/.
     if every:
         return stages, None
-    return stages, [*sorted(f'/{folder}/' for folder in filters), *([PROTOCOL] if filters else [])]
+    return stages, [*sorted(f'/{folder}/' for folder in filters), *([PROTOCOL] if protocol else [])]
 
 
 def git(*args):
@@ -280,8 +282,8 @@ def changed():
     return base, paths
 
 
-def select(paths=None):
-    """(stages, case filters) for the branch, or for the paths given; stages is None for everything."""
+def select_with_base(paths=None):
+    """(stages, case filters, secret_base): secret_base is the merge-base commit when on a branch."""
     base = 'given'
     if paths is None:
         base, paths = changed()
@@ -292,6 +294,13 @@ def select(paths=None):
     cases = 'all' if filters is None else ','.join(filters) or 'none'
     print(f'check-paths base={base} paths={"none" if paths is None else len(paths)} '
           f'checks={shown} cases={cases}', flush=True)
+    secret_base = base if paths is not None and re.fullmatch(r'[0-9a-f]{40}', base) else None
+    return stages, filters, secret_base
+
+
+def select(paths=None):
+    """(stages, case filters) for the branch, or for the paths given; stages is None for everything."""
+    stages, filters, _ = select_with_base(paths)
     return stages, filters
 
 

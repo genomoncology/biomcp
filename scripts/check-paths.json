@@ -9,14 +9,14 @@
     "(the case folders whose cases or replay folders name the source of the adapter, or of an adapter folder that calls its code, or sourceNames below;",
     "every case when none do), or cases-for:FAMILY (1481): the case folders of the family's command and of every family or adapter whose code",
     "uses the family's code, by module path or by an item a crate root re-exports from it; a command's folders are tests/cases/COMMAND and",
-    "every folder with a case that names the command. A run narrowed to case folders also runs every protocol trial.",
+    "every folder with a case that names the command. Protocol trials run when a rule selects cases-protocol (runner code) or when every case runs.",
     "families maps each query and types module a family owns to its command; {family} in a pattern matches only those modules,",
     "so a module no family owns, such as run.rs or context.rs, matches no rule and runs everything.",
     "The script tests and the release tests run only when every check runs or a rule names them (1481).",
     "The full suite, which the backstop runs on landed main, ignores this file and runs everything."
   ],
   "groups": {
-    "rust": ["fmt", "ratchets", "lint-workspace", "lint-tools", "pre-job", "first-read-check", "workflow-lint",
+    "rust": ["fmt", "ratchets", "lint-workspace", "pre-job", "first-read-check", "workflow-lint",
              "changed-tool-proofs", "changed-library-tests", "changed-schema-release-check"]
   },
   "families": {
@@ -41,15 +41,57 @@
       "checks": ["all"]
     },
     {
-      "why": "Planning pages: the ratchets read the architecture page and the site builds the upgrade page",
+      "why": "Planning pages: the ratchets read the architecture page and docs-tests validate parity accounting",
       "paths": ["sdlc/planning/**"],
-      "checks": ["ratchets", "site-build", "docs-tests"]
+      "checks": ["ratchets", "docs-tests"]
     },
     {
       "why": "Release inputs in narrowed folders: the release gate copies the page and the seed into its fixtures, and the notices quote the word list's license",
       "paths": ["sdlc/planning/slices/gene.md", "crates/biomcp-adapters/src/purple_book/seed.csv",
                 "crates/biomcp-query/src/drug/common_words.rs"],
       "checks": ["release-tests"]
+    },
+    {
+      "why": "Helper scripts: gated on scripts/** so script edits run script-tests without compiling Rust",
+      "paths": ["scripts/**"],
+      "checks": ["script-tests"]
+    },
+    {
+      "why": "Scripts imported or run by release tests",
+      "paths": ["scripts/trials.py"],
+      "checks": ["release-tests"]
+    },
+    {
+      "why": "Release scripts and metadata: gated on release/**",
+      "paths": ["release/**"],
+      "checks": ["release-tests"]
+    },
+    {
+      "why": "Release files imported or validated by scripts/",
+      "paths": ["release/artifacts.py", "release/gate.py", "release/qualification.md", "release/secrets.py",
+                "release/smoke.py", "release/test_security.py", "release/test_wait.py", "release/tools.py"],
+      "checks": ["script-tests"]
+    },
+    {
+      "why": "Schema release baseline and reviews feed biomcp-types tests and schema-release-check",
+      "paths": ["release/schema-*"],
+      "checks": ["changed-library-tests", "changed-schema-release-check"]
+    },
+    {
+      "why": "Schema release checker runs changed-schema-release-check at landing",
+      "paths": ["scripts/schema_release.py"],
+      "checks": ["changed-schema-release-check"]
+    },
+    {
+      "why": "First-read checker scripts and release notes run first-read-check against the binary at landing",
+      "paths": ["release/notes.md", "scripts/check_docs.py", "scripts/check_front_map.py",
+                "scripts/configuration_examples.py", "scripts/docs_recipes.py"],
+      "checks": ["first-read-check"]
+    },
+    {
+      "why": "Shell scripts and MCP interop runner are checked inside pre-job at landing",
+      "paths": ["scripts/*.sh", "release/*.sh", "scripts/check_shell.py", "scripts/mcp_interop.py"],
+      "checks": ["pre-job"]
     },
     {
       "why": "Public docs: the docs check reads them, and at landing their example calls are checked against the program",
@@ -62,14 +104,20 @@
       "checks": ["all"]
     },
     {
-      "why": "The site, and the docs it generates pages from (help, reply schemas and source facts come from the program)",
-      "paths": ["site/**", "README.md", "docs/configuration.md", "docs/reference/mcp-tools.md", "docs/upgrade.md"],
+      "why": "The site, and the docs that feed generated site pages",
+      "paths": ["site/**", "README.md", "docs/configuration.md", "docs/reference/mcp-tools.md",
+                "docs/upgrade.md", "sdlc/planning/upgrade.md"],
       "checks": ["site-build", "docs-tests"]
     },
     {
-      "why": "One source adapter: its cases, the lints, the shared guards, its crate's tests and the site's source pages",
+      "why": "Checked-in reply schemas feed the site reference and schema-release checks",
+      "paths": ["crates/biomcp-types/schemas/**"],
+      "checks": ["rust", "site-build"]
+    },
+    {
+      "why": "One source adapter: its cases, the lints, the shared guards and its crate's tests",
       "paths": ["crates/biomcp-adapters/src/{adapter}/**"],
-      "checks": ["rust", "cases-using:{adapter}", "site-build"]
+      "checks": ["rust", "cases-using:{adapter}"]
     },
     {
       "why": "Adapter modules that other adapters share",
@@ -86,16 +134,16 @@
       "checks": ["reach-check"]
     },
     {
-      "why": "One family's query and types modules: its and its users' cases, the lints, the crates' tests and the site (help, reply schemas)",
+      "why": "One family's query and types modules: its and its users' cases, the lints and the crates' tests",
       "paths": ["crates/biomcp-query/src/{family}.rs", "crates/biomcp-query/src/{family}/**",
                 "crates/biomcp-types/src/{family}.rs", "crates/biomcp-types/src/{family}/**"],
-      "checks": ["rust", "cases-for:{family}", "site-build"]
+      "checks": ["rust", "cases-for:{family}"]
     },
     {
-      "why": "Runner modules named for a family hold trials, which every narrowed run runs; the docs tests check no YAML case code uses them",
+      "why": "Runner modules named for a family hold trials, so runner edits run protocol trials alongside family cases",
       "paths": ["crates/biomcp/tests/runner/{family}.rs", "crates/biomcp/tests/runner/{family}/**",
                 "crates/biomcp/tests/runner/{family}_*.rs", "crates/biomcp/tests/runner/{family}_*/**"],
-      "checks": ["rust", "cases-for:{family}", "docs-tests"]
+      "checks": ["rust", "cases-for:{family}", "cases-protocol", "docs-tests"]
     },
     {
       "why": "Family-named runner modules YAML case code reaches: execution, research and configuration use them",
@@ -108,43 +156,48 @@
       "why": "Case runner modules named for FAERS and MAUDE, adverse-event sources",
       "paths": ["crates/biomcp/tests/runner/faers_*.rs", "crates/biomcp/tests/runner/faers_*/**",
                 "crates/biomcp/tests/runner/maude.rs", "crates/biomcp/tests/runner/maude_*.rs"],
-      "checks": ["rust", "cases-for:adverse_event", "docs-tests"]
+      "checks": ["rust", "cases-for:adverse_event", "cases-protocol", "docs-tests"]
     },
     {
       "why": "Case runner modules named for a source only the drug command reads: Purple Book products and label choice",
       "paths": ["crates/biomcp/tests/runner/purple_book.rs", "crates/biomcp/tests/runner/label_priority.rs"],
-      "checks": ["rust", "cases-for:drug", "docs-tests"]
+      "checks": ["rust", "cases-for:drug", "cases-protocol", "docs-tests"]
     },
     {
       "why": "Case runner modules named for the HGNC bundle, which the gene command reads",
       "paths": ["crates/biomcp/tests/runner/hgnc_sync.rs"],
-      "checks": ["rust", "cases-for:gene", "docs-tests"]
+      "checks": ["rust", "cases-for:gene", "cases-protocol", "docs-tests"]
     },
     {
       "why": "Case runner modules named for Orphadata's bundle, which the disease command reads",
       "paths": ["crates/biomcp/tests/runner/orphadata_sync.rs"],
-      "checks": ["rust", "cases-for:disease", "docs-tests"]
+      "checks": ["rust", "cases-for:disease", "cases-protocol", "docs-tests"]
     },
     {
       "why": "Case runner modules named for WikiPathways, a pathway source",
       "paths": ["crates/biomcp/tests/runner/wikipathways.rs", "crates/biomcp/tests/runner/wikipathways/**"],
-      "checks": ["rust", "cases-for:pathway", "docs-tests"]
+      "checks": ["rust", "cases-for:pathway", "cases-protocol", "docs-tests"]
     },
     {
       "why": "Case runner modules named for NCI trials, a trial source",
       "paths": ["crates/biomcp/tests/runner/nci.rs", "crates/biomcp/tests/runner/nci/**"],
-      "checks": ["rust", "cases-for:trial", "docs-tests"]
+      "checks": ["rust", "cases-for:trial", "cases-protocol", "docs-tests"]
     },
     {
       "why": "Case runner modules named for variant recurrence",
       "paths": ["crates/biomcp/tests/runner/recurrence.rs", "crates/biomcp/tests/runner/recurrence/**"],
-      "checks": ["rust", "cases-for:variant", "docs-tests"]
+      "checks": ["rust", "cases-for:variant", "cases-protocol", "docs-tests"]
     },
     {
-      "why": "Lists the ratchets read: wrappers, ceilings, the required-coverage pending list, the value audit; the ratchets' Rust code runs everything (1483)",
+      "why": "Lists the ratchets read: wrappers, ceilings, the required-coverage pending list, the value audit",
       "paths": ["crates/biomcp/tests/ratchets/**.txt", "crates/biomcp/tests/ratchets/**.pending",
                 "crates/biomcp/tests/ratchets/**.json"],
       "checks": ["ratchets"]
+    },
+    {
+      "why": "Ratchet Rust code runs the contract checks and planted-counterexample self-proofs",
+      "paths": ["crates/biomcp/tests/ratchets.rs", "crates/biomcp/tests/ratchets/**.rs"],
+      "checks": ["fmt", "ratchets", "ratchets-proofs", "lint-workspace", "pre-job"]
     },
     {
       "why": "The adapter crate's own tests, which its library tests run",
@@ -152,9 +205,9 @@
       "checks": ["rust"]
     },
     {
-      "why": "Cases: the program embeds their calls as help examples, which other folders' cases, the protocol trials and the site's reference pages read, so every case runs",
+      "why": "Cases: the program embeds their calls as help examples, which other folders' cases and protocol trials read",
       "paths": ["tests/cases/**"],
-      "checks": ["rust", "cases", "site-build"]
+      "checks": ["rust", "cases"]
     }
   ]
 }

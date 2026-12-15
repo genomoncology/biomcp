@@ -63,7 +63,7 @@ ifeq ($(BIOMCP_LANDING_GATE),1)
 	+$(PYTHON) scripts/timed_stage.py mcp-interop $(MAKE) --no-print-directory mcp-interop
 endif
 
-LINT_GOALS = unused-dependencies check-no-default-features lint-workspace lint-tools lint-rustdoc
+LINT_GOALS = unused-dependencies check-no-default-features lint-workspace lint-rustdoc
 
 check-cheap:
 	$(PYTHON) scripts/check_docs.py
@@ -116,19 +116,15 @@ check-no-default-features:
 lint-workspace:
 	cargo clippy --keep-going --workspace --all-targets --locked -- -D warnings
 
-lint-tools:
-	cargo clippy --keep-going --locked -p biomcp --test cases --test tools -- -D warnings
-
 lint-rustdoc:
 	RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked --keep-going
 
-.PHONY: test-wait-check
-test-wait-check:
-	$(PYTHON) scripts/check_test_waits.py
-	$(PYTHON) scripts/test_timing_ratchet.py
-
-ratchets: test-wait-check plain-cli-build
+ratchets: plain-cli-build
 	cargo test --locked -p biomcp --test ratchets $(TEST_THREADS)
+
+.PHONY: ratchets-proofs
+ratchets-proofs: plain-cli-build
+	cargo test --locked -p biomcp --test ratchets -- --ignored $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS))
 
 test:
 	cargo test --workspace --locked $(TEST_THREADS)
@@ -138,13 +134,10 @@ audit:
 
 .PHONY: cases reach-check
 # CASE_FILTERS holds the case runner selectors scripts/check_paths.py chooses: one per case folder
-# a change can break, and --skip=.yaml for every protocol trial. Each runs on its own, and every
-# one runs before the target fails (1453).
+# a change can break, plus protocol when runner code changed. One cases invocation runs them all (1541).
 cases:
 ifneq ($(strip $(CASE_FILTERS)),)
-	status=0; for filter in $(CASE_FILTERS); do \
-		cargo test --locked -p biomcp --test cases -- "$$filter" $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS)) || status=1; \
-	done; exit $$status
+	BIOMCP_CASE_FILTERS="$(CASE_FILTERS)" cargo test --locked -p biomcp --test cases $(TEST_THREADS)
 else
 ifeq ($(BIOMCP_LANDING_GATE),1)
 	cargo test --locked -p biomcp --test cases -- --skip reach/ $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS))

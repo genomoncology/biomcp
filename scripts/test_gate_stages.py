@@ -69,13 +69,13 @@ class GateStages(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('cargo fmt --all -- --check', result.stdout, result.stderr)
             self.assertIn('cargo clippy --keep-going --workspace', result.stdout)
-            self.assertIn('cargo clippy --keep-going --locked -p biomcp --test cases --test tools', result.stdout)
+            self.assertNotIn('cargo clippy --keep-going --locked -p biomcp --test cases --test tools', result.stdout)
             self.assertIn('plain-cli-build', result.stderr)
             self.assertIn('gate stage=pre-job', result.stdout)
 
     def test_gate_runs_its_stages_in_order_and_stops_on_a_failing_stage(self):
-        landing = ['rights', 'audit', 'secrets', 'script-tests', 'pre-job', 'release-tests', 'first-read-check',
-                   'workflow-lint', 'cases', 'changed-tool-proofs', 'changed-library-tests',
+        landing = ['rights', 'audit', 'secrets', 'script-tests', 'pre-job', 'ratchets-proofs', 'release-tests',
+                   'first-read-check', 'workflow-lint', 'cases', 'changed-tool-proofs', 'changed-library-tests',
                    'changed-schema-release-check', 'site-build']
         full = ['audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
                 'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
@@ -341,14 +341,14 @@ class GateStages(unittest.TestCase):
             focused.write_text('#!/bin/sh\nmake check-cheap\n')
             subprocess.run(['git', '-C', str(root), 'add', 'scripts/check_focused.sh'], check=True)
             goals = ('fmt', 'unused-dependencies', 'check-no-default-features',
-                     'lint-workspace', 'lint-tools', 'lint-rustdoc', 'ratchets', 'value-proof')
+                     'lint-workspace', 'lint-rustdoc', 'ratchets', 'value-proof')
             # check-cheap invokes a recursive make; pass omissions to that child.
             command = ['make', '--no-print-directory', 'check-cheap',
                        'MAKE=make ' + ' '.join('-o ' + goal for goal in goals)]
             for broken, partial in ((False, False), (True, False), (False, True)):
                 script.write_text('#!/bin/sh\nif true; then\n' + ('' if broken else ':\nfi\n'))
                 focused.write_text('#!/bin/sh\nmake ' +
-                                   ('fmt lint-tools ratchets' if partial else 'check-cheap') + '\n')
+                                   ('fmt lint-workspace ratchets' if partial else 'check-cheap') + '\n')
                 result = subprocess.run(command, cwd=root, capture_output=True, text=True)
                 self.assertEqual(result.returncode == 0, not (broken or partial), result.stdout + result.stderr)
                 if broken:

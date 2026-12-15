@@ -60,6 +60,7 @@ fn validate(workspace: &Value, policy: &Value, lock: &Value) -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn another_revision_in_the_allowed_repository_is_refused() -> Check {
     let revision = "a".repeat(40);
     let url = "https://example.test/values";

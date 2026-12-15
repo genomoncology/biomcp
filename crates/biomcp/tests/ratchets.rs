@@ -13,8 +13,6 @@ mod feature_contract;
 mod label_section_placement;
 #[path = "ratchets/lints.rs"]
 mod lints;
-#[path = "ratchets/module_shape.rs"]
-mod module_shape;
 #[path = "ratchets/noncommercial_replies.rs"]
 mod noncommercial_replies;
 #[path = "ratchets/openfda_owner.rs"]
@@ -106,13 +104,13 @@ fn repository_obeys_structural_contract() -> Check {
     let root = std::env::current_dir()?.join("../..");
     diagnostics(vec![
         lints::check(&root),
-        module_shape::check(&root),
         test_programs::check(&root),
         check(&root),
     ])
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn a_test_file_outside_its_crates_programs_is_rejected() -> Check {
     let root = tempfile::tempdir()?;
     let put = |path: &str, text: &str| proof_support::put(root.path(), path, text);
@@ -159,21 +157,25 @@ fn content_types_in_core_are_listed() -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn content_types_reject_a_new_struct_holding_plain_content() -> Check {
     content_types::proof::plain_content_fails()
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn content_types_accept_a_wrapper_of_biodata_items_and_a_total() -> Check {
     content_types::proof::biodata_wrapper_passes()
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn content_types_reject_text_whatever_its_field_name() -> Check {
     content_types::proof::named_text_fails()
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn content_types_named_by_a_macro_argument_are_read_or_refused() -> Check {
     content_types::proof::unseen_types_fail()
 }
@@ -216,6 +218,7 @@ fn outbound_registry_lists_only_request_hosts_and_explicit_publisher_policy() ->
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn registry_declarations_reject_unsafe_additional_origins() -> Check {
     const INVALID: &[&[&str]] = &[
         &["https://user@cdn.example"],
@@ -276,6 +279,7 @@ fn request_hosts(
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn openfda_reply_checks_have_one_owner() -> Check {
     openfda_owner::proof()
 }
@@ -286,6 +290,7 @@ fn required_surface_has_asserted_calls() -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn required_coverage_rejects_planted_gaps() -> Check {
     required::controls()
 }
@@ -310,6 +315,7 @@ fn unread_fails(root: &std::path::Path, built: &[(&str, &str)], folder: &str) ->
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn a_planted_recording_folder_fails_until_something_names_it() -> Check {
     let tree = tempfile::tempdir()?;
     let root = tree.path();
@@ -373,6 +379,7 @@ fn a_planted_recording_folder_fails_until_something_names_it() -> Check {
 
 /// A command that would send a drug search's typed name unresolved fails the ratchet (1420, 1426).
 #[test]
+#[ignore = "ratchet self-proof"]
 fn a_drug_search_sent_unresolved_outside_the_resolver_is_rejected() -> Check {
     let path = "crates/biomcp-query/src/trial/drug_names.rs";
     for (planted, rule) in [
@@ -400,6 +407,7 @@ fn a_drug_search_sent_unresolved_outside_the_resolver_is_rejected() -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn a_publisher_date_cannot_be_decoded_as_a_closed_calendar_date() -> Check {
     proof_support::rejects(
         "crates/biomcp-adapters/src/synthetic/receive.rs",

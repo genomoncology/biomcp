@@ -16,7 +16,7 @@ case "$mode" in
     git diff --binary | base64
     exit
     ;;
-  focused|recheck) make fmt test-wait-check ;;
+  focused|recheck) make fmt ;;
   witness) make fmt ;;
   *) exit 2 ;;
 esac

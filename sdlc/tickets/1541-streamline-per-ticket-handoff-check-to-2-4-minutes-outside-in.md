@@ -1,6 +1,7 @@
 # 1541 — Streamline per-ticket handoff-check to 2-4 minutes outside-in
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 6caecb4268fbc5bd7cad8733c798708715987a7b
 
 ## Outcome
 

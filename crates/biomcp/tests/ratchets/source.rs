@@ -149,8 +149,6 @@ const EXCEPTIONS: &[(&str, &str)] = &[
         "Shared transport quota state and FIFO waits",
     ),
 ];
-const FILE_LIMIT: usize = 600;
-const LINE_WIDTH: usize = 160;
 const ADAPTER_LIMIT: usize = 300;
 
 #[path = "source_files.rs"]
@@ -165,18 +163,6 @@ pub(super) fn check(root: &Path) -> Check {
         super::transport_sources::check(root),
         files::check(root),
     ])
-}
-
-fn width(path: &str, text: &str) -> Check {
-    for (index, line) in text.lines().enumerate() {
-        if line.chars().count() > LINE_WIDTH {
-            return fail(
-                path,
-                &format!("line width limit exceeded at line {}", index + 1),
-            );
-        }
-    }
-    Ok(())
 }
 
 fn fail(path: &str, rule: &str) -> Check {

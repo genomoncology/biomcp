@@ -8,8 +8,6 @@ Use the shared `machine_wait` helper for wall-clock guards around test setup, re
 
 `make stress` repeats real-time and multi-process checks offline under CPU load at 1.5 times the job's booked cores. Run it on the Linux build machine for final release so the Linux-only checks run. On macOS the runner reports each Linux-only check it skips by name. A ticket that adds or changes such a test runs only that check, for example `make stress STRESS_ARGS="--only fetch/retries"`. Use `make stress STRESS_ARGS=--list` to see the names. The first failure ends the run. Fix or delete the test, or fix the product.
 
-`make ratchets` checks duration expressions, timeout arguments and case settings. Use `python3 scripts/check_test_waits.py --audit` to see their current source lines and classifications.
-
 ## Compare replies while restructuring
 
 Set `BIOMCP_TRANSCRIPT_DIR` to an empty output directory when running the case runner. It records exact stdout bytes, exit codes, surfaces and arguments before assertions or JSON parsing. Without the variable, tests run normally. Keep transcript directories outside Git.

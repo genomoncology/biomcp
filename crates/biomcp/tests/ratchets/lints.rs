@@ -84,6 +84,7 @@ fn compare(base: &Value, config: &Value) -> Check {
 }
 
 #[test]
+#[ignore = "ratchet self-proof"]
 fn planted_clippy_drift_is_rejected() -> Check {
     let base: Value = toml::from_str(
         "too-many-lines-threshold=80\ndisallowed-types=[{path='std::cell::Cell',reason='Reviewed state only'}]",

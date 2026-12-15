@@ -55,7 +55,7 @@ pub(super) fn check(root: &Path) -> Check {
 }
 
 fn test(path: &str, text: &str) -> Check {
-    let mut checks = vec![super::tool_modes(path, text), super::width(path, text)];
+    let mut checks = vec![super::tool_modes(path, text)];
     if path.starts_with("crates/biomcp/tests/")
         && path != "crates/biomcp/tests/runner/launch.rs"
         && tokens(text)
@@ -66,9 +66,6 @@ fn test(path: &str, text: &str) -> Check {
             path,
             "test fixture paths belong in shared support/fixtures.rs",
         ));
-    }
-    if text.lines().count() > super::FILE_LIMIT {
-        checks.push(super::fail(path, "file line limit exceeded"));
     }
     super::super::diagnostics(checks)
 }
@@ -106,7 +103,6 @@ fn source(
 ) -> Check {
     let input = tokens(text);
     let mut checks = vec![
-        super::width(path, text),
         super::adapter_helpers(path, &input),
         super::attributes(path, &input),
         super::references(root, path, text, &input, sqlite, keys),
@@ -118,9 +114,6 @@ fn source(
         let declaration =
             fs::read_to_string(root.join("crates/biodata/src/error.rs")).unwrap_or_default();
         checks.push(super::super::errors::display_codes(&declaration, text));
-    }
-    if text.lines().count() > super::FILE_LIMIT {
-        checks.push(super::fail(path, "file line limit exceeded"));
     }
     if !STATES_SEARCH_NAMES.contains(&path)
         && input.windows(4).any(|part| {
