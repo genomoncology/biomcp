@@ -7,6 +7,9 @@ tooling_source=${BIOMCP_RELEASE_TOOLING_SOURCE:-$PWD}
 tooling_revision=${BIOMCP_TOOLING_REVISION:-$revision}
 cold=${BIOMCP_RELEASE_COLD:-0}
 report=${BIOMCP_RELEASE_REPORT:-$PWD/dist/cold-report.json}
+cargo_build_jobs=${CARGO_BUILD_JOBS:-4}
+job_workers=${BIOMCP_JOB_WORKERS:-4}
+export BIOMCP_JOB_WORKERS="$job_workers"
 stage() {
   name=$1
   shift
@@ -37,7 +40,7 @@ build() {
 stage build build run --rm "$@" --user "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$PWD:/source" -v "$tooling_source:/tooling" -w /source \
   -e CARGO_HOME=/cargo \
-  -e CARGO_BUILD_JOBS=2 -e "BIOMCP_BUILD_REVISION=$revision" -e "BIOMCP_TOOLING_REVISION=$tooling_revision" \
+  -e "CARGO_BUILD_JOBS=$cargo_build_jobs" -e "BIOMCP_BUILD_REVISION=$revision" -e "BIOMCP_TOOLING_REVISION=$tooling_revision" \
   "$BUILD_IMAGE" /bin/bash -c '
     set -euo pipefail
     python_series=$(python3 release/toolchain.py get python | tr -d .)
@@ -58,6 +61,7 @@ stage build build run --rm "$@" --user "$(id -u):$(id -g)" -e HOME=/tmp \
   '
 # The install process sees the artifacts and copied proof, without the checkout.
 stage install docker run --rm "$@" --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e "BIOMCP_JOB_WORKERS=$job_workers" \
   -v "$PWD/dist:/artifacts:ro" -v "$PWD/proof:/proof:ro" \
   -v "$PWD/dist:/output" \
   "$BUILD_IMAGE" /bin/bash -c '

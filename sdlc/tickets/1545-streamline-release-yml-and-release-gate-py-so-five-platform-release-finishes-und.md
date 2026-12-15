@@ -1,6 +1,7 @@
 # 1545 — Streamline release.yml and release/gate.py so five-platform release finishes under one hour
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ba825618f279cfa836d76eb8c25a260b314249c6
 
 ## Outcome
 

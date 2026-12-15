@@ -152,8 +152,9 @@ def installed(args):
         return
     results = []
     suite_timeout = None
-    def check(kind, binary, server_args=("serve",), declared_tools=None):
-        nonlocal suite_timeout
+    full_suite_channel = None
+    def check(kind, binary, server_args=("serve",), declared_tools=None, run_suite=False):
+        nonlocal suite_timeout, full_suite_channel
         if hashlib.sha256(binary.read_bytes()).hexdigest() != record["binary_sha256"]:
             raise ValueError(kind + " installed bytes differ from the candidate")
         check_runtime(binary.read_bytes(), record["platform"])
@@ -161,15 +162,25 @@ def installed(args):
             results.append({"artifact": kind, "platform": record["platform"], **row})
             print(json.dumps(results[-1]), flush=True)
         completed = smoke(binary, executable, fixtures, record["version"], server_args, suite_timeout,
-                          python=args.python)
-        if suite_timeout is None:
-            # The first channel's time sets every later channel's limit.
-            suite_timeout = completed["timeout_seconds"]
+                          python=args.python, run_suite=run_suite)
+        if run_suite:
+            if suite_timeout is None:
+                # The first channel's time sets every later channel's limit.
+                suite_timeout = completed["timeout_seconds"]
+            full_suite_channel = kind
+        elif full_suite_channel is None:
+            raise ValueError("channel smoke requires a prior full-suite verification on the candidate bytes")
         if declared_tools is not None and sorted(completed["tools"]) != sorted(declared_tools):
             raise ValueError("desktop manifest tools differ from installed server")
-        results.append({"artifact": kind, "platform": record["platform"], "result": "pass", **{key: value for key, value in completed.items() if key not in ("tools", "checks")}, "checks": ["candidate-bytes"] + (["windows-static-crt"] if record["platform"].startswith("win_") else []) + completed["checks"]})
+        row = {"artifact": kind, "platform": record["platform"], "result": "pass",
+               "binary_sha256": record["binary_sha256"],
+               **{key: value for key, value in completed.items() if key not in ("tools", "checks")},
+               "checks": ["candidate-bytes"] + (["windows-static-crt"] if record["platform"].startswith("win_") else []) + completed["checks"]}
+        if not run_suite:
+            row["suite_verified_by"] = full_suite_channel
+        results.append(row)
         print(json.dumps(results[-1]), flush=True)
-    check("wheel", install_wheel(wheel, root / "venv", root, args.python))
+    check("wheel", install_wheel(wheel, root / "venv", root, args.python), run_suite=True)
     bundle = next(output.glob("*.mcpb"))
     extension = root / "desktop-extension"
     with zipfile.ZipFile(bundle) as package:
@@ -222,6 +233,8 @@ def installed(args):
         subprocess.run([bash, (source / "release/install.sh").as_posix(), "--version", record["version"]], env=download_env, check=True)
     check("download-install-script", public_destination / ("biomcp" + suffix))
     if not homebrew(output, root, check):
+        if sys.platform == "darwin":
+            raise ValueError("Homebrew is required on macOS")
         results.append({"artifact": "homebrew-formula", "platform": record["platform"], "result": "deferred", "reason": "Homebrew is unavailable"})
     (args.report or root / "report.json").write_text(json.dumps(results, indent=2) + "\n")
     print(json.dumps(results))
@@ -245,9 +258,23 @@ def staged_homebrew(args):
     print(json.dumps(rows), flush=True)
 
 
+HOMEBREW_FALLBACKS = (Path("/opt/homebrew/bin/brew"), Path("/usr/local/bin/brew"))
+
+
+def find_brew():
+    brew = shutil.which("brew")
+    if brew:
+        return brew
+    if sys.platform == "darwin":
+        for candidate in HOMEBREW_FALLBACKS:
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
+    return None
+
+
 def homebrew(output, root, check, staged=False):
     """Install the candidate in an owned local tap and remove the whole prefix."""
-    brew = shutil.which("brew")
+    brew = find_brew()
     if not brew:
         return False
     brew_repo = subprocess.check_output([brew, "--repository"], text=True).strip()

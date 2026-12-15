@@ -20,8 +20,9 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  CARGO_BUILD_JOBS: '2'
-  RUST_TEST_THREADS: '2'
+  CARGO_BUILD_JOBS: '4'
+  RUST_TEST_THREADS: '4'
+  BIOMCP_JOB_WORKERS: '4'
 
 jobs:
   candidate:
@@ -105,8 +106,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-          # The schema comparison checks that the baseline's source commit is an ancestor.
-          fetch-depth: ${{ matrix.platform == 'manylinux_2_28_x86_64' && 2147483647 || 1 }}
+          fetch-depth: 1
           fetch-tags: false
       - name: Read release tool pins
         id: tools
@@ -115,11 +115,11 @@ jobs:
           BOOTSTRAP_PYTHON: ${{ runner.os == 'Windows' && 'python' || 'python3' }}
         run: '"$BOOTSTRAP_PYTHON" release/toolchain.py outputs >> "$GITHUB_OUTPUT"'
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        if: runner.os != 'Linux' || matrix.platform == 'manylinux_2_28_x86_64'
+        if: runner.os != 'Linux'
         with:
           python-version: ${{ steps.tools.outputs.python }}
       - name: Install the pinned Rust toolchain
-        if: runner.os != 'Linux' || matrix.platform == 'manylinux_2_28_x86_64'
+        if: runner.os != 'Linux'
         shell: bash
         run: |
           python release/toolchain.py python-check
@@ -133,16 +133,6 @@ jobs:
             ~/.cargo/git
             .release-cache
           key: release-${{ matrix.platform }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml', 'release/toolchain.json') }}
-      - name: Check formatting, lint and tests on Linux x86_64
-        if: matrix.platform == 'manylinux_2_28_x86_64'
-        run: |
-          cargo install cargo-deny --version "${{ steps.tools.outputs.cargo_deny }}" --locked
-          python -m pip install "uv==${{ steps.tools.outputs.uv }}"
-          df -h . "${TMPDIR:-/tmp}"
-          trap 'df -h . "${TMPDIR:-/tmp}"' EXIT
-          make fmt lint test docs-check plain-cli-build mcp-interop
-          du -sh target/debug
-          cargo clean --profile dev
       - name: Build native artifacts
         if: runner.os != 'Linux'
         shell: bash
@@ -170,17 +160,57 @@ jobs:
         env:
           BUILD_IMAGE: ${{ matrix.image }}
         run: make release-linux
-      - name: Compare the candidate schemas with the release baseline, byte for byte
-        if: matrix.platform == 'manylinux_2_28_x86_64'
-        run: make schema-release-exact
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-${{ matrix.platform }}
           path: dist
           if-no-files-found: error
 
+  source-checks:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          # The schema comparison checks that the baseline's source commit is an ancestor.
+          fetch-depth: 2147483647
+          fetch-tags: false
+      - name: Read release tool pins
+        id: tools
+        shell: bash
+        run: python3 release/toolchain.py outputs >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ steps.tools.outputs.python }}
+      - name: Install the pinned Rust toolchain
+        shell: bash
+        run: |
+          python release/toolchain.py python-check
+          python release/toolchain.py install-rust
+      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+        if: github.ref_type != 'tag'
+        with:
+          path: |
+            target
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: release-source-checks-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml', 'release/toolchain.json') }}
+      - name: Check formatting, lint, tests, interop and exact release schemas on Linux x86_64
+        run: |
+          cargo install cargo-deny --version "${{ steps.tools.outputs.cargo_deny }}" --locked
+          python -m pip install "uv==${{ steps.tools.outputs.uv }}"
+          df -h . "${TMPDIR:-/tmp}"
+          trap 'df -h . "${TMPDIR:-/tmp}"' EXIT
+          make fmt lint test docs-check plain-cli-build mcp-interop schema-release-exact
+          du -sh target/debug
+          cargo clean --profile dev
+
   stage:
-    needs: [candidate, qualify]
+    needs: [candidate, qualify, source-checks]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

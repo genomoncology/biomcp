@@ -98,7 +98,7 @@ class TimeoutConfiguration(unittest.TestCase):
 class InstalledCli(unittest.TestCase):
     def test_suite_limit_allows_runner_slowdown(self):
         from unittest.mock import patch
-        from release.smoke import case_suite, later_suite_timeout
+        from release.smoke import case_suite, later_suite_timeout, suite_threads
         summary = 'test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out'
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -118,8 +118,15 @@ class InstalledCli(unittest.TestCase):
                             'os.environ', BIOMCP_JOB_WORKERS=workers):
                         completed = case_suite(['runner'], None, root, root, limit)
                     self.assertEqual(completed['elapsed_seconds'], elapsed)
-                    run.assert_called_once_with(['runner', '--test-threads', '1' if workers == '1' else '2'], env=None,
+                    run.assert_called_once_with(['runner', '--test-threads', workers], env=None,
                                                 cwd=root, capture_output=True, text=True, timeout=limit)
+        clean_env = {k: v for k, v in os.environ.items() if k not in ('BIOMCP_JOB_WORKERS', 'RUST_TEST_THREADS')}
+        with patch.dict('os.environ', clean_env, clear=True), patch('release.smoke.os.cpu_count', return_value=8):
+            self.assertEqual(suite_threads(), 4)
+        with patch.dict('os.environ', clean_env, clear=True), patch('release.smoke.os.cpu_count', return_value=2):
+            self.assertEqual(suite_threads(), 2)
+        with patch.dict('os.environ', {**clean_env, 'RUST_TEST_THREADS': '3'}, clear=True):
+            self.assertEqual(suite_threads(), 3)
 
     def test_suite_limit_stops_real_hung_child(self):
         script = """
@@ -228,73 +235,115 @@ else:
                 print(json.dumps({'bootstrap_walk': 'pass', **bootstrap,
                                   'installed_cases': 'not-run', 'candidate': 'synthetic-local-bootstrap'}))
 
+    def _write_synthetic_gate_fixture(self, root, fail=''):
+        output = root / 'dist'
+        output.mkdir()
+        log = root / 'executed.jsonl'
+        runner_log = root / 'runner-calls.jsonl'
+        binary = root / 'biomcp'
+        binary.write_text(f'#!{sys.executable}\nLOG = {str(log)!r}\nFAIL = {fail!r}\n' + CANDIDATE)
+        binary.chmod(0o755)
+        record = {'distribution': 'biomcp-cli', 'version': '1.0.0', 'platform': platform_tag(False),
+                  'profile': 'release', 'cargo_profile': {'debug_assertions': False, 'opt_level': '3'},
+                  'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'revision': 'a' * 40}
+        write_payloads(output)
+        wheel(output, binary, record)
+        binary_archive(output, binary, record['platform'])
+        manifest_tools = [{'name': 'wrong-tool'}] if fail == 'manifest-tools' else [{'name': 'biomcp'}]
+        manifest = {'name': 'biomcp', 'version': '1.0.0', 'tools': manifest_tools,
+                    'server': {'entry_point': 'server/biomcp', 'mcp_config': {'command': '${__dirname}/server/biomcp', 'args': ['serve']}}}
+        with zipfile.ZipFile(output / 'synthetic.mcpb', 'w') as bundle:
+            bundle.writestr('manifest.json', json.dumps(manifest))
+            bundle.writestr('server/biomcp', binary.read_bytes())
+            for name in ('LICENSE', 'THIRD-PARTY-NOTICES.txt'):
+                if fail != name:
+                    bundle.writestr(name, (output / name).read_bytes())
+            if fail == 'unexpected':
+                bundle.writestr('unexpected.txt', 'unexpected')
+        registry = {'name': 'io.github.genomoncology/biomcp', 'version': '1.0.0', 'packages': [
+            {'registryType': 'pypi', 'identifier': 'biomcp-cli', 'version': '1.0.0', 'transport': {'type': 'stdio'},
+             'packageArguments': [{'type': 'positional', 'value': 'serve'}]}]}
+        (output / 'server.json').write_text(json.dumps(registry))
+        (output / 'biomcp.rb').write_text('class Biomcp < Formula\nend\n')
+        scratch = root / 'install'
+        (scratch / 'fixtures').mkdir(parents=True)
+        selected_python = root / 'selected-python.exe'
+        selected_python.write_text(f'#!{sys.executable}\nimport os, sys\nos.execv({sys.executable!r}, [{sys.executable!r}, *sys.argv[1:]])\n')
+        selected_python.chmod(0o755)
+        runner = scratch / 'case-runner'
+        record_call = (f'import json, sys\n'
+                       f'with open({str(runner_log)!r}, "a") as stream:\n'
+                       f'    stream.write(json.dumps([sys.argv[0], *sys.argv[1:]]) + "\\n")\n')
+        handoff = (f'import os, subprocess\nselected = os.environ.get("BIOMCP_TEST_PYTHON")\n'
+                   f'assert selected == {str(selected_python)!r}, selected\n'
+                   'subprocess.run([selected, "-c", "pass"], check=True)\n' if not fail else '')
+        runner.write_text(f'#!{sys.executable}\n' + record_call + handoff + 'print("test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out")\n')
+        runner.chmod(0o755)
+        tool = runner.with_name("tool-runner")
+        tool.write_text(runner.read_text())
+        tool.chmod(0o755)
+        return output, scratch, binary, record, log, runner_log, selected_python
+
+    def _write_synthetic_brew(self, root, binary):
+        repo = root / 'brew-repo'
+        (repo / 'bin').mkdir(parents=True)
+        brew = repo / 'bin/brew'
+        brew.write_text(
+            f'#!{sys.executable}\n'
+            'import pathlib, shutil, sys\n'
+            f'REPO = {str(repo)!r}\n'
+            f'CANDIDATE = pathlib.Path({str(binary)!r})\n'
+            'if sys.argv[1:] == ["--repository"]:\n'
+            '    print(REPO)\n'
+            'elif sys.argv[1:4] == ["install", "--formula", "--ignore-dependencies"]:\n'
+            '    prefix = pathlib.Path(__file__).resolve().parent.parent\n'
+            '    formula = prefix / "Library/Taps/biomcp/homebrew-candidate/Formula/biomcp.rb"\n'
+            '    assert formula.is_file(), formula\n'
+            '    target = prefix / "bin/biomcp"\n'
+            '    shutil.copy2(CANDIDATE, target)\n'
+            '    target.chmod(0o755)\n'
+            'else:\n'
+            '    sys.exit("unexpected brew arguments: " + repr(sys.argv[1:]))\n'
+        )
+        brew.chmod(0o755)
+        git_env = {**os.environ, 'GIT_CONFIG_NOSYSTEM': '1', 'HOME': str(root)}
+        subprocess.run(['git', 'init', '--quiet', str(repo)], env=git_env, check=True)
+        subprocess.run(['git', '-C', str(repo), 'add', 'bin/brew'], env=git_env, check=True)
+        subprocess.run(['git', '-C', str(repo), '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                        'commit', '--quiet', '-m', 'Add synthetic brew'], env=git_env, check=True)
+        return repo / 'bin'
+
     def test_installed_cli_rows_bind_results_and_fail_on_cli_exit(self):
-        for fail in ('', 'version', 'health', 'commit', 'LICENSE', 'THIRD-PARTY-NOTICES.txt', 'unexpected'):
+        for fail in ('', 'version', 'health', 'commit', 'LICENSE', 'THIRD-PARTY-NOTICES.txt', 'unexpected', 'manifest-tools'):
             with self.subTest(fail=fail), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                output = root / 'dist'
-                output.mkdir()
-                log = root / 'executed.jsonl'
-                binary = root / 'biomcp'
-                binary.write_text(f'#!{sys.executable}\nLOG = {str(log)!r}\nFAIL = {fail!r}\n' + CANDIDATE)
-                binary.chmod(0o755)
-                record = {'distribution': 'biomcp-cli', 'version': '1.0.0', 'platform': platform_tag(False),
-                          'profile': 'release', 'cargo_profile': {'debug_assertions': False, 'opt_level': '3'},
-                          'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'revision': 'a' * 40}
-                write_payloads(output)
-                wheel(output, binary, record)
-                binary_archive(output, binary, record['platform'])
-                manifest = {'name': 'biomcp', 'version': '1.0.0', 'tools': [{'name': 'biomcp'}],
-                            'server': {'entry_point': 'server/biomcp', 'mcp_config': {'command': '${__dirname}/server/biomcp', 'args': ['serve']}}}
-                with zipfile.ZipFile(output / 'synthetic.mcpb', 'w') as bundle:
-                    bundle.writestr('manifest.json', json.dumps(manifest))
-                    bundle.writestr('server/biomcp', binary.read_bytes())
-                    for name in ('LICENSE', 'THIRD-PARTY-NOTICES.txt'):
-                        if fail != name:
-                            bundle.writestr(name, (output / name).read_bytes())
-                    if fail == 'unexpected':
-                        bundle.writestr('unexpected.txt', 'unexpected')
-                registry = {'name': 'io.github.genomoncology/biomcp', 'version': '1.0.0', 'packages': [
-                    {'registryType': 'pypi', 'identifier': 'biomcp-cli', 'version': '1.0.0', 'transport': {'type': 'stdio'},
-                     'packageArguments': [{'type': 'positional', 'value': 'serve'}]}]}
-                (output / 'server.json').write_text(json.dumps(registry))
-                scratch = root / 'install'
-                (scratch / 'fixtures').mkdir(parents=True)
-                selected_python = root / 'selected-python.exe'
-                selected_python.write_text(f'#!{sys.executable}\nimport os, sys\nos.execv({sys.executable!r}, [{sys.executable!r}, *sys.argv[1:]])\n')
-                selected_python.chmod(0o755)
-                runner = scratch / 'case-runner'
-                handoff = (f'import os, subprocess\nselected = os.environ.get("BIOMCP_TEST_PYTHON")\n'
-                           f'assert selected == {str(selected_python)!r}, selected\n'
-                           'subprocess.run([selected, "-c", "pass"], check=True)\n' if not fail else '')
-                runner.write_text(f'#!{sys.executable}\n' + handoff + 'print("test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out")\n')
-                runner.chmod(0o755)
-                tool = runner.with_name("tool-runner")
-                tool.write_text(runner.read_text())
-                tool.chmod(0o755)
+                output, scratch, binary, record, log, runner_log, selected_python = self._write_synthetic_gate_fixture(root, fail)
+                brew_bin = self._write_synthetic_brew(root, binary)
                 env = {**os.environ, 'ONCOKB_API_KEY': 'synthetic-must-not-inherit'}
-                # Homebrew has separate installation proof; this fixture uses the shared gate on five channels.
                 if 'BIOMCP_JOB_WORKERS' in env:
                     env['BIOMCP_TEST_FIRST_OPENS'] = env['BIOMCP_JOB_WORKERS']
-                env['PATH'] = os.defpath
+                env['PATH'] = str(brew_bin) + os.pathsep + os.defpath
                 result = subprocess.run([sys.executable, 'release/gate.py', '--prepared', '--artifacts', str(output),
                                          '--scratch', str(scratch), '--python', str(selected_python)], env=env,
                                         capture_output=True, text=True, timeout=machine_wait(120))
                 if fail:
                     self.assertNotEqual(result.returncode, 0)
                     message = ('unexpected desktop bundle members' if fail in ('LICENSE', 'THIRD-PARTY-NOTICES.txt', 'unexpected')
+                               else 'desktop manifest tools differ' if fail == 'manifest-tools'
                                else 'installed CLI commit differs' if fail == 'commit' else 'installed CLI command failed')
                     self.assertIn(message, result.stderr)
                     continue
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 rows = json.loads((scratch / 'report.json').read_text())
                 cli = [row for row in rows if 'command' in row]
-                self.assertEqual(len(cli), 15)
+                channels = ('wheel', 'desktop-extension', 'mcp-registry', 'install-script',
+                            'download-install-script', 'homebrew-formula')
+                self.assertEqual(len(cli), 3 * len(channels))
                 executed = [json.loads(line) for line in log.read_text().splitlines()]
                 staged = [call for call in executed if Path(call['binary']).parent.name.startswith('.biomcp-install.')]
                 self.assertEqual([call['args'] for call in staged], [['version']])
                 self.assertEqual(Path(staged[0]['binary']).parent.parent, (scratch / 'download-installer-bin').resolve())
-                for artifact in ('wheel', 'desktop-extension', 'mcp-registry', 'install-script', 'download-install-script'):
+                for artifact in channels:
                     selected = [row for row in cli if row['artifact'] == artifact]
                     self.assertEqual([row['command'] for row in selected], [['version'], ['version', '--verbose'], ['health', '--offline']])
                     self.assertEqual(selected[0]['output'], 'biomcp 1.0.0\n')
@@ -305,10 +354,74 @@ else:
                         self.assertEqual(row['platform'], record['platform'])
                         self.assertEqual(row['result'], 'pass')
                         self.assertTrue(any(call['args'] == row['command'] and call['binary'] != str(binary) for call in executed))
-                suites = [row for row in rows if row.get('result') == 'pass' and 'checks' in row]
-                self.assertTrue(suites)
-                self.assertTrue(all('all-cases-and-trials' in row['checks'] for row in suites))
-                self.assertTrue(all(row['trials'] == 2 for row in suites))
+                suites = {row['artifact']: row for row in rows if row.get('result') == 'pass' and 'checks' in row}
+                self.assertEqual(set(suites), set(channels))
+                # Only the primary installed wheel runs tool-runner --proofs and case-runner;
+                # byte-identical channels 2-6 run every channel-specific proof without repeating trials.
+                runner_calls = [json.loads(line) for line in runner_log.read_text().splitlines()]
+                self.assertEqual([Path(call[0]).name for call in runner_calls], ['tool-runner', 'case-runner'])
+                wheel_row = suites['wheel']
+                self.assertEqual(wheel_row['verification'], 'full-suite')
+                self.assertEqual(wheel_row['binary_sha256'], record['binary_sha256'])
+                self.assertIn('candidate-bytes', wheel_row['checks'])
+                self.assertIn('runner-proofs', wheel_row['checks'])
+                self.assertIn('all-cases-and-trials', wheel_row['checks'])
+                self.assertEqual(wheel_row['trials'], 2)
+                self.assertNotIn('suite_verified_by', wheel_row)
+                for artifact in channels[1:]:
+                    row = suites[artifact]
+                    self.assertEqual(row['verification'], 'channel-smoke')
+                    self.assertEqual(row['suite_verified_by'], 'wheel')
+                    self.assertEqual(row['binary_sha256'], record['binary_sha256'])
+                    for check_name in ('candidate-bytes', 'schemas', 'help', 'concurrent-first-opens',
+                                       'version', 'mcp-all-stdout', 'ordinary-cache-created'):
+                        self.assertIn(check_name, row['checks'])
+                    self.assertNotIn('runner-proofs', row['checks'])
+                    self.assertNotIn('all-cases-and-trials', row['checks'])
+
+    def test_missing_homebrew_fails_closed_on_macos_and_defers_elsewhere(self):
+        import argparse
+        from unittest.mock import patch
+        from release import gate
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fallback = root / 'opt/homebrew/bin/brew'
+            fallback.parent.mkdir(parents=True)
+            fallback.write_text('#!/bin/sh\n')
+            fallback.chmod(0o755)
+            with patch.object(gate.shutil, 'which', return_value=None), patch.object(
+                    gate.sys, 'platform', 'darwin'), patch.object(gate, 'HOMEBREW_FALLBACKS', (fallback,)):
+                self.assertEqual(gate.find_brew(), str(fallback))
+            with patch.object(gate.shutil, 'which', return_value=None), patch.object(
+                    gate.sys, 'platform', 'darwin'), patch.object(gate, 'HOMEBREW_FALLBACKS', (root / 'absent',)):
+                self.assertIsNone(gate.find_brew())
+            with patch.object(gate.shutil, 'which', return_value=None), patch.object(
+                    gate.sys, 'platform', 'linux'), patch.object(gate, 'HOMEBREW_FALLBACKS', (fallback,)):
+                self.assertIsNone(gate.find_brew())
+
+        for platform_name in ('darwin', 'linux'):
+            with self.subTest(platform=platform_name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                output, scratch, _, record, _, _, selected_python = self._write_synthetic_gate_fixture(root)
+                args = argparse.Namespace(artifacts=output, scratch=scratch, report=None,
+                                          prepared=True, prepare_only=False, python=str(selected_python))
+                with patch.object(gate.sys, 'platform', platform_name), patch.object(
+                        gate, 'find_brew', return_value=None):
+                    if platform_name == 'darwin':
+                        with self.assertRaisesRegex(ValueError, 'Homebrew is required on macOS'):
+                            gate.installed(args)
+                        self.assertFalse((scratch / 'report.json').exists())
+                    else:
+                        gate.installed(args)
+                        rows = json.loads((scratch / 'report.json').read_text())
+                        deferred = [row for row in rows if row['artifact'] == 'homebrew-formula']
+                        self.assertEqual(deferred, [{
+                            'artifact': 'homebrew-formula',
+                            'platform': record['platform'],
+                            'result': 'deferred',
+                            'reason': 'Homebrew is unavailable',
+                        }])
 
 
 

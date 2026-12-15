@@ -92,7 +92,7 @@ def check():
                 raise ValueError('release.yml duplicates a ' + field + ' pin')
         if literal.search(text):
             raise ValueError('release.yml duplicates a release tool pin')
-        for job in ('candidate', 'qualify'):
+        for job in ('candidate', 'qualify', 'source-checks'):
             body = re.search(r'(?ms)^  ' + job + r':\n(.*?)(?=^  [a-z-]+:\n|\Z)', text)
             if not body or 'release/toolchain.py outputs' not in body[1] or 'id: tools' not in body[1]:
                 raise ValueError('release.yml ' + job + ' must read the release tool manifest')

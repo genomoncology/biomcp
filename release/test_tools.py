@@ -30,17 +30,21 @@ class DesktopTools(unittest.TestCase):
                             "sys.exit(19)\n")
             stub.chmod(0o755)
             extra = ["--label", "example.owner=release check", "--network", "none"]
-            env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
-                       ARGUMENT_RECORD=str(recorded))
-            result = subprocess.run(
-                [sys.executable, str(ROOT / "release/container_check.py"),
-                 "candidate", "arm64", str(root), "1.0.0", *extra],
-                env=env, capture_output=True, text=True, check=False)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertEqual(json.loads(recorded.read_text()),
-                             ["run", "--rm", "--memory", "2g", "--cpus", "2",
-                              "--platform", "linux/arm64", *extra, "--entrypoint",
-                              "/usr/bin/sha256sum", "candidate", "/usr/local/bin/biomcp"])
+            for workers, expected_cpus in ((None, str(min(4, os.cpu_count() or 4))), ('2', str(min(2, os.cpu_count() or 4)))):
+                with self.subTest(workers=workers):
+                    env = {k: v for k, v in os.environ.items() if k != "BIOMCP_JOB_WORKERS"}
+                    env.update(PATH=str(root) + os.pathsep + os.environ["PATH"], ARGUMENT_RECORD=str(recorded))
+                    if workers is not None:
+                        env["BIOMCP_JOB_WORKERS"] = workers
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "release/container_check.py"),
+                         "candidate", "arm64", str(root), "1.0.0", *extra],
+                        env=env, capture_output=True, text=True, check=False)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(json.loads(recorded.read_text()),
+                                     ["run", "--rm", "--memory", "2g", "--cpus", expected_cpus,
+                                      "--platform", "linux/arm64", *extra, "--entrypoint",
+                                      "/usr/bin/sha256sum", "candidate", "/usr/local/bin/biomcp"])
 
     def check(self, root):
         return subprocess.run([sys.executable, str(ROOT / "release/tools.py"), "--root", str(root)], capture_output=True, text=True, check=False)

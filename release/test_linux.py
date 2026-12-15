@@ -38,7 +38,7 @@ if sys.argv[1:] == ['--proof-metadata']:
                       {'name': excluded, 'requires_repository_python': True}]))
 else:
     assert sys.argv[1:5] == ['--proofs', '--exact', '--skip', excluded], sys.argv
-    assert sys.argv[5:] == ['--test-threads', '2'], sys.argv
+    assert sys.argv[5:] == ['--test-threads', os.environ['EXPECTED_THREADS']], sys.argv
     defect = os.environ.get('PROOF_DEFECT')
     passed = 0 if defect == 'zero' else 1 if defect == 'missing' else 2
     filtered = 2 if defect == 'extra-filter' else 1
@@ -166,10 +166,11 @@ class LinuxContainers(unittest.TestCase):
                             '-c', 'user.email=fixture@example.org', 'commit',
                             '--allow-empty', '-qm', 'Initialize fixture'], check=True)
             record = root / 'docker.jsonl'
+            expected_threads = str(min(4, os.cpu_count() or 4))
             env = environment(root)
             env.update(PATH=str(bindir) + os.pathsep + os.environ['PATH'],
                        BUILD_IMAGE='build-image', DOCKER_RECORD=str(record), BIOMCP_BUILD_REVISION='a' * 40,
-                       TOOL_FIXTURE=TOOL, PROOF_DEFECT=defect,
+                       TOOL_FIXTURE=TOOL, PROOF_DEFECT=defect, EXPECTED_THREADS=expected_threads,
                        GATE_FIXTURE='ROWS = ' + repr(REPORT) + '\n' + GATE)
             result = subprocess.run(['make', 'release-linux', 'CONTAINER_ARGS=' + shlex.join(extra).replace('$', '$$')],
                                     cwd=root, env=env, capture_output=True, text=True)
@@ -236,11 +237,14 @@ class LinuxContainers(unittest.TestCase):
                                         '<revision>' if arg.startswith('BIOMCP_BUILD_REVISION=') else arg
                                         for arg in row]
                 self.assertEqual(normalize(labeled), normalize(plain))
+        expected_threads = str(min(4, os.cpu_count() or 4))
+        self.assertIn('CARGO_BUILD_JOBS=4', baseline[0])
+        self.assertIn('BIOMCP_JOB_WORKERS=4', baseline[1])
         self.assertEqual([row[-1] for row in baseline[3:14]],
                          ['/usr/local/bin/biomcp', 'zlib1g', '/usr/share/doc/biomcp/runtime-zlib.sha256',
                           '/usr/share/doc/biomcp/LICENSE',
                           '/usr/share/doc/biomcp/THIRD-PARTY-NOTICES.txt', SCHEMA_ID, 'help', 'serve',
-                          '--proof-metadata', '2', '2'])
+                          '--proof-metadata', expected_threads, expected_threads])
 
     def test_container_rejects_old_missing_or_wrong_digest_zlib(self):
         for defect in ('zlib-old', 'zlib-missing', 'zlib-digest'):

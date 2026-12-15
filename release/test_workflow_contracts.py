@@ -11,7 +11,7 @@ from release.workflow import PLATFORMS
 class HostedWorkflow(unittest.TestCase):
     def test_native_gate_names_actual_tooling_after_retaining_the_producer(self):
         workflow = Path('.github/workflows/release.yml').read_text()
-        qualify = workflow.split('\n  qualify:\n')[1].split('\n  stage:\n')[0]
+        qualify = workflow.split('\n  qualify:\n')[1].split('\n  source-checks:\n')[0]
         producer = qualify.index('python release/artifacts.py build --revision "$GITHUB_SHA" --output dist')
         retained = qualify.index('name: producer-${{ matrix.platform }}')
         gate = qualify.index('python release/gate.py --artifacts dist')
@@ -45,7 +45,7 @@ class HostedWorkflow(unittest.TestCase):
 
     def test_native_sections_keep_room_above_the_slowest_platform(self):
         # Intel Mac qualified at 119m44s, and all five platforms share these jobs.
-        qualify = Path('.github/workflows/release.yml').read_text().split('\n  qualify:\n')[1].split('\n  stage:\n')[0]
+        qualify = Path('.github/workflows/release.yml').read_text().split('\n  qualify:\n')[1].split('\n  source-checks:\n')[0]
         recover = Path('.github/workflows/recover-section.yml').read_text()
         self.assertEqual(re.findall(r'timeout-minutes: (\d+)', qualify), ['180'])
         self.assertEqual(re.findall(r'^    timeout-minutes: (\d+)', recover, re.M), ['180'])
@@ -113,16 +113,27 @@ class HostedWorkflow(unittest.TestCase):
 
     def test_native_bootstrap_quality_and_staged_formula_are_exercised(self):
         workflow = Path('.github/workflows/release.yml').read_text()
-        qualify = workflow.split('\n  qualify:\n')[1].split('\n  stage:\n')[0]
+        self.assertIn("  CARGO_BUILD_JOBS: '4'\n", workflow)
+        self.assertIn("  RUST_TEST_THREADS: '4'\n", workflow)
+        self.assertIn("  BIOMCP_JOB_WORKERS: '4'\n", workflow)
+        qualify = workflow.split('\n  qualify:\n')[1].split('\n  source-checks:\n')[0]
+        source_checks = workflow.split('\n  source-checks:\n')[1].split('\n  stage:\n')[0]
+        stage = workflow.split('\n  stage:\n')[1].split('\n  staged-homebrew:\n')[0]
         bootstrap = qualify.split('uses: actions/setup-python@')[0]
         self.assertIn("runner.os == 'Windows' && 'python' || 'python3'", bootstrap)
-        self.assertIn('make fmt lint test', qualify)
-        checks = qualify.split('make fmt lint test docs-check', 1)[1]
-        # The MCP client check runs on the release commit with the pinned uv it needs (1415).
-        self.assertTrue(checks.startswith(' plain-cli-build mcp-interop\n'), checks[:80])
-        self.assertIn('python -m pip install "uv==${{ steps.tools.outputs.uv }}"', qualify)
-        self.assertLess(checks.index('cargo clean --profile dev'), checks.index('run: make release-linux'))
-        self.assertIn("matrix.platform == 'manylinux_2_28_x86_64'", qualify)
+        self.assertIn('run: make release-linux', qualify)
+        self.assertNotIn('make fmt lint test', qualify)
+        self.assertNotIn('schema-release-exact', qualify)
+        self.assertIn('needs: candidate', source_checks)
+        self.assertIn('runs-on: ubuntu-24.04', source_checks)
+        self.assertIn('fetch-depth: 2147483647', source_checks)
+        self.assertIn('make fmt lint test', source_checks)
+        checks = source_checks.split('make fmt lint test docs-check', 1)[1]
+        # The MCP client check and exact release schema check run before cleaning dev artifacts.
+        self.assertTrue(checks.startswith(' plain-cli-build mcp-interop schema-release-exact\n'), checks[:100])
+        self.assertIn('python -m pip install "uv==${{ steps.tools.outputs.uv }}"', source_checks)
+        self.assertLess(source_checks.index('schema-release-exact'), source_checks.index('cargo clean --profile dev'))
+        self.assertIn('needs: [candidate, qualify, source-checks]', stage)
         self.assertIn('--staged-formula staged/biomcp.rb', workflow)
         self.assertIn('needs: [candidate, stage, staged-homebrew, staged-payload]', workflow)
         self.assertNotIn('Ian approved BioMCP', workflow)

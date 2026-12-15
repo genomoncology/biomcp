@@ -16,9 +16,24 @@ RUNNER_SETUP = ('mkdir /tmp/check && '
                 'cp -R /proof/fixtures /tmp/check/fixtures && exec "$@"')
 
 
+def container_cpus():
+    host = os.cpu_count() or 4
+    requested = os.environ.get("BIOMCP_JOB_WORKERS", "").strip()
+    if requested:
+        try:
+            value = int(requested)
+        except ValueError:
+            raise ValueError("BIOMCP_JOB_WORKERS must be a positive integer") from None
+        if value < 1:
+            raise ValueError("BIOMCP_JOB_WORKERS must be a positive integer")
+        return max(1, min(value, host))
+    return min(4, host)
+
+
 def main():
     image, arch, proof, version, *extra_args = sys.argv[1:]
-    common = ["docker", "run", "--rm", "--memory", "2g", "--cpus", "2", "--platform", "linux/" + arch] + extra_args
+    cpus = container_cpus()
+    common = ["docker", "run", "--rm", "--memory", "2g", "--cpus", str(cpus), "--platform", "linux/" + arch] + extra_args
     checksum = subprocess.check_output(common + ["--entrypoint", "/usr/bin/sha256sum", image, "/usr/local/bin/biomcp"], text=True).split()[0]
     require(checksum == hashlib.sha256((Path(proof) / "biomcp").read_bytes()).hexdigest(), "container binary differs from the candidate")
     pin = manifest()['runtime-zlib']
@@ -53,12 +68,12 @@ def main():
     for name in exclusions:
         selection.extend(["--skip", name])
     proofs = case_suite(executable + selection, os.environ.copy(), Path.cwd(),
-                        Path(proof) / "fixtures", expected_filtered=len(exclusions))
+                        Path(proof) / "fixtures", expected_filtered=len(exclusions), threads=cpus)
     require(proofs["trials"] == len(metadata) - len(exclusions),
             "container proof count differs from declared selection")
     checks.append("runner-proofs")
     executable += ["/tmp/check/case-runner"]
-    summary = case_suite(executable, os.environ.copy(), Path.cwd(), Path(proof) / "fixtures")
+    summary = case_suite(executable, os.environ.copy(), Path.cwd(), Path(proof) / "fixtures", threads=cpus)
     checks.append("all-cases-and-trials")
     print(json.dumps({"artifact": "docker", "platform": "linux/" + arch, "result": "pass", "checks": checks,
                       "runtime_zlib": {"package": pin["package"], "archive_sha256": receipt},

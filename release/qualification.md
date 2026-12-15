@@ -93,7 +93,7 @@ The runtime container installs its packages only from the dated Debian snapshot 
 | Cold Linux matrix | `make release-cold COLD_REPORT="$EVIDENCE/cold-report.json"` | A host with Docker and both pinned images; `snapshot.debian.org` reachable for the `debian-snapshot` date in `release/toolchain.json`; empty container homes; existing command collects every failed stage across both architectures |
 | Cold Linux architecture retry | `make release-linux CONTAINER_ARGS="--platform linux/$ARCH"` | Selected main with `BIOMCP_RELEASE_COLD=1`, `BIOMCP_BUILD_REVISION="$MAIN_REVISION"`, corresponding pinned `BUILD_IMAGE` and owned `BIOMCP_RELEASE_REPORT`; `snapshot.debian.org` reachable for the `debian-snapshot` date in `release/toolchain.json`; only that architecture's existing cold recipe |
 
-On macOS, a gate without Homebrew exits zero and marks `homebrew-formula` as `deferred` in its report. That section did not run: require `pass` there, as the hosted jobs do.
+On macOS, `release/gate.py` fails closed if Homebrew is unavailable instead of marking `homebrew-formula` as `deferred`; require `pass` there, as the hosted jobs do.
 
 Label x86_64 container runs on an arm64 host as emulated. They do not replace the native Linux x86_64 result. The cold matrix retains product outputs in `cold-artifacts-amd64` and `cold-artifacts-arm64`, then removes its temporary prepared proofs. Final hosted native ZIPs also do not currently retain runner executables. If a later consumer needs `PROOF`, prepare it once from the same main source with the existing command above, then retain and reuse it.
 

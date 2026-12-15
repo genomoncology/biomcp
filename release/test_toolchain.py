@@ -87,7 +87,7 @@ if sys.argv[1:] == ['machete', '--version']:
                             tool = 'sh /tmp/rustup-init' if flag == '--default-toolchain' else 'cargo install cargo-deny'
                             return text.replace(original, tool + ' ' + flag + value)
                         mutations.append((name, inject_pin))
-            for occurrence in (1, 2):
+            for occurrence in (1, 2, 3):
                 def remove_reader(text, occurrence=occurrence):
                     marker = 'release/toolchain.py outputs'
                     parts = text.split(marker)

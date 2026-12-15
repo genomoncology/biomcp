@@ -124,7 +124,22 @@ def cache_first_opens(binary, root, workers=FIRST_OPEN_PROCESSES):
     return record
 
 
-def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=None, python=sys.executable):
+def suite_threads():
+    """Choose runner test threads from the job budget, test setting, or runner cores."""
+    for name in ("BIOMCP_JOB_WORKERS", "RUST_TEST_THREADS"):
+        raw = os.environ.get(name, "").strip()
+        if raw:
+            try:
+                value = int(raw)
+            except ValueError:
+                raise ValueError(f"{name} must be a positive integer") from None
+            if value < 1:
+                raise ValueError(f"{name} must be a positive integer")
+            return value
+    return min(4, os.cpu_count() or 4)
+
+
+def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=None, python=sys.executable, run_suite=True):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory).resolve()
         env = environment(root)
@@ -163,6 +178,9 @@ def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=Non
         checks.extend(["version", "mcp-all-stdout"])
         require(any((root / "cache").rglob("*.sqlite")), "first tool call did not create the cache")
         checks.append("ordinary-cache-created")
+        if not run_suite:
+            phase("complete")
+            return {"tools": tools, "checks": checks, "verification": "channel-smoke"}
         interpreter = shutil.which(python)
         require(interpreter is not None, "proof Python interpreter is unavailable: " + python)
         env.update(BIOMCP_TEST_EXECUTABLE=str(binary), BIOMCP_TEST_FIXTURES=str(fixtures),
@@ -175,14 +193,14 @@ def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=Non
         summary = case_suite([str(runner)], env, root, fixtures, timeout)
         checks.append("all-cases-and-trials")
         phase("complete")
-        return {"tools": tools, "checks": checks, **summary}
+        return {"tools": tools, "checks": checks, "verification": "full-suite", **summary}
 
 
-def case_suite(command, env, root, fixtures, timeout=None, expected_filtered=None):
+def case_suite(command, env, root, fixtures, timeout=None, expected_filtered=None, threads=None):
     started = time.monotonic()
     try:
-        threads = min(2, int(os.environ.get("BIOMCP_JOB_WORKERS", "2")))
-        result = subprocess.run(command + ["--test-threads", str(threads)], env=env, cwd=root,
+        workers = suite_threads() if threads is None else threads
+        result = subprocess.run(command + ["--test-threads", str(workers)], env=env, cwd=root,
                                 capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         raise ValueError(f"installed cases did not finish within the {timeout:.0f} second limit "
