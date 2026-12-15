@@ -310,12 +310,17 @@ class MutationCommands(unittest.TestCase):
         for args in native_calls:
             self.assertEqual([args[i + 1] for i, arg in enumerate(args)
                               if arg == '--test-package'],
-                             ['biomcp', 'biomcp-fetch', 'biomcp-query'])
+                             ['biomcp', 'biomcp-fetch', 'biomcp-query',
+                              'biomcp-adapters', 'biomcp-types', 'biodata-convert-example'])
             self.assertEqual([arg.removeprefix('--cargo-arg=') for arg in args
                               if arg.startswith('--cargo-arg=')],
-                             ['--locked', '--test=cases', '--test=fetch', '--test=query',
-                              '--package=biomcp',
-                              '--package=biomcp-fetch', '--package=biomcp-query'])
+                             ['--locked', '--lib',
+                              '--test=cases', '--test=fetch', '--test=query',
+                              '--test=query_refusals', '--test=adapters', '--test=mapped_refusals',
+                              '--test=types', '--test=convert_example',
+                              '--package=biomcp', '--package=biomcp-fetch', '--package=biomcp-query',
+                              '--package=biomcp-adapters', '--package=biomcp-types',
+                              '--package=biodata-convert-example'])
         self.assertEqual(run['args'][run['args'].index('--baseline') + 1], 'run')
         self.assertEqual((run['build'], run['tests']), ('2', '2'))
         self.assertEqual(run['revision'], value['candidate'])
@@ -373,6 +378,32 @@ class MutationCommands(unittest.TestCase):
         report = self.report()
         self.assertEqual(report['selection'], summary)
         self.assertEqual(set(report['unrun']), set(value['inventory']) - set(value['selected']))
+
+    def test_plan_excludes_test_support_crate_from_product_scope(self):
+        helper = 'crates/biomcp-test-support/src/helper.rs'
+        types_file = 'crates/biomcp-types/src/lib.rs'
+        converter = 'crates/biodata-convert-example/src/main.rs'
+        self.source(helper, 'pub fn stub() {}\n')
+        self.source(types_file, 'pub fn kind() {}\n')
+        self.source(converter, 'fn main() {}\n')
+        self.commit('add support, types and converter sources')
+        self.previous = self.git('rev-parse', 'HEAD').stdout.strip()
+        self.source(helper, 'pub fn stub() -> bool { true }\n')
+        self.source(types_file, 'pub fn kind() -> bool { true }\n')
+        self.source(converter, 'fn main() { let _ = true; }\n')
+        self.commit('change support, types and converter sources')
+        value = self.prepare('--measure')
+        self.assertNotIn(helper, value['files'])
+        self.assertIn(types_file, value['files'])
+        self.assertIn(converter, value['files'])
+        self.assertNotIn(helper, [row['file'] for row in value['selection']['files']])
+        self.assertNotIn(helper, value['selection']['no_eligible_changed_files'])
+        calls = [json.loads(line)['args'] for line in (self.root / 'cargo-calls.jsonl').read_text().splitlines()]
+        list_call = next(args for args in calls if '--list' in args)
+        planned_files = [list_call[i + 1] for i, arg in enumerate(list_call) if arg == '--file']
+        self.assertNotIn(helper, planned_files)
+        self.assertIn(types_file, planned_files)
+        self.assertIn(converter, planned_files)
 
     def test_short_selection_reports_unrepresented_files_without_widening_limit(self):
         first, second, mapped, empty, _ = self.varied_inventory()

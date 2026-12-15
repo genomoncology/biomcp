@@ -28,6 +28,10 @@ RULE_FILES = ('crates/biomcp-query/src/status.rs', 'crates/biomcp-query/src/**/n
               'crates/biomcp-fetch/src/*request*.rs')
 CATEGORIES = {'CaughtMutant': 'caught', 'MissedMutant': 'survivors',
               'Unviable': 'unviable', 'Timeout': 'timeouts'}
+TEST_PACKAGES = ('biomcp', 'biomcp-fetch', 'biomcp-query',
+                 'biomcp-adapters', 'biomcp-types', 'biodata-convert-example')
+TEST_PROGRAMS = ('cases', 'fetch', 'query', 'query_refusals',
+                 'adapters', 'mapped_refusals', 'types', 'convert_example')
 
 
 def save(path, value):
@@ -117,14 +121,13 @@ def native_args():
     # READ_WRITE and URI have disjoint bits: OR and XOR produce identical flags.
     equivalent = (r'^crates/biomcp-fetch/src/cache\.rs:76:47: replace \| with \^ '
                   r'in Cache::owned_connection$')
-    return ['cargo', 'mutants', '--no-shuffle', '--test-package', 'biomcp',
-            '--test-package', 'biomcp-fetch', '--test-package', 'biomcp-query',
+    return ['cargo', 'mutants', '--no-shuffle',
+            *[arg for pkg in TEST_PACKAGES for arg in ('--test-package', pkg)],
             '--exclude-re', equivalent,
-            # fetch and query are each crate's one test program (1454).
-            '--cargo-arg=--locked', '--cargo-arg=--test=cases', '--cargo-arg=--test=fetch',
-            '--cargo-arg=--test=query',
-            '--cargo-arg=--package=biomcp', '--cargo-arg=--package=biomcp-fetch',
-            '--cargo-arg=--package=biomcp-query']
+            # Every mutated crate's integration test programs and library unit tests (1454, 1531).
+            '--cargo-arg=--locked', '--cargo-arg=--lib',
+            *(f'--cargo-arg=--test={name}' for name in TEST_PROGRAMS),
+            *(f'--cargo-arg=--package={pkg}' for pkg in TEST_PACKAGES)]
 
 
 def tool_version(deadline, log, extra_env=None):
@@ -224,7 +227,9 @@ def plan(args):
     candidate = git('rev-parse', 'HEAD')
     previous = git('rev-parse', '--verify', args.previous + '^{commit}')
     tracked = git('ls-files', 'crates').splitlines()
-    product = [p for p in tracked if '/src/' in p and p.endswith('.rs')]
+    product = [p for p in tracked
+               if '/src/' in p and p.endswith('.rs')
+               and not p.startswith('crates/biomcp-test-support/')]
     changed = git('diff', '--name-only', previous, candidate, '--', 'crates').splitlines()
     files = [p for p in changed if p in product]
     changed_files = files.copy()

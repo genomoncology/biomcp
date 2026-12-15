@@ -1,6 +1,7 @@
 # 1531 — Include adapter, types, and converter test programs in release/mutations.py
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 5c612aaf2dab35aa1b49cfdf56fc2b53bb599a6e
 
 ## Outcome
 
