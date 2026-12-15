@@ -417,7 +417,7 @@
               "type": "null"
             }
           ],
-          "description": "Exact approval letter ID. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.\nOnly with --source drugsfda. Only with section approvals."
+          "description": "FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.\nOnly with --source drugsfda. Only with section approvals."
         },
         "every_version": {
           "description": "Read every version. In order up to the limit, instead of halving. Only with section label-history.",

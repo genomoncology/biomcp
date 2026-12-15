@@ -1,6 +1,7 @@
 # 1534 — Clarify approvals document_id accepts only FDA letter IDs
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 35706a1d03788587d33dd00bb36babca481919de
 
 ## Outcome
 

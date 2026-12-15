@@ -3392,7 +3392,7 @@ Options:
           To YYYY[-MM[-DD]], inclusive. Approvals or label-history.
 
       --document-id <document_id>
-          Exact approval letter ID. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
+          FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
           Only with --source drugsfda. Only with section approvals.
 
       --every-version[=<every_version>]
@@ -3471,7 +3471,7 @@ Paging: --limit and --offset; --section-limit and --section-offset are the same 
 - `--civic-profile`: CIViC profile. Selects a molecular profile for this drug. Only with --source civic. Value form: integer; example: --civic-profile 5117.
 - `--decision-from`: From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda.
 - `--decision-to`: To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.
-- `--document-id`: Exact approval letter ID. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
+- `--document-id`: FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
 Only with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255.
 - `--every-version`: Read every version. In order up to the limit, instead of halving. Only with section label-history. Value form: boolean; example: --every-version.
 - `--evidence-level`: A–E

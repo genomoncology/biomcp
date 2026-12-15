@@ -1952,7 +1952,7 @@ A source-selected drug request echoed with a native ID after name resolution, ot
 | `civic_profile` | integer or null | CIViC profile. Selects a molecular profile for this drug. Only with --source civic. Optional. |
 | `decision_from` | [Reply_PartialDate](#reply_partialdate) or null | From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
 | `decision_to` | [Reply_PartialDate](#reply_partialdate) or null | To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
-| `document_id` | [Reply_Text](#reply_text) or null | Exact approval letter ID. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.<br />Only with --source drugsfda. Only with section approvals. Optional. |
+| `document_id` | [Reply_Text](#reply_text) or null | FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.<br />Only with --source drugsfda. Only with section approvals. Optional. |
 | `every_version` | boolean | Read every version. In order up to the limit, instead of halving. Only with section label-history. Optional. |
 | `evidence_level` | list of [Reply_CivicEvidenceLevel](#reply_civicevidencelevel) | A–E<br />Native CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_significance` | [Reply_CivicEvidenceSignificance](#reply_civicevidencesignificance) or null | Significance<br />Native CIViC evidence significance, such as resistance or sensitivityresponse.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |

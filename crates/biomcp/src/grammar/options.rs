@@ -49,7 +49,7 @@ pub(crate) fn options(request: &Request) -> BTreeMap<Box<str>, Box<str>> {
             continue;
         }
         let resolved = super::validation::resolve(&schema, property);
-        let Some(placeholder) = placeholder(property, resolved) else {
+        let Some(placeholder) = placeholder(verb, entity, name, property, resolved) else {
             continue;
         };
         let array = super::property_type(property) == Some("array");
@@ -160,7 +160,16 @@ fn is_date(resolved: &Value) -> bool {
 }
 
 /// A fill-in form for the option: a date, a number range, a short choice list, or a kind.
-fn placeholder(property: &Value, resolved: &Value) -> Option<String> {
+fn placeholder(
+    verb: &str,
+    entity: &str,
+    name: &str,
+    property: &Value,
+    resolved: &Value,
+) -> Option<String> {
+    if (verb, entity, name) == ("get", "drug", "document_id") {
+        return Some("<LETTER_DOC_ID>".into());
+    }
     if let Some(choices) = resolved.get("enum").and_then(Value::as_array) {
         let words: Vec<_> = choices.iter().filter_map(Value::as_str).collect();
         return Some(if words.len() <= 6 {

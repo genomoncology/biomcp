@@ -18,6 +18,7 @@ pub(super) fn check(env: &Environment) -> Result<(), String> {
     examples(&hosted, false)?;
     cdx_shared_fields(env, &entities, &hosted)?;
     faers_drug(&tools)?;
+    approvals_document_id(&entities, &tools)?;
     for (verb, entity, id) in biomcp_types::command_paths() {
         let name = format!("{verb}_{entity}").replace('-', "_");
         let tool = tools
@@ -160,6 +161,33 @@ fn faers_drug(tools: &[Value]) -> Result<(), String> {
     if description != "FAERS drug names; OR." {
         return Err(format!(
             "typed FAERS drug lost its owning description: {description}"
+        ));
+    }
+    Ok(())
+}
+fn approvals_document_id(entities: &[Value], tools: &[Value]) -> Result<(), String> {
+    let description = tools
+        .iter()
+        .find(|tool| tool.get("name") == Some(&json!("get_drug")))
+        .and_then(|tool| tool.pointer("/inputSchema/properties/document_id/description"))
+        .and_then(Value::as_str)
+        .ok_or("typed get_drug document_id description")?;
+    if !description.contains("Letter PDF ID only") || !description.contains("not Label PDFs") {
+        return Err(format!(
+            "typed get_drug document_id must clarify Letter-only IDs: {description}"
+        ));
+    }
+    let drug_tool = entities
+        .iter()
+        .find(|tool| tool.get("name") == Some(&json!("drug")))
+        .and_then(|tool| tool["description"].as_str())
+        .ok_or("typed drug description")?;
+    if !drug_tool.contains("Letter document_id")
+        || !drug_tool.contains("not Label PDFs")
+        || !drug_tool.contains("label-history")
+    {
+        return Err(format!(
+            "typed drug description must clarify Letter-only document_id: {drug_tool}"
         ));
     }
     Ok(())

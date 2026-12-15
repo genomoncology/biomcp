@@ -41,6 +41,9 @@
             "--section-offset"
           ]
         },
+        "/result/commands/0/arguments/*/description": {
+          "includes": "FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.\nOnly with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255. List IDs and types with --fields=application_docs.id,application_docs.type."
+        },
         "/result/commands/0/examples": {
           "count": 1
         },

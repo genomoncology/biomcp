@@ -16,6 +16,16 @@
         "--document-id",
         "68968"
       ],
+      "mcp": [
+        "get",
+        "drug",
+        "NDA202155",
+        "approvals",
+        "--source",
+        "drugsfda",
+        "--document-id",
+        "68968"
+      ],
       "expect": {
         "/status": "partial",
         "/result/approvals/state": "unavailable",

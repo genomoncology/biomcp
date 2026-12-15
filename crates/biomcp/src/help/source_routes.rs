@@ -47,8 +47,8 @@ pub(crate) const ROUTES: &[Route] = &[
         entity: "drug",
         source: "drugsfda",
         cli: "get drug NDA021588 approvals --source drugsfda --document-id 64255",
-        typed: r#"Get approvals: source=drugsfda. One document_id per read."#,
-        note: "List approvals first for application_docs IDs. Read one letter per call. Check the letter for its stated purpose.",
+        typed: r#"Get approvals: source=drugsfda. One Letter document_id per read (not Label PDFs; use label-history for labels)."#,
+        note: "List approvals first for application_docs Letter IDs (not Label PDFs; use label-history for labels). Read one letter per call. Check the letter for its stated purpose.",
     },
     Route {
         entity: "disease",
