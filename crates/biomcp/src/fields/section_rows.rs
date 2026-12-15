@@ -17,6 +17,9 @@ pub(super) fn standalone(schema: &Value, call: &Call, reply: &str) -> Vec<List> 
     if call.entity == "disease" && reply == "disease-validity" && requested(call, "gene_validity") {
         return items(schema);
     }
+    if call.entity == "drug" && reply == "drug-batch" {
+        return drug_batch_standalone(schema, call);
+    }
     let paths: &[(&[&str], bool)] = match (call.entity.as_str(), reply) {
         ("adverse-event", "adverse-event-drugs") if requested(call, "drugs") => {
             &[(&["drugs", "records"], true)]
@@ -44,18 +47,56 @@ pub(super) fn standalone(schema: &Value, call: &Call, reply: &str) -> Vec<List> 
         .map_or_else(Vec::new, |result| {
             let mut fields = rows(schema, &[Step::Key("result".into())], result, paths);
             if reply == "drug-label" {
-                for label in &mut fields {
-                    label.row.names.retain(|name| name == "identity");
-                    label.row.paths.retain(|path| {
-                        path.starts_with("identity.")
-                            || path == "label.data.search"
-                            || path.starts_with("label.data.search.")
-                    });
-                    label.row.kept.insert("hint".into());
-                }
+                narrow_drug_label(&mut fields);
             }
             fields
         })
+}
+
+fn narrow_drug_label(fields: &mut [List]) {
+    for label in fields {
+        label.row.names.retain(|name| name == "identity");
+        label.row.paths.retain(|path| {
+            path.starts_with("identity.")
+                || path == "label.data.search"
+                || path.starts_with("label.data.search.")
+        });
+        label.row.kept.insert("hint".into());
+    }
+}
+
+fn drug_batch_standalone(schema: &Value, call: &Call) -> Vec<List> {
+    let base = [
+        Step::Key("result".into()),
+        Step::Key("items".into()),
+        Step::Each,
+        Step::Key("result".into()),
+        Step::Key("data".into()),
+    ];
+    let body_data = |kind: &str| {
+        let body = schema.pointer("/$defs/Reply_DrugBatchBody")?;
+        variants(body, schema).into_iter().find_map(|branch| {
+            (branch
+                .pointer("/properties/kind/const")
+                .and_then(Value::as_str)
+                == Some(kind))
+            .then(|| branch.pointer("/properties/data"))
+            .flatten()
+        })
+    };
+    if call.words.iter().map(String::as_str).eq(["markets"]) {
+        return body_data("markets").map_or_else(Vec::new, |data| {
+            rows(schema, &base, data, &[(&["markets"], true)])
+        });
+    }
+    if call.words.iter().map(String::as_str).eq(["label"]) {
+        return body_data("label").map_or_else(Vec::new, |data| {
+            let mut fields = rows(schema, &base, data, &[(&[], false)]);
+            narrow_drug_label(&mut fields);
+            fields
+        });
+    }
+    Vec::new()
 }
 
 const CAPPED: &[(&[&str], bool)] = &[(&["items", "items"], true)];

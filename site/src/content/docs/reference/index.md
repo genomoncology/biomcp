@@ -6,7 +6,7 @@ goal: Find the reference page for a command, entity, source, option, exit code
   or MCP tool.
 reader: A BioMCP user or agent looking up an exact fact
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-15
 ---
 
 Look up a command, a source or a reply field.
@@ -19,7 +19,7 @@ Look up a command, a source or a reply field.
 - [Reply envelope](/reference/envelope/): statuses, source states, reasons, use groups and error codes.
 - [Exit codes](/reference/error-codes/): what each exit code means.
 - [Glossary](/concepts/glossary/): terms for sources, records and paging.
-- [Reply schemas](/reference/schemas/): the 154 reply schemas and the commands that return them.
+- [Reply schemas](/reference/schemas/): the 155 reply schemas and the commands that return them.
 - [Command map from 0.9](/reference/upgrade-map/): what happened to each 0.9 command.
 - [MCP tools](/reference/mcp-server/): the 3 tools the server offers.
 

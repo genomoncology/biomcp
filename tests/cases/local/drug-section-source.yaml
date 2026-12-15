@@ -33,7 +33,7 @@
       ],
       "exit": 2,
       "expect": {
-        "/error/option": "section"
+        "/error/option": "--section"
       }
     }
   ]

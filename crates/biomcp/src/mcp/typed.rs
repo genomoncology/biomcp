@@ -159,11 +159,7 @@ fn build_catalog(
                 .collect();
             let description = description::render(verb, entity, &schema, &sources, &excluded);
             let mut input = arguments::input_with_limit(&schema, enum_limit);
-            forms::advertise(
-                &mut input,
-                &forms::forms(verb, &schema),
-                (verb, entity) == ("get", "drug"),
-            );
+            forms::advertise(&mut input, &forms::forms(verb, &schema), false);
             forms::unadvertise(&mut input, &schema);
             let caller_schema = catalog::caller_schema(schema, verb, entity, &excluded);
             let canonical = json!({"name":name(verb, entity),
@@ -316,9 +312,6 @@ fn command_call(
             let steps = refusal::split(root, (verb, entity), &schema, &values, &refused, chosen);
             if !steps.is_empty() {
                 usage.next = steps;
-                if (verb, entity) == ("get", "drug") {
-                    usage.message = Some(ErrorMessage::DrugGetOneId);
-                }
             } else if (verb, entity) == ("get", "cell-line")
                 && refused.cause == ErrorMessage::ArgumentValue
                 && let Some(step) = values

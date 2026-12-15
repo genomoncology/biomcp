@@ -55,3 +55,15 @@ steps:
       /query/source: mychem
       /sources/0/reason: bad-reply
     max_bytes: 9000
+  - run: [get, drug, pembrolizumab, adalimumab]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: partial
+      /result/items: {count: 2}
+      /result/items/*/input: [pembrolizumab, adalimumab]
+      /result/items/0/status: partial
+      /result/items/0/result/data/header/id: CHEMBL3137343
+      /result/items/1/status: partial
+      /result/items/1/result/data/header/id: CHEMBL1201580
+    max_bytes: 18432

@@ -471,6 +471,10 @@ crates/biomcp-types/src/cell_line/response.rs::CellLineVariationMatch.terms | an
 crates/biomcp-types/src/cell_line/response.rs::CellLineXrefs | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/cell_line/search.rs::CellLineSearchCommand | request | seeded: request, selector or research tool
 crates/biomcp-types/src/cell_line/search.rs::CommandFields | request | seeded, not in the classification: request, selector or research tool
+crates/biomcp-types/src/drug/batch.rs::DrugBatch | section-holder | batch drug get reply items in caller order
+crates/biomcp-types/src/drug/batch.rs::DrugBatchBody | section-holder | scalar drug get reply body carried inside one batch item
+crates/biomcp-types/src/drug/batch.rs::DrugBatchItem | section-holder | per-item status, sources and scalar payload in a batch drug get reply
+crates/biomcp-types/src/drug/batch.rs::DrugBatchItem.input | the caller's drug identifier or name for this batch item, echoed as typed
 crates/biomcp-types/src/drug/civic.rs::DrugCivicClaim | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/civic.rs::DrugCivicPage | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/civic.rs::DrugCivicStreams | section-holder | seeded: reply card, page, section or computed aggregate
@@ -534,6 +538,8 @@ crates/biomcp-types/src/drug/name_match.rs::DrugNameMatch | match | seeded: BioM
 crates/biomcp-types/src/drug/name_selector.rs::DrugNameSelector | request | seeded: request, selector or research tool
 crates/biomcp-types/src/drug/purple_book.rs::DrugPurpleBookPage | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/purple_book_product.rs::DrugPurpleBookProducts | section-holder | seeded: reply card, page, section or computed aggregate
+crates/biomcp-types/src/drug/query.rs::BatchFields | request | checked fields of a batch drug get query
+crates/biomcp-types/src/drug/query.rs::DrugBatchGet | request | batch drug get query for 2 to 20 drug IDs or names
 crates/biomcp-types/src/drug/query.rs::DrugGet | request | seeded: request, selector or research tool
 crates/biomcp-types/src/drug/query.rs::GetFields | request | seeded: request, selector or research tool
 crates/biomcp-types/src/drug/query.rs::NativeDrugId | request | seeded, not in the classification: request, selector or research tool

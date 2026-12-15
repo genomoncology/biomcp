@@ -182,12 +182,13 @@ pub use response::{
 };
 mod drug;
 pub use drug::{
-    DEFAULT_DRUG_APPROVALS_LIMIT, DrugApprovals, DrugApprovalsPart, DrugCard, DrugCivic,
-    DrugCivicClaim, DrugCivicPage, DrugCivicPart, DrugCivicStreams, DrugEssentialMedicineDecision,
-    DrugEssentialMedicineListing, DrugEssentialMedicines, DrugFdaCandidate, DrugFdaDocument,
-    DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaOriginalApproval, DrugFdaPage,
-    DrugFdaProduct, DrugFdaProperty, DrugFdaSort, DrugFdaSubmission, DrugFdaSupplementPurpose,
-    DrugGet, DrugHeader, DrugIndicationRow, DrugIndications, DrugIndicationsPart, DrugInteractions,
+    DEFAULT_DRUG_APPROVALS_LIMIT, DrugApprovals, DrugApprovalsPart, DrugBatch, DrugBatchBody,
+    DrugBatchGet, DrugBatchItem, DrugCard, DrugCivic, DrugCivicClaim, DrugCivicPage, DrugCivicPart,
+    DrugCivicStreams, DrugEssentialMedicineDecision, DrugEssentialMedicineListing,
+    DrugEssentialMedicines, DrugFdaCandidate, DrugFdaDocument, DrugFdaIngredient,
+    DrugFdaLatestSubmission, DrugFdaOriginalApproval, DrugFdaPage, DrugFdaProduct, DrugFdaProperty,
+    DrugFdaSort, DrugFdaSubmission, DrugFdaSupplementPurpose, DrugGet, DrugHeader,
+    DrugIndicationRow, DrugIndications, DrugIndicationsPart, DrugInteractions,
     DrugInteractionsPart, DrugLabel, DrugLabelExcerpt, DrugLabelFragment, DrugLabelHistory,
     DrugLabelHistoryPart, DrugLabelMatches, DrugLabelPart, DrugLabelText, DrugLevelCount,
     DrugMarket, DrugMarketState, DrugMarkets, DrugMarketsGet, DrugNameMatch, DrugNameResolution,

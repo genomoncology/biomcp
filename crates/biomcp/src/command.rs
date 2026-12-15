@@ -1,5 +1,6 @@
 //! Shared command interpretation and typed outcomes for CLI and MCP.
 mod context;
+mod drug_batch;
 mod encoding;
 mod query;
 mod recheck;
@@ -207,6 +208,12 @@ pub(crate) fn execute(
         Action::KeyHelp(source) => key_help(source, encoding),
         Action::Sync { bundle } => sync::run(fetch, bundle, encoding),
         Action::SyncPurpleBookFile { path } => sync::run_file(fetch, &path, encoding),
+        Action::Run {
+            request: Request::GetDrugBatch(query),
+            fresh,
+        } => drug_batch::run(
+            fetch, settings, &query, fresh, globals, encoding, allow_save,
+        ),
         Action::Run {
             request: Request::GetDrug(query),
             fresh,

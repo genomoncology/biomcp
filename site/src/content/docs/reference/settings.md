@@ -18,6 +18,7 @@ All top-level settings are optional. [Write config.json](/getting-started/api-ke
 | `command_timeout_seconds` | positive integer | 20 | `{"command_timeout_seconds":30}` | Overall command deadline, in seconds. |
 | `disable_sources` | array of strings | `[]` | `{"disable_sources":["noncommercial","licensed"]}` | Source names or supported use groups to exclude. See [source exclusions](/sources/#turn-sources-off). |
 | `drug_approvals_limit` | positive integer | 10 | `{"drug_approvals_limit":20}` | Default page size for drug approval records, from 1 to 50. |
+| `drug_batch_bytes` | positive integer | 16384 | `{"drug_batch_bytes":32768}` | Total item bytes allowed in one multi-drug get reply. |
 | `drug_label_bytes` | positive integer | 16384 | `{"drug_label_bytes":24576}` | Total bytes allowed for drug label text in one reply. |
 | `drug_name_lookup_seconds` | positive integer | 8 | `{"drug_name_lookup_seconds":12}` | Longest a search spends finding which drug a typed name means and its other names, in seconds. A lookup that runs out of time makes the reply `partial`. |
 | `drug_search_name_limit` | positive integer | 30 | `{"drug_search_name_limit":12}` | Maximum names to consider when widening a drug search. |

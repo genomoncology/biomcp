@@ -3,7 +3,7 @@ use crate::{Ctx, gene};
 
 use crate::Outcome;
 pub use biomcp_adapters::decl::Bundle;
-use biomcp_types::Request;
+use biomcp_types::{ReplyBody, Request};
 /// Typed action before an interface spells command arguments.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Action {
@@ -99,6 +99,12 @@ pub fn run_with_arm_projection(
         Request::GetDisease(query) => crate::disease::get(cx, query),
         Request::SearchDrug(query) => drug_search(cx, query),
         Request::GetDrug(query) => crate::drug::get(cx, query),
+        Request::GetDrugBatch(query) => crate::status::empty(
+            (biomcp_types::DrugBatch {
+                items: Box::default(),
+            })
+            .with_query(query.clone()),
+        ),
         Request::GetWhoMedicine(query) => crate::drug::who::get(cx, query),
         Request::GetDrugMarkets(query) => crate::drug::markets::get(cx, query),
         Request::VariantAssertions(query) => crate::variant::assertions::get(cx, query),

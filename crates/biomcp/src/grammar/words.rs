@@ -93,13 +93,18 @@ pub(super) fn unknown(
         .via;
     let is_id =
         |word: &str| super::rewrite::request(via, verb, entity, json!({"input": [word]})).is_ok();
-    let (word, candidate, place) = first(&schema, value, explicit)?;
-    let candidate = candidate.filter(|candidate| first(&schema, candidate, explicit).is_none());
+    let (word, candidate, place) = first(entity, &schema, value, explicit)?;
+    let candidate =
+        candidate.filter(|candidate| first(entity, &schema, candidate, explicit).is_none());
     let (message, next) = if entity == "drug" && word.eq_ignore_ascii_case("biosimilars") {
+        let query_input = match value.get("input")? {
+            Value::Array(items) => items.first()?,
+            other => other,
+        };
         let next = super::recovery::checked(
             biomcp_types::Rewrite::Direct,
             ("search", "drug"),
-            json!({"query": value.get("input")?, "source": biomcp_types::DrugSource::PurpleBook}),
+            json!({"query": query_input, "source": biomcp_types::DrugSource::PurpleBook}),
         );
         (ErrorMessage::DrugBiosimilarsSection, next)
     } else {
@@ -230,7 +235,12 @@ fn refusal(
 
 /// The first word not understood, where it stood, and the corrected call: the nearest section
 /// in its place, or a word after a section moved before the sections.
-fn first(schema: &Value, value: &Value, explicit: bool) -> Option<(String, Option<Value>, Place)> {
+fn first(
+    entity: &str,
+    schema: &Value,
+    value: &Value,
+    explicit: bool,
+) -> Option<(String, Option<Value>, Place)> {
     let property = schema.pointer("/properties/section")?;
     let sections = sections(schema)?;
     let trailing = property.get("x-trailing-section") == Some(&json!(true)) && !explicit;
@@ -280,7 +290,9 @@ fn first(schema: &Value, value: &Value, explicit: bool) -> Option<(String, Optio
             .is_some_and(|word| {
                 plain(word)
                     && !known(&sections, word)
-                    && (near(word, &sections).is_some() || known(&others, word))
+                    && (near(word, &sections).is_some()
+                        || known(&others, word)
+                        || (entity == "drug" && word.eq_ignore_ascii_case("biosimilars")))
             })
     })?;
     let word = input.remove(index).as_str()?.to_owned();
@@ -312,16 +324,6 @@ fn elsewhere() -> Vec<biodata::Text> {
         .filter_map(|(verb, entity, _)| sections(&super::validation::schema(verb, entity)?))
         .flat_map(|list| list.into_vec())
         .collect()
-}
-
-/// Words before a known section can be IDs if the section rules leave them unclaimed.
-pub(super) fn unambiguous_ids(entity: &str, words: &[&str]) -> Option<()> {
-    let own = sections(&super::validation::schema("get", entity)?)?;
-    let other = elsewhere();
-    words
-        .iter()
-        .all(|word| plain(word) && near(word, &own).is_none() && !known(&other, word))
-        .then_some(())
 }
 
 /// A section's spelling without case, dashes, underscores or a plural s.

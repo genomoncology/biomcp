@@ -1,16 +1,26 @@
 feature: drug-label
-story: Both spellings of a multiple-name label request offer an individual call for each drug.
-live_check: Local argument validation.
+story: Both space-separated and comma-separated multiple-ID label requests run as one batch get drug call.
+live_check: Recorded synthetic label fixture plus offline multi-name batch parsing check.
+replay: drug/label-find
 steps:
+  - run: [get, drug, "11111111-1111-1111-1111-111111111111", "22222222-2222-2222-2222-222222222222", label, --source, openfda-label, --label-section, clinical_studies]
+    expect: &recorded-batch
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /result/items: {count: 2}
+      /result/items/*/input: ["11111111-1111-1111-1111-111111111111", "22222222-2222-2222-2222-222222222222"]
+  - run: [get, drug, "11111111-1111-1111-1111-111111111111,22222222-2222-2222-2222-222222222222", label, --source, openfda-label, --label-section, clinical_studies]
+    expect: *recorded-batch
   - run: [get, drug, Xeljanz, Olumiant, label]
     offline: true
-    exit: 2
-    expect: &individual-labels
-      /error/message: drug get takes one ID per call. Use the individual calls in next.
-      /next: {count: 2}
-      /next/0/args: {includes_all_of: [get, drug, Xeljanz, label]}
-      /next/1/args: {includes_all_of: [get, drug, Olumiant, label]}
+    exit: 4
+    expect: &offline-batch-names
+      /schema: biomcp.drug-batch/1
+      /status: failed
+      /query/input: [Xeljanz, Olumiant]
+      /result/items: {count: 2}
+      /result/items/*/input: [Xeljanz, Olumiant]
   - run: [get, drug, "Xeljanz,Olumiant", label]
     offline: true
-    exit: 2
-    expect: *individual-labels
+    exit: 4
+    expect: *offline-batch-names

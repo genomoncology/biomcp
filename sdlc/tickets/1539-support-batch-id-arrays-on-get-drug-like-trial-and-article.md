@@ -1,6 +1,7 @@
 # 1539 — Support batch id arrays on get drug like trial and article
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 955d11c717da1b0f7c12694fd640c6e7f143688b
 
 ## Outcome
 

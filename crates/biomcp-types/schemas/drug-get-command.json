@@ -101,10 +101,10 @@
       "type": "string"
     }
   },
-  "$id": "biomcp.drug-get-command/2",
+  "$id": "biomcp.drug-get-command/3",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Retrieve a drug by source ID, brand or generic name, with explicit source-scoped sections.",
+  "description": "Retrieve one or up to 20 drugs by source ID, brand or generic name, with explicit source-scoped sections.",
   "properties": {
     "civic_cursor": {
       "anyOf": [
@@ -215,8 +215,13 @@
       "type": "array"
     },
     "input": {
-      "$ref": "#/$defs/Text",
-      "description": "Source ID or full brand or generic name (fda-dsc requires the communication UUID). Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines",
+      "description": "1–20 source IDs or full brand or generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array",
       "x-positional": 0
     },
     "label_section": {
@@ -261,8 +266,8 @@
       },
       "title": "Source sections.",
       "type": "array",
-      "x-positional": 1,
-      "x-section-rule": "Named disclosures of the selected source, each its own part of one reply; empty means identity only."
+      "x-section-rule": "Named disclosures of the selected source, each its own part of one reply; empty means identity only.",
+      "x-trailing-section": true
     },
     "section_limit": {
       "description": "Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).\nElse 1–50; label-history opens at most 10 PDFs.",
@@ -308,6 +313,7 @@
   "title": "DrugGetCommand",
   "type": "object",
   "x-reply-query-titles": [
+    "DrugBatchGet",
     "DrugWhoGet",
     "DrugMarketsGet"
   ]

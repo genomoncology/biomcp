@@ -110,15 +110,15 @@
         "get",
         "drug",
         "imatinib",
-        "bogussection"
+        "eligibility"
       ],
       "offline": true,
       "exit": 2,
       "is_error": true,
       "expect": {
         "/error/code": "usage.arguments",
-        "/error/option": "bogussection",
-        "/error/message": "unknown section: error.option is not a section of this record; valid_values lists them",
+        "/error/option": "eligibility",
+        "/error/message": "unknown section: error.option was read as a section, not an ID; valid_values lists the sections; to read it as an ID, give it first or use --section",
         "/error/valid_values": {
           "includes": "targets"
         },

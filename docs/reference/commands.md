@@ -2352,7 +2352,7 @@ Commands:
   diagnostic     Get one source record or supported section. A listing is not authorization; a companion row is not a treatment recommendation.
   adverse-event  Exact source report identity and an optional independently paged section.
   disease        Disease details and sections.
-  drug           Retrieve a drug by source ID, brand or generic name, with explicit source-scoped sections.
+  drug           Retrieve one or up to 20 drugs by source ID, brand or generic name, with explicit source-scoped sections.
   gene           Get one to twenty human gene inputs in their original order.
   article        Get one to twenty article inputs in caller order.
   trial          Retrieve exact trial cards in input order; request bounded intact source sections with independent continuations.
@@ -3349,16 +3349,13 @@ Omit for the card.
 ## biomcp get drug
 
 ```text
-Retrieve a drug by source ID, brand or generic name, with explicit source-scoped sections.
+Retrieve one or up to 20 drugs by source ID, brand or generic name, with explicit source-scoped sections.
 
-Usage: biomcp get drug [OPTIONS] <input> [section]...
+Usage: biomcp get drug [OPTIONS] <input>...
 
 Arguments:
-  <input>
-          Source ID or full brand or generic name (fda-dsc requires the communication UUID). Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
-
-  [section]...
-          Source sections; help get drug
+  <input>...
+          1–20 source IDs or full brand or generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
 
 Options:
       --civic-cursor <civic_cursor>
@@ -3449,6 +3446,9 @@ Options:
       --product-number <product_number>
           Application product number. Only with --source drugsfda. Only with section approvals.
 
+      --section <section>
+          Source sections; help get drug
+
       --section-limit <section_limit>
           Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).
           Else 1–50; label-history opens at most 10 PDFs.
@@ -3486,8 +3486,8 @@ Only with --source civic on get drug, and the civic section on get variant. Valu
 - `--find`: Exact label text. Repeat for OR. Ignore case and whitespace breaks. History also ignores hyphenation.
 Label: search all fields if no section. Two excerpts per section, up to five named sections and five SPL sets.
 Only with section label or label-history. Value form: repeatable values (repeat the flag); example: --find vasculitis.
-- `input`: Source ID or full brand or generic name (fda-dsc requires the communication UUID). Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
-Form: get drug INPUT SECTION...; not --input.
+- `input`: 1–20 source IDs or full brand or generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
+Form: get drug INPUT...; not --input.
 - `--label-section`: SPL field or section number.
 Comma-separated. Omit to list fields.
 Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.
@@ -3498,8 +3498,7 @@ Only with section label or label-history. Value form: string; example: --label-s
 - `--partner`: Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.
 Only with section interactions. Value form: string; example: --partner DDInter9005; only with --source ddinter.
 - `--product-number`: Application product number. Only with --source drugsfda. Only with section approvals. Value form: string; example: --product-number 001.
-- `section`: Source sections.
-Form: get drug INPUT SECTION...; not --section.
+- `--section`: Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs.
 - `--section-limit`: Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).
 Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2.
 - `--section-offset`: Zero-based section offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.

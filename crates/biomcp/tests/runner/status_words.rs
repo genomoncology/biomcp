@@ -1,8 +1,8 @@
 //! Check the completeness contract across all replayed entity replies and other commands.
 use biomcp_types::{
-    ArticleCards, ArticlePage, AuthorCards, CellLineCard, DrugSectionPart, DrugSections, GeneCards,
-    NciTrialCards, PathwayPage, ProteinCard, Reason, ResponseBody, Source, SourceOutcome,
-    TrialCards,
+    ArticleCards, ArticlePage, AuthorCards, CellLineCard, DrugBatch, DrugSectionPart, DrugSections,
+    GeneCards, NciTrialCards, PathwayPage, ProteinCard, Reason, ResponseBody, Source,
+    SourceOutcome, TrialCards,
 };
 use serde::Deserialize;
 use serde_json::Value;
@@ -112,7 +112,8 @@ fn nested_failure(reply: &Value, result: &Value) -> bool {
                 })
         }
         Some(
-            GeneCards::SCHEMA
+            DrugBatch::SCHEMA
+            | GeneCards::SCHEMA
             | TrialCards::SCHEMA
             | NciTrialCards::SCHEMA
             | ProteinCard::SCHEMA

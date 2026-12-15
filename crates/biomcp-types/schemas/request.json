@@ -4468,6 +4468,209 @@
       "additionalProperties": false,
       "description": "Get drug or medicine.",
       "properties": {
+        "civic_cursor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Single-drug CIViC cursor; rejected on multi-drug batches."
+        },
+        "civic_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CivicClaimKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "CIViC collection. Evidence or assertions. Only with --source civic."
+        },
+        "civic_profile": {
+          "description": "Single-drug CIViC molecular profile; rejected on multi-drug batches.",
+          "format": "uint64",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "command": {
+          "const": "get-drug-batch",
+          "type": "string"
+        },
+        "decision_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "From YYYY[-MM[-DD]], inclusive. Approvals or label-history."
+        },
+        "decision_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "To YYYY[-MM[-DD]], inclusive. Approvals or label-history."
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Single-application FDA letter PDF ID; rejected on multi-drug batches."
+        },
+        "every_version": {
+          "description": "Read every version up to the limit. Only with section label-history.",
+          "type": "boolean"
+        },
+        "evidence_level": {
+          "description": "A–E\nNative CIViC evidence levels; repeat to include several levels.\nOnly with --source civic on get drug, and the civic section on get variant.",
+          "items": {
+            "$ref": "#/$defs/CivicEvidenceLevel"
+          },
+          "type": "array"
+        },
+        "evidence_significance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CivicEvidenceSignificance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Significance\nNative CIViC evidence significance, such as resistance or sensitivityresponse.\nOnly with --source civic on get drug, and the civic section on get variant."
+        },
+        "evidence_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CivicEvidenceStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Status\nDefaults to accepted and submitted. Also filters assertions.\nOnly with --source civic on get drug, and the civic section on get variant."
+        },
+        "find": {
+          "description": "Exact label text. Repeat for OR. Only with section label or label-history.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "input": {
+          "description": "2–20 published source-native identifiers or complete brand or generic names in caller order.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "type": "array",
+          "x-positional": 0
+        },
+        "label_section": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SPL field or section number, comma-separated. Only with section label or label-history.",
+          "x-comma-separated": true
+        },
+        "partner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Interaction partner. Only with section interactions."
+        },
+        "product_number": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Single-application product number; rejected on multi-drug batches."
+        },
+        "section": {
+          "description": "Named disclosures of the selected source; empty means identity only.",
+          "items": {
+            "$ref": "#/$defs/DrugSection"
+          },
+          "type": "array",
+          "x-trailing-section": true
+        },
+        "section_limit": {
+          "description": "Page size per item's requested section.",
+          "format": "uint32",
+          "maximum": 200,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "section_offset": {
+          "description": "Single-item section offset; rejected on multi-drug batches.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DrugSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source inferred from an unambiguous requested section; otherwise MyChem. Omitted for all-markets reads."
+        }
+      },
+      "required": [
+        "command",
+        "input"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Get drug or medicine.",
+      "properties": {
         "command": {
           "const": "get-who-medicine",
           "type": "string"

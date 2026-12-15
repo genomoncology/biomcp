@@ -309,12 +309,19 @@ fn unsupported(action: &Action) -> Option<UsageError> {
 }
 
 fn drug_selector(action: &Action) -> Result<(), UsageError> {
-    let Action::Run {
-        request: Request::GetDrug(query),
-        ..
-    } = action
-    else {
-        return Ok(());
+    let (query, batch_inputs): (biomcp_types::DrugGet, Option<&[biodata::Text]>) = match action {
+        Action::Run {
+            request: Request::GetDrug(query),
+            ..
+        } => (query.clone(), None),
+        Action::Run {
+            request: Request::GetDrugBatch(batch),
+            ..
+        } => match batch.item_request(0) {
+            Ok(Request::GetDrug(query)) => (query, Some(batch.input())),
+            _ => return Ok(()),
+        },
+        _ => return Ok(()),
     };
     let label_only = query.sections() == [biomcp_types::DrugSection::Label];
     // One section the default source lacks: the sources that serve it, each call written out.
@@ -368,19 +375,8 @@ fn drug_selector(action: &Action) -> Result<(), UsageError> {
         next: serving
             .iter()
             .filter(|_| option == "source" && !label_only)
-            .map(|(section, source)| biomcp_types::Step {
-                kind: biomcp_types::StepKind::Configure,
-                args: [
-                    "get",
-                    "drug",
-                    query.input().as_str(),
-                    *section,
-                    "--source",
-                    *source,
-                ]
-                .map(Into::into)
-                .into(),
-                options: Default::default(),
+            .map(|(section, source)| {
+                drug_selector_step(batch_inputs, query.input(), section, source)
             })
             .chain([biomcp_types::Step {
                 kind: biomcp_types::StepKind::Configure,
@@ -389,4 +385,24 @@ fn drug_selector(action: &Action) -> Result<(), UsageError> {
             }])
             .collect(),
     })
+}
+
+fn drug_selector_step(
+    batch_inputs: Option<&[biodata::Text]>,
+    input: &biodata::Text,
+    section: &str,
+    source: &str,
+) -> biomcp_types::Step {
+    let mut args: Vec<Box<str>> = vec!["get".into(), "drug".into()];
+    if let Some(inputs) = batch_inputs {
+        args.extend(inputs.iter().map(|id| id.as_str().into()));
+    } else {
+        args.push(input.as_str().into());
+    }
+    args.extend([section.into(), "--source".into(), source.into()]);
+    biomcp_types::Step {
+        kind: biomcp_types::StepKind::Configure,
+        args: args.into(),
+        options: Default::default(),
+    }
 }

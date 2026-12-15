@@ -82,7 +82,11 @@ pub(crate) fn projected_purpose(reply: &mut Value) {
             let row = at.strip_suffix("/supplement_purpose")?;
             let approvals_row = row.starts_with("/result/approvals/data/records/")
                 || (row.starts_with("/result/parts/")
-                    && row.contains("/reply/result/approvals/data/records/"));
+                    && row.contains("/reply/result/approvals/data/records/"))
+                || (row.starts_with("/result/items/")
+                    && (row.contains("/result/data/approvals/data/records/")
+                        || (row.contains("/result/data/parts/")
+                            && row.contains("/reply/result/approvals/data/records/"))));
             if !approvals_row || reply.pointer(at).is_some() {
                 return None;
             }
@@ -157,6 +161,14 @@ fn entry(at: String, source: Source, reason: Option<biomcp_types::Reason>) -> Op
 fn walk(value: &Value, at: String, source: Option<Source>, marks: &mut Marks) {
     match value {
         Value::Object(map) => {
+            // A confirmed-absent batch item carries only non-unread source misses (such as 404
+            // not-found) and is already named in the envelope's `absent` list.
+            if map.get("status").and_then(Value::as_str) == Some("absent")
+                && map.get("input").is_some()
+                && map.get("result").is_none()
+            {
+                return;
+            }
             let source = map
                 .get("source")
                 .and_then(|value| serde_json::from_value(value.clone()).ok())

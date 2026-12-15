@@ -445,6 +445,44 @@
         },
         "/error/option": "--section-limit"
       }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "dolutegravir",
+        "imatinib",
+        "markets",
+        "--fields",
+        "record,name"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/fields": [
+          "record",
+          "name"
+        ],
+        "/result/items/0/result/kind": "markets",
+        "/result/items/0/result/data/markets/0/record": "NDA204790",
+        "/result/items/0/result/data/markets/0/name": "TIVICAY",
+        "/result/items/0/result/data/markets/0": {
+          "omits": [
+            "url",
+            "holder",
+            "first_approval"
+          ]
+        },
+        "/result/items/1/result/kind": "markets",
+        "/result/items/1/result/data/markets/1/record": "EMEA/H/C/000406",
+        "/result/items/1/result/data/markets/1": {
+          "omits": [
+            "url",
+            "holder",
+            "first_approval"
+          ]
+        }
+      }
     }
   ]
 }

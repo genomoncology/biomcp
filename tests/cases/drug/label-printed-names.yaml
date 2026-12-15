@@ -58,7 +58,7 @@
       "exit": 2,
       "is_error": true,
       "expect": {
-        "/error/option": "section",
+        "/error/option": "--section",
         "/next/0/args": {
           "includes_all_of": [
             "label",

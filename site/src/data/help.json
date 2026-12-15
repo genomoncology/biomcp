@@ -3755,6 +3755,7 @@
       "description": "Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.",
       "reply_schemas": [
         "biomcp.drug-approvals/10",
+        "biomcp.drug-batch/1",
         "biomcp.drug-card/9",
         "biomcp.drug-civic/15",
         "biomcp.drug-essential-medicines/2",
@@ -3886,10 +3887,12 @@
         },
         {
           "name": "input",
-          "description": "Source ID or full brand or generic name (fda-dsc requires the communication UUID). Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines\nForm: get drug INPUT SECTION...; not --input.",
-          "value_type": "string",
+          "description": "1–20 source IDs or full brand or generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines\nForm: get drug INPUT...; not --input.",
+          "value_type": "array",
           "required": true,
-          "position": 0
+          "position": 0,
+          "minimum": 1,
+          "maximum": 20
         },
         {
           "name": "--label-section",
@@ -3910,11 +3913,10 @@
           "required": false
         },
         {
-          "name": "section",
-          "description": "Source sections.\nForm: get drug INPUT SECTION...; not --section.",
+          "name": "--section",
+          "description": "Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs.",
           "value_type": "array",
           "required": false,
-          "position": 1,
           "choices": [
             "xrefs",
             "targets",
@@ -7365,6 +7367,7 @@
         "biomcp.disease-validity/1",
         "biomcp.disease-xrefs/7",
         "biomcp.drug-approvals/10",
+        "biomcp.drug-batch/1",
         "biomcp.drug-card/9",
         "biomcp.drug-civic/15",
         "biomcp.drug-essential-medicines/2",

@@ -15,7 +15,9 @@ mod credential_reads_tests;
 
 pub(crate) mod file;
 use file::ConfigFile;
-pub(crate) use file::{ConfigError, McpCatalog, ReplyForm, ToolMode, trial_batch_bytes};
+pub(crate) use file::{
+    ConfigError, McpCatalog, ReplyForm, ToolMode, drug_batch_bytes, trial_batch_bytes,
+};
 
 pub(crate) const DEFAULT_HTTP_CAPACITY: usize = 8;
 const TRIAL_CURSOR_KEY_ENV: &str = "BIOMCP_TRIAL_CONTINUATION_KEY";

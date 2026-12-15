@@ -409,6 +409,7 @@
     "description": "Reads a drug from the selected source and can include sections such as its label or approvals.",
     "schemas": [
       "biomcp.drug-approvals/10",
+      "biomcp.drug-batch/1",
       "biomcp.drug-card/9",
       "biomcp.drug-civic/15",
       "biomcp.drug-essential-medicines/2",
@@ -862,6 +863,7 @@
       "biomcp.disease-validity/1",
       "biomcp.disease-xrefs/7",
       "biomcp.drug-approvals/10",
+      "biomcp.drug-batch/1",
       "biomcp.drug-card/9",
       "biomcp.drug-civic/15",
       "biomcp.drug-essential-medicines/2",

@@ -154,10 +154,36 @@ fn label_word(schema: &Value, value: &Value) -> Option<Value> {
     }
     let mut candidate = value.clone();
     let fields = candidate.as_object_mut()?;
-    let items = fields.get_mut("section")?.as_array_mut()?;
-    if !items.contains(&json!("label")) {
-        return None;
+    let trailing = schema.pointer("/properties/section/x-trailing-section") == Some(&json!(true));
+    let has_label = fields
+        .get("section")
+        .and_then(Value::as_array)
+        .is_some_and(|items| items.contains(&json!("label")));
+    if !has_label {
+        if !trailing {
+            return None;
+        }
+        let trailing_label = fields
+            .get("input")
+            .and_then(Value::as_array)
+            .filter(|input| input.len() >= 2)
+            .and_then(|input| {
+                input
+                    .last()
+                    .and_then(Value::as_str)
+                    .filter(|word| word.eq_ignore_ascii_case("label"))
+            })
+            .is_some();
+        if !trailing_label {
+            return None;
+        }
+        fields.get_mut("input")?.as_array_mut()?.pop();
+        fields
+            .get_mut("section")?
+            .as_array_mut()?
+            .insert(0, json!("label"));
     }
+    let items = fields.get_mut("section")?.as_array_mut()?;
     let index = items.iter().position(|item| {
         item.as_str()
             .is_some_and(|word| word != "label" && heading(word).is_some())

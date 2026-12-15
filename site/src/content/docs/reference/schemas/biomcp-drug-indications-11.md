@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.drug-indications/11
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get drug`](/reference/commands/get-drug/) replies with `schema` set to `biomcp.drug-indications/11`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -18,18 +18,9 @@ BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get d
 
 A field marked Optional, or optional in a list of forms, can be missing from a reply. Every other field is always there.
 
-`result` holds [Reply_DrugIndications](#reply_drugindications). `query` holds [Reply_DrugGet](/reference/schemas/types/#reply_drugget), a shared type. `query` repeats the request as BioMCP read it.
+`result` holds [Reply_DrugIndications](/reference/schemas/types/#reply_drugindications), a shared type. `query` holds [Reply_DrugGet](/reference/schemas/types/#reply_drugget), a shared type. `query` repeats the request as BioMCP read it.
 
-### Reply_DrugIndications
-
-Source-[native](/concepts/glossary/#native) indication wording, populations and combinations.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `identity` | [Reply_DrugHeader](/reference/schemas/types/#reply_drugheader) | Source-native drug identity shared by all indication records. |
-| `indication_attribution` | [Reply_Attribution](/reference/schemas/types/#reply_attribution) or null | Attribution shared by Open Targets indications. ChEMBL identifies each claim separately. Optional. |
-| `indications` | [Reply_Section_DrugRecords_DrugIndicationRow](/reference/schemas/types/#reply_section_drugrecords_drugindicationrow) | Existing typed section state, preserving empty, unavailable and skipped outcomes. |
-| `regulatory_context` | string or null | The command for FDA application events matched independently by drug name. Optional. |
+Every type this reply uses is shared with other replies, so its fields are on the shared types page.
 
 ## Next
 

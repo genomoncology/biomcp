@@ -184,10 +184,15 @@ pub(super) fn fixed(
             .and_then(Value::as_str)
             .is_some_and(|source| source.eq_ignore_ascii_case(fda_dsc.as_str()))
     {
+        let query_input = match value.get("input")? {
+            Value::Array(items) if items.len() == 1 => items.first()?,
+            other @ Value::String(_) => other,
+            _ => return None,
+        };
         return checked(
             Rewrite::Direct,
             ("search", "drug"),
-            serde_json::json!({"query": value.get("input")?, "source": fda_dsc}),
+            serde_json::json!({"query": query_input, "source": fda_dsc}),
         );
     }
     if path == ("get", "variant")
@@ -264,6 +269,18 @@ pub(crate) fn prepared(
         && let Some(step) = run(&Request::GetDrug(approvals))
     {
         *next = vec![step];
+    } else if let (
+        Request::GetDrugBatch(batch),
+        UsageError::SourceSelector {
+            message: ErrorMessage::DrugFdaRegulatorySection,
+            next,
+            ..
+        },
+    ) = (request, &mut error)
+        && let Ok(approvals) = batch.for_section(DrugSection::Approvals)
+        && let Some(step) = run(&Request::GetDrugBatch(approvals))
+    {
+        *next = vec![step];
     }
     let UsageError::Arguments(arguments) = &mut error else {
         return error;
@@ -335,6 +352,10 @@ pub(super) fn dropped(
     if args.iter().take(at).any(|word| word.to_str() == Some("--")) {
         return None;
     }
+    let after_option = args
+        .iter()
+        .take(at)
+        .any(|word| word.to_str().is_some_and(|word| word.starts_with('-')));
     let mut without = args.to_vec();
     let flag = without.remove(at);
     if !flag.to_str()?.contains('=')
@@ -344,8 +365,9 @@ pub(super) fn dropped(
             .is_some_and(|word| !word.starts_with('-'))
     {
         // The word after the option may be its value or the caller's own search word. When
-        // the call also reads with that word kept, which one it is would be a guess.
-        if super::parse(root, &without).is_ok() {
+        // the call also reads with that word kept, which one it is would be a guess — unless
+        // an earlier flag already ended the leading positional operands.
+        if !after_option && super::parse(root, &without).is_ok() {
             return None;
         }
         without.remove(at);

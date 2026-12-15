@@ -16,7 +16,7 @@ function fields(source, name) {
 }
 
 const valueType = (name, type) => {
-  if (name === 'drug_approvals_limit' || name === 'drug_label_bytes' || name === 'trial_batch_bytes') return 'positive integer';
+  if (name === 'drug_approvals_limit' || name === 'drug_batch_bytes' || name === 'drug_label_bytes' || name === 'trial_batch_bytes') return 'positive integer';
   if (type === 'bool') return 'boolean';
   if (/^(String|PathBuf)$/.test(type)) return 'string';
   if (/^(?:u\d+|usize)$/.test(type)) return 'nonnegative integer';

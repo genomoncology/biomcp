@@ -54,7 +54,7 @@
           "includes_all_of": [
             "input",
             "--source",
-            "section",
+            "--section",
             "--section-limit",
             "--section-offset",
             "--label-section",

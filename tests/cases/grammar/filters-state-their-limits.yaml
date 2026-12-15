@@ -31,7 +31,7 @@
     {
       "run": [
         "schema",
-        "biomcp.drug-get-command/2"
+        "biomcp.drug-get-command/3"
       ],
       "expect": {
         "/properties/section/x-section-rule": "Named disclosures of the selected source, each its own part of one reply; empty means identity only."

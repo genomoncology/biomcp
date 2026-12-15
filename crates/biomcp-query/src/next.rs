@@ -37,6 +37,7 @@ impl Step {
                     | GetTrial(_)
                     | GetDisease(_)
                     | GetDrug(_)
+                    | GetDrugBatch(_)
                     | GetWhoMedicine(_)
                     | GetDrugMarkets(_)
                     | GetAdverseEvent(_)

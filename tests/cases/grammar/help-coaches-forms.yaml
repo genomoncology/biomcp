@@ -19,11 +19,11 @@
       "run": [
         "help",
         "get",
-        "drug"
+        "diagnostic"
       ],
       "expect": {
         "/result/commands/0/arguments/*/description": {
-          "includes": "Source sections.\nForm: get drug INPUT SECTION...; not --section."
+          "includes": "GTR: genes, conditions, methods. PMA: regulatory,… (full rule with the sections).\nForm: get diagnostic ID SECTION; not --section."
         }
       }
     },

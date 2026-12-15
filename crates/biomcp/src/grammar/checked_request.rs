@@ -39,13 +39,12 @@ pub(super) fn request(
     if malformed {
         return Err(batch_ids::refusal(verb, entity, request, fields));
     }
-    if (verb, entity) == ("get", "drug")
-        && let Some(refusal) = batch_ids::drug_label_names(&value, request.as_ref().ok(), fields)
-    {
-        return Err(refusal);
-    }
     match request {
-        Ok(request) => words::unknown(verb, entity, &value, explicit).map_or(Ok(request), Err),
+        Ok(request) => (!explicit)
+            .then(|| sections::fix(verb, entity, normalized))
+            .flatten()
+            .or_else(|| words::unknown(verb, entity, &value, explicit))
+            .map_or(Ok(request), Err),
         Err(cause) => Err(sections::fix(verb, entity, normalized)
             .or_else(|| words::unknown(verb, entity, &value, explicit))
             .or_else(|| {

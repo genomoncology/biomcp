@@ -26,27 +26,7 @@ pub(super) fn request(
                 decode_query(value).map(Request::GetPgx)
             }
         }
-        Rewrite::GetDrug => {
-            if markets(&value) {
-                // The markets section takes a name and at most a source, so any other option is refused.
-                let refused: Vec<&str> = value
-                    .as_object()
-                    .into_iter()
-                    .flat_map(|fields| fields.keys())
-                    .map(String::as_str)
-                    .filter(|key| !MARKETS_FIELDS.contains(key))
-                    .collect();
-                if !refused.is_empty() {
-                    return Err(QueryInvalid::new(&refused)
-                        .with_message(biomcp_types::ErrorMessage::DrugMarketsSource));
-                }
-                decode_query(value).map(Request::GetDrugMarkets)
-            } else if value.get("source").and_then(Value::as_str) == Some("who-pq") {
-                decode_query(value).map(Request::GetWhoMedicine)
-            } else {
-                decode_query(value).map(Request::GetDrug)
-            }
-        }
+        Rewrite::GetDrug => get_drug(value),
         Rewrite::GetGwas => {
             let fields = value.as_object_mut().ok_or_else(QueryInvalid::default)?;
             let id = fields
@@ -92,6 +72,48 @@ pub(super) fn request(
 
 /// The only fields the markets request takes; section help lists no other option for it.
 pub(crate) const MARKETS_FIELDS: &[&str] = &["input", "section", "source"];
+
+fn get_drug(mut value: Value) -> Result<Request, QueryInvalid> {
+    let check_markets = |value: &Value| {
+        let refused: Vec<&str> = value
+            .as_object()
+            .into_iter()
+            .flat_map(|fields| fields.keys())
+            .map(String::as_str)
+            .filter(|key| !MARKETS_FIELDS.contains(key))
+            .collect();
+        if refused.is_empty() {
+            Ok(())
+        } else {
+            Err(QueryInvalid::new(&refused)
+                .with_message(biomcp_types::ErrorMessage::DrugMarketsSource))
+        }
+    };
+    if let Some(items) = value.get("input").and_then(Value::as_array) {
+        if items.is_empty() {
+            return Err(QueryInvalid::new(&["input"]));
+        }
+        if items.len() > 1 {
+            if markets(&value) {
+                check_markets(&value)?;
+            }
+            return decode_query(value).map(Request::GetDrugBatch);
+        }
+        if let Some(first) = items.first().cloned()
+            && let Some(fields) = value.as_object_mut()
+        {
+            fields.insert("input".into(), first);
+        }
+    }
+    if markets(&value) {
+        check_markets(&value)?;
+        decode_query(value).map(Request::GetDrugMarkets)
+    } else if value.get("source").and_then(Value::as_str) == Some("who-pq") {
+        decode_query(value).map(Request::GetWhoMedicine)
+    } else {
+        decode_query(value).map(Request::GetDrug)
+    }
+}
 
 /// A drug get whose sections name markets is the markets request, which refuses anything else.
 fn markets(value: &Value) -> bool {

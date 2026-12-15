@@ -1,0 +1,252 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA201005%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Synthetic openFDA Drugs@FDA fixture for batch get drug tests.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-10-28",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "application_number": "NDA201005",
+              "sponsor_name": "SYNTHETIC SPONSOR 5 INC",
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160202",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "TYPE 1",
+                  "submission_class_code_description": "New Molecular Entity",
+                  "application_docs": [
+                    {
+                      "id": "100011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/NDA201005Orig1s001lbl_1.pdf",
+                      "date": "20160202",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "100012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/NDA201005Orig1s001lbl_2.pdf",
+                      "date": "20160202",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "100013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/NDA201005Orig1s001lbl_3.pdf",
+                      "date": "20160202",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170303",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling supplement for prescribing information update",
+                  "application_docs": [
+                    {
+                      "id": "100021",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/NDA201005Orig1s002lbl_1.pdf",
+                      "date": "20170303",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "100022",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/NDA201005Orig1s002lbl_2.pdf",
+                      "date": "20170303",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "100023",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/NDA201005Orig1s002lbl_3.pdf",
+                      "date": "20170303",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20180404",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling supplement for prescribing information update",
+                  "application_docs": [
+                    {
+                      "id": "100031",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/NDA201005Orig1s003lbl_1.pdf",
+                      "date": "20180404",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "100032",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/NDA201005Orig1s003lbl_2.pdf",
+                      "date": "20180404",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "100033",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/NDA201005Orig1s003lbl_3.pdf",
+                      "date": "20180404",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "20190505",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling supplement for prescribing information update",
+                  "application_docs": [
+                    {
+                      "id": "100041",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/NDA201005Orig1s004lbl_1.pdf",
+                      "date": "20190505",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "100042",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/NDA201005Orig1s004lbl_2.pdf",
+                      "date": "20190505",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "100043",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/NDA201005Orig1s004lbl_3.pdf",
+                      "date": "20190505",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "20200606",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling supplement for prescribing information update",
+                  "application_docs": [
+                    {
+                      "id": "100051",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA201005Orig1s005lbl_1.pdf",
+                      "date": "20200606",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "100052",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA201005Orig1s005lbl_2.pdf",
+                      "date": "20200606",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "100053",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA201005Orig1s005lbl_3.pdf",
+                      "date": "20200606",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "6",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210707",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling supplement for prescribing information update",
+                  "application_docs": [
+                    {
+                      "id": "100061",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA201005Orig1s006lbl_1.pdf",
+                      "date": "20210707",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "100062",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA201005Orig1s006lbl_2.pdf",
+                      "date": "20210707",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "100063",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA201005Orig1s006lbl_3.pdf",
+                      "date": "20210707",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "openfda": {
+                "application_number": [
+                  "NDA201005"
+                ],
+                "brand_name": [
+                  "SYNBUDGET5"
+                ],
+                "generic_name": [
+                  "SYNGENERIC5"
+                ],
+                "manufacturer_name": [
+                  "SYNTHETIC SPONSOR 5 INC"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "SYNGENERIC5"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "SYNBUDGET5",
+                  "active_ingredients": [
+                    {
+                      "name": "SYNGENERIC5",
+                      "strength": "5MG"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "TABLET",
+                  "route": "ORAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

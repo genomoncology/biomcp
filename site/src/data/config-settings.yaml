@@ -5,6 +5,7 @@ ca_bundle: PEM file of extra trust certificates. See [network settings](/getting
 command_timeout_seconds: Overall command deadline, in seconds.
 disable_sources: Source names or supported use groups to exclude. See [source exclusions](/sources/#turn-sources-off).
 drug_approvals_limit: Default page size for drug approval records, from 1 to 50.
+drug_batch_bytes: Total item bytes allowed in one multi-drug get reply.
 drug_label_bytes: Total bytes allowed for drug label text in one reply.
 drug_name_lookup_seconds: Longest a search spends finding which drug a typed name means and its other names, in seconds. A lookup that runs out of time makes the reply `partial`.
 drug_search_name_limit: Maximum names to consider when widening a drug search.

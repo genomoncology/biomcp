@@ -43,6 +43,14 @@ pub const TRIAL_BATCH_BYTES: usize = 16 * 1024;
 pub const MIN_TRIAL_BATCH_BYTES: usize = 4 * 1024;
 /// Highest accepted value for `trial_batch_bytes` in `config.json`.
 pub const MAX_TRIAL_BATCH_BYTES: usize = 256 * 1024;
+/// Default serialized item byte limit for multi-drug `get drug` replies: 16 KiB keeps batched
+/// replies (items plus envelope, notices and next step) under ~18 KiB, below typical ~20.5 KiB
+/// MCP client truncation caps (ticket 1539).
+pub const DRUG_BATCH_BYTES: usize = 16 * 1024;
+/// Lowest accepted value for `drug_batch_bytes` in `config.json`.
+pub const MIN_DRUG_BATCH_BYTES: usize = 4 * 1024;
+/// Highest accepted value for `drug_batch_bytes` in `config.json`.
+pub const MAX_DRUG_BATCH_BYTES: usize = 256 * 1024;
 /// Default for [`Ctx::fit_deadline`], the limit for each VariantValidator call of the fit
 /// check: the transcript list, then each group of up to 20 transcripts. Measured 2026-11-13:
 /// the transcript list took at most 1.46 s; a fit query on 20 transcripts of CAMK2D, ANK2 or

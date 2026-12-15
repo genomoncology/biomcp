@@ -60,7 +60,15 @@ pub(super) fn translate(
         // The grammar already selected explicit values and resolved aliases.
         // A normalized field like section_offset need not have a match under its own name.
         if let Some(value) = normalized.get(key) {
-            arguments.insert(key.clone(), value.clone());
+            let value = if (verb, entity) == ("get", "drug")
+                && key == "input"
+                && let Some([single]) = value.as_array().map(Vec::as_slice)
+            {
+                single.clone()
+            } else {
+                value.clone()
+            };
+            arguments.insert(key.clone(), value);
         } else if input.pointer(&format!("/properties/{key}/type")) == Some(&json!("boolean"))
             && matches.value_source(key) == Some(clap::parser::ValueSource::CommandLine)
         {

@@ -19,12 +19,14 @@ pub use fda::{
     DrugFdaOriginalApproval, DrugFdaPage, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission,
     DrugFdaSupplementPurpose,
 };
+mod batch;
+pub use batch::{DrugBatch, DrugBatchBody, DrugBatchItem};
 mod query;
 mod query_validation;
 mod response;
 mod search;
 mod source;
-pub use query::DrugGet;
+pub use query::{DrugBatchGet, DrugGet};
 mod section_name;
 pub use section_name::DrugSection;
 mod label_find;

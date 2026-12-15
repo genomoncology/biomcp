@@ -209,18 +209,23 @@ macro_rules! command_types {
             );
             /// Get drug or medicine.
             GetDrug(DrugGet) => (
-                "get", "drug", DrugGet, "drug-get", "biomcp.drug-get/3", DrugGetCommand, "drug-get-command", "biomcp.drug-get-command/2",
-                "biomcp.drug-get-command/2", 37, GetDrug
+                "get", "drug", DrugGet, "drug-get", "biomcp.drug-get/3", DrugGetCommand, "drug-get-command", "biomcp.drug-get-command/3",
+                "biomcp.drug-get-command/3", 37, GetDrug
+            );
+            /// Get drug or medicine.
+            GetDrugBatch(DrugBatchGet) => (
+                "get", "drug", DrugBatchGet, "drug-batch-get", "biomcp.drug-batch-get/1", DrugGetCommand, "drug-get-command", "biomcp.drug-get-command/3",
+                "biomcp.drug-get-command/3", 37, GetDrug
             );
             /// Get drug or medicine.
             GetWhoMedicine(DrugWhoGet) => (
-                "get", "drug", DrugWhoGet, "drug-who-get", "biomcp.drug-who-get/2", DrugGetCommand, "drug-get-command", "biomcp.drug-get-command/2",
-                "biomcp.drug-get-command/2", 37, GetDrug
+                "get", "drug", DrugWhoGet, "drug-who-get", "biomcp.drug-who-get/2", DrugGetCommand, "drug-get-command", "biomcp.drug-get-command/3",
+                "biomcp.drug-get-command/3", 37, GetDrug
             );
             /// Get drug or medicine.
             GetDrugMarkets(DrugMarketsGet) => (
                 "get", "drug", DrugMarketsGet, "drug-markets-get", "biomcp.drug-markets-get/1", DrugGetCommand, "drug-get-command",
-                "biomcp.drug-get-command/2", "biomcp.drug-get-command/2", 37, GetDrug
+                "biomcp.drug-get-command/3", "biomcp.drug-get-command/3", 37, GetDrug
             );
             /// Get genetic variant assertions from ClinVar or ClinGen.
             VariantAssertions(VariantAssertionsGet) => (

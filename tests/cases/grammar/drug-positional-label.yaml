@@ -1,14 +1,9 @@
 feature: query-validation
-story: A drug label usage reply places the section after the record ID, preserves the label options, and runs when followed.
+story: A drug label read accepts --section=label like other batch get commands, and rejects a bare --section without a value.
 live_check: retained replay; no source requests
 replay: drug/label-discovery
 steps:
   - run: [get, drug, 98b197ea-bca4-427e-8737-97f70a3262bc, --section=label, --source, openfda-label, --label-section, warnings_and_cautions]
-    exit: 2
-    expect:
-      /error/option: --section
-      /next/0/args: [get, drug, 98b197ea-bca4-427e-8737-97f70a3262bc, label, --label-section, warnings_and_cautions, --source, openfda-label]
-  - follow: configure
     expect:
       /status: complete
       /result/identity/id: 98b197ea-bca4-427e-8737-97f70a3262bc

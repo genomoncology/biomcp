@@ -531,3 +531,296 @@ impl schemars::JsonSchema for DrugGet {
         schema
     }
 }
+
+/// Retrieve 2–20 drugs in caller order with bounded reply bytes and pagination.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "BatchFields")]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(with = "BatchFields"))]
+pub struct DrugBatchGet {
+    #[serde(flatten)]
+    fields: BatchFields,
+    #[serde(skip)]
+    implicit_source: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+struct BatchFields {
+    /// 2–20 published source-native identifiers or complete brand or generic names in caller order.
+    #[cfg_attr(
+        feature = "schema",
+        schemars(length(min = 2, max = DrugBatchGet::MAX_BATCH), extend("x-positional" = 0))
+    )]
+    input: Box<[Text]>,
+    /// Source inferred from an unambiguous requested section; otherwise MyChem. Omitted for all-markets reads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    source: Option<DrugSource>,
+    /// Named disclosures of the selected source; empty means identity only.
+    #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-trailing-section" = true)))]
+    section: Box<[DrugSection]>,
+    /// Page size per item's requested section.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(range(min = 1, max = crate::HELD_PAGE_MAX)))]
+    section_limit: Option<u32>,
+    /// Single-item section offset; rejected on multi-drug batches.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    section_offset: Option<u32>,
+    /// SPL field or section number, comma-separated. Only with section label or label-history.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-comma-separated" = true)))]
+    label_section: Option<Text>,
+    /// Single-application product number; rejected on multi-drug batches.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    product_number: Option<Text>,
+    /// From YYYY[-MM[-DD]], inclusive. Approvals or label-history.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    decision_from: Option<biodata::PartialDate>,
+    /// To YYYY[-MM[-DD]], inclusive. Approvals or label-history.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    decision_to: Option<biodata::PartialDate>,
+    /// Single-application FDA letter PDF ID; rejected on multi-drug batches.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    document_id: Option<Text>,
+    /// Single-drug CIViC molecular profile; rejected on multi-drug batches.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(range(min = 1, max = 2147483647)))]
+    civic_profile: Option<u64>,
+    /// CIViC collection. Evidence or assertions. Only with --source civic.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    civic_kind: Option<CivicClaimKind>,
+    /// Single-drug CIViC cursor; rejected on multi-drug batches.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    civic_cursor: Option<Text>,
+    #[serde(flatten)]
+    evidence_filter: crate::CivicEvidenceFilter,
+    /// Exact label text. Repeat for OR. Only with section label or label-history.
+    #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
+    #[cfg_attr(feature = "schema", schemars(length(max = DrugGet::MAX_FIND)))]
+    find: Box<[Text]>,
+    /// Read every version up to the limit. Only with section label-history.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    every_version: bool,
+    /// Interaction partner. Only with section interactions.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    partner: Option<Text>,
+}
+
+crate::query::validation::checked_query!(DrugBatchGet, BatchFields);
+
+impl TryFrom<BatchFields> for DrugBatchGet {
+    type Error = QueryInvalid;
+
+    fn try_from(mut fields: BatchFields) -> Result<Self, Self::Error> {
+        if !(2..=Self::MAX_BATCH).contains(&fields.input.len()) {
+            return Err(QueryInvalid::new(&["input"]));
+        }
+        for (present, option) in [
+            (fields.document_id.is_some(), "document_id"),
+            (fields.product_number.is_some(), "product_number"),
+            (fields.section_offset.is_some(), "section_offset"),
+            (fields.civic_profile.is_some(), "civic_profile"),
+            (fields.civic_cursor.is_some(), "civic_cursor"),
+        ] {
+            if present {
+                return Err(QueryInvalid::new(&[option, "input"]));
+            }
+        }
+        if fields.section.is_empty()
+            && fields.label_section.is_some()
+            && matches!(fields.source, None | Some(DrugSource::OpenfdaLabel))
+        {
+            fields.section = Box::new([DrugSection::Label]);
+        }
+        if fields.section.is_empty() && fields.source == Some(DrugSource::Civic) {
+            fields.section = Box::new([DrugSection::Civic]);
+        }
+        if fields.section.contains(&DrugSection::Markets) {
+            if fields.section.as_ref() != [DrugSection::Markets] {
+                return Err(QueryInvalid::new(&["section"]));
+            }
+            if fields
+                .source
+                .is_some_and(|source| !super::DrugMarketsGet::SOURCES.contains(&source))
+            {
+                return Err(QueryInvalid::new(&["source"])
+                    .with_message(crate::ErrorMessage::DrugMarketsSourceUnknown));
+            }
+            if let Some(refused) = fields.extra_for_markets() {
+                return Err(QueryInvalid::new(&[refused])
+                    .with_message(crate::ErrorMessage::DrugMarketsSource));
+            }
+            return Ok(Self {
+                fields,
+                implicit_source: false,
+            });
+        }
+        if fields.source == Some(DrugSource::WhoPq) {
+            if !fields.section.is_empty() {
+                return Err(QueryInvalid::new(&["source", "section"]));
+            }
+            if let Some(refused) = fields.extra_for_markets() {
+                return Err(QueryInvalid::new(&[refused, "source"]));
+            }
+            return Ok(Self {
+                fields,
+                implicit_source: false,
+            });
+        }
+        let implicit_source = fields.source.is_none();
+        let source = fields
+            .source
+            .unwrap_or_else(|| inferred_source(&fields.section));
+        fields.source = Some(source);
+        fields.input = fields
+            .input
+            .into_vec()
+            .into_iter()
+            .map(|item| source.listed_case(item))
+            .collect();
+        if source == DrugSource::OpenfdaLabel
+            && fields.section.contains(&DrugSection::Label)
+            && let Some(sections) = fields.label_section.as_mut()
+        {
+            super::normalize_label_numbers(sections, fields.find.is_empty())?;
+        }
+        let batch = Self {
+            fields,
+            implicit_source,
+        };
+        for index in 0..batch.fields.input.len() {
+            let _ = batch.item_request(index)?;
+        }
+        Ok(batch)
+    }
+}
+
+impl BatchFields {
+    fn extra_for_markets(&self) -> Option<&'static str> {
+        if self.section_limit.is_some() {
+            Some("section_limit")
+        } else if self.label_section.is_some() {
+            Some("label_section")
+        } else if self.decision_from.is_some() {
+            Some("decision_from")
+        } else if self.decision_to.is_some() {
+            Some("decision_to")
+        } else if self.civic_kind.is_some() {
+            Some("civic_kind")
+        } else if !self.evidence_filter.evidence_level.is_empty() {
+            Some("evidence_level")
+        } else if self.evidence_filter.evidence_significance.is_some() {
+            Some("evidence_significance")
+        } else if self.evidence_filter.evidence_status.is_some() {
+            Some("evidence_status")
+        } else if !self.find.is_empty() {
+            Some("find")
+        } else if self.every_version {
+            Some("every_version")
+        } else if self.partner.is_some() {
+            Some("partner")
+        } else {
+            None
+        }
+    }
+}
+
+impl DrugBatchGet {
+    /// Maximum drug IDs or names accepted in one batch `get drug` call.
+    pub const MAX_BATCH: usize = 20;
+
+    /// Requested drug identifiers or names in caller order.
+    pub fn input(&self) -> &[Text] {
+        &self.fields.input
+    }
+
+    /// Selected or inferred drug source, if fixed across the batch (`None` for all-markets reads).
+    pub fn source(&self) -> Option<DrugSource> {
+        self.fields.source
+    }
+
+    /// Primary source for batch-level notices when the source is fixed, or Drugs@FDA for markets.
+    pub fn primary_source(&self) -> crate::Source {
+        self.fields
+            .source
+            .unwrap_or(if self.fields.section.as_ref() == [DrugSection::Markets] {
+                DrugSource::Drugsfda
+            } else {
+                DrugSource::Mychem
+            })
+            .source()
+    }
+
+    /// Requested sections shared by every drug in the batch.
+    pub fn sections(&self) -> &[DrugSection] {
+        &self.fields.section
+    }
+
+    /// Build the exact scalar request for item `index`, preserving all selectors and source rules.
+    pub fn item_request(&self, index: usize) -> Result<crate::Request, QueryInvalid> {
+        let input = self
+            .fields
+            .input
+            .get(index)
+            .cloned()
+            .ok_or_else(|| QueryInvalid::new(&["input"]))?;
+        if self.fields.section.as_ref() == [DrugSection::Markets] {
+            let mut query = super::DrugMarketsGet::new(input);
+            if let Some(source) = self.fields.source {
+                query = query.for_source(source)?;
+            }
+            return Ok(crate::Request::GetDrugMarkets(query));
+        }
+        if self.fields.source == Some(DrugSource::WhoPq) {
+            return Ok(crate::Request::GetWhoMedicine(super::DrugWhoGet::new(
+                input,
+            )));
+        }
+        let single = DrugGet::try_from(GetFields {
+            input,
+            source: if self.implicit_source {
+                None
+            } else {
+                self.fields.source
+            },
+            section: self.fields.section.clone(),
+            section_limit: self.fields.section_limit,
+            section_offset: None,
+            label_section: self.fields.label_section.clone(),
+            product_number: None,
+            decision_from: self.fields.decision_from,
+            decision_to: self.fields.decision_to,
+            document_id: None,
+            civic_profile: None,
+            civic_kind: self.fields.civic_kind,
+            civic_cursor: None,
+            evidence_filter: self.fields.evidence_filter.clone(),
+            find: self.fields.find.clone(),
+            every_version: self.fields.every_version,
+            partner: self.fields.partner.clone(),
+        })?;
+        Ok(crate::Request::GetDrug(single))
+    }
+
+    /// Build the same batch request for a checked subset of its own inputs (at least 2 items).
+    pub fn with_input(&self, input: Vec<Text>) -> Result<Self, QueryInvalid> {
+        let mut fields = self.fields.clone();
+        if self.implicit_source {
+            fields.source = None;
+        }
+        fields.input = input.into();
+        Self::try_from(fields)
+    }
+
+    /// Select one named disclosure while preserving all batch inputs and source.
+    pub fn for_section(&self, section: DrugSection) -> Result<Self, QueryInvalid> {
+        let mut fields = self.fields.clone();
+        if self.implicit_source {
+            fields.source = None;
+        }
+        fields.section = vec![section].into();
+        Self::try_from(fields)
+    }
+}

@@ -88,7 +88,10 @@ fn refresh(
     };
     let supported = retryable
         || match request {
-            Request::GetDrug(_) | Request::GetDrugMarkets(_) | Request::SearchDrug(_) => true,
+            Request::GetDrug(_)
+            | Request::GetDrugBatch(_)
+            | Request::GetDrugMarkets(_)
+            | Request::SearchDrug(_) => true,
             Request::SearchArticle(_)
             | Request::ArticleCitations(_)
             | Request::ArticleReferences(_) => failed,

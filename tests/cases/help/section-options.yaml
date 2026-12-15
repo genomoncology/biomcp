@@ -31,7 +31,7 @@
         ],
         "/result/commands/0/arguments/*/name": [
           "input",
-          "section",
+          "--section",
           "--source"
         ],
         "/result/commands/0/examples": [
@@ -62,7 +62,7 @@
       "expect": {
         "/result/commands/0/arguments/*/name": [
           "input",
-          "section",
+          "--section",
           "--source"
         ],
         "/result/commands/0/examples/0": [

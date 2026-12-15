@@ -24,7 +24,7 @@
       "expect": {
         "/status": "usage",
         "/error/code": "usage.arguments",
-        "/error/option": "section",
+        "/error/option": "--section",
         "/next/0/args": [
           "get",
           "drug",
@@ -50,7 +50,7 @@
       "expect": {
         "/status": "usage",
         "/error/code": "usage.arguments",
-        "/error/option": "section",
+        "/error/option": "--section",
         "/next/0/args": {
           "includes_all_of": [
             "label",
@@ -72,7 +72,7 @@
       "expect": {
         "/status": "usage",
         "/error/code": "usage.arguments",
-        "/error/option": "section",
+        "/error/option": "--section",
         "/next/0/args": [
           "get",
           "drug",

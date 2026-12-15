@@ -11,7 +11,18 @@ use biomcp_types::{
 };
 use std::io;
 
-pub(super) fn run(
+pub(super) enum Collected {
+    Sections {
+        envelope: Box<Envelope<DrugSections>>,
+        local: bool,
+    },
+    Single {
+        request: Box<Request>,
+        result: Box<biomcp_query::Outcome>,
+    },
+}
+
+pub(super) fn collect(
     fetch: &biomcp_fetch::Fetch,
     settings: &crate::config::Settings,
     query: &DrugGet,
@@ -19,7 +30,7 @@ pub(super) fn run(
     globals: &crate::grammar::Globals,
     encoding: Encoding,
     allow_fresh: bool,
-) -> io::Result<Outcome> {
+) -> io::Result<Collected> {
     let mut parts = Vec::new();
     let mut identity = None;
     let mut statuses = Vec::new();
@@ -29,15 +40,10 @@ pub(super) fn run(
     let requested = requested(query).map_err(io::Error::other)?;
     for (request, result) in super::run_parts(fetch, &requested, fresh, settings)? {
         if !sectioned(&result.body) {
-            return super::response(
-                fetch,
-                request,
-                result,
-                fresh,
-                globals,
-                encoding,
-                allow_fresh,
-            );
+            return Ok(Collected::Single {
+                request: Box::new(request),
+                result: Box::new(result),
+            });
         }
         local |= result.local.is_some();
         let input = match &request {
@@ -68,11 +74,6 @@ pub(super) fn run(
         );
     }
     let status = biomcp_query::batch_status(statuses.iter().copied());
-    let exit = if local {
-        crate::exit::Status::Local
-    } else {
-        crate::exit::Status::from(status)
-    };
     // A name echoes as the native ID it resolved to, as a single section's reply does.
     let echoed = identity
         .as_ref()
@@ -93,7 +94,49 @@ pub(super) fn run(
         }
     }
     crate::incomplete::settle(&mut envelope, incomplete);
-    encode_sections(envelope, query, globals, encoding, exit)
+    Ok(Collected::Sections {
+        envelope: Box::new(envelope),
+        local,
+    })
+}
+
+pub(super) fn run(
+    fetch: &biomcp_fetch::Fetch,
+    settings: &crate::config::Settings,
+    query: &DrugGet,
+    fresh: bool,
+    globals: &crate::grammar::Globals,
+    encoding: Encoding,
+    allow_fresh: bool,
+) -> io::Result<Outcome> {
+    match collect(
+        fetch,
+        settings,
+        query,
+        fresh,
+        globals,
+        encoding,
+        allow_fresh,
+    )? {
+        Collected::Single { request, result } => super::response(
+            fetch,
+            *request,
+            *result,
+            fresh,
+            globals,
+            encoding,
+            allow_fresh,
+        ),
+        Collected::Sections { envelope, local } => {
+            let envelope = *envelope;
+            let exit = if local {
+                crate::exit::Status::Local
+            } else {
+                crate::exit::Status::from(envelope.status)
+            };
+            encode_sections(envelope, query, globals, encoding, exit)
+        }
+    }
 }
 
 /// Apply any chosen `--fields` to the multi-section reply before encoding.

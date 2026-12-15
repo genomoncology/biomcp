@@ -93,6 +93,7 @@ macro_rules! reply_types {
             drug_safety_communication: $crate::DrugSafetyCommunicationCard => "drug-safety-communication",
             drug_label_history: $crate::DrugLabelHistory => "drug-label-history",
             drug_sections: $crate::DrugSections => "drug-sections",
+            drug_batch: $crate::DrugBatch => "drug-batch",
             drug_markets: $crate::DrugMarkets => "drug-markets",
             diagnostic_page: $crate::DiagnosticPage => "diagnostic-page",
             diagnostic_card: $crate::DiagnosticCard => "diagnostic-card",

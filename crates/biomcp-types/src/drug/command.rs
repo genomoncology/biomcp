@@ -8,43 +8,42 @@ impl schemars::JsonSchema for DrugGetCommand {
     }
     fn json_schema(generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
         let mut schema = super::DrugGet::json_schema(generator);
-        schema.insert("description".into(), "Retrieve a drug by source ID, brand or generic name, with explicit source-scoped sections.".into());
-        let who = super::DrugWhoGet::json_schema(generator);
-        if let Some(properties) = schema.get_mut("properties").and_then(|v| v.as_object_mut())
-            && let Some(input) = who.pointer("/properties/input")
-        {
-            let mut input = input.clone();
-            if let Some(object) = input.as_object_mut() {
-                object.insert(
-                    "description".into(),
-                    concat!(
-                        "Source ID or full brand or generic name (fda-dsc requires the communication UUID). ",
-                        "Keep spaces in WHO references. Exact brands first. ",
-                        "Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. ",
-                        "Labels: own name, FDA reference, packager, newest; several products partial; or an application number. ",
-                        "Others: search order. Replies list up to 5 alternatives and the total. ",
-                        "UUIDs: search drug NAME --source fda-dsc."
-                    ).into(),
-                );
-            }
-            properties.insert("input".into(), input);
-        }
-        if let Some(input) = schema
-            .get_mut("properties")
-            .and_then(|p| p.get_mut("input"))
-        {
-            let original = input["description"].as_str().unwrap_or_default();
-            input["description"] = format!(
+        schema.insert("description".into(), "Retrieve one or up to 20 drugs by source ID, brand or generic name, with explicit source-scoped sections.".into());
+        let text = generator.subschema_for::<biodata::Text>().to_value();
+        if let Some(properties) = schema.get_mut("properties").and_then(|v| v.as_object_mut()) {
+            let input_description = format!(
                 concat!(
-                    "{original} Salt forms are matched to their parent. ",
+                    "1–20 source IDs or full brand or generic names. ",
+                    "Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. ",
+                    "Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. ",
+                    "Labels: own name, FDA reference, packager, newest; several products partial; or an application number. ",
+                    "Others: search order. Replies list up to 5 alternatives and the total. ",
+                    "UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. ",
                     "A brand spelled as its ingredient is generic. USAN: {}"
                 ),
                 // The salt list itself stays in code (DrugNameMatch::SALT_OR_ESTER_WORDS): it
                 // grew past what fits get drug's 9,000-byte help (1121, 1431 review).
                 super::DrugNameMatch::NAMING_GUIDANCE,
-                original = original
-            )
-            .into();
+            );
+            properties.insert(
+                "input".into(),
+                schemars::json_schema!({
+                    "description": input_description,
+                    "items": text,
+                    "maxItems": super::DrugBatchGet::MAX_BATCH,
+                    "minItems": 1,
+                    "type": "array",
+                    "x-positional": 0,
+                })
+                .to_value(),
+            );
+            if let Some(section) = properties
+                .get_mut("section")
+                .and_then(|v| v.as_object_mut())
+            {
+                section.remove("x-positional");
+                section.insert("x-trailing-section".into(), true.into());
+            }
         }
         if let Some(source) = schema
             .get_mut("properties")
@@ -60,6 +59,7 @@ impl schemars::JsonSchema for DrugGetCommand {
         schema.insert(
             "x-reply-query-titles".into(),
             vec![
+                <super::DrugBatchGet as schemars::JsonSchema>::schema_name().into_owned(),
                 <super::DrugWhoGet as schemars::JsonSchema>::schema_name().into_owned(),
                 <super::DrugMarketsGet as schemars::JsonSchema>::schema_name().into_owned(),
             ]

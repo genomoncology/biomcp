@@ -116,6 +116,7 @@
       "is_error": true,
       "expect": {
         "/status": "usage",
+        "/error/option": "--find",
         "/next/0/arguments/fields": [
           "submission_number",
           "supplement_purpose"
@@ -123,29 +124,12 @@
         "/next/0/arguments/get/section": [
           "approvals"
         ],
-        "/error/option": "id",
-        "/next/0/arguments/get/id": "NDA203214",
-        "/next/1/arguments/get/id": "NDA207924",
-        "/next/1/arguments/get/decision_from": "2021-09-01",
-        "/next/1/arguments/get/decision_to": "2022-02-01"
-      }
-    },
-    {
-      "follow": "configure",
-      "expect": {
-        "/status": "partial",
-        "/query/input": "NDA203214",
-        "/query/decision_from": "2021-09-01",
-        "/query/decision_to": "2022-02-01",
-        "/result/approvals/data/records/*/submission_number": [
-          "28",
-          "31"
+        "/next/0/arguments/get/id": [
+          "NDA203214",
+          "NDA207924"
         ],
-        "/result/approvals/data/records/0": {
-          "omits": [
-            "application_docs"
-          ]
-        }
+        "/next/0/arguments/get/decision_from": "2021-09-01",
+        "/next/0/arguments/get/decision_to": "2022-02-01"
       }
     }
   ],
