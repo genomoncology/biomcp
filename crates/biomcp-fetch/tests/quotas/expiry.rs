@@ -91,3 +91,29 @@ fn early_replay_slots_keep_clear_of_forgotten_admissions() {
         );
     }
 }
+
+#[test]
+fn quota_wait_beyond_deadline_fails_fast() {
+    use biomcp_test_support::wait::machine_wait;
+    static SLOW: Quota = Quota::new(
+        SourceKey::declare("crawl-delay-test"),
+        Rate::every_seconds(30),
+        None,
+        1,
+    );
+    let limiter = Arc::new(Limiter::new(SLOW, false, Default::default()));
+    let first = crate::Deadline::start(machine_wait(Duration::from_secs(5)), None);
+    let permit = limiter.clone().acquire(false, first).unwrap();
+    assert!(permit.is_some());
+    drop(permit);
+
+    let started = Instant::now();
+    let second = crate::Deadline::start(machine_wait(Duration::from_secs(2)), None);
+    let admitted = limiter.acquire(false, second).unwrap();
+    let elapsed = started.elapsed();
+    assert!(admitted.is_none(), "must not admit before the 30s interval");
+    assert!(
+        elapsed < machine_wait(Duration::from_millis(500)),
+        "quota wait beyond deadline stalled for {elapsed:?}"
+    );
+}

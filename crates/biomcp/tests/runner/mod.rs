@@ -63,6 +63,7 @@ mod drug_label;
 mod drug_next;
 mod evidence;
 mod faers_get;
+mod fda_signals_fallback;
 mod gene_names;
 mod held_proxy;
 mod help_contract;
@@ -398,6 +399,7 @@ fn retained_source_trials() -> Vec<Trial> {
     trials.extend(revision_continuity::trials());
     trials.extend(disease_next::trials());
     trials.extend(first_read::trials());
+    trials.extend(fda_signals_fallback::trials());
     trials.extend(source_text::trials());
     trials.extend(offset_walks::trials());
     trials

@@ -90,6 +90,13 @@ pub(crate) fn hosted_refused(action: &Action) -> bool {
         Action::Health | Action::Sync { .. } | Action::StoreClean
     ) || matches!(action, Action::Run { request, fresh } if *fresh || saves(request))
 }
+/// Sync actions that must run from the command line and should not appear in MCP `next`.
+pub(crate) fn cli_only_sync(action: &Action) -> bool {
+    matches!(
+        action,
+        Action::Sync { bundle } if bundle.source() == biomcp_types::Source::FdaSafetySignals
+    ) || matches!(action, Action::SyncPurpleBookFile { .. })
+}
 fn replaces(request: &Request) -> bool {
     match request {
         Request::ArticlePdf(query) => query.replace,

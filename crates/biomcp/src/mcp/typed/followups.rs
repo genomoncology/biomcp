@@ -113,6 +113,10 @@ fn sync(
         .collect::<Option<Vec<_>>>()?;
     let mut parsed = crate::grammar::parse(root, &args).ok()?;
     if !matches!(parsed.action, Some(biomcp_query::Action::Sync { .. }))
+        || parsed
+            .action
+            .as_ref()
+            .is_some_and(crate::command::mcp_policy::cli_only_sync)
         || !tools.permits(&mut parsed)
     {
         return None;

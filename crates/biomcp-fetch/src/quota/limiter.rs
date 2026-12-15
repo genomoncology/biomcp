@@ -245,6 +245,13 @@ impl Limiter {
                 self.wake.notify_all();
                 return Err(delay);
             }
+            // Real wall time fails fast when a quota slot cannot arrive before the deadline;
+            // replay advances its virtual clock without sleeping.
+            if !deadline.virtual_time() && !delay.is_zero() && delay >= deadline.remaining() {
+                state.queue.retain(|v| !Arc::ptr_eq(v, &ticket));
+                self.wake.notify_all();
+                return Ok(None);
+            }
             let wait = if head && state.in_flight < self.quota.in_flight {
                 deadline.remaining().min(delay)
             } else {

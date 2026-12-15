@@ -1,6 +1,7 @@
 # 1537 — Fast-fallback fda-safety-signals when quota exceeds deadline and fix MCP sync hints
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 5b21edadf92542bbf7ca10b186931b97d7423732
 
 ## Outcome
 
