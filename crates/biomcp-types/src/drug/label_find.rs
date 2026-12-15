@@ -91,6 +91,9 @@ pub struct DrugLabelMatches {
 pub struct DrugLabelExcerpt {
     /// Wording around the match, with visible ellipses where clipped.
     pub text: biodata::DrugLabelWording,
+    /// Zero-based bounded text fragment offset to pass as `section_offset` when reading the
+    /// surrounding section text.
+    pub section_offset: u32,
     /// The column headings and caption of the table the row sits in, as the label gives them.
     #[serde(flatten)]
     pub table: biodata::DrugLabelTableContext,

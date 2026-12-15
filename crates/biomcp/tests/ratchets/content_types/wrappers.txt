@@ -518,6 +518,7 @@ crates/biomcp-types/src/drug/indication.rs::DrugIndications | section-holder | s
 crates/biomcp-types/src/drug/indication.rs::DrugIndicationsPart | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/indication.rs::DrugIndicationsPart.regulatory_context | the command BioMCP offers for FDA application events matched by drug name
 crates/biomcp-types/src/drug/label_find.rs::DrugLabelExcerpt | text-window | a window over text BioMCP read, with offsets
+crates/biomcp-types/src/drug/label_find.rs::DrugLabelExcerpt.section_offset | a position in the text BioMCP pages
 crates/biomcp-types/src/drug/label_find.rs::DrugLabelMatches | text-window | a window over text BioMCP read, with offsets
 crates/biomcp-types/src/drug/label_find.rs::DrugLabelMatches.matched | whether BioMCP found a requested phrase in the section: a match BioMCP computes
 crates/biomcp-types/src/drug/label_find.rs::DrugLabelMatches.total_matches | the occurrences of the requested phrases BioMCP counted: a match BioMCP computes

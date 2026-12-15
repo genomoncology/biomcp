@@ -36,6 +36,7 @@
         "/result/label/data/label/attribution/record": "11111111-1111-1111-1111-111111111113",
         "/result/label/data/text": "",
         "/result/label/data/search/excerpts/0/text": "STUDY-189 met its endpoint.",
+        "/result/label/data/search/excerpts/0/section_offset": 0,
         "/result/label/data/search/matched": true
       },
       "max_bytes": 2600
@@ -66,6 +67,7 @@
           "22222222-2222-2222-2222-222222222222"
         ],
         "/result/parts/1/reply/result/label/data/search/excerpts/0/text": "STUDY-189 | Met endpoint",
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/section_offset": 0,
         "/result/parts/1/reply/result/label/data/search/excerpts/0/table_header": "Trial | Outcome",
         "/result/parts/2/reply/identity/id": "22222222-2222-2222-2222-222222222222",
         "/result/parts/3/reply/result/label/state": "empty",
@@ -114,6 +116,7 @@
           "22222222-2222-2222-2222-222222222222"
         ],
         "/result/parts/1/reply/result/label/data/search/excerpts/0/text": "STUDY-189 | Met endpoint",
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/section_offset": 0,
         "/result/parts/1/reply/result/label/data/search/excerpts/0/table_header": "Trial | Outcome",
         "/result/parts/2/reply/identity/id": "22222222-2222-2222-2222-222222222222",
         "/result/parts/3/reply/result/label/state": "empty",

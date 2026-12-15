@@ -1,7 +1,7 @@
 {
   "feature": "drug-label",
   "live_check": "recorded only; synthetic label fixtures",
-  "story": "All distinct occurrences in one paragraph count, including those outside the two displayed excerpts.",
+  "story": "All distinct occurrences in one paragraph count, including those outside the five displayed excerpts.",
   "replay": "drug/label-find",
   "steps": [
     {
@@ -21,11 +21,12 @@
       ],
       "expect": {
         "/status": "complete",
-        "/result/label/data/search/total_matches": 4,
+        "/result/label/data/search/total_matches": 7,
         "/result/label/data/search/truncated": true,
         "/result/label/data/search/excerpts": {
-          "count": 2
-        }
+          "count": 5
+        },
+        "/result/label/data/search/excerpts/0/section_offset": 0
       }
     }
   ]

@@ -1,8 +1,12 @@
 //! Match normalized text while retaining source byte ranges for excerpts.
+use super::page::FragmentIndex;
+use crate::xml_element::{Element, body_nodes};
+use biomcp_fetch::BadReply;
 use caseless::Caseless;
+use quick_xml::{Reader, events::Event};
 use std::ops::Range;
 
-const EXCERPT_CHARS: usize = 300;
+const EXCERPT_CHARS: usize = 600;
 
 pub(super) fn fold(
     text: &str,
@@ -119,4 +123,164 @@ pub(super) fn around(text: &str, hit: Range<usize>) -> (Range<usize>, Box<str>) 
 
 pub(super) fn words(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+#[derive(Clone, Copy)]
+struct XmlTextSpan {
+    text_begin: usize,
+    text_end: usize,
+    xml_start: usize,
+    direct: bool,
+}
+
+pub(super) struct XmlText {
+    pub(super) text: String,
+    spans: Vec<XmlTextSpan>,
+}
+
+impl XmlText {
+    pub(super) fn from_element(element: Element<'_>, part: &str) -> Result<Self, BadReply> {
+        let mut text = String::new();
+        let mut spans = Vec::new();
+        append_xml_text(element, part, &mut text, &mut spans)?;
+        Ok(Self { text, spans })
+    }
+
+    pub(super) fn offset_of(&self, part_idx: usize, at: usize, fragments: &FragmentIndex) -> u32 {
+        xml_offset(&self.spans, part_idx, at, fragments)
+    }
+}
+
+#[derive(Clone)]
+pub(super) struct Row {
+    pub(super) text: String,
+    pub(super) pipes: Vec<usize>,
+    spans: Vec<XmlTextSpan>,
+    pub(super) only_headers: bool,
+}
+
+impl Row {
+    pub(super) fn offset_of(&self, part_idx: usize, at: usize, fragments: &FragmentIndex) -> u32 {
+        xml_offset(&self.spans, part_idx, at, fragments)
+    }
+}
+
+fn xml_offset(spans: &[XmlTextSpan], part_idx: usize, at: usize, fragments: &FragmentIndex) -> u32 {
+    let idx = spans
+        .partition_point(|span| span.text_end <= at)
+        .min(spans.len().saturating_sub(1));
+    let Some(span) = spans.get(idx) else {
+        return fragments.offset_of(part_idx, 0);
+    };
+    let within = if span.direct {
+        let len = span.text_end.saturating_sub(span.text_begin);
+        at.saturating_sub(span.text_begin)
+            .min(len.saturating_sub(1))
+    } else {
+        0
+    };
+    fragments.offset_of(part_idx, span.xml_start + within)
+}
+
+fn subslice_start(parent: &str, child: &str) -> usize {
+    let parent_start = parent.as_ptr() as usize;
+    let child_start = child.as_ptr() as usize;
+    debug_assert!(
+        child_start >= parent_start && child_start <= parent_start + parent.len(),
+        "XML element slice must stay within its parent part"
+    );
+    child_start.saturating_sub(parent_start)
+}
+
+fn append_xml_text(
+    element: Element<'_>,
+    part: &str,
+    text: &mut String,
+    spans: &mut Vec<XmlTextSpan>,
+) -> Result<(), BadReply> {
+    let xml = element.0.strip_prefix('\u{feff}').unwrap_or(element.0);
+    let base = subslice_start(part, xml);
+    biomcp_decode::xml::validate(xml).ok_or(BadReply)?;
+    let mut reader = Reader::from_str(xml);
+    let mut depth = 0usize;
+    loop {
+        let begin = reader.buffer_position() as usize;
+        match reader.read_event().map_err(|_| BadReply)? {
+            Event::Start(_) => depth += 1,
+            Event::End(_) => depth = depth.saturating_sub(1),
+            Event::Text(value) if depth != 0 => {
+                let slice = value.as_ref();
+                if !slice.is_empty() {
+                    let text_begin = text.len();
+                    text.push_str(slice);
+                    spans.push(XmlTextSpan {
+                        text_begin,
+                        text_end: text.len(),
+                        xml_start: base + begin,
+                        direct: true,
+                    });
+                }
+            }
+            Event::CData(value) => {
+                let slice = value.as_ref();
+                if !slice.is_empty() {
+                    let text_begin = text.len();
+                    text.push_str(slice);
+                    spans.push(XmlTextSpan {
+                        text_begin,
+                        text_end: text.len(),
+                        xml_start: base + begin + "<![CDATA[".len(),
+                        direct: true,
+                    });
+                }
+            }
+            Event::GeneralRef(value) => {
+                let text_begin = text.len();
+                if let Some(ch) = value.resolve_char_ref().map_err(|_| BadReply)? {
+                    text.push(ch);
+                } else {
+                    text.push_str(
+                        quick_xml::escape::resolve_predefined_entity(value.as_ref())
+                            .ok_or(BadReply)?,
+                    );
+                }
+                if text.len() > text_begin {
+                    spans.push(XmlTextSpan {
+                        text_begin,
+                        text_end: text.len(),
+                        xml_start: base + begin,
+                        direct: false,
+                    });
+                }
+            }
+            Event::Eof => return Ok(()),
+            _ => {}
+        }
+    }
+}
+
+pub(super) fn cells(row: Element<'_>, part: &str) -> Result<Row, BadReply> {
+    let mut text = String::new();
+    let mut pipes = Vec::new();
+    let mut spans = Vec::new();
+    let mut only_headers = true;
+    let mut first = true;
+    for (kind, cell) in body_nodes(row.0)? {
+        if matches!(kind.as_str(), "td" | "th") {
+            only_headers &= kind == "th";
+            if !first {
+                text.push(' ');
+                pipes.push(text.len());
+                text.push_str("| ");
+            }
+            first = false;
+            append_xml_text(cell, part, &mut text, &mut spans)?;
+        }
+    }
+    Ok(Row {
+        text,
+        pipes,
+        spans,
+        only_headers: only_headers && !first,
+    })
 }

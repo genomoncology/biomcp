@@ -1,0 +1,141 @@
+feature: drug-label
+live_check: public
+story: Current-label --find returns up to five richer ~600-character excerpts with exact section_offset pointers on Keytruda's multi-fragment clinical studies prose and XML tables, lets one follow-up call read the exact matching fragment (including across an escaped XML table split), and keeps multi-section --find replies within the default 16 KiB label budget (under 18 KiB total).
+verified: Replayed against the recorded public openFDA KEYTRUDA label (set 9333c79b-d487-4538-a9f0-71b91a02b287, version 229) in tests/replies/drug/label-no-boxed-warning/.
+replay: drug/label-no-boxed-warning
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies, --find, KEYNOTE-189]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies, --find, KEYNOTE-189]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/search/matched: true
+      /result/label/data/search/total_matches: 4
+      /result/label/data/search/excerpts: {count: 3}
+      /result/label/data/search/excerpts/0/section_offset: 2
+      /result/label/data/search/excerpts/0/text: "…ve for Recurrence-Free Survival in KEYNOTE-054 Figure 3 Figure 4 14.2 Non-Small Cell Lung Cancer First-line treatment of metastatic nonsquamous NSCLC with pemetrexed and platinum chemotherapy The efficacy of KEYTRUDA in combination with pemetrexed and platinum chemotherapy was investigated in KEYNOTE-189 (NCT02578680), a randomized, multicenter, double-blind, active-controlled trial conducted in 616 patients with metastatic nonsquamous NSCLC, regardless of PD-L1 tumor expression status, who had not previously received systemic therapy for metastatic disease and in whom there were no EGFR or AL…"
+      /result/label/data/search/excerpts/1/section_offset: 3
+      /result/label/data/search/excerpts/1/text: "…ion. The trial demonstrated a statistically significant improvement in OS and PFS for patients randomized to KEYTRUDA in combination with pemetrexed and platinum chemotherapy compared with placebo, pemetrexed, and platinum chemotherapy. Table 69 and Figure 5 summarize the efficacy results for KEYNOTE-189. Table 69: Efficacy Results in KEYNOTE-189 Endpoint KEYTRUDA 200 mg every 3 weeks Pemetrexed Platinum Chemotherapy n=410 Placebo Pemetrexed Platinum Chemotherapy n=206 NR = not reached OS Number (%) of patients with event 127 (31%) 108 (52%) Median in months (95% CI) NR (NR, NR) 11.3 (8.7, 15.…"
+      /result/label/data/search/excerpts/2/section_offset: 3
+      /result/label/data/search/excerpts/2/text: "…ombination with pemetrexed and platinum chemotherapy arm was 22.0 months (95% CI: 19.5, 24.5) compared to 10.6 months (95% CI: 8.7, 13.6) in the placebo with pemetrexed and platinum chemotherapy arm, with an HR of 0.56 (95% CI: 0.46, 0.69). Figure 5: Kaplan-Meier Curve for Overall Survival in KEYNOTE-189 Based on the protocol-specified final OS analysis Figure 5 First-line treatment of metastatic squamous NSCLC with carboplatin and either paclitaxel or paclitaxel protein-bound chemotherapy The efficacy of KEYTRUDA in combination with carboplatin and investigator's choice of either paclitaxel o…"
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies, --section-offset, "3", --section-limit, "1"]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies, --section-offset, "3", --section-limit, "1"]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/offset: 3
+      /page/returned: 1
+      /result/label/data/fragments/0/source_part: 0
+      /result/label/data/fragments/0/source_offset: 18418
+      /result/label/data/fragments/0/characters: 6142
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies, --section-offset, "3", --section-limit, "1", --format, md]
+    exit: 0
+    expect:
+      "":
+        includes_all_of:
+          - "Table 69: Efficacy Results in KEYNOTE-189"
+          - "Figure 5: Kaplan-Meier Curve for Overall Survival in KEYNOTE-189"
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies, --find, KEYNOTE-]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies, --find, KEYNOTE-]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/search/matched: true
+      /result/label/data/search/truncated: true
+      /result/label/data/search/excerpts: {count: 5}
+      /result/label/data/search/excerpts/0/section_offset: 0
+      /result/label/data/search/excerpts/3/section_offset: 1
+      /result/label/data/search/excerpts/4/section_offset: 1
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --find, Renal cell cancer]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --find, Renal cell cancer]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/search/matched: true
+      /result/label/data/search/total_matches: 1
+      /result/label/data/search/excerpts: {count: 1}
+      /result/label/data/search/excerpts/0/section_offset: 51
+      /result/label/data/search/excerpts/0/text: "Renal cell cancer | 4 | 1 (25%) | (0%, 81%) | 22.0"
+      /result/label/data/search/excerpts/0/table_caption: "Table 92: Response by Tumor Type"
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --section-offset, "51", --section-limit, "1"]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --section-offset, "51", --section-limit, "1"]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/offset: 51
+      /page/returned: 1
+      /result/label/data/fragments/0/source_part: 50
+      /result/label/data/fragments/0/source_offset: 5862
+      /result/label/data/fragments/0/characters: 178
+      /result/label/data/text: "e=\"Lrule Rrule\"> Renal cell cancer</td> <td styleCode=\"Rrule\">4</td> <td>1 (25%)</td> <td styleCode=\"Rrule\">(0%, 81%)</td> <td styleCode=\"Rrule\">22.0</td> </tr> </tbody> </table>"
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --find, KEYNOTE-177]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --find, KEYNOTE-177]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/search/matched: true
+      /result/label/data/search/excerpts/0/section_offset: 52
+      /result/label/data/search/excerpts/0/text: "Table 93: Efficacy Results in Patients with MSI-H or dMMR CRC in KEYNOTE-177"
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --section-offset, "52", --section-limit, "1"]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --section-offset, "52", --section-limit, "1"]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/offset: 52
+      /page/returned: 1
+      /result/label/data/fragments/0/source_part: 51
+      /result/label/data/fragments/0/source_offset: 0
+      /result/label/data/fragments/0/characters: 4353
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, clinical_studies_table, --section-offset, "52", --section-limit, "1", --format, md]
+    exit: 0
+    expect:
+      "":
+        includes_all_of:
+          - "Table 93: Efficacy Results in Patients with MSI-H or dMMR CRC in KEYNOTE-177"
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, spl_medguide_table, --find, "malignant pleural mesothelioma (MPM)"]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, spl_medguide_table, --find, "malignant pleural mesothelioma (MPM)"]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/search/matched: true
+      /result/label/data/search/total_matches: 1
+      /result/label/data/search/excerpts: {count: 1}
+      /result/label/data/search/excerpts/0/section_offset: 2
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, spl_medguide_table, --section-offset, "2", --section-limit, "1"]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, spl_medguide_table, --section-offset, "2", --section-limit, "1"]
+    exit: 0
+    expect:
+      /status: complete
+      /result/label/data/offset: 2
+      /page/returned: 1
+      /result/label/data/fragments/0/source_part: 0
+      /result/label/data/fragments/0/source_offset: 11906
+      /result/label/data/fragments/0/characters: 6054
+    max_bytes: 18432
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, spl_medguide_table, --section-offset, "2", --section-limit, "1", --format, md]
+    exit: 0
+    expect:
+      "":
+        includes_all_of:
+          - "malignant pleural mesothelioma (MPM)"
+  - run: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, "clinical_studies,clinical_studies_table,adverse_reactions,indications_and_usage,dosage_and_administration", --find, KEYTRUDA]
+    mcp: [get, drug, 9333c79b-d487-4538-a9f0-71b91a02b287, label, --source, openfda-label, --label-section, "clinical_studies,clinical_studies_table,adverse_reactions,indications_and_usage,dosage_and_administration", --find, KEYTRUDA]
+    exit: 0
+    expect:
+      /status: complete
+      /result/parts/0/reply/result/label/data/search/matched: true
+      /result/parts/0/reply/result/label/data/search/excerpts: {count: 5}
+      /result/parts/4/reply/result/label/data/search/matched: true
+      /result/parts/4/reply/result/label/data/search/truncated: true
+    max_bytes: 18432

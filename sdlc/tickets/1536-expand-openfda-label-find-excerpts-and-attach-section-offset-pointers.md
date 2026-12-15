@@ -1,6 +1,7 @@
 # 1536 — Expand openfda-label find excerpts and attach section_offset pointers
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 10346a1261cd609ecf5b87b4d69e271e385ca3ab
 
 ## Outcome
 

@@ -638,6 +638,12 @@
     "Reply_DrugLabelExcerpt": {
       "description": "One paragraph or table row containing the requested literal text.",
       "properties": {
+        "section_offset": {
+          "description": "Zero-based bounded text fragment offset to pass as `section_offset` when reading the\nsurrounding section text.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
         "table_caption": {
           "description": "Caption from the same table, when preserved by the source.",
           "type": [
@@ -658,7 +664,8 @@
         }
       },
       "required": [
-        "text"
+        "text",
+        "section_offset"
       ],
       "type": "object"
     },

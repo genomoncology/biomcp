@@ -1,19 +1,28 @@
 //! Mechanical Unicode-safe splitting measured in compact JSON-escaped bytes.
+use std::ops::Range;
+
 pub(crate) fn split(row: &str, budget: usize) -> Vec<String> {
+    split_ranges(row, budget)
+        .into_iter()
+        .map(|range| row.get(range).unwrap_or_default().to_owned())
+        .collect()
+}
+
+pub(crate) fn split_ranges(row: &str, budget: usize) -> Vec<Range<usize>> {
     let mut out = Vec::new();
     let mut start = 0;
     let mut bytes = 0;
     for (i, ch) in row.char_indices() {
         let size = escaped_char(ch);
         if bytes + size > budget {
-            out.push(row[start..i].to_owned());
+            out.push(start..i);
             start = i;
             bytes = 0;
         }
         bytes += size;
     }
     if start < row.len() {
-        out.push(row[start..].to_owned());
+        out.push(start..row.len());
     }
     out
 }

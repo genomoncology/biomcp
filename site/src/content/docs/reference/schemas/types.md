@@ -2060,6 +2060,7 @@ One paragraph or table row containing the requested literal text.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `section_offset` | integer (uint32) | Zero-based bounded text fragment offset to pass as `section_offset` when reading the<br />surrounding section text. |
 | `table_caption` | string or null | Caption from the same table, when preserved by the source. Optional. |
 | `table_header` | string or null | Column headings from the same table, when preserved by the source. Optional. |
 | `text` | [Reply_DrugLabelWording](#reply_druglabelwording) | Wording around the match, with visible ellipses where clipped. |

@@ -1,9 +1,53 @@
 use super::{raw::Record, subsection};
-use crate::text_parts::{escaped_bytes, split};
-use biomcp_fetch::{RequestError, bad_reply};
+use crate::text_parts::{escaped_bytes, split, split_ranges};
+use biomcp_fetch::{BadReply, RequestError, bad_reply};
 use biomcp_types::{DrugLabelFragment, DrugLabelText, Source};
+use std::ops::Range;
 /// Fragments keep a fixed size so offsets mean the same text whatever the reply budget.
 const FRAGMENT_BYTES: usize = 6144;
+
+/// Maps each native part and byte offset within it to the zero-based `section_offset` fragment
+/// index produced by [`fragments`].
+pub(super) struct FragmentIndex {
+    parts: Vec<(u32, Vec<Range<usize>>)>,
+}
+
+impl FragmentIndex {
+    pub(super) fn new(parts: &[String]) -> Result<Self, BadReply> {
+        let mut out = Vec::with_capacity(parts.len());
+        let mut next: u32 = 0;
+        for part in parts {
+            let ranges = if part.is_empty() {
+                std::iter::once(Range { start: 0, end: 0 }).collect()
+            } else {
+                split_ranges(part, FRAGMENT_BYTES)
+            };
+            let count = u32::try_from(ranges.len()).map_err(|_| BadReply)?;
+            out.push((next, ranges));
+            next = next.checked_add(count).ok_or(BadReply)?;
+        }
+        Ok(Self { parts: out })
+    }
+
+    pub(super) fn offset_of(&self, part_idx: usize, byte_offset: usize) -> u32 {
+        let Some((base, ranges)) = self.parts.get(part_idx) else {
+            return 0;
+        };
+        let local = match ranges.binary_search_by(|range| {
+            if byte_offset < range.start {
+                std::cmp::Ordering::Greater
+            } else if byte_offset >= range.end {
+                std::cmp::Ordering::Less
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        }) {
+            Ok(idx) => idx,
+            Err(idx) => idx.min(ranges.len().saturating_sub(1)),
+        };
+        *base + local as u32
+    }
+}
 /// One selected subsection or why the source text could not identify it.
 #[derive(Debug)]
 pub enum SubsectionPage {

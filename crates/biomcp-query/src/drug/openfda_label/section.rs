@@ -55,7 +55,7 @@ pub(super) fn select(
         return card(cx, query, record, fetched, out);
     }
     if !query.label_find().is_empty() {
-        return find(query, record, fetched, out);
+        return find(cx, query, record, fetched, out);
     }
     let recent_major_changes = recent(query, record, &mut out.problems);
     let Some(asked) = query.label_section().map(|h| h.as_str()) else {
@@ -209,6 +209,7 @@ fn section_page(
 
 /// Search the whole section and cite the result without sending its full text.
 fn find(
+    cx: &Ctx<'_>,
     query: &DrugGet,
     record: &source::Record,
     fetched: Option<i64>,
@@ -216,11 +217,11 @@ fn find(
 ) -> Result<(), RequestError> {
     let identity = record.label_header()?;
     let Some(asked) = query.label_section().map(biodata::Text::as_str) else {
-        out.body = find_all(record, query, fetched, out)?.with_query(query.clone());
+        out.body = find_all(record, query, fetched, cx.label_bytes, out)?.with_query(query.clone());
         return Ok(());
     };
     let result = biomcp_types::openfda_label_field(asked).map_or(Ok(None), |heading| {
-        record.find_label(heading, query.label_find())
+        record.find_label(heading, query.label_find(), cx.label_bytes)
     });
     let (label, hint) = match result {
         Ok(Some(mut data)) => {
@@ -262,6 +263,7 @@ fn find_all(
     record: &source::Record,
     query: &DrugGet,
     fetched: Option<i64>,
+    budget: usize,
     out: &mut Outcome,
 ) -> Result<DrugLabel, RequestError> {
     let mut readable = None;
@@ -269,7 +271,7 @@ fn find_all(
     let mut sections = Vec::new();
     let mut unread = false;
     for heading in source::HEADINGS {
-        match record.find_label(heading, query.label_find()) {
+        match record.find_label(heading, query.label_find(), budget) {
             Ok(Some(data)) if data.search.as_ref().is_some_and(|search| search.matched) => {
                 if matched.is_some() {
                     sections.push(data.heading.heading);

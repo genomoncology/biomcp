@@ -10,20 +10,33 @@ use biomcp_fetch::Deadline;
 use biomcp_types::DrugSource;
 use biomcp_types::{DrugGet, DrugSection, ReplyBody, Section};
 
+/// Approximate per-part JSON envelope overhead in multi-part `--find` replies so total reply
+/// bytes stay comfortably below ~18 KiB at the default 16 KiB label budget.
+const FIND_PART_OVERHEAD: usize = 700;
+
 /// Read each SPL set once, with one source budget across the request.
 pub(in crate::drug) fn get(cx: &Ctx<'_>, queries: &[DrugGet], check: bool) -> Vec<Outcome> {
     let command = cx.fetch.command_deadline(cx.budget);
     let deadline = command.deadline();
+    let multi = queries.len() > 1;
+    let mut left = cx.label_bytes;
     let outcomes = queries
         .chunk_by(|a, b| a.input() == b.input())
-        .flat_map(|group| read(cx, group, deadline, check))
+        .flat_map(|group| read(cx, group, deadline, check, multi, &mut left))
         .collect();
     command.finish(deadline.remaining());
     outcomes
 }
 
 /// Read one SPL record once and answer each query that names it, such as one per label heading.
-fn read(cx: &Ctx<'_>, queries: &[DrugGet], deadline: Deadline<'_>, check: bool) -> Vec<Outcome> {
+fn read(
+    cx: &Ctx<'_>,
+    queries: &[DrugGet],
+    deadline: Deadline<'_>,
+    check: bool,
+    multi: bool,
+    left: &mut usize,
+) -> Vec<Outcome> {
     let Some(first) = queries.first() else {
         return Vec::new();
     };
@@ -61,13 +74,17 @@ fn read(cx: &Ctx<'_>, queries: &[DrugGet], deadline: Deadline<'_>, check: bool) 
         }
         // The label budget is per reply: sections named together share it in order, and a
         // section left without room returns no text and continues by its remaining fragments.
-        let mut left = cx.label_bytes;
         let mut outcomes: Vec<_> = queries
             .iter()
             .enumerate()
             .map(|(at, query)| {
                 let mut part = fork(&out, query);
-                let cx = &sharing(cx, left);
+                let budget = if multi && !query.label_find().is_empty() {
+                    left.saturating_sub(FIND_PART_OVERHEAD)
+                } else {
+                    *left
+                };
+                let cx = &sharing(cx, budget);
                 if let Some(record) = page.window.rows.first() {
                     let selected = select(cx, query, record, page.metadata.fetched, &mut part);
                     // Recent major changes describe the label, not a heading: once per reply.
@@ -78,7 +95,7 @@ fn read(cx: &Ctx<'_>, queries: &[DrugGet], deadline: Deadline<'_>, check: bool) 
                     {
                         body.outline.recent_major_changes = Box::default();
                     }
-                    left = left.saturating_sub(text_bytes(&part));
+                    *left = left.saturating_sub(used_bytes(&part, query));
                     if let Err(error) = selected {
                         fail_source(&mut part, error);
                         crate::status::item(&mut part, false, true, false);
@@ -114,6 +131,19 @@ fn sharing<'a>(cx: &Ctx<'a>, label_bytes: usize) -> Ctx<'a> {
         fit_deadline: cx.fit_deadline,
     }
 }
+/// Budget bytes consumed by one part: serialized label body for `--find`, escaped text otherwise.
+fn used_bytes(part: &Outcome, query: &DrugGet) -> usize {
+    if !query.label_find().is_empty() {
+        return match &part.body {
+            biomcp_types::ReplyData::DrugLabel {
+                body: Some(body), ..
+            } => serde_json::to_vec(body).map_or(0, |bytes| bytes.len()),
+            _ => 0,
+        };
+    }
+    text_bytes(part)
+}
+
 /// Escaped bytes of label text a part returned, as the adapter counts them.
 fn text_bytes(part: &Outcome) -> usize {
     match &part.body {
