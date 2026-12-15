@@ -1,6 +1,7 @@
 # 1530 — Work around cargo-mutants StructField filter bypass in release/mutations.py
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0a532709985ba5f093c86337b4d3a7bf39c7b5b8
 
 ## Outcome
 

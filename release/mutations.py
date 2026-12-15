@@ -288,9 +288,18 @@ def shard(args):
             raise ValueError('Shard discovery failed or reached the cap')
         rows = dedupe_mutants(read(output / 'selection.json'))
         observed = {row['name']: row for row in rows}
-        exact = observed == expected and len(rows) == len(expected)
+        # Upstream cargo-mutants 27.1.0 bug: genre == "StructField" mutants bypass
+        # --re and --exclude-re, so unselected StructField rows in selected files leak.
+        extras = {name: row for name, row in observed.items() if name not in expected}
+        extra_struct_field = sorted(
+            name for name, row in extras.items()
+            if row.get('genre') == 'StructField' and row.get('file') in files
+        )
+        exact = (all(observed.get(name) == row for name, row in expected.items())
+                 and len(extra_struct_field) == len(extras))
         save(output / 'selection-check.json', dict(argv=discovery, exact=exact,
-             expected=len(expected), observed=len(rows)))
+             expected=len(expected), observed=len(rows),
+             extra_struct_field=extra_struct_field))
         if not exact:
             raise ValueError('Native shard selection differs from the exact plan')
     command += ['--shard', f"{args.index}/{value['shards']}",
@@ -314,10 +323,11 @@ def collect(args):
                   tool=value['tool'], calibration=value['calibration'],
                   started=value['started'], deadline=value['deadline'],
                   caught=[], survivors=[], unviable=[], timeouts=[], errors=[], phases=[],
-                  baseline_phases=[])
+                  baseline_phases=[], extra_unfilterable=[])
     if 'selection' in value:
         report['selection'] = value['selection']
     seen = {}
+    seen_extra = {}
     elapsed = []
     interrupted = False
     for index in range(value['shards']):
@@ -333,12 +343,15 @@ def collect(args):
         interrupted |= invocation['exit'] is None
         if invocation['exit'] not in (None, 0, 2, 3):
             report['errors'].append(f"Shard {index} exited {invocation['exit']}")
+        selection_check = output / 'selection-check.json'
+        extra_struct_field = (set(read(selection_check).get('extra_struct_field', ()))
+                              if selection_check.exists() else set())
         outcomes = output / 'mutants.out/outcomes.json'
         if outcomes.exists():
             rows = read(outcomes)['outcomes']
             if invocation['exit'] is not None and not any(r['scenario'] == 'Baseline' for r in rows):
                 report['errors'].append(f'Shard {index} has no native baseline result')
-            add_outcomes(rows, value, report, seen)
+            add_outcomes(rows, value, report, seen, extra_struct_field, seen_extra)
         elif invocation['exit'] is not None:
             report['errors'].append(f'Shard {index} has no native outcomes')
     if not interrupted and not report['errors'] and set(value['selected']) - set(seen):
@@ -363,7 +376,9 @@ def collect(args):
     return int(bool(report['errors'] or missed))
 
 
-def add_outcomes(outcomes, plan_value, report, seen):
+def add_outcomes(outcomes, plan_value, report, seen, extra_struct_field=(), seen_extra=None):
+    if seen_extra is None:
+        seen_extra = {}
     for row in outcomes:
         scenario = row['scenario']
         if scenario == 'Baseline':
@@ -373,10 +388,25 @@ def add_outcomes(outcomes, plan_value, report, seen):
             continue
         mutant = scenario['Mutant']
         name = mutant['name']
-        if name not in plan_value['selected']:
-            raise ValueError('Unexpected or repeated native mutant: ' + name)
         canonical = json.dumps(mutant, sort_keys=True)
         summary = row['summary']
+        if name not in plan_value['selected']:
+            # Record leaked StructField outcomes separately without distorting planned counts.
+            if mutant.get('genre') == 'StructField' and name in extra_struct_field:
+                previous = seen_extra.get(name)
+                if previous is not None:
+                    if previous[0] != canonical:
+                        raise ValueError('Unexpected or repeated native mutant: ' + name)
+                    if previous[1] != summary:
+                        raise ValueError('Conflicting native outcomes for repeated mutant: ' + name)
+                    continue
+                if summary not in CATEGORIES:
+                    report['errors'].append('Unrecognized native outcome: ' + name)
+                    continue
+                seen_extra[name] = (canonical, summary)
+                report['extra_unfilterable'].append(dict(name=name, summary=summary))
+                continue
+            raise ValueError('Unexpected or repeated native mutant: ' + name)
         previous = seen.get(name)
         if previous is not None:
             if previous[0] != canonical:

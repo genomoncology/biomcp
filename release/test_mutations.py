@@ -27,16 +27,36 @@ if '--version' in args:
     sys.exit(0)
 if args[0] == 'install':
     sys.exit(0)
+mode = os.environ.get('FAKE_MODE', 'mixed')
 names = json.loads(pathlib.Path('native-inventory.json').read_text())
 if '--exclude-re' in args:
     names = [row for row in names if not re.search(args[args.index('--exclude-re') + 1], row['name'])]
+files = [args[i + 1] for i, arg in enumerate(args) if arg == '--file']
 selected = ([row for row in names if re.search(args[args.index('--re') + 1], row['name'])]
             if '--re' in args else names)
+if '--re' in args and mode.startswith('structfield-'):
+    if mode == 'structfield-missing-planned' and selected:
+        selected = selected[1:]
+    if mode == 'structfield-altered-planned' and selected:
+        selected = json.loads(json.dumps(selected))
+        selected[0]['span']['end']['column'] += 1
+    leaked_names = {row['name'] for row in selected}
+    for row in names:
+        if row['name'] in leaked_names or row.get('genre') != 'StructField':
+            continue
+        if mode == 'structfield-out-of-scope' or not files or row.get('file') in files:
+            selected.append(row)
+            leaked_names.add(row['name'])
+    if mode == 'structfield-plus-fnvalue':
+        for row in names:
+            if row['name'] not in leaked_names and row.get('genre') != 'StructField':
+                selected.append(row)
+                break
 if '--list' in args:
     if os.environ.get('FAKE_LIST_STDERR'):
         print(os.environ['FAKE_LIST_STDERR'], file=sys.stderr)
-    rows = names if os.environ.get('FAKE_MODE') == 'selection-drift' else list(selected)
-    if os.environ.get('FAKE_MODE') == 'selection-collision' and '--re' in args and rows:
+    rows = names if mode == 'selection-drift' else list(selected)
+    if mode == 'selection-collision' and '--re' in args and rows:
         mutated = json.loads(json.dumps(rows[0]))
         mutated['span']['end']['column'] += 1
         rows.append(mutated)
@@ -47,7 +67,6 @@ output.mkdir()
 phase = lambda duration: dict(phase='Test', duration=duration, process_status='Success',
                              argv=['cargo', 'test', '--package=biomcp', '--test=cases'])
 baseline = dict(scenario='Baseline', summary='Success', phase_results=[phase(40)])
-mode = os.environ.get('FAKE_MODE', 'mixed')
 if mode == 'nested-group':
     import subprocess, signal
     child = subprocess.Popen([sys.executable, '-c',
@@ -61,15 +80,22 @@ if mode == 'baseline-failure':
     outcomes = [baseline]
 else:
     outcomes = [baseline]
-    if mode == 'caught-only':
-        summaries = ['CaughtMutant'] * len(selected)
+    if mode == 'structfield-survivors':
+        for mutant in selected:
+            is_sf = mutant.get('genre') == 'StructField'
+            outcomes.append(dict(scenario=dict(Mutant=mutant),
+                                 summary='MissedMutant' if is_sf else 'CaughtMutant',
+                                 phase_results=[phase(99 if is_sf else 2)]))
     else:
-        summaries = ['CaughtMutant', 'MissedMutant', 'Unviable', 'Timeout']
-        if mode not in ('interrupted', 'omitted'):
-            summaries.extend(['CaughtMutant'] * (len(selected) - len(summaries)))
-    for mutant, summary in zip(selected, summaries):
-        outcomes.append(dict(scenario=dict(Mutant=mutant), summary=summary,
-                             phase_results=[phase(2)]))
+        if mode == 'caught-only':
+            summaries = ['CaughtMutant'] * len(selected)
+        else:
+            summaries = ['CaughtMutant', 'MissedMutant', 'Unviable', 'Timeout']
+            if mode not in ('interrupted', 'omitted'):
+                summaries.extend(['CaughtMutant'] * (len(selected) - len(summaries)))
+        for mutant, summary in zip(selected, summaries):
+            outcomes.append(dict(scenario=dict(Mutant=mutant), summary=summary,
+                                 phase_results=[phase(2)]))
 (output / 'outcomes.json.tmp').write_text(json.dumps(dict(outcomes=outcomes)))
 (output / 'outcomes.json.tmp').replace(output / 'outcomes.json')
 if mode == 'interrupted':
@@ -661,6 +687,187 @@ class MutationCommands(unittest.TestCase):
         report = self.report()
         self.assertIn(original_0[-1]['scenario']['Mutant']['name'], report['unrun'])
         self.assertIn('omitted selected', ' '.join(report['errors']))
+
+    def struct_field_mutant(self, file, line, field):
+        return dict(
+            name=f'{file}:{line}:9: delete field {field} from struct Config expression',
+            file=file,
+            package='biomcp-query',
+            genre='StructField',
+            span=dict(start=dict(line=line, column=9), end=dict(line=line, column=20)),
+        )
+
+    def test_structfield_filter_bypass_succeeds_in_shard_and_collect_without_distorting_metrics(self):
+        mapped = 'crates/biomcp-adapters/src/mapped.rs'
+        inventory = json.loads((self.root / 'native-inventory.json').read_text())
+        extra_b = self.struct_field_mutant(mapped, 50, 'beta')
+        extra_a = self.struct_field_mutant(mapped, 40, 'alpha')
+        inventory.extend([extra_b, extra_a])
+        (self.root / 'native-inventory.json').write_text(json.dumps(inventory))
+        # Select 4 mutants from mapped.rs so the two trailing StructField mutants stay unselected.
+        value = self.prepare('--cost-seconds', '1000', '--baseline-seconds', '1000')
+        self.assertEqual(len(value['selected']), 4)
+        self.assertNotIn(extra_a['name'], value['selected'])
+        self.assertNotIn(extra_b['name'], value['selected'])
+        self.env['FAKE_MODE'] = 'structfield-survivors'
+        self.call('shard', '--plan', self.plan, '--index', 0)
+        check = json.loads((self.output / 'shard-0/selection-check.json').read_text())
+        self.assertEqual(check['exact'], True)
+        self.assertEqual(check['expected'], 4)
+        self.assertEqual(check['observed'], 6)
+        self.assertEqual(check['extra_struct_field'], sorted([extra_a['name'], extra_b['name']]))
+        # Candidate run passes even though leaked unselected StructField mutants survived.
+        self.call('collect', '--plan', self.plan)
+        report = self.report()
+        self.assertEqual(len(report['caught']), 4)
+        self.assertEqual(report['survivors'], [])
+        self.assertEqual(report['timeouts'], [])
+        self.assertEqual(report['errors'], [])
+        self.assertEqual(report['completed'], 4)
+        self.assertEqual(report['seconds_per_viable_mutant'], 2.0)
+        self.assertEqual(len(report['phases']), 4)
+        self.assertEqual(set(report['unrun']), set(value['inventory']) - set(value['selected']))
+        self.assertEqual(
+            report['extra_unfilterable'],
+            [
+                dict(name=extra_b['name'], summary='MissedMutant'),
+                dict(name=extra_a['name'], summary='MissedMutant'),
+            ],
+        )
+        # Calibration completeness also remains exact when 20 planned mutants complete alongside extras.
+        cal_output = self.root / 'calibration-structfield'
+        cal_plan = cal_output / 'plan.json'
+        status = 'crates/biomcp-query/src/status.rs'
+        cal_extra = self.struct_field_mutant(status, 40, 'gamma')
+        (self.root / 'native-inventory.json').write_text(json.dumps(inventory[:-2] + [cal_extra]))
+        self.call('plan', '--previous', self.previous, '--output', cal_output,
+                  '--started', time.time(), '--measure')
+        cal_value = json.loads(cal_plan.read_text())
+        self.assertNotIn(cal_extra['name'], cal_value['selected'])
+        self.call('shard', '--plan', cal_plan, '--index', 0)
+        self.call('collect', '--plan', cal_plan)
+        cal_report = json.loads((cal_output / 'mutation-report.json').read_text())
+        self.assertEqual(cal_report['completed'], 20)
+        self.assertTrue(cal_report['calibration_complete'])
+        self.assertEqual(cal_report['seconds_per_viable_mutant'], 2.0)
+        self.assertEqual(cal_report['extra_unfilterable'],
+                         [dict(name=cal_extra['name'], summary='MissedMutant')])
+
+    def test_structfield_bypass_still_rejects_non_structfield_out_of_scope_missing_or_altered(self):
+        mapped = 'crates/biomcp-adapters/src/mapped.rs'
+        # status.rs is in the plan scope, but all 4 selected mutants come from mapped.rs,
+        # so status.rs is outside the shard's selected files.
+        out_of_scope = 'crates/biomcp-query/src/status.rs'
+        base = json.loads((self.root / 'native-inventory.json').read_text())
+        in_scope_sf = self.struct_field_mutant(mapped, 40, 'alpha')
+        out_of_scope_sf = self.struct_field_mutant(out_of_scope, 10, 'remote')
+        cases = (
+            ('structfield-plus-fnvalue', [in_scope_sf]),
+            ('structfield-out-of-scope', [out_of_scope_sf]),
+            ('structfield-missing-planned', [in_scope_sf]),
+            ('structfield-altered-planned', [in_scope_sf]),
+        )
+        for mode, extra_rows in cases:
+            with self.subTest(mode=mode):
+                (self.root / 'native-inventory.json').write_text(json.dumps(base + extra_rows))
+                output = self.root / f'reject-{mode}'
+                plan = output / 'plan.json'
+                log = self.root / 'cargo-calls.jsonl'
+                log.unlink(missing_ok=True)
+                self.env.pop('FAKE_MODE', None)
+                self.call('plan', '--previous', self.previous, '--output', output,
+                          '--started', time.time(), '--cost-seconds', '1000', '--baseline-seconds', '1000')
+                self.env['FAKE_MODE'] = mode
+                result = self.call('shard', '--plan', plan, '--index', 0, ok=False)
+                self.assertIn('exact plan', result.stderr)
+                calls = [json.loads(line) for line in log.read_text().splitlines()]
+                self.assertFalse(any('--shard' in row['args'] for row in calls))
+                check = json.loads((output / 'shard-0/selection-check.json').read_text())
+                self.assertFalse(check['exact'])
+
+    def test_collect_structfield_enforcement_dedup_conflicts_unrecorded_and_selected_survivor(self):
+        mapped = 'crates/biomcp-adapters/src/mapped.rs'
+        base = json.loads((self.root / 'native-inventory.json').read_text())
+        selected_sf = self.struct_field_mutant(mapped, 1, 'chosen')
+        unselected_sf = self.struct_field_mutant(mapped, 40, 'extra')
+        unrecorded_sf = self.struct_field_mutant(mapped, 50, 'unrecorded')
+        # Put selected_sf first in mapped.rs on the changed line so it is selected.
+        inventory = [selected_sf] + base + [unselected_sf]
+        (self.root / 'native-inventory.json').write_text(json.dumps(inventory))
+        value = self.prepare('--cost-seconds', '1000', '--baseline-seconds', '1000')
+        self.assertIn(selected_sf['name'], value['selected'])
+        self.assertNotIn(unselected_sf['name'], value['selected'])
+
+        # Selected StructField surviving still fails candidate collection; unselected goes to extra_unfilterable.
+        self.env['FAKE_MODE'] = 'structfield-survivors'
+        self.call('shard', '--plan', self.plan, '--index', 0)
+        check_path = self.output / 'shard-0/selection-check.json'
+        check = json.loads(check_path.read_text())
+        self.assertEqual(check['extra_struct_field'], [unselected_sf['name']])
+        self.call('collect', '--plan', self.plan, ok=False)
+        report = self.report()
+        self.assertEqual(report['survivors'], [selected_sf['name']])
+        self.assertEqual(report['extra_unfilterable'],
+                         [dict(name=unselected_sf['name'], summary='MissedMutant')])
+        self.assertEqual(report['errors'], [])
+
+        outcomes_path = self.output / 'shard-0/mutants.out/outcomes.json'
+        original = json.loads(outcomes_path.read_text())['outcomes']
+        # Flip the selected StructField mutant to CaughtMutant so candidate collection can pass.
+        passing = json.loads(json.dumps(original))
+        for row in passing:
+            if row['scenario'] != 'Baseline' and row['scenario']['Mutant']['name'] == selected_sf['name']:
+                row['summary'] = 'CaughtMutant'
+        extra_outcome = next(
+            row for row in passing
+            if row['scenario'] != 'Baseline' and row['scenario']['Mutant']['name'] == unselected_sf['name']
+        )
+
+        # Identical duplicate extra_struct_field outcome deduplicates cleanly.
+        outcomes_path.write_text(json.dumps(dict(outcomes=passing + [json.loads(json.dumps(extra_outcome))])))
+        self.call('collect', '--plan', self.plan)
+        report = self.report()
+        self.assertEqual(report['extra_unfilterable'],
+                         [dict(name=unselected_sf['name'], summary='MissedMutant')])
+        self.assertEqual(report['completed'], len(value['selected']))
+
+        # Conflicting duplicate extra_struct_field outcome fails collection.
+        conflict = json.loads(json.dumps(extra_outcome))
+        conflict['summary'] = 'CaughtMutant'
+        outcomes_path.write_text(json.dumps(dict(outcomes=passing + [conflict])))
+        result = self.call('collect', '--plan', self.plan, ok=False)
+        self.assertIn('Conflicting native outcomes', result.stderr)
+
+        # Differing metadata on repeated extra_struct_field outcome fails collection.
+        altered = json.loads(json.dumps(extra_outcome))
+        altered['scenario']['Mutant']['span']['end']['column'] += 1
+        outcomes_path.write_text(json.dumps(dict(outcomes=passing + [altered])))
+        result = self.call('collect', '--plan', self.plan, ok=False)
+        self.assertIn('Unexpected or repeated native mutant', result.stderr)
+
+        # Unrecorded StructField outcome fails collection.
+        unrecorded_row = json.loads(json.dumps(extra_outcome))
+        unrecorded_row['scenario']['Mutant'] = unrecorded_sf
+        outcomes_path.write_text(json.dumps(dict(outcomes=passing + [unrecorded_row])))
+        result = self.call('collect', '--plan', self.plan, ok=False)
+        self.assertIn('Unexpected or repeated native mutant', result.stderr)
+
+        # Non-StructField unexpected outcome still fails even if its name is listed in extra_struct_field.
+        non_sf = next(row for row in base if row['name'] not in value['selected'])
+        non_sf_row = json.loads(json.dumps(extra_outcome))
+        non_sf_row['scenario']['Mutant'] = non_sf
+        tampered_check = json.loads(json.dumps(check))
+        tampered_check['extra_struct_field'].append(non_sf['name'])
+        check_path.write_text(json.dumps(tampered_check))
+        outcomes_path.write_text(json.dumps(dict(outcomes=passing + [non_sf_row])))
+        result = self.call('collect', '--plan', self.plan, ok=False)
+        self.assertIn('Unexpected or repeated native mutant', result.stderr)
+
+        # Absent selection-check.json defaults extra_struct_field to empty and rejects extra StructField.
+        check_path.unlink()
+        outcomes_path.write_text(json.dumps(dict(outcomes=passing)))
+        result = self.call('collect', '--plan', self.plan, ok=False)
+        self.assertIn('Unexpected or repeated native mutant', result.stderr)
 
 
 if __name__ == '__main__':
