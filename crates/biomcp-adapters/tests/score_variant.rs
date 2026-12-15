@@ -225,6 +225,83 @@ fn scoring_stream_refuses_cumulative_envelope_and_tensor_limits() -> Check {
 }
 
 #[test]
+fn envelope_budget_refuses_oversized_outer_message_and_wire_bytes_within_tensor_limits() -> Check {
+    let req = request(140753336)?;
+    let first = descriptor(140753336);
+    let data = chunk();
+    let stream = [
+        first.clone(),
+        data.clone(),
+        first.clone(),
+        data.clone(),
+        first.clone(),
+        data.clone(),
+    ];
+    let total_wire: usize = stream.iter().map(Vec::len).sum();
+    assert!(
+        first.len() > 32 && total_wire > first.len() * 3,
+        "descriptor envelope must carry metadata overhead above inner tensor bytes"
+    );
+
+    // Outer descriptor exceeds message_bytes while its inner tensor payload stays well within it.
+    let mut message_limited = req
+        .decoder(Limits {
+            message_bytes: first.len() - 1,
+            ..Default::default()
+        })
+        .map_err(|_| "bounded limits rejected")?;
+    assert!(
+        message_limited.message(&first).is_err(),
+        "outer envelope exceeding message_bytes must be rejected"
+    );
+    assert_eq!(
+        message_limited.message_failure(),
+        biomcp_types::Reason::BadReply,
+        "oversized outer envelope must report BadReply"
+    );
+
+    // Cumulative outer wire bytes exceed wire_bytes while cumulative inner tensor bytes stay below.
+    let mut wire_limited = req
+        .decoder(Limits {
+            message_bytes: first.len(),
+            wire_bytes: total_wire - 1,
+            ..Default::default()
+        })
+        .map_err(|_| "bounded limits rejected")?;
+    for message in &stream[..5] {
+        wire_limited
+            .message(message)
+            .map_err(|_| "prefix within outer wire_bytes rejected")?;
+    }
+    assert!(
+        wire_limited.message(&stream[5]).is_err(),
+        "cumulative outer wire bytes exceeding wire_bytes must be rejected"
+    );
+    assert_eq!(
+        wire_limited.message_failure(),
+        biomcp_types::Reason::BadReply,
+        "exceeded outer wire budget must report BadReply"
+    );
+
+    // Exact outer bounds admit the complete stream.
+    let mut exact = req
+        .decoder(Limits {
+            message_bytes: first.len(),
+            wire_bytes: total_wire,
+            messages: stream.len(),
+            ..Default::default()
+        })
+        .map_err(|_| "exact limits rejected")?;
+    for message in &stream {
+        exact
+            .message(message)
+            .map_err(|_| "message within exact outer bounds rejected")?;
+    }
+    exact.finish().map_err(|_| "exact-bound stream rejected")?;
+    Ok(())
+}
+
+#[test]
 fn mismatched_native_variant_refuses_only_its_scorer_identity() -> Check {
     let req = request(140753336)?;
     let mut decoder = req.decoder(Limits::default()).map_err(|_| "limits")?;

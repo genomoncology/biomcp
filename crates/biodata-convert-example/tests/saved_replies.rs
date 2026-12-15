@@ -571,3 +571,18 @@ fn reporter_page_becomes_grants() {
     assert_eq!(rows[0]["project"], "5P50CA265826-05", "{rows:#}");
     assert_eq!(rows[0]["fiscal_year"], 2026, "{rows:#}");
 }
+
+#[test]
+fn cli_converts_saved_reply_to_json() {
+    let trial = support::run_cli(
+        "ctgov",
+        "trial/arm-projection/ctgov/4432633850da6d9867496f3b30aabd5cf67858757e3c73e8d0db69e16a66e381.json",
+    )
+    .unwrap();
+    assert_eq!(
+        trial["id"],
+        json!({"namespace": "nct", "id": "NCT09999999"}),
+        "{trial:#}"
+    );
+    assert_eq!(trial["status"], "RECRUITING", "{trial:#}");
+}

@@ -1,6 +1,7 @@
 # 1532 — Add tests for AlphaGenome envelope budget, invalid-key gRPC status, and converter CLI
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 26f80973e1bfd204ae20c9cf495db38d11ebdf4e
 
 ## Outcome
 
