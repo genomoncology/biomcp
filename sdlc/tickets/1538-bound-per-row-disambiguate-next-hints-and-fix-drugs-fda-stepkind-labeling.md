@@ -1,6 +1,7 @@
 # 1538 — Bound per-row disambiguate next hints and fix Drugs@FDA StepKind labeling
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1d1edfae473791427400f2ec99a606487e603f26
 
 ## Outcome
 

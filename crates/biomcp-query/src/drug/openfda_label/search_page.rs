@@ -10,9 +10,10 @@ pub(super) fn apply(
     cx: &Ctx<'_>,
     query: &DrugSearch,
     window: biomcp_adapters::NativeWindow<biomcp_types::DrugHeader>,
-    total: u64,
+    per_row_disambiguate: bool,
     out: &mut Outcome,
 ) {
+    let total = window.total().unwrap_or(0);
     let next_offset = window.next_offset();
     let items = window.rows;
     let returned = items.len() as u32;
@@ -23,6 +24,8 @@ pub(super) fn apply(
     }
     out.page = Some(crate::status::page_info(query.offset(), returned, total));
     nameless(&items, out);
+    // Search pages already list every SPL set ID in `items`; emit at most one example get step
+    // unless a single-record application lookup genuinely tied across multiple labels.
     for item in &items {
         if let Some(get) = crate::next::checked(
             DrugGet::new(item.id.clone(), DrugSource::OpenfdaLabel),
@@ -35,6 +38,9 @@ pub(super) fn apply(
                 Request::GetDrug(get),
                 cx.fresh,
             ));
+            if !per_row_disambiguate {
+                break;
+            }
         }
     }
     if let Some(offset) = next_offset {

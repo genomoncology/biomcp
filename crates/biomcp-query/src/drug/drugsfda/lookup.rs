@@ -124,15 +124,18 @@ fn empty_get(query: &DrugGet) -> Outcome {
     })
 }
 
+/// Bound linked openFDA label pivots so a multi-label application never crowds out navigation.
+const MAX_LABEL_PIVOTS: usize = 5;
+
 fn label_steps(cx: &Ctx<'_>, row: &source::Application, out: &mut Outcome) {
-    for id in row.label_ids() {
+    for id in row.label_ids().take(MAX_LABEL_PIVOTS) {
         if let Some(request) = crate::next::checked(
             DrugGet::new(id.clone(), DrugSource::OpenfdaLabel),
             biomcp_types::Source::Drugsfda,
             &mut out.problems,
         ) {
             out.next.push(crate::next::Step::run(
-                StepKind::Disambiguate,
+                StepKind::Pivot,
                 &[request.source().source()],
                 Request::GetDrug(request),
                 cx.fresh,

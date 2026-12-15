@@ -54,6 +54,7 @@
           "fb832474-88d9-4e29-95cd-fbc446944cc4",
           "74d32a8a-c4c2-4dbb-b376-eea3f8fa64d7"
         ],
+        "/next/0/kind": "disambiguate",
         "/next/0/args": [
           "get",
           "drug",
@@ -62,6 +63,7 @@
           "--source",
           "openfda-label"
         ],
+        "/next/1/kind": "disambiguate",
         "/next/1/args": [
           "get",
           "drug",

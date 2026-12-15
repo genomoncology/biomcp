@@ -79,8 +79,7 @@ fn run(cx: &Ctx<'_>, query: &DrugSearch, read_single: bool) -> Outcome {
     search_page::mechanism(query, &mut out);
     disclosure(&mut out, discovery.free_text);
     if let Some(window) = window {
-        let total = window.total().unwrap_or(0);
-        search_page::apply(cx, &sent, window, total, &mut out);
+        search_page::apply(cx, &sent, window, read_single, &mut out);
     }
     status::search(&mut out);
     names::finish(query, expanded, &mut out);

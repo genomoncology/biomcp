@@ -18,6 +18,10 @@
       ],
       "expect": {
         "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
         "/next/1/kind": "section",
         "/next/1/args": [
           "get",
@@ -60,6 +64,10 @@
       },
       "expect": {
         "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
         "/next/1/kind": "section",
         "/next/1/name": "drug",
         "/next/1/arguments/get/section": [
@@ -88,6 +96,10 @@
       ],
       "expect": {
         "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
         "/next/1/kind": "configure",
         "/next/1/args": [
           "get",
@@ -124,6 +136,10 @@
       },
       "expect": {
         "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
         "/next/1/kind": "configure",
         "/next/1/name": "drug",
         "/next/1/options": {

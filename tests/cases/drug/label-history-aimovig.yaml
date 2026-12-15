@@ -42,7 +42,11 @@
         "/result/read/7/state": "not-prescribing-information",
         "/result/read/9/state": "not-prescribing-information",
         "/result/on_or_before": true,
-        "/result/read/0/state": "section-absent"
+        "/result/read/0/state": "section-absent",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        }
       },
       "max_bytes": 3000
     },

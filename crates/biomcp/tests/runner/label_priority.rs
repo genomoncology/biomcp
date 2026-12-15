@@ -130,6 +130,26 @@ fn display_names() -> Check {
                 "{mode}: SPL {id} without a name in its retained fields must omit the name; got {name:?}"
             ));
         }
+        let kinds: Vec<_> = body
+            .pointer("/next")
+            .and_then(Value::as_array)
+            .map(|steps| {
+                steps
+                    .iter()
+                    .filter_map(|step| step.get("kind").and_then(Value::as_str))
+                    .collect()
+            })
+            .unwrap_or_default();
+        let expected: &[&str] = if mode == "single" {
+            &["disambiguate", "page"]
+        } else {
+            &["disambiguate", "page", "save"]
+        };
+        if kinds != expected {
+            failures.push(format!(
+                "{mode}: ten-row openfda-label search page must bound next to {expected:?}; got {kinds:?}"
+            ));
+        }
     }
     if failures.is_empty() {
         Ok(())
