@@ -116,7 +116,7 @@
         },
         "/next/0/kind": "disambiguate",
         "/next/0/args": {
-          "includes_all_of": ["search", "drug", "Unverified brand", "--source", "openfda-label"]
+          "includes_all_of": ["search", "drug", "adalimumab", "--source", "openfda-label"]
         }
       }
     }

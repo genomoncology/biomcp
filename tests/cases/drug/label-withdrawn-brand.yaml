@@ -16,11 +16,34 @@
       "exit": 1,
       "expect": {
         "/status": "absent",
+        "/sources/*/source": [
+          "openfda-label",
+          "drugsfda",
+          "mychem",
+          "chembl"
+        ],
         "/sources/0/source": "openfda-label",
         "/sources/0/state": "ok",
         "/sources/0/notices/*/message": {
+          "includes": "openFDA could not verify a label for \"Pepaxto\". Search openFDA labels for the resolved generic name \"melphalan flufenamide\" to find candidates, including possible combination products.",
           "excludes": "BioMCP has no route for veterinary drug labels. This route reads human drug labels."
-        }
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "melphalan flufenamide",
+          "--source",
+          "openfda-label"
+        ],
+        "/next/1/kind": "disambiguate",
+        "/next/1/args": [
+          "get",
+          "drug",
+          "CHEMBL4297403",
+          "--source",
+          "chembl"
+        ]
       }
     },
     {
@@ -37,9 +60,19 @@
       },
       "expect": {
         "/status": "absent",
+        "/sources/*/source": [
+          "openfda-label",
+          "drugsfda",
+          "mychem",
+          "chembl"
+        ],
         "/sources/0/notices/*/message": {
+          "includes": "openFDA could not verify a label for \"Pepaxto\". Search openFDA labels for the resolved generic name \"melphalan flufenamide\" to find candidates, including possible combination products.",
           "excludes": "BioMCP has no route for veterinary drug labels. This route reads human drug labels."
-        }
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/arguments/search/query": "melphalan flufenamide",
+        "/next/0/arguments/search/source": "openfda-label"
       }
     }
   ],

@@ -7,6 +7,14 @@ use biodata::{DrugId, Text};
 use biomcp_adapters::drugsfda;
 use biomcp_types::{DrugGet, DrugNameMatch, DrugSection, DrugSource, ReplyData, Source, Status};
 
+/// Outcome of reading a Drugs@FDA application's single active ingredient for an unlabelled brand.
+pub(super) enum BrandRead {
+    /// Opened the ingredient's openFDA label.
+    Found(Vec<Outcome>),
+    /// No openFDA label answered; carries the single active ingredient when Drugs@FDA states one.
+    Absent { ingredient: Option<Text> },
+}
+
 /// Read the ingredient's label for a brand whose one Drugs@FDA application has no openFDA
 /// label; label reads only. Only the application's products that carry the brand count, and
 /// only when they agree on one single ingredient; a combination or anything else gives no
@@ -17,10 +25,10 @@ pub(super) fn read(
     queries: &[DrugGet],
     application: &DrugId,
     evidence: &mut Evidence,
-) -> Option<Vec<Outcome>> {
-    let query = queries
-        .first()
-        .filter(|query| query.sections().contains(&DrugSection::Label))?;
+) -> BrandRead {
+    let Some(query) = queries.first() else {
+        return BrandRead::Absent { ingredient: None };
+    };
     let typed = query.input();
     let command = cx.fetch.command_deadline(cx.budget);
     let leg = cx
@@ -36,11 +44,18 @@ pub(super) fn read(
         Ok(page) => page.records,
         Err(error) => {
             evidence.local = evidence.local.or(status::local(error));
-            return None;
+            return BrandRead::Absent { ingredient: None };
         }
     };
-    let ingredient = single_ingredient(&records, typed)?;
-    let renamed = queries
+    let Some(ingredient) = single_ingredient(&records, typed) else {
+        return BrandRead::Absent { ingredient: None };
+    };
+    if !query.sections().contains(&DrugSection::Label) {
+        return BrandRead::Absent {
+            ingredient: Some(ingredient),
+        };
+    }
+    let Some(renamed) = queries
         .iter()
         .map(|q| {
             crate::next::checked(
@@ -49,14 +64,24 @@ pub(super) fn read(
                 &mut evidence.problems,
             )
         })
-        .collect::<Option<Vec<DrugGet>>>()?;
+        .collect::<Option<Vec<DrugGet>>>()
+    else {
+        return BrandRead::Absent {
+            ingredient: Some(ingredient),
+        };
+    };
     let found = crate::drug::resolve::get_parts(cx, &renamed);
     if found.is_empty()
         || !found
             .iter()
             .all(|out| matches!(out.body, ReplyData::DrugLabel { body: Some(_), .. }))
     {
-        return None;
+        for part in &found {
+            evidence.observe(part, DrugSource::OpenfdaLabel, false);
+        }
+        return BrandRead::Absent {
+            ingredient: Some(ingredient),
+        };
     }
     let reason = format!(
         "No openFDA label carries the name {typed}, and none carries its Drugs@FDA application \
@@ -64,7 +89,7 @@ pub(super) fn read(
          is the label chosen for that ingredient, as `get drug \"{ingredient}\" label` gives; it \
          is not {typed}'s own label.",
     );
-    Some(
+    BrandRead::Found(
         found
             .into_iter()
             .map(|out| explain(query, &reason, out))

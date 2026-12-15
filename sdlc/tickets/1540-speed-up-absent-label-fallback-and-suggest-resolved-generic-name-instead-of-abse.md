@@ -1,6 +1,7 @@
 # 1540 — Speed up absent-label fallback and suggest resolved generic name instead of absent brand
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 52060addd74c354e29601b579e5465ecafbb6d6f
 
 ## Outcome
 

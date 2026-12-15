@@ -14,9 +14,23 @@ pub(super) struct Stated {
     pub(super) ambiguous: bool,
 }
 impl Stated {
+    pub(super) fn new(source: DrugSource, id: DrugId, names: Vec<Text>, ambiguous: bool) -> Self {
+        Self {
+            source,
+            id,
+            names,
+            ambiguous,
+        }
+    }
+
     /// The source's main name, ahead of any alternate names.
     pub(super) fn preferred(&self) -> Option<&Text> {
         self.names.first()
+    }
+
+    /// All names stated by this source record, preferred name first.
+    pub(super) fn names(&self) -> &[Text] {
+        &self.names
     }
 
     fn card(card: &DrugCard) -> Self {
@@ -32,7 +46,7 @@ impl Stated {
         }
     }
     /// The record states a name for veterinary use, as ChEMBL's "Carprofen for veterinary use".
-    fn veterinary(&self) -> bool {
+    pub(super) fn veterinary(&self) -> bool {
         self.names.iter().any(|name| {
             name.as_str()
                 .split(|c: char| !c.is_alphanumeric())
@@ -111,6 +125,28 @@ pub(super) fn with_aliases<T>(
         }
     }
     (None, alternatives, evidence)
+}
+
+/// The MyChem record for a name without product-line or Drugs@FDA combination fallbacks.
+pub(super) fn mychem_card(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Option<Stated> {
+    let source = DrugSource::Mychem;
+    let query = crate::next::checked(
+        DrugGet::named(input.clone(), source),
+        source.source(),
+        &mut evidence.problems,
+    )?;
+    let (out, unsettled) = super::super::resolve::get_direct_with_name_state(cx, &query);
+    evidence.observe(&out, source, unsettled);
+    if unsettled || !usable(&out, source) || out.dropped {
+        return None;
+    }
+    let ReplyData::DrugCard {
+        body: Some(card), ..
+    } = &out.body
+    else {
+        return None;
+    };
+    Some(Stated::card(card))
 }
 
 /// The record a source's own name resolution chooses for the name.

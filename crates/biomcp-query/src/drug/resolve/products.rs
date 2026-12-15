@@ -115,6 +115,21 @@ pub(super) fn as_ingredient_parts(
     )
 }
 
+/// Resolve a drug name directly against its source without product or combination fallbacks.
+pub(in crate::drug) fn get_direct_with_name_state(
+    cx: &Ctx<'_>,
+    query: &DrugGet,
+) -> (Outcome, bool) {
+    let mut unsettled = false;
+    let mut out = resolve_parts_from(cx, std::slice::from_ref(query), &mut unsettled, false).0;
+    let out = out.pop().unwrap_or_else(|| {
+        crate::status::empty(biomcp_types::ReplyData::Usage(
+            biomcp_types::UsageError::argument("input".into()),
+        ))
+    });
+    (out, unsettled)
+}
+
 /// Every part of the query, asked by another name, without a second product redirect.
 pub(super) fn renamed_parts(
     cx: &Ctx<'_>,

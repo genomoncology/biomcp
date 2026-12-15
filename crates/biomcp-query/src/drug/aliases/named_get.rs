@@ -1,7 +1,7 @@
 //! Retry a drug get or DDInter partner lookup using source-stated names.
 use super::{
     alias_lookup::{Stated, usable, with_aliases},
-    label_fallback::LabelFallback,
+    label_fallback,
     name_evidence::{Evidence, recovery},
 };
 use crate::drug::resolve::{lookup_deadline, within};
@@ -221,19 +221,26 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
     {
         return found;
     }
-    let mut label = LabelFallback::default();
-    let (found, stated, evidence) = with_aliases(
-        &within(cx, deadline.remaining()),
-        input,
-        query.source(),
-        |stated, name, evidence| {
-            let cx = &within(cx, deadline.remaining());
-            if query.source() == DrugSource::OpenfdaLabel {
-                return label.read(cx, queries, stated, name, evidence);
-            }
-            retry_name(cx, queries, stated, name, evidence)
-        },
-    );
+    let (found, stated, generic, evidence) = if query.source() == DrugSource::OpenfdaLabel {
+        let resolved = label_fallback::resolve(&within(cx, deadline.remaining()), queries);
+        (
+            resolved.found,
+            resolved.stated,
+            resolved.generic,
+            resolved.evidence,
+        )
+    } else {
+        let (found, stated, evidence) = with_aliases(
+            &within(cx, deadline.remaining()),
+            input,
+            query.source(),
+            |stated, name, evidence| {
+                let cx = &within(cx, deadline.remaining());
+                retry_name(cx, queries, stated, name, evidence)
+            },
+        );
+        (found, stated, None, evidence)
+    };
     let lookup_failed = evidence.lookup_failed();
     if let Some(found) = found {
         return evidence.answered(found, queries, line.as_deref());
@@ -255,7 +262,9 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
                 status::item(&mut part, false, true, false);
                 recovery(&mut part, Request::GetDrug(query.clone()));
             } else if let Some(stated) = &stated {
-                label.offer_candidate(&mut part, input, cx.fresh);
+                if query.source() == DrugSource::OpenfdaLabel {
+                    label_fallback::offer_candidate(&mut part, input, generic.as_ref(), cx.fresh);
+                }
                 hint(&mut part, stated, input, query.source(), cx.fresh);
                 status::item(&mut part, false, false, false);
                 veterinary_label(&mut part, query, evidence.veterinary);
