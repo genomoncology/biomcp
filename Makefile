@@ -66,7 +66,7 @@ endif
 LINT_GOALS = unused-dependencies check-no-default-features lint-workspace lint-rustdoc
 GATE_DEDUP_VARS = BIOMCP_DOCS_CHECKED= BIOMCP_SHELL_CHECKED= BIOMCP_FMT_CHECKED= \
 	BIOMCP_PLAIN_CLI_BUILT= BIOMCP_GRAMMAR_CHECKED= BIOMCP_SCHEMAS_MATCHED= \
-	BIOMCP_SKIP_README_CASES= BIOMCP_GATE_STATE=
+	BIOMCP_REACH_CHECKED= BIOMCP_SKIP_README_CASES= BIOMCP_GATE_STATE=
 CHECK_CHEAP_GOALS = $(if $(filter 1,$(BIOMCP_SHELL_CHECKED)),,shell-check) \
 	$(if $(filter 1,$(BIOMCP_FMT_CHECKED)),,fmt) \
 	$(LINT_GOALS) ratchets value-proof
@@ -155,7 +155,11 @@ ifeq ($(BIOMCP_LANDING_GATE),1)
 	cargo test --locked -p biomcp --test cases -- --skip reach/ $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS))
 	+$(PYTHON) scripts/timed_stage.py reach-check $(MAKE) --no-print-directory reach-check
 else
+ifeq ($(BIOMCP_REACH_CHECKED),1)
+	cargo test --locked -p biomcp --test cases -- --skip reach/ $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS))
+else
 	cargo test --locked -p biomcp --test cases $(TEST_THREADS)
+endif
 endif
 endif
 

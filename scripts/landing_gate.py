@@ -45,7 +45,7 @@ HANDOFF_PRECHECKS = ('fmt', 'ratchets', 'lint-workspace')
 PREJOB_HYGIENE = frozenset(('shell-check', 'fmt'))
 FULL = ('audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
         'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
-        'site-build', 'coverage')
+        'site-build', 'cases')
 # Every change runs these, whatever its paths (1453). At landing docs-text-check runs once in the
 # hygiene wave so pre-job and first-read-check do not repeat static docs checks (1542).
 ALWAYS = ('docs-text-check', 'rights', 'audit', 'secrets')
@@ -55,7 +55,7 @@ HOLD_DOCS_TESTS = {'script-tests', 'release-tests'}
 DEDUP_ENV_KEYS = (
     'BIOMCP_DOCS_CHECKED', 'BIOMCP_SHELL_CHECKED', 'BIOMCP_FMT_CHECKED',
     'BIOMCP_PLAIN_CLI_BUILT', 'BIOMCP_GRAMMAR_CHECKED', 'BIOMCP_SCHEMAS_MATCHED',
-    'BIOMCP_SKIP_README_CASES', 'BIOMCP_GATE_STATE',
+    'BIOMCP_REACH_CHECKED', 'BIOMCP_SKIP_README_CASES', 'BIOMCP_GATE_STATE',
 )
 
 
@@ -118,10 +118,9 @@ def hygiene_workers(wave_size):
 
 
 def stage_command(stage, arguments):
-    # Coverage's prerequisites were timed above in this same run. The script tests run gate
-    # commands of their own, which must not run in landing mode, as when pre-job ran them.
-    options = ['-o', 'docs-check', '-o', 'library-tests'] if stage == 'coverage' else []
-    options += ['BIOMCP_LANDING_GATE='] if stage == 'script-tests' else []
+    # The script tests run gate commands of their own, which must not run in landing mode,
+    # as when pre-job ran them.
+    options = ['BIOMCP_LANDING_GATE='] if stage == 'script-tests' else []
     return [sys.executable, 'scripts/timed_stage.py', stage,
             'make', '--no-print-directory', *options, *arguments, stage]
 
@@ -133,6 +132,8 @@ def stage_env(stage, done, is_full, state_file):
     if stage in ('script-tests', 'release-tests'):
         return env
     env.pop('UPDATE_SCHEMAS', None)
+    if is_full:
+        env.pop('BIOMCP_LANDING_GATE', None)
     if done['docs_checked']:
         env['BIOMCP_DOCS_CHECKED'] = '1'
     if done['shell_checked']:
@@ -145,6 +146,8 @@ def stage_env(stage, done, is_full, state_file):
         env['BIOMCP_GRAMMAR_CHECKED'] = '1'
     if done['schemas_matched']:
         env['BIOMCP_SCHEMAS_MATCHED'] = '1'
+    if done['reach_checked']:
+        env['BIOMCP_REACH_CHECKED'] = '1'
     if is_full and stage == 'docs-check':
         env['BIOMCP_SKIP_README_CASES'] = '1'
     if stage == 'changed-library-tests':
@@ -173,6 +176,8 @@ def record_done(stage, done, state_file):
     elif stage == 'library-tests':
         done['grammar_checked'] = True
         done['schemas_matched'] = True
+    elif stage == 'reach-check':
+        done['reach_checked'] = True
     elif stage == 'changed-library-tests' and state_file.is_file():
         facts = set(state_file.read_text(encoding='utf-8').splitlines())
         if 'grammar_checked' in facts:
@@ -233,6 +238,7 @@ def main():
     done = {
         'docs_checked': False, 'shell_checked': False, 'fmt_checked': False,
         'plain_cli_built': False, 'grammar_checked': False, 'schemas_matched': False,
+        'reach_checked': False,
     }
     started = time.monotonic()
     status = 0

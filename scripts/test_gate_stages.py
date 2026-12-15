@@ -14,6 +14,12 @@ from release.smoke import environment
 from release.test_security import github_token
 
 ROOT = Path(__file__).resolve().parents[1]
+MAKE_SCRUB = ('MAKEFLAGS', 'MFLAGS', 'MAKELEVEL', 'MAKEOVERRIDES')
+
+
+def clean_make_env(*drop, **extra):
+    env = {k: v for k, v in os.environ.items() if k not in MAKE_SCRUB and k not in drop}
+    return {**env, **extra}
 
 
 class GateStages(unittest.TestCase):
@@ -60,9 +66,7 @@ class GateStages(unittest.TestCase):
             cargo = tools / 'cargo'
             cargo.write_text('#!/bin/sh\nprintf "cargo %s\\n" "$*"\nexit 7\n')
             cargo.chmod(0o755)
-            env = {**os.environ, 'PATH': str(tools) + os.pathsep + os.environ['PATH']}
-            for key in ('MAKEFLAGS', 'MFLAGS', 'MAKELEVEL', 'MAKEOVERRIDES'):
-                env.pop(key, None)
+            env = clean_make_env(PATH=str(tools) + os.pathsep + os.environ['PATH'])
             result = subprocess.run([sys.executable, str(ROOT / 'scripts/timed_stage.py'), 'pre-job',
                                      'make', '--no-print-directory', 'pre-job'],
                                     cwd=ROOT, env=env, capture_output=True, text=True)
@@ -80,7 +84,8 @@ class GateStages(unittest.TestCase):
                    'changed-schema-release-check', 'site-build']
         full = ['audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
                 'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
-                'site-build', 'coverage']
+                'site-build', 'cases']
+        self.assertNotIn('coverage', full)
         with tempfile.TemporaryDirectory() as temporary:
             tools = Path(temporary)
             make = tools / 'make'
@@ -120,16 +125,17 @@ class GateStages(unittest.TestCase):
         self.assertIsNotNone(workflow_lint)
         self.assertIn('actionlint', workflow_lint.group(1))
         self.assertNotIn('--no-default-features', workflow_lint.group(1))
-        # Deduplication flags skip repeated static docs, plain-cli-build, grammar and readme runs.
-        dedup_env = {**os.environ, 'BIOMCP_DOCS_CHECKED': '1', 'BIOMCP_SHELL_CHECKED': '1',
-                     'BIOMCP_FMT_CHECKED': '1', 'BIOMCP_PLAIN_CLI_BUILT': '1',
-                     'BIOMCP_GRAMMAR_CHECKED': '1', 'BIOMCP_SKIP_README_CASES': '1'}
+        # Deduplication flags skip repeated static docs, plain-cli-build, grammar, reach and readme runs.
+        dedup_env = clean_make_env('BIOMCP_LANDING_GATE', BIOMCP_DOCS_CHECKED='1', BIOMCP_SHELL_CHECKED='1',
+                                   BIOMCP_FMT_CHECKED='1', BIOMCP_PLAIN_CLI_BUILT='1', BIOMCP_GRAMMAR_CHECKED='1',
+                                   BIOMCP_REACH_CHECKED='1', BIOMCP_SKIP_README_CASES='1')
         for goal, absent, present in (
             ('check-cheap', ('check_docs.py', 'check_shell.py', 'cargo fmt'), ('lint-workspace',)),
             ('first-read-check', ('--timings',), ('--examples-only',)),
             ('site-build', ('--timings', 'reference_matches_grammar'), ('scripts/npm_sync.py',)),
             ('library-tests', (), ('--skip grammar::reference::reference_matches_grammar',)),
             ('docs-check', ('--test cases readme/',), ('--examples-only',)),
+            ('cases', ('reach-check',), ('--skip reach/',)),
         ):
             with self.subTest(goal=goal):
                 plan = subprocess.run(['make', '--no-print-directory', '-n', goal],
@@ -154,10 +160,11 @@ class GateStages(unittest.TestCase):
             make = tools / 'make'
             make.write_text(
                 '#!/bin/sh\nfor goal; do :; done\n'
-                f'printf "%s docs=%s shell=%s fmt=%s cli=%s gram=%s sch=%s upd=%s\\n" '
+                f'printf "%s docs=%s shell=%s fmt=%s cli=%s gram=%s sch=%s upd=%s readme=%s reach=%s land=%s\\n" '
                 '"$goal" "${BIOMCP_DOCS_CHECKED:-}" "${BIOMCP_SHELL_CHECKED:-}" "${BIOMCP_FMT_CHECKED:-}" '
-                f'"${{BIOMCP_PLAIN_CLI_BUILT:-}}" "${{BIOMCP_GRAMMAR_CHECKED:-}}" "${{BIOMCP_SCHEMAS_MATCHED:-}}" '
-                f'"${{UPDATE_SCHEMAS:-}}" >> "{log}"\n'
+                '"${BIOMCP_PLAIN_CLI_BUILT:-}" "${BIOMCP_GRAMMAR_CHECKED:-}" "${BIOMCP_SCHEMAS_MATCHED:-}" '
+                '"${UPDATE_SCHEMAS:-}" "${BIOMCP_SKIP_README_CASES:-}" "${BIOMCP_REACH_CHECKED:-}" '
+                f'"${{BIOMCP_LANDING_GATE:-}}" >> "{log}"\n'
                 'if [ "$goal" = changed-library-tests ] && [ -n "${BIOMCP_GATE_STATE:-}" ]; then\n'
                 '  printf "grammar_checked\\nschemas_matched\\n" >> "$BIOMCP_GATE_STATE"\n'
                 'fi\n'
@@ -174,14 +181,29 @@ class GateStages(unittest.TestCase):
             self.assertIn('docs= shell= fmt= cli= gram= sch=', seen['script-tests'])
             self.assertIn('docs= shell= fmt= cli= gram= sch=', seen['release-tests'])
             self.assertIn('docs=1 shell=1 fmt=1 cli=1', seen['first-read-check'])
-            self.assertIn('upd=', seen['changed-library-tests'])
             self.assertNotIn('upd=1', seen['changed-library-tests'])
             self.assertIn('sch=1', seen['changed-schema-release-check'])
             self.assertIn('cli=1 gram=1', seen['site-build'])
+            # full-suite runs plain cases (not coverage), skips readme/ in docs-check and reach/ in cases.
+            log.unlink()
+            full_run = subprocess.run([sys.executable, 'scripts/landing_gate.py', '--full'],
+                                      cwd=ROOT, env={**env, 'BIOMCP_LANDING_GATE': '1'},
+                                      capture_output=True, text=True)
+            self.assertEqual(full_run.returncode, 0, full_run.stdout + full_run.stderr)
+            full_seen = {line.split()[0]: line for line in log.read_text().splitlines()}
+            self.assertNotIn('coverage', full_seen)
+            self.assertIn('readme=1', full_seen['docs-check'])
+            self.assertIn('reach=1 land=', full_seen['cases'])
+            self.assertNotIn('land=1', full_seen['cases'])
+            plain_env = clean_make_env('BIOMCP_LANDING_GATE', 'BIOMCP_REACH_CHECKED', 'CASE_FILTERS')
+            plain = subprocess.run(['make', '--no-print-directory', '-n', 'cases'],
+                                   cwd=ROOT, env=plain_env, capture_output=True, text=True)
+            self.assertEqual(plain.returncode, 0, plain.stderr)
+            self.assertNotIn('--skip reach/', plain.stdout)
             # BIOMCP_PLAIN_CLI_BUILT=1 fails closed when the binary is absent.
             missing = subprocess.run(['make', '--no-print-directory', 'plain-cli-build'],
-                                     cwd=ROOT, env={**os.environ, 'BIOMCP_PLAIN_CLI_BUILT': '1',
-                                                    'CARGO_TARGET_DIR': str(tools / 'empty-target')},
+                                     cwd=ROOT, env=clean_make_env(BIOMCP_PLAIN_CLI_BUILT='1',
+                                                                  CARGO_TARGET_DIR=str(tools / 'empty-target')),
                                      capture_output=True, text=True)
             self.assertNotEqual(missing.returncode, 0)
 
@@ -200,7 +222,7 @@ class GateStages(unittest.TestCase):
         text = (ROOT / 'release/qualification.md').read_text()
         listed = re.search(r'Its stages are (.+?), in that order', text).group(1)
         self.assertEqual(re.findall(r'`([^`]+)`', listed), list(FULL))
-        for command in ('make plain-cli-build mcp-interop', 'make stress',
+        for command in ('make coverage', 'make plain-cli-build mcp-interop', 'make stress',
                         'make same-question-sweep SWEEP_FLAGS=--release'):
             self.assertIn(f'| `{command}` |', text)
 
@@ -435,9 +457,15 @@ class GateStages(unittest.TestCase):
                     self.assertIn('scripts/check_focused.sh:2: use make check-cheap', result.stderr)
 
     def test_coverage_reuses_completed_gate_prerequisites(self):
+        env = clean_make_env()
+        standalone = subprocess.run(['make', '--no-print-directory', '-n', 'coverage'],
+                                    cwd=ROOT, env=env, capture_output=True, text=True)
+        self.assertEqual(standalone.returncode, 0, standalone.stderr)
+        self.assertIn('scripts/coverage.sh run', standalone.stdout)
+        self.assertIn('research-search-fetch-parity', standalone.stdout)
         result = subprocess.run(['make', '--no-print-directory', '-n',
                                  '-o', 'docs-check', '-o', 'library-tests', 'coverage'],
-                                cwd=ROOT, capture_output=True, text=True)
+                                cwd=ROOT, env=env, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn('reference_matches_grammar', result.stdout)
         self.assertNotIn('cargo test --workspace --exclude biomcp', result.stdout)

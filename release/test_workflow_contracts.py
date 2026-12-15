@@ -139,6 +139,45 @@ class HostedWorkflow(unittest.TestCase):
         self.assertNotIn('Ian approved BioMCP', workflow)
         self.assertIn('Rehearsal reached; no channel authentication or publication attempted.', workflow)
 
+    def test_backstop_workflow_uses_pinned_actions_caches_and_no_coverage(self):
+        workflow = Path('.github/workflows/backstop.yml').read_text()
+        uses_refs = re.findall(r'^\s*(?:-\s*)?uses:\s*(\S+)', workflow, re.M)
+        self.assertTrue(uses_refs, 'backstop.yml must use GitHub Actions')
+        for ref in uses_refs:
+            self.assertRegex(ref, r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$',
+                             f'backstop.yml action must be pinned by 40-char commit SHA: {ref}')
+        # Pinned setup-node uses toolchain.py node pin and zero live nodejs.org downloads.
+        self.assertTrue(any(ref.startswith('actions/setup-node@') for ref in uses_refs))
+        self.assertIn('node-version: ${{ steps.tools.outputs.node }}', workflow)
+        self.assertNotIn('nodejs.org', workflow)
+        # LLVM coverage is standalone and does not run or install inside backstop.yml.
+        self.assertNotIn('cargo-llvm-cov', workflow)
+        self.assertNotIn('llvm-tools', workflow)
+        self.assertIn('run: make full-suite', workflow)
+        # Separate actions/cache steps cover Cargo, npm node_modules, and pinned tools/uv.
+        caches = re.findall(r'uses: actions/cache@[0-9a-f]{40}.*?(?=\n      - |\Z)', workflow, re.S)
+        self.assertGreaterEqual(len(caches), 3, 'backstop.yml must cache Cargo, npm, and pinned tools')
+        joined = '\n'.join(caches)
+        for expected in (
+            '~/.cargo/registry',
+            '~/.cargo/git',
+            'target',
+            "hashFiles('Cargo.lock', 'rust-toolchain.toml')",
+            'site/node_modules',
+            'tests/interop/node_modules',
+            "hashFiles('site/package-lock.json', 'tests/interop/package-lock.json')",
+            '~/.cache/biomcp-tools',
+            '~/.cache/uv',
+            'tests/interop/.venv',
+            'restore-keys:',
+        ):
+            self.assertIn(expected, joined)
+        self.assertIn("BIOMCP_NPM_CACHE_DIR: 'off'", workflow)
+        # Pinned Rust/Go tools check cached binaries before compiling from source.
+        self.assertIn('cargo-deny --version', workflow)
+        self.assertIn('cargo-machete --version', workflow)
+        self.assertIn('actionlint -version', workflow)
+
 
 if __name__ == '__main__':
     unittest.main()
