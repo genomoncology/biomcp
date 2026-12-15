@@ -90,7 +90,7 @@
     },
     {
       "why": "Shell scripts and MCP interop runner are checked inside pre-job at landing",
-      "paths": ["scripts/*.sh", "release/*.sh", "scripts/check_shell.py", "scripts/mcp_interop.py"],
+      "paths": ["scripts/*.sh", "release/*.sh", "scripts/check_shell.py", "scripts/mcp_interop.py", "scripts/npm_sync.py"],
       "checks": ["pre-job"]
     },
     {
@@ -104,8 +104,8 @@
       "checks": ["all"]
     },
     {
-      "why": "The site, and the docs that feed generated site pages",
-      "paths": ["site/**", "README.md", "docs/configuration.md", "docs/reference/mcp-tools.md",
+      "why": "The site, its npm sync helper and the docs that feed generated site pages",
+      "paths": ["site/**", "scripts/npm_sync.py", "README.md", "docs/configuration.md", "docs/reference/mcp-tools.md",
                 "docs/upgrade.md", "sdlc/planning/upgrade.md"],
       "checks": ["site-build", "docs-tests"]
     },

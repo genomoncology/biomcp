@@ -1,6 +1,7 @@
 # 1542 — Deduplicate landing-gate to 4-8 minutes and remove live Node download in mcp-interop
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 69e733f1bc133b3ed947b16a3aaba8477ebdcb31
 
 ## Outcome
 

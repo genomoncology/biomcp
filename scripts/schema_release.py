@@ -142,7 +142,7 @@ def extract_baseline(metadata, data, destination):
             (destination / member.name).write_bytes(schema)
 
 
-def check(path):
+def check(path, skip_generation=False):
     metadata, data = load_baseline(path)
     with tempfile.TemporaryDirectory(prefix="biomcp-schema-baseline-") as folder:
         extract_baseline(metadata, data, Path(folder))
@@ -153,10 +153,11 @@ def check(path):
         environment.pop("BIOMCP_SCHEMA_REVIEWS", None)
         if reviews.exists():
             environment["BIOMCP_SCHEMA_REVIEWS"] = str(reviews.resolve())
-        # Run both the release comparison and the default generation/drift check.
+        # Run the release comparison, and the default generation/drift check unless an earlier gate stage ran it.
         environment.pop("UPDATE_SCHEMAS", None)
         run_schema_test("schemas::generated_schemas_preserve_release_contracts", environment, nocapture=True)
-        run_schema_test(GENERATION_TEST, environment)
+        if not skip_generation:
+            run_schema_test(GENERATION_TEST, environment)
 
 
 def git(*args):
@@ -266,25 +267,25 @@ def released_here(path):
                          "fetch the full history")
 
 
-def exact(path):
+def exact(path, skip_generation=False):
     released_here(path)
-    check(path)
+    check(path, skip_generation=skip_generation)
     metadata, data = load_baseline(path)
     with tempfile.TemporaryDirectory(prefix="biomcp-schema-baseline-") as folder:
         extract_baseline(metadata, data, Path(folder))
         baseline, generated = folder_schemas(Path(folder)), folder_schemas(ROOT / SCHEMAS)
-    # The check above showed the checked-in schemas are the generated ones.
+    # The check above (or the gate's biomcp-types library tests) showed the checked-in schemas are the generated ones.
     if baseline != generated:
         raise ValueError(f"generated schemas are not the baseline's; {differences(baseline, generated)}")
     print(f"Schema baseline equals the generated schemas: {len(generated)} files", flush=True)
 
 
-def compare(path):
+def compare(path, skip_generation=False):
     """The gates' comparison: exact once the baseline names the workspace version (1495)."""
     if load_baseline(path)[0]["version"] == workspace_version():
-        exact(path)
+        exact(path, skip_generation=skip_generation)
     else:
-        check(path)
+        check(path, skip_generation=skip_generation)
 
 
 def main():
@@ -310,7 +311,7 @@ def main():
         elif args.exact:
             exact(args.baseline)
         elif not args.changed or changed():
-            compare(args.baseline)
+            compare(args.baseline, skip_generation=os.environ.get("BIOMCP_SCHEMAS_MATCHED") == "1")
     except (OSError, ValueError, tarfile.TarError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"schema release gate: {error}\n")
 

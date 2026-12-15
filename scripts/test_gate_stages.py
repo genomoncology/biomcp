@@ -74,8 +74,9 @@ class GateStages(unittest.TestCase):
             self.assertIn('gate stage=pre-job', result.stdout)
 
     def test_gate_runs_its_stages_in_order_and_stops_on_a_failing_stage(self):
-        landing = ['rights', 'audit', 'secrets', 'script-tests', 'pre-job', 'ratchets-proofs', 'release-tests',
-                   'first-read-check', 'workflow-lint', 'cases', 'changed-tool-proofs', 'changed-library-tests',
+        hygiene = ['docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check', 'fmt']
+        landing = [*hygiene, 'script-tests', 'pre-job', 'ratchets-proofs', 'release-tests',
+                   'first-read-check', 'cases', 'changed-tool-proofs', 'changed-library-tests',
                    'changed-schema-release-check', 'site-build']
         full = ['audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
                 'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
@@ -93,19 +94,96 @@ class GateStages(unittest.TestCase):
             for arguments, stages, failing in (([], landing, 'none'), ([], landing, 'cases'),
                                                ([], landing, 'changed-tool-proofs'),
                                                ([], landing, 'secrets'), ([], landing, 'pre-job'),
-                                                ([], landing, 'site-build'),
+                                               ([], landing, 'site-build'),
                                                (['--full'], full, 'none')):
                 with self.subTest(arguments=arguments, failing=failing):
                     result = subprocess.run([sys.executable, 'scripts/landing_gate.py', *arguments],
                                             cwd=ROOT, env={**env, 'FAIL_GOAL': failing},
                                             capture_output=True, text=True)
-                    expected = stages[:stages.index(failing) + 1] if failing in stages else stages
+                    if not arguments and failing in hygiene:
+                        # The leading hygiene wave runs in parallel and stops before script-tests/pre-job (1542).
+                        expected = hygiene
+                        self.assertIn(f'gate failed stages={failing}', result.stderr)
+                    else:
+                        expected = stages[:stages.index(failing) + 1] if failing in stages else stages
                     self.assertEqual(re.findall(r'gate stage=(\S+)', result.stdout), expected)
                     self.assertEqual(result.returncode, 7 if failing in stages else 0)
                     if 'script-tests' in expected:
                         # The script tests run gate commands of their own, outside landing mode (1481).
                         self.assertIn('script-tests make --no-print-directory BIOMCP_LANDING_GATE= script-tests',
                                       result.stdout)
+
+    def test_landing_gate_deduplicates_docs_build_grammar_and_schemas(self):
+        # workflow-lint runs actionlint alone, without repeating check-no-default-features (1542).
+        makefile = (ROOT / 'Makefile').read_text()
+        workflow_lint = re.search(r'^workflow-lint:\n((?:\t.*\n)+)', makefile, re.M)
+        self.assertIsNotNone(workflow_lint)
+        self.assertIn('actionlint', workflow_lint.group(1))
+        self.assertNotIn('--no-default-features', workflow_lint.group(1))
+        # Deduplication flags skip repeated static docs, plain-cli-build, grammar and readme runs.
+        dedup_env = {**os.environ, 'BIOMCP_DOCS_CHECKED': '1', 'BIOMCP_SHELL_CHECKED': '1',
+                     'BIOMCP_FMT_CHECKED': '1', 'BIOMCP_PLAIN_CLI_BUILT': '1',
+                     'BIOMCP_GRAMMAR_CHECKED': '1', 'BIOMCP_SKIP_README_CASES': '1'}
+        for goal, absent, present in (
+            ('check-cheap', ('check_docs.py', 'check_shell.py', 'cargo fmt'), ('lint-workspace',)),
+            ('first-read-check', ('--timings',), ('--examples-only',)),
+            ('site-build', ('--timings', 'reference_matches_grammar'), ('scripts/npm_sync.py',)),
+            ('library-tests', (), ('--skip grammar::reference::reference_matches_grammar',)),
+            ('docs-check', ('--test cases readme/',), ('--examples-only',)),
+        ):
+            with self.subTest(goal=goal):
+                plan = subprocess.run(['make', '--no-print-directory', '-n', goal],
+                                      cwd=ROOT, env=dedup_env, capture_output=True, text=True)
+                self.assertEqual(plan.returncode, 0, plan.stderr)
+                for text in absent:
+                    self.assertNotIn(text, plan.stdout)
+                for text in present:
+                    self.assertIn(text, plan.stdout)
+        # check_docs.py --examples-only requires --executable.
+        bad = subprocess.run([sys.executable, str(ROOT / 'scripts/check_docs.py'), '--examples-only'],
+                             cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn('--examples-only requires --executable', bad.stderr)
+        # landing_gate propagates dedup env vars across stages and clears them for script/release tests.
+        with tempfile.TemporaryDirectory() as temporary:
+            tools = Path(temporary)
+            target = tools / 'target'
+            (target / 'debug').mkdir(parents=True)
+            (target / 'debug' / 'biomcp').write_text('')
+            log = tools / 'env.log'
+            make = tools / 'make'
+            make.write_text(
+                '#!/bin/sh\nfor goal; do :; done\n'
+                f'printf "%s docs=%s shell=%s fmt=%s cli=%s gram=%s sch=%s upd=%s\\n" '
+                '"$goal" "${BIOMCP_DOCS_CHECKED:-}" "${BIOMCP_SHELL_CHECKED:-}" "${BIOMCP_FMT_CHECKED:-}" '
+                f'"${{BIOMCP_PLAIN_CLI_BUILT:-}}" "${{BIOMCP_GRAMMAR_CHECKED:-}}" "${{BIOMCP_SCHEMAS_MATCHED:-}}" '
+                f'"${{UPDATE_SCHEMAS:-}}" >> "{log}"\n'
+                'if [ "$goal" = changed-library-tests ] && [ -n "${BIOMCP_GATE_STATE:-}" ]; then\n'
+                '  printf "grammar_checked\\nschemas_matched\\n" >> "$BIOMCP_GATE_STATE"\n'
+                'fi\n'
+            )
+            make.chmod(0o755)
+            env = {**os.environ, 'PATH': str(tools) + os.pathsep + os.environ['PATH'],
+                   'CHECK_PATHS_BASE': 'refs/heads/no-such-base', 'CARGO_TARGET_DIR': str(target),
+                   'UPDATE_SCHEMAS': '1'}
+            run = subprocess.run([sys.executable, 'scripts/landing_gate.py'],
+                                 cwd=ROOT, env=env, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            seen = {line.split()[0]: line for line in log.read_text().splitlines()}
+            self.assertIn('docs=1 shell=1 fmt=1 cli= ', seen['pre-job'])
+            self.assertIn('docs= shell= fmt= cli= gram= sch=', seen['script-tests'])
+            self.assertIn('docs= shell= fmt= cli= gram= sch=', seen['release-tests'])
+            self.assertIn('docs=1 shell=1 fmt=1 cli=1', seen['first-read-check'])
+            self.assertIn('upd=', seen['changed-library-tests'])
+            self.assertNotIn('upd=1', seen['changed-library-tests'])
+            self.assertIn('sch=1', seen['changed-schema-release-check'])
+            self.assertIn('cli=1 gram=1', seen['site-build'])
+            # BIOMCP_PLAIN_CLI_BUILT=1 fails closed when the binary is absent.
+            missing = subprocess.run(['make', '--no-print-directory', 'plain-cli-build'],
+                                     cwd=ROOT, env={**os.environ, 'BIOMCP_PLAIN_CLI_BUILT': '1',
+                                                    'CARGO_TARGET_DIR': str(tools / 'empty-target')},
+                                     capture_output=True, text=True)
+            self.assertNotEqual(missing.returncode, 0)
 
     def test_pre_job_leaves_the_script_and_release_tests_to_their_own_stages(self):
         # Otherwise a landing would run them twice, or whatever its paths (1481).

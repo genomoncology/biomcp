@@ -64,10 +64,18 @@ ifeq ($(BIOMCP_LANDING_GATE),1)
 endif
 
 LINT_GOALS = unused-dependencies check-no-default-features lint-workspace lint-rustdoc
+GATE_DEDUP_VARS = BIOMCP_DOCS_CHECKED= BIOMCP_SHELL_CHECKED= BIOMCP_FMT_CHECKED= \
+	BIOMCP_PLAIN_CLI_BUILT= BIOMCP_GRAMMAR_CHECKED= BIOMCP_SCHEMAS_MATCHED= \
+	BIOMCP_SKIP_README_CASES= BIOMCP_GATE_STATE=
+CHECK_CHEAP_GOALS = $(if $(filter 1,$(BIOMCP_SHELL_CHECKED)),,shell-check) \
+	$(if $(filter 1,$(BIOMCP_FMT_CHECKED)),,fmt) \
+	$(LINT_GOALS) ratchets value-proof
 
 check-cheap:
+ifneq ($(BIOMCP_DOCS_CHECKED),1)
 	$(PYTHON) scripts/check_docs.py
-	+$(MAKE) --no-print-directory --keep-going -j1 shell-check fmt $(LINT_GOALS) ratchets value-proof
+endif
+	+$(MAKE) --no-print-directory --keep-going -j1 $(CHECK_CHEAP_GOALS)
 
 # The retained other-source value proofs rotted unseen while nothing ran them (1025).
 .PHONY: value-proof
@@ -98,7 +106,11 @@ gate-stage-check:
 	$(PYTHON) -m unittest scripts.test_gate_stages
 
 plain-cli-build:
+ifneq ($(BIOMCP_PLAIN_CLI_BUILT),1)
 	cargo build --locked -p biomcp --bin biomcp --timings
+else
+	@test -x "$(BIOMCP_DEBUG)"
+endif
 
 fmt:
 	cargo fmt --all -- --check
@@ -156,10 +168,13 @@ rights:
 	$(PYTHON) scripts/article_licenses.py
 	$(PYTHON) scripts/test_article_licenses.py
 
+LIBRARY_BIOMCP_SKIPS = $(if $(filter 1,$(BIOMCP_GRAMMAR_CHECKED)),--skip grammar::reference::reference_matches_grammar $(if $(wildcard site/astro.config.mjs),--skip grammar::reference_contract::))
+LIBRARY_BIOMCP_ARGS = $(if $(strip $(RUST_TEST_THREADS) $(LIBRARY_BIOMCP_SKIPS)),-- $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS)) $(LIBRARY_BIOMCP_SKIPS))
+
 .PHONY: library-tests
 library-tests:
 	cargo test --workspace --exclude biomcp --features biomcp-types/schema --locked $(TEST_THREADS)
-	cargo test --locked -p biomcp --bin biomcp $(TEST_THREADS)
+	cargo test --locked -p biomcp --bin biomcp $(LIBRARY_BIOMCP_ARGS)
 
 # The landing gate's share of library-tests: only the crates the branch changed (0914).
 .PHONY: changed-library-tests
@@ -182,7 +197,7 @@ unreached:
 .PHONY: first-read-check
 first-read-check: plain-cli-build
 	$(PYTHON) scripts/docs_recipes.py "$(BIOMCP_DEBUG)"
-	$(PYTHON) scripts/check_docs.py --executable "$(BIOMCP_DEBUG)"
+	$(PYTHON) scripts/check_docs.py --executable "$(BIOMCP_DEBUG)" $(if $(filter 1,$(BIOMCP_DOCS_CHECKED)),--examples-only)
 	$(PYTHON) scripts/check_front_map.py "$(BIOMCP_DEBUG)"
 
 .PHONY: catalog-size
@@ -209,14 +224,16 @@ ifneq ($(wildcard site/astro.config.mjs),)
 	cargo test --locked -p biomcp --bin biomcp grammar::reference_contract:: $(TEST_THREADS)
 	cargo test --locked -p biomcp --test cases schema-discovery/help-examples -- --exact --ignored $(if $(strip $(RUST_TEST_THREADS)),--test-threads $(RUST_TEST_THREADS))
 endif
+ifneq ($(BIOMCP_SKIP_README_CASES),1)
 	cargo test --locked -p biomcp --test cases readme/ $(TEST_THREADS)
+endif
 	cargo test --locked -p biomcp --bin biomcp grammar::reference::reference_matches_grammar $(TEST_THREADS)
 	$(PYTHON) release/toolchain.py check
 	$(PYTHON) release/tools.py
-	$(PYTHON) -m unittest $(RELEASE_TEST_SUITES)
+	$(GATE_DEDUP_VARS) $(PYTHON) -m unittest $(RELEASE_TEST_SUITES)
 	+$(MAKE) --no-print-directory first-read-check
 	+$(MAKE) --no-print-directory rights
-	+$(MAKE) --no-print-directory script-tests
+	+$(MAKE) --no-print-directory $(GATE_DEDUP_VARS) script-tests
 	$(PYTHON) -m unittest release.test_checks.ReviewedPublicHistory release.test_checks.ReviewedSiblingHistory release.test_security
 
 # Run the same script checks in the landing gate and standalone docs check. The landing gate runs
@@ -239,6 +256,7 @@ script-tests:
 	$(PYTHON) scripts/test_same_question_compare.py
 	$(PYTHON) scripts/test_weekly_reach_census.py
 	$(PYTHON) scripts/test_civic_reach.py
+	$(PYTHON) scripts/test_mcp_interop.py
 
 # Release fixtures use local files, stubs and loopback servers.
 RELEASE_TEST_SUITES = release.test_linux release.test_artifacts.ReleaseCommands \
@@ -254,7 +272,7 @@ release-tests:
 		$(PYTHON) -m unittest $(RELEASE_TEST_SUITES)
 
 .PHONY: mcp-interop
-# Dependency setup fetches a pinned Node and uses the worker's uv.
+# Dependency setup uses pre-installed Node (or a verified cached fallback) and the worker's uv.
 # Client sessions use the debug binary and a local replay.
 mcp-interop:
 	$(PYTHON) scripts/mcp_interop.py "$(abspath $(BIOMCP_DEBUG))"
@@ -357,7 +375,6 @@ release-mutations:
 
 .PHONY: workflow-lint
 workflow-lint:
-	cargo check --locked -p biodata -p biomcp-types --no-default-features
 	actionlint
 
 .PHONY: unused-dependencies
@@ -401,16 +418,20 @@ civic-reach-census: plain-cli-build
 .PHONY: site-build site-reference
 site-build: plain-cli-build
 	python3 release/toolchain.py check
+ifneq ($(BIOMCP_GRAMMAR_CHECKED),1)
 	cargo test --locked -p biomcp --bin biomcp grammar::reference::reference_matches_grammar $(TEST_THREADS)
+endif
 	test "$$(node --version)" = "v$$(python3 release/toolchain.py get node)"
-	@(cd site && npm ci && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run build && npm run test:installer); status=$$?; \
+	$(PYTHON) scripts/npm_sync.py --dir site --require node_modules/.bin/astro
+	@(cd site && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run build && npm run test:installer); status=$$?; \
 	if [ -n "$(SITE_REFRESH_ARCHIVE)" ]; then COPYFILE_DISABLE=1 tar -czf "$(SITE_REFRESH_ARCHIVE)" site/src/content/docs/answers site/dist; fi; \
 	exit "$$status"
 
 site-reference: docs-generate
 	python3 release/toolchain.py check
 	test "$$(node --version)" = "v$$(python3 release/toolchain.py get node)"
-	@(cd site && npm ci && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run reference && npm run answers); status=$$?; \
+	$(PYTHON) scripts/npm_sync.py --dir site --require node_modules/.bin/astro
+	@(cd site && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run reference && npm run answers); status=$$?; \
 	if [ -n "$(SITE_REFRESH_ARCHIVE)" ]; then COPYFILE_DISABLE=1 tar -czf "$(SITE_REFRESH_ARCHIVE)" site/src/content/docs/reference site/src/content/docs/sources site/src/content/docs/answers site/src/data docs/reference/commands.md docs/reference/source-pacing.md docs/recipes.md skills/SKILL.md; fi; \
 	exit "$$status"
 
@@ -418,10 +439,12 @@ site-reference: docs-generate
 site-live-check: plain-cli-build
 	python3 release/toolchain.py check
 	test "$$(node --version)" = "v$$(python3 release/toolchain.py get node)"
-	cd site && npm ci && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run examples -- --check
+	$(PYTHON) scripts/npm_sync.py --dir site --require node_modules/.bin/astro
+	cd site && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run examples -- --check
 
 .PHONY: site-examples
 site-examples: plain-cli-build
-	@(cd site && npm ci && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run examples -- $(SITE_EXAMPLES)); status=$$?; \
+	$(PYTHON) scripts/npm_sync.py --dir site --require node_modules/.bin/astro
+	@(cd site && BIOMCP_SITE_BIN_DIR="$(abspath $(dir $(BIOMCP_DEBUG)))" npm run examples -- $(SITE_EXAMPLES)); status=$$?; \
 	if [ -n "$(SITE_REFRESH_ARCHIVE)" ]; then COPYFILE_DISABLE=1 tar -czf "$(SITE_REFRESH_ARCHIVE)" site/examples; fi; \
 	exit "$$status"

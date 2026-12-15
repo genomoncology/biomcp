@@ -216,6 +216,14 @@ class SchemaRelease(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("HEAD is main itself", result.stdout)
             self.assertEqual(calls.read_text().split(), compared)
+            # When an earlier gate stage already ran biomcp-types schema tests, compare skips the duplicate check.
+            calls.write_text("")
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/schema_release.py"), "--changed",
+                                     "--baseline", str(baseline)],
+                                    cwd=root, env=dict(env, BIOMCP_SCHEMAS_MATCHED="1"),
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(calls.read_text().split(), ["schemas::generated_schemas_preserve_release_contracts"])
 
 
     def test_cut_writes_the_baseline_that_exact_requires(self):

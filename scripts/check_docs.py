@@ -396,7 +396,12 @@ def reader_upgrade_links(root):
         raise ValueError(f"docs/upgrade.md: missing 0.9 commands: {', '.join(sorted(missing))}")
 
 
-def check(root, executable=None):
+def check(root, executable=None, examples_only=False):
+    if examples_only:
+        if not executable:
+            raise ValueError("--examples-only requires --executable")
+        validate_examples(root, executable)
+        return
     reader_upgrade_links(root)
     drug_help_ceilings(root)
     registry_lengths(root)
@@ -472,12 +477,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--executable", type=Path, help="biomcp executable for tool schemas and configuration example replays")
+    parser.add_argument("--examples-only", action="store_true",
+                        help="run only executable-backed MCP tool schema and configuration example checks")
     args = parser.parse_args()
     try:
-        check(args.root, args.executable)
+        check(args.root, args.executable, examples_only=args.examples_only)
     except (ValueError, OSError) as error:
         print(str(error), file=sys.stderr)
         sys.exit(1)
-    print("Architecture check files, retired tool names, example calls, README examples, the parity ledger, "
-          "upgrade commands, configuration keys, feature line format, named NCIt examples and desktop manifest tools hold; public files name no internal "
-          "machine or workspace path")
+    if args.examples_only:
+        print("MCP tool schema examples and configuration examples hold")
+    else:
+        print("Architecture check files, retired tool names, example calls, README examples, the parity ledger, "
+              "upgrade commands, configuration keys, feature line format, named NCIt examples and desktop manifest tools hold; public files name no internal "
+              "machine or workspace path")

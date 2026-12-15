@@ -121,6 +121,15 @@ def main():
     for command in commands(names):
         print('library-tests run: ' + ' '.join(command), flush=True)
         status = subprocess.run(command).returncode or status
+    if status == 0 and (state := os.environ.get('BIOMCP_GATE_STATE', '').strip()):
+        facts = []
+        if 'biomcp' in names:
+            facts.append('grammar_checked\n')
+        if 'biomcp-types' in names and os.environ.get('UPDATE_SCHEMAS') != '1':
+            facts.append('schemas_matched\n')
+        if facts:
+            with open(state, 'a', encoding='utf-8') as stream:
+                stream.writelines(facts)
     return status
 
 
