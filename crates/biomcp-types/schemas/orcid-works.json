@@ -142,13 +142,6 @@
       ],
       "type": "object"
     },
-    "Reply_IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
       "properties": {
@@ -274,7 +267,7 @@
           "description": "Identifier as written in the external database's scheme."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Identifier scheme assigned in ORCID's `external-id-type`, such as DOI."
         },
         "relationship": {
@@ -878,6 +871,13 @@
         "string-db",
         "nih-reporter"
       ]
+    },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
     },
     "Reply_SourceNotice": {
       "description": "A source notice or request recovery step.",

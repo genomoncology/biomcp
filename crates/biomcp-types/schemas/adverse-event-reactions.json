@@ -143,7 +143,7 @@
         "term": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_Concept"
+              "$ref": "#/$defs/Reply_SourceConcept"
             },
             {
               "type": "null"
@@ -333,30 +333,6 @@
         "usage",
         "name",
         "url"
-      ],
-      "type": "object"
-    },
-    "Reply_Concept": {
-      "description": "One source concept with its optional ontology identifier.",
-      "properties": {
-        "id": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_Curie"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Source-stated concept identifier."
-        },
-        "label": {
-          "$ref": "#/$defs/Reply_Text",
-          "description": "Name used for the concept in the source, which can be supplied without an identifier."
-        }
-      },
-      "required": [
-        "label"
       ],
       "type": "object"
     },
@@ -905,6 +881,30 @@
         "string-db",
         "nih-reporter"
       ]
+    },
+    "Reply_SourceConcept": {
+      "description": "One source concept with its optional ontology identifier.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Curie"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated concept identifier."
+        },
+        "label": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Name used for the concept in the source, which can be supplied without an identifier."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
     },
     "Reply_SourceNotice": {
       "description": "A source notice or request recovery step.",

@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.pgx-recommendations/7
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get pgx`](/reference/commands/get-pgx/) replies with `schema` set to `biomcp.pgx-recommendations/7`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -50,8 +50,8 @@ CPIC recommendation for a specific drug, with its lookup values and recommendati
 | `dosinginformation` | boolean or null | Flag indicating whether dosing information is available. Optional. |
 | `drugid` | [Reply_Curie](/reference/schemas/types/#reply_curie) | Drug identifier in prefix:local form. |
 | `drugrecommendation` | string or null | CPIC prescribing guidance for the drug and matched gene results. Optional. |
-| `guidelineid` | [Reply_Identifier_int64](/reference/schemas/types/#reply_identifier_int64) or null | Numeric guideline identifier. Optional. |
-| `id` | [Reply_Identifier_int64](/reference/schemas/types/#reply_identifier_int64) | Numeric recommendation row identifier. |
+| `guidelineid` | [Reply_SourceIdentifier_int64](/reference/schemas/types/#reply_sourceidentifier_int64) or null | Numeric guideline identifier. Optional. |
+| `id` | [Reply_SourceIdentifier_int64](/reference/schemas/types/#reply_sourceidentifier_int64) | Numeric recommendation row identifier. |
 | `implications` | object or null | Implication text keyed by gene. Optional. |
 | `lookupkey` | object | Gene result CPIC matches to select this recommendation, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status. |
 | `otherprescribingguidance` | boolean or null | Flag indicating whether other prescribing guidance is available. Optional. |
@@ -91,7 +91,7 @@ CPIC prescribing recommendation matched by a gene-keyed lookup.
 | `lookupkey` | object | Gene result CPIC matches to select this recommendation, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status. |
 | `phenotypes` | object or null | Phenotype labels keyed by gene. Optional. |
 | `population` | string or null | Population to which the recommendation applies. Optional. |
-| `recommendationid` | [Reply_Identifier_int64](/reference/schemas/types/#reply_identifier_int64) | Numeric recommendation identifier. |
+| `recommendationid` | [Reply_SourceIdentifier_int64](/reference/schemas/types/#reply_sourceidentifier_int64) | Numeric recommendation identifier. |
 
 </details>
 

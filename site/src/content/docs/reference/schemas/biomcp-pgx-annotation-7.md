@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.pgx-annotation/7
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get pgx`](/reference/commands/get-pgx/) replies with `schema` set to `biomcp.pgx-annotation/7`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -52,7 +52,7 @@ An allele and phenotype entry within a ClinPGx clinical annotation.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `allele` | string or null | Name of the allele in this annotation entry. Optional. |
-| `id` | [Reply_Identifier_int64](/reference/schemas/types/#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](/reference/schemas/types/#reply_sourceidentifier_int64) | Published record identifier. |
 | `limitedEvidence` | boolean or null | Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`. Optional. |
 | `phenotype` | string or null | Trait or outcome linked to the named allele. Optional. |
 
@@ -64,9 +64,9 @@ The full ClinPGx clinical annotation, including its evidence rating, related rec
 | --- | --- | --- |
 | `accessionId` | [Reply_ClinPgxAccession](/reference/schemas/types/#reply_clinpgxaccession) | ClinPGx accession for the annotation from ClinPGx's `accessionId`. |
 | `allelePhenotypes` | list of [Reply_PgxAllelePhenotype](#reply_pgxallelephenotype) | Entries pairing alleles with their associated traits or outcomes from ClinPGx's `allelePhenotypes`. Optional. |
-| `conflictingVariantAnnotationIds` | list of [Reply_Identifier_int64](/reference/schemas/types/#reply_identifier_int64) | Numeric IDs of variant annotations marked as conflicting from ClinPGx's `conflictingVariantAnnotationIds`. Optional. |
+| `conflictingVariantAnnotationIds` | list of [Reply_SourceIdentifier_int64](/reference/schemas/types/#reply_sourceidentifier_int64) | Numeric IDs of variant annotations marked as conflicting from ClinPGx's `conflictingVariantAnnotationIds`. Optional. |
 | `history` | list of [Reply_PgxAnnotationHistory](#reply_pgxannotationhistory) | Dated changes recorded for the annotation. Optional. |
-| `id` | [Reply_Identifier_int64](/reference/schemas/types/#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](/reference/schemas/types/#reply_sourceidentifier_int64) | Published record identifier. |
 | `levelOfEvidence` | [Reply_PgxEvidenceTerm](/reference/schemas/types/#reply_pgxevidenceterm) or null | Evidence rating assigned to the clinical annotation from ClinPGx's `levelOfEvidence`. Optional. |
 | `location` | [Reply_PgxLocation](/reference/schemas/types/#reply_pgxlocation) or null | The locus and related sequence records covered by the annotation. Optional. |
 | `name` | string or null | Title of the full ClinPGx clinical annotation. Optional. |
@@ -92,7 +92,7 @@ One change recorded in the history of a ClinPGx annotation.
 | --- | --- | --- |
 | `date` | string or null | Date of the history entry as text. Optional. |
 | `description` | string or null | Text describing the history entry. Optional. |
-| `id` | [Reply_Identifier_int64](/reference/schemas/types/#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](/reference/schemas/types/#reply_sourceidentifier_int64) | Published record identifier. |
 | `type` | string or null | Source category as text from ClinPGx's `type`. Optional. |
 | `version` | integer or null | Integer revision number attached to this history entry. Optional. |
 

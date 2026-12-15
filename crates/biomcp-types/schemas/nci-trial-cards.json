@@ -90,32 +90,6 @@
       "format": "double",
       "type": "number"
     },
-    "Reply_IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
-    "Reply_Identifier_Text": {
-      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Reply_Text",
-          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
-        },
-        "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
-          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
-        }
-      },
-      "required": [
-        "namespace",
-        "id"
-      ],
-      "type": "object",
-      "x-identifier": true
-    },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
       "properties": {
@@ -314,7 +288,7 @@
           "description": "Publisher-provided disease concepts in source order."
         },
         "id": {
-          "$ref": "#/$defs/Reply_Identifier_Text",
+          "$ref": "#/$defs/Reply_SourceIdentifier_Text",
           "description": "Primary identifier in the publisher's registry."
         },
         "matched_biomarkers": {
@@ -1563,6 +1537,32 @@
         "nih-reporter"
       ]
     },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_SourceIdentifier_Text": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
     "Reply_SourceNotice": {
       "description": "A source notice or request recovery step.",
       "oneOf": [
@@ -1917,7 +1917,7 @@
           "description": "Identifier the publisher assigns to the entry."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Issuing authority as written; the literal unknown means the publisher stated none."
         },
         "url": {
@@ -2424,7 +2424,7 @@
           "description": "Type reported by the publisher, when provided."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Name of the issuing authority as supplied, or unknown if the authority was unstated."
         }
       },

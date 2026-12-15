@@ -5,7 +5,7 @@ use crate::{
     registry::records::{RecordKind, record_url},
 };
 use biodata::{
-    Identifier, Markdown, TrialDate, TrialIdentifier, TrialProtocol, TrialProtocolSummary,
+    Markdown, SourceIdentifier, TrialDate, TrialIdentifier, TrialProtocol, TrialProtocolSummary,
 };
 use biomcp_types::{NciArmRecord, Source};
 
@@ -19,7 +19,7 @@ pub(super) fn protocol(
     let summary = summary(row, problems);
     {
         let mut record = TrialProtocol::new(
-            Identifier::new(biodata::text!("nci"), row.nci_id.clone()),
+            SourceIdentifier::new(biodata::text!("nci"), row.nci_id.clone()),
             summary,
         );
         record.secondary_ids = Some(

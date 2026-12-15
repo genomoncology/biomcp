@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.gene-cards/16
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get gene`](/reference/commands/get-gene/) replies with `schema` set to `biomcp.gene-cards/16`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -77,7 +77,7 @@ CIViC's gene-level entry, without its evidence or variant lists.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `description` | [Reply_Text](/reference/schemas/types/#reply_text) or null | CIViC's whole gene description, absent when CIViC has none. Optional. |
-| `id` | [Reply_Identifier_uint64](/reference/schemas/types/#reply_identifier_uint64) | CIViC feature identifier of the gene. |
+| `id` | [Reply_SourceIdentifier_uint64](/reference/schemas/types/#reply_sourceidentifier_uint64) | CIViC feature identifier of the gene. |
 | `url` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Link to the gene's CIViC page. Optional. |
 | `variant_count` | integer or null | Number of curated variants CIViC reports for the gene. Optional. |
 

@@ -1,6 +1,7 @@
 # 1527 — Pin renamed BioData commit 266f36b1 and update workspace references
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1b90a82a643df5134b6c2324ca311fba6b0539c4
 
 ## Outcome
 

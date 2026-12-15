@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: Shared types
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. Every reply has the same outer fields, the **[envelope](/reference/schemas/types/)**: `schema`, `status`, `query`, `result`, `sources` and `next`. This page defines those fields and every type that more than one reply uses. Each [reply schema](/reference/schemas/) page shows a real reply and the types only that reply has.
@@ -795,7 +795,7 @@ One ChEMBL cell record joined to a Cellosaurus accession; it implies no assay.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `cell_id` | [Reply_Identifier_uint64](#reply_identifier_uint64) | ChEMBL's separate integer cell record number. |
+| `cell_id` | [Reply_SourceIdentifier_uint64](#reply_sourceidentifier_uint64) | ChEMBL's separate integer cell record number. |
 | `cellosaurus_id` | [Reply_CellosaurusAccession](#reply_cellosaurusaccession) | Cellosaurus accession that ChEMBL states for this cell. |
 | `clo` | [Reply_Text](#reply_text) or null | Cell Line Ontology term that ChEMBL links; absence means ChEMBL states none. Optional. |
 | `description` | [Reply_Text](#reply_text) or null | ChEMBL's free-text summary of the cell. Optional. |
@@ -1065,7 +1065,7 @@ A CIViC claim as a common statement, with CIViC's relationship between its thera
 | `attribution` | [Reply_Attribution](#reply_attribution) | One source record and its provenance. |
 | `citations` | list of [Reply_Pmid](#reply_pmid) | PubMed identifiers cited in support of this statement. Optional. |
 | `classification` | [Reply_Term](#reply_term) | Whole source classification label. |
-| `condition` | [Reply_Concept](#reply_concept) or null | Source disease or tumor context. Optional. |
+| `condition` | [Reply_SourceConcept](#reply_sourceconcept) or null | Source disease or tumor context. Optional. |
 | `criteria` | list of [Reply_Text](#reply_text) | Source criterion labels in source order. Optional. |
 | `criteria_not_met` | list of [Reply_Text](#reply_text) | Criteria assessed and not met. Optional. |
 | `direction` | [Reply_Direction](#reply_direction) or null | Source-stated assessment direction. Optional. |
@@ -1077,7 +1077,7 @@ A CIViC claim as a common statement, with CIViC's relationship between its thera
 | `status` | [Reply_Term](#reply_term) or null | Publication or review state assigned by the source. Optional. |
 | `strength` | [Reply_Term](#reply_term) or null | Source evidence level or review status. Optional. |
 | `subject` | [Reply_Subject](#reply_subject) | Source-owned subject reference. |
-| `therapies` | list of [Reply_Concept](#reply_concept) | Therapies named in the statement, in the publisher's order. Optional. |
+| `therapies` | list of [Reply_SourceConcept](#reply_sourceconcept) | Therapies named in the statement, in the publisher's order. Optional. |
 | `therapy_interaction_type` | [Reply_Text](#reply_text) or null | CIViC's therapy relationship: COMBINATION means given together, SUBSTITUTES means each taken alone, and SEQUENTIAL means given in order. Optional. |
 
 ### Reply_CivicEvidenceLevel
@@ -1237,7 +1237,7 @@ One therapy a CIViC claim names; a name does not imply an identifier.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | [Reply_Identifier_uint64](#reply_identifier_uint64) or null | CIViC's therapy identifier, when given. Optional. |
+| `id` | [Reply_SourceIdentifier_uint64](#reply_sourceidentifier_uint64) or null | CIViC's therapy identifier, when given. Optional. |
 | `label` | [Reply_Text](#reply_text) or null | Whole therapy name as CIViC gives it. Optional. |
 
 ### Reply_ClassificationType
@@ -1374,28 +1374,6 @@ A ClinVar variation record, which may represent a compound.
 
 Type: string.
 
-### Reply_Coding
-
-A code in one explicitly named source framework.
-
-One of these forms:
-
-- `system` is `"clinvar_review_status"`: ClinVar publisher review status. Fields: `code` ([Reply_ClinvarReviewStatusCode](#reply_clinvarreviewstatuscode)).
-- `system` is `"clinvar_allele_origin"`: ClinVar publisher allele origin. Fields: `code` ([Reply_ClinvarAlleleOriginCode](#reply_clinvaralleleorigincode)).
-- `system` is `"oncokb_oncogenicity"`: OncoKB classification of the alteration's effect on cancer development. Fields: `code` ([Reply_OncokbOncogenicityCode](#reply_oncokboncogenicitycode)).
-- `system` is `"oncokb_level"`: OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis. Fields: `code` ([Reply_OncokbLevelCode](#reply_oncokblevelcode)).
-- `system` is `"civic_evidence_level"`: CIViC category describing the kind of study or inference backing the claim. Fields: `code` ([Reply_CivicEvidenceLevelCode](#reply_civicevidencelevelcode)).
-- `system` is `"acmg_amp_2015"`: 2015 ACMG/AMP classification of a variant's role in a Mendelian condition. Fields: `code` ([Reply_AcmgAmp2015Code](#reply_acmgamp2015code)).
-- `system` is `"clingen_low_penetrance_2024"`: ClinGen category for a low-penetrance variant or a disease risk allele. Fields: `code` ([Reply_ClingenLowPenetrance2024Code](#reply_clingenlowpenetrance2024code)).
-- `system` is `"amp_asco_cap_2017_tier"`: 2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance. Fields: `code` ([Reply_AmpAscoCap2017TierCode](#reply_ampascocap2017tiercode)).
-- `system` is `"amp_asco_cap_2017_level"`: 2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation. Fields: `code` ([Reply_AmpAscoCap2017LevelCode](#reply_ampascocap2017levelcode)).
-- `system` is `"clingen_cgc_vicc_2022"`: ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer. Fields: `code` ([Reply_ClingenCgcVicc2022Code](#reply_clingencgcvicc2022code)).
-- `system` is `"clinvar_classification_type"`: Kind of assessment submitted to ClinVar, such as germline pathogenicity. Fields: `code` ([Reply_ClinvarClassificationCode](#reply_clinvarclassificationcode)).
-- `system` is `"so"`: Sequence Ontology consequence or edit. Fields: `code` ([Reply_SoCode](#reply_socode)).
-- `system` is `"hpo"`: HPO mode of inheritance. Fields: `code` ([Reply_HpoInheritanceCode](#reply_hpoinheritancecode)).
-- `system` is `"clingen_gene_validity_2017"`: ClinGen assessment of the evidence linking a gene to a condition. Fields: `code` ([Reply_ClingenGeneValidity2017Code](#reply_clingengenevalidity2017code)).
-- `system` is `"clingen_dosage_score"`: ClinGen evidence score for the effect of losing or gaining a gene copy. Fields: `code` ([Reply_ClingenDosageScoreCode](#reply_clingendosagescorecode)).
-
 ### Reply_ComplexPortalId
 
 An exact Complex Portal accession.
@@ -1429,15 +1407,6 @@ One source-named component upload timestamp.
 | --- | --- | --- |
 | `date` | [Reply_SourceDateTime](#reply_sourcedatetime) | Unchanged source timestamp. |
 | `name` | [Reply_Text](#reply_text) | Source subcollection name. |
-
-### Reply_Concept
-
-One source concept with its optional ontology identifier.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | [Reply_Curie](#reply_curie) or null | Source-stated concept identifier. Optional. |
-| `label` | [Reply_Text](#reply_text) | Name used for the concept in the source, which can be supplied without an identifier. |
 
 ### Reply_Contig
 
@@ -2531,6 +2500,28 @@ Type: number (double).
 
 Type: number.
 
+### Reply_FrameworkCode
+
+A code in one explicitly named source framework.
+
+One of these forms:
+
+- `system` is `"clinvar_review_status"`: ClinVar publisher review status. Fields: `code` ([Reply_ClinvarReviewStatusCode](#reply_clinvarreviewstatuscode)).
+- `system` is `"clinvar_allele_origin"`: ClinVar publisher allele origin. Fields: `code` ([Reply_ClinvarAlleleOriginCode](#reply_clinvaralleleorigincode)).
+- `system` is `"oncokb_oncogenicity"`: OncoKB classification of the alteration's effect on cancer development. Fields: `code` ([Reply_OncokbOncogenicityCode](#reply_oncokboncogenicitycode)).
+- `system` is `"oncokb_level"`: OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis. Fields: `code` ([Reply_OncokbLevelCode](#reply_oncokblevelcode)).
+- `system` is `"civic_evidence_level"`: CIViC category describing the kind of study or inference backing the claim. Fields: `code` ([Reply_CivicEvidenceLevelCode](#reply_civicevidencelevelcode)).
+- `system` is `"acmg_amp_2015"`: 2015 ACMG/AMP classification of a variant's role in a Mendelian condition. Fields: `code` ([Reply_AcmgAmp2015Code](#reply_acmgamp2015code)).
+- `system` is `"clingen_low_penetrance_2024"`: ClinGen category for a low-penetrance variant or a disease risk allele. Fields: `code` ([Reply_ClingenLowPenetrance2024Code](#reply_clingenlowpenetrance2024code)).
+- `system` is `"amp_asco_cap_2017_tier"`: 2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance. Fields: `code` ([Reply_AmpAscoCap2017TierCode](#reply_ampascocap2017tiercode)).
+- `system` is `"amp_asco_cap_2017_level"`: 2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation. Fields: `code` ([Reply_AmpAscoCap2017LevelCode](#reply_ampascocap2017levelcode)).
+- `system` is `"clingen_cgc_vicc_2022"`: ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer. Fields: `code` ([Reply_ClingenCgcVicc2022Code](#reply_clingencgcvicc2022code)).
+- `system` is `"clinvar_classification_type"`: Kind of assessment submitted to ClinVar, such as germline pathogenicity. Fields: `code` ([Reply_ClinvarClassificationCode](#reply_clinvarclassificationcode)).
+- `system` is `"so"`: Sequence Ontology consequence or edit. Fields: `code` ([Reply_SoCode](#reply_socode)).
+- `system` is `"hpo"`: HPO mode of inheritance. Fields: `code` ([Reply_HpoInheritanceCode](#reply_hpoinheritancecode)).
+- `system` is `"clingen_gene_validity_2017"`: ClinGen assessment of the evidence linking a gene to a condition. Fields: `code` ([Reply_ClingenGeneValidity2017Code](#reply_clingengenevalidity2017code)).
+- `system` is `"clingen_dosage_score"`: ClinGen evidence score for the effect of losing or gaining a gene copy. Fields: `code` ([Reply_ClingenDosageScoreCode](#reply_clingendosagescorecode)).
+
 ### Reply_GenccSubmission
 
 One GenCC submission from one submitter; no clinical validity is inferred.
@@ -2895,7 +2886,7 @@ Ontology term the Catalog mapped a trait to.
 | --- | --- | --- |
 | `id` | [Reply_Text](#reply_text) | Ontology term spelled as the Catalog writes it, such as `EFO_0000305`. |
 | `label` | [Reply_Text](#reply_text) or null | Whole trait wording the ontology gives the term. Optional. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none. |
 
 ### Reply_GwasTraitId
 
@@ -2966,48 +2957,6 @@ Mode of inheritance identified by a Human Phenotype Ontology accession.
 | `HP:0001417` | X-linked inheritance. |
 | `HP:0001427` | Mitochondrial inheritance. |
 | `HP:0032113` | Semidominant inheritance. |
-
-### Reply_Identifier_int64
-
-Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | integer (int64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
-
-### Reply_Identifier_NonZeroU64
-
-Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
-
-### Reply_Identifier_Text
-
-Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | [Reply_Text](#reply_text) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
-
-### Reply_Identifier_uint64
-
-Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
-
-### Reply_IdentifierNamespace
-
-A source-stated authority or an explicit unknown authority, represented by the string unknown.
-
-Type: string.
 
 ### Reply_Incomplete
 
@@ -3142,7 +3091,7 @@ NCI trial card without registry status or phase coercion.
 | `acronym` | string or null | Short name or acronym the registry lists for the study. NCI fills it only on get trial; its search rows leave it out. Optional. |
 | `completion` | [Reply_TrialDate](#reply_trialdate) or null | Source completion date, when present. NCI fills it only on get trial; its search rows leave it out. Optional. |
 | `diseases` | [Reply_TrialRecords_TrialDiseaseRef](#reply_trialrecords_trialdiseaseref) | Publisher-provided disease concepts in source order. |
-| `id` | [Reply_Identifier_Text](#reply_identifier_text) | Primary identifier in the publisher's registry. |
+| `id` | [Reply_SourceIdentifier_Text](#reply_sourceidentifier_text) | Primary identifier in the publisher's registry. |
 | `matched_biomarkers` | list of [Reply_TrialBiomarker](#reply_trialbiomarker) | Entries with the exact searched biomarker code, preserving source order and native fields. Optional. |
 | `matched_site` | [Reply_TrialSiteSummary](#reply_trialsitesummary) or null | First site with an exact case-insensitive organization name, in source order. Optional. |
 | `matching_sites` | integer or null | Number of sites with that name, without deduplication; present only for facility searches. Optional. |
@@ -3267,8 +3216,8 @@ An event object or unresolved integer reference; never the parent's inferred ID.
 
 One of these forms:
 
-- `kind` is `"database"`: Reactome event named only by its numeric database identifier. Fields: `db_id` ([Reply_Identifier_NonZeroU64](#reply_identifier_nonzerou64)).
-- `kind` is `"object"`: Expanded Reactome event record, with stable identity and other metadata when supplied. Fields: `db_id` ([Reply_Identifier_NonZeroU64](#reply_identifier_nonzerou64)), `id` ([Reply_ReactomeId](#reply_reactomeid) or null, optional), `name` ([Reply_Text](#reply_text) or null, optional), `schema_class` ([Reply_Text](#reply_text) or null, optional), `source_url` ([Reply_Text](#reply_text) or null, optional), `version` ([Reply_Text](#reply_text) or null, optional).
+- `kind` is `"database"`: Reactome event named only by its numeric database identifier. Fields: `db_id` ([Reply_SourceIdentifier_NonZeroU64](#reply_sourceidentifier_nonzerou64)).
+- `kind` is `"object"`: Expanded Reactome event record, with stable identity and other metadata when supplied. Fields: `db_id` ([Reply_SourceIdentifier_NonZeroU64](#reply_sourceidentifier_nonzerou64)), `id` ([Reply_ReactomeId](#reply_reactomeid) or null, optional), `name` ([Reply_Text](#reply_text) or null, optional), `schema_class` ([Reply_Text](#reply_text) or null, optional), `source_url` ([Reply_Text](#reply_text) or null, optional), `version` ([Reply_Text](#reply_text) or null, optional).
 
 ### Reply_PathwayEvents
 
@@ -3337,7 +3286,7 @@ A paper or other reference explicitly linked to the whole pathway.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `db_id` | [Reply_Identifier_NonZeroU64](#reply_identifier_nonzerou64) | Reactome database identifier for the literature record. |
+| `db_id` | [Reply_SourceIdentifier_NonZeroU64](#reply_sourceidentifier_nonzerou64) | Reactome database identifier for the literature record. |
 | `pubmed` | [Reply_Pmid](#reply_pmid) or null | PubMed identifier in decimal digits, when supplied. Optional. |
 | `title` | [Reply_Text](#reply_text) or null | Title of the publication when supplied. Optional. |
 | `url` | [Reply_Text](#reply_text) or null | Source record URL when supplied. Optional. |
@@ -3385,7 +3334,7 @@ Physical [entity](/concepts/progressive-disclosure/) in the pathway with the rec
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `db_id` | [Reply_Identifier_NonZeroU64](#reply_identifier_nonzerou64) | Reactome database identifier for the physical entity itself. |
+| `db_id` | [Reply_SourceIdentifier_NonZeroU64](#reply_sourceidentifier_nonzerou64) | Reactome database identifier for the physical entity itself. |
 | `name` | [Reply_Text](#reply_text) or null | Whole physical entity label, including source-stated modification context. Optional. |
 | `schema_class` | [Reply_Text](#reply_text) or null | Reactome class of the physical entity, independent of the referenced record's class. Optional. |
 
@@ -3396,7 +3345,7 @@ Identifier within a named provider or database, with its original namespace reta
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | [Reply_Text](#reply_text) | Identifier in the named database, including any isoform suffix. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Name of the database or scheme that owns the reference identifier. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Name of the database or scheme that owns the reference identifier. |
 
 ### Reply_PathwaySpecies
 
@@ -3410,7 +3359,7 @@ One Reactome summary record with its own identifier and text.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `db_id` | [Reply_Identifier_NonZeroU64](#reply_identifier_nonzerou64) | Reactome database identifier assigned to the summary record. |
+| `db_id` | [Reply_SourceIdentifier_NonZeroU64](#reply_sourceidentifier_nonzerou64) | Reactome database identifier assigned to the summary record. |
 | `text` | string or null | Full summary text as supplied by Reactome. Optional. |
 
 ### Reply_PathwayTotalKind
@@ -3445,7 +3394,7 @@ The short ClinPGx clinical annotation record returned in a list.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `accessionId` | [Reply_ClinPgxAccession](#reply_clinpgxaccession) | ClinPGx accession for the annotation from ClinPGx's `accessionId`. |
-| `id` | [Reply_Identifier_int64](#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](#reply_sourceidentifier_int64) | Published record identifier. |
 | `levelOfEvidence` | [Reply_PgxEvidenceTerm](#reply_pgxevidenceterm) or null | Evidence rating assigned to the annotation from ClinPGx's `levelOfEvidence`. Optional. |
 | `location` | [Reply_PgxLocation](#reply_pgxlocation) or null | The locus and related sequence records covered by the annotation. Optional. |
 | `name` | string or null | Title of the listed clinical annotation. Optional. |
@@ -3472,7 +3421,7 @@ Reference to a record in an external resource, with the resource name and target
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `_url` | string or null | Web address supplied for the external cross-reference. Optional. |
-| `id` | [Reply_Identifier_int64](#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](#reply_sourceidentifier_int64) | Published record identifier. |
 | `name` | string or null | Label supplied for the external record. Optional. |
 | `resource` | string or null | Name of the registry or database that owns the linked record. Optional. |
 | `resourceId` | string or null | Identifier within the named resource from ClinPGx's `resourceId`. Optional. |
@@ -3489,7 +3438,7 @@ Numeric identifier for a diplotype attached to a ClinPGx location.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | [Reply_Identifier_int64](#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](#reply_sourceidentifier_int64) | Published record identifier. |
 
 ### Reply_PgxEvidenceLevel
 
@@ -3503,7 +3452,7 @@ The term and optional qualifiers that ClinPGx uses for an evidence level.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | [Reply_Identifier_int64](#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](#reply_sourceidentifier_int64) | Published record identifier. |
 | `resource` | string or null | Name of the registry or database that owns the linked record. Optional. |
 | `synonyms` | list of [Reply_PgxUnobserved](#reply_pgxunobserved) or null | List of raw synonym values. Optional. |
 | `term` | string or null | Label used to display this evidence rating. Optional. |
@@ -3553,7 +3502,7 @@ The locus and related objects that ClinPGx attaches to an annotation.
 | `genes` | list of [Reply_PgxObjectReference](#reply_pgxobjectreference) | Gene references for this location. Optional. |
 | `gpPosition` | integer or null | Genomic position of the location on the chromosome in `chromosomeName`, for the assembly in `buildVersion` (GRCh38 in current records), from ClinPGx's `gpPosition`. ClinPGx does not state the base; in a sampled record it matched the one-based HGVS position. Optional. |
 | `haplotypes` | list of [Reply_PgxObjectReference](#reply_pgxobjectreference) | Haplotype references for this location. Optional. |
-| `id` | [Reply_Identifier_int64](#reply_identifier_int64) | Published record identifier. |
+| `id` | [Reply_SourceIdentifier_int64](#reply_sourceidentifier_int64) | Published record identifier. |
 | `linkedObjects` | list of [Reply_PgxObjectReference](#reply_pgxobjectreference) | Other objects linked to this location from ClinPGx's `linkedObjects`. Optional. |
 | `refSeqCrossReference` | [Reply_PgxCrossReference](#reply_pgxcrossreference) or null | Cross-reference to a RefSeq record from ClinPGx's `refSeqCrossReference`. Optional. |
 | `refSeqPosition` | integer or null | Position of the location on the RefSeq chromosome sequence in `refSeqCrossReference`, such as NC_000007.14 for GRCh38 chromosome 7, from ClinPGx's `refSeqPosition`. ClinPGx does not state the base; in a sampled record it equalled `gpPosition` and matched the one-based HGVS position. Optional. |
@@ -3597,7 +3546,7 @@ CPIC record linking a gene to a drug, with related guidance and evidence classif
 | `genesymbol` | [Reply_GeneSymbol](#reply_genesymbol) | Gene symbol supplied by CPIC. |
 | `guidelinename` | string or null | Title of the CPIC prescribing guideline covering the record. Optional. |
 | `guidelineurl` | string or null | Web address of the published CPIC prescribing guideline. Optional. |
-| `pairid` | [Reply_Identifier_int64](#reply_identifier_int64) | Numeric identifier for the gene-drug pair. |
+| `pairid` | [Reply_SourceIdentifier_int64](#reply_sourceidentifier_int64) | Numeric identifier for the gene-drug pair. |
 | `pgxtesting` | string or null | CPIC's assessment of whether pharmacogenetic testing is appropriate for this pair. Optional. |
 | `pmids` | list of [Reply_Pmid](#reply_pmid) or null | PubMed identifiers cited for the pair. Optional. |
 | `provisional` | boolean or null | Flag indicating whether the pair is provisional. Optional. |
@@ -4179,7 +4128,7 @@ A publisher's own entry for a thing: the identifier it assigns, the authority th
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | [Reply_Text](#reply_text) | Identifier the publisher assigns to the entry. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written; the literal unknown means the publisher stated none. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Issuing authority as written; the literal unknown means the publisher stated none. |
 | `url` | [Reply_Text](#reply_text) or null | Link to the entry on the publisher's site. Optional. |
 
 ### Reply_PurpleBookLicense
@@ -4563,6 +4512,15 @@ A source of BioMCP data, identified by its canonical short name.
 
 Type: string.
 
+### Reply_SourceConcept
+
+One source concept with its optional ontology identifier.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | [Reply_Curie](#reply_curie) or null | Source-stated concept identifier. Optional. |
+| `label` | [Reply_Text](#reply_text) | Name used for the concept in the source, which can be supplied without an identifier. |
+
 ### Reply_SourceDateTime
 
 Native timestamp with the existing explicit timezone disclosure.
@@ -4575,6 +4533,48 @@ Native timestamp with the existing explicit timezone disclosure.
 ### Reply_SourceDateTimeValue
 
 Checked source timestamp preserving fractional precision and explicit or missing timezone. The parser additionally validates calendar days and zoned UTC leap-second positions.
+
+Type: string.
+
+### Reply_SourceIdentifier_int64
+
+Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | integer (int64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
+
+### Reply_SourceIdentifier_NonZeroU64
+
+Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
+
+### Reply_SourceIdentifier_Text
+
+Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | [Reply_Text](#reply_text) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
+
+### Reply_SourceIdentifier_uint64
+
+Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | integer (uint64) | Identifier as supplied, preserving its scalar type and precision; a numeric<br />identifier stays within the safe integer range. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Issuing authority as written. The literal unknown represents an unstated authority. |
+
+### Reply_SourceIdentifierNamespace
+
+A source-stated authority or an explicit unknown authority, represented by the string unknown.
 
 Type: string.
 
@@ -4619,7 +4619,7 @@ The source's own entry for an entity.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | [Reply_Text](#reply_text) | Identifier the publisher assigns to the entry. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Issuing authority as written; the literal unknown means the publisher stated none. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Issuing authority as written; the literal unknown means the publisher stated none. |
 | `url` | [Reply_Text](#reply_text) or null | Link to the entry on the publisher's site. Optional. |
 
 ### Reply_SourceReference
@@ -4751,7 +4751,7 @@ One source claim, kept in its own framework and context.
 | `attribution` | [Reply_Attribution](#reply_attribution) | One source record and its provenance. |
 | `citations` | list of [Reply_Pmid](#reply_pmid) | PubMed identifiers cited in support of this statement. Optional. |
 | `classification` | [Reply_Term](#reply_term) | Whole source classification label. |
-| `condition` | [Reply_Concept](#reply_concept) or null | Source disease or tumor context. Optional. |
+| `condition` | [Reply_SourceConcept](#reply_sourceconcept) or null | Source disease or tumor context. Optional. |
 | `criteria` | list of [Reply_Text](#reply_text) | Source criterion labels in source order. Optional. |
 | `criteria_not_met` | list of [Reply_Text](#reply_text) | Criteria assessed and not met. Optional. |
 | `direction` | [Reply_Direction](#reply_direction) or null | Source-stated assessment direction. Optional. |
@@ -4763,7 +4763,7 @@ One source claim, kept in its own framework and context.
 | `status` | [Reply_Term](#reply_term) or null | Publication or review state assigned by the source. Optional. |
 | `strength` | [Reply_Term](#reply_term) or null | Source evidence level or review status. Optional. |
 | `subject` | [Reply_Subject](#reply_subject) | Source-owned subject reference. |
-| `therapies` | list of [Reply_Concept](#reply_concept) | Therapies named in the statement, in the publisher's order. Optional. |
+| `therapies` | list of [Reply_SourceConcept](#reply_sourceconcept) | Therapies named in the statement, in the publisher's order. Optional. |
 
 ### Reply_StatisticEstimate
 
@@ -5073,7 +5073,7 @@ Metadata catalog revision and acquisition time; never a biological release date.
 
 One of these forms:
 
-- `level` is `"categorical"`: no description. Fields: `category` ([Reply_Category](#reply_category)), `edit` ([Reply_Coding](#reply_coding) or null, optional), `gene` ([Reply_GeneRef](#reply_generef)), `label` ([Reply_Text](#reply_text)), `partner` ([Reply_GeneRef](#reply_generef) or null, optional), `region` ([Reply_Region](#reply_region) or null, optional), `site` ([Reply_ProteinSite](#reply_proteinsite) or null, optional).
+- `level` is `"categorical"`: no description. Fields: `category` ([Reply_Category](#reply_category)), `edit` ([Reply_FrameworkCode](#reply_frameworkcode) or null, optional), `gene` ([Reply_GeneRef](#reply_generef)), `label` ([Reply_Text](#reply_text)), `partner` ([Reply_GeneRef](#reply_generef) or null, optional), `region` ([Reply_Region](#reply_region) or null, optional), `site` ([Reply_ProteinSite](#reply_proteinsite) or null, optional).
 - `level` is `"allele"`: Exact allele identifier or reference-qualified notation. Fields: `hgvs` ([Reply_HgvsText](#reply_hgvstext) or null, optional), `id` ([Reply_VariantId](#reply_variantid) or null, optional).
 - `level` is `"protein"`: Protein-level assertion, without genomic conversion. Fields: `gene` ([Reply_GeneRef](#reply_generef)), `hgvs` ([Reply_HgvsText](#reply_hgvstext) or null, optional), `label` ([Reply_Text](#reply_text) or null, optional).
 - `level` is `"haplotype"`: ClinVar haplotype and the full list of member identifiers it supplies. Fields: `accession` ([Reply_VcvId](#reply_vcvid)), `id` ([Reply_ClinVarVariationId](#reply_clinvarvariationid)), `kind` ([Reply_ClinvarHaplotypeKind](#reply_clinvarhaplotypekind)), `members` (list of [Reply_ClinvarHaplotypeMember](#reply_clinvarhaplotypemember)), `number_of_chromosomes` ([Reply_Text](#reply_text)), `version` ([Reply_Text](#reply_text)).
@@ -5135,7 +5135,7 @@ A source label with explicitly supported codings in source order.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `codings` | list of [Reply_Coding](#reply_coding) | Published vocabulary codes that the source explicitly associates with the label. Optional. |
+| `codings` | list of [Reply_FrameworkCode](#reply_frameworkcode) | Published vocabulary codes that the source explicitly associates with the label. Optional. |
 | `label` | [Reply_Text](#reply_text) | Display wording used for the assessment or category in the source. |
 
 ### Reply_Text
@@ -5295,7 +5295,7 @@ A trial cross-reference with its publisher-assigned identifier and issuing autho
 | --- | --- | --- |
 | `id` | [Reply_Text](#reply_text) | Identifier assigned by that authority, with the original scalar type preserved. |
 | `id_type` | [Reply_Text](#reply_text) or null | Type reported by the publisher, when provided. Optional. |
-| `namespace` | [Reply_IdentifierNamespace](#reply_identifiernamespace) | Name of the issuing authority as supplied, or unknown if the authority was unstated. |
+| `namespace` | [Reply_SourceIdentifierNamespace](#reply_sourceidentifiernamespace) | Name of the issuing authority as supplied, or unknown if the authority was unstated. |
 
 ### Reply_TrialOutcomeKind
 
@@ -5771,7 +5771,7 @@ Checked source subject reference; at least one source identity or label is requi
 
 One of these forms:
 
-- `level` is `"categorical"`: no description. Fields: `category` ([Reply_Category](#reply_category)), `edit` ([Reply_Coding](#reply_coding) or null, optional), `gene` ([Reply_GeneRef](#reply_generef)), `label` ([Reply_Text](#reply_text)), `partner` ([Reply_GeneRef](#reply_generef) or null, optional), `region` ([Reply_Region](#reply_region) or null, optional), `site` ([Reply_ProteinSite](#reply_proteinsite) or null, optional).
+- `level` is `"categorical"`: no description. Fields: `category` ([Reply_Category](#reply_category)), `edit` ([Reply_FrameworkCode](#reply_frameworkcode) or null, optional), `gene` ([Reply_GeneRef](#reply_generef)), `label` ([Reply_Text](#reply_text)), `partner` ([Reply_GeneRef](#reply_generef) or null, optional), `region` ([Reply_Region](#reply_region) or null, optional), `site` ([Reply_ProteinSite](#reply_proteinsite) or null, optional).
 - `level` is `"allele"`: Exact allele identifier or reference-qualified notation. Fields: `hgvs` ([Reply_HgvsText](#reply_hgvstext) or null, optional), `id` ([Reply_VariantId](#reply_variantid) or null, optional).
 - `level` is `"protein"`: Protein-level assertion, without genomic conversion. Fields: `gene` ([Reply_GeneRef](#reply_generef)), `hgvs` ([Reply_HgvsText](#reply_hgvstext) or null, optional), `label` ([Reply_Text](#reply_text) or null, optional).
 - `level` is `"haplotype"`: ClinVar haplotype and the full list of member identifiers it supplies. Fields: `accession` ([Reply_VcvId](#reply_vcvid)), `id` ([Reply_ClinVarVariationId](#reply_clinvarvariationid)), `kind` ([Reply_ClinvarHaplotypeKind](#reply_clinvarhaplotypekind)), `members` (list of [Reply_ClinvarHaplotypeMember](#reply_clinvarhaplotypemember)), `number_of_chromosomes` ([Reply_Text](#reply_text)), `version` ([Reply_Text](#reply_text)).

@@ -164,7 +164,7 @@ pub(super) fn record(id: u64, link: Option<&Text>, cx: &mut Problems) -> Option<
         }),
     );
     Some({
-        let mut record = PublisherRecord::new(biodata::IdentifierNamespace::Unknown, id);
+        let mut record = PublisherRecord::new(biodata::SourceIdentifierNamespace::Unknown, id);
         record.url = url;
         record
     })

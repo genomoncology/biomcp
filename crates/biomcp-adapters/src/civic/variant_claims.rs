@@ -226,7 +226,7 @@ fn build(mut row: Claim, subject: Option<&VariantRef>, cx: &mut Problems) -> Opt
         claim: {
             let mut record = CivicStatement::new({
                 let mut record =
-                    biodata::PublisherRecord::new(biodata::IdentifierNamespace::Unknown, id);
+                    biodata::PublisherRecord::new(biodata::SourceIdentifierNamespace::Unknown, id);
                 record.url = Some(url);
                 record
             });

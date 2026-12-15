@@ -133,7 +133,8 @@ fn participant(
         false,
     );
     {
-        let mut record = PathwayParticipant::new(biodata::Identifier::new(namespace, row.pe_db_id));
+        let mut record =
+            PathwayParticipant::new(biodata::SourceIdentifier::new(namespace, row.pe_db_id));
         record.name = name;
         record.schema_class = schema_class;
         record
@@ -157,7 +158,7 @@ pub fn events(
     for row in rows.0 {
         match row {
             raw::Event::Database(db_id) => mapped.value.push(PathwayEventRef::Database {
-                db_id: biodata::Identifier::new(namespace.clone(), db_id),
+                db_id: biodata::SourceIdentifier::new(namespace.clone(), db_id),
             }),
             raw::Event::Object(v) => {
                 if v.species_name
@@ -183,7 +184,7 @@ pub fn events(
                     continue;
                 };
                 mapped.value.push(PathwayEventRef::Object {
-                    db_id: biodata::Identifier::new(namespace.clone(), v.db_id),
+                    db_id: biodata::SourceIdentifier::new(namespace.clone(), v.db_id),
                     source_url: native_id.as_ref().and_then(|id| {
                         problems.text(
                             "events.source_url",

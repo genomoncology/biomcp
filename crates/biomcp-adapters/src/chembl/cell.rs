@@ -36,7 +36,7 @@ impl Cell {
         {
             let mut record = CellLineChemblRecord::new(
                 r.cell_chembl_id,
-                biodata::Identifier::new(biodata::text!("ChEMBL"), r.cell_id),
+                biodata::SourceIdentifier::new(biodata::text!("ChEMBL"), r.cell_id),
                 r.cellosaurus_id,
             );
             record.name = problems.field("cell_name", r.cell_name).map(Into::into);

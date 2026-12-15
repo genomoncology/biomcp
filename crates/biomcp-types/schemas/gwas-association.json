@@ -504,7 +504,7 @@
           "description": "Whole trait wording the ontology gives the term."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none."
         }
       },
@@ -514,13 +514,6 @@
       ],
       "type": "object",
       "x-identifier": true
-    },
-    "Reply_IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
     },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
@@ -943,6 +936,13 @@
         "string-db",
         "nih-reporter"
       ]
+    },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
     },
     "Reply_SourceNotice": {
       "description": "A source notice or request recovery step.",

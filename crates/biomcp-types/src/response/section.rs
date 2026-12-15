@@ -15,7 +15,7 @@ impl SourceRecord {
         Self {
             entry: {
                 let mut record =
-                    biodata::PublisherRecord::new(biodata::IdentifierNamespace::Unknown, id);
+                    biodata::PublisherRecord::new(biodata::SourceIdentifierNamespace::Unknown, id);
                 record.url = url;
                 record
             },
@@ -28,7 +28,7 @@ impl SourceRecord {
             entry: biodata::PublisherRecord::new(
                 match namespace {
                     Some(namespace) => Text::new(namespace).ok()?.into(),
-                    None => biodata::IdentifierNamespace::Unknown,
+                    None => biodata::SourceIdentifierNamespace::Unknown,
                 },
                 Text::new(&id.to_string()).ok()?,
             ),

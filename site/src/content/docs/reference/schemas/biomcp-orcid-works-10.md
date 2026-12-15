@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.orcid-works/10
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp author papers`](/reference/commands/author-papers/) replies with `schema` set to `biomcp.orcid-works/10`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -64,7 +64,7 @@ Identifier for a work in a database outside ORCID, with its relationship to the 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | [Reply_Text](/reference/schemas/types/#reply_text) | Identifier as written in the external database's scheme. |
-| `namespace` | [Reply_IdentifierNamespace](/reference/schemas/types/#reply_identifiernamespace) | Identifier scheme assigned in ORCID's `external-id-type`, such as DOI. |
+| `namespace` | [Reply_SourceIdentifierNamespace](/reference/schemas/types/#reply_sourceidentifiernamespace) | Identifier scheme assigned in ORCID's `external-id-type`, such as DOI. |
 | `relationship` | [Reply_Text](/reference/schemas/types/#reply_text) | How the identifier relates to the work, such as identifying the work itself or a containing work. Optional. |
 | `url` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Link to the record named by the external identifier. Optional. |
 

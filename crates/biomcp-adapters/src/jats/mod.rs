@@ -178,7 +178,7 @@ fn header(
             let kind = problems.optional("identifiers.kind", Some(Text::new(&kind)));
             let value = problems.optional("identifiers.value", Some(Text::new(&value)));
             if let (Some(kind), Some(value)) = (kind, value) {
-                ids.push(biodata::Identifier::new(kind, value));
+                ids.push(biodata::SourceIdentifier::new(kind, value));
             }
         }
     }

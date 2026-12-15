@@ -1,6 +1,6 @@
 use super::{Claim, vocab};
 use crate::mapped::Problems;
-use biodata::{Concept, Curie, Direction, Statement, Text, VariantRef};
+use biodata::{Curie, Direction, SourceConcept, Statement, Text, VariantRef};
 use biomcp_types::CivicCommonStatement;
 
 pub(super) fn common(
@@ -34,7 +34,7 @@ pub(super) fn common(
         .therapies
         .iter()
         .map(|therapy| match (&therapy.label, &therapy.id) {
-            (Some(label), _) => Some(Concept::new(label.clone())),
+            (Some(label), _) => Some(SourceConcept::new(label.clone())),
             (None, Some(id)) => {
                 let curie = format!("civic.tid:{}", id.id).parse::<Curie>();
                 concept(
@@ -62,14 +62,14 @@ fn concept(
     label: Option<&Text>,
     field: &str,
     cx: &mut Problems,
-) -> Option<Concept> {
+) -> Option<SourceConcept> {
     let label = match (label, &id) {
         (Some(label), _) => label.clone(),
         (None, Some(id)) => cx.optional(field, Some(Text::new(id.as_str())))?,
         (None, None) => return None,
     };
     Some({
-        let mut record = Concept::new(label);
+        let mut record = SourceConcept::new(label);
         record.id = id;
         record
     })

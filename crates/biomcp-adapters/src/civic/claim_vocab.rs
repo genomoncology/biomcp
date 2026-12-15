@@ -25,7 +25,7 @@ pub(super) fn predicate(kind: &str, significance: &str) -> Option<Predicate> {
     }
 }
 pub(super) fn amp(label: Option<&Text>) -> Option<(Term, Option<Term>)> {
-    use biodata::{AmpAscoCap2017LevelCode as L, AmpAscoCap2017TierCode as T, Coding};
+    use biodata::{AmpAscoCap2017LevelCode as L, AmpAscoCap2017TierCode as T, FrameworkCode};
 
     let label = label?;
     let (tier, level) = match label.as_str() {
@@ -40,12 +40,12 @@ pub(super) fn amp(label: Option<&Text>) -> Option<(Term, Option<Term>)> {
     Some((
         {
             let mut record = Term::new(label.clone());
-            record.codings = Box::new([Coding::AmpAscoCap2017Tier(tier)]);
+            record.codings = Box::new([FrameworkCode::AmpAscoCap2017Tier(tier)]);
             record
         },
         level.map(|level| {
             let mut record = Term::new(label.clone());
-            record.codings = Box::new([Coding::AmpAscoCap2017Level(level)]);
+            record.codings = Box::new([FrameworkCode::AmpAscoCap2017Level(level)]);
             record
         }),
     ))

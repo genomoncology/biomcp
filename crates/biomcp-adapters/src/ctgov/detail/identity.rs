@@ -1,7 +1,7 @@
 //! Map registry cross-references into shared trial identifiers.
 use super::Identification;
 use crate::{mapped::Problems, native_text::NativeText, raw::Field};
-use biodata::{Identifier, Text, TrialIdentifier};
+use biodata::{SourceIdentifier, Text, TrialIdentifier};
 
 #[derive(serde::Deserialize)]
 pub(super) struct SecondaryId {
@@ -50,7 +50,7 @@ impl SecondaryId {
             .or(fallback)
             .or_else(|| kind.clone())
             .unwrap_or_else(|| biodata::text!("unknown"));
-        let mut identifier = TrialIdentifier::new(Identifier::new(namespace, id));
+        let mut identifier = TrialIdentifier::new(SourceIdentifier::new(namespace, id));
         identifier.id_type = kind;
         Some(identifier)
     }

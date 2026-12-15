@@ -211,13 +211,6 @@
       ],
       "type": "object"
     },
-    "Reply_IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
       "properties": {
@@ -775,6 +768,13 @@
         "nih-reporter"
       ]
     },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
     "Reply_SourceNotice": {
       "description": "A source notice or request recovery step.",
       "oneOf": [
@@ -1129,7 +1129,7 @@
           "description": "Identifier the publisher assigns to the entry."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Issuing authority as written; the literal unknown means the publisher stated none."
         },
         "url": {

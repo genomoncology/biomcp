@@ -359,7 +359,7 @@ fn mane_statuses_keep_the_source_pair_and_round_trip() {
 
 #[test]
 fn public_civic_tier_and_level_remain_separate() -> Check {
-    use biodata::{AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode};
+    use biodata::{AmpAscoCap2017LevelCode as L, AmpAscoCap2017TierCode as T};
     use serde_json::Value;
     let rows: Vec<Value> =
         serde_json::from_str(include_str!("../../../tests/fixtures/variant/common.json"))?;
@@ -379,11 +379,11 @@ fn public_civic_tier_and_level_remain_separate() -> Check {
     assert_eq!(statement.attribution.source, Source::Civic.text());
     assert_eq!(
         statement.classification.codings.as_ref(),
-        &[Coding::AmpAscoCap2017Tier(AmpAscoCap2017TierCode::TierI)]
+        &[FrameworkCode::AmpAscoCap2017Tier(T::TierI)]
     );
     assert_eq!(
         statement.strength.as_ref().map(|s| s.codings.as_ref()),
-        Some([Coding::AmpAscoCap2017Level(AmpAscoCap2017LevelCode::LevelA)].as_slice())
+        Some([FrameworkCode::AmpAscoCap2017Level(L::LevelA)].as_slice())
     );
     assert!(statement.attribution.version.is_none());
     assert!(statement.attribution.evaluated.is_none());
@@ -552,7 +552,7 @@ fn term_retains_multiple_source_codings_and_concept_refuses_system_uris() -> Che
         "urn:oid:1.2.3",
     ] {
         assert!(
-            serde_json::from_value::<biodata::Concept>(json!({"id":id,"label":"source label"}))
+            serde_json::from_value::<SourceConcept>(json!({"id":id,"label":"source label"}))
                 .is_err()
         );
     }
@@ -565,11 +565,11 @@ fn clinvar_codings_use_exact_publisher_labels() -> Check {
         .ok_or("review label")?;
     let origin = AlleleOrigin::from_source_label("de novo").ok_or("origin label")?;
     assert_eq!(
-        serde_json::to_value(Coding::ClinvarReviewStatus(review))?,
+        serde_json::to_value(FrameworkCode::ClinvarReviewStatus(review))?,
         json!({"system":"clinvar_review_status","code":"criteria_provided_single_submitter"})
     );
     assert_eq!(
-        serde_json::to_value(Coding::ClinvarAlleleOrigin(origin))?,
+        serde_json::to_value(FrameworkCode::ClinvarAlleleOrigin(origin))?,
         json!({"system":"clinvar_allele_origin","code":"de_novo"})
     );
     assert!(ReviewStatus::from_source_label("future review label").is_none());

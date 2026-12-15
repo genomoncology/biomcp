@@ -61,8 +61,8 @@ pub(crate) fn text(value: &str) -> Result<biodata::Text, biomcp_decode::BadReply
 pub(crate) fn identifier<T>(
     namespace: &str,
     id: T,
-) -> Result<biodata::Identifier<T>, biomcp_decode::BadReply> {
-    Ok(biodata::Identifier::new(text(namespace)?, id))
+) -> Result<biodata::SourceIdentifier<T>, biomcp_decode::BadReply> {
+    Ok(biodata::SourceIdentifier::new(text(namespace)?, id))
 }
 
 /// Mapping context for optional fields; absent values produce no problem.

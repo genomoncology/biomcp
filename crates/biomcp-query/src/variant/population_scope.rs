@@ -2,7 +2,7 @@
 use biodata::hgvs::{
     self, Change, Hgvs, Location, NaBody, NaCode, NaEdit, Position, PositionAnchor,
 };
-use biodata::{Code, Outcome};
+use biodata::{Outcome, RefusalCode};
 use biomcp_adapters::gnomad::variant::{DATASET, RELEASE, scope_help};
 use biomcp_types::{Reason, Source, SourceOutcome, SourceState, VariantHeader, VariantInput};
 
@@ -59,7 +59,7 @@ fn outside(notation: &str) -> bool {
             _ => false,
         },
         Outcome::Unsupported(refusal)
-            if refusal.code == Code::Nucleotide(NaCode::RepeatUnsupported) =>
+            if refusal.code == RefusalCode::Nucleotide(NaCode::RepeatUnsupported) =>
         {
             repeat_count(body)
         }

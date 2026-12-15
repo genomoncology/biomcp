@@ -3,7 +3,7 @@ use crate::oncokb::variant::MutationEffect;
 use crate::oncokb::variant_map_support as map;
 use crate::{mapped::Problems, raw::Field};
 use biodata::{
-    Attribution, Coding, OncokbOncogenicityCode as O, Proposition, Statement, Term, Text,
+    Attribution, FrameworkCode, OncokbOncogenicityCode as O, Proposition, Statement, Term, Text,
     VariantRef,
 };
 use biomcp_types::{OncokbVariantRecord as Record, Source};
@@ -35,7 +35,10 @@ pub(super) fn records(
             "oncogenic",
             {
                 let mut record = Term::new(label);
-                record.codings = code.map(Coding::OncokbOncogenicity).into_iter().collect();
+                record.codings = code
+                    .map(FrameworkCode::OncokbOncogenicity)
+                    .into_iter()
+                    .collect();
                 record
             },
             Proposition::Oncogenicity,

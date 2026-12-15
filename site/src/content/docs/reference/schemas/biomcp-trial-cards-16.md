@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.trial-cards/16
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get trial`](/reference/commands/get-trial/) replies with `schema` set to `biomcp.trial-cards/16`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -458,7 +458,7 @@ The registry protocol card, with its enrollment, stop reason and results date.
 | `conditions` | list of string | All registered condition names. Optional. |
 | `enrollment` | [Reply_TrialEnrollment](#reply_trialenrollment) or null | Registered enrollment, absent when the record carries no usable count. Optional. |
 | `has_results` | boolean or null | Whether the registry says results have been posted, absent when the record carries<br />no flag. Optional. |
-| `id` | [Reply_Identifier_Text](/reference/schemas/types/#reply_identifier_text) | Primary identifier in the publisher's registry. |
+| `id` | [Reply_SourceIdentifier_Text](/reference/schemas/types/#reply_sourceidentifier_text) | Primary identifier in the publisher's registry. |
 | `interventions` | list of string | All registered intervention names. Optional. |
 | `more_ids` | boolean or null | Secondary IDs are on the full card. Run `biomcp get trial &lt;NCT ID&gt;` with no section<br />arguments, using the canonical NCT ID from this card's `id.id`. Optional. |
 | `official_title` | string or null | Official protocol title the registry lists. Optional. |

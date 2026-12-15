@@ -1,8 +1,8 @@
 //! Offline test-tool bridge. Each input line contains a batch of source values.
 use biodata::{
-    Accession, CaId, ClinVarAlleleId, ClinVarVariationId, Concept, Curie, Doi, DrugId, Expression,
+    Accession, CaId, ClinVarAlleleId, ClinVarVariationId, Curie, Doi, DrugId, Expression,
     GeneSymbol, HgvsText, MondoId, NcbiGeneId, NcitId, NctId, Pmid, ProfileExpression, RcvId, RsId,
-    ScvId, SourceText, Text, VariantId, VariantRef, VcvId,
+    ScvId, SourceConcept, SourceText, Text, VariantId, VariantRef, VcvId,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -51,7 +51,7 @@ fn parse(input: Input) -> Output {
     let result = match input.kind.as_str() {
         "variant" => checked::<VariantId>(value),
         "profile" => profile(value),
-        "disease" | "drug" => checked::<Concept>(value),
+        "disease" | "drug" => checked::<SourceConcept>(value),
         "drug_id" => checked::<DrugId>(value),
         "hgvs" => checked::<HgvsText>(value),
         "expression" => checked::<Expression>(value),

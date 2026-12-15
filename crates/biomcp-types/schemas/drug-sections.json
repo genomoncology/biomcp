@@ -421,7 +421,7 @@
         "condition": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_Concept"
+              "$ref": "#/$defs/Reply_SourceConcept"
             },
             {
               "type": "null"
@@ -531,7 +531,7 @@
         "therapies": {
           "description": "Therapies named in the statement, in the publisher's order.",
           "items": {
-            "$ref": "#/$defs/Reply_Concept"
+            "$ref": "#/$defs/Reply_SourceConcept"
           },
           "type": "array"
         },
@@ -996,7 +996,7 @@
         "id": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_Identifier_uint64"
+              "$ref": "#/$defs/Reply_SourceIdentifier_uint64"
             },
             {
               "type": "null"
@@ -1177,290 +1177,6 @@
         "no_classification_for_the_individual_variant"
       ],
       "type": "string"
-    },
-    "Reply_Coding": {
-      "description": "A code in one explicitly named source framework.",
-      "oneOf": [
-        {
-          "description": "ClinVar publisher review status.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_ClinvarReviewStatusCode"
-            },
-            "system": {
-              "const": "clinvar_review_status",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "ClinVar publisher allele origin.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_ClinvarAlleleOriginCode"
-            },
-            "system": {
-              "const": "clinvar_allele_origin",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "OncoKB classification of the alteration's effect on cancer development.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_OncokbOncogenicityCode"
-            },
-            "system": {
-              "const": "oncokb_oncogenicity",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_OncokbLevelCode"
-            },
-            "system": {
-              "const": "oncokb_level",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "CIViC category describing the kind of study or inference backing the claim.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_CivicEvidenceLevelCode"
-            },
-            "system": {
-              "const": "civic_evidence_level",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "2015 ACMG/AMP classification of a variant's role in a Mendelian condition.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_AcmgAmp2015Code"
-            },
-            "system": {
-              "const": "acmg_amp_2015",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "ClinGen category for a low-penetrance variant or a disease risk allele.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_ClingenLowPenetrance2024Code"
-            },
-            "system": {
-              "const": "clingen_low_penetrance_2024",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_AmpAscoCap2017TierCode"
-            },
-            "system": {
-              "const": "amp_asco_cap_2017_tier",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_AmpAscoCap2017LevelCode"
-            },
-            "system": {
-              "const": "amp_asco_cap_2017_level",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_ClingenCgcVicc2022Code"
-            },
-            "system": {
-              "const": "clingen_cgc_vicc_2022",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "Kind of assessment submitted to ClinVar, such as germline pathogenicity.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_ClinvarClassificationCode"
-            },
-            "system": {
-              "const": "clinvar_classification_type",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "Sequence Ontology consequence or edit.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_SoCode"
-            },
-            "system": {
-              "const": "so",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "HPO mode of inheritance.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_HpoInheritanceCode"
-            },
-            "system": {
-              "const": "hpo",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "ClinGen assessment of the evidence linking a gene to a condition.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_ClingenGeneValidity2017Code"
-            },
-            "system": {
-              "const": "clingen_gene_validity_2017",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "ClinGen evidence score for the effect of losing or gaining a gene copy.",
-          "properties": {
-            "code": {
-              "$ref": "#/$defs/Reply_ClingenDosageScoreCode"
-            },
-            "system": {
-              "const": "clingen_dosage_score",
-              "type": "string"
-            }
-          },
-          "required": [
-            "system",
-            "code"
-          ],
-          "type": "object"
-        }
-      ]
-    },
-    "Reply_Concept": {
-      "description": "One source concept with its optional ontology identifier.",
-      "properties": {
-        "id": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_Curie"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Source-stated concept identifier."
-        },
-        "label": {
-          "$ref": "#/$defs/Reply_Text",
-          "description": "Name used for the concept in the source, which can be supplied without an identifier."
-        }
-      },
-      "required": [
-        "label"
-      ],
-      "type": "object"
     },
     "Reply_CopyOrigin": {
       "description": "Where BioMCP obtained the copy used in the answer.",
@@ -4872,6 +4588,266 @@
       "pattern": "^ENSG[0-9]{11}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$",
       "type": "string"
     },
+    "Reply_FrameworkCode": {
+      "description": "A code in one explicitly named source framework.",
+      "oneOf": [
+        {
+          "description": "ClinVar publisher review status.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_ClinvarReviewStatusCode"
+            },
+            "system": {
+              "const": "clinvar_review_status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinVar publisher allele origin.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_ClinvarAlleleOriginCode"
+            },
+            "system": {
+              "const": "clinvar_allele_origin",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "OncoKB classification of the alteration's effect on cancer development.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_OncokbOncogenicityCode"
+            },
+            "system": {
+              "const": "oncokb_oncogenicity",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_OncokbLevelCode"
+            },
+            "system": {
+              "const": "oncokb_level",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "CIViC category describing the kind of study or inference backing the claim.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_CivicEvidenceLevelCode"
+            },
+            "system": {
+              "const": "civic_evidence_level",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2015 ACMG/AMP classification of a variant's role in a Mendelian condition.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_AcmgAmp2015Code"
+            },
+            "system": {
+              "const": "acmg_amp_2015",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen category for a low-penetrance variant or a disease risk allele.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_ClingenLowPenetrance2024Code"
+            },
+            "system": {
+              "const": "clingen_low_penetrance_2024",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_AmpAscoCap2017TierCode"
+            },
+            "system": {
+              "const": "amp_asco_cap_2017_tier",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_AmpAscoCap2017LevelCode"
+            },
+            "system": {
+              "const": "amp_asco_cap_2017_level",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_ClingenCgcVicc2022Code"
+            },
+            "system": {
+              "const": "clingen_cgc_vicc_2022",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Kind of assessment submitted to ClinVar, such as germline pathogenicity.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_ClinvarClassificationCode"
+            },
+            "system": {
+              "const": "clinvar_classification_type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Sequence Ontology consequence or edit.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_SoCode"
+            },
+            "system": {
+              "const": "so",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "HPO mode of inheritance.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_HpoInheritanceCode"
+            },
+            "system": {
+              "const": "hpo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen assessment of the evidence linking a gene to a condition.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_ClingenGeneValidity2017Code"
+            },
+            "system": {
+              "const": "clingen_gene_validity_2017",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen evidence score for the effect of losing or gaining a gene copy.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Reply_ClingenDosageScoreCode"
+            },
+            "system": {
+              "const": "clingen_dosage_score",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Reply_GeneRef": {
       "description": "A source-stated gene reference; its label never implies an identifier.",
       "properties": {
@@ -4990,35 +4966,6 @@
         "Mitochondrial inheritance.",
         "Semidominant inheritance."
       ]
-    },
-    "Reply_IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
-    "Reply_Identifier_uint64": {
-      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
-      "properties": {
-        "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
-          "format": "uint64",
-          "maximum": 9007199254740991,
-          "minimum": 0,
-          "type": "integer"
-        },
-        "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
-          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
-        }
-      },
-      "required": [
-        "namespace",
-        "id"
-      ],
-      "type": "object",
-      "x-identifier": true
     },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
@@ -5588,7 +5535,7 @@
           "description": "Identifier the publisher assigns to the entry."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Issuing authority as written; the literal unknown means the publisher stated none."
         },
         "url": {
@@ -6938,6 +6885,59 @@
         "nih-reporter"
       ]
     },
+    "Reply_SourceConcept": {
+      "description": "One source concept with its optional ontology identifier.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Curie"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated concept identifier."
+        },
+        "label": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Name used for the concept in the source, which can be supplied without an identifier."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_SourceIdentifier_uint64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
     "Reply_SourceNotice": {
       "description": "A source notice or request recovery step.",
       "oneOf": [
@@ -7292,7 +7292,7 @@
           "description": "Identifier the publisher assigns to the entry."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Issuing authority as written; the literal unknown means the publisher stated none."
         },
         "url": {
@@ -7583,7 +7583,7 @@
             "edit": {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/Reply_Coding"
+                  "$ref": "#/$defs/Reply_FrameworkCode"
                 },
                 {
                   "type": "null"
@@ -8249,7 +8249,7 @@
         "codings": {
           "description": "Published vocabulary codes that the source explicitly associates with the label.",
           "items": {
-            "$ref": "#/$defs/Reply_Coding"
+            "$ref": "#/$defs/Reply_FrameworkCode"
           },
           "type": "array"
         },
@@ -8484,7 +8484,7 @@
             "edit": {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/Reply_Coding"
+                  "$ref": "#/$defs/Reply_FrameworkCode"
                 },
                 {
                   "type": "null"

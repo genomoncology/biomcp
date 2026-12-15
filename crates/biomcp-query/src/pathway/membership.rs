@@ -156,7 +156,8 @@ fn keep_gene_products(body: &mut biomcp_types::PathwayGenes) {
         let mut kept = Vec::new();
         for row in std::mem::take(&mut body.items) {
             // Reactome always states a namespace; a row without one cannot be judged, so it stays.
-            let biodata::IdentifierNamespace::Stated(namespace) = &row.reference.namespace else {
+            let biodata::SourceIdentifierNamespace::Stated(namespace) = &row.reference.namespace
+            else {
                 kept.push(row);
                 continue;
             };

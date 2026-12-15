@@ -349,7 +349,86 @@
       ],
       "type": "string"
     },
-    "Reply_Coding": {
+    "Reply_ComplexPortalId": {
+      "description": "An exact Complex Portal accession.",
+      "pattern": "^CPX-[1-9][0-9]*$",
+      "type": "string"
+    },
+    "Reply_CopyOrigin": {
+      "description": "Where BioMCP obtained the copy used in the answer.",
+      "enum": [
+        "live",
+        "cache",
+        "bundled",
+        "archive"
+      ],
+      "type": "string"
+    },
+    "Reply_CopyReceipt": {
+      "description": "Acquisition provenance of one copy used by the source.",
+      "properties": {
+        "acquired": {
+          "description": "The copy's original acquisition in Unix seconds, when known to that precision.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "captured": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capture date when the copy is dated only to a calendar day."
+        },
+        "captured_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Latest day the copy can have been captured, when its capture date was not recorded."
+        },
+        "origin": {
+          "$ref": "#/$defs/Reply_CopyOrigin",
+          "description": "Where the selected copy came from."
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Immutable content revision when the retained copy has one."
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "type": "object"
+    },
+    "Reply_Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "Reply_FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "Reply_FrameworkCode": {
       "description": "A code in one explicitly named source framework.",
       "oneOf": [
         {
@@ -609,85 +688,6 @@
         }
       ]
     },
-    "Reply_ComplexPortalId": {
-      "description": "An exact Complex Portal accession.",
-      "pattern": "^CPX-[1-9][0-9]*$",
-      "type": "string"
-    },
-    "Reply_CopyOrigin": {
-      "description": "Where BioMCP obtained the copy used in the answer.",
-      "enum": [
-        "live",
-        "cache",
-        "bundled",
-        "archive"
-      ],
-      "type": "string"
-    },
-    "Reply_CopyReceipt": {
-      "description": "Acquisition provenance of one copy used by the source.",
-      "properties": {
-        "acquired": {
-          "description": "The copy's original acquisition in Unix seconds, when known to that precision.",
-          "format": "int64",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "captured": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_PartialDate"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Capture date when the copy is dated only to a calendar day."
-        },
-        "captured_by": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_PartialDate"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Latest day the copy can have been captured, when its capture date was not recorded."
-        },
-        "origin": {
-          "$ref": "#/$defs/Reply_CopyOrigin",
-          "description": "Where the selected copy came from."
-        },
-        "revision": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_Text"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Immutable content revision when the retained copy has one."
-        }
-      },
-      "required": [
-        "origin"
-      ],
-      "type": "object"
-    },
-    "Reply_Curie": {
-      "description": "Checked prefix:local ontology identifier.",
-      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
-      "type": "string"
-    },
-    "Reply_FiniteNumber": {
-      "description": "A finite decimal that JSON can represent without losing its value to null.",
-      "format": "double",
-      "type": "number"
-    },
     "Reply_HpoInheritanceCode": {
       "description": "Mode of inheritance identified by a Human Phenotype Ontology accession.",
       "enum": [
@@ -705,13 +705,6 @@
         "Mitochondrial inheritance.",
         "Semidominant inheritance."
       ]
-    },
-    "Reply_IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
     },
     "Reply_Incomplete": {
       "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
@@ -3550,6 +3543,13 @@
         "nih-reporter"
       ]
     },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
     "Reply_SourceNotice": {
       "description": "A source notice or request recovery step.",
       "oneOf": [
@@ -3904,7 +3904,7 @@
           "description": "Identifier the publisher assigns to the entry."
         },
         "namespace": {
-          "$ref": "#/$defs/Reply_IdentifierNamespace",
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
           "description": "Issuing authority as written; the literal unknown means the publisher stated none."
         },
         "url": {
@@ -4008,7 +4008,7 @@
         "codings": {
           "description": "Published vocabulary codes that the source explicitly associates with the label.",
           "items": {
-            "$ref": "#/$defs/Reply_Coding"
+            "$ref": "#/$defs/Reply_FrameworkCode"
           },
           "type": "array"
         },

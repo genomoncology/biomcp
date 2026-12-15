@@ -1,5 +1,5 @@
 use biodata::{
-    AssertionDetail, AssertionKind, Attribution, ClassificationType, Coding, Proposition,
+    AssertionDetail, AssertionKind, Attribution, ClassificationType, FrameworkCode, Proposition,
     Statement, Term, Text, UnmappedAssertion, VariantAssertion, VariantRef,
 };
 /// Map only the reviewed source categories, retaining every other source label natively.
@@ -38,7 +38,7 @@ pub(crate) fn row(
             let coding = clinvar
                 .then(|| biodata::ReviewStatus::from_source_label(label.as_str()))
                 .flatten()
-                .map(Coding::ClinvarReviewStatus);
+                .map(FrameworkCode::ClinvarReviewStatus);
             {
                 let mut record = Term::new(label);
                 record.codings = coding.into_iter().collect();
@@ -55,7 +55,7 @@ pub(crate) fn row(
                     let coding = clinvar
                         .then(|| biodata::AlleleOrigin::from_source_label(label.as_str()))
                         .flatten()
-                        .map(Coding::ClinvarAlleleOrigin);
+                        .map(FrameworkCode::ClinvarAlleleOrigin);
                     {
                         let mut record = Term::new(label);
                         record.codings = coding.into_iter().collect();
@@ -130,7 +130,7 @@ fn proposition(domain: &ClassificationType, label: &Text) -> Option<Proposition>
         _ => None,
     }
 }
-fn acmg(label: &Text, detail: Option<&AssertionDetail>) -> Option<Coding> {
+fn acmg(label: &Text, detail: Option<&AssertionDetail>) -> Option<FrameworkCode> {
     let detail = detail?;
     if !detail.references.iter().any(|reference| {
         reference.role == biodata::SourceReferenceRole::Method
@@ -153,7 +153,7 @@ fn acmg(label: &Text, detail: Option<&AssertionDetail>) -> Option<Coding> {
         "Benign" => C::Benign,
         _ => return None,
     };
-    Some(Coding::AcmgAmp2015(code))
+    Some(FrameworkCode::AcmgAmp2015(code))
 }
 
 /// Keep the source's identifier, even when no PubMed link can be made from it.

@@ -155,7 +155,7 @@ fn patient(
             let mut record = FaersReaction::default();
             record.term = problems
                 .source_field("patient.reaction.reactionmeddrapt", v.reactionmeddrapt)
-                .map(biodata::Concept::new);
+                .map(biodata::SourceConcept::new);
             record.vocabulary_version = problems.field(
                 "patient.reaction.reactionmeddraversionpt",
                 v.reactionmeddraversionpt,

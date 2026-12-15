@@ -5,7 +5,7 @@ use crate::{
     raw::Field,
 };
 use biodata::{
-    Coding, DiseaseConcept, DrugConcept, OncokbLevelCode as L, Term, Text, TextCitation,
+    DiseaseConcept, DrugConcept, FrameworkCode, OncokbLevelCode as L, Term, Text, TextCitation,
 };
 
 pub(super) fn tumor(
@@ -88,7 +88,7 @@ pub(super) fn level(raw: Option<Field<Text>>, field: &str, cx: &mut Problems) ->
     };
     Some({
         let mut record = Term::new(label);
-        record.codings = code.map(Coding::OncokbLevel).into_iter().collect();
+        record.codings = code.map(FrameworkCode::OncokbLevel).into_iter().collect();
         record
     })
 }

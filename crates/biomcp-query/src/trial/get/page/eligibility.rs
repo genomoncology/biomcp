@@ -53,7 +53,7 @@ pub(super) fn render(
             Err(_) => {
                 out.problems.push(biomcp_types::Problem {
                     source: Source::ClinicalTrialsGov,
-                    record: Some(biodata::Identifier::<Text>::from(id).id),
+                    record: Some(biodata::SourceIdentifier::<Text>::from(id).id),
                     field: "eligibilityModule.eligibilityCriteria".into(),
                     code: biomcp_types::ProblemCode::ValueUnknown,
                 });

@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.adverse-event-reactions/8
 kind: reference
-verified: 2026-12-10
+verified: 2026-12-15
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get adverse-event`](/reference/commands/get-adverse-event/) replies with `schema` set to `biomcp.adverse-event-reactions/8`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -46,7 +46,7 @@ Independent native reaction row without drug attribution.
 | --- | --- | --- |
 | `index` | integer (uint32) | Absolute native reaction index. |
 | `outcome` | [Reply_FaersReactionOutcome](#reply_faersreactionoutcome) or null | Reported reaction outcome code and its meaning from FDA FAERS's `reactionoutcome`. Optional. |
-| `term` | [Reply_Concept](/reference/schemas/types/#reply_concept) or null | Source reaction label as a concept from FDA FAERS's `reactionmeddrapt`. Optional. |
+| `term` | [Reply_SourceConcept](/reference/schemas/types/#reply_sourceconcept) or null | Source reaction label as a concept from FDA FAERS's `reactionmeddrapt`. Optional. |
 | `vocabulary_version` | string or null | Reported MedDRA version for the reaction term as text from FDA FAERS's `reactionmeddraversionpt`. Optional. |
 
 ### Reply_AdverseEventRecords_AdverseEventReaction

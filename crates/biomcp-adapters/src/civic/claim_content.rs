@@ -58,7 +58,7 @@ pub(super) fn therapies(
         }
         native.push({
             let mut record = CivicTherapy::default();
-            record.id = id.map(|id| biodata::Identifier::new(biodata::text!("CIViC"), id));
+            record.id = id.map(|id| biodata::SourceIdentifier::new(biodata::text!("CIViC"), id));
             record.label = label;
             record
         });
@@ -95,7 +95,7 @@ pub(super) fn evidence_level(label: Text, cx: &mut Problems) -> Term {
     {
         let mut record = Term::new(label);
         record.codings = code
-            .map(biodata::Coding::CivicEvidenceLevel)
+            .map(biodata::FrameworkCode::CivicEvidenceLevel)
             .into_iter()
             .collect();
         record

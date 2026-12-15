@@ -349,7 +349,71 @@
       ],
       "type": "string"
     },
-    "Reply_Coding": {
+    "Reply_CopyOrigin": {
+      "description": "Where BioMCP obtained the copy used in the answer.",
+      "enum": [
+        "live",
+        "cache",
+        "bundled",
+        "archive"
+      ],
+      "type": "string"
+    },
+    "Reply_CopyReceipt": {
+      "description": "Acquisition provenance of one copy used by the source.",
+      "properties": {
+        "acquired": {
+          "description": "The copy's original acquisition in Unix seconds, when known to that precision.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "captured": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capture date when the copy is dated only to a calendar day."
+        },
+        "captured_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Latest day the copy can have been captured, when its capture date was not recorded."
+        },
+        "origin": {
+          "$ref": "#/$defs/Reply_CopyOrigin",
+          "description": "Where the selected copy came from."
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Immutable content revision when the retained copy has one."
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "type": "object"
+    },
+    "Reply_FrameworkCode": {
       "description": "A code in one explicitly named source framework.",
       "oneOf": [
         {
@@ -608,70 +672,6 @@
           "type": "object"
         }
       ]
-    },
-    "Reply_CopyOrigin": {
-      "description": "Where BioMCP obtained the copy used in the answer.",
-      "enum": [
-        "live",
-        "cache",
-        "bundled",
-        "archive"
-      ],
-      "type": "string"
-    },
-    "Reply_CopyReceipt": {
-      "description": "Acquisition provenance of one copy used by the source.",
-      "properties": {
-        "acquired": {
-          "description": "The copy's original acquisition in Unix seconds, when known to that precision.",
-          "format": "int64",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "captured": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_PartialDate"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Capture date when the copy is dated only to a calendar day."
-        },
-        "captured_by": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_PartialDate"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Latest day the copy can have been captured, when its capture date was not recorded."
-        },
-        "origin": {
-          "$ref": "#/$defs/Reply_CopyOrigin",
-          "description": "Where the selected copy came from."
-        },
-        "revision": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Reply_Text"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Immutable content revision when the retained copy has one."
-        }
-      },
-      "required": [
-        "origin"
-      ],
-      "type": "object"
     },
     "Reply_HpoInheritanceCode": {
       "description": "Mode of inheritance identified by a Human Phenotype Ontology accession.",
@@ -1724,7 +1724,7 @@
         "codings": {
           "description": "Published vocabulary codes that the source explicitly associates with the label.",
           "items": {
-            "$ref": "#/$defs/Reply_Coding"
+            "$ref": "#/$defs/Reply_FrameworkCode"
           },
           "type": "array"
         },
