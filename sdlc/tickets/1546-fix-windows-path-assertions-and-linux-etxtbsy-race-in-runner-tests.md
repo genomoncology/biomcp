@@ -1,6 +1,7 @@
 # 1546 — Fix Windows path assertions and Linux ETXTBSY race in runner tests
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f88bac16dbcceea94d91f9f97b3559587953990f
 
 ## Outcome
 

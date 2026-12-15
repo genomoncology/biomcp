@@ -39,8 +39,8 @@ fn run(env: &Environment, args: &[&str]) -> Check<Value> {
     Ok(value)
 }
 fn active(env: &Environment) -> PathBuf {
-    env.root().join(format!(
-        "cache/biomcp/cache-{}-{}.sqlite",
+    env.root().join("cache").join("biomcp").join(format!(
+        "cache-{}-{}.sqlite",
         biomcp_fetch::CACHE_NAMESPACE_VERSION,
         biomcp_query::store::CACHE_NAMESPACE_VERSION
     ))

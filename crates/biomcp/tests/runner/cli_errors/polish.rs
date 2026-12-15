@@ -64,11 +64,12 @@ fn configure_proxy(env: &Environment, peer: &Stub) -> Check {
 fn config_file() -> Check {
     let env = Environment::new()?;
     let path = env.root().join("broken.json");
+    let expected = format!("{path:?}");
     let path = path.to_str().ok_or("configuration path")?;
     let args = ["health", "--config", path];
-    check(&run(&env, &args)?, 5, path)?;
+    check(&run(&env, &args)?, 5, &expected)?;
     std::fs::write(path, "{")?;
-    check(&run(&env, &args)?, 5, path)
+    check(&run(&env, &args)?, 5, &expected)
 }
 
 fn empty_key() -> Check {
@@ -83,8 +84,9 @@ fn skill_install() -> Check {
     let env = Environment::new()?;
     let path = env.root().join("not-a-directory");
     std::fs::write(&path, "")?;
+    let expected = format!("{path:?}");
     let path = path.to_str().ok_or("skill path")?;
-    check(&run(&env, &["skill", "install", path])?, 5, path)
+    check(&run(&env, &["skill", "install", path])?, 5, &expected)
 }
 
 fn unknown_command() -> Check {

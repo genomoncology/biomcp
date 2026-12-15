@@ -19,6 +19,21 @@ pub(super) fn trials() -> Vec<Trial> {
     trials
 }
 
+fn output_retrying_busy(
+    command: &mut crate::runner::capture::Capture,
+) -> std::io::Result<std::process::Output> {
+    const RETRIES: usize = 5;
+    for _ in 0..RETRIES {
+        match command.output() {
+            Err(error) if error.kind() == std::io::ErrorKind::ExecutableFileBusy => {
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+            result => return result,
+        }
+    }
+    command.output()
+}
+
 fn configuration(
     env: &Environment,
     program: &Path,
@@ -31,7 +46,7 @@ fn configuration(
     } else {
         command.env_remove("PATH");
     }
-    let output = command.output()?;
+    let output = output_retrying_busy(&mut command)?;
     let value: Value = serde_json::from_str(success(&output)?)?;
     Ok(value
         .pointer("/mcpServers/biomcp/command")
@@ -70,7 +85,7 @@ fn fallbacks() -> Check {
 fn upgrade() -> Check {
     let env = Environment::new()?;
     let command = env.command(env!("CARGO_BIN_EXE_biomcp"), &[]);
-    let source = Path::new(command.get_program());
+    let source = Path::new(command.get_program()).canonicalize()?;
     let bin = env.root().join("bin");
     fs::create_dir(&bin)?;
     let stable = bin.join("biomcp");
@@ -78,7 +93,9 @@ fn upgrade() -> Check {
         let directory = env.root().join("Cellar/biomcp").join(version).join("bin");
         fs::create_dir_all(&directory)?;
         let executable = directory.join("biomcp");
-        fs::copy(source, &executable)?;
+        if fs::hard_link(&source, &executable).is_err() {
+            fs::copy(&source, &executable)?;
+        }
         if stable.exists() {
             fs::remove_file(&stable)?;
         }
