@@ -1,6 +1,7 @@
 # 1561 — Fix procfs do_exit and PID-reuse race in test_installed_smoke_section.py
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: c7d9cb40637fcc72a90ee149f8ee281be3c8e615
 
 ## Problem
 
