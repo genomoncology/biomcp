@@ -18,6 +18,12 @@ pub(super) fn trials() -> Vec<Trial> {
             )
         })
         .collect::<Vec<_>>();
+    trials.push(trial("article-search/litsense-empty-overlap-404", || {
+        litsense_404(true).map_err(Into::into)
+    }));
+    trials.push(trial("article-search/litsense-generic-404-fails", || {
+        litsense_404(false).map_err(Into::into)
+    }));
     trials.push(trial(
         "drug-native-sources/opentargets-native-mapped-boundaries",
         || opentargets().map_err(Into::into),
@@ -219,6 +225,84 @@ fn opentargets() -> Result<(), String> {
     let reads = requests.iter().filter(|(_, r)| r.contains("/graphql"));
     if reads.count() != 3 {
         return Err("Open Targets search/detail/version cache reads changed".into());
+    }
+    Ok(())
+}
+
+fn litsense_404(empty_overlap: bool) -> Result<(), String> {
+    let body = if empty_overlap {
+        r#"{"detail":"No sentences share at least 30% of words with your query, or your sentence refers to a publication that was not yet added to our database.\nPlease try search passages."}"#
+    } else {
+        r#"{"detail":"Not found."}"#
+    };
+    let stub = Stub::for_source_status(
+        "www.ncbi.nlm.nih.gov",
+        "application/json",
+        move |request| {
+            if !request.starts_with(
+                "GET /research/litsense2-api/api/sentences/?query=rare%20phrase&rerank=true HTTP/1.1",
+            ) {
+                return Err(format!("unexpected LitSense request: {request}"));
+            }
+            Ok(body.into())
+        },
+        |_| 404,
+    )?;
+    let env = environment(&stub)?;
+    let args = [
+        "search",
+        "article",
+        "rare phrase",
+        "--source",
+        "litsense",
+        "--exact-term",
+    ]
+    .map(str::to_owned)
+    .to_vec();
+    let expected_exit = if empty_overlap { 0 } else { 4 };
+    let result = invoke(&env, args, expected_exit);
+    let requests = stub.finish()?;
+    record_requests(&requests)?;
+    let value = result?;
+    let outcome = value
+        .get("sources")
+        .and_then(Value::as_array)
+        .and_then(|rows| {
+            rows.iter()
+                .find(|v| v.get("source") == Some(&json!("litsense")))
+        })
+        .ok_or("litsense source outcome missing")?;
+    if empty_overlap {
+        let notices = outcome
+            .get("notices")
+            .and_then(Value::as_array)
+            .ok_or("litsense notices missing")?;
+        let has_guidance = notices.iter().any(|notice| {
+            notice.get("kind") == Some(&json!("request-guidance"))
+                && notice
+                    .get("message")
+                    .and_then(Value::as_str)
+                    .is_some_and(|message| message.contains("30%"))
+        });
+        if value.get("status") != Some(&json!("complete"))
+            || value.pointer("/page/total") != Some(&json!(0))
+            || value.pointer("/result/items") != Some(&json!([]))
+            || outcome.get("state") != Some(&json!("ok"))
+            || outcome.get("count") != Some(&json!(0))
+            || outcome.get("retrieved_count") != Some(&json!(0))
+            || !has_guidance
+        {
+            return Err(format!(
+                "LitSense empty-overlap 404 did not map cleanly to 0-hit ok + notice: {value}"
+            ));
+        }
+    } else if value.get("status") != Some(&json!("failed"))
+        || outcome.get("state") != Some(&json!("failed"))
+        || outcome.get("reason") != Some(&json!("bad-reply"))
+    {
+        return Err(format!(
+            "LitSense generic 404 did not fail as expected: {value}"
+        ));
     }
     Ok(())
 }

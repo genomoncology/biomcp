@@ -24,7 +24,7 @@
         "/status": "usage",
         "/error/code": "usage.arguments",
         "/error/option": "--part",
-        "/error/message": "error.option is not accepted with the other options as given; valid_values names every option involved",
+        "/error/message": "error.option cannot be combined as given; valid_values lists the conflicting options",
         "/error/valid_values": [
           "--part",
           "--find",
@@ -59,7 +59,7 @@
         "/status": "usage",
         "/error/code": "usage.arguments",
         "/error/option": "--part",
-        "/error/message": "error.option is not accepted with the other options as given; valid_values names every option involved",
+        "/error/message": "error.option cannot be combined as given; valid_values lists the conflicting options",
         "/error/valid_values": [
           "--part",
           "--find",

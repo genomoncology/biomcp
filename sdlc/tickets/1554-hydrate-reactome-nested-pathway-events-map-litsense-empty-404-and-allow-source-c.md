@@ -1,6 +1,7 @@
 # 1554 — Hydrate Reactome nested pathway events, map LitSense empty 404, and allow --source clinvar with --coding
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: efe8b2a4dc68c900292cc925baaaf277065154e3
 
 # Hydrate Reactome nested pathway events, map LitSense empty 404, and allow --source clinvar with --coding
 

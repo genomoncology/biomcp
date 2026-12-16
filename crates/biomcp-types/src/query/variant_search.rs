@@ -1,3 +1,6 @@
+#[path = "variant_search_validation.rs"]
+mod validation;
+use self::validation::literal;
 use super::ProteinQuery;
 use super::gene::{QueryInvalid, present};
 use super::variant_shorthand::{parse_shorthand, shorthand_words};
@@ -143,7 +146,7 @@ struct Fields {
     )]
     #[cfg_attr(feature = "schema", schemars(with = "ProteinQuery"))]
     protein: Option<ProteinQuery>,
-    /// Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript.
+    /// Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional.
     #[serde(
         default,
         deserialize_with = "present",
@@ -176,7 +179,7 @@ struct Fields {
     )]
     #[cfg_attr(feature = "schema", schemars(with = "Build"))]
     build: Option<Build>,
-    /// Use clinvar with --gene to list VCVs. Use myvariant for raw queries.
+    /// Use clinvar with --gene to list VCVs (or with --coding). Use myvariant for raw queries.
     #[serde(
         default,
         deserialize_with = "present",
@@ -233,11 +236,15 @@ impl TryFrom<Fields> for VariantSearch {
     type Error = QueryInvalid;
     fn try_from(mut f: Fields) -> Result<Self, Self::Error> {
         f.resolve_shorthand();
-        let clinvar = f.source == Some(VariantSearchSource::Clinvar);
+        let clinvar = f.source == Some(VariantSearchSource::Clinvar) && f.coding.is_none();
         if clinvar {
             f.validate_clinvar()?;
         } else if f.classification.is_some() {
-            return Err(QueryInvalid::new(&["classification", "source"]));
+            return Err(QueryInvalid::new(if f.coding.is_some() {
+                &["coding", "classification"]
+            } else {
+                &["classification", "source"]
+            }));
         }
         let protein = f.gene.is_some()
             && f.protein.is_some()
@@ -252,7 +259,7 @@ impl TryFrom<Fields> for VariantSearch {
             && f.region.is_none()
             && f.query.is_none()
             && f.build.is_none()
-            && f.source.is_none()
+            && matches!(f.source, None | Some(VariantSearchSource::Clinvar))
             && !f.filtered();
         let region = f.region.is_some()
             && f.build.is_some()
@@ -274,9 +281,7 @@ impl TryFrom<Fields> for VariantSearch {
             .with_message(crate::ErrorMessage::VariantRawQuery));
         }
         if !(clinvar || protein || coding || region || raw) {
-            return Err(QueryInvalid::new(&[
-                "gene", "protein", "coding", "region", "build", "query", "source",
-            ]));
+            return Err(f.invalid_combination());
         }
         if !(1..=crate::SEARCH_PAGE_MAX).contains(&f.limit) {
             return Err(QueryInvalid::new(&["limit"]));
@@ -408,7 +413,7 @@ impl VariantSearch {
     }
     /// Whether to list and summarize native ClinVar variation records by gene.
     pub fn clinvar_gene_listing(&self) -> bool {
-        self.0.source == Some(VariantSearchSource::Clinvar)
+        self.0.source == Some(VariantSearchSource::Clinvar) && self.0.coding.is_none()
     }
     /// Compare a source protein spelling with the caller's checked substitution spellings.
     pub fn matches_protein(&self, gene: Option<&str>, notation: &str) -> bool {
@@ -487,108 +492,4 @@ impl crate::Paged for VariantSearch {
     fn set_page_offset(&mut self, offset: Self::Offset) {
         self.0.offset = offset;
     }
-}
-
-impl Fields {
-    fn validate_clinvar(&self) -> Result<(), QueryInvalid> {
-        if self.gene.is_none()
-            || self.protein.is_some()
-            || self.coding.is_some()
-            || self.region.is_some()
-            || self.query.is_some()
-            || self.build.is_some()
-            || self.condition.is_some()
-            || self.has.is_some()
-        {
-            return Err(QueryInvalid::new(&[
-                "source",
-                "gene",
-                "protein",
-                "coding",
-                "region",
-                "query",
-                "build",
-                "condition",
-                "has",
-            ]));
-        }
-        for (field, value) in [
-            ("classification", &self.classification),
-            ("review_status", &self.review_status),
-        ] {
-            if value.as_ref().is_some_and(|v| {
-                let text = v.as_str();
-                text.chars().count() > MAX_FILTER_CHARS
-                    || text.chars().any(char::is_control)
-                    || text.contains(['"', '\\', '[', ']'])
-            }) {
-                return Err(QueryInvalid::new(&[field]));
-            }
-        }
-        Ok(())
-    }
-
-    fn clinvar_query(&self, gene: &GeneSymbol) -> String {
-        let mut term = format!("{gene}[GENE]");
-        if let Some(classification) = &self.classification {
-            let property = classification.as_str().to_ascii_lowercase();
-            let property = match property.as_str() {
-                "uncertain significance" => "vus",
-                "conflicting classifications of pathogenicity" => "has conflicts",
-                other => other,
-            };
-            term.push_str(&format!(" AND \"clinsig {property}\"[prop]"));
-        }
-        if let Some(status) = &self.review_status {
-            term.push_str(&format!(" AND \"{status}\"[rvst]"));
-        }
-        term
-    }
-
-    fn resolve_shorthand(&mut self) {
-        if self.source.is_none()
-            && self.gene.is_none()
-            && self.protein.is_none()
-            && self.coding.is_none()
-            && self.region.is_none()
-            && let Some((gene, protein)) = self.query.as_ref().and_then(|q| parse_shorthand(&q.0))
-        {
-            self.gene = Some(gene);
-            self.protein = Some(protein);
-            self.query = None;
-        }
-    }
-    fn filtered(&self) -> bool {
-        self.review_status.is_some() || self.condition.is_some() || self.has.is_some()
-    }
-    fn append_filters(&self, term: &mut String) {
-        for (field, value) in [
-            ("review_status", &self.review_status),
-            ("conditions.name", &self.condition),
-        ] {
-            if let Some(value) = value {
-                term.push_str(&format!(
-                    " AND clinvar.rcv.{field}:\"{}\"",
-                    literal(value.as_str())
-                ));
-            }
-        }
-        if let Some(VariantSearchField::Clinvar) = self.has {
-            term.push_str(" AND _exists_:clinvar.variant_id");
-        }
-    }
-}
-
-// MyVariant query documentation, "Escaping reserved characters":
-// https://docs.myvariant.info/en/latest/doc/variant_query_service.html#escaping-reserved-characters
-// This changes source syntax only; it never rewrites the declared symbol or substitution.
-fn literal(value: &str) -> String {
-    let mut escaped = String::new();
-    for c in value.chars() {
-        if "+-=|&><!(){}[]^\"~*?:\\/".contains(c) {
-            escaped.push('\\');
-        }
-        escaped.push(c);
-    }
-    escaped
 }

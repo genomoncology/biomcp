@@ -200,6 +200,7 @@ crates/biomcp-adapters/src/jats/parts.rs::Row.source_row | the index of the body
 crates/biomcp-adapters/src/jats/parts.rs::Row.start | the byte offset where a fragment BioMCP cut for the part bound starts in its body row's BioData Markdown: a text window
 crates/biomcp-adapters/src/litsense/mod.rs::Search | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/litsense/mod.rs::Search.capped | whether LitSense returned its most sentences, so more may exist: paging
+crates/biomcp-adapters/src/litsense/mod.rs::Search.no_overlap | whether LitSense returned its 30%-word-overlap empty-match 404: guidance
 crates/biomcp-adapters/src/litvar/mod.rs::Candidate | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/litvar/mod.rs::Search | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/litvar/mod.rs::Search.term | the variant term BioMCP resolved and searched for: name resolution

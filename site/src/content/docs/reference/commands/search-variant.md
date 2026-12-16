@@ -27,7 +27,7 @@ biomcp search variant [OPTIONS]
 | --- | --- | --- | --- | --- | --- |
 | `--build` | string | no |  | `GRCh37`, `GRCh38` | MyVariant assembly. Default GRCh38. Required for regions. Value form: string; example: --build GRCh37. |
 | `--classification` | string | no |  |  | ClinVar germline classification property, such as pathogenic or uncertain significance. Requires --source clinvar. Value form: string; example: --classification pathogenic. |
-| `--coding` | string | no |  |  | Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript. Value form: string; example: --coding 'c.333G&gt;T'. |
+| `--coding` | string | no |  |  | Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional. Value form: string; example: --coding 'c.333G&gt;T'. |
 | `--condition` | string | no |  |  | Exact MyVariant clinvar.rcv.conditions.name phrase; source text is not a local diagnosis. Requires a declared protein or region selector. Value form: string; example: --condition 'Carcinoma of colon (CRC)'. |
 | `--gene` | string | no |  |  | Gene symbol for a change selector or a ClinVar gene listing. Value form: string; example: --gene EGFR. |
 | `--has` | string | no |  | `clinvar` | Require the selected component's identifier field. Only source-proven mappings are offered. Value form: string; example: --has clinvar. |
@@ -37,7 +37,7 @@ biomcp search variant [OPTIONS]
 | `--query` | string | no |  |  | Gene and protein shorthand such as BRAF V600E. With --source myvariant this is raw MyVariant text, passed and echoed unchanged when component policy allows. Value form: string; example: --query "_id:\"chr10\\:g.121580919del\"". |
 | `--region` | string | no |  |  | Exact one-based inclusive MyVariant region, such as chr7:55259500-55259600; requires --build. Value form: string; example: --region chr7:140453136-140453136. |
 | `--review-status` | string | no |  |  | Published review status phrase. ClinVar uses its source index; MyVariant requires a protein or region selector. Value form: string; example: --review-status 'no assertion criteria provided'. |
-| `--source` | string | no |  | `myvariant`, `clinvar` | Use clinvar with --gene to list VCVs. Use myvariant for raw queries. Value form: string; example: --source myvariant. |
+| `--source` | string | no |  | `myvariant`, `clinvar` | Use clinvar with --gene to list VCVs (or with --coding). Use myvariant for raw queries. Value form: string; example: --source myvariant. |
 
 ## Sources
 

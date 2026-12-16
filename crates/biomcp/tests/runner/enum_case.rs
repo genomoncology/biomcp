@@ -324,7 +324,7 @@ fn refuses(reply: &Value, key: &str, word: &str) -> bool {
         && error.get("source").is_none()
         && ![
             "a selected source does not support the requested filters",
-            "error.option is not accepted with the other options as given; valid_values names every option involved",
+            "error.option cannot be combined as given; valid_values lists the conflicting options",
         ]
         .iter()
         .any(|message| error.get("message") == Some(&json!(message)))

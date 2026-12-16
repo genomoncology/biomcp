@@ -1,7 +1,7 @@
 command line, save the whole text:
 {"status":"complete","bytes":37465}
 command line, --save with --part:
-biomcp: usage.arguments: error.option is not accepted with the other options as given; valid_values names every option involved Try biomcp help article text.
+biomcp: usage.arguments: error.option cannot be combined as given; valid_values lists the conflicting options Try biomcp help article text.
 {"status":"usage","code":"usage.arguments"}
 stdio MCP, save a new file:
 {"status":"complete","code":null,"bytes":37465}

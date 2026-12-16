@@ -31,7 +31,10 @@ pub static SPEC: SourceSpec = SourceSpec {
     deadline: Duration::from_secs(15),
     command_budget: None,
 };
-pub(crate) const SENTENCES: Endpoint = SPEC.get("/api/sentences/").fresh(Freshness::Days(1));
+pub(crate) const SENTENCES: Endpoint = SPEC
+    .get("/api/sentences/")
+    .fresh(Freshness::Days(1))
+    .json_absence();
 /// Read one bounded provider reply and keep each paper's first sentence, without score sorting.
 pub fn search(leg: &Leg<'_>, term: &str) -> Result<Mapped<Vec<ArticleItem>>, RequestError> {
     Ok(read(leg, term)?.articles)
@@ -44,6 +47,8 @@ pub struct Search {
     pub articles: Mapped<Vec<ArticleItem>>,
     /// The provider returned its maximum number of sentences.
     pub capped: bool,
+    /// The provider returned its 30%-word-overlap empty-match 404.
+    pub no_overlap: bool,
 }
 
 fn read(leg: &Leg<'_>, term: &str) -> Result<Search, RequestError> {
@@ -51,10 +56,21 @@ fn read(leg: &Leg<'_>, term: &str) -> Result<Search, RequestError> {
         .call(
             &SENTENCES,
             Input::Params(&[("query", Arg::Text(term)), ("rerank", Arg::Text("true"))]),
-            biomcp_fetch::Read::<Sentences>::json()
+            biomcp_fetch::Read::<SentencesReply>::json()
                 .filter_body(&|body| crate::article_rights::litsense(leg, body)),
         )?
         .value;
+    let SentencesReply::Hits(reply) = reply else {
+        return Ok(Search {
+            articles: Mapped {
+                refusals: crate::Refusal::None,
+                value: Vec::new(),
+                problems: Vec::new(),
+            },
+            capped: false,
+            no_overlap: true,
+        });
+    };
     let capped = reply.0.len() == MAX_SENTENCES;
     let mut items: Vec<ArticleItem> = Vec::new();
     let mut problems = Problems {
@@ -112,10 +128,27 @@ fn read(leg: &Leg<'_>, term: &str) -> Result<Search, RequestError> {
             problems: problems.list,
         },
         capped,
+        no_overlap: false,
     })
 }
 }
 const MAX_SENTENCES: usize = 100;
+const NO_OVERLAP_DETAIL: &str = "No sentences share at least 30% of words";
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum SentencesReply {
+    Hits(Sentences),
+    Empty(EmptyReply),
+}
+#[derive(Deserialize)]
+struct EmptyReply {
+    detail: String,
+}
+impl EmptyReply {
+    fn is_no_match(&self) -> bool {
+        self.detail.contains(NO_OVERLAP_DETAIL)
+    }
+}
 #[derive(Deserialize)]
 struct Sentences(Vec<Field<Sentence>>);
 // The rights flags are BioMCP's own, added by its rights filter, and the PMID joins a sentence to
@@ -142,12 +175,18 @@ impl Sentences {
     }
 }
 fetch! {
-impl Reply for Sentences {
+impl Reply for SentencesReply {
     fn check(&self) -> Result<(), BadReply> {
-        if self.bounded() {
-            Ok(())
-        } else {
-            Err(BadReply)
+        match self {
+            Self::Hits(sentences) if sentences.bounded() => Ok(()),
+            Self::Empty(empty) if empty.is_no_match() => Ok(()),
+            _ => Err(BadReply),
+        }
+    }
+    fn check_status(&self, status: u16) -> Result<(), BadReply> {
+        match (self, status) {
+            (Self::Hits(_), 200) | (Self::Empty(_), 404) => self.check(),
+            _ => Err(BadReply),
         }
     }
 }
@@ -155,7 +194,12 @@ impl Reply for Sentences {
 /// Turn a saved LitSense2 sentences reply into its BioData sentences, in provider order, with no
 /// network. Every readable sentence is kept; BioMCP's search keeps the first per paper.
 pub fn to_sentences(reply: &[u8]) -> Result<Vec<ArticleSentence>, crate::ConvertError> {
-    let sentences: Sentences = crate::convert::json(reply)?;
+    let reply: SentencesReply = crate::convert::json(reply)?;
+    let sentences = match reply {
+        SentencesReply::Hits(sentences) => sentences,
+        SentencesReply::Empty(empty) if empty.is_no_match() => return Ok(Vec::new()),
+        SentencesReply::Empty(_) => return Err(crate::ConvertError::Decode),
+    };
     if !sentences.bounded() {
         return Err(crate::ConvertError::Record);
     }
@@ -171,6 +215,11 @@ pub fn to_sentences(reply: &[u8]) -> Result<Vec<ArticleSentence>, crate::Convert
             record
         })
         .collect())
+}
+
+/// Explain LitSense2's 30%-word-overlap rule when it returns its empty-match 404.
+pub fn no_overlap_notice() -> String {
+    "LitSense found no matching sentences because it requires at least 30% of query words to appear in a single sentence. Try fewer or shorter terms.".into()
 }
 
 /// Describe the provider window and say when a full batch may leave articles out.

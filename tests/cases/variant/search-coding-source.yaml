@@ -1,0 +1,92 @@
+feature: variant-search
+story: Coding variant search accepts explicit --source clinvar over CLI and MCP while cleanly refusing --source myvariant and conflicting flags
+replay: variant/search/coding-flcn
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+verified: Reuses the recorded FLCN c.780-4C>G ClinVar ESearch reply from variant/search/coding-flcn; invalid flag combinations are validated offline.
+steps:
+  - run: [search, variant, --gene, FLCN, --coding, "c.780-4C>G", --source, clinvar, --limit, "50"]
+    expect:
+      /schema: biomcp.variant-page/20
+      /status: complete
+      /query/source: clinvar
+      /result/source_query: 'FLCN[GENE] AND "c.780-4C>G"[VRNM]'
+      /result/items/0/identity/ids/0: clinvar:1760704
+      /sources/1/source: clinvar
+      /next/0/args:
+        equals: [get, variant, "clinvar:1760704"]
+  - mcp_call:
+      name: variant
+      arguments:
+        action: search
+        search:
+          gene: FLCN
+          coding: "c.780-4C>G"
+          source: clinvar
+          limit: 50
+    expect:
+      /schema: biomcp.variant-page/20
+      /status: complete
+      /query/source: clinvar
+      /result/source_query: 'FLCN[GENE] AND "c.780-4C>G"[VRNM]'
+      /result/items/0/identity/ids/0: clinvar:1760704
+      /sources/1/source: clinvar
+  - run: [search, variant, --gene, FLCN, --coding, "c.780-4C>G", --source, myvariant]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --coding
+      /error/message: a selected source does not support the requested filters
+      /error/valid_values:
+        equals: [clinvar]
+      /next/0/args:
+        equals: [search, variant, --coding, "c.780-4C>G", --gene, FLCN, --source, clinvar]
+  - mcp_call:
+      name: variant
+      arguments:
+        action: search
+        search:
+          gene: FLCN
+          coding: "c.780-4C>G"
+          source: myvariant
+    offline: true
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --coding
+      /error/message: a selected source does not support the requested filters
+      /error/valid_values:
+        equals: [clinvar]
+  - run: [search, variant, --gene, FLCN, --coding, "c.780-4C>G", --build, GRCh38]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --coding
+      /error/message: error.option cannot be combined as given; valid_values lists the conflicting options
+      /error/valid_values:
+        equals: [--coding, --build]
+  - mcp_call:
+      name: variant
+      arguments:
+        action: search
+        search:
+          gene: FLCN
+          coding: "c.780-4C>G"
+          build: GRCh38
+    offline: true
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --coding
+      /error/message: error.option cannot be combined as given; valid_values lists the conflicting options
+      /error/valid_values:
+        equals: [--coding, --build]

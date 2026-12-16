@@ -21,11 +21,22 @@ pub(super) fn litsense<'a>(
     let dropped = result
         .as_ref()
         .is_ok_and(|r| r.articles.refusals == biomcp_adapters::Refusal::Refused);
-    let (items, problems, capped) = result
-        .map(|r| (r.articles.value, r.articles.problems, r.capped))
+    let (items, problems, capped, no_overlap) = result
+        .map(|r| {
+            (
+                r.articles.value,
+                r.articles.problems,
+                r.capped,
+                r.no_overlap,
+            )
+        })
         .unwrap_or_default();
     if error.is_none() {
-        outcome.guide(litsense::window_notice(capped));
+        outcome.guide(if no_overlap {
+            litsense::no_overlap_notice()
+        } else {
+            litsense::window_notice(capped)
+        });
         outcome.count = (!capped).then_some(items.len() as u64);
         outcome.retrieved_count = Some(items.len() as u32);
     }

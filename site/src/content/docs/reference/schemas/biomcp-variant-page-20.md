@@ -41,7 +41,7 @@ Discover source candidates by checked selectors or a gene and protein phrase suc
 | --- | --- | --- |
 | `build` | [Reply_Build](/reference/schemas/types/#reply_build) | MyVariant assembly. Default GRCh38. Required for regions. Optional. |
 | `classification` | [Reply_Text](/reference/schemas/types/#reply_text) | ClinVar germline classification property, such as pathogenic or uncertain significance. Requires --source clinvar. Optional. |
-| `coding` | [Reply_CodingChange](#reply_codingchange) | Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript. Optional. |
+| `coding` | [Reply_CodingChange](#reply_codingchange) | Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional. Optional. |
 | `condition` | [Reply_Text](/reference/schemas/types/#reply_text) | Literal MyVariant clinvar.rcv.conditions.name phrase; source text is not a local diagnosis. Requires a declared protein or region selector. Optional. |
 | `gene` | [Reply_GeneSymbol](/reference/schemas/types/#reply_genesymbol) | Gene symbol for a change selector or a ClinVar gene listing. Optional. |
 | `has` | [Reply_VariantSearchField](#reply_variantsearchfield) | Require the selected component's identifier field. Only source-proven mappings are offered. Optional. |
@@ -51,7 +51,7 @@ Discover source candidates by checked selectors or a gene and protein phrase suc
 | `query` | [Reply_MyVariantQuery](#reply_myvariantquery) | Gene and protein shorthand such as BRAF V600E. With --source myvariant this is raw MyVariant text, passed and echoed unchanged when component policy allows. Optional. |
 | `region` | [Reply_VariantRegion](/reference/schemas/types/#reply_variantregion) | Exact one-based inclusive MyVariant region, such as chr7:55259500-55259600; requires --build. Optional. |
 | `review_status` | [Reply_Text](/reference/schemas/types/#reply_text) | Published review status phrase. ClinVar uses its native index; MyVariant requires a protein or region selector. Optional. |
-| `source` | [Reply_VariantSearchSource](#reply_variantsearchsource) | Use clinvar with --gene to list VCVs. Use myvariant for raw queries. Optional. |
+| `source` | [Reply_VariantSearchSource](#reply_variantsearchsource) | Use clinvar with --gene to list VCVs (or with --coding). Use myvariant for raw queries. Optional. |
 
 ### Other types in this reply
 

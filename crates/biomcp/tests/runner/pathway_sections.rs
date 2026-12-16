@@ -16,6 +16,10 @@ pub(super) fn trials() -> Vec<Trial> {
         transcript_trial("pathway-reactome/refused-events-are-explicit-only", || {
             retention::check(true).map_err(Into::into)
         }),
+        transcript_trial(
+            "pathway-reactome/hydrates-nested-json-identity-events",
+            || retention::check_nested_hydration().map_err(Into::into),
+        ),
         transcript_trial(crate::runner::pool_contract::PATHWAY_GENES.0, || {
             walk(true).map_err(Into::into)
         }),
@@ -109,7 +113,7 @@ fn walk(genes: bool) -> Check {
                 return Err(format!("missing exact join {protein} {gene}"));
             }
         }
-    } else if (seen.len(), objects, integers) != (81, 69, 12) {
+    } else if (seen.len(), objects, integers) != (81, 81, 0) {
         return Err(format!(
             "native event union changed: {} / {objects} / {integers}",
             seen.len()

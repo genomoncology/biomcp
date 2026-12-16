@@ -6393,7 +6393,7 @@
         },
         {
           "name": "--coding",
-          "description": "Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript. Value form: string; example: --coding 'c.333G>T'.",
+          "description": "Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional. Value form: string; example: --coding 'c.333G>T'.",
           "value_type": "string",
           "required": false
         },
@@ -6462,7 +6462,7 @@
         },
         {
           "name": "--source",
-          "description": "Use clinvar with --gene to list VCVs. Use myvariant for raw queries. Value form: string; example: --source myvariant.",
+          "description": "Use clinvar with --gene to list VCVs (or with --coding). Use myvariant for raw queries. Value form: string; example: --source myvariant.",
           "value_type": "string",
           "required": false,
           "choices": [

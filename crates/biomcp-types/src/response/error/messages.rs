@@ -50,7 +50,7 @@ singleton! {
  ArgumentValue => "value not accepted: give error.option a value valid_values accepts",
  ArgumentTextUnplaced => "this command takes no text outside an option; next gives the words to error.option",
  ArgumentRepeated => "option repeated: give error.option once, in the form valid_values shows",
- ArgumentCombination => "error.option is not accepted with the other options as given; valid_values names every option involved",
+ ArgumentCombination => "error.option cannot be combined as given; valid_values lists the conflicting options",
  ArgumentSectionUnknown => "unknown section: error.option is not a section of this record; valid_values lists them",
  ArgumentSectionNotId => "unknown section: error.option was read as a section, not an ID; valid_values lists the sections; \
  to read it as an ID, give it first or use --section",

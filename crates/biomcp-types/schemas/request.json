@@ -5223,7 +5223,7 @@
         },
         "coding": {
           "$ref": "#/$defs/CodingChange",
-          "description": "Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript."
+          "description": "Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional."
         },
         "command": {
           "const": "search-variant",
@@ -5275,7 +5275,7 @@
         },
         "source": {
           "$ref": "#/$defs/VariantSearchSource",
-          "description": "Use clinvar with --gene to list VCVs. Use myvariant for raw queries."
+          "description": "Use clinvar with --gene to list VCVs (or with --coding). Use myvariant for raw queries."
         }
       },
       "required": [
