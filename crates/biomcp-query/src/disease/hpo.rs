@@ -59,6 +59,20 @@ pub(super) fn search(
                     Err(_) => "The publisher's current HPO release was not found.".into(),
                 };
                 source.notices.push(notice(message));
+            } else if source.reason == Some(Reason::TooLarge) {
+                let message = match pinned {
+                    Ok((_, tag)) => {
+                        format!("An HPO release {tag} file exceeded BioMCP's download size limit.")
+                    }
+                    Err(_) => format!(
+                        "The publisher's latest HPO release metadata exceeded BioMCP's {} MiB \
+                         ({} bytes) size limit. Pass an explicit HPO release tag (for example \
+                         v2026-12-09) to bypass latest-release discovery.",
+                        release::LATEST_RELEASE_MAX_BYTES >> 20,
+                        release::LATEST_RELEASE_MAX_BYTES
+                    ),
+                };
+                source.notices.push(notice(message));
             }
             out.local = status::local(error);
         }

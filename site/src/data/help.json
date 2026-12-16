@@ -3202,7 +3202,7 @@
       "arguments": [
         {
           "name": "--hpo-release",
-          "description": "HPO tag (vYYYY-MM-DD). Omit for latest. Value form: string; example: --hpo-release latest.",
+          "description": "HPO tag (vYYYY-MM-DD). Omit for latest. Value form: string; example: --hpo-release v2026-12-09.",
           "value_type": "string",
           "required": false
         },

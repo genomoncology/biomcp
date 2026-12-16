@@ -38,6 +38,9 @@ pub(super) fn trials() -> Vec<Trial> {
         super::transcript::trial("disease-hpo-release/refreshes-filtered-cache", || {
             refreshes_filtered_cache().map_err(Into::into)
         }),
+        super::transcript::trial("disease-hpo-release/large-latest-release-metadata", || {
+            large_latest_release_metadata().map_err(Into::into)
+        }),
     ]
 }
 
@@ -238,4 +241,97 @@ fn restore_filtered_annotation(env: &Environment) -> Result<(), Box<dyn std::err
         rusqlite::params![legacy_key, filtered.as_bytes(), url],
     )?;
     Ok(())
+}
+
+fn large_latest_release_metadata() -> Result<(), String> {
+    let args = [
+        "search",
+        "disease",
+        "--source",
+        "hpo",
+        "--phenotype",
+        "HP:0001083",
+        "--phenotype",
+        "HP:0000098",
+        "--phenotype",
+        "HP:0001634",
+    ]
+    .map(str::to_owned);
+
+    let ok_env = Environment::new().map_err(|error| error.to_string())?;
+    let ok_replay = copy_hpo_release_replay(&ok_env, 160 << 10)?;
+    let ok_globals = ok_env.globals(Some(&ok_replay), false);
+    let (code, ok_reply) = cli(&ok_env, &args, &ok_globals)?;
+    if code != Some(0)
+        || ok_reply.pointer("/status") != Some(&json!("complete"))
+        || ok_reply.pointer("/result/release") != Some(&json!("v2099-02-01"))
+    {
+        return Err(format!(
+            "160 KiB releases/latest payload did not resolve cleanly: code={code:?} reply={ok_reply}"
+        ));
+    }
+
+    let big_env = Environment::new().map_err(|error| error.to_string())?;
+    let big_replay = copy_hpo_release_replay(&big_env, (2 << 20) + 1024)?;
+    let big_globals = big_env.globals(Some(&big_replay), false);
+    let (code, big_reply) = cli(&big_env, &args, &big_globals)?;
+    let notice = big_reply
+        .pointer("/sources/0/notices")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|item| item.get("message").and_then(Value::as_str))
+        .find(|message| {
+            message.contains("2 MiB")
+                && message.contains("2097152 bytes")
+                && message.contains("release tag")
+        });
+    if code == Some(0)
+        || big_reply.pointer("/status") != Some(&json!("failed"))
+        || big_reply.pointer("/sources/0/reason") != Some(&json!("too-large"))
+        || notice.is_none()
+    {
+        return Err(format!(
+            "oversized releases/latest payload did not emit expected too-large notice: code={code:?} reply={big_reply}"
+        ));
+    }
+    Ok(())
+}
+
+fn copy_hpo_release_replay(
+    env: &Environment,
+    padding_bytes: usize,
+) -> Result<std::path::PathBuf, String> {
+    let replay = env.root().join("replay");
+    let input = launch::fixtures().join("replies/disease/hpo-release/hpo");
+    let target = replay.join("hpo");
+    fs::create_dir_all(&target).map_err(|error| error.to_string())?;
+    let mut found_latest = false;
+    for entry in fs::read_dir(input).map_err(|error| error.to_string())? {
+        let entry = entry.map_err(|error| error.to_string())?;
+        let path = entry.path();
+        if path.extension().and_then(|ext| ext.to_str()) != Some("json") {
+            continue;
+        }
+        let record = fs::read_to_string(&path).map_err(|error| error.to_string())?;
+        let dest = target.join(entry.file_name());
+        if record.contains("/releases/latest") {
+            let mut value: Value =
+                serde_json::from_str(&record).map_err(|error| error.to_string())?;
+            let body = value
+                .pointer_mut("/exchanges/0/body/value")
+                .and_then(Value::as_object_mut)
+                .ok_or("latest release recording lacks JSON object body")?;
+            body.insert("body".into(), Value::String("x".repeat(padding_bytes)));
+            let serialized = serde_json::to_string(&value).map_err(|error| error.to_string())?;
+            fs::write(&dest, serialized).map_err(|error| error.to_string())?;
+            found_latest = true;
+        } else {
+            fs::write(&dest, record).map_err(|error| error.to_string())?;
+        }
+    }
+    if !found_latest {
+        return Err("missing latest release recording".into());
+    }
+    Ok(replay)
 }

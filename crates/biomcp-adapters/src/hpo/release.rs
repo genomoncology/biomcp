@@ -11,6 +11,8 @@ use super::{raw::PublishedRelease, release_ontology as ontology};
 
 const GITHUB_API: &str = "https://api.github.com";
 const REPOSITORY: &str = "/obophenotype/human-phenotype-ontology";
+/// Maximum response size for the publisher's `releases/latest` metadata reply.
+pub const LATEST_RELEASE_MAX_BYTES: u64 = 2 << 20;
 const ANNOTATION_FILE: &str = "phenotype.hpoa";
 const GENE_HEADER: &str = "ncbi_gene_id\tgene_symbol\tassociation_type\tdisease_id\tsource";
 const ANNOTATION_HEADER: &str = concat!(
@@ -38,7 +40,7 @@ pub static SPEC: SourceSpec = SourceSpec {
 pub fn latest(leg: &Leg<'_>, query: &DiseaseSearch) -> Result<DiseaseSearch, RequestError> {
     let endpoint = SPEC
         .download(&format!("{GITHUB_API}/repos{REPOSITORY}/releases/latest"))?
-        .bytes(128 << 10);
+        .bytes(LATEST_RELEASE_MAX_BYTES);
     let pin = |tag| query.clone().with_hpo_release(tag);
     let release = leg.call(
         &endpoint,

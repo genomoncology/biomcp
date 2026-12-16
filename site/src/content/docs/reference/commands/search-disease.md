@@ -25,7 +25,7 @@ biomcp search disease [OPTIONS] [text]
 
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
-| `--hpo-release` | string | no |  |  | HPO tag (vYYYY-MM-DD). Omit for latest. Value form: string; example: --hpo-release latest. |
+| `--hpo-release` | string | no |  |  | HPO tag (vYYYY-MM-DD). Omit for latest. Value form: string; example: --hpo-release v2026-12-09. |
 | `--limit` | integer | no | min 1, max 50 |  | Rows per page. Value form: integer; example: --limit 1. |
 | `--offset` | integer | no | min 0 |  | Row offset. Value form: integer; example: --offset 1. |
 | `--ontology` | string | no |  | `mondo`, `doid`, `ncit` | OLS ontology, default MONDO. Value form: string; example: --ontology mondo. |

@@ -13,6 +13,7 @@
           "--source",
           "text"
         ],
+        "/result/commands/0/arguments/0/description": "HPO tag (vYYYY-MM-DD). Omit for latest. Value form: string; example: --hpo-release v2026-12-09.",
         "/result/commands/0/arguments/3/choices": [
           "mondo",
           "doid",
@@ -27,7 +28,7 @@
         },
         "/status": "complete"
       },
-      "max_bytes": 2134,
+      "max_bytes": 2139,
       "run": [
         "help",
         "search",

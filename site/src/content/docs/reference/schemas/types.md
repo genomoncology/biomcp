@@ -1748,7 +1748,7 @@ Search by text, SEER site name, or HPO annotations.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `hpo_release` | string or null | HPO tag (vYYYY-MM-DD). Omit for latest. Example: --hpo-release latest. Optional. |
+| `hpo_release` | string or null | HPO tag (vYYYY-MM-DD). Omit for latest. Example: --hpo-release v2026-12-09. Optional. |
 | `limit` | integer (uint32) | Rows per page. Optional. |
 | `offset` | integer (uint32) | Row offset. Optional. |
 | `ontology` | [Reply_DiseaseOntology](#reply_diseaseontology) | OLS ontology, default MONDO. Optional. |
