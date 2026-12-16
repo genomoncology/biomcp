@@ -338,7 +338,7 @@ fn discovery() -> Result<(), String> {
     environment.config(&json!({"mcp_tool_mode":"typed"}))
         .map_err(|error| error.to_string())?;
     let listed = listed_tools(&environment)?;
-    let advertised = super::protocol::typed_discovery::definitions(&environment, &listed)?;
+    let advertised = super::protocol::typed_discovery::output_definitions(&environment, &listed)?;
     for tool in &advertised {
         replies.extend(reply_ids(
             tool.get("outputSchema").ok_or("missing output schema")?,

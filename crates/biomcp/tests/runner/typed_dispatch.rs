@@ -30,6 +30,10 @@ pub(super) fn check() -> Result<(), String> {
     if definition["inputSchema"] != tool(&full_list, name)?["inputSchema"] {
         return Err("discovery changed the full typed list's trial inputs".into());
     }
+    if definition.get("outputSchema").is_some() {
+        return Err("compact search_tools(name=...) must omit outputSchema by default".into());
+    }
+    check_compact_drug_discovery(&compact, search)?;
     let inputs = [
         json!({"action":"search","search":{"condition":"melanoma"}}),
         json!({"action":"get","get":{"id":"not-an-nct"}}),
@@ -49,15 +53,44 @@ pub(super) fn check() -> Result<(), String> {
         let content = routed
             .get("structuredContent")
             .ok_or("missing structured reply")?;
-        for advertised in [dispatcher, definition] {
-            let schema = advertised
-                .get("outputSchema")
-                .ok_or("missing output schema")?;
-            jsonschema::validator_for(schema)
-                .map_err(|error| error.to_string())?
-                .validate(content)
-                .map_err(|error| error.to_string())?;
+        let schema = dispatcher
+            .get("outputSchema")
+            .ok_or("missing dispatcher output schema")?;
+        jsonschema::validator_for(schema)
+            .map_err(|error| error.to_string())?
+            .validate(content)
+            .map_err(|error| error.to_string())?;
+    }
+    Ok(())
+}
+
+fn check_compact_drug_discovery(compact: &Server, search: &str) -> Result<(), String> {
+    for query in [
+        "withdrawn accelerated approval",
+        "FDA withdrawn cancer accelerated approvals list",
+    ] {
+        let ranked = call(compact, search, json!({"query":query}))?;
+        let first = tool_name(
+            ranked
+                .pointer("/structuredContent/tools/0")
+                .ok_or_else(|| format!("no compact match for {query}"))?,
+        )?;
+        if first != "drug" {
+            return Err(format!("expected drug first for {query}, got {first}"));
         }
+    }
+    let drug = call(compact, search, json!({"name":"drug"}))?;
+    let drug_content = drug
+        .get("structuredContent")
+        .ok_or("missing drug structuredContent")?;
+    let drug_def = drug_content
+        .pointer("/tools/0")
+        .ok_or("missing drug definition")?;
+    if drug_def.get("outputSchema").is_some() || drug_content.to_string().len() >= 12_000 {
+        return Err(format!(
+            "compact search_tools(name=\"drug\") must omit outputSchema and stay under 12000 bytes; got {} bytes",
+            drug_content.to_string().len()
+        ));
     }
     Ok(())
 }

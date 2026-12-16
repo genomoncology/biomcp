@@ -1,6 +1,7 @@
 # 1556 — Compact MCP search_tools: omit outputSchema bloat and index full descriptions and sources
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 114d977319f5d10c586dbbdc4373eff2580b880b
 
 # Compact MCP search_tools: omit outputSchema bloat and index full descriptions and sources
 

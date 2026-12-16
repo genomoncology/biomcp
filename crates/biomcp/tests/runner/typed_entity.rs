@@ -38,7 +38,7 @@ pub(super) fn check() -> Result<(), String> {
     )?)?;
     super::typed_catalog::check(&local)?;
     cardinalities(&local)?;
-    let definitions = super::typed_discovery::definitions(&env, &local)?;
+    let definitions = super::typed_discovery::output_definitions(&env, &local)?;
     let validators = output::check(&env, &definitions)?;
     let server =
         Server::configured_globals("127.0.0.1:0", Some(config), None, None, None, &hosted)?;

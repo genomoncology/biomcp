@@ -191,7 +191,7 @@ fn gene_frames() -> [Value; 4] {
             "tools/call",
             crate::runner::protocol::typed_catalog::entity("get_gene", json!({})),
         ),
-        super::typed_discovery::definition_request(json!(4), "gene"),
+        super::typed_discovery::output_definition_request(json!(4), "gene"),
     ]
 }
 

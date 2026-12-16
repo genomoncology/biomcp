@@ -423,7 +423,7 @@ fn compare(
         &[
             request(json!(1), "tools/call", call),
             request(json!(2), "tools/list", json!({})),
-            super::super::typed_discovery::definition_request(json!(3), &called),
+            super::super::typed_discovery::output_definition_request(json!(3), &called),
         ],
         &typed_globals,
     )?;

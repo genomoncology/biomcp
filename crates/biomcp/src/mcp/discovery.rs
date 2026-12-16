@@ -73,11 +73,18 @@ fn search_tool() -> Value {
         "Find Tools",
         json!({
             "name":NAME,
-            "description":"Find typed tools by task (query), or load one full definition (name). Use call_tool to run a discovered tool.",
+            "description":"Find typed tools by task (query), or load one definition (name, optional output_schema). Use call_tool to run a discovered tool.",
             "inputSchema":{
                 "type":"object",
-                "properties":{"query":{"type":"string","minLength":1},"name":{"type":"string","minLength":1}},
-                "oneOf":[{"required":["query"]},{"required":["name"]}],
+                "properties":{
+                    "query":{"type":"string","minLength":1},
+                    "name":{"type":"string","minLength":1},
+                    "output_schema":{"type":"boolean"}
+                },
+                "oneOf":[
+                    {"required":["query"],"not":{"required":["output_schema"]}},
+                    {"required":["name"]}
+                ],
                 "additionalProperties":false
             },
             "outputSchema":{"type":"object","required":["tools"],"properties":{
@@ -96,27 +103,38 @@ pub(super) fn call(
     read_only: bool,
     version: ReplyVersion,
 ) -> Value {
-    let Some(args) = params
-        .get("arguments")
-        .and_then(Value::as_object)
-        .filter(|args| args.len() == 1)
-    else {
+    let Some(args) = params.get("arguments").and_then(Value::as_object) else {
         return protocol::error(id, -32602, "Invalid params");
     };
-    let result = match (
-        args.get("query").and_then(Value::as_str),
-        args.get("name").and_then(Value::as_str),
-    ) {
-        (Some(query), _) if !query.trim().is_empty() => {
+    let result = match (args.get("query"), args.get("name")) {
+        (Some(Value::String(query)), None) if args.len() == 1 && !query.trim().is_empty() => {
             typed::discovery_tools(context, read_only, None).map(|tools| search(&tools, query))
         }
-        (_, Some(name)) if !name.trim().is_empty() => {
-            typed::discovery_tools(context, read_only, Some(name)).map(|tools| {
-                tools
-                    .into_iter()
-                    .filter(|tool| tool.get("name").and_then(Value::as_str) == Some(name))
-                    .collect()
-            })
+        (None, Some(Value::String(name)))
+            if !name.trim().is_empty()
+                && args
+                    .keys()
+                    .all(|key| matches!(key.as_str(), "name" | "output_schema")) =>
+        {
+            let include_output = match args.get("output_schema") {
+                None => false,
+                Some(Value::Bool(value)) => *value,
+                Some(_) => return protocol::error(id, -32602, "Invalid params"),
+            };
+            typed::discovery_tools(context, read_only, include_output.then_some(name.as_str())).map(
+                |tools| {
+                    tools
+                        .into_iter()
+                        .filter(|tool| tool.get("name").and_then(Value::as_str) == Some(name))
+                        .map(|mut tool| {
+                            if !include_output && let Some(fields) = tool.as_object_mut() {
+                                fields.shift_remove("outputSchema");
+                            }
+                            tool
+                        })
+                        .collect()
+                },
+            )
         }
         _ => return protocol::error(id, -32602, "Invalid params"),
     };
@@ -133,9 +151,14 @@ fn search(tools: &[Value], query: &str) -> Vec<Value> {
         .iter()
         .filter_map(|tool| {
             let name = tool.get("name")?.as_str()?;
-            let description = tool.get("description")?.as_str()?.split(". ").next()?;
+            let full_description = tool.get("description")?.as_str()?;
+            let summary = full_description.split(". ").next()?;
             let name_terms = words(name).collect::<BTreeSet<_>>();
-            let description_terms = words(description).collect::<BTreeSet<_>>();
+            let description_terms = full_description
+                .split(". ")
+                .filter(|sentence| !sentence.trim_start().starts_with("Not for "))
+                .flat_map(words)
+                .collect::<BTreeSet<_>>();
             let fields = tool
                 .pointer("/inputSchema/properties")
                 .and_then(Value::as_object);
@@ -144,12 +167,14 @@ fn search(tools: &[Value], query: &str) -> Vec<Value> {
                 .flat_map(|actions| actions.values())
                 .filter_map(|action| action.get("properties").and_then(Value::as_object))
                 .flat_map(|fields| fields.keys())
-                .flat_map(|field| words(field))
+                .map(String::as_str)
+                .chain(source_enum_values(fields))
+                .flat_map(words)
                 .collect::<BTreeSet<_>>();
             let score = 3 * terms.intersection(&name_terms).count()
                 + 2 * terms.intersection(&description_terms).count()
                 + terms.intersection(&field_terms).count();
-            (score > 0).then_some((score, name, description))
+            (score > 0).then_some((score, name, summary))
         })
         .collect::<Vec<_>>();
     // Stable sort keeps the catalog order for equally relevant tools.
@@ -157,10 +182,47 @@ fn search(tools: &[Value], query: &str) -> Vec<Value> {
     matches
         .into_iter()
         .take(5)
-        .map(|(_, name, description)| {
-            json!({"name":name,"description":description.chars().take(200).collect::<String>()})
+        .map(|(_, name, summary)| {
+            json!({"name":name,"description":summary.chars().take(200).collect::<String>()})
         })
         .collect()
+}
+
+fn source_enum_values(fields: Option<&serde_json::Map<String, Value>>) -> Vec<&str> {
+    let mut values = Vec::new();
+    let Some(fields) = fields else {
+        return values;
+    };
+    if let Some(source) = fields.get("source") {
+        enum_strings(source, &mut values);
+    }
+    for action in fields.values() {
+        if let Some(source) = action.pointer("/properties/source") {
+            enum_strings(source, &mut values);
+        }
+    }
+    values
+}
+
+fn enum_strings<'a>(node: &'a Value, out: &mut Vec<&'a str>) {
+    match node {
+        Value::Object(map) => {
+            if let Some(values) = map.get("enum").and_then(Value::as_array) {
+                out.extend(values.iter().filter_map(Value::as_str));
+            }
+            for (key, value) in map {
+                if key != "enum" {
+                    enum_strings(value, out);
+                }
+            }
+        }
+        Value::Array(items) => {
+            for item in items {
+                enum_strings(item, out);
+            }
+        }
+        _ => {}
+    }
 }
 
 fn words(text: &str) -> impl Iterator<Item = String> {

@@ -58,7 +58,10 @@ pub(super) fn call_checked(
         .iter()
         .any(|tool| tool["name"] == called && tool.get("outputSchema").is_none())
     {
-        frames.push(typed_discovery::definition_request(json!(2), &called));
+        frames.push(typed_discovery::output_definition_request(
+            json!(2),
+            &called,
+        ));
     }
     let replies = super::mcp::exchange_with_globals(env, &frames, globals)?;
     let result = replies

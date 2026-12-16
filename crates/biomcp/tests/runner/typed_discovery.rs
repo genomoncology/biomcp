@@ -29,6 +29,14 @@ pub(in crate::runner) fn definition_request(id: Value, name: &str) -> Value {
     )
 }
 
+pub(in crate::runner) fn output_definition_request(id: Value, name: &str) -> Value {
+    request(
+        id,
+        "tools/call",
+        json!({"name":"search_tools","arguments":{"name":name,"output_schema":true}}),
+    )
+}
+
 pub(in crate::runner) fn definition(reply: &Value) -> Result<Value, String> {
     let result = reply.get("result").ok_or("missing discovery result")?;
     let value = match result.get("structuredContent") {
@@ -41,7 +49,7 @@ pub(in crate::runner) fn definition(reply: &Value) -> Result<Value, String> {
         .ok_or_else(|| "missing tool definition".into())
 }
 
-pub(in crate::runner) fn definitions(
+pub(in crate::runner) fn output_definitions(
     env: &Environment,
     tools: &[Value],
 ) -> Result<Vec<Value>, String> {
@@ -49,7 +57,7 @@ pub(in crate::runner) fn definitions(
         .iter()
         .map(|tool| {
             let name = tool["name"].as_str().ok_or("tool name")?;
-            Ok(definition_request(json!(name), name))
+            Ok(output_definition_request(json!(name), name))
         })
         .collect::<Result<Vec<_>, String>>()?;
     let mut definitions = Vec::with_capacity(frames.len());
@@ -69,7 +77,24 @@ pub(super) fn check() -> Result<(), String> {
     let frames = [
         compact_list()?,
         discovery("search", json!({"query":"trials near a city"})),
+        discovery(
+            "withdrawn",
+            json!({"query":"withdrawn accelerated approval"}),
+        ),
+        discovery(
+            "fda_withdrawn",
+            json!({"query":"FDA withdrawn cancer accelerated approvals list"}),
+        ),
+        discovery("fda_510k", json!({"query":"fda-510k"})),
+        discovery("side_effects", json!({"query":"drug side effects"})),
         definition_request(json!("definition"), "trial"),
+        output_definition_request(json!("output_definition"), "trial"),
+        definition_request(json!("drug_definition"), "drug"),
+        discovery("drug_false", json!({"name":"drug","output_schema":false})),
+        discovery(
+            "bad_query_flag",
+            json!({"query":"drug","output_schema":true}),
+        ),
         request(json!("full"), "tools/list", json!({})),
         discovery("miss", json!({"query":"qqzzxx"})),
         request(
@@ -83,44 +108,10 @@ pub(super) fn check() -> Result<(), String> {
     let replay = fixtures().join("replies/trial/condition");
     let replies = exchange_with_globals(&env, &frames, &env.globals(Some(&replay), false))?;
     let get = |id: &str| reply(&replies, &json!(id));
-    let compact = get("compact")?
-        .pointer("/result/tools")
-        .ok_or("compact tools")?;
-    if compact.as_array().map(Vec::len) != Some(2)
-        || compact.pointer("/0/name").and_then(Value::as_str) != Some("search_tools")
-        || compact.to_string().len() > 1500
-    {
-        return Err(format!(
-            "expected a small discovery catalog; got {} bytes",
-            compact.to_string().len()
-        ));
-    }
-    let found = get("search")?
-        .pointer("/result/structuredContent/tools/0")
-        .ok_or("search match")?;
-    if found.get("name").and_then(Value::as_str) != Some("trial")
-        || !found
-            .get("description")
-            .and_then(Value::as_str)
-            .is_some_and(|text| !text.is_empty() && text.len() <= 240)
-        || found.as_object().map(serde_json::Map::len) != Some(2)
-    {
-        return Err(format!("expected a short trial match: {found}"));
-    }
-    let full = get("full")?.pointer("/result/tools").ok_or("full tools")?;
-    let expected = full
-        .as_array()
-        .into_iter()
-        .flatten()
-        .find(|tool| tool["name"] == "trial")
-        .ok_or("trial tool in full list")?;
-    let definition = definition(get("definition")?)?;
-    if definition.get("name") != expected.get("name")
-        || definition.get("inputSchema") != expected.get("inputSchema")
-        || !definition.get("outputSchema").is_some_and(Value::is_object)
-    {
-        return Err("trial discovery must add its reply schema and keep its inputs".into());
-    }
+    check_compact_list(get("compact")?)?;
+    check_search_matches(&replies)?;
+    let expected = full_tool(get("full")?, "trial")?;
+    check_definitions(&replies, expected)?;
     if get("miss")?.pointer("/result/structuredContent/tools") != Some(&json!([])) {
         return Err("no-match discovery must return an empty tools array".into());
     }
@@ -133,6 +124,118 @@ pub(super) fn check() -> Result<(), String> {
     }
     reply_schema_route(&env, expected, get("trial")?)?;
     default_list(&env)
+}
+
+fn check_compact_list(compact_reply: &Value) -> Result<(), String> {
+    let compact = compact_reply
+        .pointer("/result/tools")
+        .ok_or("compact tools")?;
+    if compact.as_array().map(Vec::len) != Some(2)
+        || compact.pointer("/0/name").and_then(Value::as_str) != Some("search_tools")
+        || compact.to_string().len() > 1500
+    {
+        return Err(format!(
+            "expected a small discovery catalog; got {} bytes",
+            compact.to_string().len()
+        ));
+    }
+    Ok(())
+}
+
+fn check_search_matches(replies: &[Value]) -> Result<(), String> {
+    for (id, expected_name) in [
+        ("search", "trial"),
+        ("withdrawn", "drug"),
+        ("fda_withdrawn", "drug"),
+        ("fda_510k", "diagnostic"),
+        ("side_effects", "adverse_event"),
+    ] {
+        let found = reply(replies, &json!(id))?
+            .pointer("/result/structuredContent/tools/0")
+            .ok_or_else(|| format!("{id}: missing search match"))?;
+        if found.get("name").and_then(Value::as_str) != Some(expected_name)
+            || !found
+                .get("description")
+                .and_then(Value::as_str)
+                .is_some_and(|text| !text.is_empty() && text.len() <= 240)
+            || found.as_object().map(serde_json::Map::len) != Some(2)
+        {
+            return Err(format!(
+                "{id}: expected a short {expected_name} match: {found}"
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn full_tool<'a>(full_reply: &'a Value, name: &str) -> Result<&'a Value, String> {
+    full_reply
+        .pointer("/result/tools")
+        .ok_or("full tools")?
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|tool| tool["name"] == name)
+        .ok_or_else(|| format!("{name} tool in full list"))
+}
+
+fn check_definitions(replies: &[Value], expected: &Value) -> Result<(), String> {
+    let get = |id: &str| reply(replies, &json!(id));
+    let trial_definition = definition(get("definition")?)?;
+    if trial_definition.get("name") != expected.get("name")
+        || trial_definition.get("title") != expected.get("title")
+        || trial_definition.get("inputSchema") != expected.get("inputSchema")
+        || trial_definition.get("annotations") != expected.get("annotations")
+        || trial_definition.get("outputSchema").is_some()
+    {
+        return Err("default trial discovery must omit outputSchema and keep its inputs".into());
+    }
+    let output_definition = definition(get("output_definition")?)?;
+    if output_definition.get("name") != expected.get("name")
+        || output_definition.get("inputSchema") != expected.get("inputSchema")
+        || !output_definition
+            .get("outputSchema")
+            .is_some_and(Value::is_object)
+    {
+        return Err(
+            "output_schema=true trial discovery must add its reply schema and keep its inputs"
+                .into(),
+        );
+    }
+    let drug_reply = get("drug_definition")?;
+    let drug_structured = drug_reply
+        .pointer("/result/structuredContent")
+        .ok_or("missing drug discovery structuredContent")?;
+    let drug_definition = definition(drug_reply)?;
+    let drug_bytes = drug_structured.to_string().len();
+    if drug_definition.get("name").and_then(Value::as_str) != Some("drug")
+        || !drug_definition.get("title").is_some_and(Value::is_string)
+        || !drug_definition
+            .get("description")
+            .is_some_and(Value::is_string)
+        || !drug_definition
+            .get("inputSchema")
+            .is_some_and(Value::is_object)
+        || !drug_definition
+            .get("annotations")
+            .is_some_and(Value::is_object)
+        || drug_definition.get("outputSchema").is_some()
+        || drug_bytes >= 12_000
+    {
+        return Err(format!(
+            "default drug discovery must omit outputSchema and stay under 12000 bytes; got {drug_bytes} bytes"
+        ));
+    }
+    if definition(get("drug_false")?)?
+        .get("outputSchema")
+        .is_some()
+    {
+        return Err("output_schema=false must omit outputSchema".into());
+    }
+    if get("bad_query_flag")?.pointer("/error/code") != Some(&json!(-32602)) {
+        return Err("query with output_schema must be rejected as invalid params".into());
+    }
+    Ok(())
 }
 
 /// Follow the full list's reply schema pointer over MCP: the reply's schema ID through `biomcp schema`.

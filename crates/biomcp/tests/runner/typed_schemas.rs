@@ -329,7 +329,7 @@ fn settings(env: &Environment, default: &[Value]) -> Result<(), String> {
     if listed != default {
         return Err("enabling on-demand output schemas changed the full list".into());
     }
-    let enabled = super::typed_discovery::definitions(env, &listed)?;
+    let enabled = super::typed_discovery::output_definitions(env, &listed)?;
     for tool in enabled.iter().filter(|tool| !shared_output(tool)) {
         compact_output(tool).map_err(|error| format!("{}: {error}", tool["name"]))?;
     }
@@ -363,7 +363,7 @@ fn settings(env: &Environment, default: &[Value]) -> Result<(), String> {
     if listed != default {
         return Err("disabling on-demand output schemas changed the full list".into());
     }
-    let disabled = super::typed_discovery::definitions(env, &listed)?;
+    let disabled = super::typed_discovery::output_definitions(env, &listed)?;
     for (mut expected, disabled) in enabled.into_iter().zip(disabled) {
         if !shared_output(&expected) {
             expected
