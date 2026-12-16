@@ -7,7 +7,7 @@ import sys
 import tempfile
 import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from release.test_wait import machine_wait
@@ -34,6 +34,26 @@ class InstalledSmokeTooling(unittest.TestCase):
             finally:
                 os.chdir(previous)
 
+    def cleanup_if_running(self, child):
+        if child.poll() is None:
+            cleanup(child.pid)
+            child.wait(timeout=machine_wait(5))
+
+    def test_cleanup_skips_already_reaped_child(self):
+        reaped = Mock(pid=12345)
+        reaped.poll.return_value = -signal.SIGKILL
+        with patch('os.killpg', side_effect=PermissionError('recycled pid')) as killpg:
+            self.cleanup_if_running(reaped)
+        killpg.assert_not_called()
+        reaped.wait.assert_not_called()
+
+        running = Mock(pid=67890)
+        running.poll.return_value = None
+        with patch.object(sys.modules[__name__], 'cleanup') as mock_cleanup:
+            self.cleanup_if_running(running)
+        mock_cleanup.assert_called_once_with(67890)
+        running.wait.assert_called_once_with(timeout=machine_wait(5))
+
     def test_observer_error_is_recorded_and_stops_owned_child(self):
         with tempfile.TemporaryDirectory() as directory:
             child = subprocess.Popen([sys.executable, '-c', 'import threading; threading.Event().wait()'], start_new_session=True)
@@ -44,8 +64,7 @@ class InstalledSmokeTooling(unittest.TestCase):
                 self.assertNotEqual(child.wait(timeout=machine_wait(5)), 0)
                 self.assertEqual(errors, ['PermissionError'])
             finally:
-                cleanup(child.pid)
-                child.wait(timeout=machine_wait(5))
+                self.cleanup_if_running(child)
 
     def assert_descendant_terminated(self, pid):
         status = Path('/proc') / str(pid) / 'status'
@@ -84,8 +103,7 @@ child.wait()
             self.assertEqual(child.wait(timeout=machine_wait(5)), -signal.SIGKILL)
             self.assert_descendant_terminated(descendant)
         finally:
-            cleanup(child.pid)
-            child.wait(timeout=machine_wait(5))
+            self.cleanup_if_running(child)
             child.stdout.close()
 
 

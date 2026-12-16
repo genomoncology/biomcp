@@ -1,6 +1,7 @@
 # 1557 — Guard against already-reaped PID in test_installed_smoke_section cleanup
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 7b803daf9710af5ec0ecb8cbbdc2830e08b105c5
 
 # Guard against already-reaped PID in test_installed_smoke_section cleanup
 
