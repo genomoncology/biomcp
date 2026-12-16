@@ -2,7 +2,7 @@
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-pub(super) fn project(
+pub(in crate::mcp) fn project(
     root: &crate::grammar::Root,
     value: &mut Value,
     tools: &super::grouping::Catalog,
@@ -22,6 +22,14 @@ pub(super) fn project(
                     .is_ok_and(|outcome| outcome.retryable())
             })
         });
+    let stale = value
+        .get("sources")
+        .and_then(Value::as_array)
+        .is_some_and(|sources| {
+            sources
+                .iter()
+                .any(|source| source.get("state").and_then(Value::as_str) == Some("stale"))
+        });
     let failed = value.get("status").and_then(Value::as_str) == Some("failed");
     let mut calls = Vec::new();
     for path in crate::schema::steps::paths(&schema, &schema, value)
@@ -30,9 +38,9 @@ pub(super) fn project(
     {
         let call = value.pointer(&path).and_then(|step| {
             let words = step.get("args")?.as_array()?;
-            let Some(args) = without_globals(root, words) else {
+            let Some(args) = without_globals(root, words, false) else {
                 return match step.get("kind").and_then(Value::as_str) {
-                    Some("fresh") => refresh(root, words, tools, (retryable, failed)),
+                    Some("fresh") => refresh(root, words, tools, (retryable, failed, stale)),
                     Some("page") => fresh_page(root, words, tools),
                     _ => None,
                 };
@@ -67,12 +75,19 @@ pub(super) fn project(
     Ok(calls)
 }
 
+fn has_biomcp(tools: &super::grouping::Catalog) -> bool {
+    tools
+        .tools
+        .iter()
+        .any(|tool| tool.get("name").and_then(Value::as_str) == Some("biomcp"))
+}
+
 /// Keep a checked refresh on transports that permit the fresh flag.
 fn refresh(
     root: &crate::grammar::Root,
     words: &[Value],
     tools: &super::grouping::Catalog,
-    (retryable, failed): (bool, bool),
+    (retryable, failed, stale): (bool, bool, bool),
 ) -> Option<Value> {
     use biomcp_types::Request;
     let args = words
@@ -101,6 +116,22 @@ fn refresh(
     if !supported || !tools.permits(&mut parsed) {
         return None;
     }
+    if !has_biomcp(tools) {
+        // Without the `biomcp` escape-hatch tool, never emit its name; project a retryable
+        // non-stale failure cleanly to its typed tool as a restart, or omit stale refreshes.
+        if !retryable || stale {
+            return None;
+        }
+        let stripped = without_globals(root, words, true)?;
+        let mut call = super::summary::translate(root, &stripped, tools)?;
+        if let Some(chosen) = chosen_fields(words) {
+            let arguments = call.get_mut("arguments")?.as_object_mut()?;
+            arguments.insert("fields".into(), chosen);
+        }
+        call.as_object_mut()?
+            .insert("kind".into(), json!("restart"));
+        return Some(call);
+    }
     Some(json!({"kind":"fresh","name":"biomcp","arguments":{"args":words}}))
 }
 
@@ -119,10 +150,7 @@ fn fresh_page(
         parsed.action,
         Some(biomcp_query::Action::Run { fresh: true, .. })
     ) || !tools.permits(&mut parsed)
-        || !tools
-            .tools
-            .iter()
-            .any(|tool| tool.get("name").and_then(Value::as_str) == Some("biomcp"))
+        || !has_biomcp(tools)
     {
         return None;
     }
@@ -147,6 +175,7 @@ fn sync(
             .as_ref()
             .is_some_and(crate::command::mcp_policy::cli_only_sync)
         || !tools.permits(&mut parsed)
+        || !has_biomcp(tools)
     {
         return None;
     }
@@ -159,7 +188,7 @@ pub(super) fn call(
     words: &[Value],
     tools: &super::grouping::Catalog,
 ) -> Option<Value> {
-    let args = without_globals(root, words)?;
+    let args = without_globals(root, words, false)?;
     let mut call = super::summary::translate(root, &args, tools)?;
     if let Some(chosen) = chosen_fields(words) {
         let arguments = call.get_mut("arguments")?.as_object_mut()?;
@@ -237,7 +266,11 @@ fn chosen_fields(words: &[Value]) -> Option<Value> {
     ))
 }
 
-fn without_globals(root: &crate::grammar::Root, args: &[Value]) -> Option<Vec<Value>> {
+fn without_globals(
+    root: &crate::grammar::Root,
+    args: &[Value],
+    drop_fresh: bool,
+) -> Option<Vec<Value>> {
     let mut result = Vec::new();
     let mut words = args.iter();
     while let Some(word) = words.next() {
@@ -253,8 +286,12 @@ fn without_globals(root: &crate::grammar::Root, args: &[Value]) -> Option<Vec<Va
             .split('=')
             .next()?;
         // Typed tools do not advertise the force-refresh global. Omitting it would
-        // change a refresh into an ordinary cached call, so omit that suggestion.
+        // change a refresh into an ordinary cached call, so omit that suggestion unless
+        // projecting a live retryable failure without the `biomcp` tool.
         if flag == "fresh" {
+            if drop_fresh {
+                continue;
+            }
             return None;
         }
         if let Some(global) = root

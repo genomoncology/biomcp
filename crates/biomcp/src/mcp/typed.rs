@@ -5,7 +5,7 @@ pub(super) use catalog::instructions;
 mod description;
 mod examples;
 pub(crate) use examples::calls as example_calls;
-mod followups;
+pub(in crate::mcp) mod followups;
 mod forms;
 mod grouping;
 pub(super) use grouping::Catalog;
@@ -126,7 +126,10 @@ pub(super) fn discovery_tools(
 ) -> io::Result<Vec<Value>> {
     Ok(build_catalog(context, read_only, definition)?.tools)
 }
-fn catalog(context: crate::command::Context<'_>, read_only: bool) -> io::Result<grouping::Catalog> {
+pub(in crate::mcp) fn catalog(
+    context: crate::command::Context<'_>,
+    read_only: bool,
+) -> io::Result<grouping::Catalog> {
     build_catalog(context, read_only, None)
 }
 

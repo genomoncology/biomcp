@@ -37,8 +37,8 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &ArticleSearch) -> Outcome {
         })
         .with_query(query.clone()),
     );
-    if let Some((source, option)) = unsupported(query) {
-        out.body = ReplyData::Usage(biomcp_types::UsageError::UnsupportedFilter { source, option });
+    if let Some(usage) = usage_error(query) {
+        out.body = ReplyData::Usage(usage);
         return out;
     }
     let command = cx.fetch.command_deadline(cx.budget);
@@ -224,33 +224,26 @@ fn pool_error(query: &ArticleSearch, mismatch: bool, out: &mut Outcome) {
         false,
     ));
 }
-/// Whether a live Europe PMC search timed out without any stale or other failed source.
-pub(super) fn live_europepmc_timeout(query: &ArticleSearch, out: &Outcome) -> bool {
-    if !query
-        .sources()
-        .contains(&biomcp_types::ArticleSource::Europepmc)
-    {
-        return false;
-    }
-    let mut saw_timeout = false;
+/// Whether a live article search failed with retryable source errors and no stale source,
+/// so repeating the search needs no `--fresh` cache bypass.
+pub(super) fn live_search_failure(out: &Outcome) -> bool {
+    let mut saw_retryable = false;
     for source in &out.sources {
         if source.state == biomcp_types::SourceState::Stale {
             return false;
         }
         if source.state == biomcp_types::SourceState::Failed {
-            if source.source == biomcp_types::Source::EuropePmc
-                && source.reason == Some(biomcp_types::Reason::DeadlineExceeded)
-            {
-                saw_timeout = true;
+            if source.retryable() {
+                saw_retryable = true;
             } else {
                 return false;
             }
         }
     }
-    saw_timeout
+    saw_retryable
 }
 fn retry(query: &ArticleSearch, pool: Option<Text>, out: &mut Outcome) {
-    let (kind, fresh) = if pool.is_none() && live_europepmc_timeout(query, out) {
+    let (kind, fresh) = if pool.is_none() && live_search_failure(out) {
         (StepKind::Restart, false)
     } else {
         (StepKind::Fresh, true)
@@ -281,38 +274,72 @@ pub(crate) fn edges(cx: &Ctx<'_>, query: &biomcp_types::ArticleEdges, references
     edges::run(cx, query, references)
 }
 
+fn litvar_usage_error(query: &ArticleSearch) -> Option<biomcp_types::UsageError> {
+    use biomcp_types::{
+        ArticleFilter as F, ArticleSource as S, ErrorMessage, Step, UsageArguments, UsageError,
+    };
+    let help = || Step {
+        kind: StepKind::Configure,
+        args: vec!["help".into(), "search".into(), "article".into()].into(),
+        options: Default::default(),
+    };
+    if let Some(option) = query.rejects(&[
+        F::Text,
+        F::Disease,
+        F::Drug,
+        F::Author,
+        F::Journal,
+        F::Affiliation,
+        F::Since,
+        F::Until,
+        F::Type,
+        F::DateSort,
+        F::OpenAccess,
+        F::NoPreprints,
+        F::ExcludeRetracted,
+    ]) {
+        return Some(UsageError::UnsupportedFilter {
+            source: biomcp_types::Source::LitVar,
+            option,
+        });
+    }
+    let variant = query.variant().map_or("", Text::as_str);
+    let rsid = biomcp_adapters::litvar::is_rsid(variant);
+    let native_id = biomcp_adapters::litvar::is_native_id(variant);
+    if variant.is_empty() {
+        return Some(UsageError::Arguments(UsageArguments {
+            argument: Some("--variant".into()),
+            message: Some(ErrorMessage::ArgumentRefused),
+            valid_values: None,
+            next: vec![help()],
+        }));
+    }
+    if !rsid && !native_id && query.gene().is_none() {
+        return Some(UsageError::Arguments(UsageArguments {
+            argument: Some("--gene".into()),
+            message: Some(ErrorMessage::ArgumentRefused),
+            valid_values: None,
+            next: vec![help()],
+        }));
+    }
+    if native_id && query.sources() != [S::Litvar] {
+        return Some(UsageError::Arguments(UsageArguments {
+            argument: Some("--source".into()),
+            message: Some(ErrorMessage::UnsupportedFilter),
+            valid_values: Some([biodata::text!("litvar")].into()),
+            next: vec![help()],
+        }));
+    }
+    None
+}
+
 /// Check source capabilities before resolving inputs or opening a store.
-pub(crate) fn unsupported(
-    query: &ArticleSearch,
-) -> Option<(biomcp_types::Source, biomcp_types::ArticleFilter)> {
-    use biomcp_types::{ArticleFilter as F, ArticleSource as S};
-    if query.sources().contains(&S::Litvar) {
-        let variant = query.variant().map_or("", Text::as_str);
-        let rsid = biomcp_adapters::litvar::is_rsid(variant);
-        let native_id = biomcp_adapters::litvar::is_native_id(variant);
-        if variant.is_empty()
-            || (!rsid && !native_id && query.gene().is_none())
-            || (native_id && query.sources() != [S::Litvar])
-        {
-            return Some((biomcp_types::Source::LitVar, F::Variant));
-        }
-        if let Some(option) = query.rejects(&[
-            F::Text,
-            F::Disease,
-            F::Drug,
-            F::Author,
-            F::Journal,
-            F::Affiliation,
-            F::Since,
-            F::Until,
-            F::Type,
-            F::DateSort,
-            F::OpenAccess,
-            F::NoPreprints,
-            F::ExcludeRetracted,
-        ]) {
-            return Some((biomcp_types::Source::LitVar, option));
-        }
+pub(crate) fn usage_error(query: &ArticleSearch) -> Option<biomcp_types::UsageError> {
+    use biomcp_types::{ArticleFilter as F, ArticleSource as S, UsageError};
+    if query.sources().contains(&S::Litvar)
+        && let Some(error) = litvar_usage_error(query)
+    {
+        return Some(error);
     }
     for (selector, source) in [
         (S::Litsense, biomcp_types::Source::LitSense),
@@ -332,7 +359,7 @@ pub(crate) fn unsupported(
                 F::ExcludeRetracted,
             ])
         {
-            return Some((source, option));
+            return Some(UsageError::UnsupportedFilter { source, option });
         }
     }
     if query.sources().contains(&S::SemanticScholar) {
@@ -346,7 +373,10 @@ pub(crate) fn unsupported(
                 F::NoPreprints,
                 F::ExcludeRetracted,
             ])
-            .map(|filter| (biomcp_types::Source::SemanticScholar, filter));
+            .map(|option| UsageError::UnsupportedFilter {
+                source: biomcp_types::Source::SemanticScholar,
+                option,
+            });
     }
     None
 }

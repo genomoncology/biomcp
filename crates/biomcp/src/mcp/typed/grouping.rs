@@ -7,7 +7,7 @@ use std::{collections::BTreeSet, io};
 const FIELDS: &str = "Row columns or a.b.";
 
 pub(in crate::mcp) struct Catalog {
-    pub(super) tools: Vec<Value>,
+    pub(in crate::mcp) tools: Vec<Value>,
     commands: Vec<Value>,
     globals: crate::grammar::Globals,
     read_only: bool,

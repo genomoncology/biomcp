@@ -43,6 +43,10 @@ pub(super) fn validate_search(
         ]));
     }
     let recall = source == super::DrugSource::FdaDrugRecall;
+    if source == super::DrugSource::Drugsfda && !filters && !query {
+        return Err(crate::QueryInvalid::new(&["query", "applicant"])
+            .with_message(crate::ErrorMessage::DrugsfdaSearchFilters));
+    }
     if !recall && (filters || !query) {
         return Err(crate::QueryInvalid::new(&[
             "source",

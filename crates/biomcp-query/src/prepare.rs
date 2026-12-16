@@ -328,9 +328,9 @@ fn unsupported(action: &Action) -> Option<UsageError> {
         request: Request::SearchArticle(query),
         ..
     } = action
-        && let Some((source, option)) = crate::article::unsupported(query)
+        && let Some(usage) = crate::article::usage_error(query)
     {
-        return Some(UsageError::UnsupportedFilter { source, option });
+        return Some(usage);
     }
     None
 }

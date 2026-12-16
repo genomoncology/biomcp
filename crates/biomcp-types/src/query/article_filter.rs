@@ -4,7 +4,7 @@ biodata::wire_enum! {
     /// Source capability selectors checked before any lookup or transport request.
     ArticleFilter {
         /// Free text.
-        Text => "TEXT",
+        Text => "--query",
         /// Gene selector.
         Gene => "--gene",
         /// Variant selector.

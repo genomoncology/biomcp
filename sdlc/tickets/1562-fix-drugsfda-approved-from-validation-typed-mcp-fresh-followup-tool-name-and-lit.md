@@ -1,6 +1,7 @@
 # 1562 — Fix drugsfda approved-from validation, typed MCP fresh followup tool name, and litvar query error
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: bd0d607e148a609393b72299d8d8bb8a7bb1ab1e
 
 ## Problem
 
