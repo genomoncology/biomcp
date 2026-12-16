@@ -91,9 +91,16 @@ pub(super) fn check() -> Result<(), String> {
         output_definition_request(json!("output_definition"), "trial"),
         definition_request(json!("drug_definition"), "drug"),
         discovery("drug_false", json!({"name":"drug","output_schema":false})),
+        discovery("bad_empty", json!({})),
+        discovery("bad_flag_only", json!({"output_schema":true})),
+        discovery("bad_query_name", json!({"query":"drug","name":"drug"})),
         discovery(
             "bad_query_flag",
             json!({"query":"drug","output_schema":true}),
+        ),
+        discovery(
+            "bad_both_flag",
+            json!({"query":"drug","name":"drug","output_schema":true}),
         ),
         request(json!("full"), "tools/list", json!({})),
         discovery("miss", json!({"query":"qqzzxx"})),
@@ -138,6 +145,52 @@ fn check_compact_list(compact_reply: &Value) -> Result<(), String> {
             "expected a small discovery catalog; got {} bytes",
             compact.to_string().len()
         ));
+    }
+    let tool_desc = compact
+        .pointer("/0/description")
+        .and_then(Value::as_str)
+        .ok_or("missing search_tools description")?;
+    if tool_desc.contains("output_schema") {
+        return Err(format!(
+            "search_tools top-level description must not invite output_schema: {tool_desc}"
+        ));
+    }
+    let output_desc = compact
+        .pointer("/0/inputSchema/properties/output_schema/description")
+        .and_then(Value::as_str)
+        .ok_or("missing output_schema description")?;
+    if !output_desc.contains("Omit for normal use") {
+        return Err(format!(
+            "output_schema description must tell models to omit it for normal use: {output_desc}"
+        ));
+    }
+    check_search_tools_schema(compact)
+}
+
+fn check_search_tools_schema(compact: &Value) -> Result<(), String> {
+    let input_schema = compact
+        .pointer("/0/inputSchema")
+        .ok_or("missing search_tools inputSchema")?;
+    let validator = jsonschema::validator_for(input_schema).map_err(|e| e.to_string())?;
+    for (args, expected_valid) in [
+        (json!({}), false),
+        (json!({"output_schema": true}), false),
+        (json!({"query": "drug"}), true),
+        (json!({"name": "drug"}), true),
+        (json!({"name": "drug", "output_schema": false}), true),
+        (json!({"name": "drug", "output_schema": true}), true),
+        (json!({"query": "drug", "name": "drug"}), false),
+        (json!({"query": "drug", "output_schema": true}), false),
+        (
+            json!({"query": "drug", "name": "drug", "output_schema": true}),
+            false,
+        ),
+    ] {
+        if validator.is_valid(&args) != expected_valid {
+            return Err(format!(
+                "search_tools inputSchema validity mismatch for {args}: expected {expected_valid}"
+            ));
+        }
     }
     Ok(())
 }
@@ -232,8 +285,16 @@ fn check_definitions(replies: &[Value], expected: &Value) -> Result<(), String> 
     {
         return Err("output_schema=false must omit outputSchema".into());
     }
-    if get("bad_query_flag")?.pointer("/error/code") != Some(&json!(-32602)) {
-        return Err("query with output_schema must be rejected as invalid params".into());
+    for (id, label) in [
+        ("bad_empty", "empty arguments"),
+        ("bad_flag_only", "output_schema without name"),
+        ("bad_query_name", "query with name"),
+        ("bad_query_flag", "query with output_schema"),
+        ("bad_both_flag", "query with name and output_schema"),
+    ] {
+        if get(id)?.pointer("/error/code") != Some(&json!(-32602)) {
+            return Err(format!("{label} must be rejected as invalid params"));
+        }
     }
     Ok(())
 }

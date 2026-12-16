@@ -25,7 +25,7 @@
         "/error/option": "--label-section",
         "/error/message": "option repeated: give error.option once, in the form valid_values shows",
         "/error/valid_values": [
-          "SPL field or section number. Separate several with commas."
+          "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers). Separate several with commas."
         ],
         "/next/0/args": {
           "includes_all_of": [

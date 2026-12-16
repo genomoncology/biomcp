@@ -1,0 +1,277 @@
+{
+  "live_check": "local-only command validation; no recorded source replies",
+  "feature": "several-sections",
+  "story": "Combining drug sections from incompatible sources without specifying --source explains that no single source serves all requested sections and offers per-source calls in next without blaming mychem or suggesting xrefs; compatible multi-source sections list the shared sources; an explicit --source mychem still names mychem's own xrefs section.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Keytruda",
+        "--section",
+        "label",
+        "--section",
+        "approvals"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "section",
+        "/error/message": "no single drug source serves all requested sections; request sections from one source per call, or run the calls in next",
+        "/error": {
+          "omits": [
+            "source",
+            "valid_values"
+          ]
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "label",
+          "--source",
+          "openfda-label"
+        ],
+        "/next/1/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "approvals",
+          "--source",
+          "drugsfda"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Keytruda",
+        "label",
+        "approvals"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "section",
+        "/error/message": "no single drug source serves all requested sections; request sections from one source per call, or run the calls in next",
+        "/error": {
+          "omits": [
+            "source",
+            "valid_values"
+          ]
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "label",
+          "--source",
+          "openfda-label"
+        ],
+        "/next/1/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "approvals",
+          "--source",
+          "drugsfda"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Keytruda",
+            "section": [
+              "label",
+              "approvals"
+            ]
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "section",
+        "/error/message": "no single drug source serves all requested sections; request sections from one source per call, or run the calls in next",
+        "/error": {
+          "omits": [
+            "source",
+            "valid_values"
+          ]
+        },
+        "/next/0/arguments/get": {
+          "equals": {
+            "id": "Keytruda",
+            "section": [
+              "label"
+            ],
+            "source": "openfda-label"
+          }
+        },
+        "/next/1/arguments/get": {
+          "equals": {
+            "id": "Keytruda",
+            "section": [
+              "approvals"
+            ],
+            "source": "drugsfda"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Keytruda",
+        "targets",
+        "indications"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "source",
+        "/error": {
+          "omits": [
+            "source"
+          ]
+        },
+        "/error/valid_values": [
+          "chembl",
+          "opentargets"
+        ],
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "targets",
+          "indications",
+          "--source",
+          "chembl"
+        ],
+        "/next/1/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "targets",
+          "indications",
+          "--source",
+          "opentargets"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Keytruda",
+            "section": [
+              "targets",
+              "indications"
+            ]
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "source",
+        "/error": {
+          "omits": [
+            "source"
+          ]
+        },
+        "/error/valid_values": [
+          "chembl",
+          "opentargets"
+        ],
+        "/next/0/arguments/get": {
+          "equals": {
+            "id": "Keytruda",
+            "section": [
+              "targets",
+              "indications"
+            ],
+            "source": "chembl"
+          }
+        },
+        "/next/1/arguments/get": {
+          "equals": {
+            "id": "Keytruda",
+            "section": [
+              "targets",
+              "indications"
+            ],
+            "source": "opentargets"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Keytruda",
+        "--section",
+        "label",
+        "--section",
+        "approvals",
+        "--source",
+        "mychem"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/source": "mychem",
+        "/error/option": "section",
+        "/error/valid_values": [
+          "xrefs"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Keytruda",
+            "source": "mychem",
+            "section": [
+              "label",
+              "approvals"
+            ]
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/source": "mychem",
+        "/error/option": "section",
+        "/error/valid_values": [
+          "xrefs"
+        ]
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

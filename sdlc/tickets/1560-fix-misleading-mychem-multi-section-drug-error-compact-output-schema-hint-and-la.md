@@ -1,6 +1,7 @@
 # 1560 — Fix misleading mychem multi-section drug error, compact output_schema hint, and label_section naming
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b115e4caa41382d1e408b57fad8a72b66919ca8b
 
 ## Problem
 

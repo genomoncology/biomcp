@@ -13,7 +13,7 @@ impl schemars::JsonSchema for DrugGetCommand {
         if let Some(properties) = schema.get_mut("properties").and_then(|v| v.as_object_mut()) {
             let input_description = format!(
                 concat!(
-                    "1–20 source IDs or full brand or generic names. ",
+                    "1–20 IDs or brand/generic names. ",
                     "Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. ",
                     "Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. ",
                     "Labels: own name, FDA reference, packager, newest; several products partial; or an application number. ",
@@ -51,7 +51,8 @@ impl schemars::JsonSchema for DrugGetCommand {
         {
             *source =
                 super::DrugSource::selector_schema(super::DrugSource::supports_get).to_value();
-            source["description"] = "Omit to infer the source from the section. Identity and mixed sections default to MyChem.".into();
+            source["description"] =
+                "Omit to infer from section. Identity and mixed sections default to MyChem.".into();
         }
         if let Some(required) = schema.get_mut("required").and_then(|r| r.as_array_mut()) {
             required.retain(|name| name != "source");

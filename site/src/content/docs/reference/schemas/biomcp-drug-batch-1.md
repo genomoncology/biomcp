@@ -40,13 +40,13 @@ Retrieve 2–20 drugs in caller order with bounded reply bytes and pagination.
 | `decision_from` | [Reply_PartialDate](/reference/schemas/types/#reply_partialdate) or null | From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
 | `decision_to` | [Reply_PartialDate](/reference/schemas/types/#reply_partialdate) or null | To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
 | `document_id` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Single-application FDA letter PDF ID; rejected on multi-drug batches. Optional. |
-| `every_version` | boolean | Read all label-history versions; omit for faster binary-halving. Optional. |
+| `every_version` | boolean | All label-history versions; omit for binary-halving. Optional. |
 | `evidence_level` | list of [Reply_CivicEvidenceLevel](/reference/schemas/types/#reply_civicevidencelevel) | A–E<br />[Native](/concepts/glossary/#native) CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_significance` | [Reply_CivicEvidenceSignificance](/reference/schemas/types/#reply_civicevidencesignificance) or null | Significance<br />Native CIViC evidence significance, such as resistance or sensitivityresponse.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_status` | [Reply_CivicEvidenceStatus](/reference/schemas/types/#reply_civicevidencestatus) or null | Status<br />Defaults to accepted and submitted. Also filters assertions.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `find` | list of [Reply_Text](/reference/schemas/types/#reply_text) | Exact label text. Repeat for OR. Only with section label or label-history. Optional. |
 | `input` | list of [Reply_Text](/reference/schemas/types/#reply_text) | 2–20 published source-native identifiers or complete brand or generic names in caller order. |
-| `label_section` | [Reply_Text](/reference/schemas/types/#reply_text) or null | SPL field or section number, comma-separated. Only with section label or label-history. Optional. |
+| `label_section` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers), comma-separated. Only with section label or label-history. Optional. |
 | `partner` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Interaction partner. Only with section interactions. Optional. |
 | `product_number` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Single-application product number; rejected on multi-drug batches. Optional. |
 | `section` | list of [Reply_DrugSection](/reference/schemas/types/#reply_drugsection) | Named disclosures of the selected source; empty means identity only. Optional. |

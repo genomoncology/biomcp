@@ -73,17 +73,17 @@ fn search_tool() -> Value {
         "Find Tools",
         json!({
             "name":NAME,
-            "description":"Find typed tools by task (query), or load one definition (name, optional output_schema). Use call_tool to run a discovered tool.",
+            "description":"Find typed tools by task (query), or load one input definition by name. Use call_tool to run a discovered tool.",
             "inputSchema":{
                 "type":"object",
                 "properties":{
                     "query":{"type":"string","minLength":1},
                     "name":{"type":"string","minLength":1},
-                    "output_schema":{"type":"boolean"}
+                    "output_schema":{"type":"boolean","description":"Omit for normal use; set true only if a client validates reply JSON Schema."}
                 },
                 "oneOf":[
-                    {"required":["query"],"not":{"required":["output_schema"]}},
-                    {"required":["name"]}
+                    {"required":["query"],"not":{"anyOf":[{"required":["name"]},{"required":["output_schema"]}]}},
+                    {"required":["name"],"not":{"required":["query"]}}
                 ],
                 "additionalProperties":false
             },

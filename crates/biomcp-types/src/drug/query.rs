@@ -50,10 +50,10 @@ pub(super) struct GetFields {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(range(min = 1, max = crate::HELD_PAGE_MAX)))]
     pub(super) section_limit: Option<u32>,
-    /// Zero-based section offset. History needs --every-version or --limit.
+    /// Zero-based offset. History needs --every-version or --limit.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(super) section_offset: Option<u32>,
-    /// SPL field or section number.
+    /// Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).
     /// Comma-separated. Omit to list fields.
     /// Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.
     /// warnings_and_precautions reads warnings_and_cautions.
@@ -66,11 +66,11 @@ pub(super) struct GetFields {
     /// Application product number. Only with --source drugsfda. Only with section approvals.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(super) product_number: Option<Text>,
-    /// From YYYY[-MM[-DD]], inclusive. Approvals or label-history.
+    /// From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     pub(super) decision_from: Option<biodata::PartialDate>,
-    /// To YYYY[-MM[-DD]], inclusive. Approvals or label-history.
+    /// To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     pub(super) decision_to: Option<biodata::PartialDate>,
@@ -96,7 +96,7 @@ pub(super) struct GetFields {
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(length(max = DrugGet::MAX_FIND)))]
     pub(super) find: Box<[Text]>,
-    /// Read all label-history versions; omit for faster binary-halving.
+    /// All label-history versions; omit for binary-halving.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub(super) every_version: bool,
     /// Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.
@@ -347,6 +347,10 @@ impl DrugGet {
     pub fn source(&self) -> DrugSource {
         self.fields.source.unwrap_or(DrugSource::Mychem)
     }
+    /// Whether the source was inferred or defaulted rather than named by the caller.
+    pub fn is_implicit_source(&self) -> bool {
+        self.implicit_source
+    }
     /// Explicit page bound; command handlers apply their existing default when absent.
     pub fn section_limit(&self) -> Option<u32> {
         self.fields.section_limit
@@ -568,7 +572,7 @@ struct BatchFields {
     /// Single-item section offset; rejected on multi-drug batches.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     section_offset: Option<u32>,
-    /// SPL field or section number, comma-separated. Only with section label or label-history.
+    /// Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers), comma-separated. Only with section label or label-history.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-comma-separated" = true)))]
     label_section: Option<Text>,
@@ -600,7 +604,7 @@ struct BatchFields {
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(length(max = DrugGet::MAX_FIND)))]
     find: Box<[Text]>,
-    /// Read all label-history versions; omit for faster binary-halving.
+    /// All label-history versions; omit for binary-halving.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     every_version: bool,
     /// Interaction partner. Only with section interactions.

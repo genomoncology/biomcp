@@ -3355,7 +3355,7 @@ Usage: biomcp get drug [OPTIONS] <input>...
 
 Arguments:
   <input>...
-          1–20 source IDs or full brand or generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
+          1–20 IDs or brand/generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
 
 Options:
       --civic-cursor <civic_cursor>
@@ -3377,7 +3377,7 @@ Options:
           CIViC profile. Selects a molecular profile for this drug. Only with --source civic.
 
       --decision-from <decision_from>
-          From YYYY[-MM[-DD]], inclusive. Approvals or label-history.
+          From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
 
       --source-pacing <source_pacing>
           Override source pacing with a JSON map of rate, keyed_rate and in_flight values. Example: --source-pacing '{}'.
@@ -3386,14 +3386,14 @@ Options:
           Read configuration from this file. Example: --config config.json.
 
       --decision-to <decision_to>
-          To YYYY[-MM[-DD]], inclusive. Approvals or label-history.
+          To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
 
       --document-id <document_id>
           FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
           Only with --source drugsfda. Only with section approvals.
 
       --every-version[=<every_version>]
-          Read all label-history versions; omit for faster binary-halving.
+          All label-history versions; omit for binary-halving.
 
           [default: false]
           [possible values: true, false]
@@ -3431,7 +3431,7 @@ Options:
           [possible values: true, false]
 
       --label-section <label_section>
-          SPL field or section number.
+          Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).
           Comma-separated. Omit to list fields.
           Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.
           warnings_and_precautions reads warnings_and_cautions.
@@ -3454,10 +3454,10 @@ Options:
           Else 1–50; label-history opens at most 10 PDFs.
 
       --section-offset <section_offset>
-          Zero-based section offset. History needs --every-version or --limit.
+          Zero-based offset. History needs --every-version or --limit.
 
       --source <source>
-          Omit to infer the source from the section. Identity and mixed sections default to MyChem.
+          Omit to infer from section. Identity and mixed sections default to MyChem.
 
 ```
 
@@ -3469,11 +3469,11 @@ Paging: --limit and --offset; --section-limit and --section-offset are the same 
 - `--civic-cursor`: CIViC cursor. Continue this drug, profile and collection. Only with --source civic. Value form: string; example: --civic-cursor <cursor from next>.
 - `--civic-kind`: CIViC collection. Evidence or assertions in this profile. Only with --source civic. Value form: string; example: --civic-kind assertions.
 - `--civic-profile`: CIViC profile. Selects a molecular profile for this drug. Only with --source civic. Value form: integer; example: --civic-profile 5117.
-- `--decision-from`: From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda.
-- `--decision-to`: To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.
+- `--decision-from`: From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda.
+- `--decision-to`: To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.
 - `--document-id`: FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
 Only with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255.
-- `--every-version`: Read all label-history versions; omit for faster binary-halving. Value form: boolean; example: --every-version.
+- `--every-version`: All label-history versions; omit for binary-halving. Value form: boolean; example: --every-version.
 - `--evidence-level`: A–E
 Source CIViC evidence levels; repeat to include several levels.
 Only with --source civic on get drug, and the civic section on get variant. Value form: repeatable values (repeat the flag); example: --evidence-level A.
@@ -3486,9 +3486,9 @@ Only with --source civic on get drug, and the civic section on get variant. Valu
 - `--find`: Exact label text. Repeat for OR. Ignore case and whitespace breaks. History also ignores hyphenation.
 Label: search all fields if no section. Two excerpts per section, up to five named sections and five SPL sets.
 Only with section label or label-history. Value form: repeatable values (repeat the flag); example: --find vasculitis.
-- `input`: 1–20 source IDs or full brand or generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
+- `input`: 1–20 IDs or brand/generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines
 Form: get drug INPUT...; not --input.
-- `--label-section`: SPL field or section number.
+- `--label-section`: Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).
 Comma-separated. Omit to list fields.
 Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.
 warnings_and_precautions reads warnings_and_cautions.
@@ -3501,8 +3501,8 @@ Only with section interactions. Value form: string; example: --partner DDInter90
 - `--section`: Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs.
 - `--section-limit`: Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).
 Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2.
-- `--section-offset`: Zero-based section offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.
-- `--source`: Omit to infer the source from the section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema.
+- `--section-offset`: Zero-based offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.
+- `--source`: Omit to infer from section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema.
 
 Sections; omit for card; label-history requires find and label_section.
 

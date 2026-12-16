@@ -3799,13 +3799,13 @@
         },
         {
           "name": "--decision-from",
-          "description": "From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda.",
+          "description": "From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--decision-to",
-          "description": "To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.",
+          "description": "To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.",
           "value_type": "string",
           "required": false
         },
@@ -3818,7 +3818,7 @@
         {
           "name": "--every-version",
           "default": "false",
-          "description": "Read all label-history versions; omit for faster binary-halving. Value form: boolean; example: --every-version.",
+          "description": "All label-history versions; omit for binary-halving. Value form: boolean; example: --every-version.",
           "value_type": "boolean",
           "required": false
         },
@@ -3887,7 +3887,7 @@
         },
         {
           "name": "input",
-          "description": "1–20 source IDs or full brand or generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines\nForm: get drug INPUT...; not --input.",
+          "description": "1–20 IDs or brand/generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines\nForm: get drug INPUT...; not --input.",
           "value_type": "array",
           "required": true,
           "position": 0,
@@ -3896,7 +3896,7 @@
         },
         {
           "name": "--label-section",
-          "description": "SPL field or section number.\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,\nwarnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.\nOnly with section label or label-history. Value form: string; example: --label-section warnings_and_cautions.",
+          "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,\nwarnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.\nOnly with section label or label-history. Value form: string; example: --label-section warnings_and_cautions.",
           "value_type": "string",
           "required": false
         },
@@ -3941,14 +3941,14 @@
         },
         {
           "name": "--section-offset",
-          "description": "Zero-based section offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.",
+          "description": "Zero-based offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.",
           "value_type": "integer",
           "required": false,
           "minimum": 0
         },
         {
           "name": "--source",
-          "description": "Omit to infer the source from the section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema.",
+          "description": "Omit to infer from section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema.",
           "value_type": "string",
           "required": false,
           "choices": [

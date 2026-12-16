@@ -1903,7 +1903,7 @@
               "type": "null"
             }
           ],
-          "description": "From YYYY[-MM[-DD]], inclusive. Approvals or label-history.",
+          "description": "From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.",
           "x-required-component": "drugsfda"
         },
         "decision_to": {
@@ -1915,7 +1915,7 @@
               "type": "null"
             }
           ],
-          "description": "To YYYY[-MM[-DD]], inclusive. Approvals or label-history.",
+          "description": "To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.",
           "x-required-component": "drugsfda"
         },
         "document_id": {
@@ -1930,7 +1930,7 @@
           "description": "FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.\nOnly with --source drugsfda. Only with section approvals."
         },
         "every_version": {
-          "description": "Read all label-history versions; omit for faster binary-halving.",
+          "description": "All label-history versions; omit for binary-halving.",
           "type": "boolean"
         },
         "evidence_level": {
@@ -1984,7 +1984,7 @@
               "type": "null"
             }
           ],
-          "description": "SPL field or section number.\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,\nwarnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.\nOnly with section label or label-history.",
+          "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,\nwarnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.\nOnly with section label or label-history.",
           "x-comma-separated": true
         },
         "partner": {
@@ -2030,7 +2030,7 @@
           ]
         },
         "section_offset": {
-          "description": "Zero-based section offset. History needs --every-version or --limit.",
+          "description": "Zero-based offset. History needs --every-version or --limit.",
           "format": "uint32",
           "minimum": 0,
           "type": [

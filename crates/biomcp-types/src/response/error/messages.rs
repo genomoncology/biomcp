@@ -28,6 +28,7 @@ singleton! {
  WhoIvdYears => "WHO IVD publishes only the prequalification year; give --prequalified-from/--prequalified-to as YYYY",
  SourceSelector => "choose one of the source selector values", UnsupportedFilter => "a selected source does not support the requested filters",
  DrugFdaRegulatorySection => "Drugs@FDA does not have a regulatory section. Use approvals for the application's FDA submission history.",
+ DrugSectionsIncompatible => "no single drug source serves all requested sections; request sections from one source per call, or run the calls in next",
  DrugBiosimilarsSection => "biosimilars is not a drug get section. Search the FDA Purple Book for the reference drug's biosimilar roster.",
  FieldsLabelText => "--fields selects label identity or fragment row fields. Find the text at result.label.data.text in each label reply.",
  TooManyPmids => "citation ordering exceeds the PMID limit; narrow the search",

@@ -2042,21 +2042,21 @@ A source-selected drug request echoed with a native ID after name resolution, ot
 | `civic_cursor` | [Reply_Text](#reply_text) or null | CIViC cursor. Continue this drug, profile and collection. Only with --source civic. Optional. |
 | `civic_kind` | [Reply_CivicClaimKind](#reply_civicclaimkind) or null | CIViC collection. Evidence or assertions in this profile. Only with --source civic. Optional. |
 | `civic_profile` | integer or null | CIViC profile. Selects a molecular profile for this drug. Only with --source civic. Optional. |
-| `decision_from` | [Reply_PartialDate](#reply_partialdate) or null | From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
-| `decision_to` | [Reply_PartialDate](#reply_partialdate) or null | To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
+| `decision_from` | [Reply_PartialDate](#reply_partialdate) or null | From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Optional. |
+| `decision_to` | [Reply_PartialDate](#reply_partialdate) or null | To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Optional. |
 | `document_id` | [Reply_Text](#reply_text) or null | FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.<br />Only with --source drugsfda. Only with section approvals. Optional. |
-| `every_version` | boolean | Read all label-history versions; omit for faster binary-halving. Optional. |
+| `every_version` | boolean | All label-history versions; omit for binary-halving. Optional. |
 | `evidence_level` | list of [Reply_CivicEvidenceLevel](#reply_civicevidencelevel) | A–E<br />Native CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_significance` | [Reply_CivicEvidenceSignificance](#reply_civicevidencesignificance) or null | Significance<br />Native CIViC evidence significance, such as resistance or sensitivityresponse.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_status` | [Reply_CivicEvidenceStatus](#reply_civicevidencestatus) or null | Status<br />Defaults to accepted and submitted. Also filters assertions.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `find` | list of [Reply_Text](#reply_text) | Exact label text. Repeat for OR. Ignore case and whitespace breaks. History also ignores hyphenation.<br />Label: search all fields if no section. Two excerpts per section, up to five named sections and five SPL sets.<br />Only with section label or label-history. Optional. |
 | `input` | string | Native source ID after name resolution, otherwise the requested name as given, spaces included. |
-| `label_section` | [Reply_Text](#reply_text) or null | SPL field or section number.<br />Comma-separated. Omit to list fields.<br />Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.<br />warnings_and_precautions reads warnings_and_cautions.<br />For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,<br />warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.<br />Only with section label or label-history. Optional. |
+| `label_section` | [Reply_Text](#reply_text) or null | Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).<br />Comma-separated. Omit to list fields.<br />Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.<br />warnings_and_precautions reads warnings_and_cautions.<br />For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,<br />warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.<br />Only with section label or label-history. Optional. |
 | `partner` | [Reply_Text](#reply_text) or null | Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.<br />Only with section interactions. Optional. |
 | `product_number` | [Reply_Text](#reply_text) or null | Application product number. Only with --source drugsfda. Only with section approvals. Optional. |
 | `section` | list of [Reply_DrugSection](#reply_drugsection) | Sections; omit for card; label-history requires find and label_section. Optional. |
 | `section_limit` | integer or null | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Optional. |
-| `section_offset` | integer or null | Zero-based section offset. History needs --every-version or --limit. Optional. |
+| `section_offset` | integer or null | Zero-based offset. History needs --every-version or --limit. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) |  |
 
 ### Reply_DrugHeader

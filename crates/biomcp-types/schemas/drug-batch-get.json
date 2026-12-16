@@ -193,7 +193,7 @@
       "description": "Single-application FDA letter PDF ID; rejected on multi-drug batches."
     },
     "every_version": {
-      "description": "Read all label-history versions; omit for faster binary-halving.",
+      "description": "All label-history versions; omit for binary-halving.",
       "type": "boolean"
     },
     "evidence_level": {
@@ -252,7 +252,7 @@
           "type": "null"
         }
       ],
-      "description": "SPL field or section number, comma-separated. Only with section label or label-history.",
+      "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers), comma-separated. Only with section label or label-history.",
       "x-comma-separated": true
     },
     "partner": {

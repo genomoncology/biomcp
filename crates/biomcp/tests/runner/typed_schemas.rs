@@ -149,6 +149,16 @@ fn critical_descriptions(tools: &[Value], failures: &mut Vec<String>) {
             "every_version",
             &["label-history", "binary-halving", "omit"],
         ),
+        (
+            "drug",
+            "get",
+            "label_section",
+            &[
+                "Named openFDA section",
+                "warnings_and_cautions",
+                "adverse_reactions",
+            ],
+        ),
     ];
     for &(tool_name, action, prop, expected) in checks {
         match property_description(tool_name, action, prop) {
