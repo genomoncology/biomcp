@@ -47,6 +47,26 @@ class InstalledSmokeTooling(unittest.TestCase):
                 cleanup(child.pid)
                 child.wait(timeout=machine_wait(5))
 
+    def assert_descendant_terminated(self, pid):
+        status = Path('/proc') / str(pid) / 'status'
+        try:
+            state = next(line for line in status.read_text().splitlines() if line.startswith('State:'))
+        except (FileNotFoundError, ProcessLookupError):
+            return
+        self.assertIn(state.split()[1], {'X', 'Z'})
+
+    def test_descendant_status_check_handles_procfs_race(self):
+        for gone in (FileNotFoundError, ProcessLookupError):
+            with self.subTest(error=gone.__name__):
+                with patch.object(Path, 'read_text', autospec=True, side_effect=gone) as read_text:
+                    self.assert_descendant_terminated(12345)
+                read_text.assert_called_once_with(Path('/proc/12345/status'))
+        with patch.object(Path, 'read_text', autospec=True, return_value='Name:\tpython3\nState:\tZ (zombie)\n'):
+            self.assert_descendant_terminated(12345)
+        with patch.object(Path, 'read_text', autospec=True, return_value='Name:\tpython3\nState:\tS (sleeping)\n'):
+            with self.assertRaises(AssertionError):
+                self.assert_descendant_terminated(12345)
+
     def test_cleanup_kills_term_resistant_owned_descendant(self):
         script = """
 import os, signal, subprocess, sys
@@ -62,13 +82,7 @@ child.wait()
             cleanup(child.pid)
             child.stdout.read()  # EOF waits for every inherited stdout owner to exit.
             self.assertEqual(child.wait(timeout=machine_wait(5)), -signal.SIGKILL)
-            status = Path('/proc') / str(descendant) / 'status'
-            try:
-                state = next(line for line in status.read_text().splitlines() if line.startswith('State:'))
-            except FileNotFoundError:
-                pass
-            else:
-                self.assertIn(state.split()[1], {'X', 'Z'})
+            self.assert_descendant_terminated(descendant)
         finally:
             cleanup(child.pid)
             child.wait(timeout=machine_wait(5))
