@@ -123,6 +123,7 @@ pub(super) fn unknown(
             &word,
             message,
             next,
+            Some(value),
         )?)),
         ..ParseInvalid::default()
     })
@@ -204,6 +205,7 @@ pub(super) fn excess(root: &Command, path: &[&str], args: &[OsString]) -> Option
                 &extra,
                 ErrorMessage::ArgumentSectionUnknown,
                 None,
+                None,
             )?
         }
         Err(ParseInvalid {
@@ -223,12 +225,16 @@ fn refusal(
     word: &str,
     message: ErrorMessage,
     next: Option<biomcp_types::Step>,
+    value: Option<&Value>,
 ) -> Option<UsageArguments> {
     let next = next.unwrap_or_else(|| super::validation::help([path.0, path.1]));
+    let valid_values = value
+        .and_then(|v| super::validation::drug_source_sections(path.0, path.1, "section", v))
+        .or_else(|| sections(schema))?;
     Some(UsageArguments {
         argument: Some(word.into()),
         message: Some(message),
-        valid_values: Some(sections(schema)?),
+        valid_values: Some(valid_values),
         next: vec![next],
     })
 }

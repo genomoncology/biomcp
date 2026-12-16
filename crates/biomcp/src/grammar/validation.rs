@@ -51,7 +51,11 @@ pub(super) fn checked(
         // A refusal that says to drop the option lists nothing to choose for it (1057).
         valid_values: valid_values.or_else(|| {
             (!drops_option(message))
-                .then(|| choices(name, message).or_else(|| accepted(&schema, property)))
+                .then(|| {
+                    choices(name, message)
+                        .or_else(|| drug_source_sections(verb, entity, name, value))
+                        .or_else(|| accepted(&schema, property))
+                })
                 .flatten()
         }),
         next: vec![help([verb, entity])],
@@ -147,6 +151,35 @@ fn choices(name: &str, message: biomcp_types::ErrorMessage) -> Option<Box<[bioda
         .map(|value| biodata::Text::new(value).ok())
         .collect::<Option<Vec<_>>>()
         .map(Into::into)
+}
+
+/// Scope refused `get drug` section choices to `drugsfda`'s supported sections when
+/// `--source drugsfda` is set (so unsupported sections such as `markets` are never listed).
+pub(super) fn drug_source_sections(
+    verb: &str,
+    entity: &str,
+    name: &str,
+    value: &Value,
+) -> Option<Box<[biodata::Text]>> {
+    if (verb, entity, name) != ("get", "drug", "section") {
+        return None;
+    }
+    let source = value.get("source").and_then(Value::as_str)?;
+    drug_source_sections_for(source)
+}
+
+/// Supported sections for a named `get drug --source` when scoped (`drugsfda`).
+pub(super) fn drug_source_sections_for(source: &str) -> Option<Box<[biodata::Text]>> {
+    let source = source.parse::<biomcp_types::DrugSource>().ok()?;
+    if source != biomcp_types::DrugSource::Drugsfda {
+        return None;
+    }
+    let values = source
+        .sections()
+        .iter()
+        .map(|section| biodata::Text::new(<&str>::from(*section)).ok())
+        .collect::<Option<Vec<_>>>()?;
+    (!values.is_empty()).then(|| values.into())
 }
 
 /// The help call for a command path; a path already under help is not prefixed twice.

@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 
 /// Most label PDFs one call reads: halving reads about log2(n) + 2 of n versions, 9 for
 /// Keytruda's 102, and reading in order stops here.
-pub(crate) const MOST_READS: usize = 10;
+pub(crate) const MOST_READS: usize = biomcp_types::DrugLabelHistory::MAX_READS;
 
 /// Why a call stopped opening labels before its search finished.
 #[derive(Clone, Copy, PartialEq, Eq)]

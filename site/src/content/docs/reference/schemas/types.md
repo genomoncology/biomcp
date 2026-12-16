@@ -1564,7 +1564,7 @@ Search five source records by default. FDA device recalls cover every medical de
 | `bundle_revision` | [Reply_Text](#reply_text) or null | Stored bundle revision.<br />Immutable stored bundle revision retained by a continuation. Optional. |
 | `classification` | [Reply_DrugRecallClassification](#reply_drugrecallclassification) or null | FDA recall class.<br />Native enforcement classification; FDA device recalls only. Selects enforcement records, which carry no product code. Optional. |
 | `classification_name` | [Reply_Text](#reply_text) or null | FDA classification name phrase.<br />Phrase in openFDA's 510(k) openfda.device_name, FDA's name for the product code's device type, not the submitted device_name --name matches; 510(k) only. Optional. |
-| `condition` | [Reply_Text](#reply_text) or null | Condition name text.<br />Text in GTR condition_identifiers, the test's condition names, matched like the GTR --name. Optional. |
+| `condition` | [Reply_Text](#reply_text) or null | Condition name text (gtr only).<br />Text in GTR condition_identifiers, the test's condition names, matched like the GTR --name. Optional. |
 | `condition_id` | [Reply_Text](#reply_text) or null | Exact MedGen:CUI.<br />Exact MedGen:CUI identifier only; with a gene, tests that list both. Optional. |
 | `date_from` | [Reply_PartialDate](#reply_partialdate) or null | First row date, YYYY-MM-DD.<br />Inclusive newest date in an FDA companion row's device cell; fda-cdx only. Undated rows are left out and named in problems. Optional. |
 | `date_to` | [Reply_PartialDate](#reply_partialdate) or null | Last row date, YYYY-MM-DD.<br />Inclusive newest date in an FDA companion row's device cell; fda-cdx only. Optional. |
@@ -2045,7 +2045,7 @@ A source-selected drug request echoed with a native ID after name resolution, ot
 | `decision_from` | [Reply_PartialDate](#reply_partialdate) or null | From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
 | `decision_to` | [Reply_PartialDate](#reply_partialdate) or null | To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
 | `document_id` | [Reply_Text](#reply_text) or null | FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.<br />Only with --source drugsfda. Only with section approvals. Optional. |
-| `every_version` | boolean | Read every version. In order up to the limit, instead of halving. Only with section label-history. Optional. |
+| `every_version` | boolean | Read all label-history versions; omit for faster binary-halving. Optional. |
 | `evidence_level` | list of [Reply_CivicEvidenceLevel](#reply_civicevidencelevel) | A–E<br />Native CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_significance` | [Reply_CivicEvidenceSignificance](#reply_civicevidencesignificance) or null | Significance<br />Native CIViC evidence significance, such as resistance or sensitivityresponse.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_status` | [Reply_CivicEvidenceStatus](#reply_civicevidencestatus) or null | Status<br />Defaults to accepted and submitted. Also filters assertions.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
@@ -2054,7 +2054,7 @@ A source-selected drug request echoed with a native ID after name resolution, ot
 | `label_section` | [Reply_Text](#reply_text) or null | SPL field or section number.<br />Comma-separated. Omit to list fields.<br />Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.<br />warnings_and_precautions reads warnings_and_cautions.<br />For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,<br />warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.<br />Only with section label or label-history. Optional. |
 | `partner` | [Reply_Text](#reply_text) or null | Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.<br />Only with section interactions. Optional. |
 | `product_number` | [Reply_Text](#reply_text) or null | Application product number. Only with --source drugsfda. Only with section approvals. Optional. |
-| `section` | list of [Reply_DrugSection](#reply_drugsection) | Named disclosures of the selected source, each its own part of one reply; empty means identity only. Optional. |
+| `section` | list of [Reply_DrugSection](#reply_drugsection) | Sections; omit for card; label-history requires find and label_section. Optional. |
 | `section_limit` | integer or null | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Optional. |
 | `section_offset` | integer or null | Zero-based section offset. History needs --every-version or --limit. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) |  |

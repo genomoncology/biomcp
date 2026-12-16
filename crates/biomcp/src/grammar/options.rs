@@ -49,7 +49,7 @@ pub(crate) fn options(request: &Request) -> BTreeMap<Box<str>, Box<str>> {
             continue;
         }
         let resolved = super::validation::resolve(&schema, property);
-        let Some(placeholder) = placeholder(verb, entity, name, property, resolved) else {
+        let Some(placeholder) = placeholder(verb, entity, name, property, resolved, &value) else {
             continue;
         };
         let array = super::property_type(property) == Some("array");
@@ -166,9 +166,17 @@ fn placeholder(
     name: &str,
     property: &Value,
     resolved: &Value,
+    value: &Value,
 ) -> Option<String> {
     if (verb, entity, name) == ("get", "drug", "document_id") {
         return Some("<LETTER_DOC_ID>".into());
+    }
+    if (verb, entity, name) == ("get", "drug", "section_limit")
+        && value.get("section").and_then(Value::as_array).is_some_and(
+            |sections| matches!(sections.as_slice(), [section] if section == "label-history"),
+        )
+    {
+        return Some(format!("<1-{}>", biomcp_types::DrugLabelHistory::MAX_READS));
     }
     if let Some(choices) = resolved.get("enum").and_then(Value::as_array) {
         let words: Vec<_> = choices.iter().filter_map(Value::as_str).collect();

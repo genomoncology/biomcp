@@ -50,7 +50,12 @@ fn excess_positional<'a>(
         .then_some(argument)
 }
 
-fn parser_usage(command: &Command, path: &[&str], error: &clap::Error) -> Option<UsageArguments> {
+fn parser_usage(
+    command: &Command,
+    path: &[&str],
+    error: &clap::Error,
+    args: &[std::ffi::OsString],
+) -> Option<UsageArguments> {
     use biomcp_types::ErrorMessage;
     let (argument, valid_values, message) =
         if let Some(argument) = invalid_argument(command, path, error) {
@@ -70,13 +75,14 @@ fn parser_usage(command: &Command, path: &[&str], error: &clap::Error) -> Option
                 .first()
                 .zip(path.get(1))
                 .and_then(|(verb, entity)| super::validation::schema(verb, entity));
-            let values = schema
-                .as_ref()
-                .and_then(|schema| {
-                    super::validation::accepted(
-                        schema,
-                        schema.get("properties")?.get(argument.get_id().as_str())?,
-                    )
+            let values = scoped_drug_sections(path, argument, args)
+                .or_else(|| {
+                    schema.as_ref().and_then(|schema| {
+                        super::validation::accepted(
+                            schema,
+                            schema.get("properties")?.get(argument.get_id().as_str())?,
+                        )
+                    })
                 })
                 .or_else(|| {
                     let values: Vec<_> = argument
@@ -285,7 +291,7 @@ fn parser_argument_refusal(
     args: &[std::ffi::OsString],
     spelling: Option<&str>,
 ) -> Option<super::ParseInvalid> {
-    let mut arguments = parser_usage(command, path, error)?;
+    let mut arguments = parser_usage(command, path, error, args)?;
     let registered_argument = invalid_argument(command, path, error).is_some();
     let mut only_dropped = false;
     let corrected = if registered_argument {
@@ -316,6 +322,33 @@ fn parser_argument_refusal(
         prefer_argument_error: registered_argument,
         dropped: only_dropped,
     })
+}
+
+fn scoped_drug_sections(
+    path: &[&str],
+    argument: &clap::Arg,
+    args: &[std::ffi::OsString],
+) -> Option<Box<[biodata::Text]>> {
+    (path == ["get", "drug"] && argument.get_id().as_str() == "section")
+        .then(|| source_flag_value(args))
+        .flatten()
+        .and_then(super::validation::drug_source_sections_for)
+}
+
+fn source_flag_value(args: &[std::ffi::OsString]) -> Option<&str> {
+    let mut iter = args.iter().take_while(|word| *word != "--");
+    while let Some(word) = iter.next() {
+        let Some(text) = word.to_str() else {
+            continue;
+        };
+        if text == "--source" {
+            return iter.next().and_then(|next| next.to_str());
+        }
+        if let Some(value) = text.strip_prefix("--source=") {
+            return Some(value);
+        }
+    }
+    None
 }
 
 /// Derive source/filter compatibility from the same checked constructors as execution.

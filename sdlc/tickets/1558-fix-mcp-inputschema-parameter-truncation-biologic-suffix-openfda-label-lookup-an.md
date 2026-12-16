@@ -1,6 +1,7 @@
 # 1558 — Fix MCP inputSchema parameter truncation, biologic suffix openFDA label lookup, and drugsfda valid_values
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: dfa50689adf3ff3323f804755ebc77aff5c903be
 
 # Fix MCP inputSchema parameter truncation, biologic suffix openFDA label lookup, and drugsfda valid_values
 

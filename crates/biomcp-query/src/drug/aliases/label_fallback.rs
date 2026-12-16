@@ -56,6 +56,15 @@ pub(super) fn resolve(cx: &Ctx<'_>, queries: &[DrugGet]) -> LabelResolution {
     };
     let deadline = lookup_deadline(cx);
 
+    if let Some(found) = biologic_suffix_fallback(
+        &within(cx, deadline.remaining()),
+        queries,
+        input,
+        &mut evidence,
+    ) {
+        return LabelResolution::found(found, evidence);
+    }
+
     let original = applications(
         &within(cx, deadline.remaining()),
         input,
@@ -463,4 +472,71 @@ fn observe(found: &[Outcome], evidence: &mut Evidence) {
     for part in found {
         evidence.observe(part, DrugSource::OpenfdaLabel, false);
     }
+}
+
+/// Strip a trailing FDA 4-letter lowercase biologic suffix (`-[a-z]{4}`), e.g.
+/// `sacituzumab govitecan-hziy` -> `sacituzumab govitecan`.
+fn biologic_suffix_base(name: &str) -> Option<&str> {
+    let (base, suffix) = name.trim().rsplit_once('-')?;
+    let valid_suffix = suffix.len() == 4 && suffix.bytes().all(|b| b.is_ascii_lowercase());
+    let base = base.trim_end();
+    (valid_suffix && base.len() >= 5 && !base.ends_with('-')).then_some(base)
+}
+
+fn biologic_suffix_fallback(
+    cx: &Ctx<'_>,
+    queries: &[DrugGet],
+    input: &Text,
+    evidence: &mut Evidence,
+) -> Option<Vec<Outcome>> {
+    let base = biologic_suffix_base(input.as_str())?;
+    let base = crate::next::checked(
+        Text::new(base),
+        Source::OpenfdaLabel,
+        &mut evidence.problems,
+    )?;
+    let retries = queries
+        .iter()
+        .map(|query| {
+            crate::next::checked(
+                query.with_name(base.clone()),
+                Source::OpenfdaLabel,
+                &mut evidence.problems,
+            )
+        })
+        .collect::<Option<Vec<_>>>()?;
+    let mut found = resolve::get_parts(cx, &retries);
+    if !answered_alias(&found, DrugSource::OpenfdaLabel, evidence) {
+        return None;
+    }
+    let explanation = format!(
+        "Stripped FDA 4-letter biologic suffix from {} to resolve {};",
+        input.as_str(),
+        base.as_str(),
+    );
+    for out in &mut found {
+        if let Some(resolution) = resolve::header_name_resolution(out) {
+            resolution.input = input.clone();
+            resolution.reason = Some(match resolution.reason.take() {
+                Some(earlier) => format!("{explanation} {earlier}").into(),
+                None => format!(
+                    "Stripped FDA 4-letter biologic suffix from {} to resolve {}.",
+                    input.as_str(),
+                    base.as_str(),
+                )
+                .into(),
+            });
+        }
+        notice(
+            out,
+            DrugSource::OpenfdaLabel,
+            format!(
+                "openFDA did not resolve {:?} with its FDA 4-letter biologic suffix; \
+                 resolved the base nonproprietary name {:?}.",
+                input.as_str(),
+                base.as_str(),
+            ),
+        );
+    }
+    Some(found)
 }

@@ -22,6 +22,9 @@ pub(super) fn trials() -> Vec<Trial> {
         transcript_trial("drug-label/published-sections", || {
             published::sections().map_err(Into::into)
         }),
+        transcript_trial("drug-label/biologic-suffix-fallback", || {
+            biologic_suffix_fallback().map_err(Into::into)
+        }),
     ];
     trials.extend(names::trials());
     trials.extend(holder::trials());
@@ -226,6 +229,282 @@ fn headings() -> Check {
     }
     if dailymed::openfda_reads(stub)? != 1 {
         return Err("cached field selections fetched the label again".into());
+    }
+    Ok(())
+}
+
+const TRODELVY_SET: &str = "11111111-1111-4111-8111-111111111111";
+const BLENREP_SET: &str = "22222222-2222-4222-8222-222222222222";
+const OPENFDA_NOT_FOUND: &str = r#"{"error":{"code":"NOT_FOUND","message":"No matches found!"}}"#;
+
+fn biologic_label_json(
+    id: &str,
+    set_id: &str,
+    brand: &str,
+    generic: &str,
+    app: &str,
+    version: &str,
+) -> Value {
+    json!({
+        "id": id,
+        "set_id": set_id,
+        "version": version,
+        "effective_time": "20260401",
+        "openfda": {
+            "brand_name": [brand],
+            "generic_name": [generic],
+            "spl_set_id": [set_id],
+            "application_number": [app]
+        },
+        "boxed_warning": ["Synthetic warning fixture."],
+        "indications_and_usage": ["Synthetic indication fixture."]
+    })
+}
+
+fn biologic_dailymed_json(set_id: &str, title: &str, version: u64) -> String {
+    json!({
+        "data": [{
+            "spl_version": version,
+            "published_date": "Apr 01, 2026",
+            "title": title,
+            "setid": set_id
+        }],
+        "metadata": {
+            "total_elements": 1,
+            "current_page": 1
+        }
+    })
+    .to_string()
+}
+
+fn biologic_stub_status(request: &str) -> u16 {
+    let line = request
+        .lines()
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if line.contains("/dailymed/") {
+        return 200;
+    }
+    if line.contains("/drug/drugsfda.json") || line.contains("hziy") || line.contains("blmf") {
+        return 404;
+    }
+    if line.contains("sacituzumab")
+        || line.contains(TRODELVY_SET)
+        || line.contains("belantamab")
+        || line.contains(BLENREP_SET)
+    {
+        return 200;
+    }
+    404
+}
+
+fn biologic_stub_body(
+    request: &str,
+    trodelvy: &Value,
+    blenrep: &Value,
+    trodelvy_dm: &str,
+    blenrep_dm: &str,
+) -> Result<String, String> {
+    let line = request
+        .lines()
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if line.contains("/dailymed/") {
+        if line.contains(TRODELVY_SET) {
+            return Ok(trodelvy_dm.to_owned());
+        }
+        if line.contains(BLENREP_SET) {
+            return Ok(blenrep_dm.to_owned());
+        }
+        return Ok(r#"{"data":[],"metadata":{"total_elements":0,"current_page":1}}"#.to_owned());
+    }
+    if line.contains("/drug/drugsfda.json") || line.contains("hziy") || line.contains("blmf") {
+        return Ok(OPENFDA_NOT_FOUND.to_owned());
+    }
+    let limit = line
+        .split("limit=")
+        .nth(1)
+        .and_then(|rest| rest.split(['&', ' ']).next())
+        .and_then(|num| num.parse::<u32>().ok())
+        .unwrap_or(1);
+    let record = if line.contains("sacituzumab") || line.contains(TRODELVY_SET) {
+        Some(trodelvy)
+    } else if line.contains("belantamab") || line.contains(BLENREP_SET) {
+        Some(blenrep)
+    } else {
+        None
+    };
+    Ok(match record {
+        Some(record) => {
+            json!({"meta":{"results":{"skip":0,"limit":limit,"total":1}},"results":[record]})
+                .to_string()
+        }
+        None => OPENFDA_NOT_FOUND.to_owned(),
+    })
+}
+
+fn biologic_suffix_stub() -> Result<Stub, String> {
+    let trodelvy = biologic_label_json(
+        "11111111-1111-4111-8111-111111111112",
+        TRODELVY_SET,
+        "TRODELVY",
+        "SACITUZUMAB GOVITECAN",
+        "BLA761115",
+        "12",
+    );
+    let blenrep = biologic_label_json(
+        "22222222-2222-4222-8222-222222222223",
+        BLENREP_SET,
+        "BLENREP",
+        "BELANTAMAB MAFODOTIN",
+        "BLA761158",
+        "8",
+    );
+    let trodelvy_dm = biologic_dailymed_json(
+        TRODELVY_SET,
+        "TRODELVY (SACITUZUMAB GOVITECAN) INJECTION",
+        12,
+    );
+    let blenrep_dm =
+        biologic_dailymed_json(BLENREP_SET, "BLENREP (BELANTAMAB MAFODOTIN) INJECTION", 8);
+    Stub::with_headers(
+        &[dailymed::OPENFDA, dailymed::HOST],
+        |_| "application/json",
+        move |request| biologic_stub_body(request, &trodelvy, &blenrep, &trodelvy_dm, &blenrep_dm),
+        |_, bytes| bytes,
+        biologic_stub_status,
+        |_| String::new(),
+    )
+}
+
+fn check_biologic_cli(env: &Environment, asked: &str, base: &str, expected_brand: &str) -> Check {
+    let args = vec![
+        "get".into(),
+        "drug".into(),
+        asked.into(),
+        "label".into(),
+        "--source".into(),
+        "openfda-label".into(),
+    ];
+    let cli = invoke(env, args, 0)?;
+    if cli.pointer("/status").and_then(Value::as_str) != Some("complete") {
+        return Err(format!("{asked}: expected complete CLI reply, got {cli}"));
+    }
+    if cli.pointer("/result/identity/name").and_then(Value::as_str) != Some(expected_brand) {
+        return Err(format!(
+            "{asked}: expected brand {expected_brand}, got {cli}"
+        ));
+    }
+    if cli
+        .pointer("/result/identity/name_resolution/input")
+        .and_then(Value::as_str)
+        != Some(asked)
+    {
+        return Err(format!(
+            "{asked}: name_resolution.input did not preserve typed input: {cli}"
+        ));
+    }
+    let notices = cli
+        .pointer("/sources/0/notices")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{asked}: missing source notices: {cli}"))?;
+    let noted = notices.iter().any(|notice| {
+        notice
+            .get("message")
+            .and_then(Value::as_str)
+            .is_some_and(|m| m.contains("biologic suffix") && m.contains(base))
+    });
+    if !noted {
+        return Err(format!(
+            "{asked}: missing biologic suffix fallback notice: {cli}"
+        ));
+    }
+    Ok(())
+}
+
+fn check_biologic_mcp(env: &Environment, asked: &str, expected_brand: &str) -> Check {
+    let typed = super::mcp::exchange_with_globals(
+        env,
+        &[super::mcp::request(
+            json!(1),
+            "tools/call",
+            json!({
+                "name": "drug",
+                "arguments": {
+                    "action": "get",
+                    "get": {
+                        "id": asked,
+                        "section": ["label"],
+                        "source": "openfda-label"
+                    }
+                }
+            }),
+        )],
+        &[],
+    )?;
+    let content = typed
+        .first()
+        .and_then(|reply| reply.pointer("/result/structuredContent"))
+        .ok_or_else(|| format!("missing typed MCP reply: {typed:?}"))?;
+    if content.pointer("/status").and_then(Value::as_str) != Some("complete")
+        || content
+            .pointer("/result/identity/name")
+            .and_then(Value::as_str)
+            != Some(expected_brand)
+        || content
+            .pointer("/result/identity/name_resolution/input")
+            .and_then(Value::as_str)
+            != Some(asked)
+    {
+        return Err(format!(
+            "typed MCP biologic suffix fallback failed: {content}"
+        ));
+    }
+    Ok(())
+}
+
+fn biologic_suffix_fallback() -> Check {
+    let (env, stub) = environment(biologic_suffix_stub()?)?;
+    let cert = env.root().join("ca.pem");
+    env.config(&json!({
+        "ca_bundle": cert,
+        "proxy": format!("http://{}", stub.address),
+        "mcp_tool_mode": "typed"
+    }))
+    .map_err(|e| e.to_string())?;
+    check_biologic_cli(
+        &env,
+        "sacituzumab govitecan-hziy",
+        "sacituzumab govitecan",
+        "TRODELVY",
+    )?;
+    check_biologic_cli(
+        &env,
+        "belantamab mafodotin-blmf",
+        "belantamab mafodotin",
+        "BLENREP",
+    )?;
+    check_biologic_mcp(&env, "sacituzumab govitecan-hziy", "TRODELVY")?;
+    let non_biologic = invoke(
+        &env,
+        vec![
+            "get".into(),
+            "drug".into(),
+            "sacituzumab govitecan-HZIY".into(),
+            "label".into(),
+            "--source".into(),
+            "openfda-label".into(),
+            "--disable-sources".into(),
+            "drugsfda,mychem,chembl".into(),
+        ],
+        1,
+    )?;
+    if non_biologic.pointer("/status").and_then(Value::as_str) != Some("absent") {
+        return Err(format!(
+            "uppercase suffix unexpectedly triggered biologic suffix stripping: {non_biologic}"
+        ));
     }
     Ok(())
 }

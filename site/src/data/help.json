@@ -2494,7 +2494,7 @@
         },
         {
           "name": "--condition",
-          "description": "Condition name text.\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name. Value form: string; example: --condition 'non-small cell'; only with --source gtr.",
+          "description": "Condition name text (gtr only).\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name. Value form: string; example: --condition 'non-small cell'; only with --source gtr.",
           "value_type": "string",
           "required": false
         },
@@ -3818,7 +3818,7 @@
         {
           "name": "--every-version",
           "default": "false",
-          "description": "Read every version. In order up to the limit, instead of halving. Only with section label-history. Value form: boolean; example: --every-version.",
+          "description": "Read all label-history versions; omit for faster binary-halving. Value form: boolean; example: --every-version.",
           "value_type": "boolean",
           "required": false
         },
@@ -4013,7 +4013,7 @@
           "description": "eEML listings: core or complementary, section, indication, date added, therapeutic alternatives and Expert Committee text (default five per page)."
         }
       ],
-      "section_rule": "Named disclosures of the selected source, each its own part of one reply; empty means identity only.",
+      "section_rule": "Sections; omit for card; label-history requires find and label_section.",
       "examples": [
         [
           "get",

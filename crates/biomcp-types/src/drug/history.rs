@@ -258,6 +258,11 @@ pub struct LabelVersionMatch {
     pub private_use: bool,
 }
 
+impl DrugLabelHistory {
+    /// Maximum number of archived label PDFs one label-history call opens.
+    pub const MAX_READS: usize = 10;
+}
+
 impl ResponseBody for DrugLabelHistory {
     const SCHEMA: &'static str = "biomcp.drug-label-history/2";
     type Query = DrugGet;

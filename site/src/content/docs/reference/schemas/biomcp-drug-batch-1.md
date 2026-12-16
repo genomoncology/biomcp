@@ -40,7 +40,7 @@ Retrieve 2–20 drugs in caller order with bounded reply bytes and pagination.
 | `decision_from` | [Reply_PartialDate](/reference/schemas/types/#reply_partialdate) or null | From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
 | `decision_to` | [Reply_PartialDate](/reference/schemas/types/#reply_partialdate) or null | To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Optional. |
 | `document_id` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Single-application FDA letter PDF ID; rejected on multi-drug batches. Optional. |
-| `every_version` | boolean | Read every version up to the limit. Only with section label-history. Optional. |
+| `every_version` | boolean | Read all label-history versions; omit for faster binary-halving. Optional. |
 | `evidence_level` | list of [Reply_CivicEvidenceLevel](/reference/schemas/types/#reply_civicevidencelevel) | A–E<br />[Native](/concepts/glossary/#native) CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_significance` | [Reply_CivicEvidenceSignificance](/reference/schemas/types/#reply_civicevidencesignificance) or null | Significance<br />Native CIViC evidence significance, such as resistance or sensitivityresponse.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
 | `evidence_status` | [Reply_CivicEvidenceStatus](/reference/schemas/types/#reply_civicevidencestatus) or null | Status<br />Defaults to accepted and submitted. Also filters assertions.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |

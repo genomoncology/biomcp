@@ -3132,7 +3132,7 @@
               "type": "null"
             }
           ],
-          "description": "Condition name text.\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name.",
+          "description": "Condition name text (gtr only).\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name.",
           "x-required-component": "gtr"
         },
         "condition_id": {
@@ -4345,7 +4345,7 @@
           "description": "FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.\nOnly with --source drugsfda. Only with section approvals."
         },
         "every_version": {
-          "description": "Read every version. In order up to the limit, instead of halving. Only with section label-history.",
+          "description": "Read all label-history versions; omit for faster binary-halving.",
           "type": "boolean"
         },
         "evidence_level": {
@@ -4426,7 +4426,7 @@
           "description": "Application product number. Only with --source drugsfda. Only with section approvals."
         },
         "section": {
-          "description": "Named disclosures of the selected source, each its own part of one reply; empty means identity only.",
+          "description": "Sections; omit for card; label-history requires find and label_section.",
           "items": {
             "$ref": "#/$defs/DrugSection"
           },
@@ -4538,7 +4538,7 @@
           "description": "Single-application FDA letter PDF ID; rejected on multi-drug batches."
         },
         "every_version": {
-          "description": "Read every version up to the limit. Only with section label-history.",
+          "description": "Read all label-history versions; omit for faster binary-halving.",
           "type": "boolean"
         },
         "evidence_level": {

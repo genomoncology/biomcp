@@ -158,7 +158,7 @@
           "type": "null"
         }
       ],
-      "description": "Condition name text.\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name.",
+      "description": "Condition name text (gtr only).\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name.",
       "x-required-component": "gtr"
     },
     "condition_id": {

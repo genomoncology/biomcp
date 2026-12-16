@@ -41,7 +41,7 @@ pub(super) struct GetFields {
     #[serde(default, deserialize_with = "selected_source")]
     #[cfg_attr(feature = "schema", schemars(with = "DrugSource", extend("default" = "mychem")))]
     pub(super) source: Option<DrugSource>,
-    /// Named disclosures of the selected source, each its own part of one reply; empty means identity only.
+    /// Sections; omit for card; label-history requires find and label_section.
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(title = "Source sections.", extend("x-positional" = 1)))]
     pub(super) section: Box<[DrugSection]>,
@@ -96,7 +96,7 @@ pub(super) struct GetFields {
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(length(max = DrugGet::MAX_FIND)))]
     pub(super) find: Box<[Text]>,
-    /// Read every version. In order up to the limit, instead of halving. Only with section label-history.
+    /// Read all label-history versions; omit for faster binary-halving.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub(super) every_version: bool,
     /// Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.
@@ -600,7 +600,7 @@ struct BatchFields {
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(length(max = DrugGet::MAX_FIND)))]
     find: Box<[Text]>,
-    /// Read every version up to the limit. Only with section label-history.
+    /// Read all label-history versions; omit for faster binary-halving.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     every_version: bool,
     /// Interaction partner. Only with section interactions.

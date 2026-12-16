@@ -137,7 +137,10 @@ fn refusal(
         usage: Some(UsageError::Arguments(UsageArguments {
             argument: Some(argument.into()),
             message: Some(message),
-            valid_values: super::validation::accepted(schema, property),
+            valid_values: super::validation::drug_source_sections(
+                path.0, path.1, "section", candidate,
+            )
+            .or_else(|| super::validation::accepted(schema, property)),
             next,
         })),
         prefer_argument_error: true,

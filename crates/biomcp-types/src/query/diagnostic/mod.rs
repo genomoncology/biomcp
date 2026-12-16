@@ -100,7 +100,7 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(regex(pattern = "^MedGen:C[0-9]+$")))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Gtr)))]
     condition_id: Option<Text>,
-    #[doc = "Condition name text.\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name."]
+    #[doc = "Condition name text (gtr only).\nText in GTR condition_identifiers, the test's condition names, matched like the GTR --name."]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Gtr)))]
     condition: Option<Text>,

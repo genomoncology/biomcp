@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search diagnostic
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-16
 ---
 
 Search diagnostic laboratory tests and devices. FDA CDx rows of both tables start with row_date, diagnostic, indication, device and drug; individual-table rows add biomarker and biomarker_details. Sources: fda-510k, fda-cdx, fda-device-recall, fda-pma, gtr, who-ivd.
@@ -31,7 +31,7 @@ biomcp search diagnostic [OPTIONS] --source <source>
 | `--bundle-revision` | string | no |  |  | Stored [bundle](/concepts/glossary/#bundle) revision.<br />Immutable stored bundle revision retained by a continuation. Value form: string; example: --bundle-revision sha256:3eb93d3ba1a08b508955b0699d32042584fd8e0c805c72f7eeb470ef04ba959a. |
 | `--classification` | string | no |  | `Class I`, `Class II`, `Class III` | FDA recall class.<br />Source enforcement classification; FDA device recalls only. Selects enforcement records, which carry no product code. Value form: string; example: --classification 'Class I'; only with --source fda-device-recall. |
 | `--classification-name` | string | no |  |  | FDA classification name phrase.<br />Phrase in openFDA's 510(k) openfda.device_name, FDA's name for the product code's device type, not the submitted device_name --name matches; 510(k) only. Value form: string; example: --classification-name cell-free; only with --source fda-510k. |
-| `--condition` | string | no |  |  | Condition name text.<br />Text in GTR condition_identifiers, the test's condition names, matched like the GTR --name. Value form: string; example: --condition 'non-small cell'; only with --source gtr. |
+| `--condition` | string | no |  |  | Condition name text (gtr only).<br />Text in GTR condition_identifiers, the test's condition names, matched like the GTR --name. Value form: string; example: --condition 'non-small cell'; only with --source gtr. |
 | `--condition-id` | string | no |  |  | Exact MedGen:CUI.<br />Exact MedGen:CUI identifier only; with a gene, tests that list both. Value form: string; example: --condition-id MedGen:C2676676; only with --source gtr. |
 | `--date-from` | string | no |  |  | First row date, YYYY-MM-DD.<br />Inclusive newest date in an FDA companion row's device cell; fda-cdx only. Undated rows are left out and named in problems. Value form: string; example: --date-from 2026-07-01; only with --source fda-cdx. |
 | `--date-to` | string | no |  |  | Last row date, YYYY-MM-DD.<br />Inclusive newest date in an FDA companion row's device cell; fda-cdx only. Value form: string; example: --date-to 2026-07-31; only with --source fda-cdx. |

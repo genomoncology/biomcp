@@ -986,7 +986,7 @@ Options:
           Read configuration from this file. Example: --config config.json.
 
       --condition <condition>
-          Condition name text.
+          Condition name text (gtr only).
           Text in GTR condition_identifiers, the test's condition names, matched like the GTR --name.
 
       --condition-id <condition_id>
@@ -1116,7 +1116,7 @@ Immutable stored bundle revision retained by a continuation. Value form: string;
 Source enforcement classification; FDA device recalls only. Selects enforcement records, which carry no product code. Value form: string; example: --classification 'Class I'; only with --source fda-device-recall.
 - `--classification-name`: FDA classification name phrase.
 Phrase in openFDA's 510(k) openfda.device_name, FDA's name for the product code's device type, not the submitted device_name --name matches; 510(k) only. Value form: string; example: --classification-name cell-free; only with --source fda-510k.
-- `--condition`: Condition name text.
+- `--condition`: Condition name text (gtr only).
 Text in GTR condition_identifiers, the test's condition names, matched like the GTR --name. Value form: string; example: --condition 'non-small cell'; only with --source gtr.
 - `--condition-id`: Exact MedGen:CUI.
 Exact MedGen:CUI identifier only; with a gene, tests that list both. Value form: string; example: --condition-id MedGen:C2676676; only with --source gtr.
@@ -3393,7 +3393,7 @@ Options:
           Only with --source drugsfda. Only with section approvals.
 
       --every-version[=<every_version>]
-          Read every version. In order up to the limit, instead of halving. Only with section label-history.
+          Read all label-history versions; omit for faster binary-halving.
 
           [default: false]
           [possible values: true, false]
@@ -3473,7 +3473,7 @@ Paging: --limit and --offset; --section-limit and --section-offset are the same 
 - `--decision-to`: To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.
 - `--document-id`: FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
 Only with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255.
-- `--every-version`: Read every version. In order up to the limit, instead of halving. Only with section label-history. Value form: boolean; example: --every-version.
+- `--every-version`: Read all label-history versions; omit for faster binary-halving. Value form: boolean; example: --every-version.
 - `--evidence-level`: A–E
 Source CIViC evidence levels; repeat to include several levels.
 Only with --source civic on get drug, and the civic section on get variant. Value form: repeatable values (repeat the flag); example: --evidence-level A.
@@ -3504,7 +3504,7 @@ Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: 
 - `--section-offset`: Zero-based section offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.
 - `--source`: Omit to infer the source from the section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema.
 
-Named disclosures of the selected source, each its own part of one reply; empty means identity only.
+Sections; omit for card; label-history requires find and label_section.
 
 - `xrefs`: Paged identity cross-references and product links. MyChem includes ChEMBL ATC codes.
 - `targets`: Source target and mechanism relations.

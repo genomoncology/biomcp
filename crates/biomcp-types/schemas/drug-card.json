@@ -443,7 +443,7 @@
           "description": "FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.\nOnly with --source drugsfda. Only with section approvals."
         },
         "every_version": {
-          "description": "Read every version. In order up to the limit, instead of halving. Only with section label-history.",
+          "description": "Read all label-history versions; omit for faster binary-halving.",
           "type": "boolean"
         },
         "evidence_level": {
@@ -524,7 +524,7 @@
           "description": "Application product number. Only with --source drugsfda. Only with section approvals."
         },
         "section": {
-          "description": "Named disclosures of the selected source, each its own part of one reply; empty means identity only.",
+          "description": "Sections; omit for card; label-history requires find and label_section.",
           "items": {
             "$ref": "#/$defs/Reply_DrugSection"
           },

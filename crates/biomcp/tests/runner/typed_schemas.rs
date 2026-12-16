@@ -86,6 +86,7 @@ pub(super) fn check(env: &Environment) -> Result<(), String> {
             failures.push(error);
         }
     }
+    critical_descriptions(&tools, &mut failures);
     if !failures.is_empty() {
         return Err(failures.join("\n"));
     }
@@ -119,6 +120,52 @@ fn top_level(tools: &[Value], failures: &mut Vec<String>) {
 }
 fn shared_output(tool: &Value) -> bool {
     matches!(tool["name"].as_str(), Some("biomcp" | "search" | "fetch"))
+}
+
+/// Critical parameter constraints must survive first-sentence MCP inputSchema extraction.
+fn critical_descriptions(tools: &[Value], failures: &mut Vec<String>) {
+    let property_description = |tool_name: &str, action: &str, prop: &str| {
+        tools
+            .iter()
+            .find(|tool| tool["name"] == tool_name)
+            .and_then(|tool| {
+                tool.pointer(&format!(
+                    "/inputSchema/properties/{action}/properties/{prop}/description"
+                ))
+            })
+            .and_then(Value::as_str)
+    };
+    let checks: &[(&str, &str, &str, &[&str])] = &[
+        ("diagnostic", "search", "condition", &["(gtr only)"]),
+        (
+            "drug",
+            "get",
+            "section",
+            &["label-history requires find and label_section"],
+        ),
+        (
+            "drug",
+            "get",
+            "every_version",
+            &["label-history", "binary-halving", "omit"],
+        ),
+    ];
+    for &(tool_name, action, prop, expected) in checks {
+        match property_description(tool_name, action, prop) {
+            Some(text) => {
+                for needle in expected {
+                    if !text.contains(needle) {
+                        failures.push(format!(
+                            "{tool_name}.{action}.{prop}: description {text:?} missing {needle:?}"
+                        ));
+                    }
+                }
+            }
+            None => failures.push(format!(
+                "{tool_name}.{action}.{prop}: missing inputSchema description"
+            )),
+        }
+    }
 }
 fn compact_output(tool: &Value) -> Result<(), String> {
     let schema = tool

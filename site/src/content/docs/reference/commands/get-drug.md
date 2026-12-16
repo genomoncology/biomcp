@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get drug
 kind: reference
-verified: 2026-12-15
+verified: 2026-12-16
 ---
 
 Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
@@ -31,7 +31,7 @@ biomcp get drug [OPTIONS] <input>...
 | `--decision-from` | string | no |  |  | From YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda. |
 | `--decision-to` | string | no |  |  | To YYYY[-MM[-DD]], inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda. |
 | `--document-id` | string | no |  |  | FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.<br />Only with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255. |
-| `--every-version` | boolean | no |  |  | Read every version. In order up to the limit, instead of halving. Only with section label-history. Value form: boolean; example: --every-version. |
+| `--every-version` | boolean | no |  |  | Read all label-history versions; omit for faster binary-halving. Value form: boolean; example: --every-version. |
 | `--evidence-level` | array | no |  | `A`, `B`, `C`, `D`, `E` | A–E<br />Source CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Value form: repeatable values (repeat the flag); example: --evidence-level A. |
 | `--evidence-significance` | string | no |  | `sensitivityresponse`, `resistance`, `better_outcome`, `poor_outcome`, `positive`, `negative`, `na`, `adverse_response`, `pathogenic`, `likely_pathogenic`, `benign`, `likely_benign`, `uncertain_significance`, `reduced_sensitivity`, `gain_of_function`, `loss_of_function`, `unaltered_function`, `neomorphic`, `unknown`, `dominant_negative`, `predisposition`, `protectiveness`, `oncogenicity`, `likely_oncogenic` | Significance<br />Source CIViC evidence significance, such as resistance or sensitivityresponse.<br />Only with --source civic on get drug, and the civic section on get variant. Value form: string; example: --evidence-significance resistance. |
 | `--evidence-status` | string | no |  | `accepted`, `submitted`, `rejected` | Status<br />Defaults to accepted and submitted. Also filters assertions.<br />Only with --source civic on get drug, and the civic section on get variant. Value form: string; example: --evidence-status submitted. |
@@ -47,7 +47,7 @@ biomcp get drug [OPTIONS] <input>...
 
 ## Sections
 
-Named disclosures of the selected source, each its own part of one reply; empty means identity only.
+Sections; omit for card; label-history requires find and label_section.
 
 | Section | Description |
 | --- | --- |
