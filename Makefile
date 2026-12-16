@@ -255,6 +255,8 @@ script-tests:
 	$(PYTHON) scripts/test_build_workers.py
 	$(PYTHON) scripts/test_trials.py
 	$(PYTHON) scripts/test_cache_process_load.py
+	$(PYTHON) scripts/test_linux_fixture_cache.py
+	$(PYTHON) scripts/test_installed_smoke_section.py
 	$(PYTHON) scripts/test_nightly_live_check.py
 	$(PYTHON) scripts/test_same_question_sweep.py
 	$(PYTHON) scripts/test_same_question_compare.py

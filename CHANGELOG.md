@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-12-15)
+## 1.0.0 (2026-12-16)
 
 BioMCP 1.0 gives researchers and agents one command grammar for finding biomedical records, reading selected parts of a record, and following the evidence back to its source. It keeps the names `biomcp-cli` and `biomcp` for the package and executable.
 

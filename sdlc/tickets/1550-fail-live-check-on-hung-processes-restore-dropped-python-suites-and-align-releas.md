@@ -1,6 +1,7 @@
 # 1550 — Fail live check on hung processes, restore dropped Python suites, and align 1.0.0 release date
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 7a782d8534487558762913bd9bbdf5aaa7ce62d8
 
 ## Outcome
 

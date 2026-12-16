@@ -380,7 +380,9 @@ class Stages(unittest.TestCase):
             stages, filters = quiet(check_paths.select, list(paths))
             return [stage for stage, _ in landing_gate.chosen(listed, is_landing, stages, filters)]
         # Script edits run script-tests (at handoff and landing) without Rust or release-tests.
-        for path in ('scripts/check_paths.py', 'scripts/test_trials.py'):
+        for path in ('scripts/check_paths.py', 'scripts/test_trials.py',
+                     'scripts/installed_smoke_section.py', 'scripts/test_installed_smoke_section.py',
+                     'scripts/test_linux_fixture_cache.py'):
             self.assertEqual(chosen(HANDOFF, False, path), ['docs-text-check', 'secrets', 'script-tests'], path)
             self.assertEqual(chosen(LANDING, True, path),
                              ['docs-text-check', 'rights', 'audit', 'secrets', 'script-tests'], path)
@@ -408,7 +410,8 @@ class Stages(unittest.TestCase):
             self.assertIn('first-read-check', chosen(LANDING, True, path), path)
             self.assertNotIn('first-read-check', chosen(HANDOFF, False, path), path)
         # Shell scripts and mcp_interop keep pre-job at landing without compiling Rust at handoff.
-        for path in ('scripts/coverage.sh', 'scripts/check_shell.py', 'scripts/mcp_interop.py'):
+        for path in ('scripts/coverage.sh', 'scripts/linux_fixture_cache.sh',
+                     'scripts/check_shell.py', 'scripts/mcp_interop.py'):
             self.assertEqual(chosen(HANDOFF, False, path), ['docs-text-check', 'secrets', 'script-tests'], path)
             self.assertIn('pre-job', chosen(LANDING, True, path), path)
         # Unmatched root files still run both.
@@ -423,6 +426,18 @@ class Stages(unittest.TestCase):
                      'crates/biomcp-query/src/drug/common_words.rs'):
             self.assertIn('release-tests', chosen(LANDING, True, path), path)
             self.assertNotIn('script-tests', chosen(LANDING, True, path), path)
+
+    def test_every_script_test_module_is_wired_into_makefile_gates(self):
+        # Every scripts/test_*.py suite must run in script-tests, gate-stage-check, or rights (1550).
+        makefile = (ROOT / 'Makefile').read_text()
+        wired = set()
+        for target in ('script-tests', 'gate-stage-check', 'rights'):
+            recipe = re.search(rf'^{target}:\n((?:\t.*\n)+)', makefile, re.M)
+            self.assertIsNotNone(recipe, target)
+            wired.update(re.findall(r'scripts/(test_[a-z0-9_]+\.py)', recipe.group(1)))
+            wired.update(f'{name}.py' for name in re.findall(r'scripts\.(test_[a-z0-9_]+)', recipe.group(1)))
+        on_disk = {path.name for path in (ROOT / 'scripts').glob('test_*.py')}
+        self.assertEqual(on_disk - wired, set())
 
 
 class Branch(unittest.TestCase):

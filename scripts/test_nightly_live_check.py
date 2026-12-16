@@ -266,13 +266,30 @@ class LiveCheck(unittest.TestCase):
         self.assertIn("FAIL biomcp search pathway 'Signaling by EGFR': no results", result.stdout)
         self.assertIn('FAIL biomcp search cell-line MOLM13: no results', result.stdout)
 
-    def test_a_hung_command_is_unsettled_outage_and_the_run_continues(self):
-        result, rows = self.run_check({'MOLM13': [0, 'hang']}, extra=('--timeout', '1'))
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    def test_a_hung_command_or_empty_reply_fails_closed_and_the_run_continues(self):
+        result, rows = self.run_check(
+            {'MOLM13': [0, 'hang']}, extra=('--timeout', '1', '--max-upstream-outages', '3'))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('FAIL biomcp search cell-line MOLM13: no reply in 1.0 seconds', result.stdout)
+        self.assertNotIn('UNSETTLED', result.stdout)
         self.assertIn(
-            'UNSETTLED biomcp search cell-line MOLM13 [upstream-outage (unsettled)]: no reply in 1.0 seconds',
-            result.stdout)
+            f'live check: {len(CHECKS) - 1} passed, 0 upstream-outage (unsettled), 1 failed of {len(CHECKS)} commands in ',
+            result.stdout.splitlines()[-1])
         self.assertEqual(len(rows), len(CHECKS) + 1)
+
+        for code in (0, 4):
+            with self.subTest(empty_reply_exit=code):
+                result, rows = self.run_check(
+                    {'MOLM13': [code, '']}, extra=('--max-upstream-outages', '3'))
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn(
+                    f'FAIL biomcp search cell-line MOLM13: exit {code}: malformed reply',
+                    result.stdout)
+                self.assertNotIn('UNSETTLED', result.stdout)
+                self.assertIn(
+                    f'live check: {len(CHECKS) - 1} passed, 0 upstream-outage (unsettled), 1 failed of {len(CHECKS)} commands in ',
+                    result.stdout.splitlines()[-1])
+                self.assertEqual(len(rows), len(CHECKS) + 1)
 
     def test_upstream_outages_separate_from_product_failures_and_enforce_limit(self):
         chembl_503 = {'status': 'failed', 'sources': [

@@ -253,7 +253,8 @@ def check(executable, args, environment, timeout, attempt):
                                 capture_output=True, text=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
         attempt_record(args, attempt, started, failure='timeout')
-        return 'outage', 'no reply in {} seconds'.format(timeout)
+        # A hung process returning no reply is always a hard failure, never an upstream outage.
+        return 'fail', 'no reply in {} seconds'.format(timeout)
     except OSError as error:
         attempt_record(args, attempt, started, failure=type(error).__name__)
         return 'fail', str(error)

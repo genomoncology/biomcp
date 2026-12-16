@@ -9,10 +9,9 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from scripts.installed_smoke_section import bind_fixtures, cleanup, observe
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from release.test_wait import machine_wait
+from scripts.installed_smoke_section import bind_fixtures, cleanup, observe
 
 
 class InstalledSmokeTooling(unittest.TestCase):
