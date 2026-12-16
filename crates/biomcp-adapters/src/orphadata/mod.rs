@@ -6,9 +6,11 @@ mod bundle;
 pub(crate) mod decl;
 mod mappings;
 mod product1;
+#[cfg(feature = "fetch")]
 mod raw;
 #[cfg(feature = "fetch")]
 mod read;
+mod xml;
 #[cfg(feature = "fetch")]
 pub(crate) use bundle::{HEALTH_PATH, SCHEDULED, bundle_state};
 #[cfg(feature = "fetch")]

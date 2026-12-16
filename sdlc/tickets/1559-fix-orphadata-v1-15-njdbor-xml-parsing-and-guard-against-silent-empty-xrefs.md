@@ -1,6 +1,7 @@
 # 1559 — Fix Orphadata v1.15 NJDBOR XML parsing and guard against silent empty xrefs
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f1f377f5ca8863bda05eadd0bd3815e3c57734f8
 
 ## Problem
 
