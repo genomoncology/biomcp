@@ -57,7 +57,16 @@ class Installer(unittest.TestCase):
                 self.assertNotIn(".", env["PATH"].split(os.pathsep))
             else:
                 self.assertEqual(env["PATH"], os.defpath)
-            commands = "for tool in mktemp uname unzip cp chmod mv rm tr; do command -v $tool || exit 1; done; command -v curl || command -v wget; command -v sha256sum || command -v shasum || command -v openssl"
+            commands = (
+                "for tool in mktemp uname cp chmod mv rm tr; do command -v $tool || exit 1; done; "
+                "win_root=${SystemRoot:-${SYSTEMROOT:-${WINDIR:-}}}; "
+                "if [ -n \"$win_root\" ] && command -v cygpath >/dev/null 2>&1; then win_root=$(cygpath -u \"$win_root\" 2>/dev/null) || win_root=''; fi; "
+                "command -v unzip || command -v bsdtar || "
+                "{ [ -n \"$win_root\" ] && test -x \"${win_root%/}/System32/tar.exe\"; } || "
+                "test -x /c/Windows/System32/tar.exe || test -x /cygdrive/c/Windows/System32/tar.exe; "
+                "command -v curl || command -v wget; "
+                "command -v sha256sum || command -v shasum || command -v openssl"
+            )
             result = subprocess.run([bash, "-ec", commands], cwd=root, env=env, capture_output=True, text=True, timeout=machine_wait(20))
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -292,6 +301,197 @@ class Installer(unittest.TestCase):
             archive.with_name(archive.name + ".sha256").write_text(hashlib.sha256(archive.read_bytes()).hexdigest())
             self.assertNotEqual(self.install().returncode, 0)
             self.assertEqual(installed.read_bytes(), b"previous executable")
+
+    def _isolated_no_unzip_path(self):
+        """Populate self.bin with standard shell tools, excluding unzip and bsdtar."""
+        for name in ["mktemp", "mkdir", "rm", "tr", "tar", "gzip", "cp", "chmod", "mv", "sed", "curl", "wget", "shasum", "sha256sum", "openssl"]:
+            source = shutil.which(name, path=os.defpath)
+            if source and not (self.bin / name).exists():
+                (self.bin / name).symlink_to(source)
+        self.environment["PATH"] = str(self.bin)
+
+    def _write_bsdtar_stub(self, path, require_win_prefix=False, crlf=False):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            f"#!{sys.executable}\n"
+            "import stat, sys, zipfile\n"
+            f"require_win = {require_win_prefix!r}\n"
+            f"eol = '\\r\\n' if {crlf!r} else '\\n'\n"
+            "if len(sys.argv) < 3:\n"
+            "    sys.exit(2)\n"
+            "mode, archive = sys.argv[1], sys.argv[2]\n"
+            "members = sys.argv[3:]\n"
+            "if require_win:\n"
+            "    if not archive.startswith('WIN:'):\n"
+            "        sys.stderr.write('expected Windows path from cygpath -w\\n')\n"
+            "        sys.exit(2)\n"
+            "    archive = archive[4:]\n"
+            "try:\n"
+            "    zf = zipfile.ZipFile(archive)\n"
+            "except Exception as exc:\n"
+            "    sys.stderr.write(f'tar: Error opening archive: {exc}\\n')\n"
+            "    sys.exit(1)\n"
+            "with zf:\n"
+            "    if mode == '-tf':\n"
+            "        for info in zf.infolist():\n"
+            "            sys.stdout.write(info.filename + eol)\n"
+            "    elif mode == '-tvf':\n"
+            "        targets = set(members)\n"
+            "        matched = False\n"
+            "        for info in zf.infolist():\n"
+            "            if targets and info.filename not in targets:\n"
+            "                continue\n"
+            "            matched = True\n"
+            "            perm = info.external_attr >> 16\n"
+            "            mode_str = stat.filemode(perm) if perm else '-rw-rw-r--'\n"
+            "            sys.stdout.write(f'{mode_str}  0 0      0  {info.file_size} Jan  1  1980 {info.filename}{eol}')\n"
+            "        if targets and not matched:\n"
+            "            sys.exit(1)\n"
+            "    elif mode == '-xOf':\n"
+            "        for name in members:\n"
+            "            sys.stdout.buffer.write(zf.read(name))\n"
+            "    else:\n"
+            "        sys.exit(2)\n"
+        )
+        path.chmod(0o755)
+
+    def _find_real_bsdtar(self):
+        bsdtar = shutil.which("bsdtar")
+        if bsdtar:
+            return bsdtar
+        tar = shutil.which("tar", path=os.defpath)
+        if tar:
+            probe = subprocess.run([tar, "--version"], capture_output=True, text=True, timeout=machine_wait(20))
+            if probe.returncode == 0 and "bsdtar" in probe.stdout:
+                return tar
+        return None
+
+    def _assert_zip_bsdtar_rejections(self, release, installed):
+        def write_sha(path):
+            path.with_name(path.name + ".sha256").write_text(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + path.name + "\n")
+
+        installed.parent.mkdir(parents=True, exist_ok=True)
+        installed.write_bytes(b"previous executable")
+        archive = release / "biomcp-windows-x86_64.zip"
+
+        # 1. Path traversal member
+        candidate(release, archive.name, member="../escape.exe")
+        result = self.install()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("archive contents", result.stderr)
+        self.assertEqual(installed.read_bytes(), b"previous executable")
+        self.assertFalse(self.root.joinpath("escape.exe").exists())
+
+        # 2. Unexpected extra member alongside biomcp.exe
+        with zipfile.ZipFile(archive, "w") as zf:
+            zf.writestr("biomcp.exe", VERSION_STUB)
+            zf.writestr("unexpected.dll", b"extra")
+        write_sha(archive)
+        result = self.install()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("archive contents", result.stderr)
+        self.assertEqual(installed.read_bytes(), b"previous executable")
+
+        # 3. Symlink biomcp.exe member
+        with zipfile.ZipFile(archive, "w") as zf:
+            entry = zipfile.ZipInfo("biomcp.exe")
+            entry.create_system = 3
+            entry.external_attr = 0o120777 << 16
+            zf.writestr(entry, b"/etc/passwd")
+        write_sha(archive)
+        result = self.install()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("regular file", result.stderr)
+        self.assertEqual(installed.read_bytes(), b"previous executable")
+
+        # 4. Truncated archive
+        archive.write_bytes(b"truncated archive")
+        write_sha(archive)
+        result = self.install()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(installed.read_bytes(), b"previous executable")
+
+    def test_zip_falls_back_to_windows_bsdtar_when_unzip_is_absent(self):
+        self.platform("MSYS_NT-10.0", "x86_64")
+        self._isolated_no_unzip_path()
+        release = self.root / "releases/download/v1.0.0"
+        release.mkdir(parents=True)
+        payload = self.root / "candidate"
+        payload.write_bytes(VERSION_STUB)
+        payload.chmod(0o755)
+        write_payloads(release)
+        archive = binary_archive(release, payload, "win_amd64")
+        checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
+
+        # Fail closed when neither unzip nor Windows bsdtar is available, even with tar on PATH.
+        missing = self.install(str(archive), checksum, str(self.destination))
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("unzip or Windows bsdtar is required", missing.stderr)
+        self.assertFalse((self.destination / "biomcp.exe").exists())
+
+        # Windows SystemRoot/System32/tar.exe with cygpath -u / -w and CRLF output.
+        fake_win = self.root / "fake-windows"
+        self._write_bsdtar_stub(fake_win / "System32/tar.exe", require_win_prefix=True, crlf=True)
+        cygpath = self.bin / "cygpath"
+        cygpath.write_text(
+            "#!/bin/sh\n"
+            "case \"$1\" in\n"
+            "  -u)\n"
+            "    if [ \"$2\" = 'C:\\FakeWin' ]; then printf '%s\\n' " + shlex.quote(str(fake_win)) + "; else printf '%s\\n' \"$2\"; fi ;;\n"
+            "  -w) printf 'WIN:%s\\n' \"$2\" ;;\n"
+            "  *) exit 2 ;;\n"
+            "esac\n"
+        )
+        cygpath.chmod(0o755)
+
+        with https_server(self.root) as (base, ca):
+            self.environment["CURL_CA_BUNDLE"] = str(ca)
+            self.environment["BIOMCP_RELEASE_BASE_URL"] = base + "/releases"
+            for env_var in ("SystemRoot", "SYSTEMROOT", "WINDIR"):
+                with self.subTest(windows_root_var=env_var):
+                    for key in ("SystemRoot", "SYSTEMROOT", "WINDIR"):
+                        self.environment.pop(key, None)
+                    self.environment[env_var] = r"C:\FakeWin"
+                    result = self.install("--version", "1.0.0")
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("biomcp 1.0.0", result.stdout.splitlines())
+                    installed = self.destination / "biomcp.exe"
+                    self.assertEqual(installed.read_bytes(), VERSION_STUB)
+                    self.assertTrue(os.access(installed, os.X_OK))
+                    installed.unlink()
+
+            # Local 3-argument install also works through System32/tar.exe + cygpath -w.
+            local_dir = self.root / "local-win-bsdtar"
+            local_result = self.install(str(archive), checksum, str(local_dir))
+            self.assertEqual(local_result.returncode, 0, local_result.stderr)
+            self.assertEqual((local_dir / "biomcp.exe").read_bytes(), VERSION_STUB)
+
+            # Reject traversal, unexpected members, symlinks, and truncated archives cleanly.
+            self.environment["BIOMCP_VERSION"] = "v1.0.0"
+            self._assert_zip_bsdtar_rejections(release, self.destination / "biomcp.exe")
+
+        # Also verify bsdtar on PATH (real bsdtar when available, otherwise Python bsdtar shim)
+        # without SystemRoot or cygpath.
+        cygpath.unlink()
+        for key in ("SystemRoot", "SYSTEMROOT", "WINDIR"):
+            self.environment.pop(key, None)
+        real_bsdtar = self._find_real_bsdtar()
+        if real_bsdtar:
+            (self.bin / "bsdtar").symlink_to(real_bsdtar)
+        else:
+            self._write_bsdtar_stub(self.bin / "bsdtar", require_win_prefix=False, crlf=False)
+        archive = binary_archive(release, payload, "win_amd64")
+        with https_server(self.root) as (base, ca):
+            self.environment["CURL_CA_BUNDLE"] = str(ca)
+            self.environment["BIOMCP_RELEASE_BASE_URL"] = base + "/releases"
+            self.environment.pop("BIOMCP_VERSION", None)
+            result = self.install("--version", "1.0.0")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("biomcp 1.0.0", result.stdout.splitlines())
+            installed = self.destination / "biomcp.exe"
+            self.assertEqual(installed.read_bytes(), VERSION_STUB)
+            self.environment["BIOMCP_VERSION"] = "v1.0.0"
+            self._assert_zip_bsdtar_rejections(release, installed)
 
     def test_local_install_refuses_directory_and_symbolic_link_targets(self):
         archive, checksum = candidate(self.root, "local.tar.gz")

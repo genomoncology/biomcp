@@ -1,6 +1,7 @@
 # 1548 — Fall back to Windows bsdtar in release/install.sh when unzip is absent
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: d6136df00e837306264694b6772c82c6a5253e54
 
 ## Outcome
 

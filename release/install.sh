@@ -24,8 +24,8 @@ download() {
   elif command -v wget >/dev/null 2>&1; then
     # GNU wget's --https-only governs recursive links. Check each redirect
     # ourselves because its ordinary downloader may otherwise follow HTTP.
-    local url=$1 header next attempt origin
-    for attempt in {1..10}; do
+    local url=$1 header next origin
+    for _ in {1..10}; do
       [[ "$url" = https://* ]] || fail 'Download redirect must use HTTPS'
       if wget --https-only --max-redirect=0 --server-response --timeout=30 --tries=1 -qO "$2" "$url" 2> "$scratch/headers"; then
         return 0
@@ -172,12 +172,54 @@ archive_members() {
   [ "$binary_seen" -eq 1 ] || fail 'Missing archive executable'
   [ "$license_seen" -eq "$notices_seen" ] || fail 'Incomplete archive notices'
 }
+# Locate Windows's built-in bsdtar (System32/tar.exe) or bsdtar on PATH.
+# Never match GNU tar, which cannot read .zip archives.
+find_zip_tar() {
+  local root=${SystemRoot:-${SYSTEMROOT:-${WINDIR:-}}}
+  if [ -n "$root" ]; then
+    if command -v cygpath >/dev/null 2>&1; then
+      root=$(cygpath -u "$root" 2>/dev/null) || root=''
+    fi
+    if [ -n "$root" ]; then
+      root=${root%/}
+      if [ -x "$root/System32/tar.exe" ]; then
+        printf '%s\n' "$root/System32/tar.exe"
+        return 0
+      fi
+    fi
+  fi
+  if [ -x /c/Windows/System32/tar.exe ]; then
+    printf '%s\n' /c/Windows/System32/tar.exe
+    return 0
+  fi
+  if [ -x /cygdrive/c/Windows/System32/tar.exe ]; then
+    printf '%s\n' /cygdrive/c/Windows/System32/tar.exe
+    return 0
+  fi
+  if command -v bsdtar >/dev/null 2>&1; then
+    command -v bsdtar
+    return 0
+  fi
+  return 1
+}
 case "$archive" in
   *.zip)
     binary=biomcp.exe
-    command -v unzip >/dev/null 2>&1 || fail 'unzip is required to install on Windows shells'
-    archive_members "$(unzip -Z -1 "$archive")" biomcp.exe
-    unzip -p "$archive" biomcp.exe > "$scratch/executable" ;;
+    if command -v unzip >/dev/null 2>&1; then
+      archive_members "$(unzip -Z -1 "$archive")" biomcp.exe
+      unzip -p "$archive" biomcp.exe > "$scratch/executable"
+    else
+      zip_tar=$(find_zip_tar) || fail 'unzip or Windows bsdtar is required to install on Windows shells'
+      zip_archive=$archive
+      if command -v cygpath >/dev/null 2>&1; then
+        zip_archive=$(cygpath -w "$archive")
+      fi
+      zip_members=$("$zip_tar" -tf "$zip_archive" | tr -d '\r')
+      archive_members "$zip_members" biomcp.exe
+      zip_entry=$("$zip_tar" -tvf "$zip_archive" biomcp.exe | tr -d '\r')
+      [[ "$zip_entry" = -* ]] || fail 'Archive executable is not a regular file'
+      "$zip_tar" -xOf "$zip_archive" biomcp.exe > "$scratch/executable"
+    fi ;;
   *)
     archive_members "$(tar -tzf "$archive")" biomcp
     [[ "$(tar -tvzf "$archive" biomcp)" = -* ]] || fail 'Archive executable is not a regular file'
