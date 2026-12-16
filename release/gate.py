@@ -211,7 +211,7 @@ def installed(args):
     suffix = ".exe" if archive.name.endswith(".zip") else ""
     bash = shutil.which("bash") or "/bin/bash"
     destination = root / "installer-bin"
-    subprocess.run([bash, (source / "release/install.sh").as_posix(), archive.as_posix(), hashlib.sha256(archive.read_bytes()).hexdigest(), destination.as_posix()], check=True)
+    subprocess.run([bash, (source / "release/install.sh").as_posix(), archive.as_posix(), hashlib.sha256(archive.read_bytes()).hexdigest(), destination.as_posix()], env=installer_environment(root, bash), check=True)
     check("install-script", destination / ("biomcp" + suffix))
     downloads = root / "downloads"
     release = downloads / "download" / ("v" + record["version"])

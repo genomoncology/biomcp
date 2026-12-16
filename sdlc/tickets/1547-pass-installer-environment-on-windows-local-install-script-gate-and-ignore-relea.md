@@ -1,6 +1,7 @@
 # 1547 — Pass installer_environment on Windows local install-script gate and ignore .release-cache
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 8928ee78637cb9c059bd28069724ab3cb5736e10
 
 ## Outcome
 

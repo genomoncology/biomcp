@@ -1,11 +1,21 @@
 """Hosted release contracts preserve candidate checks and truthful summaries."""
+import ast
+import os
 from pathlib import Path
 import re
-import unittest
+import shutil
 import subprocess
 import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
 
+from release import gate, smoke
+from release.test_wait import machine_wait
 from release.workflow import PLATFORMS
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class HostedWorkflow(unittest.TestCase):
@@ -20,6 +30,9 @@ class HostedWorkflow(unittest.TestCase):
         step, = [step for step in qualify.split('\n      - ')
                  if 'python release/gate.py --artifacts dist' in step]
         self.assertIn('BIOMCP_BUILD_REVISION: ${{ github.sha }}', step)
+        linux_step, = [step for step in qualify.split('\n      - ')
+                       if 'run: make release-linux' in step]
+        self.assertIn('BIOMCP_BUILD_REVISION: ${{ github.sha }}', linux_step)
         self.assertNotIn('BIOMCP_BUILD_REVISION: ${{ github.sha }}', qualify[:retained])
         linux = Path('release/linux.sh').read_text()
         self.assertIn('BIOMCP_BUILD_REVISION="$BIOMCP_TOOLING_REVISION" python release/gate.py', linux)
@@ -177,6 +190,80 @@ class HostedWorkflow(unittest.TestCase):
         self.assertIn('cargo-deny --version', workflow)
         self.assertIn('cargo-machete --version', workflow)
         self.assertIn('actionlint -version', workflow)
+
+    def test_local_install_script_gate_passes_installer_environment(self):
+        tree = ast.parse((ROOT / 'release/gate.py').read_text())
+        install_calls = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == 'run'
+            and 'release/install.sh' in ast.unparse(node.args[0])
+        ]
+        self.assertEqual(len(install_calls), 2, 'gate.py must run local and download install.sh checks')
+        for call in install_calls:
+            keywords = {kw.arg: kw.value for kw in call.keywords}
+            self.assertIn('env', keywords, 'every install.sh invocation must pass env=')
+        local_call = next(call for call in install_calls if '--version' not in ast.unparse(call.args[0]))
+        local_env = {kw.arg: ast.unparse(kw.value) for kw in local_call.keywords}['env']
+        self.assertEqual(local_env, 'installer_environment(root, bash)')
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            git_root = root / 'Git'
+            usr_bin = git_root / 'usr/bin'
+            git_bin = git_root / 'bin'
+            mingw_bin = git_root / 'mingw64/bin'
+            sys_root = root / 'Windows'
+            system32 = sys_root / 'System32'
+            scratch = root / 'scratch'
+            for path in (usr_bin, git_bin, mingw_bin, system32, scratch):
+                path.mkdir(parents=True)
+            bash_variants = [usr_bin / 'bash.EXE', git_bin / 'bash.exe']
+            for bash in bash_variants:
+                bash.write_text('')
+            fake_os = SimpleNamespace(
+                name='nt',
+                defpath=os.defpath,
+                pathsep=os.pathsep,
+                environ={**os.environ, 'SystemRoot': str(sys_root)},
+            )
+            with patch.object(gate, 'os', fake_os), patch.object(smoke, 'os', fake_os):
+                for bash in bash_variants:
+                    with self.subTest(bash=bash.relative_to(root).as_posix()):
+                        env = gate.installer_environment(scratch, str(bash))
+                        entries = env['PATH'].split(os.pathsep)
+                        self.assertEqual(len(entries), len(set(entries)))
+                        self.assertIn(str(usr_bin.resolve()), entries)
+                        self.assertIn(str(mingw_bin.resolve()), entries)
+                        self.assertIn(str(system32.resolve()), entries)
+
+    def test_release_cache_is_ignored_by_git_and_source_revision(self):
+        self.assertIn('/.release-cache/', (ROOT / '.gitignore').read_text().splitlines())
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'source'
+            root.mkdir()
+            git_env = {**os.environ, 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_COUNT': '1',
+                       'GIT_CONFIG_KEY_0': 'core.excludesFile', 'GIT_CONFIG_VALUE_0': '',
+                       'HOME': str(Path(directory))}
+            for name in ('BIOMCP_BUILD_REVISION', 'GIT_DIR', 'GIT_WORK_TREE'):
+                git_env.pop(name, None)
+            subprocess.run(['git', 'init', '--quiet', str(root)], env=git_env, check=True)
+            shutil.copy2(ROOT / '.gitignore', root / '.gitignore')
+            subprocess.run(['git', '-C', str(root), 'add', '.gitignore'], env=git_env, check=True)
+            subprocess.run(['git', '-C', str(root), '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                            'commit', '--quiet', '-m', 'Add gitignore'], env=git_env, check=True)
+            cache = root / '.release-cache/cargo'
+            cache.mkdir(parents=True)
+            (cache / 'sentinel').write_text('cached\n')
+            status = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=all'],
+                                             cwd=root, env=git_env, text=True)
+            self.assertEqual(status, '')
+            result = subprocess.run([sys.executable, str(ROOT / 'release/source_revision.py')],
+                                    cwd=root, env=git_env, capture_output=True, text=True, timeout=machine_wait(30))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, env=git_env, text=True).strip()
+            self.assertEqual(result.stdout.strip(), head)
 
 
 if __name__ == '__main__':

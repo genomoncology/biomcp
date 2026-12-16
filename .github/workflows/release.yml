@@ -159,6 +159,7 @@ jobs:
         if: runner.os == 'Linux'
         env:
           BUILD_IMAGE: ${{ matrix.image }}
+          BIOMCP_BUILD_REVISION: ${{ github.sha }}
         run: make release-linux
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

@@ -423,6 +423,32 @@ else:
                             'reason': 'Homebrew is unavailable',
                         }])
 
+    def test_local_install_script_uses_installer_environment(self):
+        import argparse
+        from unittest.mock import patch
+        from release import gate
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output, scratch, _, _, _, _, selected_python = self._write_synthetic_gate_fixture(root)
+            args = argparse.Namespace(artifacts=output, scratch=scratch, report=None,
+                                      prepared=True, prepare_only=False, python=str(selected_python))
+            bash = shutil.which('bash') or '/bin/bash'
+            with patch.dict(os.environ, {'ONCOKB_API_KEY': 'synthetic-must-not-inherit'}), patch.object(
+                    gate.sys, 'platform', 'linux'), patch.object(
+                    gate, 'find_brew', return_value=None), patch.object(
+                    gate.subprocess, 'run', wraps=subprocess.run) as run:
+                gate.installed(args)
+            local_calls = [
+                call for call in run.call_args_list
+                if isinstance(call.args[0], list)
+                and len(call.args[0]) == 5
+                and call.args[0][1].endswith('release/install.sh')
+            ]
+            self.assertEqual(len(local_calls), 1)
+            passed_env = local_calls[0].kwargs.get('env')
+            self.assertEqual(passed_env, gate.installer_environment(scratch, bash))
+            self.assertNotIn('ONCOKB_API_KEY', passed_env)
 
 
 if __name__ == '__main__':
