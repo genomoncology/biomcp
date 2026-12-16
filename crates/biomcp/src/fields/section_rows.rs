@@ -66,13 +66,16 @@ fn narrow_drug_label(fields: &mut [List]) {
 }
 
 fn drug_batch_standalone(schema: &Value, call: &Call) -> Vec<List> {
-    let base = [
-        Step::Key("result".into()),
-        Step::Key("items".into()),
-        Step::Each,
-        Step::Key("result".into()),
-        Step::Key("data".into()),
-    ];
+    let base = |kind: &'static str| {
+        [
+            Step::Key("result".into()),
+            Step::Key("items".into()),
+            Step::Each,
+            Step::Key("result".into()),
+            Step::Kind(kind),
+            Step::Key("data".into()),
+        ]
+    };
     let body_data = |kind: &str| {
         let body = schema.pointer("/$defs/Reply_DrugBatchBody")?;
         variants(body, schema).into_iter().find_map(|branch| {
@@ -86,12 +89,12 @@ fn drug_batch_standalone(schema: &Value, call: &Call) -> Vec<List> {
     };
     if call.words.iter().map(String::as_str).eq(["markets"]) {
         return body_data("markets").map_or_else(Vec::new, |data| {
-            rows(schema, &base, data, &[(&["markets"], true)])
+            rows(schema, &base("markets"), data, &[(&["markets"], true)])
         });
     }
     if call.words.iter().map(String::as_str).eq(["label"]) {
         return body_data("label").map_or_else(Vec::new, |data| {
-            let mut fields = rows(schema, &base, data, &[(&[], false)]);
+            let mut fields = rows(schema, &base("label"), data, &[(&[], false)]);
             narrow_drug_label(&mut fields);
             fields
         });

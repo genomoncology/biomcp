@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.drug-page/9
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-16
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp search drug`](/reference/commands/search-drug/) replies with `schema` set to `biomcp.drug-page/9`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -18,16 +18,9 @@ BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp searc
 
 A field marked Optional, or optional in a list of forms, can be missing from a reply. Every other field is always there.
 
-`result` holds [Reply_DrugPage](#reply_drugpage). `query` holds [Reply_DrugSearch](/reference/schemas/types/#reply_drugsearch), a shared type. `query` repeats the request as BioMCP read it.
+`result` holds [Reply_DrugPage](/reference/schemas/types/#reply_drugpage), a shared type. `query` holds [Reply_DrugSearch](/reference/schemas/types/#reply_drugsearch), a shared type. `query` repeats the request as BioMCP read it.
 
-### Reply_DrugPage
-
-A single source candidate page in [native](/concepts/glossary/#native) order, without selecting the first hit.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `items` | list of [Reply_DrugHeader](/reference/schemas/types/#reply_drugheader) | Native candidates, preserving their separate identity levels. Optional. |
-| `total` | integer or null | Native total when supplied; absent remains unknown. Optional. |
+Every type this reply uses is shared with other replies, so its fields are on the shared types page.
 
 ## Next
 

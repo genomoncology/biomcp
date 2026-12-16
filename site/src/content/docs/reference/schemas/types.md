@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: Shared types
 kind: reference
-verified: 2026-12-15
+verified: 2026-12-16
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. Every reply has the same outer fields, the **[envelope](/reference/schemas/types/)**: `schema`, `status`, `query`, `result`, `sources` and `next`. This page defines those fields and every type that more than one reply uses. Each [reply schema](/reference/schemas/) page shows a real reply and the types only that reply has.
@@ -2417,6 +2417,15 @@ Link one source member to a checked variant lookup in its claim's tumor context.
 Context absent or insufficient for an exact source-owned annotation command.
 
 Values: `gene`, `build`, `variant`, `tumor-type`.
+
+### Reply_DrugPage
+
+A single source candidate page in native order, without selecting the first hit.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `items` | list of [Reply_DrugHeader](#reply_drugheader) | Native candidates, preserving their separate identity levels. Optional. |
+| `total` | integer or null | Native total when supplied; absent remains unknown. Optional. |
 
 ### Reply_DrugRecall
 

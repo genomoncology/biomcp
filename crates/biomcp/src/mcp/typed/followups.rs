@@ -31,10 +31,11 @@ pub(super) fn project(
         let call = value.pointer(&path).and_then(|step| {
             let words = step.get("args")?.as_array()?;
             let Some(args) = without_globals(root, words) else {
-                if step.get("kind").and_then(Value::as_str) == Some("fresh") {
-                    return refresh(root, words, tools, (retryable, failed));
-                }
-                return None;
+                return match step.get("kind").and_then(Value::as_str) {
+                    Some("fresh") => refresh(root, words, tools, (retryable, failed)),
+                    Some("page") => fresh_page(root, words, tools),
+                    _ => None,
+                };
             };
             let Some(mut call) = super::summary::translate(root, &args, tools) else {
                 return sync(root, words, tools);
@@ -101,6 +102,31 @@ fn refresh(
         return None;
     }
     Some(json!({"kind":"fresh","name":"biomcp","arguments":{"args":words}}))
+}
+
+/// Keep a checked `--fresh` page continuation on transports that permit the fresh flag.
+fn fresh_page(
+    root: &crate::grammar::Root,
+    words: &[Value],
+    tools: &super::grouping::Catalog,
+) -> Option<Value> {
+    let args = words
+        .iter()
+        .map(|word| word.as_str().map(std::ffi::OsString::from))
+        .collect::<Option<Vec<_>>>()?;
+    let mut parsed = crate::grammar::parse(root, &args).ok()?;
+    if !matches!(
+        parsed.action,
+        Some(biomcp_query::Action::Run { fresh: true, .. })
+    ) || !tools.permits(&mut parsed)
+        || !tools
+            .tools
+            .iter()
+            .any(|tool| tool.get("name").and_then(Value::as_str) == Some("biomcp"))
+    {
+        return None;
+    }
+    Some(json!({"kind":"page","name":"biomcp","arguments":{"args":words}}))
 }
 
 /// No typed tool syncs a bundle, so a sync step becomes the general `biomcp` tool's call where

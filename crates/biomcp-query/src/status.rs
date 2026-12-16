@@ -89,6 +89,12 @@ impl Outcome {
     pub fn body_visible(&self) -> bool {
         self.status != Status::Failed
             || match &self.body {
+                // A truncated trial batch reports `page.returned` and per-item failure details
+                // alongside the `page` continuation for deferred IDs, matching drug batches.
+                ReplyData::TrialCards { body: Some(_), .. } => self
+                    .page
+                    .as_ref()
+                    .is_some_and(|page| page.truncated == Some(true)),
                 ReplyData::TrialPage {
                     body: Some(body), ..
                 } => body.condition_resolution.is_some(),
@@ -161,7 +167,11 @@ pub(crate) fn pdf_item(out: &mut Outcome, source: Source, text: &biomcp_types::P
 
 /// Combine the independently classified items in one get.
 pub(crate) fn get(out: &mut Outcome, items: impl Iterator<Item = Status>) {
-    out.status = status(items);
+    let deferred = out
+        .page
+        .as_ref()
+        .is_some_and(|page| page.truncated == Some(true));
+    out.status = batch_status_deferred(items, deferred);
     if out.status == Status::Complete {
         item(out, true, false, false);
     }
@@ -185,9 +195,14 @@ pub(crate) fn settle_get(out: &mut Outcome, request: &Request) {
     if request.path().0 == "search" {
         return;
     }
+    let deferred = out
+        .page
+        .as_ref()
+        .is_some_and(|page| page.truncated == Some(true));
     if out.status == Status::Absent && out.sources.iter().any(lookup_unread) {
         out.status = Status::Failed;
-    } else if out.status == Status::Failed
+    } else if !deferred
+        && out.status == Status::Failed
         && out.local.is_none()
         && !out.dropped
         && !out.sources.is_empty()
@@ -333,6 +348,16 @@ pub(crate) fn search_status(sources: &[SourceOutcome], dropped: bool) -> Status 
 /// Classify synchronization from source outcomes and actual native row refusals.
 pub fn sync_status(sources: &[SourceOutcome], refusals: biomcp_adapters::Refusal) -> Status {
     search_status(sources, refusals == biomcp_adapters::Refusal::Refused)
+}
+
+/// Combine input outcomes when a batch still has deferred items on a later page.
+/// Deferred items are not missing, so a page whose returned items all missed settles to
+/// `partial` instead of `absent` (exit 1 means every requested ID is missing).
+pub fn batch_status_deferred(items: impl Iterator<Item = Status>, deferred: bool) -> Status {
+    match status(items) {
+        Status::Absent if deferred => Status::Partial,
+        other => other,
+    }
 }
 
 /// Combine input outcomes. A confirmed absence answers its input; a failed or

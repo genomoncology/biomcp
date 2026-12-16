@@ -6,6 +6,8 @@ use super::super::{
     mcp::{exchange_wire, exchange_with_globals, http_wire, request},
 };
 use serde_json::{Value, json};
+#[path = "typed_fresh_pages.rs"]
+mod fresh_pages;
 #[path = "typed_owned_followups.rs"]
 mod owned;
 #[path = "typed_section_pages.rs"]
@@ -18,6 +20,7 @@ pub(super) fn trials() -> Vec<libtest_mimic::Trial> {
         "mcp-parity/typed-followups",
         || check().map_err(Into::into),
     )];
+    trials.extend(fresh_pages::trials());
     trials.extend(owned::trials());
     trials.extend(section_pages::trials());
     trials

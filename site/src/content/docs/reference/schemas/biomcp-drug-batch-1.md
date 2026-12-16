@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.drug-batch/1
 kind: reference
-verified: 2026-12-15
+verified: 2026-12-16
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get drug`](/reference/commands/get-drug/) replies with `schema` set to `biomcp.drug-batch/1`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -83,6 +83,7 @@ One of these forms:
 - `kind` is `"interactions"`: DDInter drug-drug interactions. Fields: `data` ([Reply_DrugInteractions](/reference/schemas/types/#reply_druginteractions)).
 - `kind` is `"essential-medicines"`: WHO eEML listings. Fields: `data` ([Reply_DrugEssentialMedicines](/reference/schemas/types/#reply_drugessentialmedicines)).
 - `kind` is `"sections"`: Several sections of one drug. Fields: `data` ([Reply_DrugSections](/reference/schemas/types/#reply_drugsections)).
+- `kind` is `"page"`: Disambiguation or candidate page, such as multiple labels under one FDA application. Fields: `data` ([Reply_DrugPage](/reference/schemas/types/#reply_drugpage)).
 
 ### Reply_DrugBatchItem
 

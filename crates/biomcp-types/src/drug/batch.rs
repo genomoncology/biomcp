@@ -1,8 +1,8 @@
 //! Batch `get drug` reply carrying per-item outcomes in caller order.
 use super::{
     DrugApprovals, DrugBatchGet, DrugCard, DrugCivic, DrugEssentialMedicines, DrugIndications,
-    DrugInteractions, DrugLabel, DrugLabelHistory, DrugMarkets, DrugRecallCard, DrugRegulatory,
-    DrugSafetyCommunicationCard, DrugSections, DrugTargets, DrugWhoCard, DrugXrefs,
+    DrugInteractions, DrugLabel, DrugLabelHistory, DrugMarkets, DrugPage, DrugRecallCard,
+    DrugRegulatory, DrugSafetyCommunicationCard, DrugSections, DrugTargets, DrugWhoCard, DrugXrefs,
 };
 use crate::{CacheProblem, PageInfo, Problem, ResponseBody, SourceOutcome, Status, Step};
 use biodata::Text;
@@ -82,6 +82,8 @@ pub enum DrugBatchBody {
     EssentialMedicines(Box<DrugEssentialMedicines>),
     /// Several sections of one drug.
     Sections(Box<DrugSections>),
+    /// Disambiguation or candidate page, such as multiple labels under one FDA application.
+    Page(Box<DrugPage>),
 }
 
 impl ResponseBody for DrugBatch {

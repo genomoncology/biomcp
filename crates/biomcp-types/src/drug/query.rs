@@ -758,6 +758,11 @@ impl DrugBatchGet {
         &self.fields.section
     }
 
+    /// Whether the caller requested drug identities without selecting a source.
+    pub fn uses_default_identity_source(&self) -> bool {
+        self.implicit_source && self.fields.section.is_empty()
+    }
+
     /// Build the exact scalar request for item `index`, preserving all selectors and source rules.
     pub fn item_request(&self, index: usize) -> Result<crate::Request, QueryInvalid> {
         let input = self

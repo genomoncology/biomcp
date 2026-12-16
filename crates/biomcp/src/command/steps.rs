@@ -41,6 +41,27 @@ pub(super) fn next(
     Ok(source_steps(globals, steps))
 }
 
+/// Spell one follow-up step and retain caller globals (`--config`, `--disable-sources`, `--fields`)
+/// while respecting hosted transport policy.
+pub(super) fn spell_step(
+    kind: StepKind,
+    action: &Action,
+    globals: &crate::grammar::Globals,
+) -> io::Result<Option<biomcp_types::Step>> {
+    if globals.hosted && super::mcp_policy::hosted_refused(action) {
+        return Ok(None);
+    }
+    let spelled = crate::spell::step(kind, action)?;
+    let carried = if globals.fields.is_empty() {
+        Vec::new()
+    } else {
+        crate::fields::carried(kind, action, &globals.fields)
+    };
+    Ok(source_steps(globals, vec![(spelled, carried)])
+        .into_iter()
+        .next())
+}
+
 fn has_failed_read(result: &biomcp_query::Outcome) -> bool {
     if matches!(result.body, ReplyData::Usage(_)) {
         return false;

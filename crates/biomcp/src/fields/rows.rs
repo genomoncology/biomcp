@@ -12,6 +12,8 @@ pub(super) const WALK_DEPTH: usize = 24;
 pub(super) enum Step {
     Key(String),
     Each,
+    /// Descend only when the current object's `kind` tag matches.
+    Kind(&'static str),
 }
 
 /// The names a row offers and those it always keeps.

@@ -1,0 +1,102 @@
+feature: trial-get
+story: A truncated trial batch with a miss and a deferred hit never settles to absent or exit 1 in either order across CLI and typed MCP; individual misses stay intact and following the page step retrieves the deferred trial.
+live_check: Replay only (public ClinicalTrials.gov recordings in trial/get/NCT02296125).
+replay: trial/get/NCT02296125
+config:
+  trial_batch_bytes: 4096
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT01811710, NCT02296125, locations, --limit, "200"]
+    exit: 0
+    expect:
+      /status: partial
+      /absent: [NCT01811710]
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NCT01811710
+      /result/items/0/status: absent
+      /next/0/kind: page
+      /next/0/args: [get, trial, NCT02296125, locations, --limit, "200"]
+  - follow: page
+    exit: 0
+    expect:
+      /status: complete
+      /result/items: {count: 1}
+      /result/items/0/input: NCT02296125
+      /result/items/0/status: complete
+      /result/items/0/sections/locations/data/total: 170
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get:
+          input: [NCT01811710, NCT02296125]
+          section: [locations]
+          section_limit: 200
+    expect:
+      /status: partial
+      /absent: [NCT01811710]
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NCT01811710
+      /result/items/0/status: absent
+      /next/0/kind: page
+      /next/0/name: trial
+  - follow: page
+    expect:
+      /status: complete
+      /result/items: {count: 1}
+      /result/items/0/input: NCT02296125
+      /result/items/0/status: complete
+      /result/items/0/sections/locations/data/total: 170
+  - run: [get, trial, NCT02296125, NCT01811710, locations, --limit, "200"]
+    exit: 0
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NCT02296125
+      /result/items/0/status: complete
+      /next/0/kind: page
+      /next/0/args: [get, trial, NCT01811710, locations, --limit, "200"]
+  - follow: page
+    exit: 1
+    expect:
+      /status: absent
+      /result/items: {count: 1}
+      /result/items/0/input: NCT01811710
+      /result/items/0/status: absent
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get:
+          input: [NCT02296125, NCT01811710]
+          section: [locations]
+          section_limit: 200
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NCT02296125
+      /result/items/0/status: complete
+      /next/0/kind: page
+      /next/0/name: trial
+  - follow: page
+    expect:
+      /status: absent
+      /result/items: {count: 1}
+      /result/items/0/input: NCT01811710
+      /result/items/0/status: absent

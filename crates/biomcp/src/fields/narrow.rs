@@ -42,6 +42,11 @@ fn each(value: &mut Value, at: &[Step], visit: &mut dyn FnMut(&mut Value)) {
                 each(item, rest, visit);
             }
         }
+        Some((Step::Kind(expected), rest)) => {
+            if value.get("kind").and_then(Value::as_str) == Some(*expected) {
+                each(value, rest, visit);
+            }
+        }
     }
 }
 

@@ -3,9 +3,9 @@ use super::{Encoding, Outcome, ResponseMeta, sections};
 use biomcp_types::{
     DrugApprovals, DrugBatch, DrugBatchBody, DrugBatchGet, DrugBatchItem, DrugCard, DrugCivic,
     DrugEssentialMedicines, DrugGet, DrugIndications, DrugInteractions, DrugLabel,
-    DrugLabelHistory, DrugMarkets, DrugMarketsGet, DrugRecallCard, DrugRegulatory,
-    DrugSafetyCommunicationCard, DrugTargets, DrugWhoCard, DrugWhoGet, DrugXrefs, Envelope,
-    Incomplete, PageInfo, Reason, Reply, ReplyBody, Request, SourceNotice, SourceOutcome,
+    DrugLabelHistory, DrugMarkets, DrugMarketsGet, DrugPage, DrugRecallCard, DrugRegulatory,
+    DrugSafetyCommunicationCard, DrugSearch, DrugTargets, DrugWhoCard, DrugWhoGet, DrugXrefs,
+    Envelope, Incomplete, PageInfo, Reason, Reply, ReplyBody, Request, SourceNotice, SourceOutcome,
     SourceState, StepKind, UsageError,
 };
 use std::io;
@@ -95,7 +95,8 @@ pub(super) fn run(
         acc.push(item, item_incomplete, item_local);
     }
 
-    let status = biomcp_query::batch_status(acc.statuses.iter().copied());
+    let status =
+        biomcp_query::batch_status_deferred(acc.statuses.iter().copied(), deferred.is_some());
     let returned = acc.items.len();
     let mut envelope = Envelope::new(
         status,
@@ -169,15 +170,13 @@ fn attach_continuation(
                 .map_err(io::Error::other)?,
         )
     };
-    let mut step = crate::spell::step(
-        StepKind::Page,
-        &biomcp_query::Action::Run {
-            request: next_request.clone(),
-            fresh,
-        },
-    )?;
-    crate::fields::carry_to_correction(&next_request, &globals.fields, &mut step);
-    envelope.next.insert(0, step);
+    let action = biomcp_query::Action::Run {
+        request: next_request,
+        fresh,
+    };
+    if let Some(step) = super::steps::spell_step(StepKind::Page, &action, globals)? {
+        envelope.next.insert(0, step);
+    }
 
     let ids = remaining
         .iter()
@@ -333,6 +332,9 @@ impl Reply for ItemVisitor {
     }
     fn drug_card(self, query: DrugGet, body: Option<DrugCard>) -> Self::Output {
         self.wrap(query, body, |b| DrugBatchBody::Card(Box::new(b)))
+    }
+    fn drug_page(self, query: DrugSearch, body: Option<DrugPage>) -> Self::Output {
+        self.wrap(query, body, |b| DrugBatchBody::Page(Box::new(b)))
     }
     fn drug_recall_card(self, query: DrugGet, body: Option<DrugRecallCard>) -> Self::Output {
         self.wrap(query, body, |b| DrugBatchBody::Recall(Box::new(b)))

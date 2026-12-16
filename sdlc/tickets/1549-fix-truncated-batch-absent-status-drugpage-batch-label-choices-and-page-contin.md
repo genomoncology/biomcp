@@ -1,6 +1,7 @@
 # 1549 — Fix truncated batch absent status, DrugPage batch label choices, and page-continuation fidelity
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: a993d867f022aac4149feed480c64069df7604eb
 
 ## Outcome
 

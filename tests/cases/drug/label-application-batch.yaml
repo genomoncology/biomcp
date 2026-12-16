@@ -1,0 +1,68 @@
+feature: drug-label
+story: A batch get drug label call returns a DrugPage label choice alongside a single-label reply over CLI and typed MCP instead of aborting the batch, and field projection keeps DrugPage items intact.
+live_check: public
+replay: drug/label-application
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, drug, NDA021748, NDA216340, label, --source, openfda-label]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /result/items: {count: 2}
+      /result/items/*/input: [NDA021748, NDA216340]
+      /result/items/*/status: [complete, complete]
+      /result/items/0/page/total: 2
+      /result/items/0/result/kind: page
+      /result/items/0/result/data/total: 2
+      /result/items/0/result/data/items/*/id:
+        - fb832474-88d9-4e29-95cd-fbc446944cc4
+        - 74d32a8a-c4c2-4dbb-b376-eea3f8fa64d7
+      /result/items/0/next/0/kind: disambiguate
+      /result/items/0/next/0/args:
+        - get
+        - drug
+        - fb832474-88d9-4e29-95cd-fbc446944cc4
+        - label
+        - --source
+        - openfda-label
+      /result/items/1/result/kind: label
+      /result/items/1/result/data/identity/id: 0b8bf078-34c2-4f45-9012-38a8ac082b01
+      /result/items/1/result/data/identity/application_numbers: [NDA216340]
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: [NDA021748, NDA216340]
+          section: [label]
+          source: openfda-label
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /result/items: {count: 2}
+      /result/items/*/input: [NDA021748, NDA216340]
+      /result/items/*/status: [complete, complete]
+      /result/items/0/page/total: 2
+      /result/items/0/result/kind: page
+      /result/items/0/result/data/total: 2
+      /result/items/0/result/data/items/*/id:
+        - fb832474-88d9-4e29-95cd-fbc446944cc4
+        - 74d32a8a-c4c2-4dbb-b376-eea3f8fa64d7
+      /result/items/0/next/0/kind: disambiguate
+      /result/items/0/next/0/name: drug
+      /result/items/1/result/kind: label
+      /result/items/1/result/data/identity/id: 0b8bf078-34c2-4f45-9012-38a8ac082b01
+  - run: [get, drug, NDA021748, NDA216340, label, --source, openfda-label, --fields, identity.id]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /fields: [identity.id]
+      /result/items/0/result/kind: page
+      /result/items/0/result/data/items/*/id:
+        - fb832474-88d9-4e29-95cd-fbc446944cc4
+        - 74d32a8a-c4c2-4dbb-b376-eea3f8fa64d7
+      /result/items/1/result/kind: label
+      /result/items/1/result/data/identity/id: 0b8bf078-34c2-4f45-9012-38a8ac082b01

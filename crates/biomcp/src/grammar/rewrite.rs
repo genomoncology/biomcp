@@ -135,8 +135,15 @@ pub(crate) fn query_value(request: &Request) -> Result<Value, serde_json::Error>
                 fields.remove("source");
             }
         }
-        Rewrite::GetDrug
-        | Rewrite::GetGwas
+        Rewrite::GetDrug => {
+            // Keep default-source identity reads implicit so MyChem->ChEMBL recovery runs on continuations.
+            let infer_source = matches!(request, Request::GetDrug(query) if query.uses_default_identity_source())
+                || matches!(request, Request::GetDrugBatch(query) if query.uses_default_identity_source());
+            if infer_source && let Some(fields) = value.as_object_mut() {
+                fields.remove("source");
+            }
+        }
+        Rewrite::GetGwas
         | Rewrite::SearchGwas
         | Rewrite::SearchCellLine
         | Rewrite::SearchAuthor => {}
