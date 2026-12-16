@@ -44,6 +44,8 @@ Paths and environment inputs must exist on that job's host. A missing artifact, 
 
 ### 1. Source checks and mutations
 
+Routine releases rely on the outside-in suite (`make full-suite`), live checks and adversarial review rather than `cargo-mutants`; run the mutation rows below only when explicitly requested for a major or targeted audit.
+
 | Section | Command | Host and inputs |
 | --- | --- | --- |
 | Full suite | `make full-suite` | Any Linux or macOS host; complete selected-main history, not a shallow archive; manifest-pinned `cargo-deny`, `cargo-machete`, `actionlint`, `uv` and Node installed first. The cached backstop workflow (`.github/workflows/backstop.yml`) runs it on GitHub |
@@ -71,15 +73,17 @@ Collection's exit is this section's result. A shard exits zero on survivors, on 
 
 ### 2. Native production, installed gates and cold Linux
 
-| Platform | Real host | Existing production command |
-| --- | --- | --- |
-| Linux x86_64 | Native Linux x86_64, including `ubuntu-24.04` | `make release-linux`, with `BUILD_IMAGE` from manifest key `manylinux-x86_64` |
-| Linux arm64 | Native Linux arm64, including `ubuntu-24.04-arm` and Linux arm64 containers on an arm64 host | `make release-linux`, with `BUILD_IMAGE` from manifest key `manylinux-aarch64` |
-| macOS arm64 | Apple Silicon macOS, including `macos-15` | `python3 release/artifacts.py build --revision "$MAIN_REVISION" --output "$NATIVE"` |
-| Intel macOS | `macos-15-intel` | The same native production command, executed on Intel macOS |
-| Windows x86_64 | `windows-2022` | `python release/artifacts.py build --revision "$MAIN_REVISION" --output "$NATIVE"` |
+| Platform | Real host | Installed scope | Existing production command |
+| --- | --- | --- | --- |
+| Linux x86_64 | Native Linux x86_64, including `ubuntu-24.04` | `full` | `make release-linux`, with `BUILD_IMAGE` from manifest key `manylinux-x86_64` |
+| Linux arm64 | Native Linux arm64, including `ubuntu-24.04-arm` and Linux arm64 containers on an arm64 host | `full` | `make release-linux`, with `BUILD_IMAGE` from manifest key `manylinux-aarch64` |
+| macOS arm64 | Apple Silicon macOS, including `macos-15` | `full` | `python3 release/artifacts.py build --revision "$MAIN_REVISION" --output "$NATIVE"` |
+| Intel macOS | `macos-15-intel` | `os-smoke` | The same native production command, executed on Intel macOS |
+| Windows x86_64 | `windows-2022` | `os-smoke` | `python release/artifacts.py build --revision "$MAIN_REVISION" --output "$NATIVE"` |
 
-`release/linux.sh` already builds the manylinux artifacts, prepares matching runners, runs installed forms without the checkout and checks the matching runtime container. Retain its actual install report, raw log and container receipt. Do not rebuild that platform merely to repeat those checks.
+`release/gate.py` accepts `--installed-scope full|os-smoke` (default `full`) and records `"installed_scope"` in `report.json` (`install-report.json`). Linux x86_64 (`ubuntu-24.04`), Linux arm64 (`ubuntu-24.04-arm`), and Apple Silicon (`macos-15`) run `full`, exercising every outside-in trial and runner proof plus every applicable distribution channel. Intel macOS (`macos-15-intel`) and Windows (`windows-2022`) run `os-smoke`: they still build all native artifacts, verify every applicable distribution channel (`wheel`, `desktop-extension`, `mcp-registry`, `install-script`, `download-install-script`, `homebrew-formula` on macOS, and the static CRT runtime check on Windows), run CLI version, commit and offline-health checks, and run the curated OS-specific installed subset (path handling, permissions and cleanup, SQLite cache and store coexistence, saved-work persistence, MCP stdio framing, local TLS and representative core commands).
+
+`release/linux.sh` already builds the manylinux artifacts, prepares matching runners, runs installed forms (`--installed-scope full`) without the checkout and checks the matching runtime container. Retain its actual install report, raw log and container receipt. Do not rebuild that platform merely to repeat those checks. Local cold Linux builds (`BIOMCP_RELEASE_COLD=1` / `make release-cold`) are required for major releases or container-recipe changes, not routine patch releases where GitHub's native manylinux containers already run.
 
 A release-profile build refuses a binary that still names a folder of the machine that built it: the checkout's `crates` folder, Cargo's target folder, the vendored source folder or the Cargo registry. That refusal fails this section on any platform. Until a preflight passes, this check has real proof only on macOS arm64, so every other platform proves it here.
 
@@ -87,12 +91,12 @@ The runtime container installs its packages only from the dated Debian snapshot 
 
 | Section | Command | Host and inputs |
 | --- | --- | --- |
-| Native installed forms | `python3 release/gate.py --artifacts "$NATIVE" --scratch "$SCRATCH" --python python3` | Matching native host; product and runner source both selected main; use `python` on Windows and a writable job-owned `BIOMCP_EVIDENCE_DIR` |
+| Native installed forms | `python3 release/gate.py --artifacts "$NATIVE" --scratch "$SCRATCH" --python python3 [--installed-scope full\|os-smoke]` | Matching native host; product and runner source both selected main; default scope is `full` (use `os-smoke` on `macos-15-intel` and `windows-2022`); use `python` on Windows and a writable job-owned `BIOMCP_EVIDENCE_DIR` |
 | Prepare retained runners without rebuilding product | `python3 release/gate.py --prepare-only --artifacts "$NATIVE" --scratch "$PROOF"` | Matching source/platform; reuse an existing prepared proof when available |
-| Prepared installed gate | `python3 release/gate.py --prepared --artifacts "$NATIVE" --scratch "$SCRATCH" --report "$EVIDENCE/install-report.json" --python python3` | Matching platform; first copy only the prepared proof into fresh `SCRATCH`; use Windows Python there |
+| Prepared installed gate | `python3 release/gate.py --prepared --artifacts "$NATIVE" --scratch "$SCRATCH" --report "$EVIDENCE/install-report.json" --python python3 [--installed-scope full\|os-smoke]` | Matching platform; first copy only the prepared proof into fresh `SCRATCH`; use Windows Python there |
 | Linux runtime container alone | `python3 release/container_check.py "$IMAGE" "$ARCH" "$CONTAINER_PROOF" "$VERSION"` | Matching Linux architecture and retained same-main image; proof directory contains binary, licenses, runners and fixtures; `ARCH` is `amd64` or `arm64` |
-| Cold Linux matrix | `make release-cold COLD_REPORT="$EVIDENCE/cold-report.json"` | A host with Docker and both pinned images; `snapshot.debian.org` reachable for the `debian-snapshot` date in `release/toolchain.json`; empty container homes; existing command collects every failed stage across both architectures |
-| Cold Linux architecture retry | `make release-linux CONTAINER_ARGS="--platform linux/$ARCH"` | Selected main with `BIOMCP_RELEASE_COLD=1`, `BIOMCP_BUILD_REVISION="$MAIN_REVISION"`, corresponding pinned `BUILD_IMAGE` and owned `BIOMCP_RELEASE_REPORT`; `snapshot.debian.org` reachable for the `debian-snapshot` date in `release/toolchain.json`; only that architecture's existing cold recipe |
+| Cold Linux matrix (major releases or container-recipe changes) | `make release-cold COLD_REPORT="$EVIDENCE/cold-report.json"` | A host with Docker and both pinned images; `snapshot.debian.org` reachable for the `debian-snapshot` date in `release/toolchain.json`; empty container homes; existing command collects every failed stage across both architectures; not required for routine patch releases when GitHub's native manylinux containers run |
+| Cold Linux architecture retry (major releases or container-recipe changes) | `make release-linux CONTAINER_ARGS="--platform linux/$ARCH"` | Selected main with `BIOMCP_RELEASE_COLD=1`, `BIOMCP_BUILD_REVISION="$MAIN_REVISION"`, corresponding pinned `BUILD_IMAGE` and owned `BIOMCP_RELEASE_REPORT`; `snapshot.debian.org` reachable for the `debian-snapshot` date in `release/toolchain.json`; only that architecture's existing cold recipe |
 
 On macOS, `release/gate.py` fails closed if Homebrew is unavailable instead of marking `homebrew-formula` as `deferred`; require `pass` there, as the hosted jobs do.
 

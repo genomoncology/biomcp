@@ -22,14 +22,14 @@ if __package__:
     from .source_revision import revision as source_revision
     from .notices import NAMES as LEGAL_NAMES
     from .windows import check_runtime
-    from .smoke import environment, smoke
+    from .smoke import INSTALLED_SCOPES, environment, smoke
     from .local_server import https_server
 else:
     from artifacts import cargo, inspect
     from source_revision import revision as source_revision
     from notices import NAMES as LEGAL_NAMES
     from windows import check_runtime
-    from smoke import environment, smoke
+    from smoke import INSTALLED_SCOPES, environment, smoke
     from local_server import https_server
 
 
@@ -122,6 +122,9 @@ def stage_fixtures(source, fixtures):
 
 
 def installed(args):
+    installed_scope = getattr(args, "installed_scope", "full")
+    if installed_scope not in INSTALLED_SCOPES:
+        raise ValueError(f"unsupported installed_scope: {installed_scope}")
     output = args.artifacts.resolve()
     wheel = next(output.glob("*.whl"))
     record = inspect(wheel)  # All distributions must match these Cargo candidate bytes.
@@ -140,21 +143,22 @@ def installed(args):
         tooling_revision = source_revision()
         stage_fixtures(source, fixtures)
         shutil.copy2(Path(cargo("release", tests=True, revision=tooling_revision)["executable"]), executable)
-        tool = executable.with_name("tool-runner" + executable.suffix)
-        shutil.copy2(Path(cargo("release", tests="tools", revision=tooling_revision)["executable"]), tool)
+        if installed_scope == "full" or args.prepare_only:
+            tool = executable.with_name("tool-runner" + executable.suffix)
+            shutil.copy2(Path(cargo("release", tests="tools", revision=tooling_revision)["executable"]), tool)
         shutil.copytree(source / "release", root / "tools/release", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy2(source / "LICENSE", root / "tools/LICENSE")
         bootstrap = {"tooling_revision": tooling_revision, "product_revision": record["revision"],
-                     "python": args.python}
+                     "python": args.python, "installed_scope": installed_scope}
         (root / "bootstrap.json").write_text(json.dumps(bootstrap, sort_keys=True))
         print(json.dumps({"bootstrap": bootstrap}), flush=True)
     if args.prepare_only:
         return
     results = []
     suite_timeout = None
-    full_suite_channel = None
+    primary_suite_channel = None
     def check(kind, binary, server_args=("serve",), declared_tools=None, run_suite=False):
-        nonlocal suite_timeout, full_suite_channel
+        nonlocal suite_timeout, primary_suite_channel
         if hashlib.sha256(binary.read_bytes()).hexdigest() != record["binary_sha256"]:
             raise ValueError(kind + " installed bytes differ from the candidate")
         check_runtime(binary.read_bytes(), record["platform"])
@@ -162,22 +166,23 @@ def installed(args):
             results.append({"artifact": kind, "platform": record["platform"], **row})
             print(json.dumps(results[-1]), flush=True)
         completed = smoke(binary, executable, fixtures, record["version"], server_args, suite_timeout,
-                          python=args.python, run_suite=run_suite)
+                          python=args.python, run_suite=run_suite, installed_scope=installed_scope)
         if run_suite:
             if suite_timeout is None:
                 # The first channel's time sets every later channel's limit.
                 suite_timeout = completed["timeout_seconds"]
-            full_suite_channel = kind
-        elif full_suite_channel is None:
-            raise ValueError("channel smoke requires a prior full-suite verification on the candidate bytes")
+            primary_suite_channel = kind
+        elif primary_suite_channel is None:
+            raise ValueError("channel smoke requires a prior primary-suite verification on the candidate bytes")
         if declared_tools is not None and sorted(completed["tools"]) != sorted(declared_tools):
             raise ValueError("desktop manifest tools differ from installed server")
         row = {"artifact": kind, "platform": record["platform"], "result": "pass",
+               "installed_scope": installed_scope,
                "binary_sha256": record["binary_sha256"],
                **{key: value for key, value in completed.items() if key not in ("tools", "checks")},
                "checks": ["candidate-bytes"] + (["windows-static-crt"] if record["platform"].startswith("win_") else []) + completed["checks"]}
         if not run_suite:
-            row["suite_verified_by"] = full_suite_channel
+            row["suite_verified_by"] = primary_suite_channel
         results.append(row)
         print(json.dumps(results[-1]), flush=True)
     check("wheel", install_wheel(wheel, root / "venv", root, args.python), run_suite=True)
@@ -310,6 +315,8 @@ def main():
     parser.add_argument("--prepared", action="store_true", help="Use the already copied runner and public fixtures")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--python", default=sys.executable)
+    parser.add_argument("--installed-scope", choices=INSTALLED_SCOPES, default="full",
+                        help="Scope of installed wheel verification: full suite or OS-specific smoke subset")
     parser.add_argument('--staged-formula', type=Path, help='Install the staged universal formula using local archives and verify candidate identity')
     args = parser.parse_args()
     if args.staged_formula:

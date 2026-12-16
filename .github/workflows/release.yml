@@ -149,9 +149,11 @@ jobs:
         shell: bash
         env:
           BIOMCP_BUILD_REVISION: ${{ github.sha }}
+          INSTALLED_SCOPE: ${{ matrix.installed_scope }}
         run: |
-          python release/gate.py --artifacts dist --scratch "$RUNNER_TEMP/install" --python python
+          python release/gate.py --artifacts dist --scratch "$RUNNER_TEMP/install" --python python --installed-scope "$INSTALLED_SCOPE"
           cp "$RUNNER_TEMP/install/report.json" dist/install-report.json
+          python -c 'import json, os; rows = json.load(open("dist/install-report.json")); assert any(r["artifact"] == "wheel" and r["result"] == "pass" and r.get("installed_scope") == os.environ["INSTALLED_SCOPE"] for r in rows)'
           if [ "$RUNNER_OS" = macOS ]; then
             python -c 'import json; assert any(r["artifact"] == "homebrew-formula" and r["result"] == "pass" for r in json.load(open("dist/install-report.json")))'
           fi
@@ -161,6 +163,14 @@ jobs:
           BUILD_IMAGE: ${{ matrix.image }}
           BIOMCP_BUILD_REVISION: ${{ github.sha }}
         run: make release-linux
+      - name: Verify Linux install report scope
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          INSTALLED_SCOPE: ${{ matrix.installed_scope }}
+        run: |
+          test "$INSTALLED_SCOPE" = full
+          python3 -c 'import json, os; rows = json.load(open("dist/install-report.json")); assert any(r["artifact"] == "wheel" and r["result"] == "pass" and r.get("installed_scope") == os.environ["INSTALLED_SCOPE"] for r in rows)'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-${{ matrix.platform }}

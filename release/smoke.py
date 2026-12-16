@@ -20,6 +20,23 @@ else:
 
 SCHEMA_ID = "biomcp.problem/2"
 FIRST_OPEN_PROCESSES = 8
+INSTALLED_SCOPES = ("full", "os-smoke")
+OS_SMOKE_CASE_FILTERS = (
+    "housekeeping/",
+    "local-file-persistence/",
+    "store-clean/",
+    "store-coexistence/",
+    "cache-resilience/filesystem-failure-keeps-kind",
+    "cache-resilience/checked-gene-survives-write-contention",
+    "saved-work/",
+    "mcp-parity/tool-metadata",
+    "mcp-parity/versions-and-validation",
+    "mcp-parity/correlated-calls-drain-on-eof",
+    "mcp-parity/stdio-command-refusal-reasons",
+    "variant-alphagenome/alphagenome-native-groups-local-tls",
+    "/readme/",
+    "/schema/",
+)
 
 
 def configured_timeout_seconds(name, default):
@@ -139,7 +156,9 @@ def suite_threads():
     return min(4, os.cpu_count() or 4)
 
 
-def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=None, python=sys.executable, run_suite=True):
+def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=None, python=sys.executable, run_suite=True, installed_scope="full"):
+    if installed_scope not in INSTALLED_SCOPES:
+        raise ValueError(f"unsupported installed_scope: {installed_scope}")
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory).resolve()
         env = environment(root)
@@ -185,6 +204,22 @@ def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=Non
         require(interpreter is not None, "proof Python interpreter is unavailable: " + python)
         env.update(BIOMCP_TEST_EXECUTABLE=str(binary), BIOMCP_TEST_FIXTURES=str(fixtures),
                    BIOMCP_TEST_PYTHON=os.path.abspath(interpreter))
+        if installed_scope == "os-smoke":
+            env["BIOMCP_CASE_FILTERS"] = " ".join(OS_SMOKE_CASE_FILTERS)
+            phase("os-smoke-cases")
+            summary = case_suite([str(runner)], env, root, fixtures, timeout)
+            require(summary["trials"] > 0, "os-smoke runner did not execute any trial")
+            checks.append("os-smoke-cases")
+            phase("complete")
+            return {
+                "tools": tools,
+                "checks": checks,
+                "verification": "os-smoke",
+                "installed_scope": installed_scope,
+                "case_filters": list(OS_SMOKE_CASE_FILTERS),
+                **{key: value for key, value in summary.items() if key != "cases"},
+            }
+        env.pop("BIOMCP_CASE_FILTERS", None)
         tool = runner.with_name("tool-runner" + runner.suffix)
         phase("tool-proofs")
         case_suite([str(tool), "--proofs"], env, root, fixtures, timeout)
@@ -193,7 +228,8 @@ def smoke(binary, runner, fixtures, version, server_args=("serve",), timeout=Non
         summary = case_suite([str(runner)], env, root, fixtures, timeout)
         checks.append("all-cases-and-trials")
         phase("complete")
-        return {"tools": tools, "checks": checks, "verification": "full-suite", **summary}
+        return {"tools": tools, "checks": checks, "verification": "full-suite",
+                "installed_scope": installed_scope, **summary}
 
 
 def case_suite(command, env, root, fixtures, timeout=None, expected_filtered=None, threads=None):

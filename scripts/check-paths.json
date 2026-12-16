@@ -78,8 +78,8 @@
       "checks": ["changed-library-tests", "changed-schema-release-check"]
     },
     {
-      "why": "Schema release checker runs changed-schema-release-check at landing",
-      "paths": ["scripts/schema_release.py"],
+      "why": "Schema release checker and its tests run changed-schema-release-check at landing",
+      "paths": ["scripts/schema_release.py", "scripts/test_schema_release.py"],
       "checks": ["changed-schema-release-check"]
     },
     {

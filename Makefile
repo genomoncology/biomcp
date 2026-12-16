@@ -244,25 +244,25 @@ endif
 # them when the change's paths can break them (scripts/check-paths.json, 1481).
 .PHONY: script-tests
 script-tests:
-	$(PYTHON) scripts/test_docs.py
-	$(PYTHON) scripts/test_check_paths.py
-	$(PYTHON) scripts/test_source_capture.py
-	$(PYTHON) scripts/test_source_capture_plan.py
-	$(PYTHON) scripts/test_coverage.py
-	$(PYTHON) scripts/test_reply_diff.py
-	$(PYTHON) scripts/test_schema_release.py
-	+$(MAKE) --no-print-directory gate-stage-check
-	$(PYTHON) scripts/test_build_workers.py
-	$(PYTHON) scripts/test_trials.py
-	$(PYTHON) scripts/test_cache_process_load.py
-	$(PYTHON) scripts/test_linux_fixture_cache.py
-	$(PYTHON) scripts/test_installed_smoke_section.py
-	$(PYTHON) scripts/test_nightly_live_check.py
-	$(PYTHON) scripts/test_same_question_sweep.py
-	$(PYTHON) scripts/test_same_question_compare.py
-	$(PYTHON) scripts/test_weekly_reach_census.py
-	$(PYTHON) scripts/test_civic_reach.py
-	$(PYTHON) scripts/test_mcp_interop.py
+	$(PYTHON) scripts/run_parallel.py \
+		scripts/test_nightly_live_check.py \
+		scripts.test_gate_stages \
+		scripts/test_trials.py \
+		scripts/test_check_paths.py \
+		scripts/test_source_capture.py \
+		scripts/test_source_capture_plan.py \
+		scripts/test_coverage.py \
+		scripts/test_build_workers.py \
+		scripts/test_installed_smoke_section.py \
+		scripts/test_reply_diff.py \
+		scripts/test_mcp_interop.py \
+		scripts/test_docs.py \
+		scripts/test_same_question_sweep.py \
+		scripts/test_cache_process_load.py \
+		scripts/test_linux_fixture_cache.py \
+		scripts/test_weekly_reach_census.py \
+		scripts/test_same_question_compare.py \
+		scripts/test_civic_reach.py
 
 # Release fixtures use local files, stubs and loopback servers.
 RELEASE_TEST_SUITES = release.test_linux release.test_artifacts.ReleaseCommands \
@@ -336,10 +336,12 @@ schema-generate:
 
 schema-release-check:
 	$(PYTHON) scripts/schema_release.py
+	BIOMCP_SCHEMAS_MATCHED= $(PYTHON) scripts/test_schema_release.py
 
 # The tag workflow's share: the comparison, then generated schemas equal to the baseline byte for byte.
 schema-release-exact:
 	$(PYTHON) scripts/schema_release.py --exact
+	BIOMCP_SCHEMAS_MATCHED= $(PYTHON) scripts/test_schema_release.py
 
 # Once per release, before the tag: SOURCE_COMMIT is the main commit whose schemas the baseline holds.
 schema-baseline-cut:
@@ -351,7 +353,7 @@ schema-baseline-recut:
 
 # The landing gate's share: the comparison runs only when the branch changed its inputs (0997).
 changed-schema-release-check:
-	$(PYTHON) scripts/schema_release.py --changed
+	$(PYTHON) scripts/schema_release.py --changed --with-tests
 
 .PHONY: tensor-proto-check
 tensor-proto-check:

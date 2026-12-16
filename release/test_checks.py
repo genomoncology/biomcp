@@ -67,6 +67,8 @@ else:
             self.assertEqual(commands, ["schema", "help"] + ["health"] * workers + ["serve", "--proofs", "--test-threads"])
             self.assertEqual(completed["checks"], ["schemas", "help", "concurrent-first-opens", "version", "mcp-all-stdout",
                              "ordinary-cache-created", "runner-proofs", "all-cases-and-trials"])
+            self.assertEqual(completed["installed_scope"], "full")
+            self.assertEqual(completed["verification"], "full-suite")
             self.assertEqual(completed["tools"], ["biomcp"])
             self.assertEqual(completed["trials"], 2)
             self.assertEqual(completed["timeout_seconds"], later_suite_timeout(completed["elapsed_seconds"]))
@@ -75,6 +77,26 @@ else:
                                      env=env, capture_output=True, text=True, timeout=machine_wait(30))
             self.assertNotEqual(missing.returncode, 0)
             self.assertIn("tool-runner", missing.stderr)
+            os_smoke_script = (
+                "from release.smoke import smoke\nimport json, sys\n"
+                "print(json.dumps(smoke(*sys.argv[1:5], installed_scope='os-smoke')))"
+            )
+            os_smoke = subprocess.run([sys.executable, "-O", "-c", os_smoke_script, str(binary), str(runner), str(root), "1"],
+                                      env=env, capture_output=True, text=True, timeout=machine_wait(30))
+            self.assertEqual(os_smoke.returncode, 0, os_smoke.stderr)
+            smoke_completed = json.loads(os_smoke.stdout.splitlines()[-1])
+            self.assertEqual(smoke_completed["installed_scope"], "os-smoke")
+            self.assertEqual(smoke_completed["verification"], "os-smoke")
+            self.assertEqual(smoke_completed["checks"], ["schemas", "help", "concurrent-first-opens", "version",
+                             "mcp-all-stdout", "ordinary-cache-created", "os-smoke-cases"])
+            self.assertTrue(smoke_completed["case_filters"])
+            bad_scope = subprocess.run([sys.executable, "-O", "-c",
+                                        "from release.smoke import smoke\nimport sys\n"
+                                        "smoke(*sys.argv[1:5], installed_scope='bad')",
+                                        str(binary), str(runner), str(root), "1"],
+                                       env=env, capture_output=True, text=True, timeout=machine_wait(30))
+            self.assertNotEqual(bad_scope.returncode, 0)
+            self.assertIn("unsupported installed_scope", bad_scope.stderr)
 
 
     def test_broken_installed_commands_fail_under_optimization(self):

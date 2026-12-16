@@ -158,6 +158,31 @@ finally:
                     self.assertEqual(list(parent.iterdir()), [sentinel])
                     self.assertEqual(sentinel.read_text(), "job-owned")
 
+    def test_installed_os_smoke_subset_runs_against_selected_binary(self):
+        from release.gate import stage_fixtures
+        from release.smoke import OS_SMOKE_CASE_FILTERS, smoke
+        binary = Path(os.environ["BIOMCP_INSTALLED_BINARY"]).resolve()
+        runner = Path(os.environ["BIOMCP_CASE_RUNNER"]).resolve()
+        version = os.environ["BIOMCP_INSTALLED_VERSION"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            installed = root / "installed"
+            installed.mkdir()
+            copied_binary = installed / binary.name
+            copied_runner = installed / ("case-runner" + runner.suffix)
+            shutil.copy2(binary, copied_binary)
+            shutil.copy2(runner, copied_runner)
+            fixtures = root / "fixtures"
+            stage_fixtures(Path.cwd(), fixtures)
+            completed = smoke(copied_binary, copied_runner, fixtures, version, installed_scope="os-smoke")
+            self.assertEqual(completed["installed_scope"], "os-smoke")
+            self.assertEqual(completed["verification"], "os-smoke")
+            self.assertEqual(completed["case_filters"], list(OS_SMOKE_CASE_FILTERS))
+            self.assertIn("os-smoke-cases", completed["checks"])
+            self.assertNotIn("runner-proofs", completed["checks"])
+            self.assertNotIn("all-cases-and-trials", completed["checks"])
+            self.assertGreater(completed["trials"], 0)
+
 
     @unittest.skipIf(os.name == "nt", "the planted executable uses a POSIX shebang")
     def test_installed_schema_change_names_the_case(self):

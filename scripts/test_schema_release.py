@@ -14,6 +14,16 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def clean_env(*, strip_git=False, **extra):
+    """Build a test subprocess environment without gate deduplication flags."""
+    env = {
+        key: value for key, value in os.environ.items()
+        if key != "BIOMCP_SCHEMAS_MATCHED" and (not strip_git or not key.startswith("GIT_"))
+    }
+    env.update(extra)
+    return env
+
+
 class SchemaRelease(unittest.TestCase):
     def test_generation_requires_one_named_passing_test(self):
         name = "schemas::checked_in_schemas_match_types"
@@ -43,8 +53,8 @@ class SchemaRelease(unittest.TestCase):
                     result = subprocess.run(
                         [sys.executable, str(root / "scripts/schema_release.py"), "--generate"],
                         cwd=root, capture_output=True, text=True,
-                        env=dict(os.environ, PATH=str(root) + os.pathsep + os.environ['PATH'],
-                                 TEST_OUTPUT=output, TEST_EXIT=str(code)),
+                        env=clean_env(PATH=str(root) + os.pathsep + os.environ["PATH"],
+                                      TEST_OUTPUT=output, TEST_EXIT=str(code)),
                     )
                     self.assertEqual(result.returncode == 0, succeeds, result.stdout + result.stderr)
                     if not succeeds and code == 0:
@@ -66,7 +76,7 @@ class SchemaRelease(unittest.TestCase):
                     result = subprocess.run(
                         ["python3", str(ROOT / "scripts/schema_release.py"),
                          "--baseline", str(baseline)],
-                        capture_output=True, text=True,
+                        env=clean_env(), capture_output=True, text=True,
                     )
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("schema release gate:", result.stderr)
@@ -88,7 +98,7 @@ class SchemaRelease(unittest.TestCase):
                 path.touch()
             # Keep the job's compiled dependencies when the source copy changes.
             target = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target")).resolve()
-            environment = dict(os.environ, CARGO_TARGET_DIR=str(target))
+            environment = clean_env(CARGO_TARGET_DIR=str(target))
             schema_test = [
                 "cargo", "test", "--locked", "-p", "biomcp-types", "--features", "schema",
                 "--test", "types", "schemas::checked_in_schemas_match_types", "--", "--exact",
@@ -165,10 +175,9 @@ class SchemaRelease(unittest.TestCase):
                 "version": "0.0.0", "status": "released", "source_commit": "0" * 40,
                 "archive": "baseline.tar.gz", "sha256": hashlib.sha256(archive.getvalue()).hexdigest(),
                 "schemas": ["a.json"]}))
-            # The fixture repository must not see the checkout's own Git settings.
-            env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-            env.update(PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder,
-                       GIT_CONFIG_NOSYSTEM="1", CARGO_CALLS=str(calls), SCHEMA_RELEASE_BASE="main")
+            # The fixture repository must not see the checkout's own Git settings or gate dedup flags.
+            env = clean_env(strip_git=True, PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder,
+                            GIT_CONFIG_NOSYSTEM="1", CARGO_CALLS=str(calls), SCHEMA_RELEASE_BASE="main")
 
             def git(*args):
                 subprocess.run(["git", "-C", str(root), *args], env=env, check=True, capture_output=True)
@@ -188,7 +197,8 @@ class SchemaRelease(unittest.TestCase):
                     ("crates/biomcp-types/src/response.rs", compared),
                     ("crates/biomcp-types/schemas/gene-card.json", compared),
                     ("release/schema-reviews.json", compared), ("release/schema-baseline.json", compared),
-                    ("scripts/schema_release.py", compared), ("Cargo.lock", compared), ("Makefile", compared))):
+                    ("scripts/schema_release.py", compared), ("scripts/test_schema_release.py", compared),
+                    ("Cargo.lock", compared), ("Makefile", compared))):
                 with self.subTest(path=path):
                     git("checkout", "-q", "-b", f"ticket-{number}", "main")
                     commit(path)
@@ -236,8 +246,8 @@ class SchemaRelease(unittest.TestCase):
                                          "0 failed; 0 ignored; 0 measured; 3 filtered out\\n' \"$9\"\n"
                                          "exit \"${CARGO_EXIT:-0}\"\n")
             (tools / "cargo").chmod(0o755)
-            env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-            env.update(PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder, GIT_CONFIG_NOSYSTEM="1")
+            env = clean_env(strip_git=True, PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder,
+                            GIT_CONFIG_NOSYSTEM="1")
             schemas, release = root / "crates/biomcp-types/schemas", root / "release"
             schemas.mkdir(parents=True); release.mkdir()
             version = lambda number: (root / "Cargo.toml").write_text(f'[workspace.package]\nversion = "{number}"\n')
@@ -338,9 +348,8 @@ class SchemaRelease(unittest.TestCase):
                 "printf 'test %s ... ok\\ntest result: ok. 1 passed; 0 failed; 0 ignored; "
                 "0 measured; 3 filtered out\\n' \"$9\"\n")
             (tools / "cargo").chmod(0o755)
-            env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-            env.update(PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder, GIT_CONFIG_NOSYSTEM="1",
-                       SCHEMA_RELEASE_BASE="main")
+            env = clean_env(strip_git=True, PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder,
+                            GIT_CONFIG_NOSYSTEM="1", SCHEMA_RELEASE_BASE="main")
             schemas, release = root / "crates/biomcp-types/schemas", root / "release"
             schemas.mkdir(parents=True); release.mkdir()
             version = lambda number: (root / "Cargo.toml").write_text(f'[workspace.package]\nversion = "{number}"\n')
@@ -414,6 +423,80 @@ class SchemaRelease(unittest.TestCase):
             # A re-cut follows this version's cut; a baseline of an older version is cut instead.
             version("1.2.4"); git("add", "."); git("commit", "-qm", "Next version")
             refused("is not the workspace version 1.2.4; a re-cut follows this version's cut, so cut instead")
+
+    def test_with_tests_clears_schemas_matched_and_suite_survives_inherited_flag(self):
+        """--with-tests strips BIOMCP_SCHEMAS_MATCHED for the child suite, and the suite ignores it if inherited."""
+        with tempfile.TemporaryDirectory() as folder:
+            root, tools = Path(folder) / "repo", Path(folder) / "bin"
+            (root / "scripts").mkdir(parents=True); tools.mkdir()
+            shutil.copyfile(ROOT / "scripts/schema_release.py", root / "scripts/schema_release.py")
+            marker = Path(folder) / "test-env.json"
+            (root / "scripts/test_schema_release.py").write_text(
+                "import json, os, pathlib\n"
+                f"pathlib.Path({str(marker)!r}).write_text(json.dumps("
+                "{'present': 'BIOMCP_SCHEMAS_MATCHED' in os.environ, "
+                "'value': os.environ.get('BIOMCP_SCHEMAS_MATCHED')}))\n"
+            )
+            (root / "Cargo.toml").write_text('[workspace.package]\nversion = "1.2.3"\n')
+            calls = Path(folder) / "calls"
+            cargo = tools / "cargo"
+            cargo.write_text("#!/bin/sh\nprintf '%s\\n' \"$9\" >> \"$CARGO_CALLS\"\n"
+                             "printf 'test %s ... ok\\ntest result: ok. 1 passed; 0 failed; 0 ignored; "
+                             "0 measured; 3 filtered out\\n' \"$9\"\n")
+            cargo.chmod(0o755)
+            archive = io.BytesIO()
+            with tarfile.open(fileobj=archive, mode="w:gz") as tree:
+                member = tarfile.TarInfo("a.json"); member.size = 2
+                tree.addfile(member, io.BytesIO(b"{}"))
+            (Path(folder) / "baseline.tar.gz").write_bytes(archive.getvalue())
+            baseline = Path(folder) / "baseline.json"
+            baseline.write_text(json.dumps({
+                "version": "0.0.0", "status": "released", "source_commit": "0" * 40,
+                "archive": "baseline.tar.gz", "sha256": hashlib.sha256(archive.getvalue()).hexdigest(),
+                "schemas": ["a.json"]}))
+            env = clean_env(strip_git=True, PATH=str(tools) + os.pathsep + os.environ["PATH"], HOME=folder,
+                            GIT_CONFIG_NOSYSTEM="1", CARGO_CALLS=str(calls), SCHEMA_RELEASE_BASE="main",
+                            BIOMCP_SCHEMAS_MATCHED="1")
+
+            def git(*args):
+                subprocess.run(["git", "-C", str(root), *args], env=env, check=True, capture_output=True)
+
+            def commit(path):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(path)
+                git("add", "."); git("commit", "-qm", "Change " + path)
+
+            git("init", "-q", "-b", "main")
+            git("config", "user.name", "Fixture"); git("config", "user.email", "fixture@example.invalid")
+            git("add", "."); git("commit", "-qm", "Base")
+            # Unrelated change skips both compare and --with-tests.
+            git("checkout", "-q", "-b", "ticket-docs", "main")
+            commit("docs/notes.md")
+            calls.write_text("")
+            result = subprocess.run([sys.executable, str(root / "scripts/schema_release.py"),
+                                     "--changed", "--with-tests", "--baseline", str(baseline)],
+                                    cwd=root, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(calls.read_text().split(), [])
+            self.assertFalse(marker.exists())
+            # Schema input change skips duplicate generation in compare, and clears the flag for test_schema_release.py.
+            git("checkout", "-q", "-b", "ticket-schema", "main")
+            commit("crates/biomcp-types/src/response.rs")
+            calls.write_text("")
+            result = subprocess.run([sys.executable, str(root / "scripts/schema_release.py"),
+                                     "--changed", "--with-tests", "--baseline", str(baseline)],
+                                    cwd=root, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(calls.read_text().split(), ["schemas::generated_schemas_preserve_release_contracts"])
+            self.assertEqual(json.loads(marker.read_text()), {"present": False, "value": None})
+        # Running the test suite directly with BIOMCP_SCHEMAS_MATCHED=1 in the parent environment still passes.
+        inherited = subprocess.run(
+            [sys.executable, "-m", "unittest",
+             "scripts.test_schema_release.SchemaRelease.test_landing_gate_compares_only_when_the_branch_changed_its_inputs"],
+            cwd=ROOT, env=dict(os.environ, BIOMCP_SCHEMAS_MATCHED="1"),
+            capture_output=True, text=True,
+        )
+        self.assertEqual(inherited.returncode, 0, inherited.stdout + inherited.stderr)
 
 
 if __name__ == "__main__":

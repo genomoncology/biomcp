@@ -402,6 +402,7 @@ class Stages(unittest.TestCase):
                          ['docs-text-check', 'rights', 'audit', 'secrets', 'release-tests',
                           'changed-library-tests', 'changed-schema-release-check'])
         self.assertIn('changed-schema-release-check', chosen(LANDING, True, 'scripts/schema_release.py'))
+        self.assertIn('changed-schema-release-check', chosen(LANDING, True, 'scripts/test_schema_release.py'))
         # scripts/trials.py is imported and executed by release tests.
         self.assertEqual(chosen(HANDOFF, False, 'scripts/trials.py'),
                          ['docs-text-check', 'secrets', 'script-tests', 'release-tests'])
@@ -428,16 +429,35 @@ class Stages(unittest.TestCase):
             self.assertNotIn('script-tests', chosen(LANDING, True, path), path)
 
     def test_every_script_test_module_is_wired_into_makefile_gates(self):
-        # Every scripts/test_*.py suite must run in script-tests, gate-stage-check, or rights (1550).
+        # Every scripts/test_*.py suite must run in script-tests, schema-release-check, gate-stage-check, or rights (1550, 1552).
         makefile = (ROOT / 'Makefile').read_text()
         wired = set()
-        for target in ('script-tests', 'gate-stage-check', 'rights'):
+        for target in ('script-tests', 'schema-release-check', 'gate-stage-check', 'rights'):
             recipe = re.search(rf'^{target}:\n((?:\t.*\n)+)', makefile, re.M)
             self.assertIsNotNone(recipe, target)
             wired.update(re.findall(r'scripts/(test_[a-z0-9_]+\.py)', recipe.group(1)))
             wired.update(f'{name}.py' for name in re.findall(r'scripts\.(test_[a-z0-9_]+)', recipe.group(1)))
         on_disk = {path.name for path in (ROOT / 'scripts').glob('test_*.py')}
         self.assertEqual(on_disk - wired, set())
+
+    def test_run_parallel_reports_failures_and_respects_worker_budget(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            passing = root / 'ok.py'
+            failing = root / 'fail.py'
+            passing.write_text('print("passed output")\n')
+            failing.write_text('import sys\nprint("broken detail")\nsys.exit(5)\n')
+            env = {**os.environ, 'BIOMCP_JOB_WORKERS': '2'}
+            ok = subprocess.run([sys.executable, str(ROOT / 'scripts/run_parallel.py'), str(passing)],
+                                env=env, capture_output=True, text=True)
+            self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+            self.assertIn(f'script-test {passing} ok', ok.stdout)
+            bad = subprocess.run([sys.executable, str(ROOT / 'scripts/run_parallel.py'), str(passing), str(failing)],
+                                 env=env, capture_output=True, text=True)
+            self.assertEqual(bad.returncode, 5, bad.stdout + bad.stderr)
+            self.assertIn(f'script-test {failing} exit=5', bad.stdout)
+            self.assertIn('broken detail', bad.stdout)
+            self.assertIn(str(failing), bad.stderr)
 
 
 class Branch(unittest.TestCase):

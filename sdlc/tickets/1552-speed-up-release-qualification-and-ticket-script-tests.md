@@ -1,6 +1,7 @@
 # 1552 — Speed up release qualification and ticket script-tests
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 5084a0dfa747469fc60a6d0f21353efe1cbcf4f8
 
 # Speed up release qualification and ticket script-tests
 

@@ -74,6 +74,17 @@ class Staging(unittest.TestCase):
         for cache in caches:
             self.assertIn("        if: github.ref_type != 'tag'\n", cache)
 
+    def test_platform_matrix_assigns_full_and_os_smoke_scopes(self):
+        from release.workflow import PLATFORMS
+        scopes = {(row["os"], row["platform"]): row["installed_scope"] for row in PLATFORMS}
+        self.assertEqual(scopes, {
+            ("ubuntu-24.04", "manylinux_2_28_x86_64"): "full",
+            ("ubuntu-24.04-arm", "manylinux_2_28_aarch64"): "full",
+            ("macos-15", "macosx_11_0_arm64"): "full",
+            ("macos-15-intel", "macosx_11_0_x86_64"): "os-smoke",
+            ("windows-2022", "win_amd64"): "os-smoke",
+        })
+
     def prepare(self, root):
         artifacts = root / "artifacts"
         platforms = ["manylinux_2_28_x86_64", "manylinux_2_28_aarch64",

@@ -271,9 +271,10 @@ else:
         selected_python.write_text(f'#!{sys.executable}\nimport os, sys\nos.execv({sys.executable!r}, [{sys.executable!r}, *sys.argv[1:]])\n')
         selected_python.chmod(0o755)
         runner = scratch / 'case-runner'
-        record_call = (f'import json, sys\n'
+        record_call = (f'import json, os, sys\n'
                        f'with open({str(runner_log)!r}, "a") as stream:\n'
-                       f'    stream.write(json.dumps([sys.argv[0], *sys.argv[1:]]) + "\\n")\n')
+                       f'    stream.write(json.dumps({{"argv": [sys.argv[0], *sys.argv[1:]], '
+                       f'"filters": os.environ.get("BIOMCP_CASE_FILTERS")}}) + "\\n")\n')
         handoff = (f'import os, subprocess\nselected = os.environ.get("BIOMCP_TEST_PYTHON")\n'
                    f'assert selected == {str(selected_python)!r}, selected\n'
                    'subprocess.run([selected, "-c", "pass"], check=True)\n' if not fail else '')
@@ -359,8 +360,10 @@ else:
                 # Only the primary installed wheel runs tool-runner --proofs and case-runner;
                 # byte-identical channels 2-6 run every channel-specific proof without repeating trials.
                 runner_calls = [json.loads(line) for line in runner_log.read_text().splitlines()]
-                self.assertEqual([Path(call[0]).name for call in runner_calls], ['tool-runner', 'case-runner'])
+                self.assertEqual([Path(call['argv'][0]).name for call in runner_calls], ['tool-runner', 'case-runner'])
+                self.assertEqual([call['filters'] for call in runner_calls], [None, None])
                 wheel_row = suites['wheel']
+                self.assertEqual(wheel_row['installed_scope'], 'full')
                 self.assertEqual(wheel_row['verification'], 'full-suite')
                 self.assertEqual(wheel_row['binary_sha256'], record['binary_sha256'])
                 self.assertIn('candidate-bytes', wheel_row['checks'])
@@ -370,6 +373,7 @@ else:
                 self.assertNotIn('suite_verified_by', wheel_row)
                 for artifact in channels[1:]:
                     row = suites[artifact]
+                    self.assertEqual(row['installed_scope'], 'full')
                     self.assertEqual(row['verification'], 'channel-smoke')
                     self.assertEqual(row['suite_verified_by'], 'wheel')
                     self.assertEqual(row['binary_sha256'], record['binary_sha256'])
@@ -378,6 +382,91 @@ else:
                         self.assertIn(check_name, row['checks'])
                     self.assertNotIn('runner-proofs', row['checks'])
                     self.assertNotIn('all-cases-and-trials', row['checks'])
+
+    def test_os_smoke_scope_verifies_all_channels_with_filtered_wheel_subset(self):
+        from release.smoke import OS_SMOKE_CASE_FILTERS
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output, scratch, binary, record, log, runner_log, selected_python = self._write_synthetic_gate_fixture(root)
+            # Remove tool-runner to prove os-smoke does not require or invoke it.
+            (scratch / 'tool-runner').unlink()
+            brew_bin = self._write_synthetic_brew(root, binary)
+            env = {**os.environ, 'ONCOKB_API_KEY': 'synthetic-must-not-inherit'}
+            if 'BIOMCP_JOB_WORKERS' in env:
+                env['BIOMCP_TEST_FIRST_OPENS'] = env['BIOMCP_JOB_WORKERS']
+            env['PATH'] = str(brew_bin) + os.pathsep + os.defpath
+            invalid = subprocess.run([sys.executable, 'release/gate.py', '--prepared', '--artifacts', str(output),
+                                      '--scratch', str(scratch), '--python', str(selected_python),
+                                      '--installed-scope', 'invalid'], env=env,
+                                     capture_output=True, text=True, timeout=machine_wait(30))
+            self.assertNotEqual(invalid.returncode, 0)
+            result = subprocess.run([sys.executable, 'release/gate.py', '--prepared', '--artifacts', str(output),
+                                     '--scratch', str(scratch), '--python', str(selected_python),
+                                     '--installed-scope', 'os-smoke'], env=env,
+                                    capture_output=True, text=True, timeout=machine_wait(120))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            rows = json.loads((scratch / 'report.json').read_text())
+            channels = ('wheel', 'desktop-extension', 'mcp-registry', 'install-script',
+                        'download-install-script', 'homebrew-formula')
+            cli = [row for row in rows if 'command' in row]
+            self.assertEqual(len(cli), 3 * len(channels))
+            suites = {row['artifact']: row for row in rows if row.get('result') == 'pass' and 'checks' in row}
+            self.assertEqual(set(suites), set(channels))
+            runner_calls = [json.loads(line) for line in runner_log.read_text().splitlines()]
+            self.assertEqual([Path(call['argv'][0]).name for call in runner_calls], ['case-runner'])
+            self.assertEqual(runner_calls[0]['filters'], ' '.join(OS_SMOKE_CASE_FILTERS))
+            wheel_row = suites['wheel']
+            self.assertEqual(wheel_row['installed_scope'], 'os-smoke')
+            self.assertEqual(wheel_row['verification'], 'os-smoke')
+            self.assertEqual(wheel_row['case_filters'], list(OS_SMOKE_CASE_FILTERS))
+            self.assertNotIn('cases', wheel_row)
+            self.assertEqual(wheel_row['trials'], 2)
+            self.assertIn('candidate-bytes', wheel_row['checks'])
+            self.assertIn('os-smoke-cases', wheel_row['checks'])
+            self.assertNotIn('runner-proofs', wheel_row['checks'])
+            self.assertNotIn('all-cases-and-trials', wheel_row['checks'])
+            self.assertNotIn('suite_verified_by', wheel_row)
+            for artifact in channels[1:]:
+                row = suites[artifact]
+                self.assertEqual(row['installed_scope'], 'os-smoke')
+                self.assertEqual(row['verification'], 'channel-smoke')
+                self.assertEqual(row['suite_verified_by'], 'wheel')
+                for check_name in ('candidate-bytes', 'schemas', 'help', 'concurrent-first-opens',
+                                   'version', 'mcp-all-stdout', 'ordinary-cache-created'):
+                    self.assertIn(check_name, row['checks'])
+                self.assertNotIn('os-smoke-cases', row['checks'])
+                self.assertNotIn('runner-proofs', row['checks'])
+                self.assertNotIn('all-cases-and-trials', row['checks'])
+
+    def test_os_smoke_unprepared_does_not_build_tool_runner(self):
+        import argparse
+        from unittest.mock import patch
+        from release import gate
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output, scratch, _, _, _, _, selected_python = self._write_synthetic_gate_fixture(root)
+            case_runner = scratch / 'case-runner'
+            fresh_scratch = root / 'fresh-install'
+            built_targets = []
+
+            def fake_cargo(profile, tests=False, revision=None, clean_paths=False):
+                built_targets.append((profile, tests))
+                return {'executable': str(case_runner)}
+
+            args = argparse.Namespace(artifacts=output, scratch=fresh_scratch, report=None,
+                                      prepared=False, prepare_only=False, python=str(selected_python),
+                                      installed_scope='os-smoke')
+            with patch.object(gate, 'cargo', side_effect=fake_cargo), patch.object(
+                    gate, 'source_revision', return_value='b' * 40), patch.object(
+                    gate, 'stage_fixtures', side_effect=lambda src, dst: dst.mkdir(parents=True, exist_ok=True)), patch.object(
+                    gate.sys, 'platform', 'linux'), patch.object(gate, 'find_brew', return_value=None):
+                gate.installed(args)
+            self.assertEqual(built_targets, [('release', True)])
+            self.assertTrue((fresh_scratch / 'case-runner').is_file())
+            self.assertFalse((fresh_scratch / 'tool-runner').exists())
+            bootstrap = json.loads((fresh_scratch / 'bootstrap.json').read_text())
+            self.assertEqual(bootstrap['installed_scope'], 'os-smoke')
 
     def test_missing_homebrew_fails_closed_on_macos_and_defers_elsewhere(self):
         import argparse

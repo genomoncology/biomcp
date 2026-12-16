@@ -32,6 +32,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
 import tomllib
@@ -42,7 +43,7 @@ SCHEMAS = "crates/biomcp-types/schemas"
 # The schema checks are the schemas module of the types crate's one test program (1454).
 GENERATION_TEST = "schemas::checked_in_schemas_match_types"
 BASE_REF = os.environ.get("SCHEMA_RELEASE_BASE", "origin/main")
-INPUTS = ("crates/biomcp-types/", "release/schema-", "scripts/schema_release.py", ".cargo/")
+INPUTS = ("crates/biomcp-types/", "release/schema-", "scripts/schema_release.py", "scripts/test_schema_release.py", ".cargo/")
 WORKSPACE_FILES = ("Cargo.toml", "Cargo.lock", "rust-toolchain", "rust-toolchain.toml", "Makefile")
 
 
@@ -294,6 +295,8 @@ def main():
     parser.add_argument("--generate", action="store_true", help="regenerate checked-in schemas")
     parser.add_argument("--changed", action="store_true",
                         help="compare only when the branch changed the comparison's inputs")
+    parser.add_argument("--with-tests", action="store_true",
+                        help="also run scripts/test_schema_release.py when the comparison runs")
     parser.add_argument("--cut", metavar="COMMIT",
                         help="write the baseline from the checked-in schemas, which must equal COMMIT's")
     parser.add_argument("--recut", action="store_true",
@@ -312,6 +315,11 @@ def main():
             exact(args.baseline)
         elif not args.changed or changed():
             compare(args.baseline, skip_generation=os.environ.get("BIOMCP_SCHEMAS_MATCHED") == "1")
+            if args.with_tests:
+                test_env = dict(os.environ)
+                test_env.pop("BIOMCP_SCHEMAS_MATCHED", None)
+                subprocess.run([sys.executable, str(ROOT / "scripts/test_schema_release.py")],
+                               cwd=ROOT, env=test_env, check=True)
     except (OSError, ValueError, tarfile.TarError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"schema release gate: {error}\n")
 

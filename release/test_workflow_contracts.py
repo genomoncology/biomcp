@@ -30,13 +30,36 @@ class HostedWorkflow(unittest.TestCase):
         step, = [step for step in qualify.split('\n      - ')
                  if 'python release/gate.py --artifacts dist' in step]
         self.assertIn('BIOMCP_BUILD_REVISION: ${{ github.sha }}', step)
+        self.assertIn('INSTALLED_SCOPE: ${{ matrix.installed_scope }}', step)
+        self.assertIn('--installed-scope "$INSTALLED_SCOPE"', step)
+        self.assertIn('r.get("installed_scope") == os.environ["INSTALLED_SCOPE"]', step)
+        self.assertIn('r["artifact"] == "homebrew-formula" and r["result"] == "pass"', step)
         linux_step, = [step for step in qualify.split('\n      - ')
                        if 'run: make release-linux' in step]
         self.assertIn('BIOMCP_BUILD_REVISION: ${{ github.sha }}', linux_step)
+        linux_verify, = [step for step in qualify.split('\n      - ')
+                         if 'name: Verify Linux install report scope' in step]
+        self.assertIn('INSTALLED_SCOPE: ${{ matrix.installed_scope }}', linux_verify)
+        self.assertIn('test "$INSTALLED_SCOPE" = full', linux_verify)
+        self.assertIn('r.get("installed_scope") == os.environ["INSTALLED_SCOPE"]', linux_verify)
         self.assertNotIn('BIOMCP_BUILD_REVISION: ${{ github.sha }}', qualify[:retained])
         linux = Path('release/linux.sh').read_text()
         self.assertIn('BIOMCP_BUILD_REVISION="$BIOMCP_TOOLING_REVISION" python release/gate.py', linux)
+        self.assertIn('--installed-scope full', linux)
         self.assertIn('export BIOMCP_EVIDENCE_DIR=/output/fixture-evidence', linux)
+
+    def test_qualify_scope_split_keeps_linux_and_apple_arm_full_and_preserves_os_checks(self):
+        scopes = {(row['os'], row['platform']): row['installed_scope'] for row in PLATFORMS}
+        self.assertEqual(scopes[('ubuntu-24.04', 'manylinux_2_28_x86_64')], 'full')
+        self.assertEqual(scopes[('ubuntu-24.04-arm', 'manylinux_2_28_aarch64')], 'full')
+        self.assertEqual(scopes[('macos-15', 'macosx_11_0_arm64')], 'full')
+        self.assertEqual(scopes[('macos-15-intel', 'macosx_11_0_x86_64')], 'os-smoke')
+        self.assertEqual(scopes[('windows-2022', 'win_amd64')], 'os-smoke')
+        # Windows CRT check and macOS Homebrew enforcement remain unconditional across scopes.
+        gate_source = (ROOT / 'release/gate.py').read_text()
+        self.assertIn('check_runtime(binary.read_bytes(), record["platform"])', gate_source)
+        self.assertIn('if sys.platform == "darwin":\n            raise ValueError("Homebrew is required on macOS")',
+                      gate_source)
 
     def test_selected_main_section_qualifies_only_its_product_sources(self):
         workflow = Path('.github/workflows/recover-section.yml').read_text()

@@ -71,6 +71,7 @@ stage install docker run --rm "$@" --user "$(id -u):$(id -g)" -e HOME=/tmp \
     export PATH=/opt/python/cp$python_series-cp$python_series/bin:$PATH
     export BIOMCP_EVIDENCE_DIR=/output/fixture-evidence
     python /tmp/check/tools/release/gate.py --prepared --python python \
+      --installed-scope full \
       --artifacts /artifacts --scratch /tmp/check --report /output/install-report.json
   ' > install-report.log
 cat install-report.log
