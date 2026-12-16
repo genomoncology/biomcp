@@ -621,7 +621,7 @@
         },
         {
           "name": "section",
-          "description": "Omit for the default card; all returns bounded first pages… (full rule with the sections).\nForm: get cell-line ID SECTION; not --section.",
+          "description": "Omit for the default card; all returns default first pages… (full rule with the sections).\nForm: get cell-line ID SECTION; not --section.",
           "value_type": "string",
           "required": false,
           "position": 1,
@@ -636,11 +636,11 @@
         },
         {
           "name": "--section-limit",
-          "description": "Explicit row limit for each requested collection; source variation defaults to three. Value form: integer; example: --section-limit 25.",
+          "description": "Row limit (1–100) for one named section; not with all (source variation defaults to 3, others to 5). Value form: integer; example: --section-limit 100.",
           "value_type": "integer",
           "required": false,
           "minimum": 1,
-          "maximum": 25
+          "maximum": 100
         },
         {
           "name": "--section-offset",
@@ -677,7 +677,7 @@
           "description": "Bounded first page of every named section."
         }
       ],
-      "section_rule": "Omit for the default card; all returns bounded first pages without an assay count.",
+      "section_rule": "Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.",
       "examples": [
         [
           "get",
@@ -4388,7 +4388,7 @@
         {
           "name": "--source",
           "default": "[\"pubmed\"]",
-          "description": "Sources; default pubmed.\nSources to search in caller order, comma separated. Default: pubmed.\nSeveral sources take turns, remove duplicates and show every source rank.\npubmed: keywords with PubMed MeSH mapping; dropped words appear as notices.\neuropepmc: words in open full text and preprints; incidental mentions are possible.\nlitvar: exact variant publications; requires --variant and a protein change needs --gene; unresolved inputs return candidates.\nsemantic-scholar: broad discovery; a shared keyless pool may return 429; an optional free key raises the limit.\nlitsense: sentence resemblance, not a match; unrelated hits and timeouts are possible.\npubtator: entity and word search including full text; needs the right entity ID; --gene uses HGNC Entrez identity and cannot run without that join. Value form: repeatable values (repeat the flag); example: --source europepmc.",
+          "description": "Sources; default pubmed.\nSources to search in caller order, comma separated. Default: pubmed.\nSeveral sources take turns, remove duplicates and show every source rank.\npubmed: keywords with PubMed MeSH mapping; dropped words appear as notices.\neuropepmc: words in open full text and preprints; incidental mentions are possible.\nlitvar: exact variant publications; requires --variant and a protein change needs --gene; unresolved inputs return candidates.\nsemantic-scholar: broad discovery; a shared keyless pool may return 429; an optional free key raises the limit.\nlitsense: sentence resemblance on plain unquoted phrases (30% word overlap, not exact match; unrelated hits and timeouts are possible).\npubtator: entity and word search including full text; needs the right entity ID; --gene uses HGNC Entrez identity and cannot run without that join. Value form: repeatable values (repeat the flag); example: --source europepmc.",
           "value_type": "array",
           "required": false,
           "minimum": 1,

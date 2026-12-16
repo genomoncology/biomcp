@@ -299,9 +299,26 @@ fn page_notices(
     source.retrieved_count = Some(page.items.len() as u32);
     variant_spellings::codon_notice(query, &page.codon_only, page.codon_error.is_some(), source);
     condition::empty_exact(query, page, source);
+    empty_acronym_notice(query, page, source);
     source
         .notices
         .extend(ctgov::text_search_notice(query, gene));
+}
+fn empty_acronym_notice(
+    query: &TrialSearch,
+    page: &ctgov::SearchPage,
+    source: &mut biomcp_types::SourceOutcome,
+) {
+    if query.acronym().is_some()
+        && query.next_page().is_none()
+        && (page.total == Some(0) || (page.total.is_none() && page.items.is_empty()))
+    {
+        source.guide(
+            "--acronym searches only ClinicalTrials.gov's registry acronym field. Many trial \
+             acronyms appear only in the study title; try general text search with --query \
+             (or positional text) instead.",
+        );
+    }
 }
 fn request_rejected(error: Option<&biomcp_fetch::RequestError>) -> bool {
     matches!(error, Some(biomcp_fetch::RequestError::Source(error)) if error.status == Some(400))

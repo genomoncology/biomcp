@@ -14,6 +14,12 @@ steps:
       /next/0/args:
         includes_all_of: [search, article, tebentafusp, --source, pubmed, --exact-term, --limit, "3"]
         excludes: europepmc
+      /next/1/kind: restart
+      /next/1/args:
+        includes_all_of: [search, article, tebentafusp, --source, europepmc, --exact-term, --limit, "3"]
+        excludes: --fresh
+      /next/*/kind:
+        excludes: fresh
   - follow: restart
     expect:
       /status: complete

@@ -258,6 +258,21 @@ impl ResponseMeta {
     ) -> io::Result<Outcome> {
         let (encoding, exit) = (self.encoding, self.exit);
         let fields = self.fields.take();
+        if fields
+            .as_ref()
+            .is_some_and(crate::fields::Chosen::excludes_trial_interventions)
+        {
+            for source in &mut self.sources {
+                source.notices.retain(|notice| {
+                    !matches!(
+                        notice,
+                        biomcp_types::SourceNotice::RequestGuidance { message, .. }
+                            if message.starts_with("Trial ")
+                                && message.contains(": interventions omitted: ")
+                    )
+                });
+            }
+        }
         let mut envelope = self.envelope(query, body);
         let Some(fields) = fields else {
             return encoding.encode(envelope, exit);

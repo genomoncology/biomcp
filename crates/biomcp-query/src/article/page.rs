@@ -51,11 +51,17 @@ impl Cursor<'_> {
         }
     }
     fn retry(self, pool: Option<Text>, out: &mut Outcome) {
+        let (kind, fresh) = match self {
+            Self::Search(query) if pool.is_none() && super::live_europepmc_timeout(query, out) => {
+                (StepKind::Restart, false)
+            }
+            _ => (StepKind::Fresh, true),
+        };
         out.next.push(crate::next::Step::run(
-            StepKind::Fresh,
+            kind,
             &self.sources(),
             self.request(self.offset(), pool),
-            true,
+            fresh,
         ));
     }
 }

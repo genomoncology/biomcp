@@ -1791,7 +1791,7 @@ Options:
           europepmc: words in open full text and preprints; incidental mentions are possible.
           litvar: exact variant publications; requires --variant and a protein change needs --gene; unresolved inputs return candidates.
           semantic-scholar: broad discovery; a shared keyless pool may return 429; an optional free key raises the limit.
-          litsense: sentence resemblance, not a match; unrelated hits and timeouts are possible.
+          litsense: sentence resemblance on plain unquoted phrases (30% word overlap, not exact match; unrelated hits and timeouts are possible).
           pubtator: entity and word search including full text; needs the right entity ID; --gene uses HGNC Entrez identity and cannot run without that join.
 
       --type <type>
@@ -1857,7 +1857,7 @@ pubmed: keywords with PubMed MeSH mapping; dropped words appear as notices.
 europepmc: words in open full text and preprints; incidental mentions are possible.
 litvar: exact variant publications; requires --variant and a protein change needs --gene; unresolved inputs return candidates.
 semantic-scholar: broad discovery; a shared keyless pool may return 429; an optional free key raises the limit.
-litsense: sentence resemblance, not a match; unrelated hits and timeouts are possible.
+litsense: sentence resemblance on plain unquoted phrases (30% word overlap, not exact match; unrelated hits and timeouts are possible).
 pubtator: entity and word search including full text; needs the right entity ID; --gene uses HGNC Entrez identity and cannot run without that join. Value form: repeatable values (repeat the flag); example: --source europepmc.
 - `text`: Source search words.
 Words sent to each named source in its default fields; unsupported by LitVar, which requires a variant selector.
@@ -2501,7 +2501,7 @@ Arguments:
           One exact primary accession or qualified source ID.
 
   [section]
-          Omit for the default card; all returns bounded first pages; help get cell-line
+          Omit for the default card; all returns default first pages; help get cell-line
 
 Options:
       --format <format>
@@ -2511,7 +2511,7 @@ Options:
           [possible values: json, md]
 
       --section-limit <section_limit>
-          Explicit row limit for each requested collection; source variation defaults to three.
+          Row limit (1–100) for one named section; not with all (source variation defaults to 3, others to 5).
 
       --disable-sources <disable-sources>
           Exclude source names or source terms groups. Example: --disable-sources civic.
@@ -2546,12 +2546,12 @@ Paging: --limit and --offset; --section-limit and --section-offset are the same 
 
 - `id`: One exact primary accession or qualified source ID.
 Form: get cell-line ID SECTION; not --id.
-- `section`: Omit for the default card; all returns bounded first pages… (full rule with the sections).
+- `section`: Omit for the default card; all returns default first pages… (full rule with the sections).
 Form: get cell-line ID SECTION; not --section.
-- `--section-limit`: Explicit row limit for each requested collection; source variation defaults to three. Value form: integer; example: --section-limit 25.
+- `--section-limit`: Row limit (1–100) for one named section; not with all (source variation defaults to 3, others to 5). Value form: integer; example: --section-limit 100.
 - `--section-offset`: Offset within each independently requested collection. Value form: integer; example: --section-offset 1.
 
-Omit for the default card; all returns bounded first pages without an assay count.
+Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.
 
 - `names`: Source display names.
 - `identity`: Independent species, diseases and qualified warnings.

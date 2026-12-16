@@ -1,0 +1,47 @@
+feature: cell-line-all
+live_check: public
+story: Named cell-line sections accept section_limit up to 100, and paging with section all emits a structured next step on CLI and typed MCP.
+verified: Cellosaurus CC BY 4.0 and ChEMBL CC BY-SA 3.0 replies reused unchanged from cell-line/native-sections.
+replay: cell-line/native-sections
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, cell-line, CVCL_0004, xrefs, --section-limit, "100"]
+    expect:
+      /status: complete
+      /query/section_limit: 100
+      /page/returned: 100
+      /result/accession: CVCL_0004
+      /result/items/total: 1398
+  - run: [get, cell-line, CVCL_0004, all, --section-limit, "10"]
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: section
+      /error/valid_values:
+        includes_all_of: [names, identity, xrefs, variants, chembl]
+      /next/0/kind: configure
+      /next/0/args: [get, cell-line, CVCL_0004, all]
+  - follow: configure
+    expect: &all_ok
+      /status: complete
+      /result/header/accession: CVCL_0004
+      /result/sections/names/data/total: 7
+      /result/sections/chembl/data/total: 1
+  - mcp_call:
+      name: cell_line
+      arguments:
+        action: get
+        get: {id: CVCL_0004, section: all, section_limit: 10}
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: section
+      /next/0/kind: configure
+      /next/0/name: cell_line
+      /next/0/arguments/action: get
+      /next/0/arguments/get/id: CVCL_0004
+      /next/0/arguments/get/section: all
+  - follow: configure
+    expect: *all_ok

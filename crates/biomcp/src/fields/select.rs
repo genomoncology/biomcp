@@ -352,6 +352,16 @@ impl Chosen {
             call: Call::new(request),
         })
     }
+
+    /// Whether this field selection explicitly excludes trial search `interventions`.
+    pub(crate) fn excludes_trial_interventions(&self) -> bool {
+        self.call.verb == "search"
+            && self.call.entity == "trial"
+            && !self
+                .names
+                .iter()
+                .any(|name| name == "interventions" || name.starts_with("interventions."))
+    }
 }
 
 /// Narrow each row list of a finished reply that offers a chosen name.

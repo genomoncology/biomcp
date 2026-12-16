@@ -67,6 +67,45 @@
         }
       },
       "max_bytes": 6456
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--intervention",
+        "pembrolizumab",
+        "--fields=nct_id,title"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 399,
+        "/sources/0/notices/*/message": {
+          "excludes": "interventions omitted"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--intervention",
+        "pembrolizumab",
+        "--fields=nct_id,interventions"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 399,
+        "/sources/0/notices/*/message": {
+          "includes_all_of": [
+            "Trial NCT03228667: interventions omitted: 9; read all registered interventions with biomcp get trial NCT03228667 arms.",
+            "Trial NCT05180799: interventions omitted: 1; read all registered interventions with biomcp get trial NCT05180799 arms."
+          ]
+        }
+      }
     }
   ]
 }

@@ -45,7 +45,9 @@
         "/result/commands/0/examples": {
           "count": 1
         },
-        "/result/commands/0/section_rule": "Omit for the default card; all returns bounded first pages without an assay count.",
+        "/result/commands/0/arguments/2/name": "--section-limit",
+        "/result/commands/0/arguments/2/maximum": 100,
+        "/result/commands/0/section_rule": "Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.",
         "/result/commands/0/sections/*/word": {
           "includes_all_of": [
             "names",
@@ -59,7 +61,7 @@
         "/status": "complete"
       },
       "full_output_bytes": true,
-      "max_bytes": 2204,
+      "max_bytes": 2350,
       "run": [
         "help",
         "get",

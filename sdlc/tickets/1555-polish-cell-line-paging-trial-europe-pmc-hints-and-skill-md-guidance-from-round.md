@@ -1,6 +1,7 @@
 # 1555 — Polish cell-line paging, trial/Europe PMC hints, and SKILL.md guidance from Round-2 evals
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 206cecb2cc628f8131f4de20777e77a5176ce36c
 
 # Polish cell-line paging, trial/Europe PMC hints, and SKILL.md guidance from Round-2 evals
 

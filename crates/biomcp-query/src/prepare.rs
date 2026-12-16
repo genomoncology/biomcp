@@ -272,9 +272,36 @@ fn unsupported(action: &Action) -> Option<UsageError> {
         && query.section() == Some(biomcp_types::CellLineSection::All)
         && (query.section_limit().is_some() || query.section_offset() != 0)
     {
-        return Some(UsageError::message(
-            biomcp_types::ErrorMessage::CellLineAllPaging,
-        ));
+        let id = match query.id() {
+            biomcp_types::CellLineInput::Accession(id) => id.to_string(),
+            biomcp_types::CellLineInput::Source(id) => id.to_string(),
+        };
+        let valid_values = match [
+            biomcp_types::CellLineSection::Names,
+            biomcp_types::CellLineSection::Identity,
+            biomcp_types::CellLineSection::Xrefs,
+            biomcp_types::CellLineSection::Variants,
+            biomcp_types::CellLineSection::Chembl,
+        ]
+        .into_iter()
+        .map(|section| section.as_str().parse())
+        .collect::<Result<Vec<biodata::Text>, _>>()
+        {
+            Ok(values) if !values.is_empty() => Some(values.into()),
+            _ => None,
+        };
+        return Some(UsageError::Arguments(biomcp_types::UsageArguments {
+            argument: Some("section".into()),
+            message: Some(biomcp_types::ErrorMessage::CellLineAllPaging),
+            valid_values,
+            next: vec![biomcp_types::Step {
+                kind: biomcp_types::StepKind::Configure,
+                args: ["get", "cell-line", id.as_str(), "all"]
+                    .map(Into::into)
+                    .into(),
+                options: Default::default(),
+            }],
+        }));
     }
     if disease_unsupported(action) {
         return Some(disease_sources(action));

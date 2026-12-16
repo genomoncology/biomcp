@@ -17,4 +17,8 @@ steps:
       /sources/0/notices/*/message:
         includes: The Europe PMC search exceeded BioMCP's wait limit before a usable reply arrived.
       /next/0/arguments/search/source: [pubmed]
-      /next/1/kind: fresh
+      /next/1/kind: restart
+      /next/1/name: article
+      /next/1/arguments/search/source: [europepmc]
+      /next/*/kind:
+        excludes: fresh

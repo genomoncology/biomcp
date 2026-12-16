@@ -1,0 +1,14 @@
+feature: trial-search
+story: A zero-hit trial acronym search emits request-guidance suggesting general text search with --query.
+live_check: "configured replay: synthetic zero-hit ClinicalTrials.gov acronym search"
+verified: Synthetic zero-hit ClinicalTrials.gov search reply with retained version reply.
+replay: trial/acronym-zero-hit
+steps:
+  - run: [search, trial, --acronym, NOTFOUND, --limit, "5"]
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/*/kind:
+        includes: request-guidance
+      /sources/0/notices/*/message:
+        includes: "--acronym searches only ClinicalTrials.gov's registry acronym field. Many trial acronyms appear only in the study title; try general text search with --query (or positional text) instead."

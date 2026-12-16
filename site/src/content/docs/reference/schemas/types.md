@@ -822,8 +822,8 @@ One exact identity and an optional bounded named section.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | [Reply_CellLineInput](#reply_celllineinput) | One exact primary accession or qualified source ID. |
-| `section` | [Reply_CellLineSection](#reply_celllinesection) | Omit for the default card; all returns bounded first pages without an assay count. Optional. |
-| `section_limit` | integer (uint32) | Explicit row limit for each requested collection; native variation defaults to three. Optional. |
+| `section` | [Reply_CellLineSection](#reply_celllinesection) | Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count. Optional. |
+| `section_limit` | integer (uint32) | Row limit (1–100) for one named section; not with all (native variation defaults to 3, others to 5). Optional. |
 | `section_offset` | integer (uint32) | Offset within each independently requested collection. Optional. |
 
 ### Reply_CellLineHeader

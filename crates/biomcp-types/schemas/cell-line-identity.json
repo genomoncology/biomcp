@@ -77,13 +77,13 @@
         },
         "section": {
           "$ref": "#/$defs/Reply_CellLineSection",
-          "description": "Omit for the default card; all returns bounded first pages without an assay count.",
+          "description": "Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.",
           "x-positional": 1
         },
         "section_limit": {
-          "description": "Explicit row limit for each requested collection; native variation defaults to three.",
+          "description": "Row limit (1–100) for one named section; not with all (native variation defaults to 3, others to 5).",
           "format": "uint32",
-          "maximum": 25,
+          "maximum": 100,
           "minimum": 1,
           "type": "integer"
         },

@@ -1810,13 +1810,13 @@
         },
         "section": {
           "$ref": "#/$defs/CellLineSection",
-          "description": "Omit for the default card; all returns bounded first pages without an assay count.",
+          "description": "Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.",
           "x-positional": 1
         },
         "section_limit": {
-          "description": "Explicit row limit for each requested collection; native variation defaults to three.",
+          "description": "Row limit (1–100) for one named section; not with all (native variation defaults to 3, others to 5).",
           "format": "uint32",
-          "maximum": 25,
+          "maximum": 100,
           "minimum": 1,
           "type": "integer"
         },
@@ -6354,7 +6354,7 @@
           "default": [
             "pubmed"
           ],
-          "description": "Sources; default pubmed.\nSources to search in caller order, comma separated. Default: pubmed.\nSeveral sources take turns, remove duplicates and show every native rank.\npubmed: keywords with PubMed MeSH mapping; dropped words appear as notices.\neuropepmc: words in open full text and preprints; incidental mentions are possible.\nlitvar: exact variant publications; requires --variant and a protein change needs --gene; unresolved inputs return candidates.\nsemantic-scholar: broad discovery; a shared keyless pool may return 429; an optional free key raises the limit.\nlitsense: sentence resemblance, not a match; unrelated hits and timeouts are possible.\npubtator: entity and word search including full text; needs the right entity ID; --gene uses HGNC Entrez identity and cannot run without that join.",
+          "description": "Sources; default pubmed.\nSources to search in caller order, comma separated. Default: pubmed.\nSeveral sources take turns, remove duplicates and show every native rank.\npubmed: keywords with PubMed MeSH mapping; dropped words appear as notices.\neuropepmc: words in open full text and preprints; incidental mentions are possible.\nlitvar: exact variant publications; requires --variant and a protein change needs --gene; unresolved inputs return candidates.\nsemantic-scholar: broad discovery; a shared keyless pool may return 429; an optional free key raises the limit.\nlitsense: sentence resemblance on plain unquoted phrases (30% word overlap, not exact match; unrelated hits and timeouts are possible).\npubtator: entity and word search including full text; needs the right entity ID; --gene uses HGNC Entrez identity and cannot run without that join.",
           "items": {
             "$ref": "#/$defs/ArticleSource"
           },

@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get cell-line
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-16
 ---
 
 Get cell line details and cross-references. Sources: cellosaurus.
@@ -25,14 +25,14 @@ biomcp get cell-line [OPTIONS] <id> [section]
 
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
-| `--section-limit` | integer | no | min 1, max 25 |  | Explicit row limit for each requested collection; source variation defaults to three. Value form: integer; example: --section-limit 25. |
+| `--section-limit` | integer | no | min 1, max 100 |  | Row limit (1–100) for one named section; not with all (source variation defaults to 3, others to 5). Value form: integer; example: --section-limit 100. |
 | `--section-offset` | integer | no | min 0 |  | Offset within each independently requested collection. Value form: integer; example: --section-offset 1. |
 | `id` (position 1) | string | yes |  |  | One exact primary accession or qualified source ID.<br />Form: get cell-line ID SECTION; not --id. |
-| `section` (position 2) | string | no |  | `names`, `identity`, `xrefs`, `variants`, `chembl`, `all` | Omit for the default card; all returns bounded first pages… (full rule with the sections).<br />Form: get cell-line ID SECTION; not --section. |
+| `section` (position 2) | string | no |  | `names`, `identity`, `xrefs`, `variants`, `chembl`, `all` | Omit for the default card; all returns default first pages… (full rule with the sections).<br />Form: get cell-line ID SECTION; not --section. |
 
 ## Sections
 
-Omit for the default card; all returns bounded first pages without an assay count.
+Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.
 
 | Section | Description |
 | --- | --- |

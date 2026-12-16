@@ -114,7 +114,7 @@ struct GetFields {
     /// One exact primary accession or qualified source ID.
     #[cfg_attr(feature = "schema", schemars(extend("x-positional" = 0)))]
     id: CellLineInput,
-    /// Omit for the default card; all returns bounded first pages without an assay count.
+    /// Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.
     #[serde(
         default,
         deserialize_with = "crate::query::present",
@@ -122,13 +122,13 @@ struct GetFields {
     )]
     #[cfg_attr(feature = "schema", schemars(with = "CellLineSection", extend("x-positional" = 1)))]
     section: Option<CellLineSection>,
-    /// Explicit row limit for each requested collection; native variation defaults to three.
+    /// Row limit (1–100) for one named section; not with all (native variation defaults to 3, others to 5).
     #[serde(
         default,
         deserialize_with = "crate::query::present",
         skip_serializing_if = "Option::is_none"
     )]
-    #[cfg_attr(feature = "schema", schemars(with = "u32", range(min = 1, max = 25)))]
+    #[cfg_attr(feature = "schema", schemars(with = "u32", range(min = 1, max = 100)))]
     section_limit: Option<u32>,
     /// Offset within each independently requested collection.
     #[serde(default)]
@@ -138,7 +138,7 @@ crate::query::validation::checked_query!(CellLineGet, GetFields);
 impl TryFrom<GetFields> for CellLineGet {
     type Error = QueryInvalid;
     fn try_from(v: GetFields) -> Result<Self, Self::Error> {
-        if v.section_limit.is_some_and(|n| !(1..=25).contains(&n)) {
+        if v.section_limit.is_some_and(|n| !(1..=100).contains(&n)) {
             return Err(QueryInvalid::new(&["section_limit"]));
         }
         Ok(Self(v))

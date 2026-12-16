@@ -224,12 +224,42 @@ fn pool_error(query: &ArticleSearch, mismatch: bool, out: &mut Outcome) {
         false,
     ));
 }
+/// Whether a live Europe PMC search timed out without any stale or other failed source.
+pub(super) fn live_europepmc_timeout(query: &ArticleSearch, out: &Outcome) -> bool {
+    if !query
+        .sources()
+        .contains(&biomcp_types::ArticleSource::Europepmc)
+    {
+        return false;
+    }
+    let mut saw_timeout = false;
+    for source in &out.sources {
+        if source.state == biomcp_types::SourceState::Stale {
+            return false;
+        }
+        if source.state == biomcp_types::SourceState::Failed {
+            if source.source == biomcp_types::Source::EuropePmc
+                && source.reason == Some(biomcp_types::Reason::DeadlineExceeded)
+            {
+                saw_timeout = true;
+            } else {
+                return false;
+            }
+        }
+    }
+    saw_timeout
+}
 fn retry(query: &ArticleSearch, pool: Option<Text>, out: &mut Outcome) {
+    let (kind, fresh) = if pool.is_none() && live_europepmc_timeout(query, out) {
+        (StepKind::Restart, false)
+    } else {
+        (StepKind::Fresh, true)
+    };
     out.next.push(crate::next::Step::run(
-        StepKind::Fresh,
+        kind,
         &next::search_sources(query),
         Request::SearchArticle(query.page(query.offset(), pool)),
-        true,
+        fresh,
     ));
 }
 fn empty(body: ReplyData) -> Outcome {

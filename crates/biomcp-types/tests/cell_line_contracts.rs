@@ -81,7 +81,7 @@ fn requests_reject_bad_bounds_and_identities_before_io() {
     }
     for section in ["names", "identity", "xrefs", "variants", "chembl", "all"] {
         roundtrip::<CellLineGet>(
-            json!({"id":"CVCL_2119","section":section,"section_limit":25,"section_offset":2}),
+            json!({"id":"CVCL_2119","section":section,"section_limit":100,"section_offset":2}),
         )
         .unwrap();
     }
@@ -91,7 +91,7 @@ fn requests_reject_bad_bounds_and_identities_before_io() {
         json!({"id":"CVCL_12"}),
         json!({"id":["CVCL_2119","CVCL_0004"]}),
         json!({"id":"CVCL_2119","section_limit":0}),
-        json!({"id":"CVCL_2119","section_limit":26}),
+        json!({"id":"CVCL_2119","section_limit":101}),
         json!({"id":"CVCL_2119","section_offset":-1}),
         json!({"id":"CVCL_2119","section":"drug_response"}),
     ] {
