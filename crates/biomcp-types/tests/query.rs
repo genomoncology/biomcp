@@ -129,3 +129,102 @@ fn every_civic_filter_choice_maps_onto_biodata_vocabulary() {
         .collect();
     assert_eq!(mapped.len(), significances.len(), "{mapped:?}");
 }
+
+#[test]
+fn article_drug_name_input_skips_boolean_quoted_fielded_and_long_free_text() {
+    use biomcp_types::ArticleSearch;
+    for (input, expected) in [
+        (json!({"drug": "osimertinib"}), Some("osimertinib")),
+        (json!({"drug": "(S)-warfarin"}), Some("(S)-warfarin")),
+        (
+            json!({"text": "(\"EGFR exon 20\" OR \"KRAS G12C\")", "drug": "amivantamab"}),
+            Some("amivantamab"),
+        ),
+        (json!({"text": "imatinib"}), Some("imatinib")),
+        (json!({"text": "EX-66"}), Some("EX-66")),
+        (
+            json!({"text": "Canonical therapy"}),
+            Some("Canonical therapy"),
+        ),
+        (
+            json!({"text": "liposomal doxorubicin hydrochloride"}),
+            Some("liposomal doxorubicin hydrochloride"),
+        ),
+        (json!({"text": "BRAF OR NRAS"}), None),
+        (json!({"text": "imatinib AND resistance"}), None),
+        (json!({"text": "EGFR NOT exon19"}), None),
+        (json!({"text": "efficacy and safety"}), None),
+        (json!({"text": "\"EGFR exon 20\""}), None),
+        (json!({"text": "(osimertinib OR erlotinib)"}), None),
+        (json!({"text": "osimertinib[Title/Abstract]"}), None),
+        (json!({"text": "TITLE:melanoma"}), None),
+        (json!({"text": "kinase*"}), None),
+        (
+            json!({"text": "acquired resistance mechanisms to osimertinib"}),
+            None,
+        ),
+        (json!({"text": "mechanisms of acquired resistance"}), None),
+    ] {
+        let query: ArticleSearch = serde_json::from_value(input.clone()).unwrap();
+        assert_eq!(
+            query.drug_name_input().map(Text::as_str),
+            expected,
+            "input: {input}"
+        );
+    }
+}
+
+#[test]
+fn strict_pubmed_preserves_boolean_phrases_parens_fields_and_skips_connectors() {
+    use biomcp_types::ArticleSearch;
+    for (input, expected) in [
+        (
+            json!({"text": "BRAF V600E"}),
+            Some("BRAF[Title/Abstract] AND V600E[Title/Abstract]"),
+        ),
+        (
+            json!({"text": "mechanisms of resistance in melanoma"}),
+            Some(
+                "mechanisms[Title/Abstract] AND resistance[Title/Abstract] AND melanoma[Title/Abstract]",
+            ),
+        ),
+        (
+            json!({"text": "(\"EGFR exon 20\" OR \"exon 20 insertion\") AND (amivantamab OR mobocertinib) of cancer"}),
+            Some(
+                "(\"EGFR exon 20\"[Title/Abstract] OR \"exon 20 insertion\"[Title/Abstract]) AND (amivantamab[Title/Abstract] OR mobocertinib[Title/Abstract]) AND cancer[Title/Abstract]",
+            ),
+        ),
+        (
+            json!({"text": "BRAF OR KRAS NOT NRAS"}),
+            Some("BRAF[Title/Abstract] OR KRAS[Title/Abstract] NOT NRAS[Title/Abstract]"),
+        ),
+        (
+            json!({"text": "BRAF[Title/Abstract] AND melanoma[Title/Abstract]"}),
+            None,
+        ),
+        (
+            json!({"text": "BRAF[MeSH] AND resistance of tumor"}),
+            Some("BRAF[MeSH] AND resistance[Title/Abstract] AND tumor[Title/Abstract]"),
+        ),
+        (
+            json!({"text": "\"non-small cell\"[tiab] OR NSCLC"}),
+            Some("\"non-small cell\"[tiab] OR NSCLC[Title/Abstract]"),
+        ),
+        (
+            json!({"text": "ALL AND NO"}),
+            Some("ALL[Title/Abstract] AND NO[Title/Abstract]"),
+        ),
+        (
+            json!({"gene": "BRAF", "text": "V600E OR V600K"}),
+            Some("BRAF[Title/Abstract] AND (V600E[Title/Abstract] OR V600K[Title/Abstract])"),
+        ),
+        (json!({"text": "of the in"}), None),
+        (json!({"text": "(BRAF OR KRAS"}), None),
+        (json!({"text": "\"unclosed phrase"}), None),
+        (json!({"text": "BRAF OR"}), None),
+    ] {
+        let query: ArticleSearch = serde_json::from_value(input.clone()).unwrap();
+        let actual = query.strict_pubmed().map(|strict| strict.words());
+        assert_eq!(actual.as_deref(), expected, "input: {input}");
+    }
+}

@@ -442,3 +442,100 @@ fn stale_summary_fallback_stays_partial_when_its_page_is_read_offline() {
     };
     assert!(body.items.iter().all(|i| i.header.is_some()));
 }
+
+fn delayed_litsense_recordings(root: &std::path::Path) -> PathBuf {
+    let recordings = root.join("recordings");
+    let source_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/replies/article/litsense/full-window");
+    recording_support::copy_capture(&source_dir, &recordings, |_, record| {
+        if record["url"]
+            .as_str()
+            .is_some_and(|url| url.contains("esummary"))
+        {
+            let exchanges = record["exchanges"].as_array_mut().unwrap();
+            let first = exchanges.first_mut().unwrap();
+            let retry_exchange = first.clone();
+            first
+                .as_object_mut()
+                .unwrap()
+                .insert("delay_ms".into(), 14_000.into());
+            exchanges.push(retry_exchange);
+        }
+    })
+    .unwrap();
+    recordings
+}
+
+#[test]
+fn litsense_preserves_hits_as_partial_when_pubmed_hydration_times_out() {
+    let directory = tempfile::tempdir().unwrap();
+    let recordings = delayed_litsense_recordings(directory.path());
+    let cache = ReplayCache::temporary().unwrap();
+    let fetch = Fetch::open(FetchConfig {
+        mode: Mode::Replay { dir: recordings },
+        replay_cache: Some(cache),
+        cache_owners: vec![biomcp_query::store::OWNER],
+        ..Default::default()
+    })
+    .unwrap();
+    let query = serde_json::from_str::<ArticleSearch>(
+        r#"{"text":"xqzvw zzyzxq kinase","exact_term":true,"source":["litsense"]}"#,
+    )
+    .unwrap()
+    .without_access_lookup();
+    let first = run_within(&fetch, query, false, Duration::from_secs(5));
+    assert_eq!(first.local, None);
+    assert_eq!(first.status(), Status::Partial);
+    let page_info = first.page.as_ref().unwrap();
+    assert_eq!((page_info.total, page_info.returned), (7, 7));
+    let pool = page_info.pool.as_ref().unwrap();
+    let ReplyData::ArticlePage {
+        body: Some(body), ..
+    } = &first.body
+    else {
+        panic!("article page: {:?}", first.body);
+    };
+    assert_eq!(body.items.len(), 7, "all matched LitSense hits survive");
+    assert!(
+        body.items
+            .iter()
+            .all(|item| item.pmid.is_some() && item.header.is_none())
+    );
+    let litsense = first
+        .sources
+        .iter()
+        .find(|s| s.source == biomcp_types::Source::LitSense)
+        .unwrap();
+    assert_eq!(litsense.state, biomcp_types::SourceState::Ok);
+    assert_eq!(litsense.retrieved_count, Some(7));
+    let pubmed = first
+        .sources
+        .iter()
+        .find(|s| s.source == biomcp_types::Source::PubMed)
+        .unwrap();
+    assert_eq!(pubmed.state, biomcp_types::SourceState::Failed);
+    assert_eq!(pubmed.reason, Some(biomcp_types::Reason::DeadlineExceeded));
+    assert!(pubmed.notices.iter().any(|notice| matches!(
+        notice,
+        biomcp_types::SourceNotice::RequestGuidance { message, .. }
+            if message.contains("PubMed title hydration failed")
+    )));
+    let biomcp_query::Action::Run {
+        request: Request::SearchArticle(retry),
+        fresh: true,
+    } = first
+        .next
+        .iter()
+        .find(|step| step.0 == biomcp_types::StepKind::Fresh)
+        .unwrap()
+        .1
+        .clone()
+    else {
+        panic!("fresh retry retains pool");
+    };
+    assert_eq!(retry.pool(), Some(&pool.id));
+    let (hydrated_page, hydrated_body) =
+        page(run_within(&fetch, retry, true, Duration::from_secs(30)));
+    assert_eq!(hydrated_page.returned, 7);
+    assert!(hydrated_body.items.iter().all(|item| item.header.is_some()));
+}

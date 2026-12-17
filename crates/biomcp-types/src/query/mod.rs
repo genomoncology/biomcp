@@ -2,6 +2,7 @@
 mod article;
 mod article_filter;
 mod article_get;
+mod article_strict;
 mod article_supplement;
 pub use article::{ArticleSearch, ArticleSort, ArticleSource, ArticleType, RetractionFilter};
 pub use article_filter::ArticleFilter;

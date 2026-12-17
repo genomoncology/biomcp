@@ -1,6 +1,7 @@
 # 1563 — Preserve LitSense hits on PubMed hydration timeout and fix Boolean article query expansion and strict_pubmed
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: db3cfbb67e8ca231722e183efb93aef8bad24486
 
 ## Problem
 

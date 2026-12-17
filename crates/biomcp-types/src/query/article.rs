@@ -408,9 +408,14 @@ impl ArticleSearch {
         value.0.no_access_lookup = true;
         value
     }
-    /// Resolve a whole drug selector, or the whole positional term.
+    /// Resolve a whole drug selector, or a short plain positional term that could be a drug name.
     pub fn drug_name_input(&self) -> Option<&Text> {
-        self.0.drug.as_ref().or(self.0.text.as_ref())
+        self.0.drug.as_ref().or_else(|| {
+            self.0
+                .text
+                .as_ref()
+                .filter(|text| super::article_strict::drug_name_candidate(text.as_str()))
+        })
     }
     /// Replace only the selector that supplied the whole drug name with the resolver's term.
     pub fn with_drug_term(&self, term: &crate::SearchName) -> crate::ResolvedSearch<Self> {
@@ -534,25 +539,17 @@ impl ArticleSearch {
     }
     /// Offer PubMed title/abstract terms without relying on phrase interpretation.
     pub fn strict_pubmed(&self) -> Option<Self> {
-        let mut words = self.words();
-        if let Some(gene) = self.gene() {
-            words = format!("{gene} {words}");
-        }
-        if words.contains('[') || words.contains(']') {
-            return None;
-        }
-        let terms: Vec<_> = words
-            .split_whitespace()
-            .map(|word| word.trim_matches('"'))
-            .filter(|word| !word.is_empty())
-            .map(|word| format!("{word}[Title/Abstract]"))
-            .collect();
-        if terms.is_empty() {
-            return None;
-        }
+        let gene = self.gene().map(ToString::to_string);
+        let text = super::article_strict::strict_pubmed_text([
+            gene.as_deref(),
+            self.0.text.as_ref().map(Text::as_str),
+            self.0.variant.as_ref().map(Text::as_str),
+            self.0.drug.as_ref().map(Text::as_str),
+            self.0.disease.as_ref().map(Text::as_str),
+        ])?;
         let mut value = self.page(0, None);
         value.0.source = Box::new([ArticleSource::Pubmed]);
-        value.0.text = Some(Text::new(&terms.join(" AND ")).ok()?);
+        value.0.text = Some(text);
         value.0.gene = None;
         value.0.variant = None;
         value.0.drug = None;

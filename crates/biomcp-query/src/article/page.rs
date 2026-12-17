@@ -123,15 +123,7 @@ pub(super) fn read<'a>(
                     status::append(&mut out.problems, mapped.problems);
                 }
             }
-            Err(error) => {
-                let source = status::source(Source::PubMed, report, Some(error));
-                replace_source(out, source, &pool.sources);
-                if !disabled(error) {
-                    crate::status::item(out, false, true, false);
-                    query.retry(Some(pool.info.id.clone()), out);
-                    return Err(error);
-                }
-            }
+            Err(error) => hydration_failed(query, pool, report, error, out)?,
         }
     }
     let (failed_lookups, answered) =
@@ -148,8 +140,52 @@ pub(super) fn read<'a>(
     }
     Ok(())
 }
+const HYDRATION_FAILED_NOTICE: &str =
+    "Matched articles were kept; PubMed title hydration failed, so untitled rows omit headers.";
+
 fn disabled(error: RequestError) -> bool {
     matches!(error, RequestError::Source(e) if e.reason == biomcp_types::Reason::Disabled)
+}
+
+/// Whether at least one primary searched source other than PubMed answered this pool.
+fn has_answered_non_pubmed_source(
+    query: Cursor<'_>,
+    searched: &[biomcp_types::SourceOutcome],
+) -> bool {
+    let asked = query.sources();
+    searched.iter().any(|s| {
+        s.source != Source::PubMed
+            && asked.contains(&s.source)
+            && matches!(
+                s.state,
+                biomcp_types::SourceState::Ok | biomcp_types::SourceState::Stale
+            )
+    })
+}
+
+/// Record a failed PubMed title read; return `Err(error)` only when no other asked source answered.
+fn hydration_failed(
+    query: Cursor<'_>,
+    pool: &Pool,
+    report: biomcp_fetch::LegReport,
+    error: RequestError,
+    out: &mut Outcome,
+) -> Result<(), RequestError> {
+    let mut source = status::source(Source::PubMed, report, Some(error));
+    let preserve = !disabled(error)
+        && status::local(error).is_none()
+        && has_answered_non_pubmed_source(query, &pool.sources);
+    if preserve {
+        source.guide(HYDRATION_FAILED_NOTICE);
+    }
+    replace_source(out, source, &pool.sources);
+    if disabled(error) || preserve {
+        Ok(())
+    } else {
+        crate::status::item(out, false, true, false);
+        query.retry(Some(pool.info.id.clone()), out);
+        Err(error)
+    }
 }
 fn keep_source(out: &mut Outcome, source: &biomcp_types::SourceOutcome) {
     if let Some(current) = out.sources.iter_mut().find(|s| s.source == Source::PubMed) {
@@ -291,8 +327,11 @@ fn finish(query: Cursor<'_>, pool: &Pool, rows: Vec<StoredItem>, out: &mut Outco
         super::next::search(search, total, partial, out);
     }
     if partial {
+        let asked_failed = out.sources.iter().any(|s| {
+            query.sources().contains(&s.source) && s.state == biomcp_types::SourceState::Failed
+        });
         query.retry(
-            if stale || failed || missing_external {
+            if stale || asked_failed || missing_external {
                 None
             } else {
                 Some(pool.info.id.clone())
@@ -487,7 +526,10 @@ fn live_titles<'a>(
             status::append(&mut out.problems, mapped.problems);
         }
         Err(error) => {
-            let source = status::source(Source::PubMed, leg.finish(), Some(error));
+            let mut source = status::source(Source::PubMed, leg.finish(), Some(error));
+            if !disabled(error) {
+                source.guide(HYDRATION_FAILED_NOTICE);
+            }
             let searched = out.sources.clone();
             replace_source(out, source, &searched);
         }

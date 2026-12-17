@@ -536,7 +536,8 @@ pub(crate) fn compact(
     parts.join("; ")
 }
 
-/// Keep disabled article providers and exact terms outside drug-name resolution.
+/// Keep disabled article providers, exact terms and non-drug free-text queries outside drug-name
+/// resolution.
 pub(crate) fn article<'a>(
     cx: &Ctx<'a>,
     query: &biomcp_types::ArticleSearch,

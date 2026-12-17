@@ -25,6 +25,17 @@ pub(super) fn trials() -> Vec<Trial> {
         litsense_404(false).map_err(Into::into)
     }));
     trials.push(trial(
+        "article-search/litsense-pubmed-hydration-failure-preserves-hits",
+        || litsense_hydration_failure().map_err(Into::into),
+    ));
+    trials.push(trial("article-search/boolean-query-skips-mychem", || {
+        boolean_query_skips_mychem().map_err(Into::into)
+    }));
+    trials.push(trial(
+        "article-search/strict-pubmed-boolean-disambiguate",
+        || strict_pubmed_boolean_disambiguate().map_err(Into::into),
+    ));
+    trials.push(trial(
         "drug-native-sources/opentargets-native-mapped-boundaries",
         || opentargets().map_err(Into::into),
     ));
@@ -303,6 +314,180 @@ fn litsense_404(empty_overlap: bool) -> Result<(), String> {
         return Err(format!(
             "LitSense generic 404 did not fail as expected: {value}"
         ));
+    }
+    Ok(())
+}
+
+fn source_outcome<'a>(value: &'a Value, name: &str) -> Result<&'a Value, String> {
+    value
+        .get("sources")
+        .and_then(Value::as_array)
+        .and_then(|rows| rows.iter().find(|v| v.get("source") == Some(&json!(name))))
+        .ok_or_else(|| format!("missing {name} source outcome"))
+}
+
+fn litsense_hydration_failure() -> Result<(), String> {
+    let stub = Stub::with_headers(
+        &["www.ncbi.nlm.nih.gov", "eutils.ncbi.nlm.nih.gov"],
+        |_| "application/json",
+        |request| {
+            if request.contains("/research/litsense2-api/api/sentences/") {
+                return Ok(json!([
+                    {"pmid": 17611497, "section": "ABSTRACT", "text": "First synthetic LitSense sentence."},
+                    {"pmid": 28944238, "section": "RESULTS", "text": "Second synthetic LitSense sentence."}
+                ])
+                .to_string());
+            }
+            if request.contains("esummary.fcgi") {
+                return Ok(r#"{"error":"upstream timeout"}"#.into());
+            }
+            Err(format!("unexpected request: {request}"))
+        },
+        |_, bytes| bytes,
+        |request| {
+            if request.contains("esummary.fcgi") {
+                503
+            } else {
+                200
+            }
+        },
+        |_| String::new(),
+    )?;
+    let env = environment(&stub)?;
+    let args = [
+        "search",
+        "article",
+        "rare phrase",
+        "--source",
+        "litsense",
+        "--exact-term",
+        "--no-access-lookup",
+    ]
+    .map(str::to_owned)
+    .to_vec();
+    let result = invoke(&env, args, 0);
+    let requests = stub.finish()?;
+    record_requests(&requests)?;
+    let value = result?;
+    let items = value
+        .pointer("/result/items")
+        .and_then(Value::as_array)
+        .ok_or("missing items")?;
+    let pubmed = source_outcome(&value, "pubmed")?;
+    let litsense = source_outcome(&value, "litsense")?;
+    let has_incomplete_pubmed = value
+        .get("incomplete")
+        .and_then(Value::as_array)
+        .is_some_and(|rows| {
+            rows.iter()
+                .any(|row| row.get("source") == Some(&json!("pubmed")))
+        });
+    if value.get("status") != Some(&json!("partial"))
+        || items.len() != 2
+        || items.first().and_then(|item| item.get("pmid")) != Some(&json!("17611497"))
+        || items.get(1).and_then(|item| item.get("pmid")) != Some(&json!("28944238"))
+        || items
+            .first()
+            .and_then(|item| item.pointer("/sentence/text"))
+            != Some(&json!("First synthetic LitSense sentence."))
+        || litsense.get("state") != Some(&json!("ok"))
+        || pubmed.get("state") != Some(&json!("failed"))
+        || !has_incomplete_pubmed
+    {
+        return Err(format!(
+            "LitSense hits did not survive PubMed hydration failure cleanly: {value}"
+        ));
+    }
+    Ok(())
+}
+
+fn boolean_query_skips_mychem() -> Result<(), String> {
+    let stub = Stub::for_sources(
+        &["eutils.ncbi.nlm.nih.gov", "mychem.info"],
+        |_| "application/json",
+        |request| {
+            if request.contains("/v1/query") || request.contains("/v1/chem") {
+                return Err(format!(
+                    "Boolean article query must not call mychem: {request}"
+                ));
+            }
+            if request.contains("esearch.fcgi") {
+                return Ok(
+                    r#"{"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"0","retmax":"0","retstart":"0","idlist":[],"translationset":[],"querytranslation":""}}"#
+                        .into(),
+                );
+            }
+            Err(format!("unexpected request: {request}"))
+        },
+    )?;
+    let env = environment(&stub)?;
+    let args = [
+        "search",
+        "article",
+        "--query",
+        "(\"EGFR exon 20\" OR \"exon 20 insertion\") AND amivantamab",
+        "--source",
+        "pubmed",
+        "--no-access-lookup",
+    ]
+    .map(str::to_owned)
+    .to_vec();
+    let result = invoke(&env, args, 0);
+    let requests = stub.finish()?;
+    record_requests(&requests)?;
+    let value = result?;
+    if value.get("status") != Some(&json!("complete")) {
+        return Err(format!("expected complete Boolean search: {value}"));
+    }
+    if requests.iter().any(|(host, _)| host == "mychem.info") {
+        return Err(format!("mychem was called for Boolean query: {requests:?}"));
+    }
+    Ok(())
+}
+
+fn strict_pubmed_boolean_disambiguate() -> Result<(), String> {
+    let stub = Stub::for_sources(
+        &["eutils.ncbi.nlm.nih.gov", "mychem.info"],
+        |_| "application/json",
+        |request| {
+            if request.contains("esearch.fcgi") {
+                return Ok(
+                    r#"{"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"0","retmax":"0","retstart":"0","idlist":[],"translationset":[],"querytranslation":"","warninglist":{"phrasesignored":["of"],"quotedphrasesnotfound":["\"EGFR exon 20\""]}}}"#
+                        .into(),
+                );
+            }
+            Err(format!("unexpected request: {request}"))
+        },
+    )?;
+    let env = environment(&stub)?;
+    let args = [
+        "search",
+        "article",
+        "--query",
+        "(\"EGFR exon 20\" OR \"exon 20 insertion\") AND mechanisms of resistance",
+        "--source",
+        "pubmed",
+        "--no-access-lookup",
+    ]
+    .map(str::to_owned)
+    .to_vec();
+    let result = invoke(&env, args, 0);
+    let requests = stub.finish()?;
+    record_requests(&requests)?;
+    let value = result?;
+    let next = value
+        .pointer("/next/0")
+        .ok_or_else(|| format!("missing disambiguate followup: {value}"))?;
+    let expected = "(\"EGFR exon 20\"[Title/Abstract] OR \"exon 20 insertion\"[Title/Abstract]) AND mechanisms[Title/Abstract] AND resistance[Title/Abstract]";
+    let args_json = next.get("args").and_then(Value::as_array);
+    let has_expected = args_json.is_some_and(|list| list.contains(&json!(expected)));
+    let serialized = next.to_string();
+    if next.get("kind") != Some(&json!("disambiguate"))
+        || !has_expected
+        || serialized.contains("OR[Title/Abstract]")
+        || serialized.contains("of[Title/Abstract]")
+    {
+        return Err(format!("corrupted strict_pubmed followup: {next}"));
     }
     Ok(())
 }
