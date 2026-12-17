@@ -128,6 +128,7 @@ fn choices(name: &str, message: biomcp_types::ErrorMessage) -> Option<Box<[bioda
         LabelHistoryOffsetSection, LabelHistorySectionUnknown,
     };
     let values: Vec<&str> = match (name, message) {
+        ("offset", biomcp_types::ErrorMessage::ArticleTextPaging) => vec!["--find", "--variant"],
         (_, DrugsfdaSearchFilters) => vec!["query", "--applicant"],
         (_, DrugMarketsSourceUnknown) => biomcp_types::DrugMarketsGet::SOURCES
             .map(biomcp_types::DrugSource::as_str)

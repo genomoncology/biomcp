@@ -29,10 +29,15 @@ fn run(env: &Environment, args: &[&str], empty: bool) -> Check<Output> {
         }
     }
     let output = command.output()?;
-    if output.stdout.len() > maximum {
+    let measured = if args.first() == Some(&"help") {
+        super::reply_readback::cli_bytes(&output.stdout, &serde_json::from_slice(&output.stdout)?)?
+            .len()
+    } else {
+        output.stdout.len()
+    };
+    if measured > maximum {
         return Err(format!(
-            "housekeeping output exceeds measured ceiling: {} > {maximum}",
-            output.stdout.len()
+            "housekeeping output exceeds measured ceiling: {measured} > {maximum}"
         )
         .into());
     }

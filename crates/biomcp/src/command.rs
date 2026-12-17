@@ -88,7 +88,7 @@ fn dispatch_using(
         return usage(root, args, encoding);
     };
     if let Some(path) = parsed.help {
-        return help_response(root, path, encoding);
+        return help_response(root, path, encoding, args);
     }
     if let Action::KeyHelp(source) = action {
         return key_help(source, encoding);
@@ -198,11 +198,14 @@ pub(crate) fn execute(
             encoding,
         ),
         Action::QueryHelp(request) => {
-            help_response(root, crate::spell::command_words(&request), encoding)
+            help_response(root, crate::spell::command_words(&request), encoding, &[])
         }
-        Action::NetworkHelp(setting) => {
-            help_response(root, vec!["network".into(), setting.to_string()], encoding)
-        }
+        Action::NetworkHelp(setting) => help_response(
+            root,
+            vec!["network".into(), setting.to_string()],
+            encoding,
+            &[],
+        ),
         Action::StoreClean => maintenance::clean(fetch, encoding),
         Action::Health => maintenance::health(fetch, crate::config::budget(settings), encoding),
         Action::KeyHelp(source) => key_help(source, encoding),

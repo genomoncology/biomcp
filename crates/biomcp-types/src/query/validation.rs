@@ -1,6 +1,14 @@
 //! Checked argument identities shared by query constructors and input adapters.
 use serde::Deserializer;
 
+/// Keep only the names of selectors the caller supplied, in declaration order.
+pub(super) fn present_flags(flags: &[(&'static str, bool)]) -> Vec<&'static str> {
+    flags
+        .iter()
+        .filter_map(|&(name, set)| set.then_some(name))
+        .collect()
+}
+
 /// A query failed a typed input, cross-field rule or bound.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct QueryInvalid {

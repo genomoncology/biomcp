@@ -11,7 +11,30 @@ fn trial() -> libtest_mimic::Trial {
         check().map_err(Into::into)
     })
 }
+fn cli_help() -> Result<(), String> {
+    let env = Environment::new().map_err(|e| e.to_string())?;
+    for command in ["help search drug", "search drug --help", "--help"] {
+        let args = command
+            .split_whitespace()
+            .map(String::from)
+            .collect::<Vec<_>>();
+        let output = env
+            .command(env!("CARGO_BIN_EXE_biomcp"), &args)
+            .output()
+            .map_err(|e| e.to_string())?;
+        let json: Value = serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())?;
+        if !output.status.success()
+            || json.get("result").is_none()
+            || !output.stdout.starts_with(b"{\n  \"")
+        {
+            return Err(format!("{command} must print indented JSON"));
+        }
+    }
+    Ok(())
+}
+
 fn check() -> Result<(), String> {
+    cli_help()?;
     let mut failures = Vec::new();
     for mode in ["single", "typed"] {
         let env = Environment::new().map_err(|e| e.to_string())?;

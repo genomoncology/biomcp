@@ -212,9 +212,26 @@ fn command_start(globals: &Command, args: &[OsString], tolerate_unknown: bool) -
     index.min(args.len())
 }
 
+/// Accept the redundant CLI output flag without changing explicit format choices,
+/// saved note text, literal operands or the arguments accepted over MCP.
+pub(crate) fn cli_arguments(root: &Command, mut args: Vec<OsString>) -> Vec<OsString> {
+    let mut literal = false;
+    let mut note = false;
+    args.retain(|word| {
+        if literal || std::mem::take(&mut note) {
+            return true;
+        }
+        literal = word == "--";
+        note = word == "--note";
+        word != "--json"
+    });
+    let args = entity_first(root, args);
+    sections::reader_args(root, &args, "text").unwrap_or(args)
+}
+
 /// Entity-first words of a verb-first registry command run as that command.
 /// A path the parser already knows keeps its meaning, and other words are left for today's errors.
-pub(crate) fn entity_first(root: &Command, mut args: Vec<OsString>) -> Vec<OsString> {
+fn entity_first(root: &Command, mut args: Vec<OsString>) -> Vec<OsString> {
     let start = command_start(root, &args, false);
     let words = args
         .get(start..)

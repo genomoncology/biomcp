@@ -1,6 +1,7 @@
 use super::{Fields, MAX_FILTER_CHARS, VariantSearchField, VariantSearchSource};
 use crate::GeneSymbol;
 use crate::query::gene::QueryInvalid;
+use crate::query::validation::present_flags;
 use crate::query::variant_shorthand::parse_shorthand;
 
 impl Fields {
@@ -134,13 +135,6 @@ impl Fields {
             term.push_str(" AND _exists_:clinvar.variant_id");
         }
     }
-}
-
-fn present_flags(flags: &[(&'static str, bool)]) -> Vec<&'static str> {
-    flags
-        .iter()
-        .filter_map(|&(name, set)| set.then_some(name))
-        .collect()
 }
 
 // MyVariant query documentation, "Escaping reserved characters":

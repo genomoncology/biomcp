@@ -304,6 +304,15 @@ pub(super) fn check(
     expectations: &Expectations<'_>,
 ) -> Result<(), String> {
     let parsed = serde_json::from_slice::<Value>(stdout);
+    let measured = if let Ok(value) = &parsed
+        && step.max_bytes.is_some()
+        && step.run.is_some()
+        && stdout.ends_with(b"\n")
+    {
+        super::reply_readback::cli_bytes(stdout, value)?.len()
+    } else {
+        stdout.len()
+    };
     let terms_bytes = if let Ok(value) = &parsed
         && !step.full_output_bytes
     {
@@ -315,7 +324,7 @@ pub(super) fn check(
     ceiling(
         "stdout",
         "max_bytes",
-        stdout.len() - terms_bytes,
+        measured - terms_bytes,
         step.max_bytes.map(|v| v as u64),
     )?;
     offsets::check(stdout, step)?;

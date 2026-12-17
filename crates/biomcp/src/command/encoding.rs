@@ -77,13 +77,38 @@ impl Encoding {
         reply: impl serde::Serialize,
         status: crate::exit::Status,
     ) -> io::Result<Outcome> {
+        self.render(reply, status, None)
+    }
+    pub(crate) fn encode_help(
+        self,
+        reply: impl serde::Serialize,
+        documentation: &str,
+    ) -> io::Result<Outcome> {
+        self.render(reply, crate::exit::Status::Success, Some(documentation))
+    }
+    fn render(
+        self,
+        reply: impl serde::Serialize,
+        status: crate::exit::Status,
+        help_url: Option<&str>,
+    ) -> io::Result<Outcome> {
         let payload = match self {
             Self::Json => {
-                let mut bytes = serde_json::to_vec(&reply)?;
+                let mut bytes = if help_url.is_some() {
+                    serde_json::to_vec_pretty(&reply)?
+                } else {
+                    serde_json::to_vec(&reply)?
+                };
                 bytes.push(b'\n');
                 Payload::Bytes(bytes)
             }
-            Self::Markdown => Payload::Bytes(crate::view::markdown(&serde_json::to_value(reply)?)?),
+            Self::Markdown => {
+                let mut bytes = crate::view::markdown(&serde_json::to_value(reply)?)?;
+                if let Some(url) = help_url {
+                    bytes.extend_from_slice(format!("\n<{url}>\n").as_bytes());
+                }
+                Payload::Bytes(bytes)
+            }
             Self::Mcp => Payload::Value(serde_json::to_value(reply)?),
         };
         Ok(Outcome {
@@ -92,19 +117,6 @@ impl Encoding {
             encoding: self,
             diagnostic: None,
         })
-    }
-    pub(crate) fn encode_help(
-        self,
-        reply: impl serde::Serialize,
-        documentation: &str,
-    ) -> io::Result<Outcome> {
-        let mut outcome = self.encode(reply, crate::exit::Status::Success)?;
-        if matches!(self, Self::Markdown)
-            && let Payload::Bytes(bytes) = &mut outcome.payload
-        {
-            bytes.extend_from_slice(format!("\n<{documentation}>\n").as_bytes());
-        }
-        Ok(outcome)
     }
     pub(crate) fn schema(self, text: &str) -> io::Result<Outcome> {
         let payload = match self {

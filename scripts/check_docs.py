@@ -369,7 +369,7 @@ def registry_lengths(root):
 
 
 def drug_help_ceilings(root):
-    # Ticket 1121 limits these two JSON help pages to 9,000 bytes each.
+    # Ticket 1121 limits each complete JSON help page to 9,000 bytes including the newline, before CLI indentation.
     cap = 9_000
     path = root / "tests/cases/drug/help.yaml"
     steps = json.loads(path.read_text())["steps"]

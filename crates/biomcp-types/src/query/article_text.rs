@@ -1,4 +1,5 @@
 use super::gene::{QueryInvalid, present};
+use super::validation::present_flags;
 use crate::{ArticleInput, Text};
 use serde::{Deserialize, Serialize};
 /// Read body text. A bare PMID starts at part 1.
@@ -61,24 +62,22 @@ impl TryFrom<Fields> for ArticleText {
         if matches!(v.input, ArticleInput::Doi(_)) {
             return Err(QueryInvalid::new(&["input"]));
         }
-        if [
-            v.part.is_some(),
-            v.find.is_some(),
-            v.variant.is_some(),
-            v.save.is_some(),
-        ]
-        .into_iter()
-        .filter(|v| *v)
-        .count()
-            > 1
-        {
-            return Err(QueryInvalid::new(&["part", "find", "variant", "save"]));
+        let selectors = present_flags(&[
+            ("part", v.part.is_some()),
+            ("find", v.find.is_some()),
+            ("variant", v.variant.is_some()),
+            ("save", v.save.is_some()),
+        ]);
+        if selectors.len() > 1 {
+            return Err(QueryInvalid::new(&selectors));
         }
         if v.part == Some(0) {
             return Err(QueryInvalid::new(&["part"]));
         }
         if v.find.is_none() && v.variant.is_none() && v.offset != 0 {
-            return Err(QueryInvalid::new(&["part", "save", "offset"]));
+            return Err(
+                QueryInvalid::new(&["offset"]).with_message(crate::ErrorMessage::ArticleTextPaging)
+            );
         }
         if v.replace && v.save.is_none() {
             return Err(QueryInvalid::new(&["replace", "save"]));

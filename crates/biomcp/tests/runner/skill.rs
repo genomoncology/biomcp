@@ -39,6 +39,20 @@ fn check() -> Check {
     state(&env, "agent", "current")?;
     let target = env.root().join("agent/skills/biomcp");
     let guide = fs::read(target.join("SKILL.md"))?;
+    let description = std::str::from_utf8(&guide)?
+        .lines()
+        .find(|line| line.starts_with("description:"))
+        .ok_or("missing skill description")?;
+    for phrase in [
+        "clinical trials",
+        "FDA regulatory tables",
+        "labels",
+        "approvals",
+    ] {
+        if !description.contains(phrase) {
+            return Err(format!("skill description omits {phrase}").into());
+        }
+    }
     if target.join("use-cases").exists() {
         return Err("install wrote the worked examples, which no agent reads".into());
     }

@@ -54,7 +54,7 @@ fn run(arguments: Vec<std::ffi::OsString>) -> ExitCode {
             );
         }
     };
-    let args = grammar::entity_first(&root, arguments);
+    let args = grammar::cli_arguments(&root, arguments);
     let parsed = grammar::parse(&root, &args);
     let (format, path) = parsed.as_ref().map_or_else(
         |_| grammar::presentation(&root, &args).unwrap_or_default(),

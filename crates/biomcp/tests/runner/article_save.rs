@@ -142,6 +142,7 @@ fn text() -> Check {
         body.find("Introduction") < body.find("Discussion"),
         "Full text saves must preserve complete content and existing files"
     );
+    text_alias(&env, capture, &body)?;
     let original = body.as_bytes();
     fs::write(&path, b"caller content")?;
     command(&env, capture, &args("text", &folder), 2)?;
@@ -175,6 +176,26 @@ fn text() -> Check {
         fs::read_dir(folder)?.count(),
         2,
         "Full text saves must preserve complete content and existing files"
+    );
+    Ok(())
+}
+fn text_alias(env: &Environment, capture: &str, body: &str) -> Check {
+    let alias = env.root().join("alias.md");
+    let reader = [
+        "get",
+        "article",
+        "28944238",
+        "text",
+        "--save",
+        alias.to_str().ok_or("save path")?,
+        "--json",
+    ]
+    .map(String::from);
+    command(env, capture, &reader, 0)?;
+    assert_eq!(
+        fs::read(&alias)?,
+        body.as_bytes(),
+        "The get alias must save the same complete Markdown"
     );
     Ok(())
 }

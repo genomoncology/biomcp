@@ -27,9 +27,7 @@
         "/error/message": "error.option cannot be combined as given; valid_values lists the conflicting options",
         "/error/valid_values": [
           "--part",
-          "--find",
-          "--variant",
-          "--save"
+          "--find"
         ],
         "/next": {
           "count": 1
@@ -62,9 +60,7 @@
         "/error/message": "error.option cannot be combined as given; valid_values lists the conflicting options",
         "/error/valid_values": [
           "--part",
-          "--find",
-          "--variant",
-          "--save"
+          "--find"
         ],
         "/next": {
           "count": 1

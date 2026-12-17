@@ -1,6 +1,7 @@
 # 1565 — Polish SKILL.md, CLI syntax traps, and pretty-printed biomcp help
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: a0a11c9bfff98f182e47aa29c75124c8dabfb5ee
 
 ## Problem
 

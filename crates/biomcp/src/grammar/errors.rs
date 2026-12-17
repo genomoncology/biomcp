@@ -239,6 +239,9 @@ pub(super) fn parse_invalid(
     {
         return refusal;
     }
+    if let Some(refusal) = reader_refusal(root, &path, spelling, args) {
+        return refusal;
+    }
     if let Some(refusal) = super::source_refusal::for_command(root, &path, spelling, args) {
         return refusal;
     }
@@ -281,6 +284,59 @@ pub(super) fn parse_invalid(
         prefer_argument_error: false,
         dropped: false,
     }
+}
+
+/// A body part is not a search offset, and a fulltext outline is not a file.
+fn reader_refusal(
+    root: &Command,
+    path: &[&str],
+    spelling: Option<&str>,
+    args: &[std::ffi::OsString],
+) -> Option<super::ParseInvalid> {
+    use biomcp_types::ErrorMessage;
+    let option = spelling?.split('=').next()?;
+    let mut usage = UsageArguments {
+        argument: Some(option.into()),
+        next: vec![super::validation::help(path.iter().copied())],
+        ..Default::default()
+    };
+    match (path, option) {
+        (["get", "article"], "--save" | "--find") => {
+            let reader = super::sections::reader_args(root, args, "fulltext")?;
+            usage.message = Some(ErrorMessage::ArticleOutline);
+            usage.next = vec![
+                super::parse(root, &reader)
+                    .ok()
+                    .and_then(|parsed| {
+                        crate::spell::step(biomcp_types::StepKind::Configure, &parsed.action?).ok()
+                    })
+                    .unwrap_or_else(|| super::validation::help(["article", "text"])),
+            ];
+        }
+        (["article", "text"], "--limit") => {
+            usage.message = Some(ErrorMessage::ArticleTextPaging);
+            usage.valid_values = Some(
+                [
+                    biodata::Text::new("--part").ok()?,
+                    biodata::Text::new("--offset").ok()?,
+                ]
+                .into(),
+            );
+        }
+        (["get", "cell-line"], word) if !word.starts_with('-') => {
+            let schema = super::validation::schema("get", "cell-line")?;
+            usage.argument = Some("section".into());
+            usage.message = Some(ErrorMessage::CellLineMultipleSections);
+            usage.valid_values =
+                super::validation::accepted(&schema, schema.pointer("/properties/section")?);
+        }
+        _ => return None,
+    }
+    Some(super::ParseInvalid {
+        usage: Some(UsageError::Arguments(usage)),
+        prefer_argument_error: true,
+        ..Default::default()
+    })
 }
 
 fn parser_argument_refusal(

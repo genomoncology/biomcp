@@ -16,6 +16,36 @@ const SYNONYMS: &[(&str, &str, &str)] = &[
     ("article", "body", "fulltext"),
 ];
 
+/// Send reader options through the article text parser, including its selector
+/// conflicts and save policy. A bare section still follows get's batch rules.
+pub(super) fn reader_args(
+    root: &Command,
+    args: &[OsString],
+    section: &str,
+) -> Option<Vec<OsString>> {
+    let start = super::command_start(root, args, false);
+    let [verb, entity, id, word, rest @ ..] = args.get(start..)? else {
+        return None;
+    };
+    if verb != "get"
+        || entity != "article"
+        || id.to_str()?.starts_with('-')
+        || !word.to_str()?.eq_ignore_ascii_case(section)
+        || !rest.iter().take_while(|arg| *arg != "--").any(|arg| {
+            matches!(
+                arg.to_str().and_then(|s| s.split('=').next()),
+                Some("--find" | "--save")
+            )
+        })
+    {
+        return None;
+    }
+    let mut reader = args.get(..start)?.to_vec();
+    reader.extend(["article".into(), "text".into(), id.clone()]);
+    reader.extend_from_slice(rest);
+    Some(reader)
+}
+
 /// A single PMID followed by `text` takes the same reader path as `article text`.
 pub(super) fn article_text(
     verb: &str,
