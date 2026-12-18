@@ -7,6 +7,8 @@ mod source_age;
 
 #[path = "mcp_cache_fields.rs"]
 mod cache_fields;
+#[path = "compact_log.rs"]
+mod compact_log;
 #[path = "label_priority.rs"]
 mod label_priority;
 #[path = "mcp_local_reply.rs"]
@@ -142,6 +144,9 @@ fn discovery_trials() -> Vec<Trial> {
         }),
         transcript_trial(super::pool_contract::TYPED_CATALOG.0, || {
             typed_dispatch::check().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/compact-call-log", || {
+            compact_log::check().map_err(Into::into)
         }),
         transcript_trial("mcp-typed-discovery/compact-next-steps", || {
             typed_dispatch::followups().map_err(Into::into)

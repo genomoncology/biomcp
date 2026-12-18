@@ -28,11 +28,7 @@ pub(super) fn record(
     crate::output::diagnostic(line.as_bytes());
 }
 pub(super) fn line(params: &Value, duration: Duration, http: u16, reply: Option<&Value>) -> Value {
-    let tool = params
-        .get("name")
-        .and_then(Value::as_str)
-        .filter(|name| super::super::typed::served(name))
-        .unwrap_or("unknown");
+    let tool = tool(params);
     let content = reply.and_then(|reply| {
         reply
             .pointer("/result/structuredContent")
@@ -85,4 +81,19 @@ pub(super) fn line(params: &Value, duration: Duration, http: u16, reply: Option<
     failed.sort_by_key(Value::to_string);
     failed.dedup();
     json!({"event":"mcp_call", "tool":tool, "duration_ms":duration.as_millis(), "status":status, "failed_sources":failed})
+}
+
+/// The served tool a call runs: the compact dispatcher names it in its own arguments.
+fn tool(params: &Value) -> &str {
+    use super::super::{discovery, typed};
+    let name = params.get("name").and_then(Value::as_str);
+    if discovery::called(params) {
+        return name.unwrap_or("unknown");
+    }
+    let name = if name == Some(discovery::DISPATCH) {
+        params.pointer("/arguments/name").and_then(Value::as_str)
+    } else {
+        name
+    };
+    name.filter(|name| typed::served(name)).unwrap_or("unknown")
 }

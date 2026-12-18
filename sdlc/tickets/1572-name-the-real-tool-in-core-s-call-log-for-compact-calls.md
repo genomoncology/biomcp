@@ -1,6 +1,7 @@
 # 1572 — Name the real tool in core's call log for compact calls
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ed282cf77c618e07fabec21eefa8fa8fae7ab534
 
 ## Outcome
 
