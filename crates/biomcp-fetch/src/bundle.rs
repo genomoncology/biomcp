@@ -18,7 +18,7 @@ mod set;
 mod set_downloads;
 mod streamed;
 mod transfer;
-pub use set::{BundlePart, BundleSet, SetRow};
+pub use set::{BundlePart, BundleSet, SetRow, SetRows};
 pub(crate) mod store;
 use crate::{Fetch, Freshness, RequestError, SourceSpec};
 use std::marker::PhantomData;

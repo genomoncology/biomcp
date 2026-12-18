@@ -1,5 +1,6 @@
 //! Select one offline snapshot and import only validated newer releases.
 use super::decode::{FULL_ROSTER_SUFFIX, Release, ReleaseMonth, decode};
+use super::notice::{self, unavailable_notice};
 use super::stored::Stored;
 use crate::decl::BundleReply;
 use biomcp_fetch::{
@@ -13,8 +14,7 @@ const SOURCE: Source = Source::PurpleBook;
 pub(super) const NAME: &str = "purple-book";
 const PATH: &str = "/downloads";
 const MAX_FILE_BYTES: u64 = 4 * 1024 * 1024;
-pub(super) const HELP: &str = "FDA does not allow automatic download. Download the monthly CSV from \
-    https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH.";
+pub(super) use super::notice::HELP;
 
 /// Local Purple Book source identity and attribution.
 pub static SPEC: SourceSpec = SourceSpec {
@@ -128,19 +128,17 @@ pub fn search(leg: &Leg<'_>, query: &DrugSearch) -> Result<SnapshotSearch, Reque
     });
     let rows: Vec<_> = matches.map(|stored| stored.row).collect();
     let release_month = snapshot.month.label();
-    let guidance = if !snapshot.full_roster {
-        format!(
-            "This import contains only biosimilars. Reimport the complete {release_month} CSV to search all products. {HELP}"
-        )
-    } else if rows.is_empty() {
-        format!("Products approved or designated after {release_month} are not included. {HELP}")
-    } else {
-        String::new()
-    };
+    let notice = notice::for_search(
+        leg,
+        &snapshot.month,
+        &release_month,
+        snapshot.full_roster,
+        rows.is_empty(),
+    );
     Ok(SnapshotSearch {
         release_month: release_month.into(),
         rows,
-        notice: snapshot_notice(leg, &snapshot.month, &guidance),
+        notice,
     })
 }
 
@@ -191,7 +189,7 @@ pub fn sync_file(fetch: &Fetch, path: Option<&Path>) -> BundleReply {
         },
     };
     let notice = month.map_or_else(unavailable_notice, |month| {
-        snapshot_notice(&leg, &month, message)
+        notice::for_sync(&leg, &month, message)
     });
     BundleReply::Manual(result, notice)
 }
@@ -234,37 +232,4 @@ fn source_error(reason: Reason) -> RequestError {
         retry_after: None,
     }
     .into()
-}
-
-fn snapshot_notice(leg: &Leg<'_>, month: &ReleaseMonth, guidance: &str) -> SourceNotice {
-    let age = month.age_in_months(leg.utc_month());
-    let unit = if age == 1 { "month" } else { "months" };
-    let snapshot = format!(
-        "This is the {} Purple Book snapshot ({age} {unit} old).",
-        month.label()
-    );
-    notice(if guidance.is_empty() {
-        format!(
-            "{snapshot} FDA updates the list monthly. FDA downloads: {}{PATH}",
-            SPEC.base
-        )
-    } else {
-        format!("{snapshot} {guidance}")
-    })
-}
-
-/// Explain why a reply cannot state the age of an unread snapshot.
-pub fn unavailable_notice() -> SourceNotice {
-    notice(format!(
-        "The active Purple Book snapshot could not be read. FDA downloads: {}{PATH}",
-        SPEC.base
-    ))
-}
-
-fn notice(message: String) -> SourceNotice {
-    SourceNotice::RequestGuidance {
-        data_date: None,
-        message: message.into(),
-        retry_after_seconds: None,
-    }
 }

@@ -1,6 +1,6 @@
 use super::{SPEC, raw::Native};
 use biomcp_fetch::{
-    BundleInfo, BundlePart, BundleSet, Fetch, Find, Freshness, Leg, RequestError, RowFormat, SetRow,
+    BundlePart, BundleSet, Fetch, Find, Freshness, Leg, RequestError, RowFormat, SetRows,
 };
 use biomcp_types::SyncResult;
 use std::marker::PhantomData;
@@ -21,11 +21,8 @@ const SET: BundleSet<Native> = BundleSet {
 
 pub(super) const SCHEDULED: &[&dyn biomcp_fetch::ScheduledBundle] = &[&SET];
 
-pub(super) fn read(
-    leg: &Leg<'_>,
-    find: Find<'_>,
-) -> Result<(Vec<SetRow<Native>>, BundleInfo), RequestError> {
-    leg.stored_set_rows(&SET, find)
+pub(super) fn read(leg: &Leg<'_>, find: Find<'_>) -> Result<SetRows<Native>, RequestError> {
+    leg.stored_set_rows_refreshing(&SET, find)
 }
 /// Replace the complete validated two-table document atomically.
 pub fn sync(fetch: &Fetch) -> Result<crate::Mapped<SyncResult>, RequestError> {

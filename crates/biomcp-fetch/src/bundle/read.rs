@@ -336,7 +336,7 @@ impl Leg<'_> {
         }
         result
     }
-    fn import_predecessor(
+    pub(super) fn import_predecessor(
         &self,
         cache: &crate::cache::Cache,
         name: &str,

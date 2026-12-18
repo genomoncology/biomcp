@@ -62,7 +62,7 @@ pub use batch::MAX_BATCH_WORKERS;
 pub use bundle::{
     Bundle, BundleInfo, BundlePart, BundleRejection, BundleSet, BundleSync, DocumentMedia, Find,
     KeyKind, Keys, MAX_BUNDLE_BYTES, Row, RowFormat, ScheduledBundle, ScheduledRefresh, SetRow,
-    bundle_sha256, decode_bundle_document, encode_bundle_row,
+    SetRows, bundle_sha256, decode_bundle_document, encode_bundle_row,
 };
 pub use cache::sql_deadline as configure_sqlite_deadline;
 pub use cache::{CACHE_NAMESPACE_VERSION, STALE_GRACE_SECONDS, SchemaOwner, VERSION, check_owners};
@@ -287,6 +287,10 @@ impl Fetch {
     pub fn is_offline(&self) -> bool {
         matches!(self.mode, Mode::Offline)
     }
+    /// Whether this client serves hosted requests where callers cannot run local sync commands.
+    pub fn is_hosted(&self) -> bool {
+        self.hosted
+    }
     /// Whether the explicit source policy prevents every read and request.
     pub fn disabled(&self, source: biomcp_types::Source) -> bool {
         self.disabled_sources.contains(&source)
@@ -501,7 +505,9 @@ pub struct LegReport {
     pub source_limit: Option<Duration>,
 }
 mod data_age;
-pub use data_age::ReplyMetadata;
+pub use data_age::{
+    BundleCopy, BundleNotice, BundleUpdate, CopyRowDate, ReplyMetadata, Unrefreshed,
+};
 impl Leg<'_> {
     /// Keep this leg's replies out of the cache: text filtered on an unfinished
     /// license lookup is not the source's answer and cannot recover once stored.
@@ -549,6 +555,18 @@ impl Leg<'_> {
     pub fn fresh(mut self, fresh: bool) -> Self {
         self.fresh |= fresh;
         self
+    }
+    /// Whether this leg was asked to refresh cached or stored data.
+    pub fn is_fresh(&self) -> bool {
+        self.fresh
+    }
+    /// Whether this leg forbids upstream network requests.
+    pub fn is_offline(&self) -> bool {
+        self.fetch.is_offline()
+    }
+    /// Whether this leg runs on the hosted service, where callers cannot run local sync commands.
+    pub fn is_hosted(&self) -> bool {
+        self.fetch.is_hosted()
     }
     pub(crate) fn budget(&self) -> Deadline<'_> {
         self.clock.iter().for_each(deadline::VirtualClock::follow);

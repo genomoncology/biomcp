@@ -1,6 +1,7 @@
 # 1577 — Say how current the companion diagnostic list is
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 2bd0d8a93bcda39e496dfdf685754e540126c38a
 
 ## Outcome
 
@@ -31,3 +32,42 @@ In a blind question run on 2026-12-18 an agent told a tumor board that no compan
 ## Defers
 
 - Refresh schedules on the hosted service.
+
+## Report
+
+### Reproduced causes
+
+- Confirmed: `crates/biomcp-query/src/diagnostic/companion.rs` opened its `fda-cdx` leg without `.fresh(cx.fresh)` and read through `leg.stored_set_rows`, which never refreshes an existing stored copy on `--fresh` and emitted no copy-date or newest-row-date notice.
+- Confirmed: `fda_cdx::search` used `Find::Exact(KeyKind::Id, ...)` for `--device-id` lookups without `--drug-application`, so computing the newest row date across the copy required reading all ~244 rows (`Find::Exact(KeyKind::Band, "all")`).
+- Confirmed: `purple-book` already emitted a snapshot notice, but always included `biomcp sync purple-book --file PATH` on empty results even on the hosted service, and did not report that `--fresh` left the copy unrefreshed.
+
+### What changed
+
+- Added shared `BundleNotice`, `BundleCopy`, `CopyRowDate`, `BundleUpdate`, and `Unrefreshed` plus `Leg::bundle_notice` and `Leg::format_bundle_notice` in `crates/biomcp-fetch/src/data_age.rs` (re-exported from `biomcp-fetch`). `Leg::bundle_notice` replaces any generic hosted copy-date notice so hosted replies do not duplicate it, and omits local sync commands when `hosted` is true.
+- Added `Leg::stored_set_rows_refreshing` in `crates/biomcp-fetch/src/bundle/set.rs`: when `--fresh` is requested in live/replay/record mode on an existing copy, refreshes once per leg within the leg's existing bundle deadline and `auto_sync_max_bytes`; on timeout or failure, keeps the retained copy, marks the source stale (`partial`), and reports why it was not refreshed. `--offline` never touches the network and reports `Unrefreshed::Offline`.
+- Updated `fda-cdx` (`crates/biomcp-adapters/src/fda_cdx/bundle.rs`, `search.rs`, `crates/biomcp-query/src/diagnostic/companion.rs`) to compute `newest_date` over the whole copy and emit the shared notice on every reply (match, empty local with `biomcp sync fda-cdx`, empty hosted without sync command, `--fresh`, `--offline`).
+- Adopted `BundleNotice` in `purple-book` (`crates/biomcp-adapters/src/purple_book/read.rs`, `crates/biomcp-query/src/drug/purple_book.rs`), preserving existing local messages while omitting `biomcp sync purple-book --file PATH` in hosted mode and stating the copy was not refreshed on `--fresh`.
+- Added outside-in proof cases in `crates/biomcp/tests/runner/diagnostic_cdx.rs` and `crates/biomcp/tests/runner/purple_book.rs`, unit tests in `crates/biomcp-fetch/tests/record/data_age.rs`, and adjusted `tests/cases/diagnostic/reach/native-cdx.yaml` step 3 `max_bytes` from 14,566 to 14,700 for the ~111-byte copy-currency notice.
+
+### Other bundle sources that can adopt `BundleNotice`
+
+Remaining declared bundle sources (13 sources, 15 bundles):
+
+- `hgnc` (`Source::Hgnc`: complete + withdrawn)
+- `clingen` (`Source::ClinGen`: validity, dosage, regions, gene-dosage, actionability)
+- `gencc` (`Source::Gencc`: submissions)
+- `wikipathways` (`Source::WikiPathways`: catalogs)
+- `cbioportal-studies` (`Source::Cbioportal`: study catalog)
+- `ema` (`Source::Ema`: medicines + referrals)
+- `ddinter` (`Source::Ddinter`: drug-drug interaction pairs)
+- `who-pq` (`Source::WhoPq`: finished pharmaceutical products)
+- `gtr` (`Source::Gtr`: test catalog)
+- `who-ivd` (`Source::WhoIvd`: prequalified IVDs)
+- `orphadata` (`Source::Orphadata`: prevalence/epidemiology + `orphadata-xrefs`)
+- `gnomad-constraint-v4.0` and `gnomad-constraint-v4.1` (`Source::Gnomad`)
+- `fda-safety-signals` (`Source::FdaSafetySignals`: quarterly HTML archive)
+
+### Deferred
+
+- Refresh schedules on the hosted service (per ticket `## Defers`).
+- Adopting `BundleNotice` across the remaining 13 bundle sources listed above.

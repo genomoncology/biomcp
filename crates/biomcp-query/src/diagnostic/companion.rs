@@ -21,10 +21,11 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
     );
     let command = cx.fetch.command_deadline(cx.budget);
     let deadline = command.deadline();
-    let leg = cx.fetch.leg(&fda_cdx::SPEC, deadline);
+    let leg = cx.fetch.leg(&fda_cdx::SPEC, deadline).fresh(cx.fresh);
     let mut other = None;
     let error = match fda_cdx::search(&leg, q) {
         Ok(page) => {
+            record_copy_notice(&leg, &page);
             let q = page
                 .info
                 .content_revision
@@ -86,6 +87,27 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
     status::search(&mut out);
     command.finish(deadline.remaining());
     out
+}
+
+fn record_copy_notice(leg: &biomcp_fetch::Leg<'_>, page: &fda_cdx::Search) {
+    let newest = page.newest_date.map(|date| date.to_string());
+    let empty = page.total == 0;
+    leg.bundle_notice(biomcp_fetch::BundleNotice {
+        copy: biomcp_fetch::BundleCopy::Retrieved {
+            retrieved_at: page.info.retrieved_at,
+            newest_date: match newest.as_deref() {
+                Some(date) => biomcp_fetch::CopyRowDate::Dated(date),
+                None => biomcp_fetch::CopyRowDate::Undated,
+            },
+            stale: !page.info.fresh,
+        },
+        unrefreshed: page.unrefreshed,
+        empty,
+        empty_note: Some("A newer approval may be missing."),
+        note: None,
+        update: (empty || page.unrefreshed.is_some())
+            .then_some(biomcp_fetch::BundleUpdate::Sync("fda-cdx")),
+    });
 }
 /// A biomarker may be a gene name FDA spells another way, such as CD274 or PDL1 for FDA's
 /// PD-L1, or HER2 beside ERBB2. HGNC names the gene's other spellings; the reply offers those

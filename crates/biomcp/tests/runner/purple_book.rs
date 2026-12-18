@@ -4,7 +4,7 @@
 use crate::runner::{
     launch,
     launch::Environment,
-    mcp::{exchange_with_globals, one_value, request},
+    mcp::{call_text_hosted, exchange_with_globals, one_value, request},
     transcript_trial,
     trial_get::command,
 };
@@ -15,7 +15,7 @@ use std::{
     fs,
 };
 
-pub(super) fn trials() -> [Trial; 3] {
+pub(super) fn trials() -> [Trial; 4] {
     [
         transcript_trial("drug-purple-book/unlisted-licence-type", || {
             unlisted_licence().map_err(|error| error.to_string().into())
@@ -25,6 +25,9 @@ pub(super) fn trials() -> [Trial; 3] {
         }),
         transcript_trial("drug-purple-book/every-shipped-name", || {
             every_name().map_err(|error| error.to_string().into())
+        }),
+        transcript_trial("drug-purple-book/hosted-and-fresh-notice", || {
+            hosted_and_fresh().map_err(|error| error.to_string().into())
         }),
     ]
 }
@@ -288,6 +291,56 @@ fn legacy_import(
     let full = command(env, &search, offline, 0)?;
     if notice(&full).contains("only biosimilars") {
         return Err(format!("a complete reimport still reads as biosimilar-only: {full}").into());
+    }
+    Ok(())
+}
+
+fn hosted_and_fresh() -> Result<(), Box<dyn std::error::Error>> {
+    let env = Environment::new()?;
+    let offline = ["--offline".into()];
+    let empty_args = [
+        "search",
+        "drug",
+        "no-such-purple-book-product",
+        "--source",
+        "purple-book",
+    ]
+    .map(str::to_owned);
+    let (hosted, _) = call_text_hosted(&env, &empty_args, false, &offline)?;
+    let hosted_msg = notice(&hosted);
+    if hosted.pointer("/page/total") != Some(&json!(0))
+        || !hosted_msg.contains("October 2026")
+        || !hosted_msg
+            .contains("Products approved or designated after October 2026 are not included")
+        || hosted.to_string().contains("biomcp sync")
+    {
+        return Err(
+            format!("hosted Purple Book empty notice should omit sync command: {hosted}").into(),
+        );
+    }
+    let fresh_args = [
+        "search",
+        "drug",
+        "Enbrel",
+        "--source",
+        "purple-book",
+        "--fresh",
+    ]
+    .map(str::to_owned);
+    let fresh = command(&env, &fresh_args, &[], 0)?;
+    let fresh_msg = notice(&fresh);
+    if fresh
+        .pointer("/page/total")
+        .and_then(Value::as_u64)
+        .unwrap_or(0)
+        == 0
+        || !fresh_msg.contains("October 2026")
+        || !fresh_msg.contains("not refreshed")
+    {
+        return Err(format!(
+            "--fresh Purple Book notice did not say the copy was not refreshed: {fresh}"
+        )
+        .into());
     }
     Ok(())
 }

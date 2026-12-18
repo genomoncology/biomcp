@@ -43,6 +43,17 @@ pub struct SetRow<R> {
     /// Original decoded native record.
     pub value: R,
 }
+/// Rows read from one complete stored bundle set, its snapshot metadata, and whether `--fresh`
+/// left the copy unrefreshed.
+#[derive(Debug)]
+pub struct SetRows<R> {
+    /// Checked matching rows from the stored set.
+    pub rows: Vec<SetRow<R>>,
+    /// Exact local snapshot identity and retrieval metadata.
+    pub info: BundleInfo,
+    /// Why `--fresh` left an existing copy alone, when `--fresh` was requested and did not refresh.
+    pub unrefreshed: Option<crate::Unrefreshed>,
+}
 impl<R: Row> Row for SetRow<R> {
     fn keys(&self) -> super::Keys {
         self.value.keys()
@@ -292,6 +303,108 @@ impl crate::Leg<'_> {
         find: super::Find<'_>,
     ) -> Result<(Vec<SetRow<R>>, BundleInfo), RequestError> {
         self.read_set_rows(set, find, Reason::Unavailable)
+    }
+
+    /// Read a stored complete set, refreshing it first once per leg when `--fresh` is set and
+    /// the refresh fits this leg's time limit and `auto_sync_max_bytes`.
+    /// When `--fresh` cannot refresh an existing copy (offline, timed out, or failed), returns
+    /// the retained copy and the reason it was left alone.
+    pub fn stored_set_rows_refreshing<R: Row>(
+        &self,
+        set: &BundleSet<R>,
+        find: super::Find<'_>,
+    ) -> Result<SetRows<R>, RequestError> {
+        let read = |unrefreshed| {
+            let (rows, info) = self.stored_set_rows(set, find)?;
+            Ok(SetRows {
+                rows,
+                info,
+                unrefreshed,
+            })
+        };
+        if !self.fresh {
+            return read(None);
+        }
+        let bundle = set.stored();
+        self.bundle_source(&bundle)?;
+        let cache = self.bundle_cache()?;
+        self.import_predecessor(cache, set.name)?;
+        if cache.bundle_info(set.name, self.budget())?.is_none() {
+            return read(None);
+        }
+        let already_tried = {
+            let mut refreshed = self
+                .refreshed_bundles
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            !refreshed.insert(set.name)
+        };
+        if already_tried {
+            return read(None);
+        }
+        if matches!(self.fetch.mode, crate::Mode::Offline) {
+            return read(Some(crate::Unrefreshed::Offline));
+        }
+        if self.fetch.hosted {
+            return read(Some(crate::Unrefreshed::Failed));
+        }
+        let size = super::first::Size::default();
+        match self.publish_set(set, Some(&size)) {
+            Ok(_) => read(None),
+            Err(error) => self.retained_after_refresh_failure(&bundle, cache, find, error),
+        }
+    }
+
+    fn retained_after_refresh_failure<R: Row>(
+        &self,
+        bundle: &Bundle<SetRow<R>>,
+        cache: &crate::cache::Cache,
+        find: super::Find<'_>,
+        error: RequestError,
+    ) -> Result<SetRows<R>, RequestError> {
+        let timed_out = matches!(
+            error,
+            RequestError::Source(source) if source.reason == Reason::DeadlineExceeded
+        ) || (error == RequestError::Cache(crate::CacheError::Busy)
+            && self.budget().expired());
+        if matches!(error, RequestError::Cache(_)) && !timed_out {
+            return Err(error);
+        }
+        let unrefreshed = if timed_out {
+            crate::Unrefreshed::TimedOut
+        } else {
+            crate::Unrefreshed::Failed
+        };
+        let mut report = self
+            .report
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        report.stale = true;
+        match error {
+            RequestError::Source(source) => report.failures.push(source),
+            _ if timed_out => report
+                .failures
+                .push(self.failure(Reason::DeadlineExceeded, None)),
+            _ => {}
+        }
+        drop(report);
+        // Reading the retained local copy still needs a brief SQLite budget when the
+        // upstream refresh spent the leg's deadline.
+        let local_budget = crate::Deadline::start(std::time::Duration::from_secs(1), None);
+        let stored = cache
+            .stored_bundle(bundle.name, find, local_budget)?
+            .ok_or_else(|| self.failure(Reason::Unavailable, None))?;
+        let rows = super::read::decode(stored.rows)?;
+        let mut info = store::info(bundle, &stored.meta);
+        info.data_date = super::read::data_date::<SetRow<R>>(stored.sample)?;
+        if let Some(date) = &info.data_date {
+            self.data_date(date);
+        }
+        Ok(SetRows {
+            rows,
+            info,
+            unrefreshed: Some(unrefreshed),
+        })
     }
 
     /// Read a complete set and report a finished first-fetch failure as unavailable.

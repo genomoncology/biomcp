@@ -17,7 +17,7 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     });
     let command = cx.fetch.command_deadline(cx.budget);
     let deadline = command.deadline();
-    let leg = cx.fetch.leg(&purple_book::SPEC, deadline);
+    let leg = cx.fetch.leg(&purple_book::SPEC, deadline).fresh(cx.fresh);
     let result = purple_book::search(&leg, query);
     let error = result.as_ref().err().copied();
     out.local = error.and_then(status::local);

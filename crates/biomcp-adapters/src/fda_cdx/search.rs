@@ -19,20 +19,26 @@ pub struct Search {
     pub total: u64,
     /// Exact local snapshot identity and retrieval metadata.
     pub info: BundleInfo,
+    /// Newest checked row date across the entire local snapshot, if any row carries one.
+    pub newest_date: Option<PartialDate>,
+    /// Why `--fresh` left the existing copy alone, when `--fresh` did not refresh it.
+    pub unrefreshed: Option<biomcp_fetch::Unrefreshed>,
     /// Identity conflicts, undated rows and unsupported group-table biomarker evaluation.
     pub problems: Vec<Problem>,
 }
-/// Search source-owned fields without refreshing the stored list or parsing clinical text.
+/// Search source-owned fields without parsing clinical text, refreshing on `--fresh` when within
+/// the bundle time limit.
 pub fn search(leg: &Leg<'_>, query: &DiagnosticSearch) -> Result<Search, RequestError> {
     let invalid_reply = biomcp_fetch::bad_reply(biomcp_types::Source::FdaCdx, None);
     // Stored cross-references cover link-confirmed applications only.
+    // Read the complete snapshot (~244 rows) so `newest_date` reflects the whole copy even on
+    // device-ID filters or empty results.
     let application = query.drug_application();
-    let find = if let Some(id) = query.device_id().filter(|_| application.is_none()) {
-        Find::Exact(KeyKind::Id, id.as_str())
-    } else {
-        Find::Exact(KeyKind::Band, "all")
-    };
-    let (rows, info) = super::bundle::read(leg, find)?;
+    let biomcp_fetch::SetRows {
+        rows,
+        info,
+        unrefreshed,
+    } = super::bundle::read(leg, Find::Exact(KeyKind::Band, "all"))?;
     if query
         .bundle_revision()
         .is_some_and(|v| Some(v.as_str()) != info.content_revision.as_deref())
@@ -42,8 +48,15 @@ pub fn search(leg: &Leg<'_>, query: &DiagnosticSearch) -> Result<Search, Request
     let snapshot = info.content_revision.as_deref().ok_or(invalid_reply)?;
     let mut matching = Vec::new();
     let mut unreadable = Vec::new();
+    let mut newest_date: Option<PartialDate> = None;
     for row in rows {
         let native = row.value;
+        let date = row_date(&device_cell(&native.relation).text);
+        if let Some(checked) = date.as_ref().and_then(PublisherDate::date)
+            && newest_date.is_none_or(|current| key(checked) > key(current))
+        {
+            newest_date = Some(checked);
+        }
         if let Some(id) = application {
             match application_mention(&drug_cell(&native.relation).text, id) {
                 ApplicationMention::Match => {}
@@ -55,7 +68,6 @@ pub fn search(leg: &Leg<'_>, query: &DiagnosticSearch) -> Result<Search, Request
             }
         }
         if matches(&native.relation, query) {
-            let date = row_date(&device_cell(&native.relation).text);
             matching.push((native, date));
         }
     }
@@ -83,6 +95,8 @@ pub fn search(leg: &Leg<'_>, query: &DiagnosticSearch) -> Result<Search, Request
         items,
         total,
         info,
+        newest_date,
+        unrefreshed,
         problems,
     })
 }

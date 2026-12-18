@@ -36,3 +36,73 @@ fn local_copy_dates_invert_calendar_days() {
     }
     assert_eq!(super::utc_date(-1).as_deref(), Some("1969-12-31"));
 }
+
+#[test]
+fn bundle_notice_formats_retrieved_and_snapshot_copies_for_local_and_hosted() {
+    use super::{BundleCopy, BundleNotice, BundleUpdate, CopyRowDate, Unrefreshed};
+    use biomcp_types::SourceNotice;
+
+    let msg = |notice: SourceNotice| match notice {
+        SourceNotice::RequestGuidance {
+            data_date: None,
+            message,
+            retry_after_seconds: None,
+        } => message,
+        other => panic!("unexpected notice: {other:?}"),
+    };
+
+    let day = super::day("2026-12-02").unwrap() * 86_400;
+    let empty = BundleNotice {
+        copy: BundleCopy::Retrieved {
+            retrieved_at: Some(day),
+            newest_date: CopyRowDate::Dated("2026-10-20"),
+            stale: false,
+        },
+        unrefreshed: None,
+        empty: true,
+        empty_note: Some("A newer approval may be missing."),
+        note: None,
+        update: Some(BundleUpdate::Sync("example-bundle")),
+    };
+    assert_eq!(
+        msg(empty.into_notice(false)).as_ref(),
+        "Local copy retrieved 2026-12-02; newest row date 2026-10-20. A newer approval may be missing. Run biomcp sync example-bundle to refresh the local copy."
+    );
+    assert_eq!(
+        msg(empty.into_notice(true)).as_ref(),
+        "Local copy retrieved 2026-12-02; newest row date 2026-10-20. A newer approval may be missing."
+    );
+
+    let timed_out = BundleNotice {
+        unrefreshed: Some(Unrefreshed::TimedOut),
+        ..empty
+    };
+    assert_eq!(
+        msg(timed_out.into_notice(false)).as_ref(),
+        "Local copy retrieved 2026-12-02; newest row date 2026-10-20. The copy was not refreshed within the time limit. A newer approval may be missing. Run biomcp sync example-bundle to refresh the local copy."
+    );
+
+    let snapshot = BundleNotice {
+        copy: BundleCopy::Snapshot {
+            source: "Example Catalog",
+            release: "October 2026",
+            age_months: 3,
+        },
+        unrefreshed: None,
+        empty: true,
+        empty_note: Some("Records added after October 2026 are not included."),
+        note: None,
+        update: Some(BundleUpdate::Manual {
+            local: "Download CSV and run biomcp sync example-catalog --file PATH.",
+            hosted: "Downloads: https://example.invalid/downloads",
+        }),
+    };
+    assert_eq!(
+        msg(snapshot.into_notice(false)).as_ref(),
+        "This is the October 2026 Example Catalog snapshot (3 months old). Records added after October 2026 are not included. Download CSV and run biomcp sync example-catalog --file PATH."
+    );
+    assert_eq!(
+        msg(snapshot.into_notice(true)).as_ref(),
+        "This is the October 2026 Example Catalog snapshot (3 months old). Records added after October 2026 are not included. Downloads: https://example.invalid/downloads"
+    );
+}

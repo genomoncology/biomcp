@@ -402,6 +402,7 @@ fn retained_source_trials() -> Vec<Trial> {
     trials.extend(orphadata_sync::trials());
     trials.extend(revision_continuity::trials());
     trials.extend(disease_next::trials());
+    trials.extend(diagnostic_cdx::trials());
     trials.extend(first_read::trials());
     trials.extend(fda_signals_fallback::trials());
     trials.extend(source_text::trials());

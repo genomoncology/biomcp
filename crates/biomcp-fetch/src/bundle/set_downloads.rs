@@ -46,7 +46,7 @@ impl Parts {
             format!("{}/{}", set.name, part.name)
         };
         let url = format!("{}{}", set.spec.base.trim_end_matches('/'), part.path);
-        let mut download = PartFile::claim(leg, &key, &url, set.fresh, true, false)?;
+        let mut download = PartFile::claim(leg, &key, &url, set.fresh, !leg.fresh, false)?;
         let body = read_body(&mut download, leg, limit, fetch);
         self.0.push(download);
         body

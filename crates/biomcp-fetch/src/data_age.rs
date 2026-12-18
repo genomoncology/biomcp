@@ -18,6 +18,178 @@ pub struct ReplyMetadata {
     pub pagination: Option<crate::Pagination>,
 }
 
+/// How the newest record date inside a retrieved bundle copy is described.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CopyRowDate<'a> {
+    /// At least one row in the copy carried a checked date; holds the newest one.
+    Dated(&'a str),
+    /// The copy's rows were inspected and none carried a checked date.
+    Undated,
+    /// This source does not track per-row dates in its copy currency notice.
+    NotApplicable,
+}
+
+/// How a local bundle copy identifies when it was taken or released.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BundleCopy<'a> {
+    /// A locally downloaded copy with its retrieval time (UTC Unix seconds) and optional newest row date.
+    Retrieved {
+        /// Local retrieval time in UTC Unix seconds from [`crate::BundleInfo::retrieved_at`].
+        retrieved_at: Option<i64>,
+        /// Newest checked row date in the copy, when applicable.
+        newest_date: CopyRowDate<'a>,
+        /// Whether the copy is past its declared refresh window.
+        stale: bool,
+    },
+    /// A publisher-dated snapshot shipped or imported by release label.
+    Snapshot {
+        /// Human-readable source label.
+        source: &'a str,
+        /// Publisher release label (e.g. `"October 2026"`).
+        release: &'a str,
+        /// Age of the release in whole months relative to the current UTC month.
+        age_months: i64,
+    },
+}
+
+/// How a caller on a local install can update a bundle copy.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BundleUpdate<'a> {
+    /// Standard automatic sync command for the named bundle.
+    Sync(&'a str),
+    /// Manual download/import guidance with separate local (with sync command) and hosted text.
+    Manual {
+        /// Guidance shown on local installs, including the manual sync command.
+        local: &'a str,
+        /// Guidance shown on hosted servers, omitting the sync command.
+        hosted: &'a str,
+    },
+}
+
+/// Why a `--fresh` read answered from the existing copy instead of refreshing it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Unrefreshed {
+    /// Offline mode never contacts the network.
+    Offline,
+    /// The refresh did not complete within the read's bundle time limit.
+    TimedOut,
+    /// The refresh failed (network/publisher error, size limit, or concurrent sync).
+    Failed,
+    /// The publisher does not allow automatic refresh.
+    ManualOnly,
+}
+
+/// Shared currency notice for local bundle sources.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BundleNotice<'a> {
+    /// When BioMCP's copy was taken or released, and its newest row date if applicable.
+    pub copy: BundleCopy<'a>,
+    /// Why `--fresh` left the existing copy alone, when `--fresh` was requested and did not refresh.
+    pub unrefreshed: Option<Unrefreshed>,
+    /// Whether the search returned no matching rows.
+    pub empty: bool,
+    /// Source-specific note explaining what a newer publisher release might have added (on empty).
+    pub empty_note: Option<&'a str>,
+    /// Optional extra source note (such as update cadence or partial-import guidance).
+    pub note: Option<&'a str>,
+    /// How a local user can refresh the copy; omitted in hosted mode.
+    pub update: Option<BundleUpdate<'a>>,
+}
+
+impl BundleCopy<'_> {
+    fn describe(self, hosted: bool) -> String {
+        match self {
+            Self::Retrieved {
+                retrieved_at,
+                newest_date,
+                stale,
+            } => {
+                let retrieved = retrieved_at
+                    .and_then(utc_date)
+                    .unwrap_or_else(|| "on an unknown date".into());
+                let mut head = format!("Local copy retrieved {retrieved}");
+                if hosted && stale {
+                    head.push_str(", past its refresh date");
+                }
+                match newest_date {
+                    CopyRowDate::Dated(date) => {
+                        head.push_str("; newest row date ");
+                        head.push_str(date);
+                        head.push('.');
+                    }
+                    CopyRowDate::Undated => head.push_str("; no dated rows."),
+                    CopyRowDate::NotApplicable => head.push('.'),
+                }
+                if hosted && stale {
+                    head.push_str(" This hosted server answers from that copy.");
+                }
+                head
+            }
+            Self::Snapshot {
+                source,
+                release,
+                age_months,
+            } => {
+                let unit = if age_months == 1 { "month" } else { "months" };
+                format!("This is the {release} {source} snapshot ({age_months} {unit} old).")
+            }
+        }
+    }
+}
+
+impl BundleNotice<'_> {
+    /// Format this notice for local or hosted callers, omitting sync commands when `hosted` is true.
+    pub fn into_notice(self, hosted: bool) -> SourceNotice {
+        let mut message = self.copy.describe(hosted);
+        if let Some(reason) = self.unrefreshed {
+            message.push(' ');
+            message.push_str(match reason {
+                Unrefreshed::Offline => {
+                    "The copy was not refreshed because --offline does not contact the network."
+                }
+                Unrefreshed::TimedOut => "The copy was not refreshed within the time limit.",
+                Unrefreshed::Failed | Unrefreshed::ManualOnly => "The copy was not refreshed.",
+            });
+        }
+        if let Some(note) = self.note.filter(|s| !s.is_empty()) {
+            message.push(' ');
+            message.push_str(note);
+        }
+        if self.empty
+            && let Some(empty_note) = self.empty_note.filter(|s| !s.is_empty())
+        {
+            message.push(' ');
+            message.push_str(empty_note);
+        }
+        if let Some(update) = self.update {
+            match update {
+                BundleUpdate::Sync(bundle) => {
+                    if !hosted {
+                        message.push_str(" Run biomcp sync ");
+                        message.push_str(bundle);
+                        message.push_str(" to refresh the local copy.");
+                    }
+                }
+                BundleUpdate::Manual {
+                    local,
+                    hosted: hosted_text,
+                } => {
+                    let text = if hosted { hosted_text } else { local };
+                    if !text.is_empty() {
+                        message.push(' ');
+                        message.push_str(text);
+                    }
+                }
+            }
+        }
+        SourceNotice::RequestGuidance {
+            data_date: None,
+            message: message.into(),
+            retry_after_seconds: None,
+        }
+    }
+}
+
 impl Leg<'_> {
     /// Return the current UTC year and month, using the recorded date if replay pins it.
     pub fn utc_month(&self) -> (i64, i64) {
@@ -104,6 +276,34 @@ impl Leg<'_> {
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner)
                 .stale = true;
+        }
+    }
+
+    /// Format the shared bundle currency notice for this leg's hosted or local mode.
+    pub fn format_bundle_notice(&self, notice: BundleNotice<'_>) -> SourceNotice {
+        notice.into_notice(self.fetch.hosted)
+    }
+
+    /// Record the shared bundle currency notice on this leg, replacing any generic
+    /// hosted copy-date notice already added by the bundle reader.
+    pub fn bundle_notice(&self, notice: BundleNotice<'_>) {
+        let notice = self.format_bundle_notice(notice);
+        let mut report = self
+            .report
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        report.data_notices.retain(|existing| {
+            !matches!(
+                existing,
+                SourceNotice::RequestGuidance {
+                    data_date: None,
+                    message,
+                    retry_after_seconds: None,
+                } if message.starts_with("Local copy retrieved ")
+            )
+        });
+        if !report.data_notices.contains(&notice) {
+            report.data_notices.push(notice);
         }
     }
 
