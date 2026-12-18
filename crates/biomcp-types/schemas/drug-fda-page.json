@@ -1,5 +1,205 @@
 {
   "$defs": {
+    "Reply_Attribution": {
+      "description": "Provenance for one source record.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, with its supplied calendar precision."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the record was made public, with its supplied calendar precision."
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the record in which the publisher made the assertion."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release of the publisher's dataset that contained this record."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Source responsible for the claim."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source submitter or panel."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "URL for the published record that supports this attribution.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version identifier assigned to the particular source record."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "Reply_AuthorizationDate": {
+      "description": "A date from a regulatory record together with the event or milestone it describes.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/Reply_PublisherDate",
+          "description": "Source date at its stated precision."
+        },
+        "role": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Label identifying the event or milestone that this date describes."
+        }
+      },
+      "required": [
+        "role",
+        "date"
+      ],
+      "type": "object"
+    },
+    "Reply_AuthorizationEvent": {
+      "description": "A source-scoped regulator event; never an identity-card field.",
+      "properties": {
+        "attribution": {
+          "$ref": "#/$defs/Reply_Attribution",
+          "description": "Source and record identifying the regulatory event."
+        },
+        "dates": {
+          "description": "Dates recorded for the event, each with its separately stated role.",
+          "items": {
+            "$ref": "#/$defs/Reply_AuthorizationDate"
+          },
+          "type": "array"
+        },
+        "indication": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original indication scope when present."
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Jurisdiction explicitly stated by the source."
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Category of regulatory event as reported, such as approval or withdrawal."
+        },
+        "product_number": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Product number when the regulator explicitly identifies a product."
+        },
+        "record": {
+          "$ref": "#/$defs/Reply_DrugId",
+          "description": "Identifier assigned by the regulator to the record explaining the event."
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original source status; historical positives imply no current status."
+        }
+      },
+      "required": [
+        "record",
+        "attribution"
+      ],
+      "type": "object"
+    },
     "Reply_CacheProblem": {
       "description": "A local cache or recording failure, independent of what the provider returned.",
       "enum": [
@@ -85,6 +285,10 @@
       ],
       "type": "object"
     },
+    "Reply_DocumentText": {
+      "description": "Text read from a published document such as a PDF, verbatim and in document order: the whole text or a passage of it.",
+      "type": "string"
+    },
     "Reply_DrugFdaCandidate": {
       "description": "One candidate application and its independent source-listed products.",
       "properties": {
@@ -122,6 +326,17 @@
           ],
           "description": "The earliest approved original (ORIG, status AP) submission; omitted when there is none."
         },
+        "original_submission": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_DrugFdaSubmission"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The submission original_approval names, with FDA's review priority and submission class\nas published; present in a search with an approval window, without its documents."
+        },
         "products": {
           "description": "Every product the application lists, in Drugs@FDA's order.",
           "items": {
@@ -133,6 +348,64 @@
       "required": [
         "id",
         "identity"
+      ],
+      "type": "object"
+    },
+    "Reply_DrugFdaDocument": {
+      "description": "A native application document link, with embedded text only when its document ID is selected.",
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Document date, separate from submission dates."
+        },
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Document identifier Drugs@FDA assigns."
+        },
+        "text": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PdfText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Bounded embedded letter text, present only when selected by document ID."
+        },
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Document type as published."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the document.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id"
       ],
       "type": "object"
     },
@@ -357,6 +630,23 @@
       ],
       "type": "object"
     },
+    "Reply_DrugFdaProperty": {
+      "description": "One submission property Drugs@FDA states, without interpretation.",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Property code as published."
+        }
+      },
+      "type": "object"
+    },
     "Reply_DrugFdaSort": {
       "description": "Drugs@FDA application order; omitted keeps the source's own order.",
       "enum": [
@@ -364,6 +654,174 @@
         "original-approval"
       ],
       "type": "string"
+    },
+    "Reply_DrugFdaSubmission": {
+      "description": "One application-owned submission: the Drugs@FDA submission record, the application documents\nwith letter text BioMCP read for a selected one, and the purpose a linked letter states.",
+      "properties": {
+        "application_docs": {
+          "description": "Native documents; document dates remain separate from the submission status date.",
+          "items": {
+            "$ref": "#/$defs/Reply_DrugFdaDocument"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "event": {
+          "$ref": "#/$defs/Reply_AuthorizationEvent",
+          "description": "Submission status, type and status date as a regulator event; no product applicability is implied."
+        },
+        "review_priority": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "FDA's review priority for the submission, such as STANDARD or PRIORITY, as published."
+        },
+        "submission_class_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "FDA's code for the kind of change the submission makes, such as EFFICACY or LABELING."
+        },
+        "submission_class_code_description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Description Drugs@FDA gives the submission class code."
+        },
+        "submission_number": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Submission number, scoped by application and submission type."
+        },
+        "submission_property_type": {
+          "description": "Submission property codes; a missing list stays missing and an empty list stays empty.",
+          "items": {
+            "$ref": "#/$defs/Reply_DrugFdaProperty"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "supplement_purpose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_DrugFdaSupplementPurpose"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Literal supplement purpose from its linked FDA letter; never a current-indication inference."
+        }
+      },
+      "required": [
+        "event",
+        "submission_number"
+      ],
+      "type": "object"
+    },
+    "Reply_DrugFdaSupplementPurpose": {
+      "description": "FDA-letter evidence for an efficacy supplement, independent of the current product label.",
+      "oneOf": [
+        {
+          "description": "A complete source-stated purpose; may include several indications or other efficacy changes.",
+          "properties": {
+            "document_id": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Identifier of the letter among the submission's documents."
+            },
+            "state": {
+              "const": "stated",
+              "type": "string"
+            },
+            "text": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Purpose wording from the letter, with its line wrapping joined by spaces."
+            },
+            "url": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Web address of the letter.",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "state",
+            "text",
+            "document_id",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Missing evidence does not mean the supplement has no indication.",
+          "properties": {
+            "document_id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_Text"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identifier of the letter among the submission's documents, when one was linked."
+            },
+            "message": {
+              "description": "What evidence is absent or could not be read.",
+              "type": "string"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_Reason"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Actual download failure, when a request failed."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_Text"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Web address of the letter, when Drugs@FDA supplies one.",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "state",
+            "message"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "Reply_DrugHeader": {
       "description": "One source candidate, without authorization, targets, label text or interactions.",
@@ -612,7 +1070,7 @@
       ]
     },
     "Reply_DrugSearch": {
-      "description": "Search one drug source. FDA drug recalls accept a name or native firm, classification, status, reason and initiation dates; counts are recall records. WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. Drugs@FDA accepts a name or applicant. FDA signals take a drug or report text. FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses.",
+      "description": "Search one drug source. FDA drug recalls accept a name or native firm, classification, status, reason and initiation dates; counts are recall records. WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. Drugs@FDA accepts a name, applicant or approval dates. FDA signals take a drug or report text. FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses.",
       "properties": {
         "applicant": {
           "anyOf": [
@@ -633,7 +1091,10 @@
           },
           "type": "array",
           "x-comma-separated": true,
-          "x-required-component": "openfda-label"
+          "x-required-component": [
+            "openfda-label",
+            "drugsfda"
+          ]
         },
         "approved_from": {
           "anyOf": [
@@ -644,7 +1105,7 @@
               "type": "null"
             }
           ],
-          "description": "Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.",
+          "description": "Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.\nWithout a name or applicant, lists every approval in range, newest first.",
           "x-required-component": "drugsfda"
         },
         "approved_to": {
@@ -795,7 +1256,7 @@
         },
         "query": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).\nOptional for safety communications or with recall, WHO, label or applicant filters.\nLabels and Drugs@FDA try exact names, then words. Labels also search label text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
+          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).\nOptional for safety communications or with recall, WHO, label, applicant or approval date filters.\nLabels and Drugs@FDA try exact names, then words. Labels also search label text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
           "x-positional": 0
         },
         "reason": {
@@ -921,7 +1382,7 @@
       "type": "object"
     },
     "Reply_LabelApplicationType": {
-      "description": "An openFDA label's FDA application type, read from the prefix of openFDA's application_number.",
+      "description": "An FDA application type, read from the prefix of openFDA's application_number.",
       "enum": [
         "nda",
         "anda",
@@ -979,6 +1440,72 @@
     "Reply_PartialDate": {
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Reply_PdfText": {
+      "description": "One small contiguous source-text window, without summary or interpretation.",
+      "properties": {
+        "offset": {
+          "description": "Zero-based mechanical text-fragment offset.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pages": {
+          "description": "Native PDF pages when readable.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/Reply_PdfTextState",
+          "description": "Extraction outcome; no-text includes scanned PDFs and does not imply OCR."
+        },
+        "text": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_DocumentText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Verbatim extracted text in document order; omitted when unavailable or when a find returns passages."
+        },
+        "total": {
+          "description": "Number of fragments in the readable document.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "url": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Original document URL.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "url",
+        "state",
+        "offset",
+        "total"
+      ],
+      "type": "object"
+    },
+    "Reply_PdfTextState": {
+      "description": "Bounded PDF text reader outcome.",
+      "enum": [
+        "text",
+        "no-text",
+        "too-large",
+        "garbled",
+        "partial",
+        "damaged",
+        "refused"
+      ],
       "type": "string"
     },
     "Reply_PoolInfo": {

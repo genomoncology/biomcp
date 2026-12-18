@@ -44,8 +44,13 @@ pub(super) fn validate_search(
     }
     let recall = source == super::DrugSource::FdaDrugRecall;
     if source == super::DrugSource::Drugsfda && !filters && !query {
-        return Err(crate::QueryInvalid::new(&["query", "applicant"])
-            .with_message(crate::ErrorMessage::DrugsfdaSearchFilters));
+        return Err(crate::QueryInvalid::new(&[
+            "query",
+            "applicant",
+            "approved_from",
+            "approved_to",
+        ])
+        .with_message(crate::ErrorMessage::DrugsfdaSearchSelectors));
     }
     if !recall && (filters || !query) {
         return Err(crate::QueryInvalid::new(&[

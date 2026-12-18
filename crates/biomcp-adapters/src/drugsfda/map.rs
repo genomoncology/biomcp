@@ -1,8 +1,6 @@
 //! Preserve independent native FDA products and application submission facts.
 use super::raw::{Application as RawApplication, Product, Submission};
-#[cfg(feature = "fetch")]
-use biodata::PartialDate;
-use biodata::{DrugIdentity, DrugIdentityLevel};
+use biodata::{DrugIdentity, DrugIdentityLevel, PartialDate};
 use biomcp_decode::BadReply;
 #[cfg(feature = "fetch")]
 use biomcp_fetch::RequestError;
@@ -81,10 +79,11 @@ impl RawApplication {
                 converted.original_approval = self.original_approval();
                 converted
             },
+            original_submission: None,
         }
     }
     /// The earliest dated ORIG submission with status AP, lowest submission number on a tie.
-    pub(super) fn original_approval(&self) -> Option<DrugFdaOriginalApproval> {
+    fn original(&self) -> Option<(PartialDate, &Submission)> {
         self.submissions
             .iter()
             .filter(|s| {
@@ -102,6 +101,18 @@ impl RawApplication {
                         .cmp(&submission_number_key(y.submission_number.as_str()))
                 })
             })
+    }
+    /// Whether FDA classes the original submission as Type 1, alone or combined ("TYPE 1/4").
+    #[cfg(feature = "fetch")]
+    pub(super) fn new_molecular(&self) -> bool {
+        self.original()
+            .and_then(|(_, s)| s.submission_class_code.as_ref())
+            .and_then(|code| code.as_str().strip_prefix("TYPE "))
+            .is_some_and(|types| types.split('/').any(|kind| kind.trim() == "1"))
+    }
+    /// The original approval's date and submission number.
+    pub(super) fn original_approval(&self) -> Option<DrugFdaOriginalApproval> {
+        self.original()
             .map(|(date, s)| DrugFdaOriginalApproval::new(date.into(), s.submission_number.clone()))
     }
     /// Submissions by newest status date, then descending submission number; undated rows last.
@@ -213,6 +224,20 @@ impl Application {
     /// Map the independently listed native products.
     pub fn candidate(&self) -> DrugFdaCandidate {
         self.0.candidate()
+    }
+    /// Map the application with the submission its original approval names, documents left out:
+    /// the approvals section lists them.
+    pub fn approved_candidate(&self) -> Result<DrugFdaCandidate, RequestError> {
+        let mut row = self.candidate();
+        row.original_submission = self
+            .0
+            .original()
+            .map(|(_, s)| {
+                s.mapped(&self.0)
+                    .map(|s| DrugFdaSubmission::new(s.submission))
+            })
+            .transpose()?;
+        Ok(row)
     }
     /// Map product facts without associating them with submissions.
     pub fn products(&self) -> Box<[DrugFdaProduct]> {

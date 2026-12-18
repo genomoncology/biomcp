@@ -19,7 +19,7 @@ pub enum DrugFdaSort {
     /// original submission last. BioMCP reads the whole match set and orders it.
     OriginalApproval,
 }
-/// An openFDA label's FDA application type, read from the prefix of openFDA's application_number.
+/// An FDA application type, read from the prefix of openFDA's application_number.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -45,7 +45,7 @@ impl LabelApplicationType {
 #[doc = " Search one drug source. FDA drug recalls accept a name or native firm, classification, \
     status, reason and initiation dates; counts are recall records. \
     WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. \
-    Drugs@FDA accepts a name or applicant. FDA signals take a drug or report text. \
+    Drugs@FDA accepts a name, applicant or approval dates. FDA signals take a drug or report text. \
     FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). \
     Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses."]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -58,7 +58,7 @@ pub struct DrugSearch(SearchFields);
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct SearchFields {
     /// Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).
-    /// Optional for safety communications or with recall, WHO, label or applicant filters.
+    /// Optional for safety communications or with recall, WHO, label, applicant or approval date filters.
     /// Labels and Drugs@FDA try exact names, then words. Labels also search label text.
     /// Recall aliases keep display names.
     /// Safety communications match titles, linked names and text.
@@ -99,7 +99,7 @@ struct SearchFields {
     /// Filter by application type. For example, nda,bla excludes generics (ANDA).
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(extend("x-comma-separated" = true)))]
-    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::OpenfdaLabel)))]
+    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::OpenfdaLabel, crate::Source::Drugsfda])))]
     application_type: Box<[LabelApplicationType]>,
     /// Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -111,6 +111,7 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     sort: Option<DrugFdaSort>,
     /// Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.
+    /// Without a name or applicant, lists every approval in range, newest first.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     approved_from: Option<biodata::PartialDate>,
@@ -208,7 +209,9 @@ impl TryFrom<SearchFields> for DrugSearch {
         if fields.mechanism_of_action.is_some() && source != DrugSource::OpenfdaLabel {
             return Err(QueryInvalid::new(&["mechanism_of_action", "source"]));
         }
-        if !fields.application_type.is_empty() && source != DrugSource::OpenfdaLabel {
+        if !fields.application_type.is_empty()
+            && !matches!(source, DrugSource::OpenfdaLabel | DrugSource::Drugsfda)
+        {
             return Err(QueryInvalid::new(&["application_type", "source"]));
         }
         if fields.name_selector.is_some() && source != DrugSource::Chembl {
@@ -260,6 +263,9 @@ impl TryFrom<SearchFields> for DrugSearch {
                 || fields.mechanism_of_action.is_some()
                 || fields.applicant.is_some()
                 || (source == DrugSource::WhoPq && who_filters)
+                // validate_approved keeps the approval window to Drugs@FDA.
+                || fields.approved_from.is_some()
+                || fields.approved_to.is_some()
                 // FDA's safety communications list newest first with no name.
                 || matches!(source, DrugSource::FdaDsc | DrugSource::FdaWithdrawnApprovals),
             fields.firm.is_some()
@@ -448,7 +454,7 @@ impl DrugSearch {
     pub fn mechanism_of_action(&self) -> Option<&Text> {
         self.0.mechanism_of_action.as_ref()
     }
-    /// openFDA label application types to keep; empty keeps every label.
+    /// Application types to keep in openFDA labels or Drugs@FDA; empty keeps every type.
     pub fn application_type(&self) -> &[LabelApplicationType] {
         &self.0.application_type
     }

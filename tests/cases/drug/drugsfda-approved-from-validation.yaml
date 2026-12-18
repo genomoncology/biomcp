@@ -1,11 +1,11 @@
 feature: drug-approvals
-story: Drugs@FDA searches with --approved-from or --approved-to but without a drug name or --applicant report the Drugs@FDA selector requirement instead of FDA Drug Recall flags, while recall flags on Drugs@FDA still report the recall source.
+story: A Drugs@FDA search with no drug name, --applicant, --approved-from or --approved-to is refused with a message and valid values naming all four, also when only --application-type is given, in the CLI and the typed drug tool; a backwards approval window is refused, and recall flags on Drugs@FDA still report the recall source.
 live_check: local-only command validation; no recorded source replies
 config:
   mcp_tool_mode: typed
   mcp_typed_output_schema: true
 steps:
-  - run: [search, drug, --source, drugsfda, --approved-from, "2025-01-01"]
+  - run: [search, drug, --source, drugsfda]
     offline: true
     exit: 2
     is_error: true
@@ -13,35 +13,40 @@ steps:
       /status: usage
       /error/code: usage.arguments
       /error/option: query
-      /error/message: Drugs@FDA search requires a drug name or --applicant
-      /error/valid_values: [query, --applicant]
+      /error/message: Drugs@FDA search requires a drug name, --applicant, --approved-from or --approved-to
+      /error/valid_values: [query, --applicant, --approved-from, --approved-to]
       /next/0/kind: configure
       /next/0/args: [help, search, drug]
-  - run: [search, drug, --source, drugsfda, --approved-to, "2025-12-31"]
+  - run: [search, drug, --source, drugsfda, --application-type, "nda,bla"]
     offline: true
     exit: 2
     is_error: true
     expect:
       /status: usage
       /error/code: usage.arguments
-      /error/option: query
-      /error/message: Drugs@FDA search requires a drug name or --applicant
-      /error/valid_values: [query, --applicant]
+      /error/valid_values: [query, --applicant, --approved-from, --approved-to]
+  - run: [search, drug, --source, drugsfda, --approved-from, "2026-11-24", --approved-to, "2026-11-23"]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --approved-from
   - mcp_call:
       name: drug
       arguments:
         action: search
         search:
           source: drugsfda
-          approved_from: "2025-01-01"
     offline: true
     is_error: true
     expect:
       /status: usage
       /error/code: usage.arguments
       /error/option: query
-      /error/message: Drugs@FDA search requires a drug name or --applicant
-      /error/valid_values: [query, --applicant]
+      /error/message: Drugs@FDA search requires a drug name, --applicant, --approved-from or --approved-to
+      /error/valid_values: [query, --applicant, --approved-from, --approved-to]
       /next/0/kind: configure
       /next/0/name: help
       /next/0/arguments/command: search drug

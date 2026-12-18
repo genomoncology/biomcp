@@ -11,11 +11,11 @@ pub fn search(
     applicant: Option<&Text>,
     limit: u32,
     offset: u32,
-    order: Order,
+    order: Order<'_>,
 ) -> Result<Page, RequestError> {
     let names: Vec<&str> = text.map(SearchName::as_str).into_iter().collect();
     let at = |step| {
-        let selector = selector(&names, applicant, step);
+        let selector = selector(&names, applicant, order, step);
         page(leg, &selector, order, limit, offset, None)
     };
     let exact = at(NameStep::Exact)?;
@@ -55,8 +55,30 @@ fn sponsor(applicant: &Text) -> String {
     term
 }
 
-/// One native selector for a name group at one step, narrowed by the applicant prefix.
-fn selector(names: &[&str], applicant: Option<&Text>, step: NameStep) -> String {
+/// Applications with any submission dated in the window: a superset of those first approved in
+/// it, since openFDA cannot filter on one chosen submission.
+fn dated(order: Order<'_>) -> String {
+    let day = |date: Option<biodata::PartialDate>, (month, day): (u8, u8)| {
+        date.map_or("*".into(), |d| {
+            format!(
+                "{:04}{:02}{:02}",
+                d.year(),
+                d.month().unwrap_or(month),
+                d.day().unwrap_or(day)
+            )
+        })
+    };
+    format!(
+        "submissions.submission_status_date:[{} TO {}]",
+        day(order.approved_from, (1, 1)),
+        // openFDA accepts day 31 in a shorter month (live, 2026-12-18).
+        day(order.approved_to, (12, 31))
+    )
+}
+
+/// One native selector for a name group at one step, narrowed by the applicant prefix and the
+/// application types; with neither name nor applicant, the approval window's dates select.
+fn selector(names: &[&str], applicant: Option<&Text>, order: Order<'_>, step: NameStep) -> String {
     let suffix = if step == NameStep::Exact {
         ".exact"
     } else {
@@ -74,15 +96,32 @@ fn selector(names: &[&str], applicant: Option<&Text>, step: NameStep) -> String 
             .collect::<Vec<_>>()
             .join(" OR ")
     });
-    match (names, applicant.map(sponsor)) {
-        (Some(names), Some(sponsor)) => format!("({names}) AND {sponsor}"),
-        (names, sponsor) => names.or(sponsor).unwrap_or_default(),
+    let types = (!order.application_types.is_empty()).then(|| {
+        let types: Vec<_> = order
+            .application_types
+            .iter()
+            .map(|kind| format!("{}*", kind.prefix()))
+            .collect();
+        format!("application_number:({})", types.join(" OR "))
+    });
+    let filters: Vec<_> = [
+        applicant.map(sponsor),
+        order.by_date.then(|| dated(order)),
+        types,
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    match names {
+        Some(names) if filters.is_empty() => names,
+        Some(names) => format!("({names}) AND {}", filters.join(" AND ")),
+        None => filters.join(" AND "),
     }
 }
 
 /// Whether one request can carry this name group.
-pub fn names_fit(names: &[SearchName], applicant: Option<&Text>) -> bool {
-    selector(&strs(names), applicant, NameStep::Exact).len() <= NAME_QUERY_MAX_BYTES
+pub fn names_fit(names: &[SearchName], applicant: Option<&Text>, order: Order<'_>) -> bool {
+    selector(&strs(names), applicant, order, NameStep::Exact).len() <= NAME_QUERY_MAX_BYTES
 }
 
 fn strs(names: &[SearchName]) -> Vec<&str> {
@@ -98,13 +137,13 @@ pub fn search_widened(
     applicant: Option<&Text>,
     (limit, offset): (u32, u32),
     selected: Option<NameStep>,
-    order: Order,
+    order: Order<'_>,
 ) -> (Result<Page, RequestError>, NameStep) {
     let names = strs(names);
     let at = |step| {
         page(
             leg,
-            &selector(&names, applicant, step),
+            &selector(&names, applicant, order, step),
             order,
             limit,
             offset,

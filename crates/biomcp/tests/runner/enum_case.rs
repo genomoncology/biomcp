@@ -525,7 +525,12 @@ fn context(
 ) -> Result<(), String> {
     let properties = field(schema, "properties");
     let source = resolved(field(properties, "source"), schema);
-    if let Some(component) = field(properties, key).get("x-required-component")
+    // One source or a list; any listed source takes the option.
+    let fact = field(properties, key).get("x-required-component");
+    let listed = fact
+        .and_then(Value::as_array)
+        .and_then(|sources| sources.first());
+    if let Some(component) = listed.or(fact)
         && source
             .get("enum")
             .and_then(Value::as_array)

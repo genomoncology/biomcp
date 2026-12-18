@@ -1,0 +1,62 @@
+feature: drug-approvals
+story: Drugs@FDA lists every application first approved in a date window without a drug or company name, newest first, each row with FDA's submission class and review priority; a notice counts new molecular entities, biologics and other applications over the whole window; --application-type keeps chosen types; the typed drug tool takes the same search; and a window with no approvals is an honest empty page, whether or not supplements were dated in it.
+live_check: public
+verified: Native openFDA Drugs@FDA replies recorded 2026-12-18 with biomcp --record; bodies unchanged. The expected rows were computed separately from openFDA replies fetched with curl the same day. Requests are in tests/replies/drug/approvals-by-date/README.md.
+replay: drug/approvals-by-date
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [search, drug, --source, drugsfda, --approved-from, "2026-11-23", --approved-to, "2026-11-24", --application-type, "nda,bla"]
+    max_bytes: 6600
+    expect:
+      /status: complete
+      /page/total: 4
+      /page/returned: 4
+      /result/items/*/id: [NDA220740, NDA221283, NDA220905, NDA221325]
+      /result/items/*/original_approval/date: ["2026-11-24", "2026-11-24", "2026-11-23", "2026-11-23"]
+      /result/items/2/name: WELGEMDA
+      /result/items/*/original_submission/submission_class_code: [TYPE 3, TYPE 1, TYPE 1, TYPE 1]
+      /result/items/2/original_submission/submission_class_code_description: Type 1 - New Molecular Entity
+      /result/items/2/original_submission/review_priority: PRIORITY
+      /sources/0/state: ok
+      /sources/0/notices/*/message:
+        includes: "Of the 4 kept, 3 are new molecular entities (NDAs FDA classes as Type 1), 0 are biologics (BLAs, biosimilars included) and 1 are other NDAs or ANDAs. Each id starts with its application type; original_submission gives FDA's class."
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search:
+          source: drugsfda
+          approved_from: "2026-11-23"
+          approved_to: "2026-11-24"
+          application_type: [nda, bla]
+    expect:
+      /status: complete
+      /page/total: 4
+      /result/items/*/id: [NDA220740, NDA221283, NDA220905, NDA221325]
+  - run: [search, drug, --source, drugsfda, --approved-from, "2026-11-23", --approved-to, "2026-11-23"]
+    max_bytes: 17700
+    expect:
+      /status: complete
+      /page/total: 8
+      /result/items/*/id: [ANDA214494, ANDA217395, ANDA217829, ANDA218971, ANDA220279, ANDA220370, NDA220905, NDA221325]
+      /sources/0/notices/*/message:
+        includes: "--approved-from/--approved-to: BioMCP read all 15 applications with a submission dated in the window and kept the 8 whose original_approval date falls in the window, inclusive; the total counts those."
+  - run: [search, drug, --source, drugsfda, --approved-from, "2026-12-09", --approved-to, "2026-12-13"]
+    max_bytes: 1020
+    expect:
+      /status: complete
+      /page/total: 0
+      /page/returned: 0
+      /result/items: []
+      /sources/0/state: ok
+      /sources/0/notices/*/message:
+        includes: "--approved-from/--approved-to: BioMCP read all 17 applications with a submission dated in the window and kept the 0 whose original_approval date falls in the window, inclusive; the total counts those."
+  - run: [search, drug, --source, drugsfda, --approved-from, "2026-12-12", --approved-to, "2026-12-13"]
+    max_bytes: 610
+    expect:
+      /status: complete
+      /page/total: 0
+      /result/items: []
+      /sources/0/notices/*/message:
+        includes: "--approved-from/--approved-to: openFDA lists no matching application with a submission dated in the window, so none was first approved in it."

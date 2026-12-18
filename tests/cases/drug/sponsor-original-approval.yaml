@@ -374,7 +374,7 @@
         "--approved-from",
         "2024-01-01"
       ],
-      "max_bytes": 4920,
+      "max_bytes": 6900,
       "expect": {
         "/status": "complete",
         "/query/approved_from": "2024-01-01",
@@ -413,7 +413,7 @@
         "--approved-to",
         "2023"
       ],
-      "max_bytes": 4920,
+      "max_bytes": 6900,
       "expect": {
         "/status": "complete",
         "/query/approved_from": "2023",
@@ -588,7 +588,7 @@
         "--approved-to",
         "2023"
       ],
-      "max_bytes": 12100,
+      "max_bytes": 16600,
       "expect": {
         "/status": "complete",
         "/page/total": 9,

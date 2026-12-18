@@ -115,11 +115,15 @@ crates/biomcp-adapters/src/decl/probe.rs::Probe.GraphQl.0 | the read-only query 
 crates/biomcp-adapters/src/device_search.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/drugsfda/map.rs::Application | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/drugsfda/mod.rs::Order | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/drugsfda/mod.rs::Order.by_date | whether the approval window alone, with no name or applicant, selects the applications BioMCP asks for
 crates/biomcp-adapters/src/drugsfda/mod.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/drugsfda/mod.rs::Page.matched | the source total when BioMCP read the whole match set to order or window it
 crates/biomcp-adapters/src/drugsfda/mod.rs::Page.read | how many applications BioMCP read for the whole-set order or window
 crates/biomcp-adapters/src/drugsfda/mod.rs::Page.read_gap | why BioMCP cannot claim it read the whole set
 crates/biomcp-adapters/src/drugsfda/search.rs::NameStep | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/drugsfda/whole.rs::Kinds | adapter-result | counts BioMCP makes over the applications an approval window kept
+crates/biomcp-adapters/src/drugsfda/whole.rs::Kinds.biologic | how many kept applications BioMCP counted as BLAs, by their number prefix
+crates/biomcp-adapters/src/drugsfda/whole.rs::Kinds.new_molecular | how many kept NDAs BioMCP counted as Type 1, by FDA's published class code
 crates/biomcp-adapters/src/drugsfda/whole.rs::NamePages | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ema/mod.rs::NameMatches | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ema/mod.rs::NameMatches.veterinary | whether BioMCP left out veterinary matches, which it does not serve

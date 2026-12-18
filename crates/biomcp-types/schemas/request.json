@@ -670,7 +670,7 @@
       "type": "string"
     },
     "LabelApplicationType": {
-      "description": "An openFDA label's FDA application type, read from the prefix of openFDA's application_number.",
+      "description": "An FDA application type, read from the prefix of openFDA's application_number.",
       "enum": [
         "nda",
         "anda",
@@ -4053,7 +4053,10 @@
           },
           "type": "array",
           "x-comma-separated": true,
-          "x-required-component": "openfda-label"
+          "x-required-component": [
+            "openfda-label",
+            "drugsfda"
+          ]
         },
         "approved_from": {
           "anyOf": [
@@ -4064,7 +4067,7 @@
               "type": "null"
             }
           ],
-          "description": "Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.",
+          "description": "Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.\nWithout a name or applicant, lists every approval in range, newest first.",
           "x-required-component": "drugsfda"
         },
         "approved_to": {
@@ -4219,7 +4222,7 @@
         },
         "query": {
           "$ref": "#/$defs/Text",
-          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).\nOptional for safety communications or with recall, WHO, label or applicant filters.\nLabels and Drugs@FDA try exact names, then words. Labels also search label text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
+          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).\nOptional for safety communications or with recall, WHO, label, applicant or approval date filters.\nLabels and Drugs@FDA try exact names, then words. Labels also search label text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
           "x-positional": 0
         },
         "reason": {

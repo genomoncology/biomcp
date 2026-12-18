@@ -97,6 +97,10 @@ pub struct DrugFdaCandidate {
     /// and its latest and original submissions.
     #[serde(flatten)]
     pub application: biodata::DrugFdaApplication,
+    /// The submission original_approval names, with FDA's review priority and submission class
+    /// as published; present in a search with an approval window, without its documents.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_submission: Option<DrugFdaSubmission>,
 }
 /// A source-owned application page preserving complete product context and source order.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

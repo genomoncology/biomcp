@@ -8,6 +8,9 @@ use biomcp_types::DrugFdaSort;
 /// Native rows per read. openFDA allows 1,000, but 1,000 originator applications can exceed the
 /// 8 MiB body bound (NDA02* measured 12 MB on 2026-11-13); 500 BLAs measured 5.3 MB.
 const READ: u32 = 500;
+/// Native rows per read when only a window's dates select: those applications have recent
+/// supplements and long histories. 500 NDAs and BLAs dated in 2026 measured 8.2 MB (2026-12-18).
+const DATED_READ: u32 = 250;
 /// Reads per search. The largest single sponsor prefix measured 1,053 applications (WATSON*).
 const READS: u64 = 6;
 /// The most applications BioMCP reads to order or window one search.
@@ -15,6 +18,29 @@ pub const MOST: u64 = READ as u64 * READS;
 /// Native order of the whole read, so skip pages stay stable between reads.
 const BY_NUMBER: &str = "application_number:asc";
 const REPEATED_IDS: &str = "openFDA returned repeated application IDs.";
+
+/// The kinds of application a window kept, counted over the whole window, not one page.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Kinds {
+    /// NDAs whose original submission FDA classes as Type 1, a new molecular entity.
+    pub new_molecular: u64,
+    /// Biologics License Applications, whatever their class.
+    pub biologic: u64,
+}
+impl Kinds {
+    fn count(rows: &[super::Application]) -> Self {
+        let mut kinds = Self::default();
+        for row in rows {
+            let id = row.0.application_number.to_string();
+            if id.starts_with("BLA") {
+                kinds.biologic += 1;
+            } else if id.starts_with("NDA") && row.0.new_molecular() {
+                kinds.new_molecular += 1;
+            }
+        }
+        kinds
+    }
+}
 
 /// Check native application IDs and source metadata across one name walk.
 #[derive(Debug, Default)]
@@ -36,7 +62,7 @@ impl NamePages {
 pub(super) fn page(
     leg: &Leg<'_>,
     selector: &str,
-    order: Order,
+    order: Order<'_>,
     limit: u32,
     offset: u32,
 ) -> Result<Page, RequestError> {
@@ -45,7 +71,8 @@ pub(super) fn page(
     } else {
         BY_NUMBER
     };
-    let mut all = read(leg, selector, Some(native), READ, 0, None)?;
+    let size = if order.by_date { DATED_READ } else { READ };
+    let mut all = read(leg, selector, Some(native), size, 0, None)?;
     let matched = all.total;
     if matched > MOST {
         all.records.clear();
@@ -58,7 +85,7 @@ pub(super) fn page(
             leg,
             selector,
             Some(native),
-            READ,
+            size,
             all.records.len() as u32,
             None,
         )?;
@@ -101,6 +128,8 @@ pub(super) fn page(
         });
     }
     all.total = kept.len() as u64;
+    all.kinds =
+        (order.approved_from.is_some() || order.approved_to.is_some()).then(|| Kinds::count(&kept));
     all.matched = Some(matched);
     all.records = kept
         .into_iter()
@@ -121,7 +150,7 @@ fn key(date: PartialDate, (month, day): (u8, u8)) -> (u16, u8, u8) {
 
 /// Whether an original approval date falls in the inclusive window; with a window, rows without
 /// one fall outside it.
-fn within(order: Order, date: Option<PartialDate>) -> bool {
+fn within(order: Order<'_>, date: Option<PartialDate>) -> bool {
     if order.approved_from.is_none() && order.approved_to.is_none() {
         return true;
     }

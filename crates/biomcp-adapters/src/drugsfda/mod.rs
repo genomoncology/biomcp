@@ -34,22 +34,26 @@ use biomcp_types::{DrugFdaSort, DrugSource};
 pub use map::{Application, Approval, SALT_OR_ESTER_RANK};
 pub(crate) use raw::date;
 pub use search::{NameStep, names_fit, search, search_widened};
-pub use whole::{MOST as WHOLE_MOST, NamePages};
+pub use whole::{Kinds, MOST as WHOLE_MOST, NamePages};
 /// The native sort that orders applications by their latest submission status date. The source
 /// sorts a many-valued field by its largest value; the application number breaks ties so pages
 /// stay stable.
 const NEWEST: &str = "submissions.submission_status_date:desc,application_number:asc";
 /// How a search orders and windows applications; the default keeps the source's own order.
 #[derive(Clone, Copy, Debug, Default)]
-pub struct Order {
+pub struct Order<'a> {
     /// Requested order.
     pub sort: Option<DrugFdaSort>,
     /// Inclusive lower bound on the original approval date.
     pub approved_from: Option<biodata::PartialDate>,
     /// Inclusive upper bound on the original approval date.
     pub approved_to: Option<biodata::PartialDate>,
+    /// Application types to keep; empty keeps every type.
+    pub application_types: &'a [biomcp_types::LabelApplicationType],
+    /// No name or applicant selects applications, so the window's submission dates do.
+    pub by_date: bool,
 }
-impl Order {
+impl Order<'_> {
     /// Whether BioMCP must read the whole match set: openFDA cannot sort or filter on one
     /// submission of an application.
     fn whole(&self) -> bool {
@@ -76,6 +80,8 @@ pub struct Page {
     pub matched: Option<u64>,
     /// How many distinct applications BioMCP read for the whole-set order or window.
     pub read: Option<u64>,
+    /// What the window's applications are, when an approval window was asked for.
+    pub kinds: Option<Kinds>,
     /// Why the whole set cannot be claimed when pages disagree or repeat IDs.
     pub read_gap: Option<&'static str>,
     /// Actual transport retrieval metadata.
@@ -180,7 +186,7 @@ pub fn get(leg: &Leg<'_>, id: &DrugId) -> Result<Page, RequestError> {
 fn page(
     leg: &Leg<'_>,
     selector: &str,
-    order: Order,
+    order: Order<'_>,
     limit: u32,
     offset: u32,
     id: Option<&DrugId>,
@@ -258,6 +264,7 @@ fn read(
         total,
         matched: None,
         read: None,
+        kinds: None,
         read_gap: None,
         metadata,
         updated,

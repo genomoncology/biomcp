@@ -124,12 +124,14 @@ fn identity(name: &str, property: &Value) -> String {
 fn choices(name: &str, message: biomcp_types::ErrorMessage) -> Option<Box<[biodata::Text]>> {
     use biomcp_types::ErrorMessage::{
         DrugHistoryNeedsSection, DrugHistoryNeedsSectionAndLimit, DrugMarketsSourceUnknown,
-        DrugSectionLimitFifty, DrugsfdaSearchFilters, LabelHistoryOffsetIncomplete,
+        DrugSectionLimitFifty, DrugsfdaSearchSelectors, LabelHistoryOffsetIncomplete,
         LabelHistoryOffsetSection, LabelHistorySectionUnknown,
     };
     let values: Vec<&str> = match (name, message) {
         ("offset", biomcp_types::ErrorMessage::ArticleTextPaging) => vec!["--find", "--variant"],
-        (_, DrugsfdaSearchFilters) => vec!["query", "--applicant"],
+        (_, DrugsfdaSearchSelectors) => {
+            vec!["query", "--applicant", "--approved-from", "--approved-to"]
+        }
         (_, DrugMarketsSourceUnknown) => biomcp_types::DrugMarketsGet::SOURCES
             .map(biomcp_types::DrugSource::as_str)
             .into(),

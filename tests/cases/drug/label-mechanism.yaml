@@ -147,22 +147,20 @@
         "/error/code": "usage.arguments",
         "/error/option": "--application-type",
         "/error/valid_values": [
-          "openfda-label"
-        ]
-      }
-    },
-    {
-      "follow": "configure",
-      "offline": true,
-      "exit": 4,
-      "expect": {
-        "/query/query": "imatinib",
-        "/query/application_type": [
-          "nda"
+          "openfda-label",
+          "drugsfda"
         ],
-        "/query/source": "openfda-label",
-        "/query/exact_term": true,
-        "/sources/0/reason": "offline"
+        "/next/0/args": [
+          "search",
+          "drug",
+          "imatinib",
+          "--exact-term"
+        ],
+        "/next/1/args": [
+          "help",
+          "search",
+          "drug"
+        ]
       }
     }
   ]

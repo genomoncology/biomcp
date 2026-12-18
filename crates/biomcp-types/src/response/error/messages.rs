@@ -25,7 +25,9 @@ singleton! {
  --gene <SYMBOL> --coding <CHANGE> or --protein <CHANGE>, then get variant <ID>",
  GwasPositiveThreshold => "--p-value threshold must be a positive probability in scientific notation",
  WhoSearchFilters => "WHO PQ search requires a name, --therapeutic-area or a --prequalified-from/--prequalified-to date range",
+ // Published in biomcp.error/5; DrugsfdaSearchSelectors replaced it (1571).
  DrugsfdaSearchFilters => "Drugs@FDA search requires a drug name or --applicant",
+ DrugsfdaSearchSelectors => "Drugs@FDA search requires a drug name, --applicant, --approved-from or --approved-to",
  WhoIvdYears => "WHO IVD publishes only the prequalification year; give --prequalified-from/--prequalified-to as YYYY",
  SourceSelector => "choose one of the source selector values", UnsupportedFilter => "a selected source does not support the requested filters",
  DrugFdaRegulatorySection => "Drugs@FDA does not have a regulatory section. Use approvals for the application's FDA submission history.",

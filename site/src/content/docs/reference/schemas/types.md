@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: Shared types
 kind: reference
-verified: 2026-12-17
+verified: 2026-12-18
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. Every reply has the same outer fields, the **[envelope](/reference/schemas/types/)**: `schema`, `status`, `query`, `result`, `sources` and `next`. This page defines those fields and every type that more than one reply uses. Each [reply schema](/reference/schemas/) page shows a real reply and the types only that reply has.
@@ -2643,13 +2643,13 @@ Values: `title`, `linked-name`, `text`.
 
 ### Reply_DrugSearch
 
-Search one drug source. FDA drug recalls accept a name or native firm, classification, status, reason and initiation dates; counts are recall records. WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. Drugs@FDA accepts a name or applicant. FDA signals take a drug or report text. FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses.
+Search one drug source. FDA drug recalls accept a name or native firm, classification, status, reason and initiation dates; counts are recall records. WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. Drugs@FDA accepts a name, applicant or approval dates. FDA signals take a drug or report text. FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `applicant` | [Reply_Text](#reply_text) or null | Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results. Optional. |
 | `application_type` | list of [Reply_LabelApplicationType](#reply_labelapplicationtype) | Filter by application type. For example, nda,bla excludes generics (ANDA). Optional. |
-| `approved_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range. Optional. |
+| `approved_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.<br />Without a name or applicant, lists every approval in range, newest first. Optional. |
 | `approved_to` | [Reply_PartialDate](#reply_partialdate) or null | Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Optional. |
 | `classification` | [Reply_DrugRecallClassification](#reply_drugrecallclassification) or null | FDA recall classification. Optional. |
 | `device` | [Reply_Text](#reply_text) or null | FDA presentation device. Ignores case. Optional. |
@@ -2666,7 +2666,7 @@ Search one drug source. FDA drug recalls accept a name or native firm, classific
 | `prequalified_from` | [Reply_PartialDate](#reply_partialdate) or null | First WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Optional. |
 | `prequalified_to` | [Reply_PartialDate](#reply_partialdate) or null | Last WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Optional. |
 | `presentations` | boolean | Return presentation rows, as do --strength and --device. Optional. |
-| `query` | [Reply_Text](#reply_text) | Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).<br />Optional for safety communications or with recall, WHO, label or applicant filters.<br />Labels and Drugs@FDA try exact names, then words. Labels also search label text.<br />Recall aliases keep display names.<br />Safety communications match titles, linked names and text.<br />Zero matches does not establish that FDA issued no communication about this drug.<br />FDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications Optional. |
+| `query` | [Reply_Text](#reply_text) | Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).<br />Optional for safety communications or with recall, WHO, label, applicant or approval date filters.<br />Labels and Drugs@FDA try exact names, then words. Labels also search label text.<br />Recall aliases keep display names.<br />Safety communications match titles, linked names and text.<br />Zero matches does not establish that FDA issued no communication about this drug.<br />FDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications Optional. |
 | `reason` | [Reply_Text](#reply_text) or null | Recall reason phrase. Optional. |
 | `sort` | [Reply_DrugFdaSort](#reply_drugfdasort) or null | Drugs@FDA order. newest uses the latest submission status date, including supplements.<br />original-approval uses original_approval. Recent first, then application number, with undated last. Default: FDA order. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) | Drug source. An empty name search may retry names from other sources. Optional. |
@@ -3490,7 +3490,7 @@ Type: string.
 
 ### Reply_LabelApplicationType
 
-An openFDA label's FDA application type, read from the prefix of openFDA's application_number.
+An FDA application type, read from the prefix of openFDA's application_number.
 
 Values: `nda`, `anda`, `bla`.
 

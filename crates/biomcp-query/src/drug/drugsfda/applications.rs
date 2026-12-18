@@ -2,8 +2,10 @@
 use super::super::{empty, search_names, searched, widen};
 use crate::{Ctx, Outcome, status};
 use biomcp_adapters::drugsfda as source;
+use biomcp_fetch::RequestError;
 use biomcp_types::{
-    DrugFdaPage, DrugFdaSort, DrugPage, DrugSearch, ReplyBody, Source, SourceStatus,
+    DrugFdaCandidate, DrugFdaPage, DrugFdaSort, DrugPage, DrugSearch, ReplyBody, Source,
+    SourceStatus,
 };
 
 /// How the names were searched, for the one notice.
@@ -21,14 +23,46 @@ fn newest(total: Option<u64>) -> String {
          the original approval date."
     )
 }
+/// What a whole read found, for its notices; empty when openFDA paged the search itself.
+#[derive(Clone, Copy, Default)]
+struct Whole {
+    matched: Option<u64>,
+    read: Option<u64>,
+    gap: Option<&'static str>,
+    kinds: Option<source::Kinds>,
+}
+
 /// How BioMCP ordered or windowed a whole read, which openFDA cannot do itself.
 fn whole_notices(
     query: &DrugSearch,
     matched: u64,
-    read: Option<u64>,
     kept: u64,
-    gap: Option<&str>,
+    Whole {
+        read, gap, kinds, ..
+    }: Whole,
 ) -> Vec<String> {
+    let by_date = by_date(query);
+    if by_date && matched > source::WHOLE_MOST {
+        return vec![format!(
+            "{matched} applications have a submission dated in the approval window, more than the \
+             {} BioMCP reads to find original approvals, so none are returned. Use a shorter \
+             window, or add a drug name, --applicant or --application-type (nda,bla leaves out \
+             generics).",
+            source::WHOLE_MOST
+        )];
+    }
+    if by_date && matched == 0 {
+        return vec![
+            "--approved-from/--approved-to: openFDA lists no matching application \
+             with a submission dated in the window, so none was first approved in it."
+                .to_owned(),
+        ];
+    }
+    let matching = if by_date {
+        "applications with a submission dated in the window"
+    } else {
+        "matching applications"
+    };
     if matched > source::WHOLE_MOST {
         return vec![format!(
             "{matched} applications match, more than the {} BioMCP reads to order or window \
@@ -43,10 +77,10 @@ fn whole_notices(
             format!("only {read} distinct applications out of {matched} reported by openFDA")
         }
         Some(read) if read < matched => format!(
-            "only {read} of the {matched} matching applications, because a later openFDA read \
+            "only {read} of the {matched} {matching}, because a later openFDA read \
              came back empty, so this reply is partial,"
         ),
-        _ => format!("all {matched} matching applications"),
+        _ => format!("all {matched} {matching}"),
     };
     let mut notices = Vec::new();
     if query.sort() == Some(DrugFdaSort::OriginalApproval) {
@@ -61,6 +95,21 @@ fn whole_notices(
             "--approved-from/--approved-to: BioMCP read {read} and kept the {kept} whose \
              original_approval date falls in the window, inclusive; the total counts those."
         ));
+        if by_date && kept > 0 && query.sort().is_none() {
+            notices.push(
+                "Rows come newest original_approval first, ties by application number.".into(),
+            );
+        }
+        if let Some(kinds) = kinds.filter(|_| kept > 0) {
+            notices.push(format!(
+                "Of the {kept} kept, {} are new molecular entities (NDAs FDA classes as Type 1), \
+                 {} are biologics (BLAs, biosimilars included) and {} are other NDAs or ANDAs. \
+                 Each id starts with its application type; original_submission gives FDA's class.",
+                kinds.new_molecular,
+                kinds.biologic,
+                kept - kinds.new_molecular - kinds.biologic
+            ));
+        }
     }
     notices.extend(gap.map(str::to_owned));
     notices
@@ -77,7 +126,9 @@ pub(in crate::drug) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     );
     let command = cx.fetch.command_deadline(cx.budget);
     let mut deadline = command.deadline();
-    let fits = |names: &[biomcp_types::SearchName]| source::names_fit(names, query.applicant());
+    let fits = |names: &[biomcp_types::SearchName]| {
+        source::names_fit(names, query.applicant(), order(query))
+    };
     let mut widened = match widen::begin(cx, query, &mut deadline, fits, &mut out) {
         widen::Start::Typed => None,
         widen::Start::Widened(saved) => Some(saved),
@@ -97,22 +148,26 @@ pub(in crate::drug) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
             order(query),
         ),
     };
-    let (page, error) = match result {
+    let (page, error) = match result.and_then(|page| Ok((rows(query, &page)?, page))) {
         Ok(page) => (Some(page), None),
         Err(error) => (None, Some(error)),
     };
-    let (mut total, mut matched, mut read, mut gap) = (None, None, None, None);
+    let (mut total, mut whole) = (None, Whole::default());
     out.local = error.and_then(status::local);
     out.sources
         .push(status::source(Source::Drugsfda, leg.finish(), error));
-    if let Some(page) = page {
+    if let Some((items, page)) = page {
         out.include_refusals(page.refusals);
         total = Some(page.total);
-        matched = page.matched;
-        read = page.read;
-        gap = page.read_gap;
-        if read
-            .zip(matched)
+        whole = Whole {
+            matched: page.matched,
+            read: page.read,
+            gap: page.read_gap,
+            kinds: page.kinds,
+        };
+        if page
+            .read
+            .zip(page.matched)
             .is_some_and(|(read, matched)| read < matched)
         {
             status::unread(&mut out, biodata::text!("/page"), Source::Drugsfda);
@@ -128,9 +183,9 @@ pub(in crate::drug) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         }
         // Later pages keep this page's names, so the snapshot is kept only for an answer.
         let sent = widen::retain(cx, query, widened.as_ref(), deadline, true, &mut out);
-        reply_page(&sent, cx.fresh, page, &mut out);
+        reply_page(&sent, cx.fresh, page, items, &mut out);
     }
-    notices(query, total, (matched, read, gap), &mut out);
+    notices(query, total, whole, &mut out);
     if let Some(saved) = widened {
         widen::finish(query, saved, SEARCHED, &mut out);
     }
@@ -138,7 +193,28 @@ pub(in crate::drug) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     out
 }
 
-fn reply_page(sent: &DrugSearch, fresh: bool, page: source::Page, out: &mut Outcome) {
+/// One page's rows; an approval window adds each row's whole original submission.
+fn rows(query: &DrugSearch, page: &source::Page) -> Result<Box<[DrugFdaCandidate]>, RequestError> {
+    let window = query.approved_from().is_some() || query.approved_to().is_some();
+    page.records
+        .iter()
+        .map(|row| {
+            if window {
+                row.approved_candidate()
+            } else {
+                Ok(row.candidate())
+            }
+        })
+        .collect()
+}
+
+fn reply_page(
+    sent: &DrugSearch,
+    fresh: bool,
+    page: source::Page,
+    items: Box<[DrugFdaCandidate]>,
+    out: &mut Outcome,
+) {
     out.problems.extend(page.problems);
     searched(
         sent,
@@ -150,33 +226,35 @@ fn reply_page(sent: &DrugSearch, fresh: bool, page: source::Page, out: &mut Outc
         out,
     );
     out.body = (DrugFdaPage {
-        items: page
-            .records
-            .iter()
-            .map(source::Application::candidate)
-            .collect(),
+        items,
         total: page.total,
         source_updated: page.updated.map(Into::into),
     })
     .with_query(sent.clone());
 }
 
+/// Whether the approval window alone selects applications.
+fn by_date(query: &DrugSearch) -> bool {
+    query.query().is_none() && query.applicant().is_none()
+}
+
 /// The adapter's order and window for this search.
-fn order(query: &DrugSearch) -> source::Order {
+fn order(query: &DrugSearch) -> source::Order<'_> {
+    let by_date = by_date(query);
     source::Order {
-        sort: query.sort(),
+        // Approvals in a date range alone are a list of news, so they come newest first.
+        sort: query
+            .sort()
+            .or(by_date.then_some(DrugFdaSort::OriginalApproval)),
         approved_from: query.approved_from(),
         approved_to: query.approved_to(),
+        application_types: query.application_type(),
+        by_date,
     }
 }
 
 /// State the applicant prefix searched and any requested order on the source.
-fn notices(
-    query: &DrugSearch,
-    total: Option<u64>,
-    (matched, read, gap): (Option<u64>, Option<u64>, Option<&str>),
-    out: &mut Outcome,
-) {
+fn notices(query: &DrugSearch, total: Option<u64>, whole: Whole, out: &mut Outcome) {
     let Some(report) = out.sources.first_mut() else {
         return;
     };
@@ -189,8 +267,10 @@ fn notices(
         }
         format!("--applicant matches sponsor names starting with {prefix:?}, ignoring letter case.")
     });
-    let sort = (query.sort() == Some(DrugFdaSort::Newest)).then(|| newest(matched.or(total)));
-    let whole = matched.map(|n| whole_notices(query, n, read, total.unwrap_or(0), gap));
+    let sort = (query.sort() == Some(DrugFdaSort::Newest)).then(|| newest(whole.matched.or(total)));
+    let whole = whole
+        .matched
+        .map(|n| whole_notices(query, n, total.unwrap_or(0), whole));
     for message in applicant
         .into_iter()
         .chain(sort)
@@ -211,7 +291,7 @@ fn widened_page(
     leg: &biomcp_fetch::Leg<'_>,
     query: &DrugSearch,
     saved: &mut widen::Saved<source::NameStep>,
-) -> Result<source::Page, biomcp_fetch::RequestError> {
+) -> Result<source::Page, RequestError> {
     let page = (query.limit(), query.offset());
     let (result, step) = source::search_widened(
         leg,

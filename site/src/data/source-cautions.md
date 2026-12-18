@@ -181,6 +181,10 @@ Each Drugs@FDA search row carries `latest_submission`: the application's submiss
 
 `--approved-from` and `--approved-to` (YYYY, YYYY-MM or YYYY-MM-DD, inclusive) keep only applications whose original approval falls in the window, read the same way; the page total then counts the kept applications, and the notice gives both counts. Pages stay at most 50 rows. When more than 3,000 applications match, BioMCP returns no rows, marks the source failed as `too-large` and states the match count; narrow the search with a drug name or a longer `--applicant`.
 
+`search drug --source drugsfda --approved-from 2026-11-23 --approved-to 2026-11-24` needs no drug or company name: it lists every application first approved in the window, newest first. One bound is enough. BioMCP reads the applications with any submission dated in the window (250 per request, at most 3,000) and keeps those whose original approval falls in it. A notice counts the new molecular entities (NDAs that FDA classes as Type 1), the biologics (BLAs, biosimilars included) and the rest. Supplements, such as a new use of an approved drug, are not listed.
+
+With an approval window each row also carries `original_submission`: the original submission with FDA's review priority, `submission_class_code` and `submission_class_code_description` as published. The application type is the start of the row's `id`. `--application-type nda,bla` leaves out generics (ANDA), takes no extra request and works in every Drugs@FDA search.
+
 # ema
 
 ## Veterinary medicines
