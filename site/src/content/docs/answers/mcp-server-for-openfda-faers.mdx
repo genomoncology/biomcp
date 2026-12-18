@@ -1,0 +1,54 @@
+---
+title: Is there an MCP server for openFDA and FAERS?
+description: Connect BioMCP to an MCP client and search openFDA drug labels,
+  approvals and FAERS adverse event reports from that client.
+goal: "Answer: Is there an MCP server for openFDA and FAERS?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-18
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+import ExampleFile from '../../../components/ExampleFile.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 serves openFDA data over MCP: `adverse_event` searches FAERS drug safety reports by default, and `drug` reads FDA labels, Drugs@FDA approvals and recalls. Add the configuration from `biomcp mcp-config` to your MCP client so it can run those tools via `call_tool`. This stdio exchange asks openFDA FAERS for the total report count and two recent report headers for vemurafenib.
+
+## Command
+
+The example reads `messages.json`:
+
+<ExampleFile id="a-openfda-faers-mcp" file="messages.json" />
+
+<Example id="a-openfda-faers-mcp" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `total` | `12045` | The FAERS report total openFDA returned for the vemurafenib query, across all drug roles. |
+| `id` | `27329244` | The FAERS safety report ID. Pass it to `adverse_event` with `action: "get"` to inspect its sections. |
+| `serious` | `serious` | The report-level seriousness meaning from openFDA (`serious` or `not_serious`). |
+| `first_received` | `20260930` | The date the FDA first received the report, in openFDA's `YYYYMMDD` format. |
+
+## Why it works
+
+The `adverse_event` tool defaults to FAERS through openFDA and widens a drug name with its other names unless you set `exact_term: true`. You can filter by `serious`, MedDRA `reaction`, FDA receipt dates or `drug_role: "suspect"`, or aggregate top reaction terms and yearly counts. The same tool reads FDA MAUDE device reports with `source: "maude"`. Use the `drug` tool with `source: "openfda-label"` or `source: "drugsfda"` to read FDA label headings and approval histories from openFDA.
+
+## Limits
+
+FAERS counts are voluntary, unverified reports, not incidence rates, patient counts or proof of cause. One event can be reported more than once, and by default a drug search includes reports where the drug was concomitant rather than suspect. BioMCP returns openFDA totals and label sections as published and calculates no risk or drug comparisons. An optional openFDA key (`biomcp key set openfda`) raises the public rate limit.
+
+## Read next
+
+- [Find FDA adverse event reports for a drug](/how-to/faers-reports/)
+- [MCP server tools](/reference/mcp-server/)
+- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect an agent](/getting-started/mcp-clients/)
+- [Look up drugs, labels, safety reports and pharmacogenomics](/drugs-and-safety/)
+- [FDA Adverse Event Reporting System (faers)](/sources/faers/)
+- [openFDA drug labels (openfda-label)](/sources/openfda/)
+
+Verified on 2026-12-18 with BioMCP 1.0.0.

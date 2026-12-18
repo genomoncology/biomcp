@@ -1,0 +1,17 @@
+{
+  "total": 64,
+  "diseases": [
+    {
+      "id": "OMIM:106210",
+      "label": "Aniridia"
+    },
+    {
+      "id": "OMIM:110150",
+      "label": "Blepharoptosis, myopia, and ectopia lentis"
+    },
+    {
+      "id": "OMIM:120330",
+      "label": "Papillorenal syndrome"
+    }
+  ]
+}

@@ -32,11 +32,12 @@ for (const q of answered) {
 const lastRun = answered.map((q) => q.verified).sort().at(-1) ?? new Date().toISOString().slice(0, 10);
 // Link text is the target page's own title, so a link never names a page differently from the page.
 const titles = new Map(pages().filter((p) => !p.route.startsWith('/answers/')).map((p) => [p.route, p.data.title]));
-const titleOf = (q, k) => {
-  const t = titles.get(q[k].split('#')[0]);
-  if (!t) throw new Error(`questions/${q.area}.yaml: ${q.id} ${k} ${q[k]} is not a page`);
+const titleFor = (q, k, route) => {
+  const t = titles.get(route.split('#')[0]);
+  if (!t) throw new Error(`questions/${q.area}.yaml: ${q.id} ${k} ${route} is not a page`);
   return t;
 };
+const titleOf = (q, k) => titleFor(q, k, q[k]);
 const fm = (o) => `---\n${YAML.stringify(o).trim()}\n---\n`;
 // The value a field has in an example's saved output: the first JSON value of that key in the
 // output's JSON documents, or a labelled text line (field: value). The "Reading the output" table
@@ -116,6 +117,7 @@ for (const q of answered) {
     '',
     `- [${titleOf(q, 'page')}](${q.page})`,
     `- [${titleOf(q, 'reference')}](${q.reference})`,
+    ...(q.more ?? []).map((route) => `- [${titleFor(q, 'more', route)}](${route})`),
     '',
     q.hasVerifiedOutput ? `Verified on ${q.verified} with ${site.product} ${site.version}.` : 'Source output is omitted where its reuse terms differ from this site’s license. The command is shown without a reproduced result.',
     '',

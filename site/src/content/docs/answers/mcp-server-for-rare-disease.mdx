@@ -1,0 +1,55 @@
+---
+title: Is there an MCP server for rare disease data?
+description: Connect BioMCP to an MCP client and look up HPO phenotypes,
+  Orphanet disorders, Monarch associations and ClinGen gene validity from that
+  client.
+goal: "Answer: Is there an MCP server for rare disease data?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-18
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+import ExampleFile from '../../../components/ExampleFile.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 acts as an MCP server across Human Phenotype Ontology (HPO), Orphadata, Monarch Initiative, ClinGen and GenCC rare disease records. Connect your MCP client using the entry from `biomcp mcp-config`, then call the `disease`, `phenotype` and `gene` tools through `call_tool`. This stdio session queries HPO for rare diseases annotated with ectopia lentis (`HP:0001083`).
+
+## Command
+
+The example reads `messages.json`:
+
+<ExampleFile id="a-rare-disease-mcp" file="messages.json" />
+
+<Example id="a-rare-disease-mcp" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `total` | `64` | Total diseases in that HPO release annotated with `HP:0001083` or a child term. |
+| `id` | `OMIM:106210` | The disease identifier from HPO annotations, such as an OMIM or Orphanet ID. |
+| `label` | `Aniridia` | The disease name as HPO lists it. |
+
+## Why it works
+
+Passing `source: "hpo"` and one or more `phenotype` IDs to `disease` with `action: "search"` returns diseases whose HPO annotations include each finding or a more specific term under it. From there, `phenotype` with `action: "search"` ranks genes or diseases in Monarch for a comma-separated set of HP IDs, `disease` with `action: "get"` reads Orphanet prevalence from a local Orphadata [bundle](/local-data/), and `gene` with section `clingen` or `gencc` reads curated gene-disease validity.
+
+## Limits
+
+Phenotype annotations, similarity rankings and gene-disease associations are source assertions, not a clinical diagnosis. HPO lookups include electronically inferred annotations, and a missing match does not rule out a condition. Orphadata prevalence estimates come from a local copy whose release date appears in the reply and are neither ranked nor combined by BioMCP. Monarch similarity search returns at most 50 candidates in hybrid mode by default.
+
+## Read next
+
+- [Look up diseases, phenotypes and GWAS associations](/diseases-and-phenotypes/)
+- [MCP server tools](/reference/mcp-server/)
+- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect an agent](/getting-started/mcp-clients/)
+- [Human Phenotype Ontology (hpo)](/sources/hpo/)
+- [Orphadata (orphadata)](/sources/orphadata/)
+- [Monarch Initiative (monarch)](/sources/monarch-initiative/)
+- [ClinGen gene validity and dosage (clingen)](/sources/clingen/)
+
+Verified on 2026-12-18 with BioMCP 1.0.0.

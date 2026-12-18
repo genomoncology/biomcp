@@ -1,0 +1,15 @@
+{
+  "total": 12045,
+  "reports": [
+    {
+      "id": "27329244",
+      "serious": "serious",
+      "first_received": "20260930"
+    },
+    {
+      "id": "27312045",
+      "serious": "serious",
+      "first_received": "20260926"
+    }
+  ]
+}

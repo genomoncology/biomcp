@@ -1,6 +1,7 @@
 # 1580 — Add four MCP server search pages
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 2f4de883f7b2bf2787afd128d193a4f7419be7ca
 
 ## Outcome
 
