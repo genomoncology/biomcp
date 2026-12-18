@@ -1,0 +1,26 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele?hgvs=NM_004333.6%3Ac.1799A%3D&fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1797598215,
+      "status": 400,
+      "content_type": "application/json",
+      "delay_ms": 98,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "actualAllele": "T",
+  "description": "Given allele from reference sequence is incorrect. It does not match actual sequence at given position.",
+  "errorType": "IncorrectReferenceAllele",
+  "givenAllele": "A",
+  "message": "Reference allele does not match for NM_004333.6[171593-0,171594+0), given=A, found=T.",
+  "referenceSequence": "NM_004333.6",
+  "region": "[171593-0,171594+0)"
+}
+      }
+    }
+  ]
+}

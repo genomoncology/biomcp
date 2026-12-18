@@ -1,6 +1,7 @@
 # 1570 — Build on the BioData fix that keeps a stated reference base
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b05c4526275e5282856c10865430d9a4a111b064
 
 ## Outcome
 
@@ -23,3 +24,20 @@ Current main pins 266f36b100fe518b0b73fc44cf51e1150cc269c1, where `c.123A=`, `c.
 ## Defers
 
 - Nothing.
+
+
+## Report
+
+- The pin moved in `Cargo.toml`, `Cargo.lock` and `deny.toml`. One line of product code followed it: `population_scope.rs` matches `NaEdit::Same(_)`.
+- No reply changed. `variant/normalize-stated-base` runs 12 commands on BRAF `NM_004333.6:c.1799` (the reference base is T), and stdout is byte-identical on the old and new pins.
+- BioMCP never read the stated base from the parsed value. It sends the caller's text to the service, and the service checks the base. So this ticket has no test that fails on the old pin; the case guards the behavior.
+
+| Command | Right, `T=` | Wrong, `A=` | Missing, `=` |
+|---|---|---|---|
+| `variant normalize --source car` | resolved, CA1747710005 | rejected, `IncorrectReferenceAllele` | rejected, `HgvsParsingError` |
+| `variant normalize --source variantvalidator` | resolved, `c.1799=` | rejected, `ReferenceMismatchError` | resolved, `c.1799=` |
+| `variant normalize --source mutalyzer` | rejected, `ESYNTAXUC` | rejected, `ESYNTAXUC` | resolved, `c.1799=` |
+| `get variant ... population` (CAR) | resolved | rejected, expected reference T | rejected, `HgvsParsingError` |
+
+- Mutalyzer rejects any stated base before `=` as a syntax error, so its refusal says nothing about whether the base is right.
+- `make schema-release-check` passed with all 329 schemas equal to the baseline. BioMCP publishes none of the nine BioData schemas that moved, so there was no recut.

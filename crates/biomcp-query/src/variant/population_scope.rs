@@ -53,7 +53,7 @@ fn outside(notation: &str) -> bool {
                 edit: NaEdit::Deletion(_) | NaEdit::Duplication(_) | NaEdit::Delins { .. },
                 location: Location::Range(start, end),
             } => super::scope::mitochondrial(notation) || structural_span(start, end),
-            NaBody::Edit { edit, .. } if !matches!(edit, NaEdit::Unknown | NaEdit::Same) => {
+            NaBody::Edit { edit, .. } if !matches!(edit, NaEdit::Unknown | NaEdit::Same(_)) => {
                 super::scope::mitochondrial(notation)
             }
             _ => false,

@@ -40,13 +40,20 @@ fn visible_temp() -> PathBuf {
     #[cfg(not(unix))]
     let candidates = [system.clone()];
     candidates
-        .into_iter()
-        .find(|candidate| {
-            fs::canonicalize(candidate).is_ok_and(|resolved| {
-                !resolved
-                    .iter()
-                    .any(|part| part.to_string_lossy().starts_with('.'))
-            })
+        .iter()
+        .find_map(|candidate| {
+            let resolved = fs::canonicalize(candidate).ok()?;
+            let hidden = resolved
+                .iter()
+                .any(|part| part.to_string_lossy().starts_with('.'));
+            // macOS links /var and /tmp into /private, and the product refuses a linked store.
+            // Windows resolves to a verbatim path that child programs may not accept.
+            let usable = if cfg!(unix) {
+                resolved
+            } else {
+                candidate.clone()
+            };
+            (!hidden).then_some(usable)
         })
         .unwrap_or(system)
 }
