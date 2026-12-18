@@ -2,7 +2,7 @@
 //! a saved-work folder keeps each account's file at `<folder>/<account>/saved.sqlite`, named
 //! by the account header alone. A call without the header is refused, a header that could
 //! name a path gets HTTP 400, no tool argument names a path, and one account never sees
-//! another's names. A first search page offers a save step only to a call with an account.
+//! another's names. Saving a search requires an explicit call with an account.
 //! A re-check runs a stored row's words under hosted policy, and only a first search page.
 //! live_check: replayed trial search; no network.
 use super::{http::Server, launch::fixtures};
@@ -154,31 +154,30 @@ fn hosted() -> Result<(), String> {
     if pathed.pointer("/error/option") != Some(&json!("path")) {
         return Err(format!("no saved argument names a path: {pathed}"));
     }
-    save_step(&server)?;
+    save_search(&server)?;
     stored_rechecks(&server, folder.path())
 }
 
-/// The save step reaches a caller with an account, and runs as written.
-fn save_step(server: &Server) -> Result<(), String> {
+fn save_search(server: &Server) -> Result<(), String> {
     let search = json!({"action":"search","search":{"condition":"melanoma"}});
-    let (_, anonymous) = call(server, "trial", search.clone(), "")?;
-    let save = |step: &Value| step.get("kind") == Some(&json!("save"));
-    if steps(&anonymous).iter().any(save) {
-        return Err("no save step without an account".into());
+    for headers in ["", &account("carol")] {
+        let (_, page) = call(server, "trial", search.clone(), headers)?;
+        if page.get("status") != Some(&json!("complete"))
+            || steps(&page)
+                .iter()
+                .any(|step| step.get("kind") == Some(&json!("save")))
+        {
+            return Err(format!(
+                "a search must answer without offering save: {page}"
+            ));
+        }
     }
-    let (_, page) = call(server, "trial", search, &account("carol"))?;
-    let step = steps(&page)
-        .into_iter()
-        .find(save)
-        .ok_or_else(|| format!("a first search page offers save: {page}"))?;
-    let name = step
-        .get("name")
-        .and_then(Value::as_str)
-        .ok_or("save step tool")?;
-    let arguments = step.get("arguments").cloned().unwrap_or_default();
-    let (_, saved) = call(server, name, arguments, &account("carol"))?;
+    let arguments = json!({"action":"save_search","save_search":{
+        "name":"trials","call":{"name":"trial","arguments":search}
+    }});
+    let (_, saved) = call(server, "saved", arguments, &account("carol"))?;
     if saved.pointer("/result/searches/0/args/1") != Some(&json!("trial")) {
-        return Err(format!("the save step runs as written: {saved}"));
+        return Err(format!("explicit search save failed: {saved}"));
     }
     Ok(())
 }

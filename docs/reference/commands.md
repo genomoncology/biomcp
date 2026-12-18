@@ -3683,14 +3683,14 @@ Options:
       --disable-sources <disable-sources>
           Exclude source names or source terms groups. Example: --disable-sources civic.
 
+      --find <find>
+          Match a title, event term or organ system in posted results, ignoring case.
+
       --lat <lat>
           Latitude in degrees. With --lon, sort locations by straight-line miles and default to that section.
 
       --limit <limit>
           Up to 200 records per page. Sections other than locations also have byte limits.
-
-      --lon <lon>
-          Longitude in degrees.
 
       --source-pacing <source_pacing>
           Override source pacing with a JSON map of rate, keyed_rate and in_flight values. Example: --source-pacing '{}'.
@@ -3698,20 +3698,20 @@ Options:
       --config <config>
           Read configuration from this file. Example: --config config.json.
 
+      --lon <lon>
+          Longitude in degrees.
+
       --offset <offset>
           Skip characters in eligibility or NCI summary, records elsewhere.
 
       --pool <pool>
           Stored record from a continuation.
 
+      --record-type <record_type>
+          Keep this record type in posted results before paging.
+
       --section <section>
           Optional intact source sections. Default cards only; diseases; help get trial
-
-      --source <source>
-          Defaults to ClinicalTrials.gov. No fallback.
-
-      --state <state>
-          Registry state label, ignoring ASCII case.
 
       --offline[=<offline>]
           Read local data without source requests.
@@ -3719,14 +3719,20 @@ Options:
           [default: false]
           [possible values: true, false]
 
-      --status <status>
-          Site status, such as RECRUITING.
+      --source <source>
+          Defaults to ClinicalTrials.gov. No fallback.
 
       --fresh[=<fresh>]
           Request fresh source data instead of cached replies.
 
           [default: false]
           [possible values: true, false]
+
+      --state <state>
+          Registry state label, ignoring ASCII case.
+
+      --status <status>
+          Site status, such as RECRUITING.
 
 ```
 
@@ -3736,6 +3742,7 @@ Options apply to every listed source unless noted.
 Paging: --limit and --offset; --section-limit and --section-offset are the same options.
 
 - `--distance`: Positive radius in mi or km. Needs --lat and --lon. Value form: string; example: --distance 50km.
+- `--find`: Match a title, event term or organ system in posted results, ignoring case. Value form: string; example: --find cardiac.
 - `input`: 1–20 NCT IDs. Space or comma.
 Form: get trial INPUT...; not --input.
 - `--lat`: Latitude in degrees. With --lon, sort locations by straight-line miles and default to that section. Value form: string; example: --lat 39.96.
@@ -3743,6 +3750,7 @@ Form: get trial INPUT...; not --input.
 - `--lon`: Longitude in degrees. Value form: string; example: --lon -83.00.
 - `--offset`: Skip characters in eligibility or NCI summary, records elsewhere. Value form: integer; example: --offset 0.
 - `--pool`: Stored record from a continuation. Value form: string; example: --pool <pool> (syntax; replace the placeholder with your retained value).
+- `--record-type`: Keep this record type in posted results before paging. Value form: string; example: --record-type serious-event.
 - `--section`: Optional intact source sections. Default cards only; diseases… (full rule with the sections). Value form: repeatable values (repeat the flag); example: --section outcomes.
 - `--source`: Defaults to ClinicalTrials.gov. No fallback. Value form: string; example: --source nci.
 - `--state`: Registry state label, ignoring ASCII case. Value form: string; example: --state ohio.

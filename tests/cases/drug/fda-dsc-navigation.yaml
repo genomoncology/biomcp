@@ -1,6 +1,6 @@
 {
   "feature": "drug-fda-dsc",
-  "story": "The default FDA page offers a get for each result, a next page, and all hits in research search.",
+  "story": "The default FDA page offers five record lookups, a next page, and all hits in research search.",
   "live_check": "Replay only",
   "replay": "drug/fda-dsc",
   "steps": [
@@ -14,7 +14,7 @@
       "expect": {
         "/status": "complete",
         "/page/returned": 10,
-        "/next/10/kind": "page"
+        "/next/5/kind": "page"
       }
     },
     {
@@ -28,7 +28,7 @@
         "/results": {
           "count": 10
         },
-        "/metadata/envelope/next/10/kind": "page"
+        "/metadata/envelope/next/5/kind": "page"
       }
     }
   ]

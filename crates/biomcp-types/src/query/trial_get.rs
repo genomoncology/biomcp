@@ -2,6 +2,35 @@ use super::gene::{QueryInvalid, present};
 use crate::{NctId, Text, TrialSection, TrialSource};
 use biodata::TrialSiteStatus;
 use serde::{Deserialize, Serialize};
+
+biodata::wire_enum! {
+    /// A record tag in the ClinicalTrials.gov results section.
+    TrialRecordType {
+        /// Posted outcome measure.
+        Outcome => "outcome",
+        /// Recruitment and assignment notes.
+        ParticipantFlow => "participant-flow",
+        /// Participant-flow arm.
+        FlowGroup => "flow-group",
+        /// Participant-flow period.
+        FlowPeriod => "flow-period",
+        /// Baseline population.
+        Baseline => "baseline",
+        /// Baseline arm.
+        BaselineGroup => "baseline-group",
+        /// Baseline characteristic.
+        BaselineMeasure => "baseline-measure",
+        /// Adverse-event collection scope.
+        AdverseEvents => "adverse-events",
+        /// Adverse-event arm.
+        AdverseEventGroup => "adverse-event-group",
+        /// Serious adverse-event term.
+        SeriousEvent => "serious-event",
+        /// Other adverse-event term.
+        OtherEvent => "other-event",
+    }
+}
+
 /// Retrieve exact trial cards in input order; request bounded intact source sections with independent continuations.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "Fields")]
@@ -27,6 +56,22 @@ struct Fields {
     /// Skip characters in eligibility or NCI summary, records elsewhere.
     #[serde(default)]
     offset: u32,
+    /// Match a title, event term or organ system in posted results, ignoring case.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Text"))]
+    find: Option<Text>,
+    /// Keep this record type in posted results before paging.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "TrialRecordType"))]
+    record_type: Option<TrialRecordType>,
     /// Stored record from a continuation.
     #[serde(
         default,
@@ -86,6 +131,23 @@ crate::query::validation::checked_query!(TrialGet, Fields);
 impl TryFrom<Fields> for TrialGet {
     type Error = QueryInvalid;
     fn try_from(mut v: Fields) -> Result<Self, Self::Error> {
+        if v.find.is_some() || v.record_type.is_some() {
+            let option = if v.find.is_some() {
+                "find"
+            } else {
+                "record_type"
+            };
+            if v.source != TrialSource::Ctgov {
+                return Err(QueryInvalid::new(&[option, "source"]));
+            }
+            if !v
+                .section
+                .iter()
+                .any(|s| matches!(s, TrialSection::Results | TrialSection::All))
+            {
+                return Err(QueryInvalid::new(&[option, "section"]));
+            }
+        }
         if v.section.is_empty()
             && (v.site_filter().is_some() || (v.lat.is_some() && v.lon.is_some()))
         {
@@ -177,6 +239,14 @@ impl TrialGet {
     pub fn sections(&self) -> &[TrialSection] {
         &self.0.section
     }
+    /// Literal substring for posted results.
+    pub fn find(&self) -> Option<&str> {
+        self.0.find.as_ref().map(Text::as_str)
+    }
+    /// Record tag for posted results.
+    pub fn record_type(&self) -> Option<TrialRecordType> {
+        self.0.record_type
+    }
     /// Whole-record page limit.
     pub fn limit(&self) -> u32 {
         self.0.limit
@@ -216,6 +286,8 @@ impl TrialGet {
             section: section.into_iter().collect(),
             limit,
             offset: 0,
+            find: None,
+            record_type: None,
             pool: None,
             lat: None,
             lon: None,
@@ -228,6 +300,10 @@ impl TrialGet {
     /// Continue one immutable source record at a checked position.
     pub fn page(&self, input: NctId, section: TrialSection, pool: Text, offset: u32) -> Self {
         let mut next = Self::single(input, Some(section), self.limit());
+        if section == TrialSection::Results {
+            next.0.find = self.0.find.clone();
+            next.0.record_type = self.0.record_type;
+        }
         if section == TrialSection::Locations {
             next.0.lat = self.0.lat.clone();
             next.0.lon = self.0.lon.clone();

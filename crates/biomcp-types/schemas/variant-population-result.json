@@ -8952,6 +8952,15 @@
         "population": {
           "$ref": "#/$defs/Reply_Section_VariantPopulation",
           "description": "Source population state; missing datasets stay absent within its summary."
+        },
+        "unknown_population_groups": {
+          "description": "Unrecognized group labels across all detail pages, summarized by one population_group problem.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
         }
       },
       "required": [

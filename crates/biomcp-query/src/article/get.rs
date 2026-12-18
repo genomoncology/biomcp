@@ -1,7 +1,7 @@
 //! PubMed card resolution under one command deadline.
 use crate::{Ctx, Outcome, status};
 use biodata::Pmid;
-use biomcp_adapters::pubmed;
+use biomcp_adapters::{jats, pubmed};
 use biomcp_fetch::{Deadline, Leg, RequestError};
 use biomcp_types::ReplyBody;
 use biomcp_types::{Article, ArticleInput};
@@ -14,9 +14,99 @@ pub(crate) fn get(cx: &Ctx<'_>, query: &ArticleGet) -> Outcome {
     let command = cx.fetch.command_deadline(cx.budget);
     let mut deadline = command.deadline();
     let mut out = read(cx, query, &mut deadline, false);
+    if let ReplyData::ArticleCards {
+        body: Some(cards), ..
+    } = &mut out.body
+    {
+        for item in &mut cards.items {
+            bound_abstract(item);
+        }
+    }
     super::next::get(query, &mut out);
     command.finish(deadline.remaining());
     out
+}
+
+/// Compact JSON object and optional heading, excluding the text inside its quotes.
+fn part_overhead(part: &biodata::AbstractPart) -> usize {
+    let label = part.label.as_ref().map_or(0, |label| {
+        r#""label":"","#.len() + jats::escaped_bytes(label.as_str())
+    });
+    r#"{"text":""}"#.len() + label
+}
+
+/// Bound the card projection only. The text reader and cached source keep the full record.
+fn bound_abstract(item: &mut ArticleCardItem) {
+    let Some(ArticleResolution::Resolved { card, .. }) = &mut item.answer else {
+        return;
+    };
+    const LIMIT: usize = 8_000;
+    let parts = &mut card.record.abstract_parts;
+    // Ordinary text gets the full allowance. Guard separately against thousands of
+    // tiny parts or oversized labels consuming the rest of the reply.
+    if parts.iter().map(|p| p.text.as_str().len()).sum::<usize>() <= LIMIT
+        && 2 + parts.len().saturating_sub(1)
+            + parts
+                .iter()
+                .map(|p| part_overhead(p) + jats::escaped_bytes(p.text.as_str()))
+                .sum::<usize>()
+            <= 2 * LIMIT
+    {
+        return;
+    }
+
+    // For excerpts the whole compact JSON array must fit, including both brackets.
+    let mut remaining = LIMIT - 2;
+    let mut kept = 0;
+    for part in parts.iter_mut() {
+        remaining = remaining.saturating_sub(part_overhead(part) + usize::from(kept > 0));
+        let text = part.text.as_str();
+        let prefix = jats::escaped_prefix(text, &mut remaining);
+        if prefix.len() == text.len() {
+            kept += 1;
+            continue;
+        }
+        let notice = match biodata::Markdown::new(prefix) {
+            Ok(excerpt) => {
+                part.text = excerpt;
+                kept += 1;
+                "Abstract truncated."
+            }
+            // The remaining space may fit only a label or leading whitespace.
+            Err(_) => "Abstract truncated at a section boundary.",
+        };
+        item.abstract_truncated = Some(abstract_notice(notice, &card.record.identity));
+        break;
+    }
+    if kept < parts.len() {
+        let mut retained = std::mem::take(parts).into_vec();
+        retained.truncate(kept);
+        *parts = retained.into();
+    }
+}
+
+fn abstract_notice(notice: &str, identity: &biodata::ArticleIdentity) -> Box<str> {
+    let (url, reader) = if let Some(id) = identity.pmid() {
+        (
+            format!("https://pubmed.ncbi.nlm.nih.gov/{id}/"),
+            id.to_string(),
+        )
+    } else if let Some(id) = identity.pmcid() {
+        (
+            format!("https://pmc.ncbi.nlm.nih.gov/articles/{id}/"),
+            format!("{id} --part 1"),
+        )
+    } else if let Some(id) = identity.europepmc_id() {
+        (
+            format!("https://europepmc.org/article/PPR/{id}"),
+            format!("{id} --part 1"),
+        )
+    } else if let Some(doi) = identity.doi() {
+        return format!("{notice} Read the full abstract at https://doi.org/{doi}").into();
+    } else {
+        return notice.into();
+    };
+    format!("{notice} Read the full abstract at {url} or try biomcp article text {reader} for open full text.").into()
 }
 
 /// Hydrate the abstract and link without opening another PMC reader.
@@ -218,6 +308,7 @@ fn item(
         input: input.clone(),
         status,
         answer,
+        abstract_truncated: None,
         sections: None,
         more: Box::default(),
     }

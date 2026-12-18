@@ -9,6 +9,7 @@ mod local_files;
 mod protein_commands;
 tool_only! { mod trial_condition; }
 tool_only! { pub(super) mod other_source_value_proof; }
+mod article_abstract;
 mod article_lean;
 mod article_pools;
 mod article_save;
@@ -302,6 +303,7 @@ pub(super) fn protocol_trials() -> Vec<Trial> {
     trials.extend(enum_case::trials());
     trials.push(help_examples::trial());
     trials.extend(protocol::trials());
+    trials.extend(article_abstract::trials());
     trials.extend(article_lean::trials());
     trials.extend(article_pools::trials());
     trials.extend(configuration::trials());

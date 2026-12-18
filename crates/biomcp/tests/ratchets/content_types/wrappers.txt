@@ -861,6 +861,7 @@ crates/biomcp-types/src/query/trial_document.rs::TrialDocumentGet | request | se
 crates/biomcp-types/src/query/trial_document.rs::TrialDocumentSaveQuery | request | the document and destination the caller typed for a save, echoed in the reply
 crates/biomcp-types/src/query/trial_get.rs::Fields | request | seeded, not in the classification: request, selector or research tool
 crates/biomcp-types/src/query/trial_get.rs::TrialGet | request | seeded: request, selector or research tool
+crates/biomcp-types/src/query/trial_get.rs::TrialRecordType | request | selects one posted record tag before paging
 crates/biomcp-types/src/query/trial_section.rs::TrialSection | request | seeded: request, selector or research tool
 crates/biomcp-types/src/query/validation.rs::QueryInvalid | request | seeded: request, selector or research tool
 crates/biomcp-types/src/query/variant.rs::CivicClaimKind | request | seeded: request, selector or research tool
@@ -946,6 +947,7 @@ crates/biomcp-types/src/response/article/supplement.rs::SupplementContent.sha256
 crates/biomcp-types/src/response/article/supplement.rs::Supplements | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/article/supplement.rs::Supplements.license_terms | what the license allows, in plain words BioMCP writes from the Creative Commons deed or PMC's notice
 crates/biomcp-types/src/response/article_cards.rs::ArticleCardItem | section-holder | seeded: reply card, page, section or computed aggregate
+crates/biomcp-types/src/response/article_cards.rs::ArticleCardItem.abstract_truncated | BioMCP explains its abstract byte limit and how to read more
 crates/biomcp-types/src/response/article_cards.rs::ArticleCards | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/article_cards.rs::ArticleMatch | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/article_cards.rs::ArticleResolution | section-holder | seeded: reply card, page, section or computed aggregate
@@ -1350,6 +1352,7 @@ crates/biomcp-types/src/response/variant_oncokb.rs::VariantOncokb.tumor_type | t
 crates/biomcp-types/src/response/variant_population.rs::VariantGwas | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/variant_population.rs::VariantPopulation | section-holder | holds BioData GnomadPopulation plus the joint totals in a reply section with their own state
 crates/biomcp-types/src/response/variant_population.rs::VariantPopulationResult | section-holder | seeded: reply card, page, section or computed aggregate
+crates/biomcp-types/src/response/variant_population.rs::VariantPopulationResult.unknown_population_groups | the number of group labels BioMCP could not classify before paging
 crates/biomcp-types/src/response_page.rs::page! | envelope | the fields a local macro gives each type it declares
 crates/biomcp-types/src/response_page.rs::page!.distinct_id_total | the distinct IDs BioMCP counted across the collection: a count it computes
 crates/biomcp-types/src/saved/mod.rs::ChangeReport | local | seeded: local store, keys, health, help, schema catalog, PDF text

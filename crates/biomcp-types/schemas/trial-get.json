@@ -12,6 +12,23 @@
       "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
     },
+    "TrialRecordType": {
+      "description": "A record tag in the ClinicalTrials.gov results section.",
+      "enum": [
+        "outcome",
+        "participant-flow",
+        "flow-group",
+        "flow-period",
+        "baseline",
+        "baseline-group",
+        "baseline-measure",
+        "adverse-events",
+        "adverse-event-group",
+        "serious-event",
+        "other-event"
+      ],
+      "type": "string"
+    },
     "TrialSection": {
       "description": "Available source protocol sections.",
       "enum": [
@@ -79,6 +96,10 @@
       "$ref": "#/$defs/Text",
       "description": "Positive radius in mi or km. Needs --lat and --lon."
     },
+    "find": {
+      "$ref": "#/$defs/Text",
+      "description": "Match a title, event term or organ system in posted results, ignoring case."
+    },
     "input": {
       "description": "1–20 NCT IDs in caller order.",
       "items": {
@@ -115,6 +136,10 @@
     "pool": {
       "$ref": "#/$defs/Text",
       "description": "Stored record from a continuation."
+    },
+    "record_type": {
+      "$ref": "#/$defs/TrialRecordType",
+      "description": "Keep this record type in posted results before paging; help get trial\nKeep this record type in posted results before paging."
     },
     "section": {
       "description": "Optional intact source sections. Default cards only; diseases; help get trial",

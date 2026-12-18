@@ -45,6 +45,9 @@ pub struct VariantGwas {
 pub struct VariantPopulationResult {
     /// Source population state; missing datasets stay absent within its summary.
     pub population: crate::Section<VariantPopulation>,
+    /// Unrecognized group labels across all detail pages, summarized by one population_group problem.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unknown_population_groups: Option<u64>,
     /// Selected native groups, qualified by sequencing subset.
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     pub groups: Box<[GnomadCounts]>,

@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.variant-population/17
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-17
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp variant population`](/reference/commands/variant-population/) replies with `schema` set to `biomcp.variant-population/17`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -29,6 +29,7 @@ Population summary and one explicitly requested ancestry-detail page.
 | `candidates` | list of [Reply_VariantHeader](/reference/schemas/types/#reply_variantheader) | Source allele candidates when this input does not identify one joinable allele. Optional. |
 | `groups` | list of [Reply_GnomadCounts](/reference/schemas/types/#reply_gnomadcounts) | Selected [native](/concepts/glossary/#native) groups, qualified by sequencing subset. Optional. |
 | `population` | [Reply_Section_VariantPopulation](/reference/schemas/types/#reply_section_variantpopulation) | Source population state; missing datasets stay absent within its summary. |
+| `unknown_population_groups` | integer or null | Unrecognized group labels across all detail pages, summarized by one population_group problem. Optional. |
 
 ### Reply_VariantPopulationQueryEcho
 

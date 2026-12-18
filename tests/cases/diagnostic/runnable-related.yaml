@@ -42,11 +42,10 @@
       "expect": {
         "/page/total": 100,
         "/next": {
-          "count": 7
+          "count": 6
         },
         "/next/*/kind": {
-          "excludes": "configure",
-          "includes": "save"
+          "excludes": "save"
         }
       }
     },

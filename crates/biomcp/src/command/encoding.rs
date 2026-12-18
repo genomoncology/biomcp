@@ -20,6 +20,21 @@ pub(crate) struct Outcome {
     pub(crate) diagnostic: Option<String>,
 }
 impl Outcome {
+    /// Call after any research projection has read all the exact get targets.
+    pub(crate) fn bound_choices(&mut self) -> io::Result<()> {
+        if let Some(steps) = self
+            .value_mut()?
+            .get_mut("next")
+            .and_then(Value::as_array_mut)
+        {
+            super::steps::bound_choices(steps, |step| {
+                step.get("kind").and_then(Value::as_str)
+                    == Some(biomcp_types::StepKind::Disambiguate.as_str())
+            });
+        }
+        Ok(())
+    }
+
     pub(crate) fn bytes(&self) -> io::Result<&[u8]> {
         match &self.payload {
             Payload::Bytes(bytes) => Ok(bytes),

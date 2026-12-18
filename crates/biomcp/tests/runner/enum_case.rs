@@ -542,6 +542,7 @@ fn context(
         }
         ("get", "variant", "clinvar_kind") => json!({"section":["clinvar"]}),
         ("get", "gene", "constraint_release") => json!({"section":["constraint"]}),
+        ("get", "trial", "record_type") => json!({"section":["results"]}),
         ("get", "pgx", "kind" | "level") => json!({"section":"annotations"}),
         ("search", "pgx", "source") => json!({"drug":"warfarin"}),
         ("get", "disease", "ontology") => json!({"source":"ols"}),

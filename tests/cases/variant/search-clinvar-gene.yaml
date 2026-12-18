@@ -1,5 +1,5 @@
 feature: variant-search
-story: ClinVar gene pages preserve the native total and list a copy-number loss with a VCV get step
+story: ClinVar gene pages preserve the native total and list a copy-number loss with its VCV identity
 replay: variant/search/clinvar-gene
 config: {mcp_tool_mode: typed}
 verified: Recorded ClinVar ESearch, ESummary and EFetch replies on 2026-11-28.
@@ -15,7 +15,7 @@ steps:
       /result/items/7/identity: {omits: [representations]}
       /result/items/7/identity/ids/1: VCV005040764
       /result/items/7/record/id: VCV005040764
-      /next/7/args: [get, variant, VCV005040764, clinvar]
+      /next/5/kind: page
   - follow: page
     expect:
       /status: complete

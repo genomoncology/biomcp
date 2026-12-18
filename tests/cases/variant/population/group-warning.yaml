@@ -1,0 +1,19 @@
+feature: variant-population
+story: A page of three native groups reports the number of unrecognized groups in the whole source once, even with a field projection.
+live_check: recorded public source response
+replay: variant-population/homozygotes-joint
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [variant, population, 1-11796321-G-A, --detail, --limit, '3', --fields, ac]
+    max_bytes: 4000
+    expect: &groups
+      /page/total: 305
+      /result/groups: {count: 3}
+      /result/unknown_population_groups: 244
+      /problems: {equals: [{source: gnomad, field: population_group, code: value.unknown}]}
+  - mcp_call:
+      name: variant
+      arguments:
+        action: population
+        population: {input: 1-11796321-G-A, detail: true, limit: 3}
+    expect: *groups

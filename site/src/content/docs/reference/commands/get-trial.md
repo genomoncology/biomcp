@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get trial
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-17
 ---
 
 Get clinical trial details. Sources: ctgov, nci.
@@ -27,11 +27,13 @@ biomcp get trial [OPTIONS] <input>...
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
 | `--distance` | string | no |  |  | Positive radius in mi or km. Needs --lat and --lon. Value form: string; example: --distance 50km. |
+| `--find` | string | no |  |  | Match a title, event term or organ system in posted results, ignoring case. Value form: string; example: --find cardiac. |
 | `--lat` | string | no |  |  | Latitude in degrees. With --lon, sort locations by straight-line miles and default to that section. Value form: string; example: --lat 39.96. |
 | `--limit` | integer | no | min 1, max 200 |  | Up to 200 records per page. Sections other than locations also have byte limits. Value form: integer; example: --limit 1. |
 | `--lon` | string | no |  |  | Longitude in degrees. Value form: string; example: --lon -83.00. |
 | `--offset` | integer | no | min 0 |  | Skip characters in eligibility or NCI summary, records elsewhere. Value form: integer; example: --offset 0. |
 | `--pool` | string | no |  |  | Stored record from a continuation. Value form: string; example: --[pool](/concepts/glossary/#pool) &lt;pool&gt; (syntax; replace the placeholder with your retained value). |
+| `--record-type` | string | no |  | `outcome`, `participant-flow`, `flow-group`, `flow-period`, `baseline`, `baseline-group`, `baseline-measure`, `adverse-events`, `adverse-event-group`, `serious-event`, `other-event` | Keep this record type in posted results before paging. Value form: string; example: --record-type serious-event. |
 | `--section` | array | no |  | `eligibility`, `outcomes`, `results`, `flow`, `baseline`, `arms`, `locations`, `contacts`, `references`, `documents`, `all`, `diseases`, `summary` | Optional intact source sections. Default cards only; diseases… (full rule with the sections). Value form: repeatable values (repeat the flag); example: --section outcomes. |
 | `--source` | string | no |  | `ctgov`, `nci` | Defaults to ClinicalTrials.gov. No fallback. Value form: string; example: --source nci. |
 | `--state` | string | no |  |  | Registry state label, ignoring ASCII case. Value form: string; example: --state ohio. |

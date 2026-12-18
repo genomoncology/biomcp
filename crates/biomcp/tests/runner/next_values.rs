@@ -404,11 +404,6 @@ fn values(step: &Value) -> Vec<(String, String)> {
     if let Some(arguments) = step.get("arguments") {
         scalars("", arguments, &mut values);
     }
-    // A save step's name is a label BioMCP shortens from the call it saves, and that call's
-    // own values are checked.
-    if step.get("kind").and_then(Value::as_str) == Some("save") {
-        values.retain(|(option, _)| option != "name");
-    }
     if let Some(options) = step.get("options").and_then(Value::as_object) {
         for (name, value) in options {
             if let Some(value) = value.as_str()

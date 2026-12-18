@@ -70,7 +70,7 @@ pub use query::{
 pub use query::{RecurrenceSource, VariantRecurrenceQuery};
 pub use query::{SponsorRole, SponsorType, country_near};
 pub use query::{TrialDocumentGet, TrialDocumentSaveQuery};
-pub use query::{TrialGet, TrialSection};
+pub use query::{TrialGet, TrialRecordType, TrialSection};
 pub use query::{VariantInput, VariantNamespace};
 pub use query::{VariantPopulationQuery, VariantPopulationQueryEcho};
 pub use response::TrialParameter;

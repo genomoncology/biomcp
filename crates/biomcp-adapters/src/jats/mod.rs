@@ -65,6 +65,7 @@ pub use body::BodyRow;
 
 use biomcp_decode::BadReply;
 use biomcp_fetch::{Reply, xml::XmlReply};
+pub use crate::text_parts::escaped_prefix;
 pub use parts::{Part, Row, TEXT_BYTES, escaped_bytes};
 use serde::{Deserialize, Deserializer};
 /// Body text with source row boundaries and deterministic reading order.

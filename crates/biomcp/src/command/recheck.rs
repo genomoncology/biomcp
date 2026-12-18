@@ -84,23 +84,24 @@ pub(crate) fn recheck(
                 Action::Run { request, .. } => Some(request.clone()),
                 _ => None,
             });
-        let outcome = super::response(
+        let mut outcome = super::response(
             &transport.fetch,
             request,
             result,
             true,
             &globals,
-            Encoding::Json,
+            Encoding::Mcp,
             context.is_none(),
         )?;
-        let envelope: Value = serde_json::from_slice(outcome.bytes()?).map_err(io::Error::other)?;
+        let envelope = outcome.value()?;
         let status = envelope.get("status").and_then(Value::as_str);
         if !matches!(status, Some("complete" | "absent")) {
-            return Ok(Err(encoding.encode(envelope, outcome.status)?));
+            outcome.bound_choices()?;
+            return Ok(Err(encoding.encode(outcome.value()?, outcome.status)?));
         }
-        let read = walk.page(entity, &envelope)?;
+        let read = walk.page(entity, envelope)?;
         next = page.filter(|_| read > 0 && walk.room());
-        if next.is_none() && page_left(&envelope) {
+        if next.is_none() && page_left(envelope) {
             walk.complete = false;
         }
     }

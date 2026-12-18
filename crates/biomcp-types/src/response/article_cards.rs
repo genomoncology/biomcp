@@ -36,6 +36,10 @@ pub struct ArticleCardItem {
     /// Absent only when a provider failed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub answer: Option<ArticleResolution>,
+    /// Present when the card shows only an abstract excerpt. Directs the reader to the full source.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-kept" = true)))]
+    pub abstract_truncated: Option<Box<str>>,
     /// Requested section states for a resolved card.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sections: Option<crate::ArticleSections>,

@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: Shared types
 kind: reference
-verified: 2026-12-16
+verified: 2026-12-17
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. Every reply has the same outer fields, the **[envelope](/reference/schemas/types/)**: `schema`, `status`, `query`, `result`, `sources` and `next`. This page defines those fields and every type that more than one reply uses. Each [reply schema](/reference/schemas/) page shows a real reply and the types only that reply has.
@@ -5840,12 +5840,14 @@ Retrieve exact trial cards in input order; request bounded intact source section
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `distance` | [Reply_Text](#reply_text) | Positive radius in mi or km. Needs --lat and --lon. Optional. |
+| `find` | [Reply_Text](#reply_text) | Match a title, event term or organ system in posted results, ignoring case. Optional. |
 | `input` | list of [Reply_NctId](#reply_nctid) | 1–20 NCT IDs in caller order. |
 | `lat` | [Reply_Text](#reply_text) | Latitude in degrees. With --lon, sort locations by straight-line miles and default to that section. Optional. |
 | `limit` | integer (uint32) | Up to 200 records per page. Sections other than locations also have byte limits. Optional. |
 | `lon` | [Reply_Text](#reply_text) | Longitude in degrees. Optional. |
 | `offset` | integer (uint32) | Skip characters in eligibility or NCI summary, records elsewhere. Optional. |
 | `pool` | [Reply_Text](#reply_text) | Stored record from a continuation. Optional. |
+| `record_type` | [Reply_TrialRecordType](#reply_trialrecordtype) | Keep this record type in posted results before paging. Optional. |
 | `section` | list of [Reply_TrialSection](#reply_trialsection) | Optional intact source sections. Default cards only; diseases and summary require NCI. NCI locations, contacts, references and documents are unsupported. Optional. |
 | `source` | [Reply_TrialSource](#reply_trialsource) | Defaults to ClinicalTrials.gov. No fallback. Optional. |
 | `state` | [Reply_Text](#reply_text) | Registry state label, ignoring ASCII case. Optional. |
@@ -5882,6 +5884,12 @@ One page of whole records, in the source's order.
 | `offset` | integer (uint32) | How many of the source's records come before this page. |
 | `page` | [Reply_PageInfo](#reply_pageinfo) | The page every list states: offset, rows returned and total (1061). |
 | `total` | integer (uint32) | How many records the source's list holds. |
+
+### Reply_TrialRecordType
+
+A record tag in the ClinicalTrials.gov results section.
+
+Values: `outcome`, `participant-flow`, `flow-group`, `flow-period`, `baseline`, `baseline-group`, `baseline-measure`, `adverse-events`, `adverse-event-group`, `serious-event`, `other-event`.
 
 ### Reply_TrialSearch
 

@@ -1,5 +1,4 @@
-//! The typed `saved` tool and the `save` step a first search page offers
-//! (sdlc/planning/saved-work.md, Commands). Each action is spelled as the command line's
+//! The typed `saved` tool (sdlc/planning/saved-work.md, Commands). Each action is spelled as the command line's
 //! saved words, which `crate::saved_mcp` runs; `save_search` takes a search call in the form
 //! a reply's next steps use.
 use biomcp_types::ErrorMessage;
@@ -43,7 +42,7 @@ pub(super) fn tool(output_schema: bool) -> std::io::Result<Value> {
             "properties":{
                 "action":text(&format!("Use the object named by the action: {actions}.")),
                 "show":named("Every saved search, list and note, or the one named with its notes."),
-                "save_search":object("Save a search call under a name; a search page's save step fills both.",
+                "save_search":object("Save a first-page search under a name. Pass the original tool call.",
                     json!({"name":plain,"call":{"type":"object",
                         "description":"Tool name and arguments, as a next step gives them.",
                         "properties":{"name":plain,"arguments":{"type":"object"}},
@@ -291,58 +290,4 @@ fn first_search(root: &crate::grammar::Root, args: &[OsString]) -> Option<biomcp
         }
         _ => None,
     }
-}
-
-/// The `save` step a first search page with results offers, runnable as written: its name is
-/// the search's own words, so running it again changes nothing.
-pub(super) fn step(
-    context: crate::command::Context<'_>,
-    value: &Value,
-    args: &[OsString],
-    catalog: &super::Catalog,
-) -> Option<Value> {
-    if !catalog.tools.iter().any(|tool| tool["name"] == NAME)
-        || (context.globals.hosted
-            && context
-                .account
-                .and_then(crate::saved_mcp::account)
-                .is_none())
-        || value.get("status") != Some(&json!("complete"))
-    {
-        return None;
-    }
-    let rows = value
-        .pointer("/page/returned")
-        .and_then(Value::as_u64)
-        .or_else(|| {
-            ["/result/items", "/result/rows"]
-                .iter()
-                .find_map(|pointer| value.pointer(pointer)?.as_array())
-                .and_then(|rows| u64::try_from(rows.len()).ok())
-        })?;
-    if rows == 0 {
-        return None;
-    }
-    first_search(context.root, args)?;
-    let words = args
-        .iter()
-        .map(|arg| arg.to_str().map(Value::from))
-        .collect::<Option<Vec<_>>>()?;
-    let call = super::followups::call(context.root, &words, catalog)?;
-    let name = args
-        .iter()
-        .filter_map(|arg| arg.to_str())
-        .filter(|word| !word.starts_with("--fields="))
-        .skip_while(|word| *word != "search")
-        .skip(1)
-        .collect::<Vec<_>>()
-        .join(" ")
-        .chars()
-        .take(biomcp_query::store::saved::NAME_CHARS)
-        .collect::<String>();
-    let name = name.trim();
-    Some(
-        json!({"kind":"save","name":NAME,"arguments":{"action":"save_search",
-        "save_search":{"name":name,"call":call}}}),
-    )
 }

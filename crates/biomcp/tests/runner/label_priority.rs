@@ -140,11 +140,7 @@ fn display_names() -> Check {
                     .collect()
             })
             .unwrap_or_default();
-        let expected: &[&str] = if mode == "single" {
-            &["disambiguate", "page"]
-        } else {
-            &["disambiguate", "page", "save"]
-        };
+        let expected = ["disambiguate", "page"];
         if kinds != expected {
             failures.push(format!(
                 "{mode}: ten-row openfda-label search page must bound next to {expected:?}; got {kinds:?}"

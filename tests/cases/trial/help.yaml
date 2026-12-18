@@ -66,12 +66,14 @@
       "expect": {
         "/result/commands/0/arguments/*/name": [
           "--distance",
+          "--find",
           "input",
           "--lat",
           "--limit",
           "--lon",
           "--offset",
           "--pool",
+          "--record-type",
           "--section",
           "--source",
           "--state",
@@ -100,7 +102,7 @@
           "includes": "Optional intact source sections. Default cards only; diseases… (full rule with the sections). Value form: repeatable values (repeat the flag); example: --section outcomes."
         }
       },
-      "max_bytes": 4346,
+      "max_bytes": 4913,
       "run": [
         "help",
         "get",

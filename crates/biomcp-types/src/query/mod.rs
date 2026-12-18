@@ -57,7 +57,7 @@ pub use variant_terms::{
 };
 
 mod trial_get;
-pub use trial_get::TrialGet;
+pub use trial_get::{TrialGet, TrialRecordType};
 mod trial_section;
 pub use trial_section::TrialSection;
 

@@ -1,7 +1,7 @@
 {
   "live_check": "public",
   "feature": "saved-work",
-  "story": "A typed MCP caller searches trials, runs the reply's save step as written and again by hand, sees the search from the command line, keeps genes and a cell line in lists, removes one, notes an item and the project, checks the saved search for changes, exports, is refused a path, an unknown action, a non-search call, an unknown name and a list add without IDs, and deletes everything.",
+  "story": "A typed MCP caller searches trials, explicitly saves the search, sees the search from the command line, keeps genes and a cell line in lists, removes one, notes an item and the project, checks the saved search for changes, exports, is refused a path, an unknown action, a non-search call, an unknown name and a list add without IDs, and deletes everything.",
   "replay": "trial/condition",
   "config": {
     "mcp_tool_mode": "typed",
@@ -21,24 +21,7 @@
       "expect": {
         "/status": "complete",
         "/next/*/kind": {
-          "includes": "save"
-        },
-        "/next/*/name": {
-          "includes": "saved"
-        }
-      }
-    },
-    {
-      "follow": "save",
-      "expect": {
-        "/schema": "biomcp.saved/1",
-        "/result/searches/0/name": "trial --condition=melanoma",
-        "/result/searches/0/args": {
-          "equals": [
-            "search",
-            "trial",
-            "--condition=melanoma"
-          ]
+          "excludes": "save"
         }
       }
     },
@@ -62,6 +45,8 @@
         }
       },
       "expect": {
+        "/schema": "biomcp.saved/1",
+        "/result/searches/0/args": {"equals": ["search", "trial", "--condition=melanoma"]},
         "/result/searches/*/name": {
           "equals": [
             "trial --condition=melanoma"

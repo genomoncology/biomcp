@@ -159,6 +159,7 @@ pub(super) fn execute(
     } else {
         None
     };
+    outcome.bound_choices()?;
     if let Some(catalog) = call.catalog.as_ref() {
         super::typed::prepare_with_catalog(&mut outcome, context, &call.args, catalog)?;
     } else {

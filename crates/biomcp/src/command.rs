@@ -352,7 +352,14 @@ fn finished(
     result
         .finish(fetch, request, fresh)
         .map_err(io::Error::other)?;
-    let steps = steps::next(request, &result, globals, allow_fresh && !globals.hosted)?;
+    let mut steps = steps::next(request, &result, globals, allow_fresh && !globals.hosted)?;
+    // Research hits and saved snapshots derive exact IDs from the full set of search steps.
+    // Their in-memory envelopes are trimmed only after extracting those IDs.
+    if !matches!(encoding, Encoding::Mcp) || request.path().0 != "search" {
+        steps::bound_choices(&mut steps, |step| {
+            step.kind == biomcp_types::StepKind::Disambiguate
+        });
+    }
     let meta = ResponseMeta {
         encoding,
         exit: response_status(&result),

@@ -179,6 +179,16 @@ In hosted mode, waiting in the shared VariantValidator queue counts against the 
 
 `article_access_lookup` set to `false` stops `search article` pages from asking NCBI which rows are in PubMed Central's open-access subset; rows then say `open_access_not_checked`. It defaults to `true`. `--no-access-lookup` skips the lookup for one search. The lookup is one NCBI request per page, sent beside the PubMed title read under NCBI's request pacing, and waits at most 3 seconds. `--license-lookup` also asks Europe PMC for each row's licence and its own open-access flag, waiting at most 10 seconds; without it, rows say `license_not_checked`. When a lookup fails or runs out of time, the page names its source with that state and offers a fresh retry.
 
+## Reading shorter replies
+
+Use `biomcp get trial NCT02987543 results --record-type serious-event --find cardiac` to select posted serious events whose term or organ system contains “cardiac”. In typed MCP, call `trial` with `{"action":"get","get":{"id":"NCT02987543","section":["results"],"record_type":"serious-event","find":"cardiac"}}`. The record type matches the row’s `record` tag. The case-insensitive substring also matches record titles, including outcome and adverse-event group titles. Filters apply before counting and paging. Follow the returned page command to keep both filters. Filtered results allow 12,000 bytes for whole records and always include the first matching record even if it is larger.
+
+Each `get article` card keeps up to 8,000 bytes of abstract text. If the text exceeds that limit or the parts exceed 16,000 bytes of compact JSON, the card returns an excerpt that fits in 8,000 bytes including headings and JSON escapes. The item’s `abstract_truncated` message links to the full source. When a reader ID is available, it also suggests `article text` for open full text. PMC and preprint IDs use `--part 1` to open the first body part.
+
+In `variant population --detail`, one `population_group` warning covers unrecognized group labels. `result.unknown_population_groups` counts them across all pages.
+
+Replies offer up to five `disambiguate` steps. Use the IDs on later rows for other lookups.
+
 ## MCP reply form
 
 See [MCP reply form](reference/mcp-tools.md#mcp-reply-form) for the settings and wire format.
@@ -217,7 +227,7 @@ Hosted HTTP requests may send `x-biomcp-exclude-sources`, a comma-separated list
 
 The hosting front end must strip the client-sent `x-biomcp-use` header and set it from the authenticated account attestation. It must also strip all client-sent `x-biomcp-key-` headers before injecting credentials from the authenticated caller's account settings, and strip client-sent `x-biomcp-exclude-sources` headers before setting that header from the caller's account settings. BioMCP does not authenticate these headers itself.
 
-Typed mode adds a `saved` tool for saved searches, lists and notes, and a first search page with results offers a `save` step that runs it as written. Locally it uses `saved.sqlite` in the data folder, as the `saved` command does. A hosted server offers it only when started with `--saved-folder DIR`.
+Typed mode adds a `saved` tool for saved searches, lists and notes, and clients can save a first-page search by passing a name and the original tool call to `save_search`. Search replies omit automatic save suggestions. Locally it uses `saved.sqlite` in the data folder, as the `saved` command does. A hosted server offers it only when started with `--saved-folder DIR`.
 
 Each call then reads and writes `DIR/<account>/saved.sqlite`, where the account is the `x-biomcp-account` header: 1 to 128 letters, digits, `-` or `_`. No tool argument names a path. Without the header a `saved` call is refused with `usage.mcp_unavailable`, and a malformed or repeated header gets HTTP 400. The front end must strip any client-sent `x-biomcp-account` and set it from the verified user, and BioMCP knows nothing else of the user.
 

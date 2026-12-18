@@ -1,6 +1,7 @@
 # 1564 — Add trial results filtering, deduplicate gnomAD population problems, and cap next and abstract payload bloat
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 77d5e010fd5286fe0e9589271ed6013c48cfda2e
 
 ## Problem
 

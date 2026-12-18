@@ -5662,6 +5662,12 @@
           "required": false
         },
         {
+          "name": "--find",
+          "description": "Match a title, event term or organ system in posted results, ignoring case. Value form: string; example: --find cardiac.",
+          "value_type": "string",
+          "required": false
+        },
+        {
           "name": "input",
           "description": "1–20 NCT IDs. Space or comma.\nForm: get trial INPUT...; not --input.",
           "value_type": "array",
@@ -5704,6 +5710,25 @@
           "description": "Stored record from a continuation. Value form: string; example: --pool <pool> (syntax; replace the placeholder with your retained value).",
           "value_type": "string",
           "required": false
+        },
+        {
+          "name": "--record-type",
+          "description": "Keep this record type in posted results before paging. Value form: string; example: --record-type serious-event.",
+          "value_type": "string",
+          "required": false,
+          "choices": [
+            "outcome",
+            "participant-flow",
+            "flow-group",
+            "flow-period",
+            "baseline",
+            "baseline-group",
+            "baseline-measure",
+            "adverse-events",
+            "adverse-event-group",
+            "serious-event",
+            "other-event"
+          ]
         },
         {
           "name": "--section",

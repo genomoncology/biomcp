@@ -298,6 +298,14 @@
     "Reply_ArticleCardItem": {
       "description": "Answer to one input; shared DOIs may expand to several consecutive items.",
       "properties": {
+        "abstract_truncated": {
+          "description": "Present when the card shows only an abstract excerpt. Directs the reader to the full source.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-kept": true
+        },
         "answer": {
           "anyOf": [
             {

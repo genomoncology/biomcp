@@ -2,6 +2,19 @@
 use biomcp_query::Action;
 use biomcp_types::{ReplyData, Request, StepKind, VariantResolution};
 use std::{borrow::Cow, io};
+
+/// Keep pagination, pivots and retries independent of the number of row lookups.
+pub(super) fn bound_choices<T>(steps: &mut Vec<T>, is_choice: impl Fn(&T) -> bool) {
+    let mut choices = 0;
+    steps.retain(|step| {
+        if !is_choice(step) {
+            return true;
+        }
+        choices += 1;
+        choices <= 5
+    });
+}
+
 pub(super) fn next(
     request: &biomcp_types::Request,
     result: &biomcp_query::Outcome,

@@ -27,7 +27,6 @@ steps:
     expect:
       /status: complete
       /page/returned: 8
-      /next: {count: 2}
+      /next: {count: 1}
       /next/0/kind: disambiguate
       /next/0/arguments/get/id: f538cba9-001a-4a21-e053-2a95a90a00ec
-      /next/1/kind: save

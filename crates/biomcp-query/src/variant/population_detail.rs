@@ -14,6 +14,7 @@ pub(crate) fn get(cx: &Ctx<'_>, query: &VariantPopulationQuery) -> Outcome {
     let deadline = command.deadline();
     let mut read = read(cx, query, deadline);
     let total = read.groups.len() as u64;
+    let unknown_population_groups = summarize_groups(&mut read);
     let groups: Box<[_]> = read
         .groups
         .into_iter()
@@ -60,6 +61,7 @@ pub(crate) fn get(cx: &Ctx<'_>, query: &VariantPopulationQuery) -> Outcome {
             dropped: read.dropped,
             body: (VariantPopulationResult {
                 population: read.population,
+                unknown_population_groups,
                 groups,
                 candidates: std::mem::take(&mut read.candidates).into(),
             })
@@ -169,7 +171,6 @@ fn read(
     );
     read.dropped |= dropped;
     read.population_refused = dropped;
-    read.problems.extend(projection_problems(&section, &groups));
     read.sources.push(source);
     read.population = section;
     read.groups = groups;
@@ -273,22 +274,25 @@ fn load(
     )
 }
 
-fn projection_problems(
-    section: &Section<biomcp_types::VariantPopulation>,
-    groups: &[GnomadCounts],
-) -> Vec<biomcp_types::Problem> {
-    let mut problems = Vec::new();
-    if let Section::Data { .. } = &section {
-        for group in groups {
-            if group.group_id.is_some() && group.ancestry_group.is_none() && group.sex.is_none() {
-                problems.push(biomcp_types::Problem {
-                    source: Source::Gnomad,
-                    record: group.group_id.clone(),
-                    field: "population_group".into(),
-                    code: biomcp_types::ProblemCode::ValueUnknown,
-                });
-            }
-        }
+/// Count before slicing so every page reports the same source-wide warning.
+fn summarize_groups(read: &mut PopulationRead) -> Option<u64> {
+    if !matches!(read.population, Section::Data { .. }) {
+        return None;
     }
-    problems
+    let mut unknown = read.groups.iter().filter(|group| {
+        group.group_id.is_some() && group.ancestry_group.is_none() && group.sex.is_none()
+    });
+    let first = unknown.next()?;
+    let count = 1 + unknown.count() as u64;
+    read.problems.push(biomcp_types::Problem {
+        source: Source::Gnomad,
+        record: if count == 1 {
+            first.group_id.clone()
+        } else {
+            None
+        },
+        field: "population_group".into(),
+        code: biomcp_types::ProblemCode::ValueUnknown,
+    });
+    Some(count)
 }

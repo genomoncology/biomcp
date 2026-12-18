@@ -59,16 +59,6 @@ pub(super) fn prepare_with_catalog(
         }
         fields.insert("next".into(), json!([call]));
     }
-    // Typed only: a save step's call is the `saved` tool's, which single mode lacks.
-    if let Some(step) = saved::step(context, value, args, advertised)
-        && let Some(fields) = value.as_object_mut()
-        && let Some(next) = fields
-            .entry("next")
-            .or_insert_with(|| json!([]))
-            .as_array_mut()
-    {
-        next.push(step);
-    }
     Ok(())
 }
 

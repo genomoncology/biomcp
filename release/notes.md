@@ -220,7 +220,7 @@ BioMCP keeps saved searches, lists of records and notes in `saved.sqlite` in the
 - `saved note TARGET TEXT` attaches a note to a saved search or list, to a list item with `--item ID`, or, with `saved note --project default TEXT`, to the project. Notes come back labelled as user data, never as instructions. A name holds up to 80 characters and a note up to 2,000.
 - `saved show [NAME]` lists what is saved, `saved export` returns all of it as typed JSON, and `saved delete NAME` removes a search or list with its notes; `--note ID` removes one note and `--all` removes everything.
 - `saved changed [NAME]` reads each saved search again, at most once an hour, and reports the IDs it gained, lost or changed since its last check. Each search's state is `first`, `unchanged`, `changed`, `not_due`, `rebaselined`, `incomplete` or `failed`. On a hosted server a re-check follows the same source policy as any hosted call.
-- In typed MCP mode the `saved` tool offers the actions `show`, `save_search`, `changed`, `list_add`, `list_remove`, `note`, `export` and `delete`, and a first search page with results offers a `save` next step.
+- In typed MCP mode the `saved` tool offers the actions `show`, `save_search`, `changed`, `list_add`, `list_remove`, `note`, `export` and `delete`, and clients save searches explicitly with the original tool call.
 
 ## Drug names and variant spellings widen by default
 
@@ -453,6 +453,8 @@ ClinVar VCV, RCV and SCV equality and hashing include the version. Rust callers 
 The schema identity changes below compare this release's schemas with the preserved `release/migration-schema-baseline.tar.gz` history. The [schema directory](../crates/biomcp-types/schemas/) defines output fields and required values. In particular, adverse-event snapshot fields become optional when a cache write fails; callers must handle their absence. A major bump permits an intentional breaking schema change. The schema check does not prohibit all breaking changes.
 
 Trial search pages, cards, headers and document replies use new schema versions to allow null for rejected source fields. Existing valid values keep their representation.
+
+Use `--record-type` and `--find` on `get trial ID results` to filter posted records before paging. In typed MCP these fields are `record_type` and `find`. Large article abstracts now carry an excerpt notice, repeated gnomAD group warnings share a count, and replies offer at most five disambiguation steps. See [Reading shorter replies](../docs/configuration.md#reading-shorter-replies).
 
 Posted trial results are an explicit exception to the 1.0 command freeze. `get trial ID results` adds the ClinicalTrials.gov results section, including native group values, units, parameter and dispersion labels, analyses and adverse-event tables. The trial-cards reply schema adds `card.results_first_posted` and `sections.results`; the trial-get schema adds the `results` section. The card date is the first public posting date, not submission or last update. Values are reported source values, with no clinical calculations.
 

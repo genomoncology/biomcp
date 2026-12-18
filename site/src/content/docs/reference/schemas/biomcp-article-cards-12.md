@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.article-cards/12
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-17
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get article`](/reference/commands/get-article/) and [`biomcp article text`](/reference/commands/article-text/) reply with `schema` set to `biomcp.article-cards/12`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -116,6 +116,7 @@ Answer to one input; shared DOIs may expand to several consecutive items.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `abstract_truncated` | string or null | Present when the card shows only an abstract excerpt. Directs the reader to the full source. Optional. |
 | `answer` | [Reply_ArticleResolution](#reply_articleresolution) or null | Absent only when a provider failed. Optional. |
 | `input` | [Reply_ArticleInput](/reference/schemas/types/#reply_articleinput) | Original selector. |
 | `more` | list of [Reply_ArticleSection](#reply_articlesection) | Applicable sections omitted by this request. Optional. |

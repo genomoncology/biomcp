@@ -38,7 +38,7 @@ The counts come from gnomAD. The reply gives the dataset release and separates g
 
 <Example id="task-gnomad-groups" />
 
-gnomAD reports 276 rows for this allele: ancestry groups, each split by sex, and subsets such as the HGDP samples. The group codes, such as `afr`, `eas` and `nfe`, are gnomAD's. `--offset 50` reads the next page.
+gnomAD reports 276 rows for this allele: ancestry groups, each split by sex, and subsets such as the HGDP samples. The group codes, such as `afr`, `eas` and `nfe`, are gnomAD's. `--offset 50` reads the next page. When BioMCP cannot classify some group labels, one `population_group` warning covers them and `result.unknown_population_groups` gives their count across all pages.
 
 ## Verify
 
