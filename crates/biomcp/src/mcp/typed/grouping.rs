@@ -65,12 +65,12 @@ pub(super) struct Command {
 pub(super) fn catalog(
     context: crate::command::Context<'_>,
     read_only: bool,
-    definition: Option<&str>,
+    outputs: &[&str],
     commands: Vec<Command>,
     excluded: BTreeSet<biomcp_types::Source>,
 ) -> io::Result<Catalog> {
     let (output_schema, enum_limit) = crate::config::mcp_typed_schema_options(context.settings);
-    let include_output = |name| output_schema && definition == Some(name);
+    let include_output = |name: &str| output_schema && outputs.contains(&name);
     let mut tools = ENTITY_TOOLS
         .iter()
         .filter_map(|tool| {
@@ -159,10 +159,7 @@ fn entity(
         .collect::<Vec<_>>();
     properties.insert(
         "action".into(),
-        json!({"type":"string","description":format!(
-            "One of: {}. Fill its object.",
-            names.join(", ")
-        )}),
+        json!({"type":"string","description":super::description::selector(name, &names)}),
     );
     // Any list action keeps only the named row fields; help lists a search's names.
     let listed = actions

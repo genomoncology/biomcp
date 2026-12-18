@@ -1,6 +1,7 @@
 # 1566 — Polish Compact MCP instructions, batch search_tools, fetch discovery trap, and article id alias
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 6c2d86b2f3c3ef1db79c250c191f787e6931de02
 
 ## Problem
 

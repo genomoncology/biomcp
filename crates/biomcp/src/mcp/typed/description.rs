@@ -152,6 +152,18 @@ pub(super) fn tool(
     parts.join(" ")
 }
 
+pub(super) fn selector(name: &str, names: &[&str]) -> String {
+    let guidance = if name == "article"
+        && names.contains(&"citations")
+        && names.contains(&"references")
+    {
+        r#"Nest options under the action, e.g. {"action":"citations","citations":{"id":"17611497"}} or {"action":"references","references":{"id":"34096690"}}."#
+    } else {
+        "Fill its object."
+    };
+    format!("One of: {}. {guidance}", names.join(", "))
+}
+
 /// An action's object keeps its command's description; citations says what it lists.
 pub(super) fn action(action: &str, description: &str) -> String {
     if action == "citations" {

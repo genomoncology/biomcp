@@ -75,26 +75,10 @@ pub(super) fn trials() -> Vec<Trial> {
     trials.extend(typed::trials());
     trials.extend(cache_fields::trials());
     trials.extend(skills::trials());
-    trials.extend([
-        transcript_trial("mcp-parity/typed-strict-schema", || {
-            typed_strict::check().map_err(Into::into)
-        }),
-        transcript_trial("mcp-typed-discovery/compact", || {
-            typed_discovery::check().map_err(Into::into)
-        }),
-        transcript_trial(super::pool_contract::TYPED_CATALOG.0, || {
-            typed_dispatch::check().map_err(Into::into)
-        }),
-        transcript_trial("mcp-typed-discovery/compact-next-steps", || {
-            typed_dispatch::followups().map_err(Into::into)
-        }),
-        transcript_trial("mcp-typed-discovery/short-source-routes", || {
-            typed_discovery::short_source_routes().map_err(Into::into)
-        }),
-        transcript_trial("mcp-typed-discovery/hosted", || {
-            typed_discovery::hosted().map_err(Into::into)
-        }),
-    ]);
+    trials.push(transcript_trial("mcp-parity/typed-strict-schema", || {
+        typed_strict::check().map_err(Into::into)
+    }));
+    trials.extend(discovery_trials());
     trials.extend(source_age::trials());
     trials.extend([
         transcript_trial("mcp-parity/cancellation-suppresses-later-output", || {
@@ -134,6 +118,38 @@ pub(super) fn trials() -> Vec<Trial> {
     trials.extend(super::saved_hosted::trials());
     trials.extend(super::store_coexistence::trials());
     trials
+}
+
+fn discovery_trials() -> Vec<Trial> {
+    vec![
+        transcript_trial("mcp-typed-discovery/compact", || {
+            typed_discovery::check().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/instructions", || {
+            typed_discovery::instructions().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/article-links", || {
+            typed_dispatch::article_links().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/fetch-queries", || {
+            typed_discovery::fetch_queries().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/search-inputs", || {
+            typed_discovery::search_inputs().map_err(Into::into)
+        }),
+        transcript_trial(super::pool_contract::TYPED_CATALOG.0, || {
+            typed_dispatch::check().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/compact-next-steps", || {
+            typed_dispatch::followups().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/short-source-routes", || {
+            typed_discovery::short_source_routes().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/hosted", || {
+            typed_discovery::hosted().map_err(Into::into)
+        }),
+    ]
 }
 
 fn environment() -> Result<Environment, String> {

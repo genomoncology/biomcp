@@ -92,10 +92,13 @@ fn name(verb: &str, entity: &str) -> String {
 const FIXED_TOOLS: [&str; 5] = ["biomcp", "help", "search", "fetch", saved::NAME];
 /// Whether a caller-supplied tool name is one this build can serve, so it is safe to log.
 pub(in crate::mcp) fn served(tool: &str) -> bool {
-    FIXED_TOOLS.contains(&tool)
-        || catalog::front_map::ENTITY_TOOLS
-            .iter()
-            .any(|(name, ..)| *name == tool)
+    FIXED_TOOLS.contains(&tool) || entity_tool(tool)
+}
+
+pub(super) fn entity_tool(tool: &str) -> bool {
+    catalog::front_map::ENTITY_TOOLS
+        .iter()
+        .any(|(name, ..)| *name == tool)
 }
 pub(in crate::mcp) fn schema(id: &str) -> io::Result<Value> {
     serde_json::from_str(
@@ -107,7 +110,7 @@ pub(super) fn tools(
     context: crate::command::Context<'_>,
     read_only: bool,
 ) -> io::Result<Vec<Value>> {
-    let mut tools = discovery_tools(context, read_only, None)?;
+    let mut tools = discovery_tools(context, read_only, &[])?;
     for tool in &mut tools {
         if let Some(description) = tool["description"].as_str() {
             tool["description"] = json!(format!(
@@ -122,21 +125,21 @@ pub(super) fn tools(
 pub(super) fn discovery_tools(
     context: crate::command::Context<'_>,
     read_only: bool,
-    definition: Option<&str>,
+    outputs: &[&str],
 ) -> io::Result<Vec<Value>> {
-    Ok(build_catalog(context, read_only, definition)?.tools)
+    Ok(build_catalog(context, read_only, outputs)?.tools)
 }
 pub(in crate::mcp) fn catalog(
     context: crate::command::Context<'_>,
     read_only: bool,
 ) -> io::Result<grouping::Catalog> {
-    build_catalog(context, read_only, None)
+    build_catalog(context, read_only, &[])
 }
 
 fn build_catalog(
     context: crate::command::Context<'_>,
     read_only: bool,
-    definition: Option<&str>,
+    outputs: &[&str],
 ) -> io::Result<grouping::Catalog> {
     let enum_limit = crate::config::mcp_typed_schema_options(context.settings).1;
     let excluded = catalog::excluded(context)?;
@@ -180,7 +183,7 @@ fn build_catalog(
         .into_iter()
         .flatten()
         .collect::<Vec<_>>();
-    grouping::catalog(context, read_only, definition, commands, excluded)
+    grouping::catalog(context, read_only, outputs, commands, excluded)
 }
 pub(super) fn parse(
     context: crate::command::Context<'_>,

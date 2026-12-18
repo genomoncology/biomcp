@@ -15,7 +15,7 @@ pub(super) fn tools(root: &crate::grammar::Root) -> io::Result<Vec<Value>> {
         (
             "fetch",
             "id",
-            "Fetch a search result using its exact id. Returns the CLI record as Markdown with source metadata.",
+            "Read a BioMCP record by exact search result ID. Web URLs are unsupported. Returns Markdown with source metadata.",
         ),
     ]
     .into_iter()

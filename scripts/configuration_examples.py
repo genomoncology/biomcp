@@ -79,7 +79,11 @@ def call(executable, replay, tool, arguments, compact, sync):
 def check_call(root, executable, where, tool, arguments, compact=False):
     replay_tool = {"call_tool": arguments.get("name"), "search_tools": "trial"}.get(tool, tool)
     try:
-        replay = root / "tests/replies" / REPLAYS[replay_tool]
+        action = arguments["arguments"] if tool == "call_tool" else arguments
+        recording = REPLAYS[replay_tool]
+        if replay_tool == "article" and action.get("action") in {"citations", "references"}:
+            recording = "article/citations/live"
+        replay = root / "tests/replies" / recording
         reply = call(executable, replay, tool, arguments, compact, SYNC.get(replay_tool))
         if tool == "search_tools":
             if not any(item["name"] == "trial" for item in reply.get("tools", [])):
@@ -87,7 +91,6 @@ def check_call(root, executable, where, tool, arguments, compact=False):
         else:
             if reply.get("status") not in {"complete", "partial"} or not reply.get("result"):
                 raise ValueError(f"MCP call returned no result: {reply}")
-            action = arguments["arguments"] if tool == "call_tool" else arguments
             if action["action"] == "search" and not reply["result"].get("items"):
                 raise ValueError(f"MCP search returned no rows: {reply}")
     except (KeyError, ValueError, subprocess.TimeoutExpired) as error:

@@ -318,8 +318,7 @@ pub(crate) fn generate(
                 .collect(),
         );
     }
-    let mut lines =
-        vec!["Search query, get returned id. help(command|questions|examples|sources).".into()];
+    let mut lines = vec!["help(questions|examples|sources).".into()];
     for (tool, _, placed, _, _) in ENTITY_TOOLS {
         let mut actions = BTreeSet::new();
         let mut names = Vec::new();

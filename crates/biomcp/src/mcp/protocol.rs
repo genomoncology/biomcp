@@ -10,7 +10,7 @@ pub(super) fn instructions(
 ) -> String {
     let compact = mode == crate::config::ToolMode::Typed && super::discovery::configured(context);
     let mut instructions = if compact {
-        super::discovery::INSTRUCTIONS.into()
+        super::discovery::instructions(context)
     } else if mode == crate::config::ToolMode::Typed {
         super::typed::instructions(context)
             .unwrap_or_else(|_| "Use help for command arguments.".into())
@@ -25,10 +25,18 @@ pub(super) fn instructions(
     instructions.push_str("\nResolve docs_url against ");
     instructions.push_str(crate::help::COMMAND_REFERENCE);
     instructions.push('.');
+    if mode == crate::config::ToolMode::Typed {
+        instructions.push_str("\nQuery structured biomedical databases. No web URLs.");
+    }
     if crate::config::mcp_skills(context.settings) {
-        instructions.push_str("\nLoad ");
-        instructions.push_str(super::skills::GUIDE_URI);
-        instructions.push_str(" for multi-step work.");
+        instructions.push('\n');
+        instructions.push_str(if compact {
+            r#"For the guide use call_tool with {"name":"help","arguments":{"command":"skill render"}}."#
+        } else if mode == crate::config::ToolMode::Typed {
+            r#"Guide via help {"command":"skill render"}."#
+        } else {
+            r#"Guide via biomcp {"args":["help","skill","render"]}."#
+        });
     }
     instructions
 }

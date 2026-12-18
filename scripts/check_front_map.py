@@ -321,10 +321,10 @@ def main():
         require(process.returncode == 0 and not process.stderr, f"serve failed: {process.stderr}")
         reply = json.loads(process.stdout.splitlines()[0])
         guidance = f"Choices ignore case. Replies use listed spelling.\n{DOCS_BASE_GUIDANCE}"
-        instructions, skill_pointer = reply["result"]["instructions"].rsplit("\n", 1)
+        instructions, guide_call = reply["result"]["instructions"].rsplit("\n", 1)
         require(instructions == front + "\n" + guidance
-                and "skill://biomcp-research/SKILL.md" in skill_pointer,
-                "server instructions differ from the front map, guidance and skill pointer")
+                and 'biomcp {"args":["help","skill","render"]}' in guide_call,
+                "server instructions differ from the front map, guidance and guide call")
         repo = Path(__file__).resolve().parents[1]
         sizes = first_read_sizes(binary, env, repo)
         sizes["skill_characters"] = len(rendered)

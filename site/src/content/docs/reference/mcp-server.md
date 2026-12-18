@@ -58,8 +58,8 @@ Annotations: `readOnlyHint` true, `destructiveHint` false, `openWorldHint` true,
 Description sent to the client, with its lines wrapped at 80 characters:
 
 ```text
-Fetch a search result using its exact id. Returns the CLI record as Markdown
-with source metadata.
+Read a BioMCP record by exact search result ID. Web URLs are unsupported.
+Returns Markdown with source metadata.
 ```
 
 ## Typed entity tools
@@ -91,7 +91,9 @@ BioMCP rejects JSON-RPC batches with `{"jsonrpc":"2.0","id":null,"error":{"code"
 
 `biomcp serve --tool-mode typed` offers 18 tools: 13 [entity](/concepts/progressive-disclosure/) tools, `biomcp`, `help`, `search`, `fetch` and `saved`. A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. An entity tool takes `action` and one object named after the action, such as `gene` with `{"action":"get","get":{"id":"BRAF"}}`. That object is the command's own schema, so every filter, section and paging option is named and typed. Every search takes its text as `query`, every get takes its record ID as `id`, and sections go in `section`; an ID, a section or any list argument may be one string or a list. The advertised entity schemas accept only their named fields. The server still recognizes common aliases (`input`, `text`, `name`, `keyword`, `keywords`, `sections`) when a client sends them directly. Section words are plain text listed in each action's description rather than a fixed list in its schema, so a wrong one reaches the server, which answers with the call that works: article `text` names `fulltext`. A section sent as an action, such as `approvals` on `drug`, is answered with the `get` call that reads it. The same action name means the same command on every tool that carries it. `get` returns the first page of a record, and a facet action such as `features` or `text` returns all of it. Links between things are views on the tools for the things they link: `gwas` on gene, variant, disease and study, and `pgx` on gene and drug. Helpers sit on the tool whose filters use them: authors on `article`, organizations and biomarkers on `trial`.
 
-`help` supplies command contracts and examples. The `biomcp` tool takes CLI-style argument words in `args` for queries, help and supported maintenance commands. Run `version`, `skill`, `mcp-config` and `source list` from the command line. For the skill in MCP use `help skill render`. Use the typed `saved` tool for saved work in MCP, or `biomcp saved` at the command line. Research `search` and `fetch` remain available.
+For `article`, put the record ID inside the selected action object. Use `{"action":"citations","citations":{"id":"17611497"}}` for papers citing the article or `{"action":"references","references":{"id":"34096690"}}` for papers it cites. Both actions also accept `pmid` in place of `id`.
+
+`help` supplies command contracts and examples. The `biomcp` tool takes CLI-style argument words in `args` for queries, help and supported maintenance commands. Run `version`, `skill`, `mcp-config` and `source list` from the command line. For the research guide, call `help` with `{"command":"skill render"}`. Use the typed `saved` tool for saved work in MCP, or `biomcp saved` at the command line. Research `fetch` takes an exact result ID from BioMCP `search`. It cannot open arbitrary web URLs.
 
 Some MCP error messages show CLI syntax, including bracketed placeholders. Fill in the values and pass the command words in the `biomcp` tool's `args` without the executable name, or map them to the typed tool's action and fields. Use the reply's `next` call when it supplies one. Commands reserved for the CLI must run there.
 
@@ -102,8 +104,10 @@ Set `"mcp_catalog": "compact"` in configuration for the same behavior. The flag 
 The catalog defaults to `full`, and it applies only to typed mode.
 
 1. Call `search_tools` with `{"query":"trials near a city"}` for up to five names and short descriptions.
-2. Call `search_tools` with `{"name":"trial"}` for its definition (inputs, description and annotations, omitting `outputSchema` by default; pass `{"name":"trial","output_schema":true}` when you also want its reply schema). Both discovery replies use a `tools` array, empty when nothing matches.
+2. Call `search_tools` with `{"name":"trial"}` for one definition or `{"names":["drug","trial","article"]}` for up to five. If you know the names, skip step 1. The `tools` array returns each available definition once in request order. It is empty when nothing matches.
 3. Call `call_tool` with `{"name":"trial","arguments":{"action":"search","search":{"condition":"melanoma"}}}`. It returns the same reply and errors as a direct `trial` call. Use the same wrapper for suggested next calls.
+
+Choose exactly one of `query`, `name` and `names`. Definitions include inputs, descriptions and annotations. Only `name` and `names` accept `output_schema`. Omit it unless you need the reply schemas.
 
 A client can also request the compact list from a full typed server by including `"biomcp/compactCatalog": true` in `tools/list` request metadata.
 

@@ -1,4 +1,4 @@
-//! Find one executable typed tool without reading the full catalog first.
+//! Find executable typed tools without reading the full catalog first.
 use super::{Environment, reply, request};
 use crate::runner::{http::Server, launch::fixtures, mcp::exchange_with_globals};
 use serde_json::{Value, json};
@@ -91,16 +91,10 @@ pub(super) fn check() -> Result<(), String> {
         output_definition_request(json!("output_definition"), "trial"),
         definition_request(json!("drug_definition"), "drug"),
         discovery("drug_false", json!({"name":"drug","output_schema":false})),
-        discovery("bad_empty", json!({})),
-        discovery("bad_flag_only", json!({"output_schema":true})),
-        discovery("bad_query_name", json!({"query":"drug","name":"drug"})),
+        discovery("batch", json!({"names":["drug","trial","article"]})),
         discovery(
-            "bad_query_flag",
-            json!({"query":"drug","output_schema":true}),
-        ),
-        discovery(
-            "bad_both_flag",
-            json!({"query":"drug","name":"drug","output_schema":true}),
+            "outputs",
+            json!({"names":["help","unknown","help","fetch"],"output_schema":true}),
         ),
         request(json!("full"), "tools/list", json!({})),
         discovery("miss", json!({"query":"qqzzxx"})),
@@ -164,31 +158,162 @@ fn check_compact_list(compact_reply: &Value) -> Result<(), String> {
             "output_schema description must tell models to omit it for normal use: {output_desc}"
         ));
     }
-    check_search_tools_schema(compact)
+    Ok(())
 }
 
-fn check_search_tools_schema(compact: &Value) -> Result<(), String> {
-    let input_schema = compact
-        .pointer("/0/inputSchema")
-        .ok_or("missing search_tools inputSchema")?;
-    let validator = jsonschema::validator_for(input_schema).map_err(|e| e.to_string())?;
-    for (args, expected_valid) in [
-        (json!({}), false),
-        (json!({"output_schema": true}), false),
-        (json!({"query": "drug"}), true),
-        (json!({"name": "drug"}), true),
-        (json!({"name": "drug", "output_schema": false}), true),
-        (json!({"name": "drug", "output_schema": true}), true),
-        (json!({"query": "drug", "name": "drug"}), false),
-        (json!({"query": "drug", "output_schema": true}), false),
+pub(super) fn instructions() -> Result<(), String> {
+    let env = Environment::new().map_err(|e| e.to_string())?;
+    let init = json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{
+        "protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}});
+    for catalog in ["full", "compact"] {
+        env.config(&json!({"mcp_tool_mode":"typed","mcp_catalog":catalog}))
+            .map_err(|e| e.to_string())?;
+        let replies =
+            exchange_with_globals(&env, std::slice::from_ref(&init), &["--offline".into()])?;
+        let text = reply(&replies, &json!(1))?
+            .pointer("/result/instructions")
+            .and_then(Value::as_str)
+            .ok_or("instructions")?;
+        if text.contains("skill://")
+            || !text.contains(r#""command":"skill render""#)
+            || !text.contains("help")
+            || !text.contains("structured biomedical databases")
+            || !text.contains("web URLs")
+            || text.chars().count() > 4096
+        {
+            return Err(format!(
+                "{catalog}: missing actionable guide or database scope, or over budget: {text}"
+            ));
+        }
+        if catalog == "compact"
+            && (!text.contains("call_tool")
+                || !text.contains("names")
+                || !text.lines().any(|line| {
+                    [
+                        "gene",
+                        "drug",
+                        "trial",
+                        "article",
+                        "PubMed",
+                        "ClinicalTrials.gov",
+                    ]
+                    .iter()
+                    .all(|word| line.contains(word))
+                }))
+        {
+            return Err(format!("missing compact tool and source guidance: {text}"));
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn fetch_queries() -> Result<(), String> {
+    let env = Environment::new().map_err(|e| e.to_string())?;
+    env.config(&json!({"mcp_tool_mode":"typed","mcp_catalog":"compact"}))
+        .map_err(|e| e.to_string())?;
+    let cases = [
+        ("fetch website", false),
+        ("fetch webpage", false),
+        ("fetch https://example.org", false),
+        ("fetch url web", false),
+        ("fetch URLs", false),
+        ("fetch web pages", false),
+        ("fetch an external link", false),
+        ("fetch example.org/path", false),
+        ("fetch", true),
+        ("fetch BioMCP search result by ID", true),
+    ];
+    let frames = cases.map(|(query, _)| discovery(query, json!({"query":query})));
+    let replies = exchange_with_globals(&env, &frames, &["--offline".into()])?;
+    for (query, expected) in cases {
+        let tools = reply(&replies, &json!(query))?
+            .pointer("/result/structuredContent/tools")
+            .and_then(Value::as_array)
+            .ok_or_else(|| format!("missing tools for {query}"))?;
+        if tools.iter().any(|tool| tool["name"] == "fetch") != expected {
+            return Err(format!("{query}: expected fetch={expected}, got {tools:?}"));
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn search_inputs() -> Result<(), String> {
+    let env = Environment::new().map_err(|e| e.to_string())?;
+    env.config(&json!({"mcp_tool_mode":"typed","mcp_catalog":"compact"}))
+        .map_err(|e| e.to_string())?;
+    let mut cases = Vec::new();
+    for (mut args, valid, accepts_output) in [
+        (json!({}), false, false),
+        (json!({"query":"drug"}), true, false),
+        (json!({"name":"drug"}), true, true),
+        (json!({"names":["drug"]}), true, true),
+        (json!({"query":"drug","name":"drug"}), false, false),
+        (json!({"query":"drug","names":["drug"]}), false, false),
+        (json!({"name":"drug","names":["drug"]}), false, false),
         (
-            json!({"query": "drug", "name": "drug", "output_schema": true}),
+            json!({"query":"drug","name":"drug","names":["drug"]}),
+            false,
             false,
         ),
     ] {
-        if validator.is_valid(&args) != expected_valid {
+        cases.push((args.clone(), valid));
+        for flag in [false, true] {
+            args.as_object_mut()
+                .ok_or("search arguments")?
+                .insert("output_schema".into(), json!(flag));
+            cases.push((args.clone(), accepts_output));
+        }
+    }
+    cases.extend([
+        (json!({"names":["a","b","c","d","e"]}), true),
+        (json!({"names":["a","b","c","d","e","f"]}), false),
+        (json!({"names":[]}), false),
+        (json!({"names":"drug"}), false),
+        (json!({"names":["drug",1]}), false),
+        (json!({"names":["drug",""]}), false),
+        (json!({"names":[" "]}), false),
+        (json!({"query":" "}), false),
+        (json!({"name":""}), false),
+        (json!({"names":["drug"],"output_schema":null}), false),
+        (json!({"name":"drug","extra":true}), false),
+    ]);
+    for (text, valid) in [
+        ("\u{0085}", true),
+        ("\u{feff}", false),
+        (" \t\u{feff}\n", false),
+    ] {
+        cases.extend([
+            (json!({"query":text}), valid),
+            (json!({"name":text}), valid),
+            (json!({"names":["drug",text]}), valid),
+        ]);
+    }
+    let mut frames = vec![compact_list()?];
+    frames.extend(
+        cases
+            .iter()
+            .enumerate()
+            .map(|(index, (args, _))| discovery(&index.to_string(), args.clone())),
+    );
+    let replies = exchange_with_globals(&env, &frames, &["--offline".into()])?;
+    let schema = reply(&replies, &json!("compact"))?
+        .pointer("/result/tools/0/inputSchema")
+        .ok_or("search_tools inputs")?;
+    let validator = jsonschema::validator_for(schema).map_err(|e| e.to_string())?;
+    for (index, (args, valid)) in cases.iter().enumerate() {
+        let response = reply(&replies, &json!(index.to_string()))?;
+        let runtime = if *valid {
+            response
+                .pointer("/result/structuredContent/tools")
+                .is_some_and(Value::is_array)
+        } else {
+            response.pointer("/error/code") == Some(&json!(-32602))
+        };
+        if validator.is_valid(args) != *valid || !runtime {
             return Err(format!(
-                "search_tools inputSchema validity mismatch for {args}: expected {expected_valid}"
+                "search_tools {args}: expected valid={valid}, schema={}, RPC error={}",
+                validator.is_valid(args),
+                response["error"]
             ));
         }
     }
@@ -285,15 +410,27 @@ fn check_definitions(replies: &[Value], expected: &Value) -> Result<(), String> 
     {
         return Err("output_schema=false must omit outputSchema".into());
     }
-    for (id, label) in [
-        ("bad_empty", "empty arguments"),
-        ("bad_flag_only", "output_schema without name"),
-        ("bad_query_name", "query with name"),
-        ("bad_query_flag", "query with output_schema"),
-        ("bad_both_flag", "query with name and output_schema"),
+    let tools = |id: &str| {
+        get(id)?
+            .pointer("/result/structuredContent/tools")
+            .and_then(Value::as_array)
+            .ok_or_else(|| format!("missing tools for {id}"))
+    };
+    for (id, names, output) in [
+        ("batch", &["drug", "trial", "article"][..], false),
+        ("outputs", &["help", "fetch"][..], true),
     ] {
-        if get(id)?.pointer("/error/code") != Some(&json!(-32602)) {
-            return Err(format!("{label} must be rejected as invalid params"));
+        let batch = tools(id)?;
+        if batch.len() != names.len() {
+            return Err(format!("unexpected {id} length"));
+        }
+        for (tool, name) in batch.iter().zip(names) {
+            if tool["name"] != *name
+                || tool["inputSchema"] != full_tool(get("full")?, name)?["inputSchema"]
+                || tool.get("outputSchema").is_some() != output
+            {
+                return Err(format!("{id}: wrong definition for {name}"));
+            }
         }
     }
     Ok(())
@@ -346,14 +483,30 @@ fn default_list(env: &Environment) -> Result<(), String> {
 
 pub(super) fn hosted() -> Result<(), String> {
     let flags = ["--offline".into(), "--hosted".into()];
-    let config = json!({"mcp_tool_mode":"typed"});
+    let config =
+        json!({"mcp_tool_mode":"typed","mcp_catalog":"compact","disable_sources":["pubmed"]});
     let server = Server::configured_globals("127.0.0.1:0", Some(config), None, None, None, &flags)?;
-    let frame = discovery("definition", json!({"name":"saved"}));
-    let (status, response) = server.request("POST", "/mcp", &frame.to_string())?;
-    if status != 200 || response.pointer("/result/structuredContent/tools") != Some(&json!([])) {
-        return Err(format!(
-            "hosted discovery must omit unavailable saved tools: {status} {response}"
-        ));
+    let frame = request(json!("init"), "server/discover", json!({}));
+    let (_, response) = server.request("POST", "/mcp", &frame.to_string())?;
+    let instructions = response
+        .pointer("/result/instructions")
+        .and_then(Value::as_str)
+        .ok_or("hosted instructions")?;
+    if instructions.contains("PubMed") {
+        return Err("compact roster advertised a disabled source".into());
+    }
+    for args in [
+        json!({"name":"saved"}),
+        json!({"names":["saved","unknown"]}),
+    ] {
+        let frame = discovery("definition", args);
+        let (status, response) = server.request("POST", "/mcp", &frame.to_string())?;
+        if status != 200 || response.pointer("/result/structuredContent/tools") != Some(&json!([]))
+        {
+            return Err(format!(
+                "hosted discovery must omit unavailable saved tools: {status} {response}"
+            ));
+        }
     }
     Ok(())
 }

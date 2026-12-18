@@ -12,6 +12,7 @@ use std::{collections::BTreeSet, fs};
 
 const ROOT: &str = "skill://biomcp-research/";
 const GUIDE: &str = "skill://biomcp-research/SKILL.md";
+const GUIDE_CALL: &str = r#"{"args":["help","skill","render"]}"#;
 const UNKNOWN: &str = "skill://unknown/SKILL.md";
 const EXTENSION: &str = "/result/capabilities/extensions/io.modelcontextprotocol~1skills";
 
@@ -170,12 +171,10 @@ fn legacy_and_opt_out() -> Check {
     let replies = exchange_with_globals(&environment, &[discover(), list()], &globals)?;
     let disabled = reply(&replies, "discover")?;
     if disabled.pointer("/result/capabilities") != Some(&json!({"tools":{}}))
-        || instructions(disabled)?.contains(GUIDE)
+        || instructions(disabled)?.contains(GUIDE_CALL)
         || reply(&replies, "list")?.pointer("/error/code") != Some(&json!(-32601))
     {
-        return Err(
-            "mcp_skills=false must withdraw skill discovery and the instructions pointer".into(),
-        );
+        return Err("mcp_skills=false must withdraw skill discovery and the guide call".into());
     }
     Ok(())
 }
@@ -186,9 +185,10 @@ fn manifest(replies: &[Value]) -> Result<&[Value], String> {
         || discover
             .pointer("/result/capabilities/resources")
             .is_none_or(|value| !value.is_object())
-        || !instructions(discover)?.contains(GUIDE)
+        || instructions(discover)?.contains(GUIDE)
+        || !instructions(discover)?.contains(GUIDE_CALL)
     {
-        return Err("discovery must declare the extension, resources and a skill pointer".into());
+        return Err("discovery must declare the extension, resources and a guide call".into());
     }
     let result = reply(replies, "list")?
         .get("result")

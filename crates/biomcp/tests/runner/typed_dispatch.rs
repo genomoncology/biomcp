@@ -182,3 +182,48 @@ fn result(server: &Server, method: &str, params: Value) -> Result<Value, String>
         .filter(|_| status == 200)
         .ok_or_else(|| format!("{method} failed: {status} {response}"))
 }
+
+pub(super) fn article_links() -> Result<(), String> {
+    let replay = "article/citations/live";
+    let compact = server(replay, &[])?;
+    let full = server(replay, &["--catalog".into(), "full".into()])?;
+    let listed = result(&full, "tools/list", json!({}))?;
+    let article = tool(&listed, "article")?;
+    let found = call(&compact, "search_tools", json!({"name":"article"}))?;
+    if found.pointer("/structuredContent/tools/0/inputSchema") != article.get("inputSchema") {
+        return Err("compact article inputs differ from the full list".into());
+    }
+    let validator =
+        jsonschema::validator_for(&article["inputSchema"]).map_err(|e| e.to_string())?;
+    for (action, id, total) in [
+        ("citations", "17611497", 1045),
+        ("references", "34096690", 37),
+    ] {
+        for key in ["id", "pmid"] {
+            let args = json!({"action":action,action:{key:id}});
+            validator
+                .validate(&args)
+                .map_err(|e| format!("{args}: {e}"))?;
+            let direct = call(&full, "article", args.clone())?;
+            let routed = call(
+                &compact,
+                "call_tool",
+                json!({"name":"article","arguments":args}),
+            )?;
+            for (catalog, reply) in [("full", direct), ("compact", routed)] {
+                if reply.get("isError") != Some(&json!(false))
+                    || reply.pointer("/structuredContent/page/total") != Some(&json!(total))
+                {
+                    return Err(format!(
+                        "{catalog} {args}: expected {total} papers, got {reply}"
+                    ));
+                }
+            }
+        }
+        let duplicate = json!({"action":action,action:{"id":id,"pmid":"39214094"}});
+        if call(&full, "article", duplicate)?.get("isError") != Some(&json!(true)) {
+            return Err(format!("{action} accepted conflicting IDs"));
+        }
+    }
+    Ok(())
+}

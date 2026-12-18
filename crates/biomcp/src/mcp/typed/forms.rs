@@ -4,7 +4,8 @@
 //! `input` or `id`, and its sections `section`. Callers that see only a tool's schema
 //! guess across those, so every action advertises `query`, `id` and `section` and takes one
 //! string or a list within the command's cardinality. Guessed names are accepted without
-//! being advertised. The advertised schema accepts only the canonical names.
+//! being advertised. Article citations and references also publish their original `pmid`
+//! spelling so existing clients can still validate those calls.
 use serde_json::{Map, Value, json};
 
 /// One advertised argument: the registry field it stands for and the other names accepted.
@@ -61,6 +62,14 @@ pub(super) fn forms(verb: &str, schema: &Value) -> Vec<Form> {
             advertised: "id",
             field: field.into(),
             aliases,
+            phrase: false,
+        });
+    }
+    if verb == "article" && first("pmid") && !has("id") {
+        forms.push(Form {
+            advertised: "id",
+            field: "pmid".into(),
+            aliases: vec!["pmid"],
             phrase: false,
         });
     }
@@ -143,6 +152,14 @@ pub(super) fn advertise(input: &mut Value, forms: &[Form], split_ids: bool) {
     properties.values_mut().for_each(widen);
     let mut optional = Vec::new();
     for form in forms {
+        if form.field == "pmid" {
+            properties.insert(
+                "id".into(),
+                json!({"type":"string","description":"ID or pmid."}),
+            );
+            optional.push(json!("pmid"));
+            continue;
+        }
         let Some(mut node) = properties.remove(&form.field) else {
             continue;
         };
@@ -166,6 +183,14 @@ pub(super) fn advertise(input: &mut Value, forms: &[Form], split_ids: bool) {
             }
         }
         properties.insert(form.advertised.into(), node);
+    }
+    if optional.contains(&json!("pmid"))
+        && let Some(fields) = input.as_object_mut()
+    {
+        fields.insert(
+            "anyOf".into(),
+            json!([{"required":["id"]},{"required":["pmid"]}]),
+        );
     }
     // A client checks `required` before the server can read a guessed name, so an argument
     // with accepted guesses is required by the server and by its description instead.
