@@ -37,7 +37,7 @@ Set `"mcp_catalog": "compact"` in configuration for the same behavior. The flag 
 The catalog defaults to `full`, and it applies only to typed mode.
 
 1. Call `search_tools` with `{"query":"trials near a city"}` for up to five names and short descriptions.
-2. Call `search_tools` with `{"name":"trial"}` for one definition or `{"names":["drug","trial","article"]}` for up to five. If you know the names, skip step 1. The `tools` array returns each available definition once in request order. It is empty when nothing matches.
+2. Call `search_tools` with `{"names":["drug","trial"]}` to load one or two definitions per call. For more than two, make parallel calls. You can also use `{"name":"trial"}` for a single definition. If you know the names, skip step 1. The `tools` array returns each available definition once in request order. It is empty when nothing matches.
 3. Call `call_tool` with `{"name":"trial","arguments":{"action":"search","search":{"condition":"melanoma"}}}`. It returns the same reply and errors as a direct `trial` call. Use the same wrapper for suggested next calls.
 
 Choose exactly one of `query`, `name` and `names`. Definitions include inputs, descriptions and annotations. Only `name` and `names` accept `output_schema`. Omit it unless you need the reply schemas.

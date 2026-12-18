@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 use std::collections::BTreeSet;
 
 pub(super) const COMPACT_KEY: &str = "biomcp/compactCatalog";
-const MAX_NAMES: usize = 5;
+const MAX_NAMES: usize = 2;
 const NAME: &str = "search_tools";
 pub(super) const DISPATCH: &str = "call_tool";
 
@@ -19,7 +19,7 @@ pub(super) fn instructions(context: Context<'_>) -> String {
     use biomcp_types::Source;
     let mut text = String::from(concat!(
         "Find tools by task with search_tools(query), or load definitions by name or names ",
-        r#"(up to five, e.g. {"names":["drug","trial","article"]}). "#,
+        r#"(up to two per call, e.g. {"names":["drug","trial"]}). Make parallel calls for more. "#,
         "Use call_tool with name and arguments for tools and next calls. ",
         "Nest options under the action name. For questions or examples, call help through call_tool. ",
         "See disease for title prefixes, drug for label mechanism, diagnostic for FDA applications and article for PMID text."
@@ -107,7 +107,7 @@ fn search_tool() -> Value {
         "Find Tools",
         json!({
             "name":NAME,
-            "description":"Find tools by task (query) or load inputs by name or names.",
+            "description":"Find tools by task (query) or load input schemas by name or names (up to two per call). Make parallel calls for more.",
             "inputSchema":{
                 "type":"object",
                 "properties":{

@@ -1,6 +1,7 @@
 # 1567 — Cap Compact MCP search_tools names at 2 and add fda-pma supplements to SKILL.md
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 90c037bc41119c1edf685eefb0702b732650b5f4
 
 ## Problem
 

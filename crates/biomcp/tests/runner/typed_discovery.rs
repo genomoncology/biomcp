@@ -91,10 +91,12 @@ pub(super) fn check() -> Result<(), String> {
         output_definition_request(json!("output_definition"), "trial"),
         definition_request(json!("drug_definition"), "drug"),
         discovery("drug_false", json!({"name":"drug","output_schema":false})),
-        discovery("batch", json!({"names":["drug","trial","article"]})),
+        discovery("batch", json!({"names":["drug","trial"]})),
+        discovery("duplicate", json!({"names":["help","help"]})),
+        discovery("unknown", json!({"names":["unknown","fetch"]})),
         discovery(
             "outputs",
-            json!({"names":["help","unknown","help","fetch"],"output_schema":true}),
+            json!({"names":["help","fetch"],"output_schema":true}),
         ),
         request(json!("full"), "tools/list", json!({})),
         discovery("miss", json!({"query":"qqzzxx"})),
@@ -133,7 +135,7 @@ fn check_compact_list(compact_reply: &Value) -> Result<(), String> {
         .ok_or("compact tools")?;
     if compact.as_array().map(Vec::len) != Some(2)
         || compact.pointer("/0/name").and_then(Value::as_str) != Some("search_tools")
-        || compact.to_string().len() > 1500
+        || compact.to_string().len() >= 1_500
     {
         return Err(format!(
             "expected a small discovery catalog; got {} bytes",
@@ -187,7 +189,8 @@ pub(super) fn instructions() -> Result<(), String> {
         }
         if catalog == "compact"
             && (!text.contains("call_tool")
-                || !text.contains("names")
+                || !text.contains(r#"{"names":["drug","trial"]}"#)
+                || !text.contains("parallel")
                 || !text.lines().any(|line| {
                     [
                         "gene",
@@ -247,6 +250,8 @@ pub(super) fn search_inputs() -> Result<(), String> {
         (json!({"query":"drug"}), true, false),
         (json!({"name":"drug"}), true, true),
         (json!({"names":["drug"]}), true, true),
+        (json!({"names":["drug","trial"]}), true, true),
+        (json!({"names":["drug","trial","article"]}), false, false),
         (json!({"query":"drug","name":"drug"}), false, false),
         (json!({"query":"drug","names":["drug"]}), false, false),
         (json!({"name":"drug","names":["drug"]}), false, false),
@@ -265,8 +270,6 @@ pub(super) fn search_inputs() -> Result<(), String> {
         }
     }
     cases.extend([
-        (json!({"names":["a","b","c","d","e"]}), true),
-        (json!({"names":["a","b","c","d","e","f"]}), false),
         (json!({"names":[]}), false),
         (json!({"names":"drug"}), false),
         (json!({"names":["drug",1]}), false),
@@ -417,7 +420,9 @@ fn check_definitions(replies: &[Value], expected: &Value) -> Result<(), String> 
             .ok_or_else(|| format!("missing tools for {id}"))
     };
     for (id, names, output) in [
-        ("batch", &["drug", "trial", "article"][..], false),
+        ("batch", &["drug", "trial"][..], false),
+        ("duplicate", &["help"][..], false),
+        ("unknown", &["fetch"][..], false),
         ("outputs", &["help", "fetch"][..], true),
     ] {
         let batch = tools(id)?;
