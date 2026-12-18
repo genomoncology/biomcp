@@ -6,8 +6,12 @@ use std::fs;
 
 #[path = "variant_population_ids.rs"]
 mod ids;
+#[path = "variant_population_indels.rs"]
+mod indels;
 pub(super) fn trials() -> Vec<Trial> {
-    ids::trials()
+    let mut trials = ids::trials();
+    trials.extend(indels::trials());
+    trials
 }
 
 pub(super) fn environment(stub: &Stub) -> Result<Environment, String> {

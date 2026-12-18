@@ -32,15 +32,6 @@ fn next(
     projection: &[String],
 ) -> Option<(ErrorMessage, Vec<Step>)> {
     let mut fields = value.as_object()?.clone();
-    let message = match path {
-        ("get", "drug") => drug(&mut fields, cause)?,
-        ("get", "diagnostic") if exact(cause, &["supplement", "section"]) => {
-            fields.remove("supplement");
-            fields.remove("bundle_revision");
-            ErrorMessage::PmaSupplementRead
-        }
-        _ => return None,
-    };
     let step = |fields| {
         let request = super::rewrite::request(via, path.0, path.1, Value::Object(fields)).ok()?;
         biomcp_query::Action::Run {
@@ -52,6 +43,30 @@ fn next(
         let mut step = super::recovery::run(&request)?;
         crate::fields::carry_to_correction(&request, projection, &mut step);
         Some(step)
+    };
+    if path == ("search", "variant")
+        && exact(cause, &["build"])
+        && present(&fields, "region")
+        && !present(&fields, "build")
+    {
+        let steps: Vec<Step> = [biodata::Build::GRCh38, biodata::Build::GRCh37]
+            .into_iter()
+            .filter_map(|build| {
+                let mut candidate = fields.clone();
+                candidate.insert("build".into(), json!(build));
+                step(candidate)
+            })
+            .collect();
+        return (!steps.is_empty()).then_some((ErrorMessage::ArgumentMissing, steps));
+    }
+    let message = match path {
+        ("get", "drug") => drug(&mut fields, cause)?,
+        ("get", "diagnostic") if exact(cause, &["supplement", "section"]) => {
+            fields.remove("supplement");
+            fields.remove("bundle_revision");
+            ErrorMessage::PmaSupplementRead
+        }
+        _ => return None,
     };
     Some((message, vec![step(fields)?]))
 }

@@ -1,0 +1,79 @@
+feature: variant-search
+story: A region search without a genome build names --build, lists its values, and puts the corrected calls first in next on CLI and typed MCP without assuming a build.
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [search, variant, --region, "chr12:120291758-120291903"]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --build
+      /error/valid_values:
+        equals: [GRCh37, GRCh38]
+      /next/0/args:
+        equals: [search, variant, --build, GRCh38, --region, "chr12:120291758-120291903"]
+      /next/1/args:
+        equals: [search, variant, --build, GRCh37, --region, "chr12:120291758-120291903"]
+  - mcp_call:
+      name: variant
+      arguments:
+        action: search
+        search:
+          region: "chr12:120291758-120291903"
+    offline: true
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --build
+      /error/valid_values:
+        equals: [GRCh37, GRCh38]
+      /next/0/name: variant
+      /next/0/arguments/action: search
+      /next/0/arguments/search:
+        equals: {build: GRCh38, region: "chr12:120291758-120291903"}
+      /next/1/name: variant
+      /next/1/arguments/action: search
+      /next/1/arguments/search:
+        equals: {build: GRCh37, region: "chr12:120291758-120291903"}
+  - run: [search, variant, --region, "chr12:120291758-120291903", --has, clinvar]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --build
+      /error/valid_values:
+        equals: [GRCh37, GRCh38]
+      /next/0/args:
+        equals: [search, variant, --build, GRCh38, --has, clinvar, --region, "chr12:120291758-120291903"]
+      /next/1/args:
+        equals: [search, variant, --build, GRCh37, --has, clinvar, --region, "chr12:120291758-120291903"]
+  - mcp_call:
+      name: variant
+      arguments:
+        action: search
+        search:
+          region: "chr12:120291758-120291903"
+          has: clinvar
+    offline: true
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --build
+      /error/valid_values:
+        equals: [GRCh37, GRCh38]
+      /next/0/name: variant
+      /next/0/arguments/action: search
+      /next/0/arguments/search:
+        equals: {build: GRCh38, has: clinvar, region: "chr12:120291758-120291903"}
+      /next/1/name: variant
+      /next/1/arguments/action: search
+      /next/1/arguments/search:
+        equals: {build: GRCh37, has: clinvar, region: "chr12:120291758-120291903"}

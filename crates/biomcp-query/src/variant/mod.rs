@@ -454,6 +454,7 @@ mod identity;
 mod population;
 pub(crate) mod population_detail;
 mod population_identity;
+mod population_indel;
 mod population_scope;
 
 fn myvariant_identity(

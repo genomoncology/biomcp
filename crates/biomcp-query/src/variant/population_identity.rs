@@ -130,6 +130,9 @@ fn canonical(cx: &Ctx<'_>, rows: &[VariantHeader], deadline: Deadline<'_>) -> Jo
             join.reason = Some(status::reason(error).unwrap_or(Reason::Unavailable));
         }
     }
+    if join.id.is_none() && join.reason.is_none() && join.problems.is_empty() {
+        super::population_indel::derive(cx, row, deadline.after_stage(join.elapsed), &mut join);
+    }
     join
 }
 

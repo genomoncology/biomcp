@@ -1,6 +1,7 @@
 # 1584 — Name the missing genome build and look up insertions in gnomAD
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 191d68ee130ca10a7dc9476a1e26c92649588190
 
 ## Outcome
 

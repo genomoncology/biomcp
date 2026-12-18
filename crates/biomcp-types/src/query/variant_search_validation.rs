@@ -63,6 +63,27 @@ impl Fields {
                 return QueryInvalid::new(&["gene"]);
             }
         }
+        if self.region.is_some() {
+            let conflicts = present_flags(&[
+                ("gene", self.gene.is_some()),
+                ("protein", self.protein.is_some()),
+                ("coding", self.coding.is_some()),
+                ("query", self.query.is_some()),
+                (
+                    "source",
+                    self.source
+                        .is_some_and(|s| s != VariantSearchSource::Myvariant),
+                ),
+            ]);
+            if !conflicts.is_empty() {
+                let mut fields = vec!["region"];
+                fields.extend(conflicts);
+                return QueryInvalid::new(&fields);
+            }
+            if self.build.is_none() {
+                return QueryInvalid::new(&["build"]);
+            }
+        }
         let present = present_flags(&[
             ("gene", self.gene.is_some()),
             ("protein", self.protein.is_some()),

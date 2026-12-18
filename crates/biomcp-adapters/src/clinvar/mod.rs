@@ -29,6 +29,7 @@ mod names;
 pub use names::{NameMatch, Names, names};
 mod reference;
 pub(crate) use reference::reference_agrees;
+pub use reference::reference_window;
 mod search;
 mod search_errors;
 mod synonymous;
