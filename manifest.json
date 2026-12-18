@@ -21,16 +21,12 @@
   },
   "tools": [
     {
-      "name": "biomcp",
-      "description": "Run a BioMCP query, help or maintenance command, including dataset sync and store cleaning."
+      "name": "search_tools",
+      "description": "Find tools by task (query) or load one input schema per call by name. Make parallel calls for several."
     },
     {
-      "name": "search",
-      "description": "Search BioMCP source headers. Prefix a CLI entity and its arguments, or supply article query text."
-    },
-    {
-      "name": "fetch",
-      "description": "Read a BioMCP record by exact search result ID. Web URLs are unsupported. Returns Markdown with source metadata."
+      "name": "call_tool",
+      "description": "Run a typed tool with its arguments."
     }
   ]
 }

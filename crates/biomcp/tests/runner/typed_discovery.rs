@@ -91,13 +91,9 @@ pub(super) fn check() -> Result<(), String> {
         output_definition_request(json!("output_definition"), "trial"),
         definition_request(json!("drug_definition"), "drug"),
         discovery("drug_false", json!({"name":"drug","output_schema":false})),
-        discovery("batch", json!({"names":["drug","trial"]})),
-        discovery("duplicate", json!({"names":["help","help"]})),
-        discovery("unknown", json!({"names":["unknown","fetch"]})),
-        discovery(
-            "outputs",
-            json!({"names":["help","fetch"],"output_schema":true}),
-        ),
+        discovery("unknown", json!({"name":"unknown"})),
+        definition_request(json!("fetch"), "fetch"),
+        output_definition_request(json!("help_output"), "help"),
         request(json!("full"), "tools/list", json!({})),
         discovery("miss", json!({"query":"qqzzxx"})),
         request(
@@ -126,7 +122,7 @@ pub(super) fn check() -> Result<(), String> {
         return Err("discovered trial tool did not complete its recorded search".into());
     }
     reply_schema_route(&env, expected, get("trial")?)?;
-    default_list(&env)
+    single_list(&env)
 }
 
 fn check_compact_list(compact_reply: &Value) -> Result<(), String> {
@@ -189,7 +185,8 @@ pub(super) fn instructions() -> Result<(), String> {
         }
         if catalog == "compact"
             && (!text.contains("call_tool")
-                || !text.contains(r#"{"names":["drug","trial"]}"#)
+                || !text.contains("one definition per call")
+                || text.contains("names")
                 || !text.contains("parallel")
                 || !text.lines().any(|line| {
                     [
@@ -249,17 +246,10 @@ pub(super) fn search_inputs() -> Result<(), String> {
         (json!({}), false, false),
         (json!({"query":"drug"}), true, false),
         (json!({"name":"drug"}), true, true),
-        (json!({"names":["drug"]}), true, true),
-        (json!({"names":["drug","trial"]}), true, true),
-        (json!({"names":["drug","trial","article"]}), false, false),
+        (json!({"names":["drug"]}), false, false),
+        (json!({"names":["drug","trial"]}), false, false),
         (json!({"query":"drug","name":"drug"}), false, false),
-        (json!({"query":"drug","names":["drug"]}), false, false),
         (json!({"name":"drug","names":["drug"]}), false, false),
-        (
-            json!({"query":"drug","name":"drug","names":["drug"]}),
-            false,
-            false,
-        ),
     ] {
         cases.push((args.clone(), valid));
         for flag in [false, true] {
@@ -270,14 +260,11 @@ pub(super) fn search_inputs() -> Result<(), String> {
         }
     }
     cases.extend([
-        (json!({"names":[]}), false),
-        (json!({"names":"drug"}), false),
-        (json!({"names":["drug",1]}), false),
-        (json!({"names":["drug",""]}), false),
-        (json!({"names":[" "]}), false),
+        (json!({"name":["drug"]}), false),
+        (json!({"name":" "}), false),
         (json!({"query":" "}), false),
         (json!({"name":""}), false),
-        (json!({"names":["drug"],"output_schema":null}), false),
+        (json!({"name":"drug","output_schema":null}), false),
         (json!({"name":"drug","extra":true}), false),
     ]);
     for (text, valid) in [
@@ -288,7 +275,6 @@ pub(super) fn search_inputs() -> Result<(), String> {
         cases.extend([
             (json!({"query":text}), valid),
             (json!({"name":text}), valid),
-            (json!({"names":["drug",text]}), valid),
         ]);
     }
     let mut frames = vec![compact_list()?];
@@ -420,16 +406,15 @@ fn check_definitions(replies: &[Value], expected: &Value) -> Result<(), String> 
             .ok_or_else(|| format!("missing tools for {id}"))
     };
     for (id, names, output) in [
-        ("batch", &["drug", "trial"][..], false),
-        ("duplicate", &["help"][..], false),
-        ("unknown", &["fetch"][..], false),
-        ("outputs", &["help", "fetch"][..], true),
+        ("unknown", &[][..], false),
+        ("fetch", &["fetch"][..], false),
+        ("help_output", &["help"][..], true),
     ] {
-        let batch = tools(id)?;
-        if batch.len() != names.len() {
+        let loaded = tools(id)?;
+        if loaded.len() != names.len() {
             return Err(format!("unexpected {id} length"));
         }
-        for (tool, name) in batch.iter().zip(names) {
+        for (tool, name) in loaded.iter().zip(names) {
             if tool["name"] != *name
                 || tool["inputSchema"] != full_tool(get("full")?, name)?["inputSchema"]
                 || tool.get("outputSchema").is_some() != output
@@ -471,7 +456,7 @@ fn reply_schema_route(env: &Environment, tool: &Value, call: &Value) -> Result<(
     Ok(())
 }
 
-fn default_list(env: &Environment) -> Result<(), String> {
+fn single_list(env: &Environment) -> Result<(), String> {
     let flags = ["--offline".into(), "--tool-mode".into(), "single".into()];
     let frames = [
         compact_list()?,
@@ -481,7 +466,7 @@ fn default_list(env: &Environment) -> Result<(), String> {
     let compact = reply(&replies, &json!("compact"))?.pointer("/result/tools");
     let full = reply(&replies, &json!("full"))?.pointer("/result/tools");
     if compact != full || full.and_then(Value::as_array).map(Vec::len) != Some(3) {
-        return Err("the compact option changed the default three-tool list".into());
+        return Err("the compact option changed the single mode's three-tool list".into());
     }
     Ok(())
 }
@@ -500,17 +485,92 @@ pub(super) fn hosted() -> Result<(), String> {
     if instructions.contains("PubMed") {
         return Err("compact roster advertised a disabled source".into());
     }
-    for args in [
-        json!({"name":"saved"}),
-        json!({"names":["saved","unknown"]}),
+    let frame = definition_request(json!("definition"), "saved");
+    let (status, response) = server.request("POST", "/mcp", &frame.to_string())?;
+    if status != 200 || response.pointer("/result/structuredContent/tools") != Some(&json!([])) {
+        return Err(format!(
+            "hosted discovery must omit unavailable saved tools: {status} {response}"
+        ));
+    }
+    Ok(())
+}
+
+/// A plain `biomcp serve` lists the two compact tools, and an explicit choice still wins.
+pub(super) fn product_default() -> Result<(), String> {
+    const COMPACT: &[&str] = &["search_tools", "call_tool"];
+    const SINGLE: &[&str] = &["biomcp", "search", "fetch"];
+    const FULL: &[&str] = &[
+        "gene",
+        "variant",
+        "disease",
+        "drug",
+        "trial",
+        "article",
+        "protein",
+        "pathway",
+        "phenotype",
+        "adverse_event",
+        "diagnostic",
+        "cell_line",
+        "study",
+        "saved",
+        "help",
+        "biomcp",
+        "search",
+        "fetch",
+    ];
+    let replay = fixtures().join("replies/trial/condition");
+    for (config, flags, expected) in [
+        (None, &[][..], COMPACT),
+        (None, &["--catalog", "full"][..], FULL),
+        (None, &["--tool-mode", "single"][..], SINGLE),
+        (Some(json!({"mcp_tool_mode":"single"})), &[][..], SINGLE),
+        (Some(json!({"mcp_catalog":"full"})), &[][..], FULL),
+        (
+            Some(json!({"mcp_tool_mode":"single","mcp_catalog":"full"})),
+            &["--tool-mode", "typed", "--catalog", "compact"][..],
+            COMPACT,
+        ),
     ] {
-        let frame = discovery("definition", args);
-        let (status, response) = server.request("POST", "/mcp", &frame.to_string())?;
-        if status != 200 || response.pointer("/result/structuredContent/tools") != Some(&json!([]))
-        {
-            return Err(format!(
-                "hosted discovery must omit unavailable saved tools: {status} {response}"
+        let env = Environment::new()
+            .map_err(|e| e.to_string())?
+            .with_product_defaults();
+        let choice = format!("config {config:?} and flags {flags:?}");
+        if let Some(config) = config {
+            env.config(&config).map_err(|e| e.to_string())?;
+        }
+        let mut frames = vec![request(json!("list"), "tools/list", json!({}))];
+        if expected == COMPACT {
+            frames.push(request(
+                json!("call"),
+                "tools/call",
+                json!({"name":"call_tool","arguments":{"name":"trial","arguments":{
+                    "action":"search","search":{"condition":"melanoma"}}}}),
             ));
+        }
+        let mut globals = env.globals(Some(&replay), false);
+        globals.extend(flags.iter().map(|flag| (*flag).to_owned()));
+        let replies = exchange_with_globals(&env, &frames, &globals)?;
+        let listed = reply(&replies, &json!("list"))?
+            .pointer("/result/tools")
+            .and_then(Value::as_array)
+            .ok_or_else(|| format!("{choice}: no tools listed"))?
+            .iter()
+            .filter_map(|tool| tool["name"].as_str())
+            .collect::<Vec<_>>();
+        if listed != expected {
+            return Err(format!("{choice}: expected {expected:?}, got {listed:?}"));
+        }
+        if expected == COMPACT {
+            let called = reply(&replies, &json!("call"))?;
+            let content = called.pointer("/result/structuredContent");
+            if content.and_then(|value| value.get("status")) != Some(&json!("complete"))
+                || content
+                    .and_then(|value| value.pointer("/result/items/0"))
+                    .is_none()
+            {
+                return Err(format!("{choice}: call_tool did not find trials: {called}"));
+            }
         }
     }
     Ok(())

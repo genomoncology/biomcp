@@ -38,7 +38,8 @@ fn metadata() -> Result<(Value, Vec<Value>), Box<dyn std::error::Error>> {
         serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())
     })?;
     let help = json!({"result":{"commands":commands}});
-    let child = environment::command(binary, home.path(), &["serve".into()])
+    let serve = ["serve", "--tool-mode", "single"].map(String::from);
+    let child = environment::command(binary, home.path(), &serve)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

@@ -52,9 +52,10 @@ def discover(binary, env):
 
 DOCS_BASE_GUIDANCE = "Resolve docs_url against https://biomcp.org/reference/commands/."
 
-FIRST_READ_MODES = {"single": [], "typed": ["--tool-mode", "typed"],
-                    "hosted": ["--hosted", "--tool-mode", "typed"], "hosted-single": ["--hosted"],
-                    "typed-compact": ["--tool-mode", "typed", "--catalog", "compact"]}
+# A plain server serves the compact typed catalog (1569); every other form is asked for.
+FIRST_READ_MODES = {"single": ["--tool-mode", "single"], "typed": ["--catalog", "full"],
+                    "hosted": ["--hosted", "--catalog", "full"],
+                    "hosted-single": ["--hosted", "--tool-mode", "single"], "typed-compact": []}
 CATALOG_BUDGET_META = "biomcp/catalogBudget"
 # What every connection reads first, in characters, as measured on main 4f4414616 for ticket 0836. The skill
 # is re-read every turn (sdlc/records/2026-11-11-token-gap-root-cause.md), so first-read text costs tokens.
@@ -118,7 +119,7 @@ def check_configuration_catalog(root, tools, size, ceiling):
     if documented:
         problems.append(f"unknown entity tools in the MCP reference: {sorted(documented)}")
     if size > ceiling:
-        problems.append(f"default typed catalog is {size:,} bytes, over the {ceiling:,}-byte ceiling")
+        problems.append(f"full typed catalog is {size:,} bytes, over the {ceiling:,}-byte ceiling")
     require(not problems, "\n".join(problems))
 
 
@@ -245,7 +246,7 @@ def check_on_request(binary, env, front):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
-    parser.add_argument("--catalog-size", action="store_true", help="print the default typed tools/list byte count")
+    parser.add_argument("--catalog-size", action="store_true", help="print the full typed tools/list byte count")
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--mcp-baseline", type=Path)
     parser.add_argument("--output", type=Path)
@@ -316,7 +317,7 @@ def main():
         request = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
             "protocolVersion": "2025-11-25", "capabilities": {},
             "clientInfo": {"name": "front-map-proof", "version": "1"}}}
-        process = subprocess.run([str(binary), "serve"], input=json.dumps(request) + "\n",
+        process = subprocess.run([str(binary), "serve", *FIRST_READ_MODES["single"]], input=json.dumps(request) + "\n",
                                  env=env, capture_output=True, text=True, timeout=machine_wait(30))
         require(process.returncode == 0 and not process.stderr, f"serve failed: {process.stderr}")
         reply = json.loads(process.stdout.splitlines()[0])
@@ -346,7 +347,8 @@ def main():
                 frame = {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {"_meta": {
                     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
                     "io.modelcontextprotocol/clientCapabilities": {}}}}
-                process = subprocess.run([str(executable), "serve", "--offline"], input=json.dumps(frame) + "\n",
+                process = subprocess.run([str(executable), "serve", "--offline", *FIRST_READ_MODES["single"]],
+                                         input=json.dumps(frame) + "\n",
                                          env=env, capture_output=True, text=True, timeout=machine_wait(30))
                 require(process.returncode == 0 and not process.stderr, f"{label} serve failed: {process.stderr}")
                 tools = json.loads(process.stdout)["result"]["tools"]

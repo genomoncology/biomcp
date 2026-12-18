@@ -5,5 +5,5 @@
   jq -nc '{jsonrpc: "2.0", method: "notifications/initialized"}'
   jq -nc '{jsonrpc: "2.0", id: 2, method: "tools/call",
     params: {name: "search", arguments: {query: "gene BRAF --limit 2"}}}'
-} | biomcp serve \
+} | biomcp serve --tool-mode single \
   | jq 'select(.id == 2) | .result.structuredContent.results[] | {id, title}'

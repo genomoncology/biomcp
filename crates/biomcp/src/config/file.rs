@@ -18,16 +18,16 @@ pub(crate) enum ReplyForm {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
 pub(crate) enum ToolMode {
-    #[default]
     Single,
+    #[default]
     Typed,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
 pub(crate) enum McpCatalog {
-    #[default]
     Full,
+    #[default]
     Compact,
 }
 

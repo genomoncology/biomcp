@@ -11,11 +11,11 @@
     "entities": 19,
     "sources": 69,
     "commands": 252,
-    "mcp_tools": 3,
+    "mcp_tools": 2,
     "keys": 7,
     "typed_mcp_tools": 18
   },
-  "mcp_tools": "a `biomcp` tool that takes the same commands as the shell, plus `search` and `fetch`",
+  "mcp_tools": "`search_tools`, which finds the tool for a task, and `call_tool`, which runs it",
   "install": {
     "script": "curl -fsSL https://biomcp.org/install.sh | bash",
     "script_version": "curl -fsSL https://biomcp.org/install.sh | bash -s -- --version 1.0.0",

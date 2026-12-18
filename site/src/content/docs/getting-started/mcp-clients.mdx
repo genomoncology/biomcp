@@ -9,7 +9,7 @@ verified: 2026-12-08
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> runs as an MCP server with `biomcp serve`, so an AI client can call BioMCP commands as tools. For a local client, point it to the installed `biomcp` executable and pass `serve` as an argument. Pick your client below and check it with one tool call. New to MCP? Start with [how to use the MCP](/getting-started/use-the-mcp/).
+BioMCP <Fact k="version" /> runs as an MCP server with `biomcp serve`, so an AI client can call BioMCP as tools. For a local client, point it to the installed `biomcp` executable and pass `serve` as an argument. Pick your client below and check it with one tool call. New to MCP? Start with [how to use the MCP](/getting-started/use-the-mcp/).
 
 ## Requirements
 
@@ -38,12 +38,21 @@ BioMCP <Fact k="version" /> runs as an MCP server with `biomcp serve`, so an AI 
 
 ## Entity tools
 
-Over stdio, use `biomcp serve --tool-mode typed` to expose <Fact k="counts.typed_mcp_tools" /> tools. Alongside the entity tools are `biomcp`, `help`, `search`, `fetch` and `saved`. A server you run with `--hosted` exposes `saved` when started with `--saved-folder`. Call `gene` with `{"action":"get","get":{"id":"BRAF"}}` to look up BRAF. Set `"mcp_tool_mode": "typed"` in configuration for the same behavior. The default `single` mode exposes `biomcp`, `search` and `fetch`. For a client with little room for tool descriptions, `biomcp serve --tool-mode typed --catalog compact` lists only two tools, `search_tools` and `call_tool`: the agent finds the tool it needs with the first and runs it with the second. The [tool reference](/reference/mcp-server/) lists both modes and catalogs.
+A client that starts plain `biomcp serve` lists <Fact k="counts.mcp_tools" /> tools: <Fact k="mcp_tools" />. To look up BRAF, the agent calls `call_tool` with `{"name":"gene","arguments":{"action":"get","get":{"id":"BRAF"}}}`.
 
-<span id="what-the-tool-can-change"></span>The `biomcp` tool is not read-only over stdio: it can download [bundles](/local-data/), local copies of sources, and clean the store. [What the MCP tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) lists each command and what HTTP refuses.
+Change the arguments after the `biomcp` command, or a setting in `config.json`, to list other tools:
+
+| To list | Arguments | Setting |
+| --- | --- | --- |
+| All <Fact k="counts.typed_mcp_tools" /> typed tools: one per entity, with `biomcp`, `help`, `search`, `fetch` and `saved` | `serve --catalog full` | `"mcp_catalog": "full"` |
+| The `biomcp` tool, which takes the same words as the command line, with `search` and `fetch` | `serve --tool-mode single` | `"mcp_tool_mode": "single"` |
+
+A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. The [tool reference](/reference/mcp-server/) lists every tool.
+
+<span id="what-the-tool-can-change"></span>BioMCP is not read-only over stdio: through `call_tool`, or the `biomcp` tool itself, an agent can download [bundles](/local-data/), local copies of sources, and clean the store. [What the MCP tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) lists each command and what HTTP refuses.
 
 <span id="run-the-server-over-http"></span>Clients that connect over HTTP use `biomcp serve --http`; [run as a server](/getting-started/remote-http/) covers addresses, allowed hosts and the health check.
 
 ## Next
 
-Pick your client from the table above. Then learn the command grammar the `biomcp` tool takes in [how BioMCP works](/concepts/progressive-disclosure/).
+Pick your client from the table above. Then learn the entities and actions the tools share in [how BioMCP works](/concepts/progressive-disclosure/).

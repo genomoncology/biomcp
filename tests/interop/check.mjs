@@ -33,7 +33,7 @@ try {
   assert.equal(modernSdk ? client.getNegotiatedProtocolVersion() : legacyRevision, revision);
   step = "tools/list";
   const listing = await client.listTools();
-  assert(listing.tools.some(({ name }) => name === call.name), "biomcp tool missing");
+  assert(listing.tools.some(({ name }) => name === call.name), `${call.name} tool missing`);
   step = "tools/call";
   const result = await client.callTool(call);
   assert(!result.isError, "biomcp reported a tool error");

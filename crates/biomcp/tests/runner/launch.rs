@@ -9,6 +9,7 @@ pub(super) struct Environment {
     selected_executable: Option<std::path::PathBuf>,
     replay_owner: Option<Arc<tempfile::TempDir>>,
     transcript: Option<Arc<super::transcript::Context>>,
+    product_defaults: bool,
 }
 
 impl Environment {
@@ -19,7 +20,14 @@ impl Environment {
             selected_executable: None,
             replay_owner: None,
             transcript: super::transcript::current(),
+            product_defaults: false,
         })
+    }
+
+    /// Start servers exactly as written, so a trial sees the tools a user gets by default.
+    pub(super) fn with_product_defaults(mut self) -> Self {
+        self.product_defaults = true;
+        self
     }
 
     tool_only! {
@@ -55,6 +63,48 @@ impl Environment {
             Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
             Err(error) => Err(error),
         }
+    }
+    /// Ask for the tool list a trial was written for. A trial that names no mode calls the single
+    /// `biomcp` tool, and one that names only typed mode reads the full catalog. Trials of the
+    /// product's own default opt out through `with_product_defaults`.
+    fn stated_tool_list(&self, args: &[String]) -> Vec<String> {
+        let mut stated = args.to_vec();
+        if args.first().is_none_or(|word| word != "serve") {
+            return stated;
+        }
+        let flag = |name: &str| {
+            args.iter()
+                .position(|word| word == name)
+                .and_then(|index| args.get(index + 1))
+        };
+        let path = flag("--config").map_or_else(
+            || self.config_directory().join("config.json"),
+            std::path::PathBuf::from,
+        );
+        // A trial may plant an unreadable file; the server under test reports that itself.
+        let config = fs::read(path)
+            .ok()
+            .and_then(|bytes| serde_json::from_slice::<serde_json::Value>(&bytes).ok())
+            .unwrap_or_default();
+        let mode = flag("--tool-mode")
+            .map(String::as_str)
+            .or_else(|| config.get("mcp_tool_mode").and_then(|mode| mode.as_str()));
+        match mode {
+            None if config.get("mcp_tool_mode").is_none()
+                && !stated.contains(&"--tool-mode".into()) =>
+            {
+                stated.splice(1..1, ["--tool-mode".into(), "single".into()]);
+            }
+            Some(mode)
+                if mode.eq_ignore_ascii_case("typed")
+                    && flag("--catalog").is_none()
+                    && config.get("mcp_catalog").is_none() =>
+            {
+                stated.splice(1..1, ["--catalog".into(), "full".into()]);
+            }
+            _ => {}
+        }
+        stated
     }
     /// Write a case's configuration with its publisher dataset age limit pinned.
     pub(super) fn case_config(&self, case: &super::case_data::Case) -> io::Result<()> {
@@ -112,6 +162,11 @@ impl Environment {
         } else {
             executable(program.as_ref())
         };
+        // The transcript keeps the caller's words; only the launched server gets the stated mode.
+        let stated = (program.as_ref() == Path::new(env!("CARGO_BIN_EXE_biomcp"))
+            && !self.product_defaults)
+            .then(|| self.stated_tool_list(args));
+        let args = stated.as_deref().unwrap_or(args);
         let mut command = child_environment::command(&selected, self.root.path(), args);
         let nested = std::env::current_exe().is_ok_and(|runner| runner == program.as_ref());
         if let Some(profile) = std::env::var_os("LLVM_PROFILE_FILE")

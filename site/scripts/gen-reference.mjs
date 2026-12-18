@@ -104,8 +104,9 @@ const discoverTools = (args = []) => {
   if (!Array.isArray(catalog) || !catalog.length) throw new Error(`reference: empty MCP tool catalog for ${args.join(' ')}`);
   return catalog;
 };
-const tools = discoverTools(['--tool-mode', 'single']);
-const typedTools = discoverTools(['--tool-mode', 'typed']);
+const tools = discoverTools();
+const singleTools = discoverTools(['--tool-mode', 'single']);
+const typedTools = discoverTools(['--catalog', 'full']);
 const services = new Map(json(['source', 'list']).result.entries.map((entry) => [entry.source, entry.name]));
 const notes = YAML.parse(fs.readFileSync(path.resolve('src/data/sources.yaml'), 'utf8')) ?? {};
 // Cautions that belong to one source, moved off the old catch-all cautions page: "# source" blocks
@@ -975,21 +976,24 @@ write('error-codes.md', [
 // ---------- MCP tools ----------
 {
   const lines = [
-    fm({ title: 'MCP server tools', description: `The three MCP tools that ${site.product} ${site.version} serves: biomcp, search and fetch, with their input schemas.`, goal: 'Look up the MCP tools, their arguments and descriptions.', reader: 'A developer connecting an MCP client to BioMCP' }),
+    fm({ title: 'MCP server tools', description: `The MCP tools that ${site.product} ${site.version} serves: the default search_tools and call_tool, the full list of typed tools, and the single biomcp tool with search and fetch.`, goal: 'Look up the MCP tools, their arguments and descriptions.', reader: 'A developer connecting an MCP client to BioMCP' }),
     '[Connect an agent](/getting-started/mcp-clients/) to set up a client, or [run an HTTP server](/getting-started/remote-http/) to configure a network listener.',
     '',
     '## Default tools',
     '',
-    `The default ${code('tools/list')} advertises ${tools.length} tools.`,
+    `A plain ${code('biomcp serve')} advertises ${tools.length} tools, which reach every [typed tool](#typed-entity-tools).`,
     '',
   ];
-  for (const t of tools) {
+  const describe = (t) => {
     const props = Object.entries(t.inputSchema?.properties ?? {});
     lines.push(`### ${t.name}`, '', '| Argument | Type | Required |', '| --- | --- | --- |',
       ...props.map(([k, v]) => `| ${code(k)} | ${v.type}${v.items ? ` of ${v.items.type}` : ''} | ${(t.inputSchema.required ?? []).includes(k) ? 'yes' : 'no'} |`), '');
     if (t.annotations) lines.push(`Annotations: ${Object.entries(t.annotations).map(([k, v]) => `${code(k)} ${v}`).join(', ')}.`, '');
     lines.push('Description sent to the client, with its lines wrapped at 80 characters:', '', '```text', wrapText(t.description), '```', '');
-  }
+  };
+  tools.forEach(describe);
+  lines.push('## Single mode tools', '', `${code('biomcp serve --tool-mode single')} advertises ${singleTools.length} tools.`, '');
+  singleTools.forEach(describe);
   const mcpDocs = fs.readFileSync(path.resolve('../docs/reference/mcp-tools.md'), 'utf8');
   const [, modeDocs] = mcpDocs.split('## Tool modes\n');
   if (!modeDocs?.includes('## MCP reply form')) throw new Error('reference: missing MCP mode or reply form documentation');

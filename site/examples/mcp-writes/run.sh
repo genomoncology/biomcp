@@ -1,9 +1,10 @@
-# Call the biomcp tool with three commands over stdio, then over HTTP,
+# Run three commands through call_tool over stdio, then over HTTP,
 # and print each reply's status. The sync call works like biomcp sync hgnc.
 cmds='[["store","clean"],["sync","hgnc"],["key","list"]]'
 calls() {
   echo "$cmds" | jq -c 'to_entries[] | {jsonrpc: "2.0", id: (.key + 2),
-    method: "tools/call", params: {name: "biomcp", arguments: {args: .value}}}'
+    method: "tools/call", params: {name: "call_tool",
+      arguments: {name: "biomcp", arguments: {args: .value}}}}'
 }
 show='{command: ($cmds | fromjson)[.id - 2] | join(" "),
   status: .result.structuredContent.status,

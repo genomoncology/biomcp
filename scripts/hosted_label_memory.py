@@ -121,7 +121,7 @@ def scenario(binary, name, calls, users, sizes):
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(root / "home"),
                "XDG_CONFIG_HOME": str(root / "config"), "XDG_CACHE_HOME": str(root / "cache")}
         server = subprocess.Popen(
-            [binary, "serve", "--hosted", "--http", "127.0.0.1:0", "--replay", str(root / "replies"),
+            [binary, "serve", "--tool-mode", "single", "--hosted", "--http", "127.0.0.1:0", "--replay", str(root / "replies"),
              "--case-cache", str(root / "case-cache"), "--http-max-calls", str(max(calls, SLOTS)),
              "--http-max-connections", str(2 * max(calls, SLOTS))],
             cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,

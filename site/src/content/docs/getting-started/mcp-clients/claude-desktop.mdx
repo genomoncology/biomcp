@@ -36,7 +36,7 @@ The `.mcpb` desktop extension includes the executable for macOS (x86_64 or arm64
 
 ## Verify
 
-Ask Claude to "use biomcp to get gene BRAF". Claude sends the command's words as the `args` array of the `biomcp` tool, and the tool returns the BRAF gene card. [Check that the server answers](/getting-started/mcp-clients/check-connection/) runs the same tool call from a shell when the chat shows no tools.
+Ask Claude to "use biomcp to get gene BRAF". Claude runs the `gene` tool through `call_tool`, which returns the BRAF gene card. [Check that the server answers](/getting-started/mcp-clients/check-connection/) makes a similar tool call from a shell when the chat shows no tools.
 
 ## Next
 

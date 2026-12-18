@@ -3,10 +3,10 @@ use clap::{Arg, ArgAction, Command};
 pub(super) fn serve_command() -> Command {
     Command::new("serve")
         .arg(Arg::new("tool-mode").long("tool-mode")
-            .help("Advertise one CLI tool or generated typed command tools; default single.")
+            .help("Offer typed tools, or single for the biomcp CLI-argument tool with search and fetch; default typed.")
             .value_parser(clap::value_parser!(crate::config::ToolMode)))
         .arg(Arg::new("catalog").long("catalog")
-            .help("Choose the typed MCP catalog. Full lists every tool. Compact lists discovery and dispatch. Default full.")
+            .help("Choose the typed MCP catalog. Compact lists search_tools and call_tool. Full lists every tool. Default compact.")
             .value_parser(clap::value_parser!(crate::config::McpCatalog)))
         .after_help("Example: biomcp help serve")
         .arg(

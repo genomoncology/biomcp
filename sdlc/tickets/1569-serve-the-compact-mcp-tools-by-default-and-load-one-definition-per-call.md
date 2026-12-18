@@ -1,6 +1,7 @@
 # 1569 — Serve the compact MCP tools by default and load one definition per call
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 7ede31636a57b409cd66d2e85847cbf955674081
 
 ## Outcome
 
@@ -30,3 +31,14 @@ Status: OPEN.
 ## Defers
 
 - Hosted logs and the hosted tools page, which are a biomcp-hosting ticket.
+
+## Report
+
+- `ToolMode` defaults to typed and `McpCatalog` to compact. `search_tools` takes `query` or one `name`; `names` is gone from the schema, the guidance and the server, which refuses it with -32602.
+- Test harness: `Environment` in `tests/runner/launch.rs` starts servers with `--tool-mode single` when a trial names no mode, and `--catalog full` when it names only typed mode. `with_product_defaults` turns that off, and `mcp-typed-discovery/product-default` uses it to prove the plain server, both options and the configuration and flag precedence. Transcripts keep the caller's words, so they still compare with older revisions.
+- The wire parity proof compares the frozen baseline with explicit single mode only. Its second comparison was of the old default.
+- Release smoke, container, plugin and interop checks now require the two compact tools and make their call through `call_tool`. `manifest.json` lists those two tools, and `release/tools.py` checks them against `discovery.rs`.
+- `mcp-config`, `server.json` and the plugin still start plain `serve`, so their users get the compact tools. Their descriptions still hold.
+- An unlisted tool, such as `biomcp`, still answers a direct call in compact mode, so a client that hard-codes the call keeps working; only the list changed.
+- Upgrade guidance is in `site/src/content/docs/upgrade-from-0-9.mdx` ("Choose the MCP tools"), `docs/upgrade.md`, `release/notes.md` and `CHANGELOG.md`.
+- A hosted server that sets typed mode and no catalog becomes compact too. The hosting ticket should set `mcp_catalog` if it wants another list.

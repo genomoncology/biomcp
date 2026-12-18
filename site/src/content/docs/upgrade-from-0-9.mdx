@@ -22,7 +22,7 @@ This page moves a BioMCP 0.9 setup to BioMCP <Fact k="version" />. The package n
 | Area | 0.9 | 1.0 |
 | --- | --- | --- |
 | Default output | Markdown | JSON. Add `--format md` or set `"format": "md"` in `config.json`. |
-| MCP tools | Several typed tools | Default mode: <Fact k="counts.mcp_tools" /> tools: <Fact k="mcp_tools" />. Typed mode offers <Fact k="counts.typed_mcp_tools" /> tools organized by entity; see [connect an agent](/getting-started/mcp-clients/#entity-tools). |
+| MCP tools | Several typed tools | <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. To list the entity tools or keep the `biomcp` tool, see [choose the MCP tools](#choose-the-mcp-tools). |
 | Grammar | Helper commands such as `variant articles` and `disease drugs` | `search ENTITY`, `get ENTITY ID [section...]`, `ENTITY RELATION ID`. Helpers became search filters. |
 | Sources | Fallbacks between sources | `--source` is explicit and never falls back. |
 | [Bundles](/local-data/) | `X sync`, such as `ema sync` | `sync X`, such as `biomcp sync ema`. |
@@ -30,6 +30,17 @@ This page moves a BioMCP 0.9 setup to BioMCP <Fact k="version" />. The package n
 | Cache | `cache clean`, `cache path`, `cache stats`, `cache clear` | `store clean`. |
 | Keys | Environment variables | `biomcp key set SOURCE`, or the same environment variables. |
 | Updates | `biomcp update`, `biomcp uninstall` | Your package manager or installer. |
+
+## Choose the MCP tools
+
+`biomcp mcp-config` prints `"args": ["serve"]`, which lists `search_tools` and `call_tool`. The agent finds the tool it needs with the first and runs it with the second. A client or prompt that names other tools needs one of these changes:
+
+| To list | Client arguments | Or in `config.json` |
+| --- | --- | --- |
+| The `biomcp` tool, which takes the same words as the command line, with `search` and `fetch` | `["serve", "--tool-mode", "single"]` | `"mcp_tool_mode": "single"` |
+| Every typed tool, such as `gene` and `trial` | `["serve", "--catalog", "full"]` | `"mcp_catalog": "full"` |
+
+Use the first row to keep a setup that calls the `biomcp` tool. A setup that already selects `"mcp_tool_mode": "typed"` now lists the two compact tools as well, so it needs the second row to keep the full list.
 
 ## Old command to new command
 
@@ -65,7 +76,7 @@ See [fix BioMCP usage errors](/troubleshooting/usage-errors/#an-unknown-or-dropp
 
 1. Upgrade with the channel that installed 0.9: `uv tool upgrade biomcp-cli`, `brew upgrade biomcp`, a new container tag, or the installer script. See [install](/getting-started/installation/).
 2. Run `biomcp version` and check it prints <Fact k="version" />.
-3. Replace MCP client configuration with the output of `biomcp mcp-config`. Remove bindings to the old per-entity tools. See [connect an agent](/getting-started/mcp-clients/).
+3. Replace MCP client configuration with the output of `biomcp mcp-config`. Remove bindings to the old per-entity tools. To keep the `biomcp` tool or list every typed tool, add the arguments from [choose the MCP tools](#choose-the-mcp-tools). See [connect an agent](/getting-started/mcp-clients/).
 4. Store keys with `biomcp key set SOURCE`. See [keys and configuration](/getting-started/api-keys/) for environment variables, including `ALPHAGENOME_API_KEY` for AlphaGenome.
 5. Write a new `config.json` from the [settings table](/getting-started/api-keys/config-file/#settings). 1.0 rejects unknown settings, so do not copy a 0.9 file whole.
 6. Update scripts to the new commands and to JSON output, or add `--format md`.
@@ -76,7 +87,7 @@ See [fix BioMCP usage errors](/troubleshooting/usage-errors/#an-unknown-or-dropp
 
 - `biomcp version` prints the new version.
 - `biomcp get gene BRAF` returns `"status": "complete"`.
-- A client connected in the default tool mode lists `biomcp`, `search` and `fetch`.
+- A client that starts plain `biomcp serve` lists `search_tools` and `call_tool`.
 
 ## Known issues
 

@@ -6670,12 +6670,12 @@ Options:
           [possible values: json, md]
 
       --tool-mode <tool-mode>
-          Advertise one CLI tool or generated typed command tools; default single.
+          Offer typed tools, or single for the biomcp CLI-argument tool with search and fetch; default typed.
 
           [possible values: single, typed]
 
       --catalog <catalog>
-          Choose the typed MCP catalog. Full lists every tool. Compact lists discovery and dispatch. Default full.
+          Choose the typed MCP catalog. Compact lists search_tools and call_tool. Full lists every tool. Default compact.
 
           [possible values: full, compact]
 
@@ -6734,8 +6734,8 @@ Serve MCP over stdio or --http [ADDR]. Non-loopback binds require --allow-host H
 Listed choices accept any letter case; replies use their listed spelling.
 Options are local to the command and independent of source selection.
 
-- `--tool-mode`: Advertise one CLI tool or generated typed command tools; default single. Value form: string; example: --tool-mode single.
-- `--catalog`: Choose the typed MCP catalog. Full lists every tool. Compact lists discovery and dispatch. Default full. Value form: string; example: --catalog full.
+- `--tool-mode`: Offer typed tools, or single for the biomcp CLI-argument tool with search and fetch; default typed. Value form: string; example: --tool-mode single.
+- `--catalog`: Choose the typed MCP catalog. Compact lists search_tools and call_tool. Full lists every tool. Default compact. Value form: string; example: --catalog full.
 - `--hosted`: Serve behind a hosting front end; requires --http. Refuses host file saves, health details and store or key changes over MCP. Value form: boolean; example: --hosted.
 - `--rate-share`: Use this share of keyed source rates in hosted mode (greater than 0, at most 1). Value form: string; example: --rate-share 1.
 - `--saved-folder`: Keep each account's saved work in hosted mode under DIR, in the folder its account header names. Value form: string; example: --saved-folder <saved-folder> (syntax; replace the placeholder with your retained value).

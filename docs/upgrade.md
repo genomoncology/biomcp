@@ -8,7 +8,9 @@ To remove a standalone install, delete only the executable you installed. The in
 
 JSON is now the default CLI output. For Markdown, add `--format md` to the command or set `"format": "md"` in configuration. MCP wraps replies in JSON. The research `fetch` tool can carry record text formatted as Markdown. Scripts should read the advertised schema, get records from `result`, check `status` and `sources`, and pass a returned `next[].args` array as separate arguments. See the [output migration](../release/notes.md#output-migration) for the old-to-new field map.
 
-Run `biomcp mcp-config` and update your MCP client with the result. Stdio clients still start `biomcp serve`. By default, call the `biomcp` tool with the CLI argument array. For example, pass `["get", "gene", "KRAS"]` for a KRAS lookup. For one tool per entity, start `biomcp serve --tool-mode typed` and use the [old tool name map](../release/notes.md#typed-tool-names-for-0x-and-hosted-users). For HTTP, migrate to `biomcp serve --http [ADDR]` and use the `/mcp` endpoint. See [hosted server configuration](configuration.md#hosted-servers) for access and source settings.
+Run `biomcp mcp-config` and update your MCP client with the result. Stdio clients still start `biomcp serve`. The server lists two tools: `search_tools` finds a tool and loads its inputs, and `call_tool` runs it. For example, call `call_tool` with `{"name":"gene","arguments":{"action":"get","get":{"id":"KRAS"}}}` for a KRAS lookup.
+
+To keep the `biomcp` tool that takes CLI-style arguments, with `search` and `fetch`, change the client's arguments from `["serve"]` to `["serve", "--tool-mode", "single"]` or set `"mcp_tool_mode": "single"` in configuration. To list one tool per entity, use `["serve", "--catalog", "full"]` or `"mcp_catalog": "full"`, and follow the [old tool name map](../release/notes.md#typed-tool-names-for-0x-and-hosted-users). For HTTP, migrate to `biomcp serve --http [ADDR]` and use the `/mcp` endpoint. See [hosted server configuration](configuration.md#hosted-servers) for access and source settings.
 
 ## Commands
 

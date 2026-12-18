@@ -31,24 +31,18 @@ pub(super) fn check() -> Result<(), String> {
         &["serve".into(), "--offline".into()],
         &frames,
     )?;
-    for mode in [
-        vec!["serve".into(), "--offline".into()],
-        vec![
-            "serve".into(),
-            "--offline".into(),
-            "--tool-mode".into(),
-            "single".into(),
-        ],
-    ] {
-        let actual = exchange(
-            &env,
-            std::path::Path::new(env!("CARGO_BIN_EXE_biomcp")),
-            &mode,
-            &frames,
-        )?;
-        compare_frames(&frames, &expected, &actual)?;
-    }
+    let actual = exchange(
+        &env,
+        std::path::Path::new(env!("CARGO_BIN_EXE_biomcp")),
+        &single(),
+        &frames,
+    )?;
+    compare_frames(&frames, &expected, &actual)?;
     invalid_id_witness()
+}
+// The frozen product had only this tool list; the current one offers it on request.
+fn single() -> [String; 4] {
+    ["serve", "--offline", "--tool-mode", "single"].map(Into::into)
 }
 pub(super) fn exchange(
     env: &Environment,
@@ -142,10 +136,10 @@ pub(super) fn invalid_id_witness() -> Result<(), String> {
     let current = exchange(
         &env,
         std::path::Path::new(env!("CARGO_BIN_EXE_biomcp")),
-        &args,
+        &single(),
         &frames,
     )?;
-    for (label, replies) in [("frozen-ed9c", &old), ("current-default-single", &current)] {
+    for (label, replies) in [("frozen-ed9c", &old), ("current-single", &current)] {
         for raw in replies.values() {
             writeln!(
                 std::io::stdout(),

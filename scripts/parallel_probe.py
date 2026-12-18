@@ -47,7 +47,7 @@ def serve(binary, home, calls):
     env = {key: os.environ[key] for key in PASSED_ENVIRONMENT if key in os.environ}
     env['HOME'] = home
     wire = os.path.join(home, 'wire.jsonl') if os.environ.get('PROBE_WIRE') == '1' else None
-    command = [binary, *(['--observe', wire] if wire else []), 'serve', '--tool-mode', 'typed']
+    command = [binary, *(['--observe', wire] if wire else []), 'serve', '--catalog', 'full']
     server = subprocess.Popen(command, env=env, text=True,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     send = lambda message: (server.stdin.write(json.dumps(message) + '\n'), server.stdin.flush())

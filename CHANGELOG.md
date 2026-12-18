@@ -21,7 +21,7 @@ BioMCP 1.0 gives researchers and agents one command grammar for finding biomedic
 ### CLI, MCP and migration
 
 - JSON is now the CLI default. Use `--format md` for Markdown. Update scripts to read the advertised schema, reply status, source outcomes and result. Copy command arrays as separate arguments.
-- The default MCP catalog offers `biomcp`, `search` and `fetch`. Typed and compact discovery are available for clients that use named arguments. Run `biomcp mcp-config` to regenerate client configuration. Use `biomcp serve --http [ADDR]` for HTTP MCP.
+- A plain `biomcp serve` lists two tools: `search_tools` finds a tool and loads its inputs, and `call_tool` runs it. Use `--catalog full` to list every typed tool, or `--tool-mode single` to keep the `biomcp` tool with `search` and `fetch`. Run `biomcp mcp-config` to regenerate client configuration. Use `biomcp serve --http [ADDR]` for HTTP MCP.
 - Replace the old batch wrappers with `get ENTITY` and several IDs. Replace `--no-cache` with `--fresh`, bundle-first synchronization with `sync SOURCE`, and cache cleaning with `store clean`.
 - Global discovery, charts, local study analytics and self-update commands were removed. Use your package manager for updates. FHIR patient reading is planned for 1.1.
 

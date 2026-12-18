@@ -37,7 +37,7 @@ The output above shows `/home/you/.local/bin/biomcp`; yours names your own path.
 
 ## Verify
 
-Ask Claude Code to "use biomcp to get gene BRAF". It sends the command's words as the `args` array of the `biomcp` tool, and the tool returns the BRAF gene card. [Check that the server answers](/getting-started/mcp-clients/check-connection/) runs the same call from a shell.
+Ask Claude Code to "use biomcp to get gene BRAF". It runs the `gene` tool through `call_tool`, which returns the BRAF gene card. [Check that the server answers](/getting-started/mcp-clients/check-connection/) makes a similar call from a shell.
 
 ## Next
 

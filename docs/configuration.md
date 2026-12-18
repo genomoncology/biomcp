@@ -48,7 +48,7 @@ Mount a Docker named volume at the container's `XDG_CACHE_HOME` path to keep the
 
 ## MCP tools
 
-See the [MCP tool reference](reference/mcp-tools.md) for modes, calls and discovery settings.
+See the [MCP tool reference](reference/mcp-tools.md) for the default compact tools, the full and single lists, example calls and discovery settings.
 
 ## Compact gene constraint batches
 
@@ -227,7 +227,7 @@ Hosted HTTP requests may send `x-biomcp-exclude-sources`, a comma-separated list
 
 The hosting front end must strip the client-sent `x-biomcp-use` header and set it from the authenticated account attestation. It must also strip all client-sent `x-biomcp-key-` headers before injecting credentials from the authenticated caller's account settings, and strip client-sent `x-biomcp-exclude-sources` headers before setting that header from the caller's account settings. BioMCP does not authenticate these headers itself.
 
-Typed mode adds a `saved` tool for saved searches, lists and notes, and clients can save a first-page search by passing a name and the original tool call to `save_search`. Search replies omit automatic save suggestions. Locally it uses `saved.sqlite` in the data folder, as the `saved` command does. A hosted server offers it only when started with `--saved-folder DIR`.
+Typed mode, the default, has a `saved` tool for saved searches, lists and notes, and clients can save a first-page search by passing a name and the original tool call to `save_search`. Search replies omit automatic save suggestions. Locally it uses `saved.sqlite` in the data folder, as the `saved` command does. A hosted server offers it only when started with `--saved-folder DIR`.
 
 Each call then reads and writes `DIR/<account>/saved.sqlite`, where the account is the `x-biomcp-account` header: 1 to 128 letters, digits, `-` or `_`. No tool argument names a path. Without the header a `saved` call is refused with `usage.mcp_unavailable`, and a malformed or repeated header gets HTTP 400. The front end must strip any client-sent `x-biomcp-account` and set it from the verified user, and BioMCP knows nothing else of the user.
 

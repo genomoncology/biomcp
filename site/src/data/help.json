@@ -7210,7 +7210,7 @@
       "arguments": [
         {
           "name": "--tool-mode",
-          "description": "Advertise one CLI tool or generated typed command tools; default single. Value form: string; example: --tool-mode single.",
+          "description": "Offer typed tools, or single for the biomcp CLI-argument tool with search and fetch; default typed. Value form: string; example: --tool-mode single.",
           "value_type": "string",
           "required": false,
           "choices": [
@@ -7220,7 +7220,7 @@
         },
         {
           "name": "--catalog",
-          "description": "Choose the typed MCP catalog. Full lists every tool. Compact lists discovery and dispatch. Default full. Value form: string; example: --catalog full.",
+          "description": "Choose the typed MCP catalog. Compact lists search_tools and call_tool. Full lists every tool. Default compact. Value form: string; example: --catalog full.",
           "value_type": "string",
           "required": false,
           "choices": [

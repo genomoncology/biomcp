@@ -8,7 +8,7 @@ verified: 2026-12-08
 ---
 import Example from '../../../../components/Example.astro';
 
-Besides the `biomcp` tool, the server offers `search` and `fetch`, two tools that follow the shape ChatGPT research clients expect. Both only read.
+Started with `biomcp serve --tool-mode single`, the server lists `search` and `fetch`, two tools that follow the shape ChatGPT research clients expect, besides the `biomcp` tool. Both only read. A plain `biomcp serve` lists `search_tools` and `call_tool` instead, so a client that looks for `search` and `fetch` needs the option. To set it once, put `"mcp_tool_mode": "single"` in `config.json`.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ Each result has an `id` that `fetch` accepts, such as `gene HGNC:1097`. Rows wit
 
 To connect ChatGPT to the hosted service, follow the ChatGPT steps in [how to use the MCP](/getting-started/use-the-mcp/#chatgpt).
 
-For a server you run yourself, this page gives no ChatGPT menu steps. [OpenAI's MCP documentation](https://developers.openai.com/api/docs/mcp) says ChatGPT adds a custom MCP server by its remote URL. BioMCP's HTTP server does not authenticate callers, so a public URL needs a reverse proxy that does.
+For a server you run yourself, start `biomcp serve --http --tool-mode single`. This page gives no ChatGPT menu steps. [OpenAI's MCP documentation](https://developers.openai.com/api/docs/mcp) says ChatGPT adds a custom MCP server by its remote URL. BioMCP's HTTP server does not authenticate callers, so a public URL needs a reverse proxy that does.
 
 ## Next
 

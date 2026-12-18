@@ -1,18 +1,55 @@
 ---
 title: MCP server tools
-description: "The three MCP tools that BioMCP 1.0.0 serves: biomcp, search and
-  fetch, with their input schemas."
+description: "The MCP tools that BioMCP 1.0.0 serves: the default search_tools
+  and call_tool, the full list of typed tools, and the single biomcp tool with
+  search and fetch."
 goal: Look up the MCP tools, their arguments and descriptions.
 reader: A developer connecting an MCP client to BioMCP
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-18
 ---
 
 [Connect an agent](/getting-started/mcp-clients/) to set up a client, or [run an HTTP server](/getting-started/remote-http/) to configure a network listener.
 
 ## Default tools
 
-The default `tools/list` advertises 3 tools.
+A plain `biomcp serve` advertises 2 tools, which reach every [typed tool](#typed-entity-tools).
+
+### search_tools
+
+| Argument | Type | Required |
+| --- | --- | --- |
+| `query` | string | no |
+| `name` | string | no |
+| `output_schema` | boolean | no |
+
+Annotations: `readOnlyHint` true, `destructiveHint` false, `openWorldHint` false, `idempotentHint` true.
+
+Description sent to the client, with its lines wrapped at 80 characters:
+
+```text
+Find tools by task (query) or load one input schema per call by name. Make
+parallel calls for several.
+```
+
+### call_tool
+
+| Argument | Type | Required |
+| --- | --- | --- |
+| `name` | string | yes |
+| `arguments` | object | yes |
+
+Annotations: `readOnlyHint` false.
+
+Description sent to the client, with its lines wrapped at 80 characters:
+
+```text
+Run a typed tool with its arguments.
+```
+
+## Single mode tools
+
+`biomcp serve --tool-mode single` advertises 3 tools.
 
 ### biomcp
 
@@ -89,7 +126,26 @@ Returns Markdown with source metadata.
 
 BioMCP rejects JSON-RPC batches with `{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid Request"}}`, including batches sent under [MCP 2025-03-26, which allows clients to send batches](https://modelcontextprotocol.io/specification/2025-03-26/basic#batching).
 
-`biomcp serve --tool-mode typed` offers 18 tools: 13 [entity](/concepts/progressive-disclosure/) tools, `biomcp`, `help`, `search`, `fetch` and `saved`. A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. An entity tool takes `action` and one object named after the action, such as `gene` with `{"action":"get","get":{"id":"BRAF"}}`. That object is the command's own schema, so every filter, section and paging option is named and typed. Every search takes its text as `query`, every get takes its record ID as `id`, and sections go in `section`; an ID, a section or any list argument may be one string or a list. The advertised entity schemas accept only their named fields. The server still recognizes common aliases (`input`, `text`, `name`, `keyword`, `keywords`, `sections`) when a client sends them directly. Section words are plain text listed in each action's description rather than a fixed list in its schema, so a wrong one reaches the server, which answers with the call that works: article `text` names `fulltext`. A section sent as an action, such as `approvals` on `drug`, is answered with the `get` call that reads it. The same action name means the same command on every tool that carries it. `get` returns the first page of a record, and a facet action such as `features` or `text` returns all of it. Links between things are views on the tools for the things they link: `gwas` on gene, variant, disease and study, and `pgx` on gene and drug. Helpers sit on the tool whose filters use them: authors on `article`, organizations and biomarkers on `trial`.
+`biomcp serve` lists two compact tools by default, `search_tools` and `call_tool`. They reach every typed tool while keeping the list a client loads small. Two options choose another list:
+
+- `biomcp serve --catalog full` lists every typed tool with its inputs.
+- `biomcp serve --tool-mode single` lists the `biomcp` tool, which takes CLI-style arguments, with the research `search` and `fetch` tools. Choose it for a client that needs `search` and `fetch` in its tool list, or for prompts written for the `biomcp` tool.
+
+In configuration, set `"mcp_catalog": "full"` or `"mcp_tool_mode": "single"`. A flag overrides its setting, and the catalog applies only to typed mode, which is the default.
+
+### Compact tools
+
+1. Call `search_tools` with `{"query":"trials near a city"}` for up to five names and short descriptions.
+2. Call `search_tools` with `{"name":"trial"}` to load that tool's definition. Each call loads one definition, so a reply stays small enough for clients that cut long replies. Make parallel calls for several tools. If you know the name, skip step 1. The `tools` array is empty when nothing matches.
+3. Call `call_tool` with `{"name":"trial","arguments":{"action":"search","search":{"condition":"melanoma"}}}`. It returns the same reply and errors as a direct `trial` call. Use the same wrapper for suggested next calls.
+
+Choose exactly one of `query` and `name`. Definitions include inputs, descriptions and annotations. Only `name` accepts `output_schema`. Omit it unless you need the reply schema.
+
+A client can also request the compact list from a full typed server by including `"biomcp/compactCatalog": true` in `tools/list` request metadata.
+
+### Typed tools
+
+The typed catalog has 18 tools: 13 [entity](/concepts/progressive-disclosure/) tools, `biomcp`, `help`, `search`, `fetch` and `saved`. A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. An entity tool takes `action` and one object named after the action, such as `gene` with `{"action":"get","get":{"id":"BRAF"}}`. That object is the command's own schema, so every filter, section and paging option is named and typed. Every search takes its text as `query`, every get takes its record ID as `id`, and sections go in `section`; an ID, a section or any list argument may be one string or a list. The advertised entity schemas accept only their named fields. The server still recognizes common aliases (`input`, `text`, `name`, `keyword`, `keywords`, `sections`) when a client sends them directly. Section words are plain text listed in each action's description rather than a fixed list in its schema, so a wrong one reaches the server, which answers with the call that works: article `text` names `fulltext`. A section sent as an action, such as `approvals` on `drug`, is answered with the `get` call that reads it. The same action name means the same command on every tool that carries it. `get` returns the first page of a record, and a facet action such as `features` or `text` returns all of it. Links between things are views on the tools for the things they link: `gwas` on gene, variant, disease and study, and `pgx` on gene and drug. Helpers sit on the tool whose filters use them: authors on `article`, organizations and biomarkers on `trial`.
 
 For `article`, put the record ID inside the selected action object. Use `{"action":"citations","citations":{"id":"17611497"}}` for papers citing the article or `{"action":"references","references":{"id":"34096690"}}` for papers it cites. Both actions also accept `pmid` in place of `id`.
 
@@ -97,36 +153,24 @@ For `article`, put the record ID inside the selected action object. Use `{"actio
 
 Some MCP error messages show CLI syntax, including bracketed placeholders. Fill in the values and pass the command words in the `biomcp` tool's `args` without the executable name, or map them to the typed tool's action and fields. Use the reply's `next` call when it supplies one. Commands reserved for the CLI must run there.
 
-Typed calls return the JSON reply alone, with no summary line. Set `"mcp_tool_mode": "typed"` in configuration for the same behavior. The flag overrides configuration. `single` remains the default and keeps the CLI-argument tool and research compatibility tools. Hosted restrictions apply in either mode, and hidden sources disappear from each action's schema. Typed mode follows `mcp_reply_form`. The result cap counts the JSON value once in either tool mode. Typed `next` entries carry `kind`, `name` and `arguments`, where `name` is an entity tool and `arguments` holds its `action` and action object. No entity tool syncs a [bundle](/concepts/glossary/#bundle), so a `sync` step names the `biomcp` tool with the sync command's words, such as `{"args":["sync","gnomad-constraint-v4.1"]}`; HTTP and hosted replies, which refuse sync, leave that step out. Sections use the command's `section` field inside the action object. A section step, a section page's own call, and a refusal's corrected call may also carry `options`: the other arguments that call takes, under the action's own names, each with a placeholder such as `<YYYY-MM-DD>` to fill in. The CLI step carries the same `options` keyed by flag, such as `--decision-from`. Replies omit inherited CLI globals and server paths from these calls, and omit suggestions that the effective catalog cannot execute. Earlier typed tool names are retired; the [release notes](/upgrade-from-0-9/#steps) map each to its new tool and action.
-
-Start `biomcp serve --tool-mode typed --catalog compact` to list only `search_tools` and `call_tool` for any MCP client.
-Set `"mcp_catalog": "compact"` in configuration for the same behavior. The flag overrides the setting.
-The catalog defaults to `full`, and it applies only to typed mode.
-
-1. Call `search_tools` with `{"query":"trials near a city"}` for up to five names and short descriptions.
-2. Call `search_tools` with `{"names":["drug","trial"]}` to load one or two definitions per call. For more than two, make parallel calls. You can also use `{"name":"trial"}` for a single definition. If you know the names, skip step 1. The `tools` array returns each available definition once in request order. It is empty when nothing matches.
-3. Call `call_tool` with `{"name":"trial","arguments":{"action":"search","search":{"condition":"melanoma"}}}`. It returns the same reply and errors as a direct `trial` call. Use the same wrapper for suggested next calls.
-
-Choose exactly one of `query`, `name` and `names`. Definitions include inputs, descriptions and annotations. Only `name` and `names` accept `output_schema`. Omit it unless you need the reply schemas.
-
-A client can also request the compact list from a full typed server by including `"biomcp/compactCatalog": true` in `tools/list` request metadata.
+Typed calls return the JSON reply alone, with no summary line. Hosted restrictions apply in either mode, and hidden sources disappear from each action's schema. Typed mode follows `mcp_reply_form`. The result cap counts the JSON value once in either tool mode. Typed `next` entries carry `kind`, `name` and `arguments`, where `name` is an entity tool and `arguments` holds its `action` and action object. No entity tool syncs a [bundle](/concepts/glossary/#bundle), so a `sync` step names the `biomcp` tool with the sync command's words, such as `{"args":["sync","gnomad-constraint-v4.1"]}`; HTTP and hosted replies, which refuse sync, leave that step out. Sections use the command's `section` field inside the action object. A section step, a section page's own call, and a refusal's corrected call may also carry `options`: the other arguments that call takes, under the action's own names, each with a placeholder such as `<YYYY-MM-DD>` to fill in. The CLI step carries the same `options` keyed by flag, such as `--decision-from`. Replies omit inherited CLI globals and server paths from these calls, and omit suggestions that the effective catalog cannot execute. Earlier typed tool names are retired; the [release notes](/upgrade-from-0-9/#steps) map each to its new tool and action.
 
 The full typed list gives each tool’s inputs and points to its reply schema. Call `search_tools` with `{"name":"trial","output_schema":true}` (or another tool name) to load a definition with its output schema; omitting `output_schema` returns the smaller input definition without `outputSchema`. Entity tools, `help` and `saved` describe the reply [envelope](/reference/schemas/types/), result fields and one row’s fields when applicable. Each reply names its schema ID in its `schema` field, and each full-list description says to pass that ID to `biomcp schema <id>` for the full contract; `biomcp schema` lists every ID. Set `"mcp_typed_output_schema": false` to omit those on-demand output schemas. The shared `biomcp`, research `search` and `fetch` tools advertise their output schemas in both settings.
 
 `mcp_skills` defaults to `true`. BioMCP serves the `biomcp-research` skill for multi-step evidence questions over stdio and HTTP. Clients can discover it through Skills over MCP or list and read its Markdown resources starting at `skill://biomcp-research/SKILL.md`. Hosted manifests omit worked examples that require excluded sources. Set `"mcp_skills": false` to disable skill discovery and resource reads.
 
-`mcp_typed_enum_limit` sets the largest input choice list advertised inline (default 30). Larger lists use strings, with accepted values checked by the CLI parser. Each action's description names its section choices. Both settings apply only to typed discovery, and each tool's `action` list always names every action. This configuration selects typed mode with the default schemas and choice limit.
+`mcp_typed_enum_limit` sets the largest input choice list advertised inline (default 30). Larger lists use strings, with accepted values checked by the CLI parser. Each action's description names its section choices. Both settings apply only to typed discovery, and each tool's `action` list always names every action. This configuration lists the full typed catalog with the default choice limit.
 
 ```json
 {
-  "mcp_tool_mode": "typed",
+  "mcp_catalog": "full",
   "mcp_typed_enum_limit": 30
 }
 ```
 
 `mcp_typed_tool_limit` and `mcp_typed_definition_bytes` set positive ceilings on the typed catalog. The defaults are 20 tools and 192 KiB of compact UTF-8 definitions. Setting `"mcp_typed_output_schema": false` still changes the default byte ceiling to 128 KiB, even though detailed reply schemas are loaded on demand. An explicit `mcp_typed_definition_bytes` value overrides either default. These ceilings apply to the full typed list. The [settings reference](/reference/settings/) gives each setting's type and default.
 
-The 18-tool default typed `tools/list` catalog stays within its 196,608-byte ceiling. The size measures the `tools` array, including titles, descriptions, annotations and output schemas. The JSON-RPC envelope and server instructions are outside that count. A catalog exceeding either ceiling returns an error naming the required size and configured limits.
+The 18-tool full `tools/list` catalog stays within its 196,608-byte ceiling. The size measures the `tools` array, including titles, descriptions, annotations and output schemas. The JSON-RPC envelope and server instructions are outside that count. A catalog exceeding either ceiling returns an error naming the required size and configured limits.
 
 ## MCP reply form
 

@@ -24,7 +24,7 @@ import TerminalHero from '../../components/TerminalHero.astro';
 import InstallLine from '../../components/InstallLine.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> is one program with two faces. In the shell it is the `biomcp` command. In an agent it is an MCP server. A server you start yourself offers <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. In typed mode, which the hosted service uses, it lists one tool per entity instead, <Fact k="counts.typed_mcp_tools" /> on a local server; see [connect an agent](/getting-started/mcp-clients/#entity-tools). It reaches genes, variants, trials, articles, drugs, diseases and <Fact k="counts.entities" /> [entities](/reference/entities/) in all, across <Fact k="counts.sources" /> public sources, and it says which source answered.
+BioMCP <Fact k="version" /> is one program with two faces. In the shell it is the `biomcp` command. In an agent it is an MCP server. A server you start yourself offers <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. With `--catalog full` it lists every typed tool instead, <Fact k="counts.typed_mcp_tools" /> on a local server; see [connect an agent](/getting-started/mcp-clients/#entity-tools). It reaches genes, variants, trials, articles, drugs, diseases and <Fact k="counts.entities" /> [entities](/reference/entities/) in all, across <Fact k="counts.sources" /> public sources, and it says which source answered.
 
 Each command sends its words and identifiers over the network to the public sources it names. Do not put names, record numbers or other identifying patient data in a query.
 

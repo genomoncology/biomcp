@@ -8,7 +8,7 @@ verified: 2026-12-08
 ---
 import Example from '../../../../components/Example.astro';
 
-Over stdio, its `biomcp` tool runs the same commands as your shell, with your cache and your configuration, so it is not read-only. Over HTTP, the server refuses every command that changes local state. Over both, it refuses the `key` commands.
+Over stdio, the `biomcp` tool runs the same commands as your shell, with your cache and your configuration, so it is not read-only. The default `call_tool` can run it, as can a client that lists it. Over HTTP, the server refuses every command that changes local state. Over both, it refuses the `key` commands.
 
 ## Commands that change local state
 
@@ -16,11 +16,11 @@ Over stdio, its `biomcp` tool runs the same commands as your shell, with your ca
 - `store clean` removes expired local state and older cache files.
 - `--fresh` sends a request again in place of a cached reply.
 - Saving commands, such as `article text --save`, write new files. They never replace an existing file over MCP.
-- In typed mode, the `saved` tool writes named searches, lists of record IDs and notes to the saved-work file on this machine, and can delete them. The `biomcp` tool cannot run `saved`. Over HTTP the server offers the `saved` tool only when it was started with `--saved-folder`, which keeps each account's saved work apart. [Save searches and lists](/how-to/saved-work/) shows the commands.
+- In the default typed mode, the `saved` tool writes named searches, lists of record IDs and notes to the saved-work file on this machine, and can delete them. The `biomcp` tool cannot run `saved`. Over HTTP the server offers the `saved` tool only when it was started with `--saved-folder`, which keeps each account's saved work apart. [Save searches and lists](/how-to/saved-work/) shows the commands.
 
 ## See the refusals
 
-Over HTTP, the server refuses `sync`, `store clean`, `--fresh` and file saves. The `key` commands are refused over both, so an agent cannot read, set or remove your keys. This exchange calls `store clean`, `sync hgnc` and `key list` over stdio, then over HTTP:
+Over HTTP, the server refuses `sync`, `store clean`, `--fresh` and file saves. The `key` commands are refused over both, so an agent cannot read, set or remove your keys. This exchange runs `store clean`, `sync hgnc` and `key list` through `call_tool` over stdio, then over HTTP:
 
 <Example id="mcp-writes" />
 

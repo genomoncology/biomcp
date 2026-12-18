@@ -26,7 +26,7 @@ This page lists the changes in BioMCP <Fact k="version" />. The steps to move a 
 ## Changed
 
 - JSON is the default output. `--format md` gives Markdown.
-- The default MCP mode offers <Fact k="counts.mcp_tools" /> tools: <Fact k="mcp_tools" />. Typed mode offers <Fact k="counts.typed_mcp_tools" /> tools organized by entity, and the hosted service uses typed mode; see [connect an agent](/getting-started/mcp-clients/#entity-tools).
+- The MCP server lists <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. They reach <Fact k="counts.typed_mcp_tools" /> typed tools, most of them one per entity. Options list every typed tool, or the single `biomcp` tool with `search` and `fetch`; see [connect an agent](/getting-started/mcp-clients/#entity-tools).
 - `--source` is explicit and never falls back to another source.
 - `X sync` became `sync X`; `serve-http` became `serve --http ADDR --allow-host HOST`; `cache clean` became `store clean`.
 - One `config.json` holds format, disabled sources, proxy, `ca_bundle`, HTTP hosts and keys. Every source is on by default.

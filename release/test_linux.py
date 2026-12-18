@@ -136,10 +136,11 @@ elif args[-1] == 'serve':
         if value['method'] == 'initialize':
             result = {'serverInfo': {'version': '1.0.0'}}
         elif value['method'] == 'tools/list':
-            result = {'tools': [{'name': 'biomcp'}]}
+            result = {'tools': [{'name': 'search_tools'}, {'name': 'call_tool'}]}
         else:
             assert value['method'] == 'tools/call', value
-            assert value['params'] == {'name': 'biomcp', 'arguments': {'args': ['help']}}, value
+            assert value['params'] == {'name': 'call_tool', 'arguments': {
+                'name': 'biomcp', 'arguments': {'args': ['help']}}}, value
             result = {'isError': False, 'structuredContent': help_reply,
                       'content': [{'type': 'text', 'text': json.dumps(help_reply)}]}
         print(json.dumps({'jsonrpc': '2.0', 'id': value['id'], 'result': result}))

@@ -14,10 +14,13 @@
   "id": 2,
   "method": "tools/call",
   "params": {
-    "name": "biomcp",
+    "name": "call_tool",
     "arguments": {
-      "args": ["search", "article", "--gene", "KRAS", "--variant", "G12C",
-               "--limit", "3"]
+      "name": "article",
+      "arguments": {
+        "action": "search",
+        "search": {"gene": "KRAS", "variant": "G12C", "limit": 3}
+      }
     }
   }
 }

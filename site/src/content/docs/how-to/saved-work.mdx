@@ -38,7 +38,7 @@ The saved search keeps its words and filters, not options such as `--format` or 
 
 ## From an agent
 
-The `biomcp` MCP tool does not run `saved`. In typed mode, `biomcp serve --tool-mode typed`, the server offers a `saved` tool with the same actions: `show`, `save_search`, `changed`, `list_add`, `list_remove`, `note`, `export` and `delete`. To save a search, give `save_search` a name and the original first-page tool call in `call`. Over HTTP the server offers the `saved` tool only when started with `--saved-folder`, which keeps each account's saved work apart. [What the tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) lists every local write.
+The `biomcp` MCP tool does not run `saved`. A server started with `biomcp serve` has a typed `saved` tool, which the agent runs through `call_tool`, with the same actions: `show`, `save_search`, `changed`, `list_add`, `list_remove`, `note`, `export` and `delete`. To save a search, give `save_search` a name and the original first-page tool call in `call`. Over HTTP the server offers the `saved` tool only when started with `--saved-folder`, which keeps each account's saved work apart. [What the tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) lists every local write.
 
 ## Verify
 

@@ -18,13 +18,13 @@ http.allowed_hosts: Host header allowlist inside the `http` object. See [HTTP se
 http_max_calls: Maximum concurrent HTTP calls.
 http_max_connections: Maximum concurrent HTTP connections.
 keys: Source keys by configured provider name. Use [key set](/reference/commands/key-set/) to write them.
-mcp_catalog: Advertise the full or compact tool catalog in typed mode.
+mcp_catalog: List the two compact tools or the full tool catalog in typed mode.
 mcp_max_calls: Maximum calls executing concurrently over stdio.
 mcp_queue_max_calls: Maximum queued stdio calls.
 mcp_queue_wait_seconds: How long a queued stdio call may wait.
 mcp_reply_form: Where the MCP response carries its JSON reply. See [MCP reply form](/reference/mcp-server/#mcp-reply-form).
 mcp_skills: Expose the BioMCP skill through MCP discovery and resources.
-mcp_tool_mode: Tool catalog selection. See [MCP tool modes](/reference/mcp-server/#tool-modes).
+mcp_tool_mode: Typed tools, or the single `biomcp` tool with `search` and `fetch`. See [MCP tool modes](/reference/mcp-server/#tool-modes).
 mcp_typed_definition_bytes: Maximum total bytes of advertised typed definitions.
 mcp_typed_enum_limit: Largest choice list included inline in typed definitions.
 mcp_typed_output_schema: Include output schemas in on-demand typed definitions.

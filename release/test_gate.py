@@ -62,7 +62,7 @@ elif args == ['serve']:
             continue
         replies = {
             'initialize': {'serverInfo': {'version': '1.0.0'}},
-            'tools/list': {'tools': [{'name': 'biomcp'}]},
+            'tools/list': {'tools': [{'name': 'search_tools'}, {'name': 'call_tool'}]},
             'tools/call': {'isError': False, 'structuredContent': help_reply,
                            'content': [{'type': 'text', 'text': json.dumps(help_reply)}]},
         }
@@ -249,7 +249,7 @@ else:
         write_payloads(output)
         wheel(output, binary, record)
         binary_archive(output, binary, record['platform'])
-        manifest_tools = [{'name': 'wrong-tool'}] if fail == 'manifest-tools' else [{'name': 'biomcp'}]
+        manifest_tools = [{'name': 'wrong-tool'}] if fail == 'manifest-tools' else [{'name': 'search_tools'}, {'name': 'call_tool'}]
         manifest = {'name': 'biomcp', 'version': '1.0.0', 'tools': manifest_tools,
                     'server': {'entry_point': 'server/biomcp', 'mcp_config': {'command': '${__dirname}/server/biomcp', 'args': ['serve']}}}
         with zipfile.ZipFile(output / 'synthetic.mcpb', 'w') as bundle:

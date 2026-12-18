@@ -31,13 +31,13 @@ All top-level settings are optional. [Write config.json](/getting-started/api-ke
 | `http_max_connections` | positive integer | Twice http_max_calls | `{"http_max_connections":16}` | Maximum concurrent HTTP connections. |
 | `http.allowed_hosts` | array of strings | `[]` | `{"http":{"allowed_hosts":["biomcp.example.org"]}}` | Host header allowlist inside the `http` object. See [HTTP setup](/getting-started/remote-http/#3-listen-beyond-loopback). |
 | `keys` | object | Environment fallback where supported | `{"keys":{"ncbi_api_key":"REPLACE_WITH_YOUR_KEY"}}` | Source keys by configured provider name. Use [key set](/reference/commands/key-set/) to write them. |
-| `mcp_catalog` | `"full"`, `"compact"` | full | `{"mcp_catalog":"compact"}` | Advertise the full or compact tool catalog in typed mode. |
+| `mcp_catalog` | `"full"`, `"compact"` | compact | `{"mcp_catalog":"full"}` | List the two compact tools or the full tool catalog in typed mode. |
 | `mcp_max_calls` | positive integer | 32 | `{"mcp_max_calls":16}` | Maximum calls executing concurrently over stdio. |
 | `mcp_queue_max_calls` | nonnegative integer | 128 | `{"mcp_queue_max_calls":64}` | Maximum queued stdio calls. |
 | `mcp_queue_wait_seconds` | nonnegative integer | 10 | `{"mcp_queue_wait_seconds":5}` | How long a queued stdio call may wait. |
 | `mcp_reply_form` | `"once"`, `"both"`, `"structured-only"`, `"text-only"` | both | `{"mcp_reply_form":"once"}` | Where the MCP response carries its JSON reply. See [MCP reply form](/reference/mcp-server/#mcp-reply-form). |
 | `mcp_skills` | boolean | true | `{"mcp_skills":false}` | Expose the BioMCP skill through MCP discovery and resources. |
-| `mcp_tool_mode` | `"single"`, `"typed"` | single | `{"mcp_tool_mode":"typed"}` | Tool catalog selection. See [MCP tool modes](/reference/mcp-server/#tool-modes). |
+| `mcp_tool_mode` | `"single"`, `"typed"` | typed | `{"mcp_tool_mode":"single"}` | Typed tools, or the single `biomcp` tool with `search` and `fetch`. See [MCP tool modes](/reference/mcp-server/#tool-modes). |
 | `mcp_typed_definition_bytes` | positive integer | 196608 with output schemas enabled, 131072 otherwise | `{"mcp_typed_definition_bytes":180000}` | Maximum total bytes of advertised typed definitions. |
 | `mcp_typed_enum_limit` | nonnegative integer | 30 | `{"mcp_typed_enum_limit":20}` | Largest choice list included inline in typed definitions. |
 | `mcp_typed_output_schema` | boolean | true | `{"mcp_typed_output_schema":false}` | Include output schemas in on-demand typed definitions. |

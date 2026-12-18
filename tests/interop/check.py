@@ -72,7 +72,8 @@ def check(binary, node, package, sdk_version, mode, revision):
                 },
                 "cwd": str(root),
             },
-            "call": {"name": "biomcp", "arguments": {"args": ["get", "trial", record]}},
+            "call": {"name": "call_tool", "arguments": {
+                "name": "trial", "arguments": {"action": "get", "get": {"id": record}}}},
             "record": record,
         }
         if package == INSPECTOR:

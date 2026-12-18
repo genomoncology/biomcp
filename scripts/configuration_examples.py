@@ -57,9 +57,10 @@ def call(executable, replay, tool, arguments, compact, sync):
                                       capture_output=True, text=True, timeout=machine_wait(60))
             if prepared.returncode or not json.loads(prepared.stdout).get("result"):
                 raise ValueError(f"sync {sync} failed: {prepared.stdout or prepared.stderr}")
-        options = ["--catalog", "compact"] if compact else []
+        # The guide's compact calls are what a plain server offers.
+        options = [] if compact else ["--catalog", "full"]
         process = subprocess.run(
-            [executable, "serve", "--tool-mode", "typed", *options, *globals_],
+            [executable, "serve", *options, *globals_],
             input="".join(json.dumps({"jsonrpc": "2.0", **frame}) + "\n" for frame in frames),
             cwd=directory, env=env, capture_output=True, text=True, timeout=machine_wait(60),
         )

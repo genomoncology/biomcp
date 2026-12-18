@@ -196,7 +196,7 @@ def run_group(binary, home, name, ways, record=None, gates=None):
     for index, args in enumerate(ways):
         env = environment(os.path.join(home, name) if record else home)
         if isinstance(args, dict):
-            command = [binary, 'serve', '--tool-mode', args.get('mode', 'typed')]
+            command = [binary, 'serve', '--tool-mode', args.get('mode', 'typed'), '--catalog', 'full']
             given = mcp_input(args['mcp'])
         elif record:
             folder = os.path.join(record, name, str(index))

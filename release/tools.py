@@ -14,21 +14,21 @@ else:
 
 
 def declared(root):
-    protocol = (root / "crates/biomcp/src/mcp/protocol.rs").read_text()
-    research = (root / "crates/biomcp/src/mcp/research.rs").read_text()
-    primary = protocol.split("pub(super) fn tool(", 1)[1].split("pub(super) fn tools(", 1)[0]
-    projections = research.split("pub(super) fn tools(", 1)[1].split("#[derive", 1)[0]
-    assembly = protocol.split("pub(super) fn tools(", 1)[1].split("pub(super) fn result", 1)[0]
-    if re.sub(r"\s+", "", assembly) != "root:&crate::grammar::Root,read_only:bool)->std::io::Result<Vec<Value>>{letmuttools=vec![tool(root,read_only)?];tools.extend(super::research::tools(root)?);Ok(tools)}":
+    """Name the tools a plain `biomcp serve` lists: the compact catalog's source declarations."""
+    discovery = (root / "crates/biomcp/src/mcp/discovery.rs").read_text()
+    assembly = discovery.split("pub(super) fn tools(", 1)[1].split("pub(super) fn target(", 1)[0]
+    search = discovery.split("fn search_tool()", 1)[1].split("pub(super) fn call(", 1)[0]
+    entries = re.findall(r"\b(\w+_tool)\(", assembly)
+    if entries != ["search_tool", "named_tool"] or not re.search(r"->\s*Vec<Value>\s*\{\s*vec!\[", assembly):
         raise ValueError("unrecognized server tool assembly")
-    names = re.findall(r'"name"\s*:\s*"([a-z][a-z0-9_-]*)"', primary)
-    rows = re.fullmatch(r'\s*root:\s*&crate::grammar::Root\)\s*->\s*io::Result<Vec<Value>>\s*\{\s*\[(.*?)\]\s*\.into_iter\(\)\s*\.map\(\|\(name,\s*key,\s*description\)\|\s*\{.*\}\)\s*\.collect\(\)\s*\}\s*', projections, re.S)
-    string = r'"(?:[^"\\]|\\[\s\S])*"'
-    row = r'\(\s*(' + string + r')\s*,\s*' + string + r'\s*,\s*' + string + r'\s*,?\s*\)'
-    if len(names) != 1 or not rows or not re.fullmatch(r'\s*' + row + r'(?:\s*,\s*' + row + r')*\s*,?\s*', rows[1]):
-        raise ValueError("unrecognized server tool declarations")
-    names += [json.loads(match[1]) for match in re.finditer(row, rows[1])]
-    if len(names) != len(set(names)) or any(not re.fullmatch(r'[a-z][a-z0-9_-]*', name) for name in names):
+    constants = dict(re.findall(r'const (\w+): &str = "([a-z][a-z0-9_-]*)";', discovery))
+    names = []
+    for source in (search, assembly):
+        found = re.search(r'json!\(\{\s*"name"\s*:\s*(\w+)\s*,', source)
+        if not found or found[1] not in constants:
+            raise ValueError("unrecognized server tool declarations")
+        names.append(constants[found[1]])
+    if len(names) != len(set(names)):
         raise ValueError("server tool declarations are missing or duplicated")
     return sorted(names)
 

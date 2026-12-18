@@ -39,7 +39,7 @@ else:
     help_reply = {'result': {'commands': ['get']}}
     for value in [
         {'jsonrpc': '2.0', 'id': 1, 'result': {'serverInfo': {'version': '1'}}},
-        {'jsonrpc': '2.0', 'id': 2, 'result': {'tools': [{'name': 'biomcp'}]}},
+        {'jsonrpc': '2.0', 'id': 2, 'result': {'tools': [{'name': 'search_tools'}, {'name': 'call_tool'}]}},
         {'jsonrpc': '2.0', 'id': 3, 'result': {'isError': False, 'structuredContent': help_reply,
          'content': [{'type': 'text', 'text': json.dumps(help_reply)}]}},
     ]:
@@ -69,7 +69,7 @@ else:
                              "ordinary-cache-created", "runner-proofs", "all-cases-and-trials"])
             self.assertEqual(completed["installed_scope"], "full")
             self.assertEqual(completed["verification"], "full-suite")
-            self.assertEqual(completed["tools"], ["biomcp"])
+            self.assertEqual(completed["tools"], ["search_tools", "call_tool"])
             self.assertEqual(completed["trials"], 2)
             self.assertEqual(completed["timeout_seconds"], later_suite_timeout(completed["elapsed_seconds"]))
             tool.unlink()
@@ -103,7 +103,7 @@ else:
         help_reply = {"result": {"commands": ["get"]}}
         replies = [
             {"jsonrpc": "2.0", "id": 1, "result": {"serverInfo": {"version": "1"}}},
-            {"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "biomcp"}]}},
+            {"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "search_tools"}, {"name": "call_tool"}]}},
             {"jsonrpc": "2.0", "id": 3, "result": {"isError": False, "structuredContent": help_reply,
              "content": [{"type": "text", "text": json.dumps(help_reply)}]}},
         ]

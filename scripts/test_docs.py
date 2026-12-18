@@ -35,13 +35,13 @@ if sys.argv[1] == "sync":
     print(json.dumps({"status": "complete", "result": {"rows": 1}}))
     sys.exit(0)
 tools = []
-single = "--tool-mode" in sys.argv and sys.argv[sys.argv.index("--tool-mode") + 1] == "single"
-for name in (["biomcp", "search", "fetch"] if single else %s):
+full = "--catalog" in sys.argv and sys.argv[sys.argv.index("--catalog") + 1] == "full"
+for name in (%s if full else ["search_tools", "call_tool"]):
     schema = {"type": "object", "required": ["action"], "additionalProperties": False,
               "properties": {"action": {"enum": ACTIONS},
                              "get": {"type": "object", "properties": {"id": {"type": ["array", "string"]}}},
                              "search": {"type": "object"}}}
-    tools.append({"name": name, "inputSchema": schema, "annotations": {"readOnlyHint": name != "biomcp"}})
+    tools.append({"name": name, "inputSchema": schema, "annotations": {"readOnlyHint": name not in ("biomcp", "call_tool")}})
 for line in sys.stdin:
     message = json.loads(line)
     if message.get("method") == "tools/list":
@@ -55,31 +55,19 @@ for line in sys.stdin:
     print(json.dumps({"jsonrpc": "2.0", "id": message["id"], "result": result}), flush=True)
 """
 
-PROTOCOL_RS = """pub(super) fn tool(root: &crate::grammar::Root, read_only: bool) -> std::io::Result<Value> {
-    Ok(json!({"name": "biomcp"}))
-}
-pub(super) fn tools(root: &crate::grammar::Root, read_only: bool) -> std::io::Result<Vec<Value>> {
-    let mut tools = vec![tool(root, read_only)?];
-    tools.extend(super::research::tools(root)?);
-    Ok(tools)
-}
-pub(super) fn result() {}
-"""
-
-RESEARCH_RS = """pub(super) fn tools(root: &crate::grammar::Root) -> io::Result<Vec<Value>> {
-    [
-        ("search", "s", "Search"),
-        ("fetch", "f", "Fetch"),
+DISCOVERY_RS = """const NAME: &str = "search_tools";
+pub(super) const DISPATCH: &str = "call_tool";
+pub(super) fn tools(read_only: bool) -> Vec<Value> {
+    vec![
+        search_tool(),
+        protocol::named_tool("Call Tool", json!({"name": DISPATCH, "annotations": read_only})),
     ]
-    .into_iter()
-    .map(|(name, key, description)| {
-        let _ = (name, key, description);
-        Ok(Value::Null)
-    })
-    .collect()
 }
-#[derive(Debug)]
-struct Marker;
+pub(super) fn target() {}
+fn search_tool() -> Value {
+    protocol::named_tool("Find Tools", json!({"name": NAME, "annotations": true}))
+}
+pub(super) fn call() {}
 """
 
 CONFIG_FILE_RS = """fn diagnose(mut map: Map) {
@@ -232,9 +220,8 @@ def build_fixture(root):
         json.dumps({
             "description": "Biomedical evidence retrieval and local sync.",
             "tools": [
-                {"name": "biomcp", "description": "Run BioMCP commands."},
-                {"name": "search", "description": "Search records."},
-                {"name": "fetch", "description": "Fetch a record."},
+                {"name": "search_tools", "description": "Find tools."},
+                {"name": "call_tool", "description": "Run a tool."},
             ],
         }),
     )
@@ -254,8 +241,7 @@ def build_fixture(root):
             "plugins": [{"name": "biomcp", "description": "Biomedical evidence retrieval and local sync."}]
         }),
     )
-    write_file(root, "crates/biomcp/src/mcp/protocol.rs", PROTOCOL_RS)
-    write_file(root, "crates/biomcp/src/mcp/research.rs", RESEARCH_RS)
+    write_file(root, "crates/biomcp/src/mcp/discovery.rs", DISCOVERY_RS)
     write_file(root, "crates/biomcp/src/config/file.rs", CONFIG_FILE_RS)
     return root
 
@@ -548,7 +534,7 @@ class DocsContracts(unittest.TestCase):
         server.chmod(0o755)
         check_docs.validate_examples(root, server)
 
-        for filename, tool_name in (("manifest.json", None), ("server.json", None), ("manifest.json", "biomcp"),
+        for filename, tool_name in (("manifest.json", None), ("server.json", None), ("manifest.json", "call_tool"),
                                     (".claude-plugin/marketplace.json", "biomcp")):
             path = root / filename
             original = path.read_text()
@@ -568,7 +554,7 @@ class DocsContracts(unittest.TestCase):
 
         manifest = root / "manifest.json"
         original_manifest = manifest.read_text()
-        manifest.write_text(original_manifest.replace('"name": "fetch"', '"name": "fetch_record"', 1))
+        manifest.write_text(original_manifest.replace('"name": "call_tool"', '"name": "run_tool"', 1))
         self.assert_fails(check_docs.check_manifest_tools, "desktop manifest tools differ", root)
 
     def test_typed_catalog_ceiling(self):

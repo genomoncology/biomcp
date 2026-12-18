@@ -183,7 +183,7 @@ def example_calls(root):
     return found
 
 
-def catalog(executable, mode="typed"):
+def catalog(executable, *options):
     """Ask the installed stdio server for its tool list, as an MCP client does."""
     frames = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
                   "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "docs", "version": "1"}}},
@@ -191,7 +191,7 @@ def catalog(executable, mode="typed"):
               {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}]
     with tempfile.TemporaryDirectory() as scratch:
         directory = Path(scratch)
-        reply = subprocess.run([str(executable.resolve()), "serve", "--tool-mode", mode, "--offline"],
+        reply = subprocess.run([str(executable.resolve()), "serve", *options, "--offline"],
                                cwd=directory, env=configuration_examples.isolated_environment(directory),
                                input="".join(json.dumps(frame) + "\n" for frame in frames),
                                capture_output=True, text=True, timeout=machine_wait(60), check=False)
@@ -199,7 +199,7 @@ def catalog(executable, mode="typed"):
         message = json.loads(line)
         if message.get("id") == 2:
             return {tool["name"]: tool for tool in message["result"]["tools"]}
-    raise ValueError(f"{mode} server returned no tool list: {reply.stderr}")
+    raise ValueError(f"serve {' '.join(options)} returned no tool list: {reply.stderr}")
 
 ANNOTATIONS = {"$schema", "$id", "$defs", "title", "description", "default", "examples", "deprecated", "readOnly",
                "format"}
@@ -272,8 +272,9 @@ def schema_errors(schema, value, root, path="$"):
 
 def validate_examples(root, executable):
     """Check the served schemas and run the MCP reference examples."""
-    check_read_only(root, catalog(executable, "single"))
-    tools = catalog(executable)
+    # Packages start a plain server, so their descriptions must fit its default tools.
+    check_read_only(root, catalog(executable))
+    tools = catalog(executable, "--catalog", "full")
     if set(tools) != ENTITY_TOOLS | SHARED_TOOLS:
         raise ValueError(f"typed server offers {sorted(tools)}, not the 13 entity tools and the shared tools")
     seen = set()

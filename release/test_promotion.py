@@ -124,7 +124,7 @@ for line in sys.stdin:
     if 'id' not in frame: continue
     help_result = {'result': {'commands': ['help']}}
     reply = {1: {'serverInfo': {'version': '1.0.0'}},
-             2: {'tools': [{'name': 'biomcp'}]},
+             2: {'tools': [{'name': 'search_tools'}, {'name': 'call_tool'}]},
              3: {'isError': False, 'structuredContent': help_result,
                  'content': [{'type': 'text', 'text': json.dumps(help_result)}]}}[frame['id']]
     print(json.dumps({'jsonrpc': '2.0', 'id': frame['id'], 'result': reply}), flush=True)
@@ -148,7 +148,7 @@ for line in sys.stdin:
     if 'id' not in frame: continue
     help_result = {'result': {'commands': []}}
     reply = {1: {'serverInfo': {'version': '1.0.0'}},
-             2: {'tools': [{'name': 'biomcp'}]},
+             2: {'tools': [{'name': 'search_tools'}, {'name': 'call_tool'}]},
              3: {'isError': False, 'structuredContent': help_result,
                  'content': [{'type': 'text', 'text': json.dumps(help_result)}]}}[frame['id']]
     print(json.dumps({'jsonrpc': '2.0', 'id': frame['id'], 'result': reply}), flush=True)

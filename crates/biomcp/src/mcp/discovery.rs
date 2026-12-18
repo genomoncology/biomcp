@@ -1,4 +1,4 @@
-//! Opt-in tool discovery over the same filtered catalog as ordinary typed listing.
+//! Default tool discovery over the same filtered catalog as ordinary typed listing.
 use super::protocol::ReplyVersion;
 use super::{legacy, protocol, typed};
 use crate::command::Context;
@@ -6,7 +6,6 @@ use serde_json::{Value, json};
 use std::collections::BTreeSet;
 
 pub(super) const COMPACT_KEY: &str = "biomcp/compactCatalog";
-const MAX_NAMES: usize = 2;
 const NAME: &str = "search_tools";
 pub(super) const DISPATCH: &str = "call_tool";
 
@@ -18,8 +17,8 @@ pub(super) fn configured(context: Context<'_>) -> bool {
 pub(super) fn instructions(context: Context<'_>) -> String {
     use biomcp_types::Source;
     let mut text = String::from(concat!(
-        "Find tools by task with search_tools(query), or load definitions by name or names ",
-        r#"(up to two per call, e.g. {"names":["drug","trial"]}). Make parallel calls for more. "#,
+        "Find tools by task with search_tools(query), or load one definition per call by name, ",
+        r#"e.g. {"name":"trial"}. Make parallel calls for several. "#,
         "Use call_tool with name and arguments for tools and next calls. ",
         "Nest options under the action name. For questions or examples, call help through call_tool. ",
         "See disease for title prefixes, drug for label mechanism, diagnostic for FDA applications and article for PMID text."
@@ -107,16 +106,15 @@ fn search_tool() -> Value {
         "Find Tools",
         json!({
             "name":NAME,
-            "description":"Find tools by task (query) or load input schemas by name or names (up to two per call). Make parallel calls for more.",
+            "description":"Find tools by task (query) or load one input schema per call by name. Make parallel calls for several.",
             "inputSchema":{
                 "type":"object",
                 "properties":{
                     "query":{"type":"string","pattern":r"\S"},
                     "name":{"type":"string","pattern":r"\S"},
-                    "names":{"type":"array","minItems":1,"maxItems":MAX_NAMES,"items":{"type":"string","pattern":r"\S"}},
                     "output_schema":{"type":"boolean","description":"Omit for normal use. Set true for reply schemas."}
                 },
-                "oneOf":[{"required":["query"]},{"required":["name"]},{"required":["names"]}],
+                "oneOf":[{"required":["query"]},{"required":["name"]}],
                 "not":{"required":["query","output_schema"]},
                 "additionalProperties":false
             },
@@ -146,21 +144,16 @@ pub(super) fn call(
         Selection::Query(query) => {
             typed::discovery_tools(context, read_only, &[]).map(|tools| search(&tools, query))
         }
-        Selection::Names(names, output) => {
-            let outputs = if output { names.as_slice() } else { &[] };
+        Selection::Name(name, output) => {
+            let outputs: &[&str] = if output { &[name] } else { &[] };
             typed::discovery_tools(context, read_only, outputs).map(|mut tools| {
-                // Move each available definition once, in request order.
-                names
-                    .iter()
-                    .filter_map(|name| {
-                        let index = tools.iter().position(|tool| tool["name"] == *name)?;
-                        let mut tool = tools.swap_remove(index);
-                        if !output && let Some(fields) = tool.as_object_mut() {
-                            fields.shift_remove("outputSchema");
-                        }
-                        Some(tool)
-                    })
-                    .collect()
+                tools.retain(|tool| tool["name"] == name);
+                if !output {
+                    for fields in tools.iter_mut().filter_map(Value::as_object_mut) {
+                        fields.shift_remove("outputSchema");
+                    }
+                }
+                tools
             })
         }
     };
@@ -173,7 +166,7 @@ pub(super) fn call(
 
 enum Selection<'a> {
     Query(&'a str),
-    Names(Vec<&'a str>, bool),
+    Name(&'a str, bool),
 }
 
 fn selection(args: &serde_json::Map<String, Value>) -> Option<Selection<'_>> {
@@ -193,16 +186,7 @@ fn selection(args: &serde_json::Map<String, Value>) -> Option<Selection<'_>> {
         return None;
     }
     let output = output.map_or(Some(false), Value::as_bool)?;
-    let names = if let Some(name) = args.get("name") {
-        vec![text(name)?]
-    } else {
-        let names = args.get("names")?.as_array()?;
-        if !(1..=MAX_NAMES).contains(&names.len()) {
-            return None;
-        }
-        names.iter().map(text).collect::<Option<Vec<_>>>()?
-    };
-    Some(Selection::Names(names, output))
+    Some(Selection::Name(text(args.get("name")?)?, output))
 }
 
 fn web_query(query: &str, terms: &BTreeSet<String>) -> bool {

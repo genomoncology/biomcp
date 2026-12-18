@@ -261,7 +261,7 @@ def mcp_probe(command, env, root, version, call_args=None):
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "installed-gate", "version": "1"}}},
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
-        {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "biomcp", "arguments": {"args": call_args}}},
+        {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "call_tool", "arguments": {"name": "biomcp", "arguments": {"args": call_args}}}},
     ]
     result = subprocess.run(command, input="".join(json.dumps(f) + "\n" for f in frames), env=env, cwd=root, capture_output=True, text=True, timeout=machine_wait(60))
     replies = [json.loads(line) for line in result.stdout.splitlines()]
@@ -270,7 +270,8 @@ def mcp_probe(command, env, root, version, call_args=None):
     require(all(r["jsonrpc"] == "2.0" for r in replies), "MCP protocol differs")
     indexed = {r["id"]: r for r in replies}
     require(indexed[1]["result"]["serverInfo"]["version"] == version, "MCP version differs")
-    require(indexed[2]["result"]["tools"][0]["name"] == "biomcp", "MCP tool differs")
+    require([tool["name"] for tool in indexed[2]["result"]["tools"]] == ["search_tools", "call_tool"],
+            "MCP tool differs")
 
     reply = indexed[3]["result"]
     value = reply.get("structuredContent")
