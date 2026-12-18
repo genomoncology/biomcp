@@ -1,6 +1,8 @@
 # 1583 — Open the current label when an older original one exists
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Already correct: the INFeD label BioMCP opens is the maker's (Allergan); the newer one is Henry Schein's repackaged copy of the same product.
 
 ## Outcome
 
