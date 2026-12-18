@@ -4,7 +4,7 @@ description: Count and list FAERS adverse event reports for a drug with BioMCP 1
 goal: The reader counts a drug's FAERS reports with and without filters, lists report IDs, and opens one report's sections, knowing what a report count can and cannot show.
 reader: A researcher, pharmacovigilance analyst or agent builder who needs FDA adverse event report data for a drug
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
@@ -15,7 +15,7 @@ FAERS holds spontaneous reports. A report says that someone reported an event wh
 
 ## Requirements
 
-- BioMCP installed; see [install](/getting-started/installation/).
+- BioMCP installed and `jq` to run the count and list commands below; see [install](/getting-started/installation/).
 - A network that reaches openFDA. An openFDA key is optional and raises the rate limit; see [keys](/getting-started/api-keys/#set-a-key).
 
 ## 1. Count the reports

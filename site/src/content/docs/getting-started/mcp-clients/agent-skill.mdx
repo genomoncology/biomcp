@@ -4,7 +4,7 @@ description: Install the BioMCP 1.0 skill into an agent's skills folder so an ag
 goal: The reader installs the BioMCP skill for a shell agent, checks it is current, and lists its worked examples.
 reader: A developer whose agent runs shell commands, such as Claude Code or another coding agent
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
@@ -13,6 +13,7 @@ An agent that runs shell commands can call the `biomcp` command directly, with n
 ## Requirements
 
 - BioMCP installed on the machine where the agent runs shell commands. See [install](/getting-started/installation/).
+- `jq` to run the formatted JSON examples below.
 
 ## Install the skill
 

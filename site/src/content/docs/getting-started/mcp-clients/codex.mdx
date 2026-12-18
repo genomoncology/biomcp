@@ -4,7 +4,7 @@ description: Register BioMCP 1.0 as an MCP server in Codex with the one codex mc
 goal: The reader registers BioMCP with Codex and confirms a tool call works.
 reader: A developer who uses the Codex command line agent and has BioMCP installed
 kind: how-to
-verified: 2026-10-27
+verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
@@ -26,6 +26,8 @@ The output above shows `/home/you/.local/bin/biomcp`; yours names your own path.
 Run the printed line in a shell. Codex writes the server to `~/.codex/config.toml` under `[mcp_servers.biomcp]`, as the [Codex MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) says. Start a new Codex session to load it.
 
 ## Verify
+
+Once connected, BioMCP lists two tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront.
 
 Ask Codex to "use biomcp to get gene BRAF". [Check that the server answers](/getting-started/mcp-clients/check-connection/) makes the same call from a shell.
 

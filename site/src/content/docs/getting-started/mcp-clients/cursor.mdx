@@ -4,7 +4,7 @@ description: Add BioMCP 1.0 to Cursor, Cline or another MCP client that reads an
 goal: The reader adds BioMCP to Cursor or another mcpServers client and confirms a tool call works.
 reader: A developer who uses Cursor, Cline or another JSON-configured MCP client and has BioMCP installed
 kind: how-to
-verified: 2026-10-27
+verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
@@ -35,7 +35,9 @@ These locations come from the [Cursor MCP documentation](https://cursor.com/docs
 
 ## Verify
 
-Ask the client's agent to "use biomcp to search gene BRAF". It runs the `gene` tool through `call_tool`. [Check that the server answers](/getting-started/mcp-clients/check-connection/) makes the same call from a shell.
+Once connected, BioMCP lists two tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront.
+
+Ask the client's agent to "use biomcp to search gene BRAF". It finds the `gene` tool with `search_tools` and runs it through `call_tool`. [Check that the server answers](/getting-started/mcp-clients/check-connection/) makes the same call from a shell.
 
 ## Next
 

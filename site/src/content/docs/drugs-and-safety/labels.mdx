@@ -4,7 +4,7 @@ description: Use BioMCP 1.0 to find a drug's openFDA label by brand name, list t
 goal: The reader finds a drug's openFDA label, lists its headings, reads the text of one heading, and knows how BioMCP chooses a label for a name.
 reader: A researcher, pharmacist or agent builder who needs the text of an FDA drug label
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../../components/Example.astro';
 
@@ -12,7 +12,7 @@ BioMCP reads FDA drug labels from openFDA with `--source openfda-label`: a searc
 
 ## Requirements
 
-- BioMCP installed. No key is needed. An openFDA key raises openFDA's rate limit; see [keys and configuration](/getting-started/api-keys/).
+- BioMCP installed and `jq` to run the filtered examples below. No key is needed. An openFDA key raises openFDA's rate limit; see [keys and configuration](/getting-started/api-keys/).
 
 ## 1. Find the label and list its headings
 

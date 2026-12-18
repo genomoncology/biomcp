@@ -4,7 +4,7 @@ description: Use BioMCP 1.0 to search FDA FAERS drug reports, MAUDE device repor
 goal: The reader searches adverse event reports for a drug, knows the filters and the three report sources, and knows what a report count cannot show.
 reader: A researcher, pharmacovigilance analyst or agent builder who needs adverse event reports
 kind: how-to
-verified: 2026-10-27
+verified: 2026-12-18
 ---
 import Example from '../../../components/Example.astro';
 
@@ -12,7 +12,7 @@ import Example from '../../../components/Example.astro';
 
 ## Requirements
 
-- BioMCP installed. No key is needed. An openFDA key raises openFDA's rate limit for FAERS and MAUDE; see [keys and configuration](/getting-started/api-keys/).
+- BioMCP installed and `jq` to run the filtered example below. No key is needed. An openFDA key raises openFDA's rate limit for FAERS and MAUDE; see [keys and configuration](/getting-started/api-keys/).
 
 ## 1. Search FAERS
 
@@ -38,4 +38,4 @@ A report count is a count of reports. It does not show that a drug caused an eve
 
 ## Next
 
-[Find FDA adverse event reports for a drug](/how-to/faers-reports/) counts FAERS reports under each filter.
+[Find FDA adverse event reports for a drug](/how-to/faers-reports/) counts FAERS reports under each filter. For FDA quarterly safety signals, Drug Safety Communications, drug recalls and withdrawn cancer approvals, see [FDA safety signals, communications, recalls and withdrawals](/drugs-and-safety/#fda-safety-signals-communications-recalls-and-withdrawals).

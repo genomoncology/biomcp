@@ -4,7 +4,7 @@ description: Add BioMCP 1.0 to VS Code as an MCP server in the workspace's .vsco
 goal: The reader adds BioMCP to a VS Code workspace and confirms a tool call works.
 reader: A developer who uses VS Code with an AI chat that calls MCP tools, and has BioMCP installed
 kind: how-to
-verified: 2026-10-27
+verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
@@ -30,6 +30,8 @@ The output above shows `/home/you/.local/bin/biomcp`; yours names your own path.
 3. Start the server from VS Code, as the [VS Code MCP documentation](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) describes.
 
 ## Verify
+
+Once connected, BioMCP lists two tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront.
 
 Ask the chat to "use biomcp to get gene BRAF". [Check that the server answers](/getting-started/mcp-clients/check-connection/) makes the same call from a shell.
 

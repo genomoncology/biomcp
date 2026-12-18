@@ -4,7 +4,7 @@ description: Use BioMCP 1.0 to list a drug's interaction partners and DDInter's 
 goal: The reader synchronizes DDInter, lists a drug's interaction partners with their levels, and pages through them.
 reader: A researcher, pharmacist or agent builder who needs DDInter's interaction records for a drug
 kind: how-to
-verified: 2026-10-27
+verified: 2026-12-18
 ---
 import Example from '../../../components/Example.astro';
 
@@ -12,8 +12,9 @@ BioMCP reads drug-drug interactions from DDInter, a local [bundle](/local-data/)
 
 ## Requirements
 
-- BioMCP installed. No key is needed.
-- DDInter reads a local bundle. A live first read can download it. If the download fails, the source reports `failed` with a reason and can offer `biomcp sync ddinter` as the next step.
+- BioMCP installed and `jq` to run the filtered example below. No key is needed.
+- DDInter reads a local bundle. A live first read tries to download it, but can time out at the request limit; run `biomcp sync ddinter` first so the bundle is already on disk.
+- **Noncommercial terms:** DDInter is in the `noncommercial` [use group](/sources/#use-groups) under CC BY-NC-SA 4.0 ([DDInter terms](https://ddinter.scbdd.com/terms/)). For commercial use, exclude `noncommercial` (or `ddinter`) with `--disable-sources` or `disable_sources` in `config.json`; the hosted service leaves DDInter out.
 
 ## List the partners
 

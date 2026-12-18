@@ -4,13 +4,13 @@ description: Install BioMCP 1.0 with the installer script, PyPI, Homebrew, the c
 goal: The reader installs BioMCP through one channel and confirms the version.
 reader: Someone on Linux, macOS or Windows who wants the biomcp command or MCP server
 kind: how-to
-verified: 2026-10-27
+verified: 2026-12-18
 ---
 import Example from '../../../components/Example.astro';
 import InstallLine from '../../../components/InstallLine.astro';
 import Fact from '../../../components/Fact.astro';
 
-This page installs BioMCP <Fact k="version" />. Every channel installs the same `biomcp` executable. Pick one channel, install, then check the version. Platforms: <Fact k="platforms" />.
+This page installs BioMCP <Fact k="version" />. Every channel installs the same `biomcp` executable. Pick one channel, install, then check the version. Platforms: <Fact k="platforms" />. To connect Claude or ChatGPT without installing anything, use the hosted service in [how to use the MCP](/getting-started/use-the-mcp/).
 
 ## Requirements
 
@@ -60,7 +60,7 @@ Pass a source key from your shell with `-e`, for example `-e NCBI_API_KEY`. Pin 
 
 ## Install the desktop extension or the Claude Code plugin
 
-The `.mcpb` desktop extension packs the executable and starts it with `serve`. Each release has one `.mcpb` for macOS on x86_64, one for macOS on arm64 and one for Windows on x86_64. There is no Linux `.mcpb`: on Linux, install with a line above and add `biomcp serve` to your client with `biomcp mcp-config`. The Claude Code plugin starts an installed `biomcp serve` and adds the BioMCP skill. Both are covered on [connect an agent](/getting-started/mcp-clients/).
+The `.mcpb` desktop extension packs the executable and starts it with `serve`, with no terminal needed. Each release includes three `.mcpb` files: `biomcp-macosx_11_0_arm64.mcpb` for macOS on Apple silicon (`arm64`), `biomcp-macosx_11_0_x86_64.mcpb` for macOS on Intel (`x86_64`), and `biomcp-win_amd64.mcpb` for Windows (`x86_64`). There is no Linux `.mcpb`: on Linux, install with a line above and add `biomcp serve` to your client with `biomcp mcp-config`. The Claude Code plugin starts an installed `biomcp serve` and adds the BioMCP skill. Both are covered on [connect an agent](/getting-started/mcp-clients/).
 
 ## Check the install
 

@@ -1,32 +1,40 @@
 ---
 title: BioMCP
 description: BioMCP is a command line tool and MCP server that searches and fetches biomedical records from public sources, for people and their agents.
-goal: Show what BioMCP does with one real command, list its capabilities, and send the reader to install and the quickstart.
-reader: A researcher, developer or agent builder who heard of BioMCP and wants to know if it fits their work
+goal: Let a reader connect BioMCP to Claude or ChatGPT without a terminal, show one real command, list its capabilities, and send terminal users to install and the quickstart.
+reader: A clinician, researcher, developer or agent builder who heard of BioMCP and wants to know if it fits their work
 kind: index
-verified: 2026-12-08
+verified: 2026-12-18
 template: splash
 hero:
   title: BioMCP
-  tagline: Search and fetch biomedical records from public sources, in the shell or through your agent.
+  tagline: Search and fetch biomedical records from public sources, through your AI app or in the shell.
   actions:
+    - text: Use with Claude or ChatGPT
+      link: /getting-started/use-the-mcp/
+      icon: right-arrow
     - text: Quickstart
       link: /getting-started/first-query/
-      icon: right-arrow
+      variant: secondary
     - text: Install
       link: /getting-started/installation/
-      variant: secondary
-    - text: Connect an agent
-      link: /getting-started/use-the-mcp/
       variant: minimal
 ---
 import TerminalHero from '../../components/TerminalHero.astro';
 import InstallLine from '../../components/InstallLine.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> is one program with two faces. In the shell it is the `biomcp` command. In an agent it is an MCP server. A server you start yourself offers <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. With `--catalog full` it lists every typed tool instead, <Fact k="counts.typed_mcp_tools" /> on a local server; see [connect an agent](/getting-started/mcp-clients/#entity-tools). It reaches genes, variants, trials, articles, drugs, diseases and <Fact k="counts.entities" /> [entities](/reference/entities/) in all, across <Fact k="counts.sources" /> public sources, and it says which source answered.
+BioMCP <Fact k="version" /> is one program with two faces. In an AI app it is an MCP server. In the shell it is the `biomcp` command. It reaches genes, variants, trials, articles, drugs, diseases and <Fact k="counts.entities" /> [entities](/reference/entities/) in all, across <Fact k="counts.sources" /> public sources, and it says which source answered.
 
 Each command sends its words and identifiers over the network to the public sources it names. Do not put names, record numbers or other identifying patient data in a query.
+
+## Connect without a terminal
+
+Add `https://biomcp.org/mcp` as a custom connector in Claude, ChatGPT or another AI app to use the hosted service with nothing to install; [how to use the MCP](/getting-started/use-the-mcp/) walks through connecting and asking your first questions.
+
+To run BioMCP locally in Claude Desktop on macOS or Windows without a terminal, download the desktop extension from the [latest release](https://github.com/genomoncology/biomcp/releases/latest) (`biomcp-macosx_11_0_arm64.mcpb` for Apple silicon, `biomcp-macosx_11_0_x86_64.mcpb` for Intel, or `biomcp-win_amd64.mcpb` for Windows) and open it with Claude Desktop; see [Add BioMCP to Claude Desktop](/getting-started/mcp-clients/claude-desktop/).
+
+Once connected, BioMCP lists <Fact k="counts.mcp_tools" /> tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront; `--catalog full` lists all <Fact k="counts.typed_mcp_tools" /> typed tools instead (see [connect an agent](/getting-started/mcp-clients/#entity-tools)).
 
 <TerminalHero id="home-trials" caption="Recorded output from ClinicalTrials.gov." />
 

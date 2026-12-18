@@ -4,12 +4,17 @@ description: Call a BioMCP 1.0 MCP tool from a shell the way a client does, and 
 goal: The reader confirms the BioMCP MCP server answers a tool call, and fixes a client that shows no tools.
 reader: A developer who added BioMCP to an MCP client and sees no tools, or wants to confirm the server before using it
 kind: how-to
-verified: 2026-10-27
+verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 import Fact from '../../../../components/Fact.astro';
 
-After you add BioMCP to a client, ask it to use BioMCP, such as "use biomcp to get gene BRAF". The client runs the `gene` tool through `call_tool`. When the client shows no tools, make the same call from a shell.
+After you add BioMCP to a client, ask it to use BioMCP, such as "use biomcp to get gene BRAF". The client finds the `gene` tool with `search_tools` and runs it through `call_tool`. When the client shows no tools, make the same call from a shell.
+
+## Requirements
+
+- BioMCP installed. See [install](/getting-started/installation/).
+- `jq` to run the JSON-RPC shell exchange below.
 
 ## Call the tool from a shell
 
@@ -21,7 +26,7 @@ The tool returns the same JSON reply, with the same [envelope](/results/), as th
 
 ## If the client lists two tools
 
-`search_tools` and `call_tool` are the default list, and they reach every BioMCP tool. To list each tool by name, or to keep the `biomcp` tool, see [entity tools](/getting-started/mcp-clients/#entity-tools).
+Plain `biomcp serve` lists two tools by default: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront. To list each tool by name, or to keep the `biomcp` tool, see [entity tools](/getting-started/mcp-clients/#entity-tools).
 
 ## If the client shows no tools
 

@@ -8,11 +8,11 @@ verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
-A plain `biomcp serve` lists `search_tools` and `call_tool` by default. To add `search` and `fetch`, two read-only tools that follow the shape ChatGPT research clients expect, either put `"mcp_compact_research_tools": true` in `config.json` to offer four tools (`search_tools`, `call_tool`, `search` and `fetch`), or start `biomcp serve --tool-mode single` (or set `"mcp_tool_mode": "single"`) to list `biomcp`, `search` and `fetch`.
+A plain `biomcp serve` lists two compact tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. To add `search` and `fetch`, two read-only tools that follow the shape ChatGPT research clients expect, put `"mcp_compact_research_tools": true` in `config.json` to offer all four, or start `biomcp serve --tool-mode single` (or set `"mcp_tool_mode": "single"`) to list `biomcp`, `search` and `fetch`.
 
 ## Requirements
 
-- BioMCP installed. See [install](/getting-started/installation/).
+- BioMCP installed, plus `jq` to run the shell exchange below. See [install](/getting-started/installation/).
 - For a remote client, an HTTP server it can reach. See [run as a server](/getting-started/remote-http/).
 
 ## Call search

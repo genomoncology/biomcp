@@ -2,15 +2,21 @@
 
 BioMCP retrieves source records about genes, variants, drugs, trials, articles and more for biomedical research. It does not make treatment decisions or run bioinformatics tools.
 
+## Use with Claude or ChatGPT (no terminal)
+
+Add `https://biomcp.org/mcp` as a custom connector in Claude, ChatGPT or another AI app to use the hosted service with nothing to install; see [how to use the MCP](https://biomcp.org/getting-started/use-the-mcp/) for step-by-step setup. To run BioMCP locally in Claude Desktop on macOS or Windows without a terminal, download the desktop extension (`biomcp-macosx_11_0_arm64.mcpb` for Apple silicon, `biomcp-macosx_11_0_x86_64.mcpb` for Intel, or `biomcp-win_amd64.mcpb` for Windows) and open it with Claude Desktop; see [Add BioMCP to Claude Desktop](https://biomcp.org/getting-started/mcp-clients/claude-desktop/).
+
+Once connected, BioMCP lists two tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront.
+
 ## Install
 
-<!--fact:install.uv-->
+<!--fact:install.script-->
 ```sh
-uv tool install biomcp-cli
+curl -fsSL https://biomcp.org/install.sh | bash
 ```
 <!--/fact-->
 
-Before commercial use, [configure local source exclusions](docs/configuration.md#local-source-exclusions).
+Other channels, including PyPI (`uv tool install biomcp-cli`), Homebrew, a container and the Claude Desktop extension, are on the [install page](https://biomcp.org/getting-started/installation/). Before commercial use, [configure local source exclusions](docs/configuration.md#local-source-exclusions).
 
 ## Look up a gene
 
@@ -65,9 +71,9 @@ See the [command reference](docs/reference/commands.md), [worked commands](docs/
 
 ## Connect an MCP client
 
-New to MCP? [How to use the MCP](https://biomcp.org/getting-started/use-the-mcp/) goes from connecting an AI app to a first answer.
+New to MCP or prefer no terminal? [How to use the MCP](https://biomcp.org/getting-started/use-the-mcp/) connects Claude, ChatGPT or another AI app to the hosted service at `https://biomcp.org/mcp`, or installs the Claude Desktop `.mcpb` extension.
 
-Run `biomcp mcp-config` and add the generated configuration to your client. See the [MCP client setup guide](https://biomcp.org/getting-started/mcp-clients/) for client-specific steps. The client starts `biomcp serve`, finds the tool it needs with `search_tools` and runs it with `call_tool`. For a research client that needs `search` and `fetch`, or prompts written for the `biomcp` tool, start `biomcp serve --tool-mode single`.
+To connect a local CLI install, run `biomcp mcp-config` and add the generated configuration to your client. See the [MCP client setup guide](https://biomcp.org/getting-started/mcp-clients/) for client-specific steps. Plain `biomcp serve` lists two tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront. For a research client that needs `search` and `fetch`, or prompts written for the `biomcp` tool, start `biomcp serve --tool-mode single`.
 
 See [MCP tools](docs/reference/mcp-tools.md) for entity tools and example calls, and [HTTP setup](docs/configuration.md#http-listener) for network clients. The [release notes](release/notes.md#typed-tool-names-for-0x-and-hosted-users) map older tool names to their replacements.
 

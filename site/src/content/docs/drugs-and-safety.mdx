@@ -4,7 +4,7 @@ description: Use BioMCP 1.0 to find a drug in MyChem.info, ChEMBL, Drugs@FDA, EM
 goal: The reader finds a drug's identity in a chosen source, reads its targets and approval record, and picks the page for its label, interactions, adverse event reports, pharmacogenomic guidelines or companion diagnostics.
 reader: A researcher, pharmacist or agent builder looking up a drug's source records
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
@@ -13,7 +13,7 @@ BioMCP <Fact k="version" /> has four [entities](/reference/entities/) for drugs 
 
 ## Requirements
 
-- BioMCP installed. No key is needed. An openFDA key raises openFDA's rate limit.
+- BioMCP installed and `jq` to run the filtered examples below. No key is needed. An openFDA key raises openFDA's rate limit.
 - EMA and WHO prequalification read local [bundles](/local-data/). The WHO Essential Medicines List is read live. A live first read can fetch a missing bundle. If it fails, read the source reason and follow the sync command in `next` when supplied.
 
 ## 1. Search a drug
@@ -67,6 +67,17 @@ A name that is not one drug's name gets a plain answer, never a usage error:
 
 Other drug sources rank a typed name their own way: an exact brand before a generic, then Drugs@FDA puts NDA and BLA applications before ANDA and the earliest approval first, and EMA the earliest authorisation. A label read by name has its own rule; [read a drug's FDA label](/drugs-and-safety/labels/#3-look-up-a-label-by-name) explains it. The [get drug reference](/reference/commands/get-drug/) gives the input rules, including the salt and ester words a generic name may end with.
 
+## FDA safety signals, communications, recalls and withdrawals
+
+Four `drug` sources return FDA post-market safety records with `--source`:
+
+| Source | What it returns | Working command |
+| --- | --- | --- |
+| [FDA quarterly safety signals](/sources/fda-safety-signals/) (`fda-safety-signals`) | Potential safety signals from FDA's quarterly FAERS reports (includes a shipped snapshot) | `biomcp search drug ocrelizumab --source fda-safety-signals --limit 2` |
+| [FDA Drug Safety Communications](/sources/fda-dsc/) (`fda-dsc`) | FDA Drug Safety Communications from January 2020 onward (use `get drug ID --source fda-dsc` to read one full page) | `biomcp search drug montelukast --source fda-dsc --limit 1` |
+| [FDA drug recalls](/sources/fda-drug-recall/) (`fda-drug-recall`) | Drug recall enforcement records through openFDA | `biomcp search drug Glucophage --source fda-drug-recall --limit 2` |
+| [FDA withdrawn cancer approvals](/sources/fda-withdrawn-approvals/) (`fda-withdrawn-approvals`) | Withdrawn oncology indications with original wording and withdrawal dates (includes a shipped table) | `biomcp search drug tazemetostat --source fda-withdrawn-approvals` |
+
 ## Go further with one drug
 
 | Task | Page |
@@ -83,13 +94,13 @@ Check the source outcomes, then confirm that Drugs@FDA lists application NDA2024
 
 ## Limits
 
-A report count is a count of reports. It does not show that a drug caused an event, and it cannot measure risk, incidence or compare drugs. A label, a guideline or a companion diagnostic row is the source's text, not a treatment recommendation. BioMCP calculates no dose, phenotype or activity score.
+A report count is a count of reports. It does not show that a drug caused an event, and it cannot measure risk, incidence or compare drugs. An FDA quarterly safety signal names an issue under investigation, not established causality, and a withdrawn indication does not describe a drug's other indications. A label, a guideline or a companion diagnostic row is the source's text, not a treatment recommendation. BioMCP calculates no dose, phenotype or activity score.
 
 ## Related
 
 - Entities: [drug](/user-guide/drug/), [adverse-event](/user-guide/adverse-event/), [pgx](/user-guide/pgx/), [diagnostic](/user-guide/diagnostic/)
 - Reference: [search drug](/reference/commands/search-drug/), [get drug](/reference/commands/get-drug/), [search adverse-event](/reference/commands/search-adverse-event/), [get pgx](/reference/commands/get-pgx/), [search diagnostic](/reference/commands/search-diagnostic/)
-- Sources: [ChEMBL](/sources/chembl/), [Drugs@FDA](/sources/drugsfda/), [openFDA labels](/sources/openfda/), [DDInter](/sources/ddinter/), [FAERS](/sources/faers/), [CPIC](/sources/cpic/), [FDA companion diagnostics](/sources/fda-cdx/)
+- Sources: [ChEMBL](/sources/chembl/), [Drugs@FDA](/sources/drugsfda/), [openFDA labels](/sources/openfda/), [FDA quarterly safety signals](/sources/fda-safety-signals/), [FDA Drug Safety Communications](/sources/fda-dsc/), [FDA drug recalls](/sources/fda-drug-recall/), [FDA withdrawn cancer approvals](/sources/fda-withdrawn-approvals/), [DDInter](/sources/ddinter/), [FAERS](/sources/faers/), [CPIC](/sources/cpic/), [FDA companion diagnostics](/sources/fda-cdx/)
 
 ## Next
 

@@ -4,7 +4,7 @@ description: Which BioMCP 1.0 commands change local state when an agent calls th
 goal: The reader knows which local changes an agent can make through the biomcp tool, and which calls the server refuses.
 reader: A developer or administrator deciding whether to give an agent the BioMCP MCP server
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
@@ -20,7 +20,7 @@ Over stdio, the `biomcp` tool runs the same commands as your shell, with your ca
 
 ## See the refusals
 
-Over HTTP, the server refuses `sync`, `store clean`, `--fresh` and file saves. The `key` commands are refused over both, so an agent cannot read, set or remove your keys. This exchange runs `store clean`, `sync hgnc` and `key list` through `call_tool` over stdio, then over HTTP:
+Over HTTP, the server refuses `sync`, `store clean`, `--fresh` and file saves. The `key` commands are refused over both, so an agent cannot read, set or remove your keys. This exchange needs `jq` and `curl`, and runs `store clean`, `sync hgnc` and `key list` through `call_tool` over stdio, then over HTTP:
 
 <Example id="mcp-writes" />
 

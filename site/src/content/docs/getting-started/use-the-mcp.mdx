@@ -4,7 +4,7 @@ description: Connect BioMCP 1.0 to Claude, ChatGPT or another AI app, ask your f
 goal: The reader connects BioMCP to an AI app, asks a first question, and can tell a good answer from an incomplete one.
 reader: A clinician or researcher who uses an AI app such as Claude or ChatGPT and has never set up an MCP server
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../../components/Example.astro';
 import InstallLine from '../../../components/InstallLine.astro';
@@ -12,7 +12,7 @@ import Fact from '../../../components/Fact.astro';
 
 MCP, the Model Context Protocol, is the way an AI app such as Claude or ChatGPT uses outside tools. BioMCP <Fact k="version" /> is an MCP server: once you connect it, your app can look up genes, variants, drugs, trials and articles in <Fact k="counts.sources" /> public sources while it answers you. Each reply names the sources it read, so you can check where an answer came from.
 
-This page takes you from nothing to a first useful answer. Connect once, then ask in plain English.
+This page takes you from nothing to a first useful answer. Connect once, then ask in plain English. Once connected, BioMCP lists <Fact k="counts.mcp_tools" /> tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront.
 
 Your question's words and identifiers go over the network to the public sources that answer it, such as ClinicalTrials.gov and PubMed. Do not put names, record numbers or other identifying patient data in a question.
 
@@ -90,9 +90,23 @@ A reply that would have read one of them lists it in `sources` as `skipped`, wit
 
 ## Run your own server
 
-Running BioMCP yourself needs no account. Your app starts the `biomcp` program on your own computer and talks to it directly, and the program sends each lookup to the public sources. You need a terminal for the first two steps.
+Running BioMCP yourself needs no account. Your app starts the `biomcp` program on your own computer and talks to it directly, and the program sends each lookup to the public sources.
 
-### 1. Install BioMCP
+### Claude Desktop without a terminal
+
+On macOS or Windows, install the desktop extension without opening a terminal. Download the `.mcpb` file for your computer from the [latest release](https://github.com/genomoncology/biomcp/releases/latest) and open it with Claude Desktop:
+
+- **macOS on Apple silicon (M1, M2, M3, M4):** `biomcp-macosx_11_0_arm64.mcpb`
+- **macOS on Intel:** `biomcp-macosx_11_0_x86_64.mcpb`
+- **Windows (`x86_64`):** `biomcp-win_amd64.mcpb`
+
+There is no Linux `.mcpb`. See [Add BioMCP to Claude Desktop](/getting-started/mcp-clients/claude-desktop/) for details.
+
+### Other apps (terminal setup)
+
+For Linux, Claude Code, Cursor, VS Code, Codex or manual Claude Desktop configuration, use a terminal for the first two steps.
+
+#### 1. Install BioMCP
 
 <InstallLine />
 
@@ -100,9 +114,9 @@ Check that it runs:
 
 <Example id="version" />
 
-[Install](/getting-started/installation/) has the other channels: PyPI, Homebrew, a container and a desktop extension. It also covers a shell that says `command not found`.
+[Install](/getting-started/installation/) has the other channels: PyPI, Homebrew, a container and the desktop extension. It also covers a shell that says `command not found`.
 
-### 2. Print the configuration
+#### 2. Print the configuration
 
 `biomcp mcp-config` prints the entry an app needs to start the server. It holds the full path of your installed program and one argument, `serve`:
 
@@ -110,9 +124,9 @@ Check that it runs:
 
 The output above shows `/home/you/.local/bin/biomcp`; yours names your own path.
 
-### 3. Add it to your app
+#### 3. Add it to your app
 
-**Claude Desktop.** Choose Settings, Developer, Edit Config. Merge the `biomcp` entry into the `mcpServers` object of the file that opens, keep any servers already there, then quit and reopen Claude Desktop. On macOS and Windows you can skip steps 1 and 2 and install the desktop extension instead: download the `.mcpb` file for your computer from the [latest release](https://github.com/genomoncology/biomcp/releases/latest) and open it with Claude Desktop. [Add BioMCP to Claude Desktop](/getting-started/mcp-clients/claude-desktop/) has both routes.
+**Claude Desktop.** Choose Settings, Developer, Edit Config. Merge the `biomcp` entry into the `mcpServers` object of the file that opens, keep any servers already there, then quit and reopen Claude Desktop. [Add BioMCP to Claude Desktop](/getting-started/mcp-clients/claude-desktop/) covers the hosted connector, desktop extension and JSON routes.
 
 **Claude Code.** Run `claude mcp add biomcp -- PATH serve`, where `PATH` is the `command` path from step 2. The BioMCP plugin is the other route. It starts the program you installed in step 1 and also teaches Claude the commands. Type these two lines inside Claude Code, not in the terminal:
 
@@ -123,55 +137,67 @@ The output above shows `/home/you/.local/bin/biomcp`; yours names your own path.
 
 **Any other app that starts a local MCP server.** These are often called stdio servers. Give the app the `command` path from step 2 and the single argument `serve`. Most apps take the `mcpServers` entry as printed. [Connect an agent](/getting-started/mcp-clients/) has a page each for Cursor, VS Code and Codex.
 
-### 4. Check the connection
+#### 4. Check the connection
 
-Ask your app: "Use BioMCP to get the gene BRAF." When the app answers with the BRAF record, the connection works. To test the server without the app, run this in a terminal. It starts the server, sends one search for BRAF the way an app does, and needs the `jq` program:
-
-<Example id="mcp-call" />
+Ask your app: "Use BioMCP to get the gene BRAF." When the app answers with the BRAF record, the connection works. To test a local server from a terminal without an app, follow [Check that the server answers](/getting-started/mcp-clients/check-connection/).
 
 ## Ask your first questions
 
-Ask in your own words. Your app turns each question into one or more BioMCP commands, reads the replies and writes its answer from them. The app's wording varies from one chat to the next, but the facts under it should match what BioMCP returned.
-
-Each example below gives a question, the command BioMCP runs for it, and part of a recorded reply from the live sources. You do not run these commands; your app does. Here they filter the reply with `jq`, a program that picks fields out of a reply, to keep it short. Rows, counts and dates change as the sources update.
+Ask in your own words. Your app uses `search_tools` to find the matching BioMCP tool, calls `call_tool` to fetch the record, reads the reply and writes its answer from it. Your app's wording varies from one chat to the next, and rows, counts and dates change as the sources update, but the facts under it should match what BioMCP returned.
 
 ### A gene
 
-"Use BioMCP to look up the BRAF gene. Which sources answered?"
+**You:** "Use BioMCP to look up the BRAF gene. Which sources answered?"
 
-<Example id="qs-get-gene" />
+> **Assistant:** **BRAF** (`HGNC:1097`) is *B-Raf proto-oncogene, serine/threonine kinase*, located at `7q34`.
+>
+> **Sources:** HGNC (`ok`), MyGene.info (`ok`), and OncoKB (`skipped`: `no-key`). Reply status: `complete`.
 
-A good answer gives the gene's official symbol and identifier, HGNC:1097 here, and says which sources answered. In this run HGNC and MyGene.info answered and OncoKB was skipped because it needs a key of your own, which only a server you run yourself can use. The reply is still `complete`, because a skipped source is reported in the sources list, not in the status.
+A good answer gives the gene's official symbol and identifier, `HGNC:1097` here, and says which sources answered. In this lookup HGNC and MyGene.info answered and OncoKB was skipped because it needs a key of your own, which only a server you run yourself can use. The reply is still `complete`, because a skipped source is reported in the sources list, not in the status.
 
 ### A variant
 
-"What does ClinVar say about BRAF V600E? Give me the record number."
+**You:** "What does ClinVar say about BRAF V600E? Give me the record number."
 
-<Example id="variant-clinvar" />
+> **Assistant:** ClinVar record **`VCV000013961`** reports three separate classifications for BRAF V600E:
+>
+> - **Germline:** Conflicting classifications of pathogenicity
+> - **Somatic clinical impact:** Tier I - Strong
+> - **Oncogenicity:** Oncogenic
 
-A good answer keeps ClinVar's own wording and its record, VCV000013961, and keeps ClinVar's three kinds of classification apart: germline (the variant's role in inherited disease), somatic clinical impact and oncogenicity. The three can differ, as they do here. They are the classifications ClinVar reports from its submitters, not advice about a patient.
+A good answer keeps ClinVar's own wording and its record, `VCV000013961`, and keeps ClinVar's three kinds of classification apart: germline (the variant's role in inherited disease), somatic clinical impact and oncogenicity. The three can differ, as they do here. They are the classifications ClinVar reports from its submitters, not advice about a patient.
 
 ### A drug label
 
-"What is Zelboraf approved for, according to its FDA label? Quote the label and give its revision date."
+**You:** "What is Zelboraf approved for, according to its FDA label? Quote the label and give its revision date."
 
-<Example id="drug-label-text" />
+> **Assistant:** From the FDA drug label (`openfda-label`, revised `2026-08-28`):
+>
+> "1 INDICATIONS AND USAGE ZELBORAF ® is a kinase inhibitor indicated for the treatment of patients with unresectable or metastatic melanoma with BRAF V600E mutation as detected by an FDA-approved test."
 
-A good answer quotes the label section, says which label and revision it read, and does not add indications from memory. The example prints only the first sentence of the section. The label says more, so ask the app to quote the whole section before you rely on it.
+A good answer quotes the label section, says which label and revision it read, and does not add indications from memory. The excerpt above shows the first sentence of the section. The label says more, so ask the app to quote the whole section before you rely on it.
 
 ### Trials
 
-"Find recruiting trials for melanoma with BRAF V600E. List the NCT numbers."
+**You:** "Find recruiting trials for melanoma with BRAF V600E. List the NCT numbers."
 
-<Example id="trial-search" />
+> **Assistant:** ClinicalTrials.gov returned recruiting trials including:
+>
+> - `NCT06708663` — Recruiting, Phase 1 / Phase 2 (updated `2026-04-16`)
+> - `NCT07562841` — Recruiting, Phase 1 (updated `2026-09-21`)
+> - `NCT06887088` — Recruiting, Phase 2 (updated `2025-10-01`)
 
 A good answer lists each trial's NCT number, status and phase as ClinicalTrials.gov gives them, so you can open the registry record yourself. A listing says a trial is registered. It does not say a patient is eligible.
 
 ### Articles
 
-"Find articles about BRAF V600E. Give me the PubMed IDs."
+**You:** "Find articles about BRAF V600E. Give me the PubMed IDs."
 
-<Example id="lit-search" />
+> **Assistant:** PubMed returned matching articles including:
+>
+> - `PMID 36582791` — *Resistance mechanisms in BRAF(V600E) paediatric high-gra…*
+> - `PMID 22281684` — *Unresponsiveness of colon cancer to BRAF(V600E) inhibiti…*
+> - `PMID 39596583` — *BRAF V600E-Mutant Acute Myeloid Leukemia: A Case Series …*
 
 A good answer gives a PubMed ID for every article it names. Ask the app to read an abstract before you rely on its summary of one.
 
@@ -185,7 +211,7 @@ A good answer gives a PubMed ID for every article it names. Ask the app to read 
 
 **Ask for one section.** A record comes back small, and the detail is in named sections: a gene's pathways, a variant's ClinVar classifications, a drug label's boxed warning. Ask for the part you want, such as "show the pathways for BRAF":
 
-<Example id="gene-sections" />
+> **Assistant:** From Reactome, pathways for BRAF include `R-HSA-1295596` (Spry regulation of FGF signaling), `R-HSA-170968` (Frs2-mediated activation), `R-HSA-170984` (ARMS-mediated activation), `R-HSA-187706` (Signalling to p38 via RIT and RIN) and `R-HSA-5673000` (RAF activation).
 
 **Read the notices.** A reply can carry a notice from a source, for example that the answer came from a local copy made on a given date. Ask the app to repeat any notice with its answer.
 
@@ -200,7 +226,9 @@ A good answer gives a PubMed ID for every article it names. Ask the app to read 
 
 An identifier no source knows returns `absent`:
 
-<Example id="qs-absent" status="absent" />
+> **You:** "Use BioMCP to look up the gene NOTAREALGENEXYZ."
+>
+> **Assistant:** BioMCP checked its gene sources and found no record for `NOTAREALGENEXYZ` (status: `absent`). Check the identifier or search terms.
 
 Absent and failed are different. Absent means the sources looked and found nothing for that input. Failed means the sources did not answer, or a lookup failed, so a miss could not be confirmed. Neither proves that a gene, a trial or an article does not exist, and an empty search describes one source, one query and its filters. [Read BioMCP results](/results/) explains every status and source outcome.
 

@@ -4,12 +4,12 @@ description: Choose how to add BioMCP 1.0 to an AI client or agent, with one pag
 goal: The reader picks the page for their client or agent, and knows the steps every client shares.
 reader: A developer or researcher who uses an AI agent or desktop assistant and has BioMCP installed
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> runs as an MCP server with `biomcp serve`, so an AI client can call BioMCP as tools. For a local client, point it to the installed `biomcp` executable and pass `serve` as an argument. Pick your client below and check it with one tool call. New to MCP? Start with [how to use the MCP](/getting-started/use-the-mcp/).
+BioMCP <Fact k="version" /> runs as an MCP server, so an AI client can call BioMCP as tools. Without a terminal, connect Claude or ChatGPT to the hosted service at `https://biomcp.org/mcp` in [how to use the MCP](/getting-started/use-the-mcp/), or install the Claude Desktop `.mcpb` extension on [Claude Desktop](/getting-started/mcp-clients/claude-desktop/). For a local client, point it to the installed `biomcp` executable and pass `serve` as an argument, then pick your client below and check it with one tool call.
 
 ## Requirements
 
@@ -38,7 +38,7 @@ BioMCP <Fact k="version" /> runs as an MCP server with `biomcp serve`, so an AI 
 
 ## Entity tools
 
-A client that starts plain `biomcp serve` lists <Fact k="counts.mcp_tools" /> tools: <Fact k="mcp_tools" />. To look up BRAF, the agent calls `call_tool` with `{"name":"gene","arguments":{"action":"get","get":{"id":"BRAF"}}}`.
+A client that starts plain `biomcp serve` lists <Fact k="counts.mcp_tools" /> tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront; for example, to look up BRAF the client calls `call_tool` with `{"name":"gene","arguments":{"action":"get","get":{"id":"BRAF"}}}`.
 
 Change the arguments after the `biomcp` command, or a setting in `config.json`, to list other tools:
 
