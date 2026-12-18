@@ -2,14 +2,75 @@
 use biodata::Pmid;
 use biomcp_fetch::{Arg, Endpoint, Freshness, Input, Leg, Read, RequestError, Secret};
 use biomcp_types::{ArticleInput, ArticleSearch, ArticleType};
+/// Marker phrase used to recognize an unmatched hyphenated name-plus-number guidance notice.
+const UNMATCHED_HYPHEN_PHRASE: &str = "was not matched in PubMed titles or abstracts";
+
+/// Whether PubMed reported that an unquoted hyphenated name-plus-number was not matched
+/// in PubMed titles or abstracts.
+pub fn has_unmatched_hyphen(sources: &[biomcp_types::SourceOutcome]) -> bool {
+    sources.iter().any(|source| {
+        source.source == biomcp_types::Source::PubMed
+            && source.notices.iter().any(|notice| {
+                matches!(
+                    notice,
+                    biomcp_types::SourceNotice::RequestGuidance { message, .. }
+                        if message.contains(UNMATCHED_HYPHEN_PHRASE)
+                )
+            })
+    })
+}
+
 /// Search typed selectors and retain the exact provider term for disclosure.
+///
+/// When an unquoted hyphenated name-plus-number query (such as `SERENA-4` or `ADAURA-2`)
+/// returns at most one PubMed All Fields match, verify it in `[Title/Abstract]` alongside
+/// the de-hyphenated spelling (`SERENA4`, `ADAURA2`) so affiliation-only false positives
+/// are not returned as complete matches and unhyphenated trial spellings are still found.
+/// Working searches (`count > 1`, or a single real title/abstract match) and user-quoted
+/// text stay unchanged.
 pub fn search_query(
     leg: &Leg<'_>,
     query: &biomcp_types::ResolvedSearch<ArticleSearch>,
     names: &[String],
     email: Option<&Secret>,
 ) -> (Result<super::SearchIds, RequestError>, String) {
-    let words = query.words();
+    let raw_words = query.words();
+    let term = build_term(query, raw_words.clone(), names);
+    let first_ids = match super::search_ids(leg, &term, query.sort(), email) {
+        Ok(ids) => ids,
+        Err(error) => return (Err(error), term),
+    };
+    if first_ids.count > 1 || leg.remaining().is_zero() {
+        return (Ok(first_ids), term);
+    }
+    let Some((fallback_words, pairs)) = biomcp_types::pubmed_hyphen_fallback(&raw_words) else {
+        return (Ok(first_ids), term);
+    };
+    let fallback_term = build_term(query, fallback_words, names);
+    let mut second_ids = match super::search_ids(leg, &fallback_term, query.sort(), email) {
+        Ok(ids) => ids,
+        Err(error) => return (Err(error), fallback_term),
+    };
+    if first_ids.count == 1
+        && first_ids
+            .ids
+            .first()
+            .is_some_and(|id| second_ids.ids.contains(id))
+    {
+        return (Ok(first_ids), term);
+    }
+    let notice = hyphen_notice(query, &pairs, first_ids.count, second_ids.count > 0);
+    second_ids
+        .notices
+        .push(biomcp_types::SourceNotice::RequestGuidance {
+            data_date: None,
+            message: notice.into(),
+            retry_after_seconds: None,
+        });
+    (Ok(second_ids), fallback_term)
+}
+
+fn build_term(query: &ArticleSearch, words: String, names: &[String]) -> String {
     let group = if names.len() > 1 {
         format!("({})", names.join(" OR "))
     } else {
@@ -22,8 +83,47 @@ pub fn search_query(
     } else {
         format!("{group} AND {words}")
     };
-    let term = filters(query, words);
-    (super::search_ids(leg, &term, query.sort(), email), term)
+    filters(query, words)
+}
+
+fn hyphen_notice(
+    query: &ArticleSearch,
+    pairs: &[(String, String)],
+    first_count: u64,
+    matched: bool,
+) -> String {
+    let names = pairs
+        .iter()
+        .map(|(orig, _)| format!("\"{orig}\""))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let forms = pairs
+        .iter()
+        .map(|(orig, joined)| format!("\"{orig}\"[Title/Abstract] and \"{joined}\"[Title/Abstract]"))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let non_tiab = if first_count == 1 {
+        "; 1 All Fields match was outside titles and abstracts"
+    } else {
+        ""
+    };
+    if matched {
+        format!(
+            "PubMed found no title or abstract matches for {names} (searched {forms}{non_tiab})."
+        )
+    } else {
+        let advice = if query.without_hyphenated_name_numbers().is_some() {
+            format!("Try Europe PMC for full-text mentions, or search without {names}.")
+        } else if first_count == 1 {
+            format!(
+                "Try Europe PMC for full-text mentions, or quote {names} for an exact PubMed All Fields search."
+            )
+        } else {
+            "Try Europe PMC for full-text mentions, or check ClinicalTrials.gov for the trial."
+                .to_owned()
+        };
+        format!("{names} {UNMATCHED_HYPHEN_PHRASE} (searched {forms}{non_tiab}). {advice}")
+    }
 }
 fn filters(query: &ArticleSearch, words: String) -> String {
     let mut parts: Vec<String> = (!words.is_empty()).then_some(words).into_iter().collect();

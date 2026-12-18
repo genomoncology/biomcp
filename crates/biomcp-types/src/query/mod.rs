@@ -2,10 +2,15 @@
 mod article;
 mod article_filter;
 mod article_get;
+mod article_hyphen;
 mod article_strict;
 mod article_supplement;
 pub use article::{ArticleSearch, ArticleSort, ArticleSource, ArticleType, RetractionFilter};
 pub use article_filter::ArticleFilter;
+pub use article_hyphen::{
+    dehyphenated_name_number, europepmc_hyphen_phrase, is_hyphenated_name_number,
+    pubmed_hyphen_fallback,
+};
 pub use article_supplement::{ArticleSupplement, SheetRows};
 mod article_pdf;
 pub use article_pdf::ArticlePdf;

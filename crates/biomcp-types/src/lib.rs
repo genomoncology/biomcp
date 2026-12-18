@@ -46,6 +46,8 @@ pub use query::{ArticleEdges, EdgeSource};
 pub use query::{ArticleEvidence, ArticlePdf, ArticleRecommend};
 pub use query::{
     ArticleFilter, ArticleSearch, ArticleSort, ArticleSource, ArticleType, RetractionFilter,
+    dehyphenated_name_number, europepmc_hyphen_phrase, is_hyphenated_name_number,
+    pubmed_hyphen_fallback,
 };
 pub use query::{ArticleGet, ArticleSection, ArticleSectionWord};
 pub use query::{ArticleSupplement, ArticleText, SheetRows};

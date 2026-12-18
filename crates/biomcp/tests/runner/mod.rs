@@ -10,6 +10,7 @@ mod protein_commands;
 tool_only! { mod trial_condition; }
 tool_only! { pub(super) mod other_source_value_proof; }
 mod article_abstract;
+mod article_hyphen;
 mod article_lean;
 mod article_pools;
 mod article_save;
@@ -324,6 +325,7 @@ pub(super) fn protocol_trials() -> Vec<Trial> {
     trials.extend(corporate::trials());
     trials.extend(drug_identity::trials());
     trials.extend(source_queries::trials());
+    trials.extend(article_hyphen::trials());
     trials.extend(key_registration::trials());
     trials.extend(pdf::trials());
     trials.push(skill::trial());

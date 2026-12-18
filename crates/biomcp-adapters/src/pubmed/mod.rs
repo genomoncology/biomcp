@@ -239,7 +239,7 @@ fn summaries_reply(
 }
 
 mod query;
-pub use query::{open_access, resolve_ids, search_dois, search_query};
+pub use query::{has_unmatched_hyphen, open_access, resolve_ids, search_dois, search_query};
 
 /// Complete source policy and command declaration.
 pub(crate) mod decl;

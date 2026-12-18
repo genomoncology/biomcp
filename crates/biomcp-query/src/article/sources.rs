@@ -409,11 +409,12 @@ fn europe_search<'a>(
 ) -> ResultLeg {
     let leg = cx.fetch.leg(&europepmc::SPEC, deadline).fresh(cx.fresh);
     let start = leg.remaining();
-    let (result, term) = europepmc::search_query(&leg, query);
+    let (result, term, notices) = europepmc::search_query(&leg, query);
     let elapsed = start.saturating_sub(leg.remaining());
     let error = result.as_ref().err().copied();
     let mut outcome = status::source(Source::EuropePmc, leg.finish(), error);
     outcome.term = Text::new(&term).ok();
+    outcome.notices.extend(notices);
     let mut dropped = false;
     let mut problems = Vec::new();
     let items = match result {

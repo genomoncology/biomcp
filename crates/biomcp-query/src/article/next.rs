@@ -181,16 +181,40 @@ pub(super) fn search(
     partial: bool,
     out: &mut Outcome,
 ) {
-    if out.sources.iter().any(|source| {
-        source.notices.iter().any(|notice| match notice {
-            biomcp_types::SourceNotice::NotFoundWords { .. } => true,
-            biomcp_types::SourceNotice::PubmedWarning { name, phrases } => {
-                matches!(name.as_str(), "quotedphrasesnotfound" | "phrasesignored")
-                    && !phrases.is_empty()
-            }
-            _ => false,
+    let unmatched_hyphen = biomcp_adapters::pubmed::has_unmatched_hyphen(&out.sources);
+    if unmatched_hyphen {
+        if !query
+            .sources()
+            .contains(&biomcp_types::ArticleSource::Europepmc)
+        {
+            push(
+                &mut out.next,
+                StepKind::Disambiguate,
+                &[Source::EuropePmc],
+                Request::SearchArticle(query.with_source(biomcp_types::ArticleSource::Europepmc)),
+            );
+        }
+        if let Some(broader) = query.without_hyphenated_name_numbers() {
+            push(
+                &mut out.next,
+                StepKind::Disambiguate,
+                &search_sources(&broader),
+                Request::SearchArticle(broader),
+            );
+        }
+    }
+    if !unmatched_hyphen
+        && out.sources.iter().any(|source| {
+            source.notices.iter().any(|notice| match notice {
+                biomcp_types::SourceNotice::NotFoundWords { .. } => true,
+                biomcp_types::SourceNotice::PubmedWarning { name, phrases } => {
+                    matches!(name.as_str(), "quotedphrasesnotfound" | "phrasesignored")
+                        && !phrases.is_empty()
+                }
+                _ => false,
+            })
         })
-    }) && let Some(strict) = query.strict_pubmed()
+        && let Some(strict) = query.strict_pubmed()
     {
         out.next.insert(
             0,

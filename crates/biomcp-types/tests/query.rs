@@ -228,3 +228,128 @@ fn strict_pubmed_preserves_boolean_phrases_parens_fields_and_skips_connectors() 
         assert_eq!(actual.as_deref(), expected, "input: {input}");
     }
 }
+
+#[test]
+fn hyphenated_name_plus_number_detection_excludes_dates_and_adjectives() {
+    use biomcp_types::{dehyphenated_name_number, is_hyphenated_name_number};
+    for positive in [
+        "SERENA-4",
+        "KEYNOTE-189",
+        "DESTINY-Breast04",
+        "MARIPOSA-2",
+        "TROPION-Breast-01",
+        "ADAURA-2",
+        "EX-66",
+    ] {
+        assert!(
+            is_hyphenated_name_number(positive),
+            "expected match: {positive}"
+        );
+    }
+    for negative in [
+        "CheckMate",
+        "HER2-negative",
+        "first-line",
+        "non-small",
+        "Dana-Farber",
+        "2024-01",
+        "1-4",
+        "-SERENA-4",
+        "SERENA-",
+        "SERENA--4",
+        "TITLE:SERENA-4",
+    ] {
+        assert!(
+            !is_hyphenated_name_number(negative),
+            "expected non-match: {negative}"
+        );
+    }
+    assert_eq!(
+        dehyphenated_name_number("SERENA-4").as_deref(),
+        Some("SERENA4"),
+        "single hyphen removed"
+    );
+    assert_eq!(
+        dehyphenated_name_number("TROPION-Breast-01").as_deref(),
+        Some("TROPION-Breast01"),
+        "final hyphen before digits removed"
+    );
+}
+
+#[test]
+fn hyphenated_query_rewrites_preserve_quoted_fielded_and_plain_terms() {
+    use biomcp_types::{europepmc_hyphen_phrase, pubmed_hyphen_fallback};
+    assert_eq!(
+        europepmc_hyphen_phrase("SERENA-4").map(|(s, _)| s),
+        Some("(\"SERENA-4\")".to_owned()),
+        "standalone hyphenated token becomes parenthesized phrase"
+    );
+    assert_eq!(
+        europepmc_hyphen_phrase("SERENA-4 camizestrant").map(|(s, _)| s),
+        Some("(\"SERENA-4\") camizestrant".to_owned()),
+        "multi-word query quotes only the hyphenated name"
+    );
+    assert_eq!(
+        europepmc_hyphen_phrase("(SERENA-4 OR SERENA-6)").map(|(s, _)| s),
+        Some("(\"SERENA-4\" OR \"SERENA-6\")".to_owned()),
+        "tokens inside existing parentheses are quoted without extra parens"
+    );
+    for unchanged in [
+        "\"SERENA-4\"",
+        "\"SERENA-4\" camizestrant",
+        "CheckMate 067",
+        "HER2-negative breast cancer",
+        "TITLE:SERENA-4",
+        "(\"EX-66\" OR \"Canonical therapy\")",
+    ] {
+        assert_eq!(
+            europepmc_hyphen_phrase(unchanged),
+            None,
+            "Europe PMC must leave untouched: {unchanged}"
+        );
+        assert_eq!(
+            pubmed_hyphen_fallback(unchanged),
+            None,
+            "PubMed fallback must leave untouched: {unchanged}"
+        );
+    }
+    assert_eq!(
+        pubmed_hyphen_fallback("SERENA-4[tiab]"),
+        None,
+        "already fielded PubMed term stays untouched"
+    );
+    assert_eq!(
+        pubmed_hyphen_fallback("SERENA-4 camizestrant").map(|(s, _)| s),
+        Some(
+            "(\"SERENA-4\"[Title/Abstract] OR \"SERENA4\"[Title/Abstract]) camizestrant".to_owned()
+        ),
+        "PubMed fallback checks both hyphenated and joined title/abstract forms"
+    );
+}
+
+#[test]
+fn without_hyphenated_name_numbers_keeps_only_topical_remainders() {
+    use biomcp_types::ArticleSearch;
+    let with_drug: ArticleSearch =
+        serde_json::from_value(json!({"text": "SERENA-4 camizestrant"})).unwrap();
+    assert_eq!(
+        with_drug
+            .without_hyphenated_name_numbers()
+            .map(|q| q.words()),
+        Some("camizestrant".to_owned()),
+        "dropping SERENA-4 leaves camizestrant"
+    );
+    let alone: ArticleSearch = serde_json::from_value(json!({"text": "SERENA-4"})).unwrap();
+    assert_eq!(
+        alone.without_hyphenated_name_numbers(),
+        None,
+        "dropping sole token yields no search"
+    );
+    let dated_only: ArticleSearch =
+        serde_json::from_value(json!({"text": "SERENA-4", "since": "2024"})).unwrap();
+    assert_eq!(
+        dated_only.without_hyphenated_name_numbers(),
+        None,
+        "date filter alone is not a topical fallback"
+    );
+}

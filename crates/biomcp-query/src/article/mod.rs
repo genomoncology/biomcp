@@ -149,7 +149,7 @@ fn search_keys(cx: &Ctx<'_>, bytes: &[u8]) -> Result<pool::Keys, CacheError> {
     use sha2::{Digest, Sha256};
     let mut keys = pool::key(cx, b"biomcp.article_page/1\0", bytes)?;
     let mut current = Sha256::new();
-    current.update(b"biomcp.article_search_current/3\0");
+    current.update(b"biomcp.article_search_current/4\0");
     current.update(keys.current);
     keys.current = current.finalize().into();
     Ok(keys)

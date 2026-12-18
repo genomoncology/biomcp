@@ -1,20 +1,50 @@
 //! Europe PMC field syntax stays beside its sending adapter.
 use biomcp_fetch::{Leg, RequestError};
 use biomcp_types::{ArticleSearch, ArticleType};
-/// Search typed selectors and retain the exact provider term for disclosure.
+/// Search typed selectors and retain the exact provider term and any query-form guidance.
+///
+/// Europe PMC's Lucene parser splits unquoted hyphenated name-plus-number tokens on the
+/// hyphen (`SERENA-4` becomes `SERENA AND 4`). Rewriting those unquoted tokens as
+/// parenthesized phrases (`("SERENA-4")`) keeps exact phrase matching and relevance order,
+/// while leaving user-quoted text untouched.
 pub fn search_query(
     leg: &Leg<'_>,
     query: &biomcp_types::ResolvedSearch<ArticleSearch>,
-) -> (Result<super::Search, RequestError>, String) {
-    let term = term(query);
-    (super::search(leg, &term, query.sort()), term)
+) -> (
+    Result<super::Search, RequestError>,
+    String,
+    Vec<biomcp_types::SourceNotice>,
+) {
+    let raw_words = query.words();
+    let (words, quoted) = match biomcp_types::europepmc_hyphen_phrase(&raw_words) {
+        Some((rewritten, tokens)) => (rewritten, tokens),
+        None => (raw_words, Vec::new()),
+    };
+    let term = term(query, words);
+    let result = super::search(leg, &term, query.sort());
+    let mut notices = Vec::new();
+    if !quoted.is_empty() && result.is_ok() {
+        let forms = quoted
+            .iter()
+            .map(|token| format!("\"{token}\" as (\"{token}\")"))
+            .collect::<Vec<_>>()
+            .join(", ");
+        notices.push(biomcp_types::SourceNotice::RequestGuidance {
+            data_date: None,
+            message: format!(
+                "Europe PMC splits unquoted hyphenated names, so BioMCP searched {forms}."
+            )
+            .into(),
+            retry_after_seconds: None,
+        });
+    }
+    (result, term, notices)
 }
-fn term(query: &ArticleSearch) -> String {
+fn term(query: &ArticleSearch, words: String) -> String {
     let mut parts = Vec::new();
     if let Some(gene) = query.gene() {
         parts.push(gene.to_string());
     }
-    let words = query.words();
     if !words.is_empty() {
         parts.push(words);
     }

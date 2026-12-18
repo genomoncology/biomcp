@@ -510,6 +510,38 @@ impl ArticleSearch {
         value.0.variant = None;
         Some(value)
     }
+    /// Drop unquoted hyphenated name-plus-number tokens when another topical selector remains.
+    pub fn without_hyphenated_name_numbers(&self) -> Option<Self> {
+        let mut next = self.page(0, None);
+        let mut changed = false;
+        for field in [
+            &mut next.0.text,
+            &mut next.0.variant,
+            &mut next.0.drug,
+            &mut next.0.disease,
+        ] {
+            if let Some(current) = field.as_ref()
+                && let Some(stripped) =
+                    super::article_hyphen::strip_hyphenated_name_numbers(current.as_str())
+            {
+                changed = true;
+                *field = if stripped.is_empty() {
+                    None
+                } else {
+                    Text::new(&stripped).ok()
+                };
+            }
+        }
+        let has_topic = next.0.text.is_some()
+            || next.0.gene.is_some()
+            || next.0.variant.is_some()
+            || next.0.drug.is_some()
+            || next.0.disease.is_some()
+            || next.0.author.is_some()
+            || next.0.journal.is_some()
+            || next.0.affiliation.is_some();
+        (changed && has_topic).then_some(next)
+    }
     /// Restart once per supplied word group, dropping only that group in fixed order.
     /// Gene identity and every other selector remain unchanged.
     pub fn term_drops(&self) -> Vec<Self> {
