@@ -141,6 +141,8 @@ In configuration, set `"mcp_catalog": "full"` or `"mcp_tool_mode": "single"`. A 
 
 Choose exactly one of `query` and `name`. Definitions include inputs, descriptions and annotations. Only `name` accepts `output_schema`. Omit it unless you need the reply schema.
 
+Set `"mcp_compact_research_tools": true` in configuration to add `search` and `fetch` beside `search_tools` and `call_tool` (four tools instead of two). It is `false` by default and leaves full and single lists unchanged.
+
 A client can also request the compact list from a full typed server by including `"biomcp/compactCatalog": true` in `tools/list` request metadata.
 
 ### Typed tools

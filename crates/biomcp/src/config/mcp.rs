@@ -42,6 +42,14 @@ pub(crate) fn mcp_catalog(globals: &Globals, settings: &Settings) -> McpCatalog 
         .unwrap_or_default()
 }
 
+pub(crate) fn mcp_compact_research_tools(settings: &Settings) -> bool {
+    super::configured(settings)
+        .ok()
+        .flatten()
+        .and_then(|file| file.mcp_compact_research_tools)
+        .unwrap_or(false)
+}
+
 pub(crate) fn hosted_bundle_refresh(settings: &Settings) -> Option<Option<std::time::Duration>> {
     let file = super::configured(settings).ok().flatten()?;
     file.hosted_bundle_refresh.unwrap_or(false).then(|| {

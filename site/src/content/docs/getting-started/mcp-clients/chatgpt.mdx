@@ -4,11 +4,11 @@ description: BioMCP 1.0 offers search and fetch MCP tools in the shape ChatGPT r
 goal: The reader knows what BioMCP's search and fetch tools return and what a ChatGPT-style client needs to reach them.
 reader: A developer who wants a research client that expects search and fetch tools to read BioMCP
 kind: how-to
-verified: 2026-12-08
+verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
-Started with `biomcp serve --tool-mode single`, the server lists `search` and `fetch`, two tools that follow the shape ChatGPT research clients expect, besides the `biomcp` tool. Both only read. A plain `biomcp serve` lists `search_tools` and `call_tool` instead, so a client that looks for `search` and `fetch` needs the option. To set it once, put `"mcp_tool_mode": "single"` in `config.json`.
+A plain `biomcp serve` lists `search_tools` and `call_tool` by default. To add `search` and `fetch`, two read-only tools that follow the shape ChatGPT research clients expect, either put `"mcp_compact_research_tools": true` in `config.json` to offer four tools (`search_tools`, `call_tool`, `search` and `fetch`), or start `biomcp serve --tool-mode single` (or set `"mcp_tool_mode": "single"`) to list `biomcp`, `search` and `fetch`.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ Each result has an `id` that `fetch` accepts, such as `gene HGNC:1097`. Rows wit
 
 To connect ChatGPT to the hosted service, follow the ChatGPT steps in [how to use the MCP](/getting-started/use-the-mcp/#chatgpt).
 
-For a server you run yourself, start `biomcp serve --http --tool-mode single`. This page gives no ChatGPT menu steps. [OpenAI's MCP documentation](https://developers.openai.com/api/docs/mcp) says ChatGPT adds a custom MCP server by its remote URL. BioMCP's HTTP server does not authenticate callers, so a public URL needs a reverse proxy that does.
+For a server you run yourself, set `"mcp_compact_research_tools": true` in `config.json` and start `biomcp serve --http`, or start `biomcp serve --http --tool-mode single`. This page gives no ChatGPT menu steps. [OpenAI's MCP documentation](https://developers.openai.com/api/docs/mcp) says ChatGPT adds a custom MCP server by its remote URL. BioMCP's HTTP server does not authenticate callers, so a public URL needs a reverse proxy that does.
 
 ## Next
 

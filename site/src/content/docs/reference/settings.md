@@ -4,7 +4,7 @@ description: Every setting accepted in BioMCP config.json, with its default and 
 goal: Look up a configuration setting.
 reader: A BioMCP operator or user
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-18
 ---
 
 All top-level settings are optional. [Write config.json](/getting-started/api-keys/config-file/) shows how to select and check a file.
@@ -32,6 +32,7 @@ All top-level settings are optional. [Write config.json](/getting-started/api-ke
 | `http.allowed_hosts` | array of strings | `[]` | `{"http":{"allowed_hosts":["biomcp.example.org"]}}` | Host header allowlist inside the `http` object. See [HTTP setup](/getting-started/remote-http/#3-listen-beyond-loopback). |
 | `keys` | object | Environment fallback where supported | `{"keys":{"ncbi_api_key":"REPLACE_WITH_YOUR_KEY"}}` | Source keys by configured provider name. Use [key set](/reference/commands/key-set/) to write them. |
 | `mcp_catalog` | `"full"`, `"compact"` | compact | `{"mcp_catalog":"full"}` | List the two compact tools or the full tool catalog in typed mode. |
+| `mcp_compact_research_tools` | boolean | false | `{"mcp_compact_research_tools":true}` | Add `search` and `fetch` to the compact MCP tool list. |
 | `mcp_max_calls` | positive integer | 32 | `{"mcp_max_calls":16}` | Maximum calls executing concurrently over stdio. |
 | `mcp_queue_max_calls` | nonnegative integer | 128 | `{"mcp_queue_max_calls":64}` | Maximum queued stdio calls. |
 | `mcp_queue_wait_seconds` | nonnegative integer | 10 | `{"mcp_queue_wait_seconds":5}` | How long a queued stdio call may wait. |

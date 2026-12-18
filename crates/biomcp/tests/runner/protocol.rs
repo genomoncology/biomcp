@@ -130,6 +130,9 @@ fn discovery_trials() -> Vec<Trial> {
         transcript_trial("mcp-typed-discovery/product-default", || {
             typed_discovery::product_default().map_err(Into::into)
         }),
+        transcript_trial("mcp-typed-discovery/compact-research-tools", || {
+            typed_discovery::compact_research_tools().map_err(Into::into)
+        }),
         transcript_trial("mcp-typed-discovery/instructions", || {
             typed_discovery::instructions().map_err(Into::into)
         }),

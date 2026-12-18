@@ -68,6 +68,14 @@ pub(super) fn called(params: &Value) -> bool {
     params.get("name").and_then(Value::as_str) == Some(NAME)
 }
 
+pub(super) fn compact_tools(context: Context<'_>, read_only: bool) -> std::io::Result<Vec<Value>> {
+    let mut tools = tools(read_only);
+    if crate::config::mcp_compact_research_tools(context.settings) {
+        tools.extend(super::research::tools(context.root)?);
+    }
+    Ok(tools)
+}
+
 pub(super) fn tools(read_only: bool) -> Vec<Value> {
     vec![
         search_tool(),

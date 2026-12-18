@@ -19,6 +19,7 @@ http_max_calls: Maximum concurrent HTTP calls.
 http_max_connections: Maximum concurrent HTTP connections.
 keys: Source keys by configured provider name. Use [key set](/reference/commands/key-set/) to write them.
 mcp_catalog: List the two compact tools or the full tool catalog in typed mode.
+mcp_compact_research_tools: Add `search` and `fetch` to the compact MCP tool list.
 mcp_max_calls: Maximum calls executing concurrently over stdio.
 mcp_queue_max_calls: Maximum queued stdio calls.
 mcp_queue_wait_seconds: How long a queued stdio call may wait.

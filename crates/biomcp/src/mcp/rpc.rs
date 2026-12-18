@@ -157,7 +157,7 @@ fn tools(
     let definitions = if !typed {
         protocol::tools(context.root, read_only)
     } else if compact {
-        Ok(discovery::tools(read_only))
+        discovery::compact_tools(context, read_only)
     } else {
         super::typed::tools(context, read_only)
     };

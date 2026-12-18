@@ -1,6 +1,8 @@
 //! The process argument and settings boundary.
 mod mcp;
-pub(crate) use mcp::{hosted_bundle_refresh, mcp_catalog, mcp_skills, mcp_typed_budget};
+pub(crate) use mcp::{
+    hosted_bundle_refresh, mcp_catalog, mcp_compact_research_tools, mcp_skills, mcp_typed_budget,
+};
 pub(crate) mod credentials;
 pub(crate) mod key_file;
 mod pacing;

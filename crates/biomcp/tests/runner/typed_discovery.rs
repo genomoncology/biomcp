@@ -576,6 +576,158 @@ pub(super) fn product_default() -> Result<(), String> {
     Ok(())
 }
 
+/// `mcp_compact_research_tools` adds `search` and `fetch` to compact mode only, off by default.
+pub(super) fn compact_research_tools() -> Result<(), String> {
+    const COMPACT: &[&str] = &["search_tools", "call_tool"];
+    const COMPACT_WITH_RESEARCH: &[&str] = &["search_tools", "call_tool", "search", "fetch"];
+    const SINGLE: &[&str] = &["biomcp", "search", "fetch"];
+
+    for config in [None, Some(json!({"mcp_compact_research_tools": false}))] {
+        let tools = list_product_tools(
+            config.clone(),
+            request(json!("list"), "tools/list", json!({})),
+        )?;
+        if tool_names(&tools) != COMPACT {
+            return Err(format!(
+                "config {config:?}: expected {COMPACT:?}, got {:?}",
+                tool_names(&tools)
+            ));
+        }
+    }
+
+    let single_tools = list_product_tools(
+        Some(json!({"mcp_tool_mode": "single", "mcp_compact_research_tools": true})),
+        request(json!("list"), "tools/list", json!({})),
+    )?;
+    if tool_names(&single_tools) != SINGLE {
+        return Err(format!(
+            "single mode changed with mcp_compact_research_tools: {:?}",
+            tool_names(&single_tools)
+        ));
+    }
+
+    let full_tools = list_product_tools(
+        Some(json!({"mcp_catalog": "full", "mcp_compact_research_tools": true})),
+        request(json!("list"), "tools/list", json!({})),
+    )?;
+    if full_tools.len() != 18 {
+        return Err(format!(
+            "full catalog changed with mcp_compact_research_tools: {} tools",
+            full_tools.len()
+        ));
+    }
+    let meta_compact = list_product_tools(
+        Some(json!({"mcp_catalog": "full", "mcp_compact_research_tools": true})),
+        compact_list()?,
+    )?;
+    if tool_names(&meta_compact) != COMPACT_WITH_RESEARCH {
+        return Err(format!(
+            "compact metadata with mcp_compact_research_tools: expected {COMPACT_WITH_RESEARCH:?}, got {:?}",
+            tool_names(&meta_compact)
+        ));
+    }
+
+    check_compact_research_calls(&single_tools, COMPACT_WITH_RESEARCH)
+}
+
+fn list_product_tools(config: Option<Value>, frame: Value) -> Result<Vec<Value>, String> {
+    let env = Environment::new()
+        .map_err(|e| e.to_string())?
+        .with_product_defaults();
+    if let Some(config) = config {
+        env.config(&config).map_err(|e| e.to_string())?;
+    }
+    let replies = exchange_with_globals(&env, &[frame], &["--offline".into()])?;
+    replies
+        .first()
+        .and_then(|reply| reply.pointer("/result/tools"))
+        .and_then(Value::as_array)
+        .cloned()
+        .ok_or_else(|| format!("missing tools list: {replies:?}"))
+}
+
+fn tool_names(tools: &[Value]) -> Vec<&str> {
+    tools
+        .iter()
+        .filter_map(|tool| tool["name"].as_str())
+        .collect()
+}
+
+fn check_compact_research_calls(single_tools: &[Value], expected: &[&str]) -> Result<(), String> {
+    let replay = fixtures().join("replies/protein/synthetic");
+    let env = Environment::new()
+        .map_err(|e| e.to_string())?
+        .with_product_defaults();
+    env.config(&json!({"mcp_compact_research_tools": true}))
+        .map_err(|e| e.to_string())?;
+    let globals = env.globals(Some(&replay), false);
+    let replies = exchange_with_globals(
+        &env,
+        &[
+            request(json!("list"), "tools/list", json!({})),
+            request(
+                json!("search"),
+                "tools/call",
+                json!({"name": "search", "arguments": {"query": "protein --gene BRAF"}}),
+            ),
+        ],
+        &globals,
+    )?;
+    let listed = reply(&replies, &json!("list"))?
+        .pointer("/result/tools")
+        .and_then(Value::as_array)
+        .ok_or("missing compact tools list")?;
+    if tool_names(listed) != expected {
+        return Err(format!(
+            "compact with mcp_compact_research_tools: expected {expected:?}, got {:?}",
+            tool_names(listed)
+        ));
+    }
+    for research_name in ["search", "fetch"] {
+        let compact_def = listed.iter().find(|tool| tool["name"] == research_name);
+        let single_def = single_tools
+            .iter()
+            .find(|tool| tool["name"] == research_name);
+        if compact_def != single_def {
+            return Err(format!(
+                "compact {research_name} definition differs from single mode: {compact_def:?} != {single_def:?}"
+            ));
+        }
+    }
+    let search_reply = reply(&replies, &json!("search"))?;
+    let search_result = search_reply.get("result").ok_or("missing search result")?;
+    let hit_id = search_result
+        .pointer("/structuredContent/results/0/id")
+        .and_then(Value::as_str)
+        .filter(|id| !id.is_empty())
+        .ok_or_else(|| format!("search returned no fetchable hit id: {search_reply}"))?;
+    if search_result.get("isError") != Some(&json!(false)) {
+        return Err(format!("direct search call errored: {search_reply}"));
+    }
+    let fetch_replies = exchange_with_globals(
+        &env,
+        &[request(
+            json!("fetch"),
+            "tools/call",
+            json!({"name": "fetch", "arguments": {"id": hit_id}}),
+        )],
+        &globals,
+    )?;
+    let fetch_reply = reply(&fetch_replies, &json!("fetch"))?;
+    let fetch_result = fetch_reply.get("result").ok_or("missing fetch result")?;
+    if fetch_result.get("isError") != Some(&json!(false))
+        || fetch_result.pointer("/structuredContent/id") != Some(&json!(hit_id))
+        || fetch_result
+            .pointer("/structuredContent/text")
+            .and_then(Value::as_str)
+            .is_none_or(str::is_empty)
+        || fetch_result.pointer("/structuredContent/metadata/status") != Some(&json!("complete"))
+    {
+        return Err(format!("direct fetch call failed: {fetch_reply}"));
+    }
+    Ok(())
+}
+
 pub(super) fn short_source_routes() -> Result<(), String> {
     let env = Environment::new().map_err(|error| error.to_string())?;
     for (case, name, field, pointer, expected) in [
