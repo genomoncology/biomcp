@@ -138,15 +138,7 @@ impl Reply for Packaging {
     }
 }
 
-/// Whether one set's published products include the brand under the labeler code of one of the
-/// product NDCs given. FDA assigns the code, the part of an NDC before its first hyphen, to one
-/// firm, so a match says the set is that firm's own label of the brand.
-pub fn packaged_by(
-    leg: &Leg<'_>,
-    set: &DrugId,
-    brand: &Text,
-    ndcs: &[String],
-) -> Result<bool, RequestError> {
+fn packaging(leg: &Leg<'_>, set: &DrugId) -> Result<PackagedSet, RequestError> {
     let endpoint = PACKAGING
         .clone()
         .with_path(format!("/dailymed/services/v2/spls/{set}/packaging.json"))
@@ -158,13 +150,48 @@ pub fn packaged_by(
     if found.setid != *set {
         return Err(biomcp_fetch::bad_reply(SPEC.source, Some(200)));
     }
+    Ok(found)
+}
+
+fn distinct_names(products: &[Product]) -> Vec<Text> {
+    let mut seen: Vec<String> = Vec::new();
+    let mut names = Vec::new();
+    for name in products
+        .iter()
+        .filter_map(|product| product.product_name.as_ref())
+    {
+        let key = biomcp_types::DrugNameMatch::identity_key(name.as_str());
+        if !key.is_empty() && !seen.contains(&key) {
+            seen.push(key);
+            names.push(name.clone());
+        }
+    }
+    names
+}
+
+/// The distinct product names DailyMed publishes for one set, in publisher order.
+pub fn product_names(leg: &Leg<'_>, set: &DrugId) -> Result<Vec<Text>, RequestError> {
+    let found = packaging(leg, set)?;
+    Ok(distinct_names(&found.products))
+}
+
+/// The set's distinct published product names when they include the brand under the labeler code
+/// of one of the product NDCs given. FDA assigns the code, the part of an NDC before its first
+/// hyphen, to one firm, so a match says the set is that firm's own label of the brand.
+pub fn packaged_by(
+    leg: &Leg<'_>,
+    set: &DrugId,
+    brand: &Text,
+    ndcs: &[String],
+) -> Result<Option<Vec<Text>>, RequestError> {
+    let found = packaging(leg, set)?;
     let labeler = |ndc: &str| {
         ndc.split_once('-')
             .map(|(code, _)| code.to_owned())
             .filter(|code| !code.is_empty())
     };
     let makers: Vec<String> = ndcs.iter().filter_map(|ndc| labeler(ndc)).collect();
-    Ok(found.products.iter().any(|product| {
+    let matched = found.products.iter().any(|product| {
         product.product_name.as_ref().is_some_and(|name| {
             biomcp_types::DrugNameMatch::same_identity(name.as_str(), brand.as_str())
         }) && product
@@ -172,5 +199,6 @@ pub fn packaged_by(
             .as_ref()
             .and_then(|ndc| labeler(ndc.as_str()))
             .is_some_and(|code| makers.contains(&code))
-    }))
+    });
+    Ok(matched.then(|| distinct_names(&found.products)))
 }

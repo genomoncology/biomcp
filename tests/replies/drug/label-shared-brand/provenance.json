@@ -1,0 +1,94 @@
+{
+ "projection": "openFDA single-set label rows keep only identity, harmonized fields, product data, indications_and_usage, recent_major_changes and package_label_principal_display_panel; every other reply is whole.",
+ "sha256": "SHA-256 of each original reply body as received",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Rybelsus%22%20OR%20openfda.generic_name%3A%22Rybelsus%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Rybelsus",
+   "sha256": "79492754a1bcda008ef80af452d44dab7794aaf402d55f73b8988f8cbb90cdc3",
+   "status": 200,
+   "bytes": 587,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/27f15fac-7d98-4114-a2ec-92494a91da98/packaging.json",
+   "sha256": "9a763b9723f4336b5cbf53492bcde85658715873242025d56eb44d691c3f1bce",
+   "status": 200,
+   "bytes": 3656,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2227f15fac-7d98-4114-a2ec-92494a91da98%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%2227f15fac-7d98-4114-a2ec-92494a91da98%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "e3a709a303a8938a34961f27185c78bc525be651e84f8f22a848454dbd4e2012",
+   "status": 200,
+   "bytes": 181361,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=27f15fac-7d98-4114-a2ec-92494a91da98",
+   "sha256": "21f3e672fa90688e224eaffaaa8d2cb6ad22eb0759ff1ea3c6d3ec11e38273c3",
+   "status": 200,
+   "bytes": 611,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Evkeeza%22%20OR%20openfda.generic_name%3A%22Evkeeza%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Evkeeza",
+   "sha256": "a7d5c783c3936ccd2369e04ac878269ebcc289a0f168c939ca3c099970d27c6d",
+   "status": 200,
+   "bytes": 559,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/73412138-6d8f-4ea6-bb72-a740190470ff/packaging.json",
+   "sha256": "0c76afc1c72188029df90f50acd7ef36ede5c1546dab0abfd398e0cd29a0388e",
+   "status": 200,
+   "bytes": 994,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2273412138-6d8f-4ea6-bb72-a740190470ff%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%2273412138-6d8f-4ea6-bb72-a740190470ff%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "3be9d767b097709c6ea97ba8950eaeb0bc263428e36108670eab318217620753",
+   "status": 200,
+   "bytes": 71459,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

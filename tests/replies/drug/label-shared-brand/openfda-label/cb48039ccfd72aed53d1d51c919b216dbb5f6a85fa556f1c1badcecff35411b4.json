@@ -1,0 +1,268 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/27f15fac-7d98-4114-a2ec-92494a91da98/packaging.json",
+  "exchanges": [
+    {
+      "fetched": 1797610242,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl_version": 14,
+            "products": [
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1715-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1715-90",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.5 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "OZEMPIC",
+                "product_code": "0169-1715"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1704-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "4 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "OZEMPIC",
+                "product_code": "0169-1704"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1709-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "9 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "OZEMPIC",
+                "product_code": "0169-1709"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4303-01",
+                    "package_descriptions": [
+                      "10  in 1 BLISTER PACK"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4303-13",
+                    "package_descriptions": [
+                      "3  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4303-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4303-90",
+                    "package_descriptions": [
+                      "10  in 1 BLISTER PACK"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4303-93",
+                    "package_descriptions": [
+                      "3  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4303-99",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "3 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "RYBELSUS",
+                "product_code": "0169-4303"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4307-01",
+                    "package_descriptions": [
+                      "10  in 1 BLISTER PACK"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4307-13",
+                    "package_descriptions": [
+                      "3  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4307-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "7 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "RYBELSUS",
+                "product_code": "0169-4307"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4314-01",
+                    "package_descriptions": [
+                      "10  in 1 BLISTER PACK"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4314-13",
+                    "package_descriptions": [
+                      "3  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4314-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "14 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "RYBELSUS",
+                "product_code": "0169-4314"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4815-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4815-90",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.5 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "RYBELSUS",
+                "product_code": "0169-4815"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4804-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "4 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "RYBELSUS",
+                "product_code": "0169-4804"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4809-30",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "9 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "oral semaglutide",
+                "product_name": "RYBELSUS",
+                "product_code": "0169-4809"
+              }
+            ],
+            "published_date": "Aug 19, 2026",
+            "title": "OZEMPIC (ORAL SEMAGLUTIDE) TABLET RYBELSUS (ORAL SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+            "setid": "27f15fac-7d98-4114-a2ec-92494a91da98"
+          },
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/27f15fac-7d98-4114-a2ec-92494a91da98/packaging.json"
+          }
+        }
+      }
+    }
+  ]
+}

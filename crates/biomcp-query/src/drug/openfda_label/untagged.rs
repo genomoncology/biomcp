@@ -64,16 +64,20 @@ pub(in crate::drug) fn find(
         copies,
         discovery,
     )
-    .and_then(|(listed, at)| {
+    .and_then(|(listed, at, products)| {
         let mut label = labels.get(at)?.clone();
         // Confirmed as the original packager's, under the copies' application.
         label.0.2 = 0;
-        label.1.name = Some(brand.clone());
+        let matched = products
+            .iter()
+            .find(|name| DrugNameMatch::same_identity(name.as_str(), brand.as_str()));
+        label.1.name = Some(matched.cloned().unwrap_or_else(|| brand.clone()));
         label.1.application_numbers = vec![copies.application.clone()].into();
         let read = read(
             &within(cx, deadline.remaining()),
             queries,
             &label.1,
+            &products,
             listed.get(label.1.id.to_string().as_str()).copied()?,
             discovery,
         )?;
@@ -141,14 +145,14 @@ fn untagged(
 
 type Listed = std::collections::BTreeMap<String, u32>;
 
-/// The application's current sets with their versions, and the place of the newest untagged
-/// label DailyMed confirms as the original packager's.
+/// The application's current sets with their versions, the place of the newest untagged label
+/// DailyMed confirms as the original packager's, and the product names DailyMed lists for it.
 fn confirm(
     cx: &Ctx<'_>,
     labels: &[(Rank, DrugHeader)],
     copies: &Copies<'_>,
     discovery: &mut Outcome,
-) -> Option<(Listed, usize)> {
+) -> Option<(Listed, usize, Vec<Text>)> {
     if copies.makers.is_empty() {
         return None;
     }
@@ -180,8 +184,8 @@ fn confirm(
             if leg.take_report().stale {
                 return Ok(None);
             }
-            if packaged {
-                return Ok(Some((listed, Some(at))));
+            if let Some(products) = packaged {
+                return Ok(Some((listed, Some((at, products)))));
             }
         }
         Ok::<_, RequestError>(Some((listed, None)))
@@ -190,7 +194,7 @@ fn confirm(
     drop(leg.finish());
     command.finish(remaining);
     match found {
-        Ok(Some((listed, at))) => at.map(|at| (listed, at)),
+        Ok(Some((listed, found))) => found.map(|(at, products)| (listed, at, products)),
         Ok(None) | Err(_) => {
             disclose(
                 discovery,
@@ -206,6 +210,7 @@ fn read(
     cx: &Ctx<'_>,
     queries: &[DrugGet],
     label: &DrugHeader,
+    products: &[Text],
     version: u32,
     discovery: &mut Outcome,
 ) -> Option<Vec<Outcome>> {
@@ -217,8 +222,18 @@ fn read(
     for part in &mut parts {
         let header = currency::identity(&mut part.body)?;
         header.application_numbers = label.application_numbers.clone();
+        let notice = super::recovery::apply_products(
+            header,
+            label.name.as_ref(),
+            Some(products),
+            None,
+            &mut part.problems,
+        );
         if header.name.is_none() {
             header.name = label.name.clone();
+        }
+        if let Some(notice) = notice {
+            currency::guide(part, notice);
         }
         currency::disclose(part, currency::Listing::Active(version));
     }

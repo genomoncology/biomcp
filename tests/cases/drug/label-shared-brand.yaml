@@ -1,0 +1,124 @@
+{
+  "feature": "drug-name-get",
+  "story": "Rybelsus shares an untagged openFDA label with Ozempic tablets. DailyMed's packaging record names both brands, so asking for Rybelsus names RYBELSUS and notes OZEMPIC, while a brand with its own label (Evkeeza) gets no shared-label notice and a set-ID read keeps what openFDA publishes.",
+  "verified": "tests/replies/drug/label-shared-brand/provenance.json lists the live openFDA and DailyMed replies of 2026-12-18 with the SHA-256 of each body.",
+  "live_check": "public",
+  "replay": "drug/label-shared-brand",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Rybelsus",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Rybelsus",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+        "/result/identity/name": "RYBELSUS",
+        "/result/identity/version": "14",
+        "/result/identity": {
+          "omits": [
+            "application_numbers"
+          ]
+        },
+        "/sources/0/notices/*/message": {
+          "includes_all_of": [
+            "DailyMed identifies this as the current label set.",
+            "This label also covers OZEMPIC, which DailyMed lists under this set."
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Evkeeza",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Evkeeza",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "73412138-6d8f-4ea6-bb72-a740190470ff",
+        "/result/identity/name": "Evkeeza",
+        "/result/identity/version": "6",
+        "/sources/0/notices": {
+          "count": 2
+        },
+        "/sources/0/notices/*/message": {
+          "includes": "DailyMed identifies this as the current label set."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "27f15fac-7d98-4114-a2ec-92494a91da98",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "27f15fac-7d98-4114-a2ec-92494a91da98",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+        "/result/identity/version": "14",
+        "/result/identity": {
+          "omits": [
+            "name",
+            "application_numbers"
+          ]
+        },
+        "/sources/0/notices": {
+          "count": 1
+        },
+        "/sources/0/notices/*/message": {
+          "excludes": "This label also covers OZEMPIC, which DailyMed lists under this set."
+        }
+      }
+    }
+  ]
+}
