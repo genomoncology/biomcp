@@ -4,6 +4,9 @@ pub(super) type Response = crate::openfda::Envelope<Record>;
 use biodata::DeviceSubmission;
 use serde::Deserialize;
 
+// pma_number and supplement_number must stay the only strictly typed fields of Record:
+// a search page reads any row that fails them as a declined SearchRecord, whose problem
+// names the failing field.
 #[derive(Debug, Deserialize)]
 pub(super) struct Record {
     pub pma_number: biodata::PmaNumber,

@@ -29,12 +29,12 @@ pub(super) fn get(cx: &Ctx<'_>, q: &DiagnosticGet) -> Outcome {
     let leg = cx.fetch.leg(&fda_pma::SPEC, deadline).fresh(cx.fresh);
     let result = fda_pma::get(&leg, q).and_then(|records| {
         let gap = records.revision_gap;
-        selected(&mut out, q, records, cx.fresh)?;
-        Ok(gap)
+        let missing_supplement = selected(&mut out, q, records, cx.fresh)?;
+        Ok((gap, missing_supplement))
     });
-    let (gap, error) = match result {
-        Ok(gap) => (gap, None),
-        Err(error) => (None, Some(error)),
+    let ((gap, missing_supplement), error) = match result {
+        Ok(notes) => (notes, None),
+        Err(error) => ((None, None), Some(error)),
     };
     out.local = error.and_then(status::local);
     let mut source = status::source(Source::FdaPma, leg.finish(), error);
@@ -49,6 +49,9 @@ pub(super) fn get(cx: &Ctx<'_>, q: &DiagnosticGet) -> Outcome {
             biodata::text!("/result")
         };
         status::unread(&mut out, at, Source::FdaPma);
+    }
+    if let Some(note) = missing_supplement {
+        source.guide(note);
     }
     out.sources.push(source);
     if error.is_some() {
@@ -69,7 +72,7 @@ fn selected(
     q: &DiagnosticGet,
     records: fda_pma::Records,
     fresh: bool,
-) -> Result<(), biomcp_fetch::RequestError> {
+) -> Result<Option<String>, biomcp_fetch::RequestError> {
     out.problems.extend(records.problems);
     if let Some(field) = records.identity_conflict {
         crate::status::item(out, false, true, false);
@@ -98,7 +101,29 @@ fn selected(
         crate::status::item(out, found, false, false);
     };
     let Some(row) = selected else {
-        return Ok(());
+        if let Some(supplement) = q.supplement() {
+            if let Some(query) = crate::next::checked(
+                q.with_supplement(None)
+                    .and_then(|base| base.with_section(DiagnosticSection::Supplements)),
+                Source::FdaPma,
+                &mut out.problems,
+            ) {
+                next::push(
+                    out,
+                    StepKind::Configure,
+                    &[Source::FdaPma],
+                    Request::GetDiagnostic(query),
+                    fresh,
+                );
+            }
+            return Ok(Some(format!(
+                "FDA PMA has no supplement {supplement} for {}. List existing supplements with: \
+                 get diagnostic {} supplements --source fda-pma",
+                q.id(),
+                q.id()
+            )));
+        }
+        return Ok(None);
     };
     match q.section() {
         None => card(out, q, row, fresh)?,
@@ -116,7 +141,7 @@ fn selected(
             true,
         ));
     }
-    Ok(())
+    Ok(None)
 }
 fn card(
     out: &mut Outcome,

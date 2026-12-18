@@ -1,6 +1,7 @@
 # 1576 — Device approval searches work at every page size
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0a1e74e781ee118eaaacf5542cf998832179b575
 
 ## Outcome
 

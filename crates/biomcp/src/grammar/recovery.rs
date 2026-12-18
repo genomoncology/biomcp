@@ -195,6 +195,23 @@ pub(super) fn fixed(
             serde_json::json!({"query": query_input, "source": fda_dsc}),
         );
     }
+    if path == ("get", "diagnostic")
+        && matches!(cause.arguments(), [name] if name.as_ref() == "supplement")
+    {
+        let mut candidate = value.clone();
+        let fields = candidate.as_object_mut()?;
+        for key in [
+            "supplement",
+            "find",
+            "section_limit",
+            "section_offset",
+            "bundle_revision",
+        ] {
+            fields.remove(key);
+        }
+        fields.insert("section".into(), Value::String("supplements".into()));
+        return checked(via, path, candidate);
+    }
     if path == ("get", "variant")
         && cause
             .arguments()

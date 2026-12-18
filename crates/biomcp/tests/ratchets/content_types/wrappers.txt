@@ -113,6 +113,7 @@ crates/biomcp-adapters/src/decl/probe.rs::Probe.Get.0 | the endpoint BioMCP's he
 crates/biomcp-adapters/src/decl/probe.rs::Probe.Get.1 | the fixed parameters BioMCP's health probe sends: its own declaration
 crates/biomcp-adapters/src/decl/probe.rs::Probe.GraphQl.0 | the read-only query BioMCP's health probe sends: its own declaration
 crates/biomcp-adapters/src/device_search.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/device_search.rs::Page.consumed | native records the page read, skipped and declined ones included, so the next page starts after them: paging
 crates/biomcp-adapters/src/drugsfda/map.rs::Application | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/drugsfda/mod.rs::Order | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/drugsfda/mod.rs::Order.by_date | whether the approval window alone, with no name or applicant, selects the applications BioMCP asks for

@@ -1,0 +1,62 @@
+feature: diagnostic-pma
+story: An FDA PMA search page with a non-P-number record keeps its valid rows as a partial page, names the declined record in problems, preserves the publisher date notice, and pages past every native row; invalid or absent --supplement lookups on get diagnostic direct the caller to the supplements command.
+live_check: Recorded 2026-12-18 from public openFDA /device/pma.json; original bytes retained in sidecars.
+replay: diagnostic/pma-declined-records
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [search, diagnostic, --source, fda-pma, --decision-from, '2026-11-01', --limit, '50']
+    expect:
+      /status: partial
+      /page/offset: 0
+      /page/returned: 49
+      /page/total: 187
+      /result/items: {count: 49}
+      /result/items/0/header/pma_number: P180040
+      /result/items/48/header/pma_number: P230017
+      /sources/0/state: ok
+      /sources/0/notices/0/data_date: '2026-12-07'
+      /problems:
+        equals:
+          - source: fda-pma
+            record: pma_number:N18286
+            field: pma_number
+            code: record.declined
+      /incomplete/0/code: record.declined
+      /next/*/args:
+        includes: [search, diagnostic, --decision-from, '2026-11-01', --limit, '50', --offset, '50', --source, fda-pma]
+  - run: [get, diagnostic, P170019, --source, fda-pma, --supplement, S999]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/state: ok
+      /sources/0/notices/*/message:
+        includes: "FDA PMA has no supplement S999 for P170019. List existing supplements with: get diagnostic P170019 supplements --source fda-pma"
+      /next/0/kind: configure
+      /next/0/args: [get, diagnostic, P170019, supplements, --source, fda-pma]
+  - run: [get, diagnostic, P170019, --source, fda-pma, --supplement, S01]
+    exit: 2
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --supplement
+      /error/valid_values:
+        includes: "S001..S999; list supplements with: get diagnostic <ID> supplements --source fda-pma"
+      /next/0/kind: configure
+      /next/0/args: [get, diagnostic, P170019, supplements, --source, fda-pma]
+  - mcp_call:
+      name: diagnostic
+      arguments:
+        action: get
+        get: {id: P170019, source: fda-pma, supplement: S01}
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/valid_values:
+        includes: "S001..S999; list supplements with: get diagnostic <ID> supplements --source fda-pma"
+      /next/0/name: diagnostic
+      /next/0/arguments/get: {omits: [supplement]}
+      /next/0/arguments/get/id: P170019
+      /next/0/arguments/get/source: fda-pma
+      /next/0/arguments/get/section: supplements

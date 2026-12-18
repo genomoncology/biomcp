@@ -48,8 +48,9 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
     match result {
         Ok((page, _, counts)) => {
             let returned = page.items.len() as u32;
-            let consumed = returned + skipped;
+            let consumed = page.consumed;
             out.problems = page.problems;
+            out.include_refusals(page.refusals);
             next::candidates(&mut out, q, &page.items, cx.fresh);
             if u64::from(q.offset()) + u64::from(consumed) < page.total && consumed > 0 {
                 next::push(

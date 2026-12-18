@@ -54,6 +54,7 @@ pub(super) fn checked(
                 .then(|| {
                     choices(name, message)
                         .or_else(|| drug_source_sections(verb, entity, name, value))
+                        .or_else(|| diagnostic_supplement_values(verb, entity, name))
                         .or_else(|| accepted(&schema, property))
                 })
                 .flatten()
@@ -170,6 +171,26 @@ pub(super) fn drug_source_sections(
     }
     let source = value.get("source").and_then(Value::as_str)?;
     drug_source_sections_for(source)
+}
+
+/// Explain the native PMA supplement form and the command that lists a PMA's supplements (1576).
+pub(super) fn diagnostic_supplement_values(
+    verb: &str,
+    entity: &str,
+    name: &str,
+) -> Option<Box<[biodata::Text]>> {
+    if (verb, entity, name) != ("get", "diagnostic", "supplement") {
+        return None;
+    }
+    Some(
+        vec![
+            biodata::Text::new(
+                "S001..S999; list supplements with: get diagnostic <ID> supplements --source fda-pma",
+            )
+            .ok()?,
+        ]
+        .into(),
+    )
 }
 
 /// Supported sections for a named `get drug --source` when scoped (`drugsfda`).

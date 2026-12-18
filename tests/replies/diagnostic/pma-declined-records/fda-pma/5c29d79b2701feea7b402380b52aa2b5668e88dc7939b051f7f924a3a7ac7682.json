@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "fda-pma",
+  "url": "https://api.fda.gov/device/pma.json?search=pma_number%3A%22P170019%22%20AND%20supplement_number%3A%22S999%22&limit=100&skip=0",
+  "exchanges": [
+    {
+      "fetched": 1797609370,
+      "status": 404,
+      "content_type": "application/json",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "5c29d79b2701feea7b402380b52aa2b5668e88dc7939b051f7f924a3a7ac7682-0.bin"
+      }
+    }
+  ]
+}

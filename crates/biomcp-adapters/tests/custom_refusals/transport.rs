@@ -1,6 +1,7 @@
 use super::{Check, Refusal, replay::replay};
-use biomcp_adapters::{cpic, faers, interpro, monarch};
+use biomcp_adapters::{cpic, faers, fda_pma, interpro, monarch};
 use biomcp_test_support::wait::machine_wait;
+use biomcp_types::{DiagnosticSearch, ProblemCode, Source, SourceNotice};
 use serde_json::{Value, json};
 use std::time::Duration;
 
@@ -177,6 +178,118 @@ fn report_member_refusal_preserves_native_indexes_and_optional_values() -> Check
                 &[1]
             );
         }
+    }
+    Ok(())
+}
+
+#[test]
+fn pma_search_declines_non_p_number_and_bad_supplement_rows() -> Check {
+    for (bad_row, expected_field, expected_record) in [
+        (
+            json!({"pma_number": "N18286", "supplement_number": "S042", "trade_name": "Gelfoam"}),
+            "pma_number",
+            "pma_number:N18286",
+        ),
+        (
+            json!({"pma_number": "P150013", "supplement_number": "S1000", "trade_name": "Example"}),
+            "supplement_number",
+            "supplement_number:S1000",
+        ),
+    ] {
+        let mut changed = false;
+        let (_root, fetch) = replay("diagnostic/pma-scope", |source, record| {
+            if source == "fda-pma"
+                && let Some(body) = record.pointer_mut("/exchanges/0/body/value")
+                && let Some(body) = body.as_object_mut()
+            {
+                body.insert(
+                    "meta".into(),
+                    json!({"last_updated": "2026-12-07", "results": {"skip": 0, "limit": 2, "total": 3}}),
+                );
+                body.insert(
+                    "results".into(),
+                    json!([
+                        bad_row,
+                        {"pma_number": "P000001", "supplement_number": "", "trade_name": "Example PMA device"}
+                    ]),
+                );
+                changed = true;
+            }
+        })?;
+        assert!(changed, "FDA PMA scope fixture missing");
+        let query: DiagnosticSearch = serde_json::from_value(
+            json!({"source": "fda-pma", "manufacturer": "Example", "limit": 2}),
+        )?;
+        let leg = fetch.leg(
+            &fda_pma::SPEC,
+            fetch.deadline(machine_wait(Duration::from_secs(20))),
+        );
+        let (page, skipped) = fda_pma::search(&leg, &query)?;
+        let report = leg.finish();
+        assert_eq!(skipped, 0, "declined row is not counted as HDE");
+        assert_eq!(page.items.len(), 1, "valid P-number row must be kept");
+        assert_eq!(page.consumed, 2, "consumed advances past declined row");
+        assert_eq!(page.total, 3, "native total is preserved");
+        assert_eq!(
+            page.refusals,
+            Refusal::Refused,
+            "declined row marks refusals"
+        );
+        let problem = page.problems.first().ok_or("missing declined problem")?;
+        assert_eq!(problem.source, Source::FdaPma, "problem source");
+        assert_eq!(problem.field.as_ref(), expected_field, "problem field");
+        assert_eq!(
+            problem.record.as_ref().map(biodata::Text::as_str),
+            Some(expected_record),
+            "problem record names raw offending value"
+        );
+        assert_eq!(
+            problem.code,
+            ProblemCode::RecordDeclined,
+            "problem code must be record.declined"
+        );
+        assert!(
+            report.data_notices.iter().any(|notice| matches!(
+                notice,
+                SourceNotice::RequestGuidance { data_date: Some(date), .. }
+                    if date.to_string() == "2026-12-07"
+            )),
+            "publisher date notice must stay intact on a page with a declined record"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn pma_search_still_fails_unreadable_replies() -> Check {
+    for (results, label) in [
+        (
+            json!([42, {"pma_number": "P000001", "supplement_number": ""}]),
+            "non-object result element must fail",
+        ),
+        (
+            json!([{"pma_number": "P000001", "supplement_number": ""}]),
+            "window count mismatch must fail",
+        ),
+    ] {
+        let mut changed = false;
+        let (_root, fetch) = replay("diagnostic/pma-scope", |source, record| {
+            if source == "fda-pma"
+                && let Some(body) = record.pointer_mut("/exchanges/0/body/value/results")
+            {
+                *body = results.clone();
+                changed = true;
+            }
+        })?;
+        assert!(changed, "FDA PMA scope fixture missing");
+        let query: DiagnosticSearch = serde_json::from_value(
+            json!({"source": "fda-pma", "manufacturer": "Example", "limit": 2}),
+        )?;
+        let leg = fetch.leg(
+            &fda_pma::SPEC,
+            fetch.deadline(machine_wait(Duration::from_secs(20))),
+        );
+        assert!(fda_pma::search(&leg, &query).is_err(), "{label}");
     }
     Ok(())
 }

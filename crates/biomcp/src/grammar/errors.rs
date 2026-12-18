@@ -75,7 +75,7 @@ fn parser_usage(
                 .first()
                 .zip(path.get(1))
                 .and_then(|(verb, entity)| super::validation::schema(verb, entity));
-            let values = scoped_drug_sections(path, argument, args)
+            let values = scoped_values(path, argument, args)
                 .or_else(|| {
                     schema.as_ref().and_then(|schema| {
                         super::validation::accepted(
@@ -380,11 +380,20 @@ fn parser_argument_refusal(
     })
 }
 
-fn scoped_drug_sections(
+fn scoped_values(
     path: &[&str],
     argument: &clap::Arg,
     args: &[std::ffi::OsString],
 ) -> Option<Box<[biodata::Text]>> {
+    if let [verb, entity] = path
+        && let Some(values) = super::validation::diagnostic_supplement_values(
+            verb,
+            entity,
+            argument.get_id().as_str(),
+        )
+    {
+        return Some(values);
+    }
     (path == ["get", "drug"] && argument.get_id().as_str() == "section")
         .then(|| source_flag_value(args))
         .flatten()

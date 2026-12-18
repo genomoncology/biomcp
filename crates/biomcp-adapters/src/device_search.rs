@@ -9,8 +9,12 @@ pub struct Page {
     pub items: Box<[biomcp_types::DiagnosticCandidate]>,
     /// Native submission count.
     pub total: u64,
-    /// Rejected optional source fields.
+    /// Rejected optional source fields, and one problem per declined record.
     pub problems: Vec<Problem>,
+    /// Whether a native record was declined for an unusable identity.
+    pub refusals: crate::Refusal,
+    /// Native records on the page, skipped and declined ones included; the next page starts after them.
+    pub consumed: u32,
 }
 fn literal(value: &biodata::Text) -> String {
     biomcp_types::openfda_phrase(value.as_str())

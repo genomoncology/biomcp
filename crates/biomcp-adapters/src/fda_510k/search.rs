@@ -11,6 +11,7 @@ pub fn expression(q: &DiagnosticSearch) -> String {
 pub fn search(leg: &Leg<'_>, q: &DiagnosticSearch) -> Result<super::SearchPage, RequestError> {
     let (rows, total) =
         crate::device_search::page::<super::raw::Record>(leg, &super::SPEC, q, NAME)?;
+    let consumed = u32::try_from(rows.len()).unwrap_or(u32::MAX);
     let mut problems = Vec::new();
     let mut items = Vec::new();
     for row in rows {
@@ -22,5 +23,7 @@ pub fn search(leg: &Leg<'_>, q: &DiagnosticSearch) -> Result<super::SearchPage, 
         items: items.into(),
         total,
         problems,
+        refusals: crate::Refusal::None,
+        consumed,
     })
 }
