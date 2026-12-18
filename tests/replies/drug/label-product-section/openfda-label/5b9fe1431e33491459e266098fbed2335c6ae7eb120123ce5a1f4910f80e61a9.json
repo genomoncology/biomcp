@@ -1,0 +1,1223 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22tazarotene%22%20OR%20openfda.generic_name%3A%22tazarotene%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797612287,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 18
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20261104",
+              "id": "0237ff39-8e5f-4301-b66a-613482d09cf7",
+              "openfda": {
+                "application_number": [
+                  "NDA021184"
+                ],
+                "brand_name": [
+                  "TAZORAC"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Almirall, LLC"
+                ],
+                "product_ndc": [
+                  "16110-915",
+                  "16110-916"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "spl_id": [
+                  "0237ff39-8e5f-4301-b66a-613482d09cf7"
+                ],
+                "spl_set_id": [
+                  "021744d1-a6d7-4ad6-99c2-7187c24e64c6"
+                ],
+                "package_ndc": [
+                  "16110-915-30",
+                  "16110-915-60",
+                  "16110-916-30",
+                  "16110-916-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0316110915609",
+                  "0316110916606",
+                  "0316110915302",
+                  "0316110916309"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "021744d1-a6d7-4ad6-99c2-7187c24e64c6",
+              "spl_product_data_elements": [
+                "TAZORAC tazarotene tazarotene tazarotene Benzyl alcohol CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) carbomer 1342 edetate disodium GLYCERYL MONO- AND DICAPRYLOCAPRATE mineral oil water sodium thiosulfate sorbitan monooleate sodium hydroxide TAZORAC tazarotene tazarotene tazarotene Benzyl alcohol CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) carbomer 1342 edetate disodium GLYCERYL MONO- AND DICAPRYLOCAPRATE mineral oil water sodium thiosulfate sorbitan monooleate sodium hydroxide"
+              ],
+              "version": "7"
+            },
+            {
+              "effective_time": "20261104",
+              "id": "6c69ffc2-d34b-467d-a686-989b4135988f",
+              "openfda": {
+                "application_number": [
+                  "NDA020600"
+                ],
+                "brand_name": [
+                  "Tazorac"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Almirall, LLC"
+                ],
+                "product_ndc": [
+                  "16110-042",
+                  "16110-833"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "212437",
+                  "212438",
+                  "313199",
+                  "313201"
+                ],
+                "spl_id": [
+                  "6c69ffc2-d34b-467d-a686-989b4135988f"
+                ],
+                "spl_set_id": [
+                  "4e4e4b81-420e-4492-8a74-80b692a80057"
+                ],
+                "package_ndc": [
+                  "16110-833-30",
+                  "16110-833-10",
+                  "16110-042-30",
+                  "16110-042-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0316110042107",
+                  "0316110042305",
+                  "0316110833309",
+                  "0316110833101"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "4e4e4b81-420e-4492-8a74-80b692a80057",
+              "spl_product_data_elements": [
+                "Tazorac tazarotene TAZAROTENE TAZAROTENE BENZYL ALCOHOL ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407 POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE Tazorac tazarotene TAZAROTENE TAZAROTENE ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407 POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE BENZYL ALCOHOL"
+              ],
+              "version": "5"
+            },
+            {
+              "effective_time": "20261016",
+              "id": "c4f37483-d535-4efe-a63e-00db539c3e9f",
+              "openfda": {
+                "application_number": [
+                  "ANDA208662"
+                ],
+                "brand_name": [
+                  "Tazarotene"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Mayne Pharma"
+                ],
+                "product_ndc": [
+                  "68308-745"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313200"
+                ],
+                "spl_id": [
+                  "c4f37483-d535-4efe-a63e-00db539c3e9f"
+                ],
+                "spl_set_id": [
+                  "0296f0e9-f940-45d9-987e-1ee26a7ca961"
+                ],
+                "package_ndc": [
+                  "68308-745-30",
+                  "68308-745-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0368308745307"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "0296f0e9-f940-45d9-987e-1ee26a7ca961",
+              "spl_product_data_elements": [
+                "Tazarotene TAZAROTENE BENZYL ALCOHOL CARBOMER COPOLYMER TYPE A (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM MEDIUM-CHAIN TRIGLYCERIDES MINERAL OIL WATER SODIUM HYDROXIDE SODIUM THIOSULFATE SORBITAN MONOOLEATE TAZAROTENE TAZAROTENE"
+              ],
+              "version": "4"
+            },
+            {
+              "effective_time": "20260518",
+              "id": "1f8c91db-194d-430b-a3b7-1d2e94c7b455",
+              "openfda": {
+                "application_number": [
+                  "ANDA214136"
+                ],
+                "brand_name": [
+                  "Trilitas"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Perfero Pharma, Inc."
+                ],
+                "product_ndc": [
+                  "87143-200"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313201",
+                  "2745155"
+                ],
+                "spl_id": [
+                  "1f8c91db-194d-430b-a3b7-1d2e94c7b455"
+                ],
+                "spl_set_id": [
+                  "1cf1faef-73b8-4ab2-a4c8-521f0bd3fc10"
+                ],
+                "package_ndc": [
+                  "87143-200-30"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "1cf1faef-73b8-4ab2-a4c8-521f0bd3fc10",
+              "spl_product_data_elements": [
+                "Trilitas TAZAROTENE TAZAROTENE TAZAROTENE BENZYL ALCOHOL ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407 POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE"
+              ],
+              "version": "1"
+            },
+            {
+              "effective_time": "20260303",
+              "id": "4c23641b-0092-4d63-e063-6394a90aa62e",
+              "openfda": {
+                "application_number": [
+                  "NDA202428"
+                ],
+                "brand_name": [
+                  "FABIOR"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Mayne Pharma"
+                ],
+                "product_ndc": [
+                  "51862-295"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "1293451",
+                  "1293456"
+                ],
+                "spl_id": [
+                  "4c23641b-0092-4d63-e063-6394a90aa62e"
+                ],
+                "spl_set_id": [
+                  "ae0afed7-1d60-45fd-a08b-8db094618521"
+                ],
+                "package_ndc": [
+                  "51862-295-50",
+                  "51862-295-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "ae0afed7-1d60-45fd-a08b-8db094618521",
+              "spl_product_data_elements": [
+                "FABIOR tazarotene BUTYLATED HYDROXYTOLUENE CETEARETH-12 ANHYDROUS CITRIC ACID DIISOPROPYL ADIPATE LIGHT MINERAL OIL POTASSIUM CITRATE POTASSIUM SORBATE WATER SORBIC ACID TAZAROTENE TAZAROTENE"
+              ],
+              "version": "7"
+            },
+            {
+              "effective_time": "20251219",
+              "id": "4653c9f0-dc97-b1e2-e063-6294a90aaf8b",
+              "openfda": {
+                "application_number": [
+                  "ANDA208258"
+                ],
+                "brand_name": [
+                  "Tazarotene"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1373"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313200"
+                ],
+                "spl_id": [
+                  "4653c9f0-dc97-b1e2-e063-6294a90aaf8b"
+                ],
+                "spl_set_id": [
+                  "478ff059-9d7b-438e-a64e-c853dfac2872"
+                ],
+                "package_ndc": [
+                  "51672-1373-2",
+                  "51672-1373-3"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0351672137328"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "478ff059-9d7b-438e-a64e-c853dfac2872",
+              "spl_product_data_elements": [
+                "Tazarotene Tazarotene BENZYL ALCOHOL CARBOMER COPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM MEDIUM-CHAIN TRIGLYCERIDES MINERAL OIL WATER SODIUM HYDROXIDE SODIUM THIOSULFATE SORBITAN MONOOLEATE TAZAROTENE TAZAROTENE"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20250707",
+              "id": "39620f25-787e-f51b-e063-6294a90a36de",
+              "openfda": {
+                "application_number": [
+                  "ANDA208258"
+                ],
+                "brand_name": [
+                  "Tazarotene"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1374"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313200"
+                ],
+                "spl_id": [
+                  "39620f25-787e-f51b-e063-6294a90a36de"
+                ],
+                "spl_set_id": [
+                  "34d79c31-1568-4797-a4f5-31200c7788db"
+                ],
+                "package_ndc": [
+                  "51672-1374-2"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "34d79c31-1568-4797-a4f5-31200c7788db",
+              "spl_product_data_elements": [
+                "Tazarotene Tazarotene BENZYL ALCOHOL CARBOMER COPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM MEDIUM-CHAIN TRIGLYCERIDES MINERAL OIL WATER SODIUM HYDROXIDE SODIUM THIOSULFATE SORBITAN MONOOLEATE TAZAROTENE TAZAROTENE"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20250310",
+              "id": "3001f737-a4db-b824-e063-6294a90a784e",
+              "openfda": {
+                "application_number": [
+                  "ANDA208662"
+                ],
+                "brand_name": [
+                  "Tazarotene"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Cosette Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "0713-0670",
+                  "0713-0765"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313200",
+                  "314268"
+                ],
+                "spl_id": [
+                  "3001f737-a4db-b824-e063-6294a90a784e"
+                ],
+                "spl_set_id": [
+                  "fa5caf83-29d5-8229-b125-d7736928f132"
+                ],
+                "package_ndc": [
+                  "0713-0670-31",
+                  "0713-0670-60",
+                  "0713-0765-31",
+                  "0713-0765-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "fa5caf83-29d5-8229-b125-d7736928f132",
+              "spl_product_data_elements": [
+                "Tazarotene Tazarotene BENZYL ALCOHOL CARBOMER COPOLYMER TYPE A (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM MEDIUM-CHAIN TRIGLYCERIDES MINERAL OIL WATER SODIUM HYDROXIDE SODIUM THIOSULFATE SORBITAN MONOOLEATE TAZAROTENE TAZAROTENE Tazarotene Tazarotene BENZYL ALCOHOL CARBOMER COPOLYMER TYPE A (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM MEDIUM-CHAIN TRIGLYCERIDES MINERAL OIL WATER SODIUM HYDROXIDE SODIUM THIOSULFATE SORBITAN MONOOLEATE TAZAROTENE TAZAROTENE"
+              ],
+              "version": "8"
+            },
+            {
+              "effective_time": "20250102",
+              "id": "d0c2fbdf-c1f1-43de-93ef-7da5e6279875",
+              "openfda": {
+                "application_number": [
+                  "ANDA213644"
+                ],
+                "brand_name": [
+                  "Tazarotene"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Solaris Pharma Corporation"
+                ],
+                "product_ndc": [
+                  "73473-309",
+                  "73473-310"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313199",
+                  "313201"
+                ],
+                "spl_id": [
+                  "d0c2fbdf-c1f1-43de-93ef-7da5e6279875"
+                ],
+                "spl_set_id": [
+                  "f1c98c4a-f101-4f3c-851a-39c827415c46"
+                ],
+                "package_ndc": [
+                  "73473-309-30",
+                  "73473-309-10",
+                  "73473-310-30",
+                  "73473-310-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "f1c98c4a-f101-4f3c-851a-39c827415c46",
+              "spl_product_data_elements": [
+                "Tazarotene Tazarotene TAZAROTENE TAZAROTENE Tazarotene Tazarotene TAZAROTENE TAZAROTENE"
+              ],
+              "version": "4"
+            },
+            {
+              "effective_time": "20241111",
+              "id": "8ce2c2d8-c335-4873-9394-79896d98a8aa",
+              "openfda": {
+                "application_number": [
+                  "ANDA217075"
+                ],
+                "brand_name": [
+                  "TAZAROTENE"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-2420"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "314268"
+                ],
+                "spl_id": [
+                  "8ce2c2d8-c335-4873-9394-79896d98a8aa"
+                ],
+                "spl_set_id": [
+                  "91264c0a-223c-47b7-b537-071944f25790"
+                ],
+                "package_ndc": [
+                  "72162-2420-3",
+                  "72162-2420-6"
+                ],
+                "original_packager_product_ndc": [
+                  "45802-706"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "91264c0a-223c-47b7-b537-071944f25790",
+              "spl_product_data_elements": [
+                "TAZAROTENE tazarotene TAZAROTENE TAZAROTENE BENZYL ALCOHOL CARBOMER COPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM MEDIUM-CHAIN TRIGLYCERIDES MINERAL OIL WATER SODIUM HYDROXIDE SODIUM THIOSULFATE SORBITAN MONOOLEATE chemical structure"
+              ],
+              "version": "100"
+            },
+            {
+              "effective_time": "20240604",
+              "id": "6096a6e0-932a-4eb2-a15a-4fb7b2cd8f67",
+              "openfda": {
+                "application_number": [
+                  "NDA202428"
+                ],
+                "brand_name": [
+                  "tazarotene"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Mayne Pharma Inc."
+                ],
+                "product_ndc": [
+                  "68308-685"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "1293451"
+                ],
+                "spl_id": [
+                  "6096a6e0-932a-4eb2-a15a-4fb7b2cd8f67"
+                ],
+                "spl_set_id": [
+                  "0e337598-f589-483f-a2ae-be7c319d7454"
+                ],
+                "package_ndc": [
+                  "68308-685-50"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "0e337598-f589-483f-a2ae-be7c319d7454",
+              "spl_product_data_elements": [
+                "tazarotene tazarotene tazarotene tazarotene BUTYLATED HYDROXYTOLUENE CETEARETH-12 ANHYDROUS CITRIC ACID DIISOPROPYL ADIPATE LIGHT MINERAL OIL POTASSIUM CITRATE POTASSIUM SORBATE WATER SORBIC ACID"
+              ],
+              "version": "3"
+            },
+            {
+              "effective_time": "20240531",
+              "id": "27ddf7ba-f3a2-43ff-83a5-e7c95b355028",
+              "openfda": {
+                "application_number": [
+                  "ANDA217075"
+                ],
+                "brand_name": [
+                  "TAZAROTENE"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-706"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "314268"
+                ],
+                "spl_id": [
+                  "27ddf7ba-f3a2-43ff-83a5-e7c95b355028"
+                ],
+                "spl_set_id": [
+                  "df5d65de-0693-4fd2-b335-f04ab1e201e7"
+                ],
+                "package_ndc": [
+                  "45802-706-94",
+                  "45802-706-96"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "df5d65de-0693-4fd2-b335-f04ab1e201e7",
+              "spl_product_data_elements": [
+                "TAZAROTENE tazarotene TAZAROTENE TAZAROTENE BENZYL ALCOHOL CARBOMER COPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM MEDIUM-CHAIN TRIGLYCERIDES MINERAL OIL WATER SODIUM HYDROXIDE SODIUM THIOSULFATE SORBITAN MONOOLEATE"
+              ],
+              "version": "2"
+            },
+            {
+              "effective_time": "20240529",
+              "id": "7fbab766-c3aa-45d8-a298-321e19bc6104",
+              "openfda": {
+                "application_number": [
+                  "ANDA213079"
+                ],
+                "brand_name": [
+                  "TAZAROTENE"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-2202"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313201"
+                ],
+                "spl_id": [
+                  "7fbab766-c3aa-45d8-a298-321e19bc6104"
+                ],
+                "spl_set_id": [
+                  "aa6fff2f-01c7-4669-be67-07cec82c768a"
+                ],
+                "package_ndc": [
+                  "72162-2202-3"
+                ],
+                "original_packager_product_ndc": [
+                  "45802-442"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "aa6fff2f-01c7-4669-be67-07cec82c768a",
+              "spl_product_data_elements": [
+                "TAZAROTENE tazarotene TAZAROTENE TAZAROTENE BENZYL ALCOHOL ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407 POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE structure"
+              ],
+              "version": "101"
+            },
+            {
+              "effective_time": "20240101",
+              "id": "710d0db0-54af-49fd-b2ed-77582a4b3238",
+              "openfda": {
+                "application_number": [
+                  "ANDA213079"
+                ],
+                "brand_name": [
+                  "TAZAROTENE"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-436",
+                  "45802-442"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313199",
+                  "313201"
+                ],
+                "spl_id": [
+                  "710d0db0-54af-49fd-b2ed-77582a4b3238"
+                ],
+                "spl_set_id": [
+                  "ffd11dee-4266-4201-9573-1e82c2d30a63"
+                ],
+                "package_ndc": [
+                  "45802-436-94",
+                  "45802-436-01",
+                  "45802-442-94",
+                  "45802-442-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "ffd11dee-4266-4201-9573-1e82c2d30a63",
+              "spl_product_data_elements": [
+                "TAZAROTENE tazarotene TAZAROTENE TAZAROTENE BENZYL ALCOHOL ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407 POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE TAZAROTENE tazarotene TAZAROTENE TAZAROTENE BENZYL ALCOHOL ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407 POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE"
+              ],
+              "version": "3"
+            },
+            {
+              "effective_time": "20231129",
+              "id": "0b4b0b29-a411-44a4-e063-6294a90ab3ba",
+              "openfda": {
+                "application_number": [
+                  "ANDA214136"
+                ],
+                "brand_name": [
+                  "TAZAROTENE"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Cosette Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "0713-0804"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313201"
+                ],
+                "spl_id": [
+                  "0b4b0b29-a411-44a4-e063-6294a90ab3ba"
+                ],
+                "spl_set_id": [
+                  "94749b8e-0d00-4257-a660-6d0fc8815fcf"
+                ],
+                "package_ndc": [
+                  "0713-0804-31",
+                  "0713-0804-99"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "94749b8e-0d00-4257-a660-6d0fc8815fcf",
+              "spl_product_data_elements": [
+                "TAZAROTENE tazarotene BENZYL ALCOHOL ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407 POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE TAZAROTENE TAZAROTENE"
+              ],
+              "version": "2"
+            },
+            {
+              "effective_time": "20231129",
+              "id": "0b4ad65c-1d55-3e68-e063-6294a90a8e54",
+              "openfda": {
+                "application_number": [
+                  "ANDA215433"
+                ],
+                "brand_name": [
+                  "TAZAROTENE"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Cosette Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "0713-0805"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "313199"
+                ],
+                "spl_id": [
+                  "0b4ad65c-1d55-3e68-e063-6294a90a8e54"
+                ],
+                "spl_set_id": [
+                  "ecd718fd-c06e-4b3a-8aca-fa51e7c51a66"
+                ],
+                "package_ndc": [
+                  "0713-0805-31",
+                  "0713-0805-99"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "ecd718fd-c06e-4b3a-8aca-fa51e7c51a66",
+              "spl_product_data_elements": [
+                "TAZAROTENE tazarotene POLYETHYLENE GLYCOL 400 POLYSORBATE 40 WATER TROMETHAMINE TAZAROTENE TAZAROTENE BENZYL ALCOHOL ASCORBIC ACID BUTYLATED HYDROXYANISOLE BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM HEXYLENE GLYCOL POLOXAMER 407"
+              ],
+              "version": "2"
+            },
+            {
+              "effective_time": "20230926",
+              "id": "06456968-fe83-2c27-e063-6294a90af3ea",
+              "openfda": {
+                "application_number": [
+                  "NDA211882"
+                ],
+                "brand_name": [
+                  "Arazlo"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Bausch Health US, LLC"
+                ],
+                "product_ndc": [
+                  "0187-2098"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "2267561",
+                  "2267566"
+                ],
+                "spl_id": [
+                  "06456968-fe83-2c27-e063-6294a90af3ea"
+                ],
+                "spl_set_id": [
+                  "d941ff25-c221-4a55-8012-0dcf3bbcbbd1"
+                ],
+                "package_ndc": [
+                  "0187-2098-45",
+                  "0187-2098-03",
+                  "0187-2098-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "d941ff25-c221-4a55-8012-0dcf3bbcbbd1",
+              "spl_product_data_elements": [
+                "Arazlo tazarotene CARBOMER COPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE A (ALLYL PENTAERYTHRITOL CROSSLINKED) DIETHYL SEBACATE EDETATE DISODIUM LIGHT MINERAL OIL METHYLPARABEN PROPYLPARABEN WATER SODIUM HYDROXIDE SORBITAN MONOOLEATE SORBITOL TAZAROTENE TAZAROTENE"
+              ],
+              "version": "5"
+            },
+            {
+              "effective_time": "20200101",
+              "id": "dbee276a-6a2e-4565-a106-09a5bcca8778",
+              "openfda": {
+                "application_number": [
+                  "NDA209354"
+                ],
+                "brand_name": [
+                  "Duobrii"
+                ],
+                "generic_name": [
+                  "HALOBETASOL PROPIONATE AND TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Bausch Health US, LLC"
+                ],
+                "product_ndc": [
+                  "0187-0653"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "HALOBETASOL PROPIONATE",
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "2166089",
+                  "2166094"
+                ],
+                "spl_id": [
+                  "dbee276a-6a2e-4565-a106-09a5bcca8778"
+                ],
+                "spl_set_id": [
+                  "b3f0cdc0-69fd-43d1-baf2-d776a3a20715"
+                ],
+                "package_ndc": [
+                  "0187-0653-01",
+                  "0187-0653-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "91A0K1TY3Z",
+                  "81BDR9Y8PS"
+                ]
+              },
+              "set_id": "b3f0cdc0-69fd-43d1-baf2-d776a3a20715",
+              "spl_product_data_elements": [
+                "Duobrii halobetasol propionate and tazarotene HALOBETASOL PROPIONATE HALOBETASOL TAZAROTENE TAZAROTENE CARBOMER COPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) CARBOMER HOMOPOLYMER TYPE A (ALLYL PENTAERYTHRITOL CROSSLINKED) DIETHYL SEBACATE EDETATE DISODIUM LIGHT MINERAL OIL METHYLPARABEN PROPYLPARABEN WATER SODIUM HYDROXIDE SORBITAN MONOOLEATE SORBITOL"
+              ],
+              "version": "6"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4e4e4b81-420e-4492-8a74-80b692a80057",
+  "exchanges": [
+    {
+      "fetched": 1797612288,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 5,
+              "published_date": "Nov 16, 2026",
+              "title": "TAZORAC (TAZAROTENE) GEL [ALMIRALL, LLC]",
+              "setid": "4e4e4b81-420e-4492-8a74-80b692a80057"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4e4e4b81-420e-4492-8a74-80b692a80057",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

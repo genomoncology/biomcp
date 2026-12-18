@@ -1,0 +1,777 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA208258%22%20OR%20%22ANDA208662%22%20OR%20%22ANDA213079%22%20OR%20%22ANDA213644%22%20OR%20%22ANDA214136%22%20OR%20%22ANDA215433%22%20OR%20%22ANDA217075%22%20OR%20%22NDA020600%22%20OR%20%22NDA021184%22%20OR%20%22NDA202428%22%20OR%20%22NDA211882%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1797612288,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 4
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20191218",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "61350",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/211882s000lbl.pdf",
+                      "date": "20191219",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "61365",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/211882Orig1s000ltr.pdf",
+                      "date": "20191220",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "63246",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/508_211882 tazarotene multidisciplinary prea.pdf",
+                      "date": "19000101",
+                      "type": "Pediatric Medical Review"
+                    },
+                    {
+                      "id": "63844",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/211882Orig1s000TOC.html",
+                      "date": "20200710",
+                      "type": "Review"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA211882",
+              "sponsor_name": "BAUSCH",
+              "openfda": {
+                "application_number": [
+                  "NDA211882"
+                ],
+                "brand_name": [
+                  "ARAZLO"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Bausch Health US, LLC"
+                ],
+                "product_ndc": [
+                  "0187-2098"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "2267561",
+                  "2267566"
+                ],
+                "spl_id": [
+                  "06456968-fe83-2c27-e063-6294a90af3ea"
+                ],
+                "spl_set_id": [
+                  "d941ff25-c221-4a55-8012-0dcf3bbcbbd1"
+                ],
+                "package_ndc": [
+                  "0187-2098-45",
+                  "0187-2098-03",
+                  "0187-2098-10"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "ARAZLO",
+                  "active_ingredients": [
+                    {
+                      "name": "TAZAROTENE",
+                      "strength": "0.045%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "LOTION",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20011011",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "42010",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2001/21-184S001_Tazorac.html",
+                      "date": "20011212",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "4595",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2001/21184s1ltr.pdf",
+                      "date": "20011024",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "14604",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2001/21184s1lbl.pdf",
+                      "date": "20011024",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160916",
+                  "submission_public_notes": "Avage label updated",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "45315",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/021184s008lbl.pdf",
+                      "date": "20160916",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "45350",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/021184Orig1s008ltr.pdf",
+                      "date": "20161109",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "20020930",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "14605",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2002/21184s2lbl.pdf",
+                      "date": "20040527",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "21497",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-184s002_Avage.html",
+                      "date": "20040115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "27021",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2002/21184se1-002ltr.pdf",
+                      "date": "20040527",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170721",
+                  "submission_public_notes": "Label for Avage and Tazorac",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "49052",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/021184s009lbl.pdf",
+                      "date": "20170725",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "49076",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/021184Orig1s009,020600Orig1s009ltr.pdf",
+                      "date": "20170725",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20000929",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "42009",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2000/21-184_Tazorac.html",
+                      "date": "20040328",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "27020",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2000/21184ltr.pdf",
+                      "date": "20000929",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "36313",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2000/21184lbl.pdf",
+                      "date": "20000929",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20131213",
+                  "submission_public_notes": "Tazorac label updated",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "14606",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2013/021184s007lbl.pdf",
+                      "date": "20131217",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "27022",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2013/021184Orig1s007ltr.pdf",
+                      "date": "20131217",
+                      "type": "Letter"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA021184",
+              "sponsor_name": "CHARTWELL RX",
+              "openfda": {
+                "application_number": [
+                  "NDA021184"
+                ],
+                "brand_name": [
+                  "TAZORAC"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Almirall, LLC"
+                ],
+                "product_ndc": [
+                  "16110-915",
+                  "16110-916"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "spl_id": [
+                  "0237ff39-8e5f-4301-b66a-613482d09cf7"
+                ],
+                "spl_set_id": [
+                  "021744d1-a6d7-4ad6-99c2-7187c24e64c6"
+                ],
+                "package_ndc": [
+                  "16110-915-30",
+                  "16110-915-60",
+                  "16110-916-30",
+                  "16110-916-60"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "TAZORAC",
+                  "active_ingredients": [
+                    {
+                      "name": "TAZAROTENE",
+                      "strength": "0.1%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "CREAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB"
+                },
+                {
+                  "product_number": "003",
+                  "reference_drug": "Yes",
+                  "brand_name": "AVAGE",
+                  "active_ingredients": [
+                    {
+                      "name": "TAZAROTENE",
+                      "strength": "0.1%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "CREAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB"
+                },
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "TAZORAC",
+                  "active_ingredients": [
+                    {
+                      "name": "TAZAROTENE",
+                      "strength": "0.05%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "CREAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20120511",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "40179",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/202428lbl.pdf",
+                      "date": "20120515",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "44857",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/202428Orig1s000SumR.pdf",
+                      "date": "20121105",
+                      "type": "Summary Review"
+                    },
+                    {
+                      "id": "10044",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/202428s000ltr.pdf",
+                      "date": "20120516",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "22889",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/202428_fabior_toc.html",
+                      "date": "20121105",
+                      "type": "Review"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA202428",
+              "sponsor_name": "MAYNE PHARMA",
+              "openfda": {
+                "application_number": [
+                  "NDA202428"
+                ],
+                "brand_name": [
+                  "TAZAROTENE",
+                  "FABIOR"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Mayne Pharma Inc.",
+                  "Mayne Pharma"
+                ],
+                "product_ndc": [
+                  "68308-685",
+                  "51862-295"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "1293451",
+                  "1293456"
+                ],
+                "spl_id": [
+                  "6096a6e0-932a-4eb2-a15a-4fb7b2cd8f67",
+                  "4c23641b-0092-4d63-e063-6394a90aa62e"
+                ],
+                "spl_set_id": [
+                  "0e337598-f589-483f-a2ae-be7c319d7454",
+                  "ae0afed7-1d60-45fd-a08b-8db094618521"
+                ],
+                "package_ndc": [
+                  "68308-685-50",
+                  "51862-295-50",
+                  "51862-295-10"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "FABIOR",
+                  "active_ingredients": [
+                    {
+                      "name": "TAZAROTENE",
+                      "strength": "0.1%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "AEROSOL, FOAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170721",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "49053",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020600s009lbl.pdf",
+                      "date": "20170725",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "49077",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/021184Orig1s009,020600Orig1s009ltr.pdf",
+                      "date": "20170725",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "20031202",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "2843",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20600slr003,005ltr.pdf",
+                      "date": "20031208",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "34939",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20600slr003,005_tazorac_lbl.pdf",
+                      "date": "20031208",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20031202",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "25292",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20600slr003,005ltr.pdf",
+                      "date": "20031208",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "34938",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20600slr003,005_tazorac_lbl.pdf",
+                      "date": "20031208",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990617",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "10",
+                  "submission_status": "AP",
+                  "submission_status_date": "20180416",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "53704",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/020600s010lbl.pdf",
+                      "date": "20180417",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "53717",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/020600Orig1s010ltr.pdf",
+                      "date": "20180417",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20110225",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "12821",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2011/020600s008lbl.pdf",
+                      "date": "20110304",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "2844",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/020600s008ltr.pdf",
+                      "date": "20110302",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19970613",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 1",
+                  "submission_class_code_description": "Type 1 - New Molecular Entity",
+                  "application_docs": [
+                    {
+                      "id": "41469",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/97/020600_tazorac_toc.html",
+                      "date": "20030807",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990617",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                }
+              ],
+              "application_number": "NDA020600",
+              "sponsor_name": "CHARTWELL RX",
+              "openfda": {
+                "application_number": [
+                  "NDA020600"
+                ],
+                "brand_name": [
+                  "TAZORAC"
+                ],
+                "generic_name": [
+                  "TAZAROTENE"
+                ],
+                "manufacturer_name": [
+                  "Almirall, LLC"
+                ],
+                "product_ndc": [
+                  "16110-042",
+                  "16110-833"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "TAZAROTENE"
+                ],
+                "rxcui": [
+                  "212437",
+                  "212438",
+                  "313199",
+                  "313201"
+                ],
+                "spl_id": [
+                  "6c69ffc2-d34b-467d-a686-989b4135988f"
+                ],
+                "spl_set_id": [
+                  "4e4e4b81-420e-4492-8a74-80b692a80057"
+                ],
+                "package_ndc": [
+                  "16110-833-30",
+                  "16110-833-10",
+                  "16110-042-30",
+                  "16110-042-10"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "81BDR9Y8PS"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "TAZORAC",
+                  "active_ingredients": [
+                    {
+                      "name": "TAZAROTENE",
+                      "strength": "0.05%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "GEL",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "TAZORAC",
+                  "active_ingredients": [
+                    {
+                      "name": "TAZAROTENE",
+                      "strength": "0.1%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "GEL",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -10,6 +10,8 @@ use biomcp_types::{DrugGet, DrugHeader, ReplyData, Request, Section, Source, Sta
 
 /// How many of the labels that carry the section are offered as next reads.
 const OFFERED: usize = 5;
+/// How many other named products are checked and named in the carrying notice.
+const CHECKED_PRODUCTS: usize = 5;
 
 /// Settle a label read chosen by name, after the read.
 pub(super) fn settle(
@@ -63,6 +65,7 @@ fn elsewhere(cx: &Ctx<'_>, query: &DrugGet, candidates: &[(Rank, DrugHeader)], o
         return;
     }
     let prefix = label_choice::prefixed(candidates).is_some();
+    let other_products = OtherProducts::from_candidates(candidates);
     let Some(mut found) = carriers(cx, query, heading, prefix, out) else {
         let others = total - 1;
         let s = if others == 1 { "" } else { "s" };
@@ -72,6 +75,7 @@ fn elsewhere(cx: &Ctx<'_>, query: &DrugGet, candidates: &[(Rank, DrugHeader)], o
                 "could not check whether the {others} other label{s} under this name carry a {heading} section"
             ),
         );
+        guide(out, other_products.unchecked_notice(others, heading));
         partial(out, biodata::text!("/result/label"));
         return;
     };
@@ -96,7 +100,78 @@ fn elsewhere(cx: &Ctx<'_>, query: &DrugGet, candidates: &[(Rank, DrugHeader)], o
     found.sort_by(|a, b| a.0.cmp(&b.0));
     let mut seen = std::collections::BTreeSet::new();
     found.retain(|(_, header)| seen.insert(header.id.to_string()));
-    let offered = found.len().min(OFFERED);
+    offer_carriers(cx, query, heading, total, &other_products, &found, out);
+}
+
+/// The other FDA products named by the label rule, capped at [`CHECKED_PRODUCTS`].
+struct OtherProducts<'a> {
+    products: Vec<&'a DrugHeader>,
+    is_reference: bool,
+}
+
+impl<'a> OtherProducts<'a> {
+    fn from_candidates(candidates: &'a [(Rank, DrugHeader)]) -> Self {
+        let is_reference = candidates
+            .first()
+            .is_some_and(|((_, reference, ..), _)| *reference == 0);
+        let products = label_choice::analyse(candidates)
+            .map(|a| {
+                a.products
+                    .iter()
+                    .skip(1)
+                    .take(CHECKED_PRODUCTS)
+                    .copied()
+                    .collect()
+            })
+            .unwrap_or_default();
+        Self {
+            products,
+            is_reference,
+        }
+    }
+
+    fn unchecked_notice(&self, others: usize, heading: &str) -> String {
+        if self.products.is_empty() {
+            let s = if others == 1 { "" } else { "s" };
+            format!(
+                "Could not check whether the {others} other label{s} under this name carry a {heading} section."
+            )
+        } else if self.is_reference {
+            format!(
+                "Could not check whether the other FDA reference products under this name carry a {heading} section."
+            )
+        } else {
+            format!(
+                "Could not check whether the other FDA products under this name carry a {heading} section."
+            )
+        }
+    }
+}
+
+/// Disclose carrying named products, add the hint count, and prepend their read commands to `next`.
+fn offer_carriers(
+    cx: &Ctx<'_>,
+    query: &DrugGet,
+    heading: &str,
+    total: usize,
+    other_products: &OtherProducts<'_>,
+    found: &[(Rank, DrugHeader)],
+    out: &mut Outcome,
+) {
+    let carrying_products: Vec<&DrugHeader> = other_products
+        .products
+        .iter()
+        .copied()
+        .filter(|product| found.iter().any(|(_, header)| header.id == product.id))
+        .collect();
+    if !carrying_products.is_empty() {
+        guide(
+            out,
+            carrying_notice(&carrying_products, other_products.is_reference, heading),
+        );
+    }
+    let ordered = ordered_headers(&carrying_products, found);
+    let offered = ordered.len();
     let verb = if found.len() == 1 { "carries" } else { "carry" };
     note(
         out,
@@ -105,13 +180,14 @@ fn elsewhere(cx: &Ctx<'_>, query: &DrugGet, candidates: &[(Rank, DrugHeader)], o
             found.len()
         ),
     );
-    for (_, header) in found.iter().take(OFFERED) {
+    let mut steps = Vec::with_capacity(ordered.len());
+    for header in ordered {
         if let Some(get) = crate::next::checked(
             query.with_native_id(header.id.clone()),
             Source::OpenfdaLabel,
             &mut out.problems,
         ) {
-            out.next.push(crate::next::Step::run(
+            steps.push(crate::next::Step::run(
                 StepKind::Disambiguate,
                 &[Source::OpenfdaLabel],
                 Request::GetDrug(get),
@@ -119,7 +195,79 @@ fn elsewhere(cx: &Ctx<'_>, query: &DrugGet, candidates: &[(Rank, DrugHeader)], o
             ));
         }
     }
+    out.next.splice(0..0, steps);
     partial(out, biodata::text!("/result/label"));
+}
+
+/// Format one carrying product with its name, route (when stated) and set ID.
+fn product_summary(header: &DrugHeader) -> String {
+    let name = header.name.as_ref().map_or("unnamed", |n| n.as_str());
+    let routes: Vec<&str> = header.route.iter().map(|r| r.as_str()).collect();
+    if routes.is_empty() {
+        format!("{name} (set {})", header.id)
+    } else {
+        format!("{name} ({}, set {})", routes.join("/"), header.id)
+    }
+}
+
+/// Notice naming the other FDA products under the name that carry the asked heading.
+fn carrying_notice(products: &[&DrugHeader], is_reference: bool, heading: &str) -> String {
+    let listed: Vec<String> = products.iter().map(|h| product_summary(h)).collect();
+    match (is_reference, products.len()) {
+        (true, 1) => format!(
+            "Another FDA reference product under this name carries a {heading} section: {}.",
+            listed.join("; ")
+        ),
+        (true, _) => format!(
+            "Other FDA reference products under this name carry a {heading} section: {}.",
+            listed.join("; ")
+        ),
+        (false, 1) => format!(
+            "Another FDA product under this name carries a {heading} section: {}.",
+            listed.join("; ")
+        ),
+        (false, _) => format!(
+            "Other FDA products under this name carry a {heading} section: {}.",
+            listed.join("; ")
+        ),
+    }
+}
+
+/// Put carrying named products first, then other carrying labels, up to `OFFERED` unique sets.
+fn ordered_headers<'a>(
+    carrying_products: &[&'a DrugHeader],
+    found: &'a [(Rank, DrugHeader)],
+) -> Vec<&'a DrugHeader> {
+    let mut ordered = Vec::with_capacity(OFFERED);
+    let mut offered_ids = std::collections::BTreeSet::new();
+    for &header in carrying_products {
+        if ordered.len() >= OFFERED {
+            break;
+        }
+        if offered_ids.insert(header.id.to_string()) {
+            ordered.push(header);
+        }
+    }
+    for (_, header) in found {
+        if ordered.len() >= OFFERED {
+            break;
+        }
+        if offered_ids.insert(header.id.to_string()) {
+            ordered.push(header);
+        }
+    }
+    ordered
+}
+
+/// Add a request-guidance notice to the openFDA label source row.
+fn guide(out: &mut Outcome, message: String) {
+    if let Some(source) = out
+        .sources
+        .iter_mut()
+        .find(|s| s.source == Source::OpenfdaLabel)
+    {
+        source.guide(message);
+    }
 }
 
 /// The labels under the name, matched as the lookup matched them, that carry the heading;

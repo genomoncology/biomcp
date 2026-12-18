@@ -1,0 +1,98 @@
+{
+  "feature": "drug-name-get",
+  "story": "When a generic drug name matches several FDA reference products and the shown label lacks the asked section, BioMCP checks the other named products, adds a notice naming any that carry the section with route and set ID, and puts their read commands first in next; when no product carries the section, it says so without inventing a notice or next step.",
+  "verified": "tests/replies/drug/label-product-section/provenance.json lists the live openFDA, Drugs@FDA and DailyMed replies of 2026-12-18 with the SHA-256 of each body. Fluorouracil opens Efudex (TOPICAL, no boxed_warning) while FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b) carries a boxed_warning; tazarotene opens Tazorac (CUTANEOUS) and none of its 17 labels carries a boxed_warning.",
+  "live_check": "public",
+  "replay": "drug/label-product-section",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "fluorouracil",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "fluorouracil",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/incomplete/1/at": "/result/label",
+        "/result/identity/id": "35de1c1c-bef5-46c5-b6f8-ea032147411c",
+        "/result/identity/name": "Efudex",
+        "/result/identity/route": [
+          "TOPICAL"
+        ],
+        "/result/label/state": "empty",
+        "/sources/0/notices/*/message": {
+          "includes": "Another FDA reference product under this name carries a boxed_warning section: FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b)."
+        },
+        "/next": {
+          "count": 5
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+          "label",
+          "--label-section",
+          "boxed_warning",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "tazarotene",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "tazarotene",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete": {
+          "count": 1
+        },
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/result/identity/id": "4e4e4b81-420e-4492-8a74-80b692a80057",
+        "/result/identity/name": "Tazorac",
+        "/result/label/state": "empty",
+        "/result/hint": "Tazorac's label (set 4e4e4b81-420e-4492-8a74-80b692a80057, version 5) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; none of the 17 labels under this name carries a boxed_warning section",
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    }
+  ]
+}

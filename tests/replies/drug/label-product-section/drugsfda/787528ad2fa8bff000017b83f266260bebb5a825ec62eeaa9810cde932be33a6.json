@@ -1,0 +1,1135 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA040278%22%20OR%20%22ANDA040279%22%20OR%20%22ANDA040743%22%20OR%20%22ANDA040798%22%20OR%20%22ANDA076526%22%20OR%20%22ANDA077524%22%20OR%20%22ANDA090368%22%20OR%20%22ANDA202668%22%20OR%20%22ANDA202669%22%20OR%20%22ANDA203609%22%20OR%20%22ANDA210123%22%20OR%20%22ANDA210124%22%20OR%20%22ANDA214845%22%20OR%20%22ANDA215612%22%20OR%20%22ANDA215699%22%20OR%20%22ANDA216494%22%20OR%20%22ANDA216942%22%20OR%20%22ANDA217295%22%20OR%20%22ANDA217676%22%20OR%20%22NDA016831%22%20OR%20%22NDA020985%22%20OR%20%22NDA022259%22%20OR%20%22NDA220201%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1797612284,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 4
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "55",
+                  "submission_status": "AP",
+                  "submission_status_date": "20131212",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "47",
+                  "submission_status": "AP",
+                  "submission_status_date": "20040624",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "33201",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2004/16831slr047_efudex_lbl.pdf",
+                      "date": "20040625",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "501",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/16831slr047ltr.pdf",
+                      "date": "20040625",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "39",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010212",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "37",
+                  "submission_status": "AP",
+                  "submission_status_date": "20000707",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "51",
+                  "submission_status": "AP",
+                  "submission_status_date": "20060510",
+                  "review_priority": "N/A",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "503",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/016831s051ltr.pdf",
+                      "date": "20060516",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "29",
+                  "submission_status": "AP",
+                  "submission_status_date": "19950321",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "43",
+                  "submission_status": "AP",
+                  "submission_status_date": "20021127",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "35",
+                  "submission_status": "AP",
+                  "submission_status_date": "20000405",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "40731",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2000/16831_s035_efudex.pdf",
+                      "date": "20110623",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "27",
+                  "submission_status": "AP",
+                  "submission_status_date": "19861114",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "41",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010703",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "19",
+                  "submission_status": "AP",
+                  "submission_status_date": "19820514",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "33",
+                  "submission_status": "AP",
+                  "submission_status_date": "19981102",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "25",
+                  "submission_status": "AP",
+                  "submission_status_date": "19850314",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "17",
+                  "submission_status": "AP",
+                  "submission_status_date": "19870326",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "31",
+                  "submission_status": "AP",
+                  "submission_status_date": "19930805",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "40730",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/16831_s031_efudex.pdf",
+                      "date": "20110623",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "23",
+                  "submission_status": "AP",
+                  "submission_status_date": "19840504",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "15",
+                  "submission_status": "AP",
+                  "submission_status_date": "19791023",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "19830812",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "13",
+                  "submission_status": "AP",
+                  "submission_status_date": "19771214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "19750630",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "40728",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/16831_s008_efudex.pdf",
+                      "date": "20110623",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "58",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150818",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "19750507",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "20066",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/16831_s011_efudex.pdf",
+                      "date": "20110623",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "56",
+                  "submission_status": "AP",
+                  "submission_status_date": "20130702",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19700729",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "46",
+                  "submission_status": "AP",
+                  "submission_status_date": "20040427",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "13039",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/16831scm046ltr.pdf",
+                      "date": "20040429",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "38",
+                  "submission_status": "AP",
+                  "submission_status_date": "20000620",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "36",
+                  "submission_status": "AP",
+                  "submission_status_date": "20000707",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "28",
+                  "submission_status": "AP",
+                  "submission_status_date": "19881130",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "40729",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/16831_s028_efudex.pdf",
+                      "date": "20110623",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "42",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010830",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "26",
+                  "submission_status": "AP",
+                  "submission_status_date": "19850610",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "40",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010703",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "18",
+                  "submission_status": "AP",
+                  "submission_status_date": "19820310",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "32",
+                  "submission_status": "AP",
+                  "submission_status_date": "19970218",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "24",
+                  "submission_status": "AP",
+                  "submission_status_date": "19840813",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "16",
+                  "submission_status": "AP",
+                  "submission_status_date": "19791218",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "30",
+                  "submission_status": "AP",
+                  "submission_status_date": "19930304",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "20067",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/16831_s030_efudex.pdf",
+                      "date": "20110623",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "22",
+                  "submission_status": "AP",
+                  "submission_status_date": "19830812",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "14",
+                  "submission_status": "AP",
+                  "submission_status_date": "19781121",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "19740919",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "19830314",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "59",
+                  "submission_status": "AP",
+                  "submission_status_date": "20151104",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "12",
+                  "submission_status": "AP",
+                  "submission_status_date": "19771214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "57",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150506",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "10",
+                  "submission_status": "AP",
+                  "submission_status_date": "19750507",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "49",
+                  "submission_status": "AP",
+                  "submission_status_date": "20051013",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "502",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/016831s049ltr.pdf",
+                      "date": "20051019",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "10926",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/016831s049lbl.pdf",
+                      "date": "20051019",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "63",
+                  "submission_status": "AP",
+                  "submission_status_date": "20211014",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "68998",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/016831Orig1s063lbl.pdf",
+                      "date": "20211025",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "69018",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/016831Orig1s063ltr.pdf",
+                      "date": "20211019",
+                      "type": "Letter"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA016831",
+              "sponsor_name": "EXTROVIS",
+              "openfda": {
+                "application_number": [
+                  "NDA016831"
+                ],
+                "brand_name": [
+                  "FLUOROURACIL",
+                  "EFUDEX"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Mylan Pharmaceuticals Inc.",
+                  "Bausch Health US, LLC"
+                ],
+                "product_ndc": [
+                  "0378-4791",
+                  "0187-3204",
+                  "0187-3202",
+                  "0187-3203"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "spl_id": [
+                  "1ff72539-1af5-41bf-8720-1ba12df35abc",
+                  "3375c5f7-9b6f-8ca1-e063-6394a90aaff8"
+                ],
+                "spl_set_id": [
+                  "744737c5-0d96-4214-82ab-6cff016b1ea0",
+                  "35de1c1c-bef5-46c5-b6f8-ea032147411c"
+                ],
+                "package_ndc": [
+                  "0378-4791-06",
+                  "0187-3202-10",
+                  "0187-3202-02",
+                  "0187-3203-10",
+                  "0187-3203-02",
+                  "0187-3204-47"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ],
+                "rxcui": [
+                  "105583",
+                  "213045"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "003",
+                  "reference_drug": "Yes",
+                  "brand_name": "EFUDEX",
+                  "active_ingredients": [
+                    {
+                      "name": "FLUOROURACIL",
+                      "strength": "5%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "CREAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB"
+                },
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "EFUDEX",
+                  "active_ingredients": [
+                    {
+                      "name": "FLUOROURACIL",
+                      "strength": "2%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AT"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "EFUDEX",
+                  "active_ingredients": [
+                    {
+                      "name": "FLUOROURACIL",
+                      "strength": "5% **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "SOLUTION",
+                  "route": "TOPICAL",
+                  "marketing_status": "Discontinued"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150918",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "38457",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/022259s000lbl.pdf",
+                      "date": "20150923",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "46063",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/022259Orig1s000TOC.html",
+                      "date": "20161026",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "46064",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/022259Orig1s000SumR.pdf",
+                      "date": "20161026",
+                      "type": "Summary Review"
+                    },
+                    {
+                      "id": "29486",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/022259Orig1s000ltr.pdf",
+                      "date": "20150922",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220825",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "71990",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/022259Orig1s008ltr.pdf",
+                      "date": "20220901",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "72011",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/022259Orig1s008lbl.pdf",
+                      "date": "20220902",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA022259",
+              "sponsor_name": "HILL DERMACEUTICALS",
+              "openfda": {
+                "application_number": [
+                  "NDA022259"
+                ],
+                "brand_name": [
+                  "TOLAK"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "HILL DERMACEUTICALS, INC."
+                ],
+                "product_ndc": [
+                  "28105-421"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "1669868",
+                  "1669873"
+                ],
+                "spl_id": [
+                  "db3a1489-fcb1-4442-b309-4eb8ad9b9f46"
+                ],
+                "spl_set_id": [
+                  "59de2709-00b8-4f0a-867c-f0dfeb947192"
+                ],
+                "package_ndc": [
+                  "28105-421-40"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "TOLAK",
+                  "active_ingredients": [
+                    {
+                      "name": "FLUOROURACIL",
+                      "strength": "4%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "CREAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "16",
+                  "submission_status": "AP",
+                  "submission_status_date": "20141120",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20021115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010129",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20001027",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "41861",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2000/carac_20985.html",
+                      "date": "20030425",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "26375",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2000/20985ltr.pdf",
+                      "date": "20001027",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35787",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2000/20985lbl.pdf",
+                      "date": "20001027",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "19",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220526",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "71157",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/020985Orig1s019lbl.pdf",
+                      "date": "20220527",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "71161",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/020985Orig1s019ltr.pdf",
+                      "date": "20220527",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "17",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150429",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "20031216",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "14086",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20985slr004_carac_lbl.pdf",
+                      "date": "20031229",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "26376",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20985slr004ltr.pdf",
+                      "date": "20031219",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010702",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250701",
+                  "review_priority": "N/A",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "85813",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/020985Orig1s021lbl.pdf",
+                      "date": "20260504",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "85814",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/020985Orig1s021ltr.pdf",
+                      "date": "20260504",
+                      "type": "Letter"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA020985",
+              "sponsor_name": "EXTROVIS",
+              "openfda": {
+                "application_number": [
+                  "NDA020985"
+                ],
+                "brand_name": [
+                  "FLUOROURACIL"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL CREAM, 0.5%"
+                ],
+                "manufacturer_name": [
+                  "Dr. Reddy's Laboratories Inc."
+                ],
+                "product_ndc": [
+                  "75907-169"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "284191"
+                ],
+                "spl_id": [
+                  "39a2cbc0-f588-5397-e063-6394a90a5390"
+                ],
+                "spl_set_id": [
+                  "37dcfb83-0e7d-d23d-9cd5-afa5bdc30628"
+                ],
+                "package_ndc": [
+                  "75907-169-11"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "CARAC",
+                  "active_ingredients": [
+                    {
+                      "name": "FLUOROURACIL",
+                      "strength": "0.5%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "CREAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260220",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "85113",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220201Orig1s000ltr.pdf",
+                      "date": "20260224",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "85156",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220201Orig1s000lbl.pdf",
+                      "date": "20260225",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA220201",
+              "sponsor_name": "AVYXA HOLDINGS",
+              "openfda": {
+                "application_number": [
+                  "NDA220201"
+                ],
+                "brand_name": [
+                  "FAVLYXA"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Avyxa Pharma, LLC"
+                ],
+                "product_ndc": [
+                  "83831-143",
+                  "83831-164"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "199316",
+                  "2738666",
+                  "2738672",
+                  "2746960"
+                ],
+                "spl_id": [
+                  "9aec73b5-b9e6-45c9-b220-261441da487e"
+                ],
+                "spl_set_id": [
+                  "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b"
+                ],
+                "package_ndc": [
+                  "83831-143-01",
+                  "83831-164-10"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "FAVLYXA",
+                  "active_ingredients": [
+                    {
+                      "name": "FLUOROURACIL",
+                      "strength": "2.5GM/100ML (25MG/ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "INTRAVENOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "FAVLYXA",
+                  "active_ingredients": [
+                    {
+                      "name": "FLUOROURACIL",
+                      "strength": "250MG/10ML (25MG/ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "INTRAVENOUS",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

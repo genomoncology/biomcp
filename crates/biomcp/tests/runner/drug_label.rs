@@ -8,6 +8,7 @@ type Check = Result<(), String>;
 mod dailymed;
 mod holder;
 mod names;
+mod product_section;
 mod published;
 mod untagged;
 
@@ -29,6 +30,7 @@ pub(super) fn trials() -> Vec<Trial> {
     ];
     trials.extend(names::trials());
     trials.extend(holder::trials());
+    trials.extend(product_section::trials());
     trials.extend(untagged::trials());
     trials
 }
