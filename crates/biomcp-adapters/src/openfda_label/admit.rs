@@ -22,6 +22,11 @@ impl From<wire::Record> for Record {
                 is_original_packager: p
                     .optional_fields("openfda.is_original_packager", v.is_original_packager),
                 #[cfg(feature = "fetch")]
+                original_packager_product_ndc: p.optional_fields(
+                    "openfda.original_packager_product_ndc",
+                    v.original_packager_product_ndc,
+                ),
+                #[cfg(feature = "fetch")]
                 route: p.optional_fields("openfda.route", v.route),
             })
             .unwrap_or(Names {
@@ -31,6 +36,8 @@ impl From<wire::Record> for Record {
                 spl_set_id: None,
                 #[cfg(feature = "fetch")]
                 is_original_packager: None,
+                #[cfg(feature = "fetch")]
+                original_packager_product_ndc: None,
                 #[cfg(feature = "fetch")]
                 route: None,
             });

@@ -9,6 +9,7 @@ mod dailymed;
 mod holder;
 mod names;
 mod published;
+mod untagged;
 
 pub(super) fn trials() -> Vec<Trial> {
     // The peer checks literal source label requests and counts reads after retaining all native heading pages.
@@ -28,6 +29,7 @@ pub(super) fn trials() -> Vec<Trial> {
     ];
     trials.extend(names::trials());
     trials.extend(holder::trials());
+    trials.extend(untagged::trials());
     trials
 }
 fn bare_label() -> Check {

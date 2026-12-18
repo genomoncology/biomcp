@@ -36,6 +36,9 @@ pub(super) struct Names {
     /// repackager's copy, which instead names the original product NDC.
     #[cfg(feature = "fetch")]
     pub is_original_packager: Option<Vec<bool>>,
+    /// On a repackager's copy, the original packager's product NDC, such as 0169-4525.
+    #[cfg(feature = "fetch")]
+    pub original_packager_product_ndc: Option<Vec<NativeText>>,
     /// Routes of administration, such as ORAL or TOPICAL.
     #[cfg(feature = "fetch")]
     pub route: Option<Vec<NativeText>>,

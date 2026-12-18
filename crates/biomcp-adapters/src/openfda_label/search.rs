@@ -162,6 +162,32 @@ pub fn search_product(leg: &Leg<'_>, brand: &str, proper: &str) -> Result<Page, 
     });
     Ok(choice_fields(found))
 }
+/// Labels whose `openfda` names are empty and whose own product data begins with the brand,
+/// newest first (1568). A brand mentioned later in that field is another product's label. The
+/// match is by name alone, so it never says whose label one is.
+pub fn search_untagged(leg: &Leg<'_>, brand: &Text) -> Result<Page, RequestError> {
+    let selector = format!(
+        "spl_product_data_elements:{} AND NOT _exists_:openfda.brand_name AND NOT \
+         _exists_:openfda.generic_name",
+        literal(brand.as_str())
+    );
+    let mut found = page(leg, &selector, NAME_PAGE, 0, None)?;
+    let asked: Vec<&str> = brand.as_str().split_whitespace().collect();
+    found.window.rows.retain(|record| {
+        record.0.openfda.brand_name.is_none()
+            && record.0.openfda.generic_name.is_none()
+            && record
+                .0
+                .parts("spl_product_data_elements")
+                .is_some_and(|parts| {
+                    parts.iter().any(|part| {
+                        let words: Vec<&str> = part.split_whitespace().take(asked.len()).collect();
+                        biomcp_types::DrugNameMatch::same_identity(&words.join(" "), brand.as_str())
+                    })
+                })
+    });
+    Ok(choice_fields(found))
+}
 /// A name lookup holds every page until it chooses a label, and a live page of whole labels may
 /// reach the 32 MiB page bound. Choosing reads names and identity only, so the sections go as
 /// each page arrives: eight metformin lookups at once over live-sized pages (54 MB per lookup)

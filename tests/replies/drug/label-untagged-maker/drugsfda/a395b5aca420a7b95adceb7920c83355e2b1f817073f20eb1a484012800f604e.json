@@ -1,0 +1,601 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA215256%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1797600819,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "20240308",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "77770",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215256s011lbl.pdf",
+                      "date": "20240308",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "77775",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215256Orig1s011ltr.pdf",
+                      "date": "20240311",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "80167",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/215256Orig1s011.pdf",
+                      "date": "20241105",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "6",
+                  "submission_status": "AP",
+                  "submission_status_date": "20230214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "73507",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215256Orig1s006lbl.pdf",
+                      "date": "20230215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "73508",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/215256Orig1s006ltr.pdf",
+                      "date": "20230216",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "26",
+                  "submission_status": "AP",
+                  "submission_status_date": "20251014",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "83774",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215256Orig1s026ltr.pdf",
+                      "date": "20251015",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "83779",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215256s026lbl.pdf",
+                      "date": "20251015",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210604",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "TYPE 10",
+                  "submission_class_code_description": "Type 10 - New Indication Submitted as Distinct NDA - Not Consolidated",
+                  "application_docs": [
+                    {
+                      "id": "67724",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf",
+                      "date": "20210607",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "67729",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/215256Orig1s000ltr.pdf",
+                      "date": "20210607",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "69772",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/215256Orig1s000TOC.html",
+                      "date": "20211227",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "24",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250815",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "83106",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215256s024lbl.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "83118",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215256Orig1s024ltr.pdf",
+                      "date": "20250818",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "30",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260129",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "84885",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215256Orig1s030;218316Orig1s002ltr.pdf",
+                      "date": "20260130",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "84943",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s030lbl.pdf",
+                      "date": "20260129",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20230721",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "74868",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/215256Orig1s007ltr.pdf",
+                      "date": "20230724",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "74874",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215256s007lbl.pdf",
+                      "date": "20230724",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "20221223",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "73036",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215256s005lbl.pdf",
+                      "date": "20221227",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "73054",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/215256Orig1s005ltr.pdf",
+                      "date": "20221227",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "29",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260319",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "85452",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215256Orig1s029;218316Orig1s005ltr.pdf",
+                      "date": "20260323",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "85499",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256Orig1s029, 218316Orig1s005lbl.pdf",
+                      "date": "20260824",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "85515",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s029lbl.pdf#page=51",
+                      "date": "20260324",
+                      "type": "Medication Guide"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220824",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "71941",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215256s003lbl.pdf",
+                      "date": "20220829",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "33",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260225",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "85178",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215256Orig1s033,218316Orig1s004ltr.pdf",
+                      "date": "20260227",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "85190",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s033lbl.pdf",
+                      "date": "20260302",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "25",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260618",
+                  "review_priority": "N/A",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "86339",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s025lbl.pdf",
+                      "date": "20260623",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "31",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260505",
+                  "review_priority": "N/A",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "85892",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+                      "date": "20260908",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "86830",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/215256Orig1s031.pdf",
+                      "date": "20260807",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "87161",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215256s031,218316s00ltr.pdf",
+                      "date": "20260908",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "23",
+                  "submission_status": "AP",
+                  "submission_status_date": "20251121",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "84279",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215256Orig1s023ltr.pdf",
+                      "date": "20251124",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "84296",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215256s023lbl.pdf",
+                      "date": "20251125",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "15",
+                  "submission_status": "AP",
+                  "submission_status_date": "20241127",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "80452",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215256Orig1s015ltr.pdf",
+                      "date": "20241129",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "80472",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215256s015lbl.pdf",
+                      "date": "20241203",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "20241101",
+                  "review_priority": "901 REQUIRED",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "80129",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215256Orig1s021ltr.pdf",
+                      "date": "20241105",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "80134",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215256s021lbl.pdf",
+                      "date": "20241105",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA215256",
+              "sponsor_name": "NOVO",
+              "openfda": {},
+              "products": [
+                {
+                  "product_number": "009",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "1MG/0.5ML (1MG/0.5ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "007",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "0.25MG/0.5ML (0.25MG/0.5ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "005",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "2.4MG/0.75ML (2.4MG/0.75ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "011",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "2.4MG/0.75ML (2.4MG/0.75ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "003",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "1MG/0.5ML (1MG/0.5ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "0.25MG/0.5ML (0.25MG/0.5ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "008",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "0.5MG/0.5ML (0.5MG/0.5ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "006",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY HD",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "7.2MG/0.75ML (7.2MG/0.75ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "012",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY FLEXTOUCH",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "9.6MG/3ML (3.2MG/ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "004",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "1.7MG/0.75ML (1.7MG/0.75ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "010",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "1.7MG/0.75ML (1.7MG/0.75ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "WEGOVY",
+                  "active_ingredients": [
+                    {
+                      "name": "SEMAGLUTIDE",
+                      "strength": "0.5MG/0.5ML (0.5MG/0.5ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "SUBCUTANEOUS",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

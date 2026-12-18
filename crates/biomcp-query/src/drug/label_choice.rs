@@ -346,25 +346,28 @@ fn designated(
 }
 
 /// Mark the reply partial when the labels left belong to several applications, when labels
-/// of one application tie on every step, or when the reference step could not be read; the
-/// reason says which.
+/// of one application tie on every step, when the reference step could not be read, or when
+/// only repackaged copies of one application were found; the reason or a notice says which.
 pub(super) fn settle(candidates: &[(Rank, DrugHeader)], out: &mut Outcome) {
     let unchecked = candidates
         .first()
         .is_some_and(|((_, reference, ..), _)| *reference == UNCHECKED);
     let unsettled = analyse(candidates).is_some_and(|a| a.products.len() > 1 || a.newest > 1);
-    if !unsettled && !unchecked {
+    // Copies alone after the recovery: no original packager's label was confirmed or read.
+    let copies = repackaged_application(candidates).is_some();
+    if !unsettled && !unchecked && !copies {
         return;
     }
     if out.status() == Status::Complete {
         status::item(out, true, false, true);
     }
-    status::missing(
-        out,
-        biodata::text!("/result/identity/name_resolution/reason"),
-        Source::OpenfdaLabel,
-        None,
-    );
+    // A lone copy has no reason to state, so its gap is the choice itself.
+    let at = if candidates.len() == 1 {
+        biodata::text!("/result/identity/name_resolution")
+    } else {
+        biodata::text!("/result/identity/name_resolution/reason")
+    };
+    status::missing(out, at, Source::OpenfdaLabel, None);
 }
 
 /// Apply the reference step, then recover a holder's label for a brand found only on
@@ -381,7 +384,9 @@ pub(super) fn choose(
 }
 
 /// A brand found only on repackager copies can use the original packager's label from the
-/// same application. Multiple possible applications give no basis for recovering one holder.
+/// same application, found by its application number or, when openFDA left that label's name
+/// tags empty, by its product data and DailyMed's record of it (1568). Multiple possible
+/// applications give no basis for recovering one holder.
 fn recover(
     cx: &Ctx<'_>,
     deadline: &Deadline<'_>,
@@ -390,55 +395,145 @@ fn recover(
     discovery: &mut Outcome,
 ) -> Option<Vec<Outcome>> {
     let application = repackaged_application(candidates).cloned()?;
-    let mut holders = find_holders(&within(cx, deadline.remaining()), &application, discovery);
+    let (effective, reference) = candidates
+        .first()
+        .map(|(rank, _)| (rank.3.0, rank.1))
+        .unwrap_or((0, NOT_REFERENCE));
+    let mut found = find_holders(&within(cx, deadline.remaining()), &application, discovery);
+    let listed = !found.holders.is_empty();
+    let mut newer = Vec::new();
+    let read = if listed {
+        read_holder(cx, deadline, queries, &application, &mut found, discovery)
+    } else {
+        let brand = published(queries.first()?.input(), candidates);
+        let copies = super::openfda_label::Copies {
+            brand: &brand,
+            application: &application,
+            makers: &found.makers,
+            effective,
+        };
+        let untagged =
+            super::openfda_label::find_untagged(cx, deadline, queries, &copies, discovery);
+        newer = untagged.newer;
+        untagged.confirmed.map(|(holder, read)| {
+            found.holders.push(holder);
+            read
+        })
+    };
+    let Some(read) = read else {
+        keep_copy(&application, effective, listed, &newer, discovery);
+        return None;
+    };
     // The holder's labels share the copies' one application, so its reference step too.
-    let reference = candidates.first().map_or(NOT_REFERENCE, |(rank, _)| rank.1);
-    for (rank, _) in &mut holders {
+    for (rank, _) in &mut found.holders {
         rank.1 = reference;
     }
-    holders.sort_by(|a, b| a.0.cmp(&b.0));
-    let read = holders.first().and_then(|(_, holder)| {
-        crate::next::checked(
-            super::selected_as(&within(cx, deadline.remaining()), queries, &holder.id, true),
-            DrugSource::OpenfdaLabel.source(),
-            &mut discovery.problems,
-        )
-    });
-    if let Some(read) = read.filter(|parts| {
-        parts
-            .iter()
-            .all(|out| super::label_application::verified_label(out, application.as_str()))
-    }) {
-        holders.append(candidates);
-        *candidates = holders;
-        disclose(
-            discovery,
-            format!(
-                "The brand search found repackaged copies; checked application {application} for the original packager's label."
-            ),
-        );
-        return Some(read);
+    let alone = candidates.len() == 1;
+    found.holders.append(candidates);
+    *candidates = found.holders;
+    // One copy alone needed no reference check; with the holder's label there are several.
+    if alone {
+        references(cx, deadline, candidates, discovery);
+    }
+    Some(read)
+}
+
+/// Read the first original packager's label the application search found, when the read agrees
+/// on the application.
+fn read_holder(
+    cx: &Ctx<'_>,
+    deadline: &Deadline<'_>,
+    queries: &[DrugGet],
+    application: &Text,
+    found: &mut Holders,
+    discovery: &mut Outcome,
+) -> Option<Vec<Outcome>> {
+    found.holders.sort_by(|a, b| a.0.cmp(&b.0));
+    let (_, holder) = found.holders.first()?;
+    let read = crate::next::checked(
+        super::selected_as(&within(cx, deadline.remaining()), queries, &holder.id, true),
+        DrugSource::OpenfdaLabel.source(),
+        &mut discovery.problems,
+    )?;
+    if !read
+        .iter()
+        .all(|out| super::label_application::verified_label(out, application.as_str()))
+    {
+        return None;
     }
     disclose(
         discovery,
         format!(
-            "The holder label for {application} could not be read. The fallback label is a repackager's copy."
+            "The brand search found repackaged copies; checked application {application} for the original packager's label."
         ),
     );
+    Some(read)
+}
+
+/// Say that the label kept is a repackager's copy, why, its date, and the newer untagged labels.
+fn keep_copy(
+    application: &Text,
+    effective: u32,
+    listed: bool,
+    newer: &[(Rank, DrugHeader)],
+    discovery: &mut Outcome,
+) {
+    disclose(
+        discovery,
+        if listed {
+            format!(
+                "The holder label for {application} could not be read. The fallback label is a repackager's copy."
+            )
+        } else {
+            format!("No original packager's label for {application} could be confirmed.")
+        },
+    );
+    disclose(
+        discovery,
+        match effective {
+            0 => "This label is a repackager's copy. It states no effective date.".to_owned(),
+            date => format!(
+                "This label is a repackager's copy. Its effective date is {}.",
+                super::label_reason::day(date)
+            ),
+        },
+    );
+    if !newer.is_empty() {
+        disclose(
+            discovery,
+            format!(
+                "openFDA holds newer labels that name this brand but carry no name tags, and none was confirmed as the original packager's for {application}: {}.",
+                super::label_reason::sets(newer)
+            ),
+        );
+    }
     disclose(
         discovery,
         format!(
             "For FDA approval documents, use get drug {application} approvals --source drugsfda."
         ),
     );
-    None
 }
 
-fn find_holders(
-    cx: &Ctx<'_>,
-    application: &Text,
-    discovery: &mut Outcome,
-) -> Vec<(Rank, DrugHeader)> {
+/// The typed brand as the first copy publishes it, when that copy's name is the typed brand.
+fn published(typed: &Text, candidates: &[(Rank, DrugHeader)]) -> Text {
+    candidates
+        .first()
+        .and_then(|(_, header)| header.name.as_ref())
+        .filter(|name| DrugNameMatch::same_identity(name.as_str(), typed.as_str()))
+        .unwrap_or(typed)
+        .clone()
+}
+
+/// What one application's labels say: its original packagers' labels, and the product NDCs of
+/// the original packager that its repackaged copies name.
+#[derive(Default)]
+struct Holders {
+    holders: Vec<(Rank, DrugHeader)>,
+    makers: Vec<String>,
+}
+
+fn find_holders(cx: &Ctx<'_>, application: &Text, discovery: &mut Outcome) -> Holders {
     let command = cx.fetch.command_deadline(cx.budget);
     let leg = cx
         .fetch
@@ -461,12 +556,12 @@ fn find_holders(
                     "Could not check application {application} for the original packager: {error}."
                 ),
             );
-            Vec::new()
+            Holders::default()
         }
     }
 }
 
-fn disclose(discovery: &mut Outcome, message: String) {
+pub(super) fn disclose(discovery: &mut Outcome, message: String) {
     if let Some(source) = discovery.sources.first_mut() {
         source.notices.push(SourceNotice::RequestGuidance {
             data_date: None,
@@ -500,9 +595,9 @@ fn original_packagers(
     leg: &Leg<'_>,
     application: &Text,
     problems: &mut Vec<biomcp_types::Problem>,
-) -> Result<Vec<(Rank, DrugHeader)>, RequestError> {
+) -> Result<Holders, RequestError> {
     let mut offset = 0;
-    let mut originals = Vec::new();
+    let mut found = Holders::default();
     loop {
         // An application number, not a drug name, is sent as typed.
         let number = crate::drug::search_names::as_typed(application);
@@ -514,12 +609,16 @@ fn original_packagers(
                 if header.application_numbers.contains(application) {
                     // The input matched the brand on the copies; the application links the
                     // original, whose own published name may be generic.
-                    originals.push((rank, header));
+                    found.holders.push((rank, header));
                 }
+            } else {
+                found
+                    .makers
+                    .extend(row.original_packager_ndcs().map(str::to_owned));
             }
         }
         let Some(next) = page.window.next_offset() else {
-            return Ok(originals);
+            return Ok(found);
         };
         offset = next;
     }

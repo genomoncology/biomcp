@@ -1,0 +1,45 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA215256",
+  "exchanges": [
+    {
+      "fetched": 1797600814,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 19,
+              "published_date": "Jun 30, 2026",
+              "title": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION WEGOVY (SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+              "setid": "ee06186f-2aa3-4990-a760-757579d8f77b"
+            },
+            {
+              "spl_version": 6,
+              "published_date": "Apr 25, 2024",
+              "title": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA215256",
+            "next_page_url": "null",
+            "total_elements": 2,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

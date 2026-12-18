@@ -1,0 +1,58 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%22adec4fd2-6858-4c99-91d4-531f5f2a2d79%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797600827,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260601",
+              "id": "12f15944-a280-494d-9cd1-1e8f93b1077e",
+              "openfda": {},
+              "set_id": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+              "spl_product_data_elements": [
+                "Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER"
+              ],
+              "version": "20",
+              "recent_major_changes": [
+                "Warnings and Precautions, Severe Gastrointestinal Adverse Reactions ( 5.7 ) ………...……10/2025"
+              ],
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE OZEMPIC is indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. • to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease. • to reduce the risk of sustained eGFR decline, end-stage kidney disease, and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease. OZEMPIC is a glucagon-like peptide 1 (GLP-1) receptor agonist indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 ) • to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. ( 1 ) • to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease. ( 1 )"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL – 0.25 mg or 0.5 mg doses, 2 mg/3mL – Pen 0.25 mg 0.5 mg NDC 0169-4181- 13 List 418113 OZEMPIC ® (semaglutide) injection For Single Patient Use Only 2 mg/3 mL (0.68 mg/mL) Prefilled pen Pen delivers doses in 0.25 mg or 0.5 mg increments only For subcutaneous use only Use OZEMPIC once weekly Contains: 1 OZEMPIC pen, 6 NovoFine ® Plus 32G needles, Product Literature. Dispense the enclosed Medication Guide to each patient. image_155",
+                "PRINCIPAL DISPLAY PANEL – 1 mg dose, 4 mg/3 mL – Pen 1 mg NDC 0169-4130- 13 List 413013 OZEMPIC ® (semaglutide) injection For Single Patient Use Only 4 mg/3 mL (1.34 mg/mL) Prefilled pen Pen delivers doses in 1 mg increments only For subcutaneous use only Use OZEMPIC once weekly Contains: 1 OZEMPIC pen, 4 NovoFine ® Plus 32G needles, Product Literature. Dispense the enclosed Medication Guide to each patient. image_153",
+                "PRINCIPAL DISPLAY PANEL – 2 mg dose, 8mg/3 mL – Pen 2 mg NDC 0169-4772- 12 List 477212 OZEMPIC ® (semaglutide) injection For Single Patient Use Only 8 mg/3 mL (2.68 mg/mL) Prefilled pen Pen delivers 4 doses of 2 mg only For subcutaneous use only Use OZEMPIC once weekly Contains: 1 OZEMPIC pen, 4 NovoFine ® Plus 32G needles, Product Literature. Dispense the enclosed Medication Guide to each patient. image_154",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL – 0.25 mg and 0/5 mg, 1.5 mL – Pen 0.25 mg 0.5 mg NDC 0169-4132- 12 List 413212 OZEMPIC ® (semaglutide) injection For Single Patient Use Only 2 mg/1.5 mL (1.34 mg/mL) Prefilled pen Pen delivers doses in 0.25 mg or 0.5 mg increments only For subcutaneous use only Use OZEMPIC once weekly Contains: 1 OZEMPIC pen, 6 NovoFine ® Plus 32G needles, Product Literature. Dispense the enclosed Medication Guide to each patient. 1.5_mL_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL – 1 mg, 1.5 mL – Pen 1 mg NDC 0169-4136- 02 List 413602 OZEMPIC ® (semaglutide) injection For Single Patient Use Only 2 mg/1.5 mL (1.34 mg/mL) Prefilled pen Pen delivers doses in 1 mg increments only For subcutaneous use only Use OZEMPIC once weekly Contains: 2 OZEMPIC pens, 4 NovoFine ® Plus 32G needles, Product Literature. Dispense the enclosed Medication Guide to each patient. 1mg-1.5mL_carton",
+                "Package/Label Display Panel – 0.25 mg/0.5 mL – Syringe NDC XXXX-XXXX-XX List XXXXXX Ozempic ® 0.25 mg (semaglutide) injection 0.25 mg/0.5 mL Use Ozempic 1 time a week For subcutaneous use only Each prefilled syringe delivers 0.25 mg semaglutide Rx only Dispense the enclosed Medication Guide to each patient. Dispense in this sealed carton. Contains: 4 x 0.5 mL Single-dose Prefilled Syringes Push to open Package/Label Display Panel – 0.25 mg/0.5 mL – Syringe",
+                "Package/Label Display Panel – 0.5 mg/0.5 mL – Syringe NDC XXXX-XXXX-XX List XXXXXX Ozempic ® 0.5 mg (semaglutide) injection 0.5 mg/0.5 mL Use Ozempic 1 time a week For subcutaneous use only Each prefilled syringe delivers 0.5 mg semaglutide Rx only Dispense the enclosed Medication Guide to each patient. Dispense in this sealed carton. Contains: 4 x 0.5 mL Single-dose Prefilled Syringes Push to open Package/Label Display Panel – 0.5 mg/0.5 mL – Syringe",
+                "Package/Label Display Panel – 1 mg/0.5 mL – Syringe NDC XXXX-XXXX-XX List XXXXXX Ozempic ® 1 mg (semaglutide) injection 1 mg/0.5 mL Use Ozempic 1 time a week For subcutaneous use only Each prefilled syringe delivers 1 mg semaglutide Rx only Dispense the enclosed Medication Guide to each patient. Dispense in this sealed carton. Contains: 4 x 0.5 mL Single-dose Prefilled Syringes Push to open Package/Label Display Panel – 1 mg/0.5 mL – Syringe"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

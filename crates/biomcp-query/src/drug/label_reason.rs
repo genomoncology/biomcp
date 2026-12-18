@@ -50,6 +50,35 @@ fn named(names: &[String]) -> String {
     }
 }
 
+/// A rank's effective date as `YYYY-MM-DD`.
+pub(in crate::drug) fn day(date: u32) -> String {
+    format!(
+        "{}-{:02}-{:02}",
+        date / 10_000,
+        date / 100 % 100,
+        date % 100
+    )
+}
+
+/// How many sets a notice lists.
+const SETS: usize = 3;
+
+/// The first sets with their effective dates, and how many more there are.
+pub(in crate::drug) fn sets(labels: &[(Rank, DrugHeader)]) -> String {
+    let listed: Vec<String> = labels
+        .iter()
+        .take(SETS)
+        .map(|((_, _, _, Reverse(date), _), header)| match date {
+            0 => format!("set {}", header.id),
+            date => format!("set {} (effective {})", header.id, day(*date)),
+        })
+        .collect();
+    match labels.len().saturating_sub(SETS) {
+        0 => listed.join(", "),
+        more => format!("{}, and {more} more", listed.join(", ")),
+    }
+}
+
 /// How many products a reason lists by name.
 const PRODUCTS: usize = 5;
 
@@ -187,12 +216,7 @@ fn within(candidates: &[(Rank, DrugHeader)], found: &Analysis<'_>) -> Vec<String
         let date = if *date == 0 {
             "no effective date".to_owned()
         } else {
-            format!(
-                "{}-{:02}-{:02}",
-                date / 10_000,
-                date / 100 % 100,
-                date % 100
-            )
+            day(*date)
         };
         steps.push(if newest == 1 {
             format!("it has the most recent effective date, {date}")

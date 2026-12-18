@@ -1,0 +1,42 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=spl_product_data_elements%3A%22WEGOVY%22%20AND%20NOT%20_exists_%3Aopenfda.brand_name%20AND%20NOT%20_exists_%3Aopenfda.generic_name&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797600813,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260618",
+              "id": "f38985f6-b16a-426b-9c0d-6d4815acebfe",
+              "openfda": {},
+              "set_id": "ee06186f-2aa3-4990-a760-757579d8f77b",
+              "spl_product_data_elements": [
+                "WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE PHENOL PROPYLENE GLYCOL WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Light Yellow 4;novo WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Light Yellow 1;5;novo WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Light Yellow 9;novo WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Light Yellow 25;novo"
+              ],
+              "version": "19"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

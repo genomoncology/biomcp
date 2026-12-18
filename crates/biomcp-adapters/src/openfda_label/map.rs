@@ -213,6 +213,15 @@ impl Record {
             .flatten()
             .any(|v| *v)
     }
+    /// The original packager's product NDCs a repackager's copy names.
+    pub fn original_packager_ndcs(&self) -> impl Iterator<Item = &str> {
+        self.0
+            .openfda
+            .original_packager_product_ndc
+            .iter()
+            .flatten()
+            .map(|ndc| ndc.as_str())
+    }
     /// The first sentence of a heading that holds a phrase's words in order, as openFDA matches them.
     pub fn sentence(&self, heading: &str, phrase: &str) -> Result<Option<Text>, RequestError> {
         self.0.sentence(heading, phrase)
