@@ -48,6 +48,8 @@ pub(super) struct Group {
     pub(super) context: Option<String>,
     pub(super) rows: Vec<BodyRow>,
     pub(super) table_refs: Vec<Text>,
+    pub(super) has_figure: bool,
+    pub(super) has_section_text: bool,
 }
 impl Group {
     pub(super) fn separator(&self) -> &'static str {
@@ -65,6 +67,8 @@ impl Group {
             context: None,
             rows: Vec::new(),
             table_refs: Vec::new(),
+            has_figure: false,
+            has_section_text: false,
         }
     }
 }
@@ -87,6 +91,7 @@ pub(super) fn section(
         group.title = None;
     }
     if let Some(title) = node.child("title")?.filter(|_| !invalid_title) {
+        group.has_section_text = true;
         group.rows.push(BodyRow::new(
             Vec::new(),
             &title.text()?,
@@ -120,12 +125,14 @@ pub(super) fn section(
             }
             "fig" => {
                 if let Some(row) = figure(child)? {
+                    group.has_figure = true;
                     group.rows.push(row);
                 }
             }
             _ => {
                 let plain = child.text()?;
                 if !plain.trim().is_empty() {
+                    group.has_section_text = true;
                     group.rows.push(BodyRow::new(
                         super::references::paragraphs(child.0)?,
                         &plain,
@@ -146,14 +153,14 @@ pub(super) fn figure(fig: Element<'_>) -> Result<Option<BodyRow>, BadReply> {
     let Some(caption) = fig.child("caption")? else {
         return Ok(None);
     };
-    let label = fig.value(&["label"])?.unwrap_or_else(|| "Figure".into());
+    let label = figure_label(fig)?;
     let plain = caption.text()?;
     if plain.trim().is_empty() {
         return Ok(None);
     }
     Ok(Some(BodyRow::new(
         super::references::paragraphs(caption.0)?,
-        &plain,
+        &format!("{label} {plain}"),
         &format!(
             "**{}.** {}",
             label.trim_end_matches('.'),
@@ -162,6 +169,27 @@ pub(super) fn figure(fig: Element<'_>) -> Result<Option<BodyRow>, BadReply> {
         super::references::ids(caption.0)?,
         false,
     )))
+}
+fn figure_label(fig: Element<'_>) -> Result<String, BadReply> {
+    Ok(fig
+        .value(&["label"])?
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| "Figure".into()))
+}
+pub(super) fn figure_group(fig: Element<'_>) -> Result<Option<Group>, BadReply> {
+    let Some(row) = figure(fig)? else {
+        return Ok(None);
+    };
+    Ok(Some(Group {
+        title: Some(figure_label(fig)?),
+        path: Vec::new(),
+        kind: ArticleBodyPartKind::Section,
+        context: None,
+        rows: vec![row],
+        table_refs: Vec::new(),
+        has_figure: true,
+        has_section_text: false,
+    }))
 }
 pub(super) fn append(
     parts: &mut Vec<Part>,
@@ -183,12 +211,15 @@ pub(super) fn groups(
     let mut group = Group::section(Vec::new());
     group.table_refs = super::references::table_ids(node.0)?.into_vec();
     let rendered = if name == "fig" {
-        figure(node)?
+        let row = figure(node)?;
+        group.has_figure = row.is_some();
+        row
     } else {
         let plain = node.text()?;
         if plain.trim().is_empty() {
             None
         } else {
+            group.has_section_text = true;
             Some(BodyRow::new(
                 super::references::paragraphs(node.0)?,
                 &plain,

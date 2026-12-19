@@ -90,8 +90,13 @@ pub struct Body {
     pub figures: Vec<biodata::FigureCaption>,
     /// Explicit source supplementary-material declarations.
     pub supplements: Vec<biodata::SupplementFile>,
+    scope: render::Scope,
 }
 impl Body {
+    /// Plain description of what elements of this article the reader actually read into `parts`.
+    pub fn scope(&self, prefix: &str) -> String {
+        self.scope.describe(prefix)
+    }
     /// A part row's text, read from its source row's BioData Markdown.
     pub fn fragment(&self, row: &Row) -> &str {
         self.rows
@@ -122,7 +127,14 @@ impl XmlReply for Body {
         };
         let front = header(metadata, &mut problems)?;
         let body = root.child("body")?.ok_or(BadReply)?;
-        let (parts, rows) = render::body(body, &mut problems)?;
+        let floats_groups = root.children("floats-group")?;
+        let unread_back_tables = root
+            .child("back")?
+            .map(|back| blocks::descendants(back.0, "table-wrap"))
+            .transpose()?
+            .is_some_and(|tables| !tables.is_empty());
+        let (parts, rows, scope) =
+            render::body(body, &floats_groups, unread_back_tables, &mut problems)?;
         let figures = figures(body, &mut problems)?;
         let mut refusals = crate::Refusal::None;
         let references = references::rows(root.0, &mut problems, &mut refusals)?;
@@ -136,6 +148,7 @@ impl XmlReply for Body {
             references,
             problems: problems.list,
             figures,
+            scope,
         })
     }
 }

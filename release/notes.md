@@ -341,6 +341,7 @@ Articles:
 - Article licenses come with `license_terms`, what the license allows in plain words from its Creative Commons deed or PMC's Copyright Notice, in the `fulltext`, `supplements` and `pdf` sections and the `article pdf` receipt; `tdm`, for example, allows text mining and fair use, not sharing. When the `pdf` section fails at Semantic Scholar, `get article` offers a `fulltext` step for papers with a PMC or Europe PMC copy.
 - A single-source search reports the source's own total. A drug-name search on Semantic Scholar or LitSense says the per-name counts overlap and are not added, and a cut-short search says later rows cannot be paged. `get article` states its limit of 20 IDs.
 - `article citations` and `article references` pages give their `order`: iCite pages list the most-cited papers first by each row's `cited_by`, and Semantic Scholar pages keep its own order. `article citation-evidence` offers a `--fulltext` next step when Semantic Scholar has no contexts for the pair or cannot be read.
+- `article text` now reads and searches tables and figure captions in `<floats-group>` (such as author manuscripts) as ordinary parts after the body parts with their labels, reports `total_parts` on every text reply, derives `scope` from what was actually read, and reports a plain-words `search_message` (and source notice) naming what was searched when `--find` or `--variant` finds no match.
 
 Other commands:
 

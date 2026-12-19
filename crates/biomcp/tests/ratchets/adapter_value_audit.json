@@ -898,14 +898,6 @@
     },
     {
       "path": "crates/biomcp-query/src/article/text.rs",
-      "site": "select: ( _ ) ) { \"Europe PMC body sections and tables\" } else { \"PMC body sections and tables\" } ) . ok ( )",
-      "maximum": 1,
-      "class": "legitimate_absence",
-      "owner": "article",
-      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
-    },
-    {
-      "path": "crates/biomcp-query/src/article/text.rs",
       "site": "select: > ( ) . join ( part . separator ) , ) . ok ( )",
       "maximum": 1,
       "class": "legitimate_absence",

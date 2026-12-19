@@ -80,12 +80,17 @@ pub struct TextContent {
     /// Part number for a direct part selection.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub part: Option<u32>,
+    /// Total number of ordered text parts in this article.
+    pub total_parts: u32,
     /// Bounded body text and its section ancestry, for a direct part selection.
     #[serde(flatten)]
     pub excerpt: Option<ArticleBodyExcerpt>,
     /// Matching source rows for a find selection.
     #[serde(skip_serializing_if = "biodata::absent_or_empty")]
     pub hits: Option<Box<[TextHit]>>,
+    /// Explicit absence of matching text from the returned search page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub search_message: Option<String>,
 }
 impl super::ResponseBody for ArticleTextResult {
     const SCHEMA: &'static str = "biomcp.article-text/10";

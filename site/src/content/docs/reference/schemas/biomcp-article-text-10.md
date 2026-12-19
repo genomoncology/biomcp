@@ -79,6 +79,8 @@ One bounded part or matching rows with the bucket license.
 | `processing_version` | integer or null | The record's processing version, which orders PMC's reprocessing and is not a<br />publication date. Optional. |
 | `saved` | [Reply_ArticleSaved](/reference/schemas/types/#reply_articlesaved) or null | Explicit save receipt, absent for reader views. Optional. |
 | `scope` | [Reply_Text](/reference/schemas/types/#reply_text) | Scope of returned source text. |
+| `search_message` | string or null | Explicit absence of matching text from the returned search page. Optional. |
+| `total_parts` | integer (uint32) | Total number of ordered text parts in this article. |
 | `url` | [Reply_Text](/reference/schemas/types/#reply_text) or null | Source URL for an explicit save, including refused destinations. Optional. |
 
 ### Reply_TextHit

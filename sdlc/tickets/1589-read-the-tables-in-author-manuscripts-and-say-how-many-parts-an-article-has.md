@@ -1,6 +1,7 @@
 # 1589 — Read the tables in author manuscripts and say how many parts an article has
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ab978fe5c3b350d62c9c37739c27d86de6c67701
 
 ## Outcome
 

@@ -67,3 +67,64 @@ fn bounded_parts_preserve_original_unicode_rows_and_escapes()
     );
     Ok(())
 }
+
+#[test]
+fn floats_group_parts_follow_body_and_scope_matches_read_elements()
+-> Result<(), Box<dyn std::error::Error>> {
+    use biomcp_adapters::jats::Body;
+    use biomcp_fetch::xml::XmlReply;
+
+    let floats_xml = concat!(
+        "<article><front><article-meta><article-id pub-id-type=\"pmc\">12345</article-id>",
+        "</article-meta></front><body><sec><title>Intro</title><p>Body text.</p></sec></body>",
+        "<floats-group>",
+        "<fig id=\"F1\"><label>Figure 1</label><caption><title>Flow</title><p>Caption text.</p></caption><graphic/></fig>",
+        "<fig id=\"F2\"><graphic/></fig>",
+        "<table-wrap-group><table-wrap id=\"T1\"><label>Table 1</label><caption><title>First</title></caption>",
+        "<table><thead><tr><th>Col</th></tr></thead><tbody><tr><td>Optional</td></tr></tbody></table>",
+        "</table-wrap></table-wrap-group>",
+        "</floats-group></article>"
+    );
+    let body = Body::decode_xml(floats_xml).map_err(|_| "decode floats-group")?;
+    let titles: Vec<_> = body
+        .parts
+        .iter()
+        .map(|part| part.meta.part.title.as_ref().map(|title| title.as_str()))
+        .collect();
+    assert_eq!(
+        titles,
+        vec![Some("Intro"), Some("Figure 1"), Some("Table 1")]
+    );
+    assert_eq!(
+        body.scope("PMC"),
+        "PMC body sections, tables and figure captions"
+    );
+
+    let sections_only =
+        "<article><body><sec><title>Only</title><p>No tables.</p></sec></body></article>";
+    let sections_body = Body::decode_xml(sections_only).map_err(|_| "decode sections-only")?;
+    assert_eq!(sections_body.scope("PMC"), "PMC body sections");
+
+    let image_only_table = concat!(
+        "<article><body><sec><title>Results</title><p>Text.</p></sec></body>",
+        "<floats-group><table-wrap id=\"T1\"><label>Table 1</label><caption><title>Scan</title></caption>",
+        "<graphic/></table-wrap></floats-group></article>"
+    );
+    let image_body = Body::decode_xml(image_only_table).map_err(|_| "decode image-only table")?;
+    assert_eq!(
+        image_body.scope("PMC"),
+        "PMC body sections and table captions (table rows unavailable)"
+    );
+
+    let back_table = concat!(
+        "<article><body><sec><title>Results</title><p>Text.</p></sec></body>",
+        "<back><app-group><app><table-wrap id=\"A1\"><label>Table A1</label>",
+        "<table><tbody><tr><td>Appendix</td></tr></tbody></table></table-wrap></app></app-group></back></article>"
+    );
+    let back_body = Body::decode_xml(back_table).map_err(|_| "decode back table")?;
+    assert_eq!(
+        back_body.scope("PMC"),
+        "PMC body sections (back-matter tables not read)"
+    );
+    Ok(())
+}

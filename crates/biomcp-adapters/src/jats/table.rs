@@ -17,49 +17,21 @@ pub(super) fn group(
     table: Element<'_>,
     path: &[Text],
     problems: &mut crate::mapped::Problems,
-) -> Result<Group, BadReply> {
-    let label = table.value(&["label"])?.unwrap_or_else(|| "Table".into());
-    let caption = table.child("caption")?;
-    let text = caption
+) -> Result<(Group, bool), BadReply> {
+    let label = table
+        .value(&["label"])?
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| "Table".into());
+    let text = table
+        .child("caption")?
         .map(|v| markdown::inline(v.0))
         .transpose()?
         .unwrap_or_default();
     let mut caption = format!("**{}.** {}", label.trim_end_matches('.'), text.trim());
-    let mut source = Vec::new();
-    let mut expanded = 0usize;
-    for row in blocks::descendants(table.0, "tr")? {
-        let cells = cells(row)?;
-        expanded = cells
-            .expanded
-            .iter()
-            .try_fold(expanded, |n, v| n.checked_add(v.len()).ok_or(BadReply))?;
-        if expanded > super::MAX_MARKDOWN_BYTES {
-            return Err(BadReply);
-        }
-        if !cells.expanded.is_empty() {
-            source.push(cells);
-        }
-    }
-    let width = source.iter().map(|r| r.expanded.len()).max().unwrap_or(0);
+    let (mut rendered, width) = rendered_rows(table)?;
     if width == 0 {
         problems.required::<()>("table.rows: one or more tables have no readable rows", None);
         caption.push_str("\n\n_Table rows unavailable._");
-    }
-    let mut rendered = Vec::new();
-    for cells in source {
-        let mut md: Vec<_> = cells
-            .expanded
-            .into_iter()
-            .map(|m| m.replace('|', "\\|").replace('\n', "<br>"))
-            .collect();
-        md.resize(width, String::new());
-        rendered.push(BodyRow::new(
-            cells.paragraphs,
-            &cells.plain,
-            &format!("| {} |", md.join(" | ")),
-            cells.references,
-            false,
-        ));
     }
     let mut rows = vec![BodyRow::new(
         table
@@ -88,14 +60,55 @@ pub(super) fn group(
         ));
     }
     rows.extend(rendered);
-    Ok(Group {
-        title: Some(label),
-        path: path.to_vec(),
-        kind: ArticleBodyPartKind::Table,
-        context: Some(context),
-        rows,
-        table_refs: Vec::new(),
-    })
+    Ok((
+        Group {
+            title: Some(label),
+            path: path.to_vec(),
+            kind: ArticleBodyPartKind::Table,
+            context: Some(context),
+            rows,
+            table_refs: Vec::new(),
+            has_figure: false,
+            has_section_text: false,
+        },
+        width > 0,
+    ))
+}
+
+fn rendered_rows(table: Element<'_>) -> Result<(Vec<BodyRow>, usize), BadReply> {
+    let mut source = Vec::new();
+    let mut expanded = 0usize;
+    for row in blocks::descendants(table.0, "tr")? {
+        let cells = cells(row)?;
+        expanded = cells
+            .expanded
+            .iter()
+            .try_fold(expanded, |n, v| n.checked_add(v.len()).ok_or(BadReply))?;
+        if expanded > super::MAX_MARKDOWN_BYTES {
+            return Err(BadReply);
+        }
+        if !cells.expanded.is_empty() {
+            source.push(cells);
+        }
+    }
+    let width = source.iter().map(|r| r.expanded.len()).max().unwrap_or(0);
+    let mut rendered = Vec::new();
+    for cells in source {
+        let mut md: Vec<_> = cells
+            .expanded
+            .into_iter()
+            .map(|m| m.replace('|', "\\|").replace('\n', "<br>"))
+            .collect();
+        md.resize(width, String::new());
+        rendered.push(BodyRow::new(
+            cells.paragraphs,
+            &cells.plain,
+            &format!("| {} |", md.join(" | ")),
+            cells.references,
+            false,
+        ));
+    }
+    Ok((rendered, width))
 }
 fn cells(row: Element<'_>) -> Result<Cells, BadReply> {
     let mut out = Cells {

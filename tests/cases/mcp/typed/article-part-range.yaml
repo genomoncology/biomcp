@@ -22,6 +22,8 @@
       "expect": {
         "/status": "complete",
         "/result/content/data/part": 1,
+        "/result/content/data/total_parts": 3,
+        "/result/content/data/scope": "PMC body sections",
         "/result/content/data/markdown": "## First section\n\nFirst body paragraph."
       }
     },

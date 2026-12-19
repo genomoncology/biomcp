@@ -1,0 +1,106 @@
+feature: article-fulltext
+live_check: synthetic author manuscript with tables and figure captions only in floats-group
+story: Author manuscripts keep tables and figure captions in floats-group; article text reads and searches them as ordinary parts after the body and reports the part total and searched scope.
+replay: article/fulltext/synthetic-floats-group
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [article, text, PMC5606870, --find, Optional]
+    expect: &find_hit
+      /status: complete
+      /page/total: 1
+      /result/content/data/manuscript: true
+      /result/content/data/total_parts: 5
+      /result/content/data/scope: "PMC body sections, tables and figure captions"
+      /result/content/data/hits/0/part: 5
+      /result/content/data/hits/0/markdown: |-
+        **Table 2.** Reporting elements
+
+        | Item | Requirement |
+        | --- | --- |
+        | Secondary assay | Optional |
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, find: Optional}
+    expect: *find_hit
+  - run: [article, text, PMC5606870, --part, "3"]
+    expect: &figure_part
+      /status: complete
+      /result/content/data/part: 3
+      /result/content/data/total_parts: 5
+      /result/content/data/scope: "PMC body sections, tables and figure captions"
+      /result/content/data/markdown: |-
+        **Figure 1.** Study workflow
+
+        Diagram showing cohort inclusion.
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, part: 3}
+    expect: *figure_part
+  - run: [article, text, PMC5606870, --find, "cohort inclusion"]
+    expect: &figure_hit
+      /status: complete
+      /page/total: 1
+      /result/content/data/total_parts: 5
+      /result/content/data/hits/0/part: 3
+      /result/content/data/hits/0/markdown: |-
+        **Figure 1.** Study workflow
+
+        Diagram showing cohort inclusion.
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, find: "cohort inclusion"}
+    expect: *figure_hit
+  - run: [article, text, PMC5606870, --part, "5"]
+    expect: &table_part
+      /status: complete
+      /result/content/data/part: 5
+      /result/content/data/total_parts: 5
+      /result/content/data/scope: "PMC body sections, tables and figure captions"
+      /result/content/data/markdown: |-
+        **Table 2.** Reporting elements
+        | Item | Requirement |
+        | --- | --- |
+        | Secondary assay | Optional |
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, part: 5}
+    expect: *table_part
+  - run: [article, text, PMC5606870, --find, AbsentTerm]
+    expect: &no_match
+      /status: complete
+      /page/total: 0
+      /page/returned: 0
+      /result/content/data/total_parts: 5
+      /result/content/data/scope: "PMC body sections, tables and figure captions"
+      /result/content/data/search_message: 'No match for "AbsentTerm" in PMC body sections, tables and figure captions (5 parts).'
+      /sources/0/notices/0/message: 'No match for "AbsentTerm" in PMC body sections, tables and figure captions (5 parts).'
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, find: AbsentTerm}
+    expect: *no_match
+  - run: [article, text, PMC5606870, --part, "6"]
+    exit: 2
+    expect: &past_end
+      /error/code: usage.arguments
+      /error/option: --part
+      /error/count: 5
+      /error/valid_values: ["1..5"]
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, part: 6}
+    is_error: true
+    expect: *past_end

@@ -1314,6 +1314,19 @@
           "$ref": "#/$defs/Reply_Text",
           "description": "Scope of returned source text."
         },
+        "search_message": {
+          "description": "Explicit absence of matching text from the returned search page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "total_parts": {
+          "description": "Total number of ordered text parts in this article.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
         "url": {
           "anyOf": [
             {
@@ -1329,7 +1342,8 @@
       },
       "required": [
         "license",
-        "scope"
+        "scope",
+        "total_parts"
       ],
       "type": "object"
     },

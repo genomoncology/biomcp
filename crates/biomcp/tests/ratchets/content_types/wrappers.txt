@@ -978,6 +978,8 @@ crates/biomcp-types/src/response/article_text.rs::TextContent | text-window | a 
 crates/biomcp-types/src/response/article_text.rs::TextContent.forms | the other forms BioMCP can show the text in: a hint
 crates/biomcp-types/src/response/article_text.rs::TextContent.part | the number of the part BioMCP shows: a text window
 crates/biomcp-types/src/response/article_text.rs::TextContent.scope | which of the text BioMCP read this window covers: a text window
+crates/biomcp-types/src/response/article_text.rs::TextContent.search_message | why BioMCP found no match in the article text: a reply status
+crates/biomcp-types/src/response/article_text.rs::TextContent.total_parts | the number of parts BioMCP split the article text into: a text window
 crates/biomcp-types/src/response/article_text.rs::TextContent.url | the address BioMCP fetched the article from, kept as provenance
 crates/biomcp-types/src/response/article_text.rs::TextHit | text-window | a window over text BioMCP read, with offsets
 crates/biomcp-types/src/response/article_text.rs::TextHit.part | the part holding the text BioMCP matched: a text window

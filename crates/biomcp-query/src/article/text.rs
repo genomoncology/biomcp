@@ -233,7 +233,8 @@ fn read_pmc<'a>(
                 &document,
                 out,
                 save,
-            ) else {
+            )?
+            else {
                 out.body = ReplyData::Usage(position_error(query, &document));
                 return Ok(());
             };
@@ -289,32 +290,41 @@ fn select(
     document: &pmc_oa::Document,
     out: &mut Outcome,
     save: &mut super::save::State,
-) -> Option<TextContent> {
+) -> Result<Option<TextContent>, RequestError> {
+    let (source, prefix) = if matches!(query.input(), ArticleInput::EuropePmc(_)) {
+        (Source::EuropePmc, "Europe PMC")
+    } else {
+        (Source::PmcOa, "PMC")
+    };
+    let scope = Text::new(&document.body.scope(prefix))
+        .map_err(|_| biomcp_fetch::bad_reply(source, None))?;
+    let total_parts = document
+        .body
+        .parts
+        .last()
+        .map_or(0, |part| part.meta.number);
     let mut content = TextContent {
         saved: None,
         url: None,
         forms: selection.forms.clone(),
         license: document.license,
         version: document.version,
-        scope: Text::new(if matches!(query.input(), ArticleInput::EuropePmc(_)) {
-            "Europe PMC body sections and tables"
-        } else {
-            "PMC body sections and tables"
-        })
-        .ok()?,
+        scope,
         part: None,
+        total_parts,
         excerpt: None,
         hits: None,
+        search_message: None,
     };
     if query.save().is_some() {
         content.url = Some(document.url.clone());
-        save.text(query.input(), document)?;
+        if save.text(query.input(), document).is_none() {
+            return Ok(None);
+        }
     } else if let Some(number) = query.selected_part() {
-        let part = document
-            .body
-            .parts
-            .iter()
-            .find(|p| p.meta.number == number)?;
+        let Some(part) = document.body.parts.iter().find(|p| p.meta.number == number) else {
+            return Ok(None);
+        };
         content.part = Some(number);
         content.excerpt = biodata::Markdown::new(
             &part
@@ -331,17 +341,79 @@ fn select(
             record
         });
         if part.continuation {
-            super::sections::fulltext::next_input(
-                input,
-                number.checked_add(1)?,
-                &mut out.next,
-                &mut out.problems,
-            );
+            let Some(next) = number.checked_add(1) else {
+                return Ok(None);
+            };
+            super::sections::fulltext::next_input(input, next, &mut out.next, &mut out.problems);
         }
     } else {
-        content.hits = Some(find(query, selection, document, out)?);
+        let Some(found) = find(query, selection, document, out) else {
+            return Ok(None);
+        };
+        if found.is_empty() {
+            record_no_match(query, selection, source, &mut content, out);
+        }
+        content.hits = Some(found);
     }
-    Some(content)
+    Ok(Some(content))
+}
+
+fn record_no_match(
+    query: &ArticleText,
+    selection: &super::protein_change::Selection,
+    source: Source,
+    content: &mut TextContent,
+    out: &mut Outcome,
+) {
+    let page_total = out.page.as_ref().map_or(0, |page| page.total);
+    let message = no_match_message(
+        query,
+        selection,
+        content.scope.as_str(),
+        content.total_parts,
+        page_total,
+    );
+    if let Some(report) = out
+        .sources
+        .iter_mut()
+        .find(|report| report.source == source)
+    {
+        report.guide(message.clone());
+    }
+    content.search_message = Some(message);
+}
+
+fn no_match_message(
+    query: &ArticleText,
+    selection: &super::protein_change::Selection,
+    scope: &str,
+    total_parts: u32,
+    page_total: u64,
+) -> String {
+    let parts = if total_parts == 1 {
+        "1 part".to_owned()
+    } else {
+        format!("{total_parts} parts")
+    };
+    let searched = if let Some(variant) = query.variant() {
+        if let Some(forms) = &selection.forms {
+            format!("\"{variant}\" (forms: {})", forms.join(", "))
+        } else {
+            format!("\"{variant}\"")
+        }
+    } else if let Some(find) = query.find() {
+        format!("\"{find}\"")
+    } else {
+        "the search term".to_owned()
+    };
+    if page_total == 0 {
+        format!("No match for {searched} in {scope} ({parts}).")
+    } else {
+        format!(
+            "No remaining matches for {searched} at offset {} (total {page_total}) in {scope} ({parts}).",
+            query.offset()
+        )
+    }
 }
 
 fn position_error(query: &ArticleText, document: &pmc_oa::Document) -> biomcp_types::UsageError {
@@ -512,7 +584,8 @@ fn preprint<'a>(
         &document,
         out,
         save,
-    ) else {
+    )?
+    else {
         out.body = ReplyData::Usage(position_error(query, &document));
         return Ok(());
     };
