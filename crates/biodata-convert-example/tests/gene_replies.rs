@@ -22,7 +22,7 @@ fn exchange(path: &str, index: usize) -> Result<Vec<u8>, Failure> {
 #[test]
 fn gnomad_gene_becomes_its_constraint() -> Result<(), Failure> {
     let constraint = gnomad::to_constraint(&reply(
-        "gene/constraint/gnomad/1f31a0cea7891ff58278d430757574d3fea0a23545c0f19f562fcf0e137403da.json",
+        "gene/constraint/gnomad/16ad9fd9f7f584b3a61dcf5dae2077bf7ba3dd4ad5175a6e0fae75fece584618.json",
     )?)?
     .ok_or("TP53 has constraint metrics")?;
     let constraint = record(constraint)?;

@@ -120,6 +120,10 @@ pub(super) fn opentargets(
                 identity: header,
                 part: DrugRegulatoryPart {
                     regulatory: None,
+                    flags: None,
+                    therapeutic_areas: Box::default(),
+                    atc_codes: Box::default(),
+                    pharmacotherapeutic_groups: Box::default(),
                     date_roles: Box::default(),
                     regulatory_context: Some(Section::NotApplicable),
                 },

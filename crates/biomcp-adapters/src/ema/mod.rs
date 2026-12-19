@@ -1,10 +1,17 @@
 //! Canonical EMA source declaration.
+/// On-demand EMA medicine page document discovery and PDF reading.
+pub mod documents;
 mod map;
+mod medicine;
+pub use medicine::{MedicineRecord, medicine};
 mod raw;
 mod record;
+/// EU QRD SmPC section parsing and bounded label paging/search.
+pub mod smpc;
 pub use record::{Authorization, to_authorizations};
 mod referrals;
 mod scope;
+mod search;
 use biodata::DrugId;
 use biomcp_fetch::{
     Bundle, Fetch, Find, Freshness, KeyKind, KeyUse, Leg, RequestError, RowFormat, SourceSpec,
@@ -13,6 +20,9 @@ use biomcp_fetch::{
 use biomcp_types::Source;
 use biomcp_types::{DrugCard, DrugHeader, DrugRecords, DrugRegulatory, Section};
 pub use scope::{is_veterinary, veterinary_notice};
+pub use search::{
+    search, search_exact_name, search_indication, search_names, search_with_indication,
+};
 use std::marker::PhantomData;
 use std::time::Duration;
 /// Publisher policy shared by health, request admission and response outcomes.
@@ -55,23 +65,6 @@ pub fn sync(fetch: &Fetch) -> Result<crate::Mapped<biomcp_types::SyncResult>, Re
     sync.value.downloaded_bytes += referrals.value.downloaded_bytes;
     Ok(sync)
 }
-/// Literal medicine-name candidates in native bundle order; reads never refresh the bundle.
-pub fn search(
-    leg: &Leg<'_>,
-    query: &biomcp_types::SearchName,
-) -> Result<NameMatches<DrugHeader>, RequestError> {
-    let query = query.as_str();
-    let (rows, _) = leg.stored_rows(&MEDICINES, Find::Words(query))?;
-    let NameMatches { rows, veterinary } = name_headers(&rows, query, false);
-    Ok(NameMatches {
-        rows: crate::Mapped {
-            refusals: rows.refusals,
-            value: rows.value.into_iter().map(|(header, _)| header).collect(),
-            problems: rows.problems,
-        },
-        veterinary,
-    })
-}
 /// The in-scope results of a name lookup and whether it matched veterinary products.
 #[derive(Debug)]
 pub struct NameMatches<T> {
@@ -82,74 +75,12 @@ pub struct NameMatches<T> {
 }
 /// A name match with its `marketing_authorisation_date`, absent when blank or unreadable.
 pub type Authorised = (DrugHeader, Option<biodata::PublisherDate>);
-/// Resolve names from the existing local rows, including snapshots whose older word index omitted generic fields.
-/// Native ID lookup remains indexed; reads never refresh or modify a stored snapshot.
-/// Each match comes with its authorisation date.
-pub fn search_names(leg: &Leg<'_>, query: &str) -> Result<NameMatches<Authorised>, RequestError> {
-    let (rows, _) = leg.stored_rows(&MEDICINES, Find::Prefix(KeyKind::Id, ""))?;
-    Ok(name_headers(&rows, query, true))
-}
-fn name_headers(
-    rows: &[raw::Medicine],
-    query: &str,
-    only_matches: bool,
-) -> NameMatches<Authorised> {
-    let mut problems = fields(None);
-    let mut veterinary = false;
-    let value = rows
-        .iter()
-        .filter_map(|row| {
-            let exact = |field| {
-                row.field(field)
-                    .and_then(Result::ok)
-                    .is_some_and(|n| biomcp_types::DrugNameMatch::same_identity(n, query))
-            };
-            let fields = [
-                "active_substance",
-                "international_non_proprietary_name_common_name",
-            ];
-            let generic_exact = fields.iter().any(|field| exact(field));
-            let generic = fields.iter().any(|field| {
-                row.field(field)
-                    .and_then(Result::ok)
-                    .is_some_and(|value| biomcp_types::DrugNameMatch::generic_name(value, query))
-            });
-            let matched = biomcp_types::DrugNameMatch::from_fields(
-                exact("name_of_medicine") && !generic_exact,
-                generic,
-            );
-            if only_matches && matched.is_none() {
-                return None;
-            }
-            if is_veterinary(row.record.as_str()) {
-                veterinary = true;
-                return None;
-            }
-            problems.record = Some(row.record.clone());
-            let mut header = map::header(row, &mut problems);
-            header.matched_name = matched;
-            let authorised = problems.optional(
-                "marketing_authorisation_date",
-                row.field("marketing_authorisation_date")
-                    .map(|value| value.map(raw::date)),
-            );
-            Some((header, authorised))
-        })
-        .collect();
-    NameMatches {
-        rows: crate::Mapped {
-            refusals: crate::Refusal::None,
-            value,
-            problems: problems.list,
-        },
-        veterinary,
-    }
-}
 fn exact(leg: &Leg<'_>, id: &DrugId) -> Result<Option<raw::Medicine>, RequestError> {
     let (mut rows, _) = leg.stored_rows(&MEDICINES, Find::Exact(KeyKind::Id, &id.to_string()))?;
     // SQLite indexes fold keys; exact get still requires the published identifier itself.
     Ok(rows.pop().filter(|row| row.id == *id))
 }
+
 /// Exact native EMA identity card without authorization events.
 pub fn card(leg: &Leg<'_>, id: &DrugId) -> Result<crate::Mapped<Option<DrugCard>>, RequestError> {
     let mut problems = fields(Some(id));
@@ -196,10 +127,19 @@ pub fn regulatory(
             event.dates = dates.into();
             date_roles.push(decision.label);
         }
+        let flags = map::flags(&row, &mut problems);
+        let therapeutic_areas = map::semicolon_list(&row, &mut problems, "therapeutic_area_mesh");
+        let atc_codes = map::semicolon_list(&row, &mut problems, "atc_code_human");
+        let pharmacotherapeutic_groups =
+            map::semicolon_list(&row, &mut problems, "pharmacotherapeutic_group_human");
         DrugRegulatory {
             identity: map::header(&row, &mut problems),
             part: biomcp_types::DrugRegulatoryPart {
                 regulatory_context: None,
+                flags,
+                therapeutic_areas,
+                atc_codes,
+                pharmacotherapeutic_groups,
                 date_roles: date_roles.into(),
                 regulatory: Some(Section::Data {
                     source: Source::Ema,

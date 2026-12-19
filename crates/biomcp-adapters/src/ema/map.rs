@@ -2,7 +2,7 @@ use super::raw;
 use biodata::AuthorizationDateRole;
 use biodata::{Attribution, AuthorizationDate, AuthorizationEvent, DrugIdentityLevel, Text};
 #[cfg(feature = "fetch")]
-use biomcp_types::{DrugCard, DrugSection};
+use biomcp_types::{DrugCard, DrugSection, EmaRegulatoryFlags};
 use biomcp_types::{DrugHeader, DrugSource};
 /// EMA's own words for its medicine date keys, from two EMA pages:
 /// - "Download website data in JSON data format", section "Medicines through centralised procedure -
@@ -117,7 +117,7 @@ pub(super) fn card(row: &raw::Medicine, problems: &mut crate::mapped::Problems) 
         products: Box::default(),
         formulations: Box::default(),
         retrieved: None,
-        available_sections: vec![DrugSection::Regulatory].into(),
+        available_sections: vec![DrugSection::Regulatory, DrugSection::Label].into(),
         next: Box::default(),
         content_revision: None,
         details: {
@@ -185,6 +185,74 @@ pub(super) fn event(
         );
         record
     }
+}
+
+#[cfg(feature = "fetch")]
+pub(super) fn flags(
+    row: &raw::Medicine,
+    problems: &mut crate::mapped::Problems,
+) -> Option<EmaRegulatoryFlags> {
+    let flags = EmaRegulatoryFlags {
+        conditional_approval: yes_no(row, problems, "conditional_approval"),
+        orphan_medicine: yes_no(row, problems, "orphan_medicine"),
+        prime_priority_medicine: yes_no(row, problems, "prime_priority_medicine"),
+        accelerated_assessment: yes_no(row, problems, "accelerated_assessment"),
+        exceptional_circumstances: yes_no(row, problems, "exceptional_circumstances"),
+        additional_monitoring: yes_no(row, problems, "additional_monitoring"),
+        advanced_therapy: yes_no(row, problems, "advanced_therapy"),
+        biosimilar: yes_no(row, problems, "biosimilar"),
+        generic: yes_no(row, problems, "generic"),
+        patient_safety: yes_no(row, problems, "patient_safety"),
+    };
+    (!flags.is_empty()).then_some(flags)
+}
+
+#[cfg(feature = "fetch")]
+pub(super) fn semicolon_list(
+    row: &raw::Medicine,
+    problems: &mut crate::mapped::Problems,
+    field: &str,
+) -> Box<[Text]> {
+    let Some(raw) = row.field(field) else {
+        return Box::default();
+    };
+    let Some(text) = problems.optional(field, Some(raw)) else {
+        return Box::default();
+    };
+    let decoded = crate::source_text::decode_entities(text);
+    decoded
+        .split(';')
+        .filter_map(|part| {
+            let trimmed = part.trim();
+            if trimmed.is_empty() {
+                None
+            } else {
+                problems.optional(field, Some(crate::mapped::source_text(trimmed)))
+            }
+        })
+        .collect()
+}
+
+#[cfg(feature = "fetch")]
+fn yes_no(
+    row: &raw::Medicine,
+    problems: &mut crate::mapped::Problems,
+    field: &str,
+) -> Option<bool> {
+    let value = row.field(field)?;
+    let parsed = value.and_then(|text| {
+        let trimmed = text.trim();
+        if trimmed.eq_ignore_ascii_case("yes") {
+            Ok(Some(true))
+        } else if trimmed.eq_ignore_ascii_case("no") {
+            Ok(Some(false))
+        } else if trimmed.is_empty() {
+            Ok(None)
+        } else {
+            Err(biomcp_decode::BadReply)
+        }
+    });
+    problems.optional(field, Some(parsed)).flatten()
 }
 
 fn item(row: &raw::Medicine, problems: &mut crate::mapped::Problems, field: &str) -> Option<Text> {

@@ -4,7 +4,7 @@ description: Every reply schema in BioMCP 1.0.0, with the commands that return i
 goal: Find the JSON schema of a BioMCP reply and the commands that return it.
 reader: A developer or agent parsing BioMCP JSON
 kind: reference
-verified: 2026-12-15
+verified: 2026-12-19
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. Its `schema` field names the reply schema, such as `biomcp.gene-cards/16`, so code that parses replies can pick the right fields. Each schema below has a page with its fields. The fields every reply shares are on [reply envelope and shared types](/reference/schemas/types/). `biomcp schema ID` prints one schema as JSON Schema.
@@ -68,6 +68,8 @@ BioMCP 1.0.0 prints one JSON object, the reply, for each command. Its `schema` f
 | [`biomcp.drug-batch/1`](/reference/schemas/biomcp-drug-batch-1/) | [`get drug`](/reference/commands/get-drug/) |
 | [`biomcp.drug-card/9`](/reference/schemas/biomcp-drug-card-9/) | [`get drug`](/reference/commands/get-drug/) |
 | [`biomcp.drug-civic/15`](/reference/schemas/biomcp-drug-civic-15/) | [`get drug`](/reference/commands/get-drug/) |
+| [`biomcp.drug-crl-card/1`](/reference/schemas/biomcp-drug-crl-card-1/) | [`get drug`](/reference/commands/get-drug/) |
+| [`biomcp.drug-crl-page/1`](/reference/schemas/biomcp-drug-crl-page-1/) | [`search drug`](/reference/commands/search-drug/) |
 | [`biomcp.drug-essential-medicines/2`](/reference/schemas/biomcp-drug-essential-medicines-2/) | [`get drug`](/reference/commands/get-drug/) |
 | [`biomcp.drug-fda-page/9`](/reference/schemas/biomcp-drug-fda-page-9/) | [`search drug`](/reference/commands/search-drug/) |
 | [`biomcp.drug-indications/11`](/reference/schemas/biomcp-drug-indications-11/) | [`get drug`](/reference/commands/get-drug/) |

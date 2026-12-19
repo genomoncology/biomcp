@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=openfda.brand_name%3A%22example%203%20%5BWO2016196840A1%5D%22%20OR%20openfda.generic_name%3A%22example%203%20%5BWO2016196840A1%5D%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1797714828,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 131,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

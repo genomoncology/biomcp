@@ -58,6 +58,9 @@ pub(in crate::drug) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
             };
             crate::status::item(&mut out, found, identity_failed, unavailable);
         };
+        if page.records.is_empty() {
+            crate::drug::crl::drugsfda_miss_pivot(cx, Some(query.input()), None, &mut out);
+        }
         if let Some(row) = page.records.first() {
             label_steps(cx, row, &mut out);
             let metadata = (page.metadata.fetched, page.updated);

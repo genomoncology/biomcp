@@ -38,6 +38,14 @@
           "get",
           "drug",
           "Keytruda",
+          "label",
+          "--source",
+          "ema"
+        ],
+        "/next/2/args": [
+          "get",
+          "drug",
+          "Keytruda",
           "approvals",
           "--source",
           "drugsfda"
@@ -74,6 +82,14 @@
           "openfda-label"
         ],
         "/next/1/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "label",
+          "--source",
+          "ema"
+        ],
+        "/next/2/args": [
           "get",
           "drug",
           "Keytruda",
@@ -118,6 +134,15 @@
           }
         },
         "/next/1/arguments/get": {
+          "equals": {
+            "id": "Keytruda",
+            "section": [
+              "label"
+            ],
+            "source": "ema"
+          }
+        },
+        "/next/2/arguments/get": {
           "equals": {
             "id": "Keytruda",
             "section": [

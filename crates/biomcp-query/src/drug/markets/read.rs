@@ -129,9 +129,16 @@ fn fda(cx: &Ctx<'_>, name: &Text, out: &mut Outcome) -> DrugMarket {
                 }
             }
         }
-        return unanswered(row, &sub, Source::Drugsfda);
+        let row = unanswered(row, &sub, Source::Drugsfda);
+        if row.state == DrugMarketState::NoRecord {
+            crate::drug::crl::drugsfda_miss_pivot(cx, Some(name), None, out);
+        }
+        return row;
     };
     if !requested_name(&mut row, &card.header, name, out, cx.fresh) {
+        if row.state == DrugMarketState::NoRecord {
+            crate::drug::crl::drugsfda_miss_pivot(cx, Some(name), None, out);
+        }
         return row;
     }
     fda_application(cx, name, &card.header, row, out)

@@ -67,13 +67,13 @@ pub(super) struct GetFields {
     /// Application product number. Only with --source drugsfda. Only with section approvals.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(super) product_number: Option<Text>,
-    /// From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
+    /// From YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
+    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::Drugsfda, crate::Source::FdaCrl])))]
     pub(super) decision_from: Option<biodata::PartialDate>,
-    /// To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
+    /// To YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
+    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::Drugsfda, crate::Source::FdaCrl])))]
     pub(super) decision_to: Option<biodata::PartialDate>,
     /// FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
     /// Only with --source drugsfda. Only with section approvals.
@@ -107,12 +107,19 @@ pub(super) struct GetFields {
     pub(super) partner: Option<Text>,
 }
 crate::query::validation::checked_query!(DrugGet, GetFields);
+fn allows_implicit_label_section(source: Option<DrugSource>) -> bool {
+    matches!(
+        source,
+        None | Some(DrugSource::OpenfdaLabel | DrugSource::Ema)
+    )
+}
+
 impl TryFrom<GetFields> for DrugGet {
     type Error = QueryInvalid;
     fn try_from(mut fields: GetFields) -> Result<Self, Self::Error> {
         if fields.section.is_empty()
             && fields.label_section.is_some()
-            && matches!(fields.source, None | Some(DrugSource::OpenfdaLabel))
+            && allows_implicit_label_section(fields.source)
         {
             fields.section = Box::new([DrugSection::Label]);
         }
@@ -489,6 +496,14 @@ impl DrugGet {
     pub fn decision_window(&self) -> (Option<biodata::PartialDate>, Option<biodata::PartialDate>) {
         (self.fields.decision_from, self.fields.decision_to)
     }
+    /// Restrict a complete response letter lookup to one letter date, keeping the source and input.
+    pub fn on_decision_date(&self, date: biodata::PartialDate) -> Result<Self, QueryInvalid> {
+        let mut fields = self.fields.clone();
+        fields.decision_from = Some(date);
+        fields.decision_to = Some(date);
+        fields.section_offset = None;
+        self.with_fields(fields)
+    }
     /// Exact application product selector.
     pub fn product_number(&self) -> Option<&Text> {
         self.fields.product_number.as_ref()
@@ -647,7 +662,7 @@ impl TryFrom<BatchFields> for DrugBatchGet {
         }
         if fields.section.is_empty()
             && fields.label_section.is_some()
-            && matches!(fields.source, None | Some(DrugSource::OpenfdaLabel))
+            && allows_implicit_label_section(fields.source)
         {
             fields.section = Box::new([DrugSection::Label]);
         }

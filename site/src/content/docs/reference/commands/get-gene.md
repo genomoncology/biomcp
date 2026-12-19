@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get gene
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-19
 ---
 
 Get gene identities and source annotations. Sources: civic, clingen, clinvar, gencc, gnomad, hgnc, hpa, mygene, oncokb, reactome, uniprot.
@@ -25,7 +25,7 @@ biomcp get gene [OPTIONS] <input>...
 
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
-| `--constraint-release` | string | no |  | `v4.0`, `v4.1` | Choose a gnomAD release for MANE Select. Value form: string; example: --constraint-release v4.1. |
+| `--constraint-release` | string | no |  | `v4.0`, `v4.1` | Choose a gnomAD release for MANE Select. Value form: string; example: --constraint-release v4.0. |
 | `--section` | array | no |  | `protein`, `civic`, `clingen`, `gencc`, `clinvar`, `constraint`, `expression`, `pathways`, `oncokb`, `all` | Requested [section words](/concepts/progressive-disclosure/), preserving caller order and repetitions… (full rule with the sections). Value form: repeatable values (repeat the flag); example: --section clingen. |
 | `--section-only` | boolean | no |  |  | Keep resolved identity and constraint rows. Use with the constraint section. Value form: boolean; example: --section-only. |
 | `input` (position 1) | array | yes | min 1, max 20 |  | Gene symbols or IDs in order. Use spaces or commas.<br />Form: get gene INPUT...; not --input. |

@@ -2,7 +2,7 @@
 use super::{Encoding, Outcome, ResponseMeta, sections};
 use biomcp_types::{
     DrugApprovals, DrugBatch, DrugBatchBody, DrugBatchGet, DrugBatchItem, DrugCard, DrugCivic,
-    DrugEssentialMedicines, DrugGet, DrugIndications, DrugInteractions, DrugLabel,
+    DrugCrlCard, DrugEssentialMedicines, DrugGet, DrugIndications, DrugInteractions, DrugLabel,
     DrugLabelHistory, DrugMarkets, DrugMarketsGet, DrugPage, DrugRecallCard, DrugRegulatory,
     DrugSafetyCommunicationCard, DrugSearch, DrugTargets, DrugWhoCard, DrugWhoGet, DrugXrefs,
     Envelope, Incomplete, PageInfo, Reason, Reply, ReplyBody, Request, SourceNotice, SourceOutcome,
@@ -369,6 +369,9 @@ impl Reply for ItemVisitor {
     }
     fn drug_recall_card(self, query: DrugGet, body: Option<DrugRecallCard>) -> Self::Output {
         self.wrap(query, body, |b| DrugBatchBody::Recall(Box::new(b)))
+    }
+    fn drug_crl_card(self, query: DrugGet, body: Option<DrugCrlCard>) -> Self::Output {
+        self.wrap(query, body, |b| DrugBatchBody::Crl(Box::new(b)))
     }
     fn drug_safety_communication(
         self,

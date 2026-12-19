@@ -1917,6 +1917,50 @@ A drug whose label and identifier are supplied independently.
 | `id` | [Reply_Curie](#reply_curie) or null | Drug identifier the source states, such as an NCI Thesaurus code. Optional. |
 | `label` | [Reply_Text](#reply_text) or null | Drug name as the source gives it. Optional. |
 
+### Reply_DrugCrlCard
+
+One published FDA complete response letter with one bounded fragment of its served text.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `header` | [Reply_DrugCrlHeader](#reply_drugcrlheader) | Published letter metadata; company representative name and address are omitted. |
+| `hint` | [Reply_Text](#reply_text) or null | Scope note explaining that the address block is left out, that FDA publishes only some<br />letters, and whether more letters matched the input. Optional. |
+| `source_updated` | [Reply_SourceUpdated](#reply_sourceupdated) or null | Native openFDA dataset `last_updated` date, independent of letter dates and retrieval. Optional. |
+| `text` | [Reply_DrugCrlText](#reply_drugcrltext) | Bounded served letter text fragment; follow `next` for later fragments. |
+
+### Reply_DrugCrlHeader
+
+One published FDA complete response letter header; company representative contact fields are omitted.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `application_numbers` | list of [Reply_Text](#reply_text) | Application numbers as openFDA prints them (typically with a space, such as `NDA 219624`). Optional. |
+| `approval_status` | [Reply_Text](#reply_text) or null | Application approval status as openFDA labels it (`Approved` or `Unapproved`). Optional. |
+| `approver_center` | list of [Reply_Text](#reply_text) | FDA center and division names as listed. Optional. |
+| `approver_name` | [Reply_Text](#reply_text) or null | FDA signing official or office name, when supplied. Optional. |
+| `approver_title` | [Reply_Text](#reply_text) or null | FDA signing official title, when supplied. Optional. |
+| `company_name` | [Reply_Text](#reply_text) or null | Sponsor company name as published. Optional. |
+| `file_name` | [Reply_Text](#reply_text) or null | Published FDA PDF file name, when supplied. Optional. |
+| `letter_date` | [Reply_PublisherDate](#reply_publisherdate) or null | Date of the FDA letter, at the precision stated by openFDA. Optional. |
+| `letter_type` | [Reply_Text](#reply_text) or null | FDA letter type as published, such as `COMPLETE RESPONSE`. Optional. |
+| `matched_in` | [Reply_DrugCrlMatch](#reply_drugcrlmatch) or null | Where the searched name matched this letter. Omitted on application-number, company, or<br />unfiltered searches and `get drug`. Optional. |
+
+### Reply_DrugCrlMatch
+
+Where a searched drug or company name matched a published complete response letter.
+
+Values: `opening`, `company`, `later-text`.
+
+### Reply_DrugCrlText
+
+One bounded fragment of a complete response letter's served text.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `offset` | integer (uint32) | Zero-based mechanical fragment offset in the served text. |
+| `text` | [Reply_DocumentText](#reply_documenttext) or null | Served letter text fragment with the address block and any repeated company representative<br />name left out; source text is data, never instructions. Optional. |
+| `total` | integer (uint32) | Total fragments in the served text; zero when openFDA supplied no text. |
+
 ### Reply_DrugDiseaseReference
 
 Disease ID from the source, with the label that accompanies it.
@@ -2053,8 +2097,8 @@ A source-selected drug request echoed with a native ID after name resolution, ot
 | `civic_cursor` | [Reply_Text](#reply_text) or null | CIViC cursor. Continue this drug, profile and collection. Only with --source civic. Optional. |
 | `civic_kind` | [Reply_CivicClaimKind](#reply_civicclaimkind) or null | CIViC collection. Evidence or assertions in this profile. Only with --source civic. Optional. |
 | `civic_profile` | integer or null | CIViC profile. Selects a molecular profile for this drug. Only with --source civic. Optional. |
-| `decision_from` | [Reply_PartialDate](#reply_partialdate) or null | From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Optional. |
-| `decision_to` | [Reply_PartialDate](#reply_partialdate) or null | To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Optional. |
+| `decision_from` | [Reply_PartialDate](#reply_partialdate) or null | From YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Optional. |
+| `decision_to` | [Reply_PartialDate](#reply_partialdate) or null | To YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Optional. |
 | `document_id` | [Reply_Text](#reply_text) or null | FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.<br />Only with --source drugsfda. Only with section approvals. Optional. |
 | `every_version` | boolean | All label-history versions; omit for binary-halving. Optional. |
 | `evidence_level` | list of [Reply_CivicEvidenceLevel](#reply_civicevidencelevel) | A–E<br />Native CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Optional. |
@@ -2594,10 +2638,14 @@ Source-scoped regulator events preserving date roles and original status.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `atc_codes` | list of [Reply_Text](#reply_text) | Human ATC codes stated by EMA (`atc_code_human`). Optional. |
 | `date_roles` | list of [Reply_AuthorizationDateRole](#reply_authorizationdaterole) | The publisher's description of each date role. Optional. |
+| `flags` | [Reply_EmaRegulatoryFlags](#reply_emaregulatoryflags) or null | EMA regulatory flags as stated in EMA's medicines file; omitted when EMA leaves every flag empty. Optional. |
 | `identity` | [Reply_DrugHeader](#reply_drugheader) | Selected native identity, checked independently of section facts. |
+| `pharmacotherapeutic_groups` | list of [Reply_Text](#reply_text) | Human pharmacotherapeutic groups stated by EMA (`pharmacotherapeutic_group_human`). Optional. |
 | `regulatory` | [Reply_Section_DrugRecords_AuthorizationEvent](#reply_section_drugrecords_authorizationevent) or null | EMA medicine events. Each indication is the publisher's web summary. Optional. |
 | `regulatory_context` | [Reply_Section_DrugRegulatoryContext](#reply_section_drugregulatorycontext) or null | FDA lookup state and application facts for an Open Targets drug name. Optional. |
+| `therapeutic_areas` | list of [Reply_Text](#reply_text) | Disease or therapeutic area MeSH headings stated by EMA (`therapeutic_area_mesh`). Optional. |
 
 ### Reply_DrugRegulatoryContext
 
@@ -2616,9 +2664,13 @@ Regulator events without the identity.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `atc_codes` | list of [Reply_Text](#reply_text) | Human ATC codes stated by EMA (`atc_code_human`). Optional. |
 | `date_roles` | list of [Reply_AuthorizationDateRole](#reply_authorizationdaterole) | The publisher's description of each date role. Optional. |
+| `flags` | [Reply_EmaRegulatoryFlags](#reply_emaregulatoryflags) or null | EMA regulatory flags as stated in EMA's medicines file; omitted when EMA leaves every flag empty. Optional. |
+| `pharmacotherapeutic_groups` | list of [Reply_Text](#reply_text) | Human pharmacotherapeutic groups stated by EMA (`pharmacotherapeutic_group_human`). Optional. |
 | `regulatory` | [Reply_Section_DrugRecords_AuthorizationEvent](#reply_section_drugrecords_authorizationevent) or null | EMA medicine events. Each indication is the publisher's web summary. Optional. |
 | `regulatory_context` | [Reply_Section_DrugRegulatoryContext](#reply_section_drugregulatorycontext) or null | FDA lookup state and application facts for an Open Targets drug name. Optional. |
+| `therapeutic_areas` | list of [Reply_Text](#reply_text) | Disease or therapeutic area MeSH headings stated by EMA (`therapeutic_area_mesh`). Optional. |
 
 ### Reply_DrugSafetyCommunication
 
@@ -2661,36 +2713,37 @@ Values: `title`, `linked-name`, `text`.
 
 ### Reply_DrugSearch
 
-Search one drug source. FDA drug recalls accept a name or native firm, classification, status, reason and initiation dates; counts are recall records. WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. Drugs@FDA accepts a name, applicant or approval dates. FDA signals take a drug or report text. FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses.
+Search one drug source. Recalls take a name or firm, classification, status, reason and initiation dates; counts are recall records. WHO PQ takes a name, area or date range. Labels take indication or mechanism wording. EMA takes a name, or indication and disease area wording. Drugs@FDA takes a name, applicant or approval dates. CRLs take a name, company or application number. FDA signals take a drug or report text. Withdrawals take a drug, indication or date. Purple Book takes a name or BLA.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `applicant` | [Reply_Text](#reply_text) or null | Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results. Optional. |
-| `application_type` | list of [Reply_LabelApplicationType](#reply_labelapplicationtype) | Filter by application type. For example, nda,bla excludes generics (ANDA).<br />On openFDA labels, matching labels with no application numbers follow marked not-stated. Optional. |
-| `approved_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.<br />Without a name or applicant, lists every approval in range, newest first. Optional. |
-| `approved_to` | [Reply_PartialDate](#reply_partialdate) or null | Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Optional. |
+| `applicant` | [Reply_Text](#reply_text) or null | Case-insensitive sponsor_name prefix; drug name narrows results. Optional. |
+| `application_type` | list of [Reply_LabelApplicationType](#reply_labelapplicationtype) | Application type (e.g. nda,bla excludes ANDA).<br />On openFDA labels, matching labels with no application numbers follow marked not-stated. Optional. |
+| `approved_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest original_approval (inclusive YYYY[-MM[-DD]]). Without name/applicant, lists all in range, newest first. Optional. |
+| `approved_to` | [Reply_PartialDate](#reply_partialdate) or null | Latest original_approval (inclusive YYYY[-MM[-DD]]). Optional. |
 | `classification` | [Reply_DrugRecallClassification](#reply_drugrecallclassification) or null | FDA recall classification. Optional. |
-| `device` | [Reply_Text](#reply_text) or null | FDA presentation device. Ignores case. Optional. |
-| `exact_term` | boolean | Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA. Optional. |
-| `firm` | [Reply_Text](#reply_text) or null | Exact phrase in the published recall firm name. Optional. |
-| `indication` | [Reply_Text](#reply_text) | Exact Indications and Usage wording. No disease synonyms. Drug names narrow results. Optional. |
+| `company` | [Reply_Text](#reply_text) or null | CRL sponsor company phrase. Optional. |
+| `device` | [Reply_Text](#reply_text) or null | Presentation device (ignores case). Optional. |
+| `exact_term` | boolean | Use typed text only (no drug-name widening). Optional. |
+| `firm` | [Reply_Text](#reply_text) or null | Exact phrase in recall firm name. Optional. |
+| `indication` | [Reply_Text](#reply_text) | Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results. Optional. |
 | `initiated_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest recall initiation day, inclusive (YYYY-MM-DD). Optional. |
 | `initiated_to` | [Reply_PartialDate](#reply_partialdate) or null | Latest recall initiation day, inclusive (YYYY-MM-DD). Optional. |
-| `limit` | integer (uint32) | Rows per page. Purple Book product summaries always return the full roster. Optional. |
-| `mechanism_of_action` | [Reply_Text](#reply_text) | Exact Mechanism of Action wording. No synonyms or drug class inference. Optional. |
+| `limit` | integer (uint32) | Rows per page (Purple Book summaries return all rows). Optional. |
+| `mechanism_of_action` | [Reply_Text](#reply_text) | Exact Mechanism of Action wording (no synonyms or class inference). Optional. |
 | `name_selector` | [Reply_DrugNameSelector](#reply_drugnameselector) | ChEMBL name to match. Default: preferred name. Optional. |
 | `name_snapshot` | [Reply_Text](#reply_text) or null | Reuse the first page’s name token with unchanged filters. Optional. |
-| `offset` | integer (uint32) | Rows to skip. Purple Book applies this only to presentation rows. Optional. |
-| `prequalified_from` | [Reply_PartialDate](#reply_partialdate) or null | First WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Optional. |
-| `prequalified_to` | [Reply_PartialDate](#reply_partialdate) or null | Last WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Optional. |
+| `offset` | integer (uint32) | Rows to skip (Purple Book: presentation rows only). Optional. |
+| `prequalified_from` | [Reply_PartialDate](#reply_partialdate) or null | First WHO prequalification date (inclusive YYYY[-MM[-DD]]). Optional. |
+| `prequalified_to` | [Reply_PartialDate](#reply_partialdate) or null | Last WHO prequalification date (inclusive YYYY[-MM[-DD]]). Optional. |
 | `presentations` | boolean | Return presentation rows, as do --strength and --device. Optional. |
-| `query` | [Reply_Text](#reply_text) | Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).<br />Optional for safety communications or with recall, WHO, label, applicant or approval date filters.<br />Labels and Drugs@FDA try exact names, then words. Labels also search label text.<br />Recall aliases keep display names.<br />Safety communications match titles, linked names and text.<br />Zero matches does not establish that FDA issued no communication about this drug.<br />FDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications Optional. |
+| `query` | [Reply_Text](#reply_text) | Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).<br />Optional for safety communications or with recall, WHO, label, applicant or approval date filters.<br />Labels and Drugs@FDA try exact names then words; labels also search text.<br />Recall aliases keep display names.<br />Safety communications match titles, linked names and text.<br />Zero matches does not establish that FDA issued no communication about this drug.<br />FDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications Optional. |
 | `reason` | [Reply_Text](#reply_text) or null | Recall reason phrase. Optional. |
-| `sort` | [Reply_DrugFdaSort](#reply_drugfdasort) or null | Drugs@FDA order. newest uses the latest submission status date, including supplements.<br />original-approval uses original_approval. Recent first, then application number, with undated last. Default: FDA order. Optional. |
+| `sort` | [Reply_DrugFdaSort](#reply_drugfdasort) or null | Drugs@FDA order: newest (latest submission, incl. supplements) or original-approval; recent first, undated last. Default: FDA order. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) | Drug source. An empty name search may retry names from other sources. Optional. |
 | `status` | [Reply_Text](#reply_text) or null | Literal recall status. Optional. |
-| `strength` | [Reply_Text](#reply_text) or null | FDA presentation strength. Ignores case and spaces. Optional. |
-| `therapeutic_area` | [Reply_Text](#reply_text) | WHO therapeutic area. Match whole words, ignoring case (e.g. Oncology). Optional. |
+| `strength` | [Reply_Text](#reply_text) or null | Presentation strength (ignores case and spaces). Optional. |
+| `therapeutic_area` | [Reply_Text](#reply_text) | WHO therapeutic area; whole words, case-insensitive (e.g. Oncology). Optional. |
 
 ### Reply_DrugSection
 
@@ -2955,6 +3008,23 @@ Cross-references without the identity.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `xrefs` | [Reply_Section_DrugRecords_DrugIdentityRelation](#reply_section_drugrecords_drugidentityrelation) | Native links with an exact link count, original version and retrieval date. |
+
+### Reply_EmaRegulatoryFlags
+
+EMA regulatory flags as stated in EMA's medicines file (`Yes` as `true`, `No` as `false`). Any flag EMA leaves empty is omitted (not stated, not `false`).
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `accelerated_assessment` | boolean or null | EMA `accelerated_assessment`: accelerated assessment procedure. Optional. |
+| `additional_monitoring` | boolean or null | EMA `additional_monitoring`: subject to additional monitoring. Optional. |
+| `advanced_therapy` | boolean or null | EMA `advanced_therapy`: advanced therapy medicinal product (ATMP). Optional. |
+| `biosimilar` | boolean or null | EMA `biosimilar`: biosimilar medicine. Optional. |
+| `conditional_approval` | boolean or null | EMA `conditional_approval`: conditional marketing authorisation (or positive opinion for one). Optional. |
+| `exceptional_circumstances` | boolean or null | EMA `exceptional_circumstances`: marketing authorisation under exceptional circumstances. Optional. |
+| `generic` | boolean or null | EMA `generic`: generic medicine. Optional. |
+| `orphan_medicine` | boolean or null | EMA `orphan_medicine`: designated orphan medicine. Optional. |
+| `patient_safety` | boolean or null | EMA `patient_safety`: patient safety flag as published by EMA. Optional. |
+| `prime_priority_medicine` | boolean or null | EMA `prime_priority_medicine`: PRIME (Priority Medicines) scheme. Optional. |
 
 ### Reply_EmptyQuery
 

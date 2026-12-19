@@ -1,6 +1,7 @@
 # 1606 — Show observed and expected loss-of-function counts for a gene
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 8c72353be9bd46b9ddf90ecffae387da99707974
 
 ## Outcome
 

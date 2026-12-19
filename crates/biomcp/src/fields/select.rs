@@ -127,7 +127,10 @@ fn unknown(
             &parsed.action,
             Some(Action::Run { request: Request::GetDrug(query), .. })
                 if query.sections() == [biomcp_types::DrugSection::Label]
-                    && query.source() == biomcp_types::DrugSource::OpenfdaLabel
+                    && matches!(
+                        query.source(),
+                        biomcp_types::DrugSource::OpenfdaLabel | biomcp_types::DrugSource::Ema
+                    )
                     && query.label_section().is_some()
                     && query.label_find().is_empty()
         );
@@ -241,9 +244,9 @@ fn selected(request: &Request) -> Option<(Source, &'static str)> {
     match request {
         Request::SearchDrug(query) => {
             use biomcp_types::{
-                DrugFdaPage, DrugPage, DrugPurpleBookPage, DrugPurpleBookProducts, DrugRecallPage,
-                DrugSafetyCommunicationPage, DrugSafetySignalPage, DrugSource, DrugWhoPage,
-                DrugWithdrawalPage, ResponseBody,
+                DrugCrlPage, DrugFdaPage, DrugPage, DrugPurpleBookPage, DrugPurpleBookProducts,
+                DrugRecallPage, DrugSafetyCommunicationPage, DrugSafetySignalPage, DrugSource,
+                DrugWhoPage, DrugWithdrawalPage, ResponseBody,
             };
             let source = query.source();
             let schema = match source {
@@ -255,6 +258,7 @@ fn selected(request: &Request) -> Option<(Source, &'static str)> {
                 }
                 DrugSource::PurpleBook => DrugPurpleBookProducts::SCHEMA,
                 DrugSource::FdaDrugRecall => DrugRecallPage::SCHEMA,
+                DrugSource::FdaCrl => DrugCrlPage::SCHEMA,
                 DrugSource::Drugsfda => DrugFdaPage::SCHEMA,
                 DrugSource::WhoPq => DrugWhoPage::SCHEMA,
                 _ => DrugPage::SCHEMA,

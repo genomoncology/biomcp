@@ -1,6 +1,7 @@
 # 1597 — Show EMA approval flags and find EMA medicines by disease
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f67c85753ab8a8175eea9eb13294405cd61098f6
 
 ## Outcome
 

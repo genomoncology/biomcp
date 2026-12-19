@@ -154,6 +154,7 @@ fn drug_search(cx: &Ctx<'_>, query: &biomcp_types::DrugSearch) -> Outcome {
         DrugSource::FdaWithdrawnApprovals => crate::drug::withdrawals::search(cx, query),
         DrugSource::WhoPq
         | DrugSource::FdaDrugRecall
+        | DrugSource::FdaCrl
         | DrugSource::Mychem
         | DrugSource::Chembl
         | DrugSource::Opentargets

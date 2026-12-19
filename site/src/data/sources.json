@@ -757,5 +757,16 @@
     "terms": "NCBI website and data usage policies",
     "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
     "route": "/sources/dbsnp/"
+  },
+  {
+    "source": "fda-crl",
+    "name": "FDA Complete Response Letters",
+    "use": "open",
+    "key": "Optional; raises the rate limit: openfda",
+    "keyUse": "Optional; raises the rate limit",
+    "keyName": "openfda",
+    "terms": "openFDA terms and license; third-party exceptions",
+    "terms_url": "https://open.fda.gov/terms/",
+    "route": "/sources/fda-crl/"
   }
 ]

@@ -33,7 +33,7 @@ pub(in crate::drug) fn get_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outco
         Some(names) => get_key_or_name(cx, queries, &names),
         None => get_named_parts(cx, queries),
     };
-    let outcomes = never_usage(queries, outcomes, cx.fresh);
+    let outcomes = never_usage(cx, queries, outcomes, cx.fresh);
     // A code or synonym MyChem's free-text search does not reach may be stated in a record's
     // synonym fields (1428).
     let outcomes = synonym_of(cx, queries, &outcomes).unwrap_or(outcomes);
@@ -116,14 +116,19 @@ fn synonym_of(cx: &Ctx<'_>, queries: &[DrugGet], found: &[Outcome]) -> Option<Ve
 /// other-names retry reads it; here it becomes the card the caller asked for, keeping every
 /// source asked, saying so on the selected source, and offering that source's search, whose
 /// rows are the name's candidates.
-fn never_usage(queries: &[DrugGet], outcomes: Vec<Outcome>, fresh: bool) -> Vec<Outcome> {
+fn never_usage(
+    cx: &Ctx<'_>,
+    queries: &[DrugGet],
+    outcomes: Vec<Outcome>,
+    fresh: bool,
+) -> Vec<Outcome> {
     outcomes
         .into_iter()
         .enumerate()
         .map(
             |(index, out)| match queries.get(index).or(queries.first()) {
                 Some(query) if matches!(out.body, ReplyData::Usage(_)) => {
-                    absent(query, &out, fresh)
+                    absent(cx, query, &out, fresh)
                 }
                 _ => out,
             },
@@ -131,7 +136,7 @@ fn never_usage(queries: &[DrugGet], outcomes: Vec<Outcome>, fresh: bool) -> Vec<
         .collect()
 }
 
-fn absent(query: &DrugGet, unresolved: &Outcome, fresh: bool) -> Outcome {
+fn absent(cx: &Ctx<'_>, query: &DrugGet, unresolved: &Outcome, fresh: bool) -> Outcome {
     let mut out = fork(unresolved, DrugCard::into_reply(query.clone(), None));
     let selected = query.source();
     let asked: Vec<String> = out
@@ -172,6 +177,9 @@ fn absent(query: &DrugGet, unresolved: &Outcome, fresh: bool) -> Outcome {
         ));
     }
     status::item(&mut out, false, false, false);
+    if selected == DrugSource::Drugsfda {
+        crate::drug::crl::drugsfda_miss_pivot(cx, Some(query.input()), None, &mut out);
+    }
     out
 }
 
@@ -256,7 +264,7 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
     // A Usage reply discards source metadata, including the other-source hint and a source the
     // lookup could not use (1087).
     absent_parts(
-        cx.fresh,
+        cx,
         queries,
         &out,
         (lookup_failed, stated.as_ref(), generic.as_ref(), &evidence),
@@ -264,7 +272,7 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
 }
 
 fn absent_parts(
-    fresh: bool,
+    cx: &Ctx<'_>,
     queries: &[DrugGet],
     out: &Outcome,
     (lookup_failed, stated, generic, evidence): (bool, Option<&Stated>, Option<&Text>, &Evidence),
@@ -279,19 +287,22 @@ fn absent_parts(
                 recovery(&mut part, Request::GetDrug(query.clone()));
             } else if let Some(stated) = stated {
                 if query.source() == DrugSource::OpenfdaLabel {
-                    label_fallback::offer_candidate(&mut part, input, generic, fresh);
+                    label_fallback::offer_candidate(&mut part, input, generic, cx.fresh);
                 } else if query.source() == DrugSource::Drugsfda {
                     offer_label_applications(
                         &mut part,
                         input,
                         &evidence.label_applications,
                         |id| query.with_native_id(id.clone()),
-                        fresh,
+                        cx.fresh,
                     );
                 }
-                hint(&mut part, stated, input, query.source(), fresh);
+                hint(&mut part, stated, input, query.source(), cx.fresh);
                 status::item(&mut part, false, false, false);
                 veterinary_label(&mut part, query, evidence.veterinary);
+                if query.source() == DrugSource::Drugsfda {
+                    crate::drug::crl::drugsfda_miss_pivot(cx, Some(input), None, &mut part);
+                }
             }
             part
         })

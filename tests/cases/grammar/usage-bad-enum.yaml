@@ -20,6 +20,7 @@
         "/error/valid_values": [
           "who-pq",
           "fda-drug-recall",
+          "fda-crl",
           "mychem",
           "chembl",
           "opentargets",

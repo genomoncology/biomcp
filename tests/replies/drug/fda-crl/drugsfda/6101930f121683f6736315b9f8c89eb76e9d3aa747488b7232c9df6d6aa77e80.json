@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22tolebrutinib%22%20OR%20products.active_ingredients.name%3A%22tolebrutinib%22%20OR%20products.brand_name%3A%22BTK%27168%22%20OR%20products.active_ingredients.name%3A%22BTK%27168%22%20OR%20products.brand_name%3A%22PRN2246%22%20OR%20products.active_ingredients.name%3A%22PRN2246%22%20OR%20products.brand_name%3A%22Cenrifki%22%20OR%20products.active_ingredients.name%3A%22Cenrifki%22%20OR%20products.brand_name%3A%22PRN-2246%22%20OR%20products.active_ingredients.name%3A%22PRN-2246%22%20OR%20products.brand_name%3A%22Sar442168%22%20OR%20products.active_ingredients.name%3A%22Sar442168%22%20OR%20products.brand_name%3A%22SAR-442168%22%20OR%20products.active_ingredients.name%3A%22SAR-442168%22&limit=10",
+  "exchanges": [
+    {
+      "fetched": 1797692431,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 381,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

@@ -93,6 +93,7 @@
       "enum": [
         "who-pq",
         "fda-drug-recall",
+        "fda-crl",
         "mychem",
         "chembl",
         "opentargets",

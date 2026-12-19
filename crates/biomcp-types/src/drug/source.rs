@@ -9,6 +9,8 @@ pub enum DrugSource {
     WhoPq,
     /// FDA native drug recall records.
     FdaDrugRecall,
+    /// openFDA published Complete Response Letters.
+    FdaCrl,
     /// MyChem candidate identity.
     Mychem,
     /// ChEMBL native records.
@@ -38,9 +40,10 @@ pub enum DrugSource {
 }
 impl DrugSource {
     /// Every retained drug source; registry bindings use these canonical values.
-    pub const ALL: [Self; 15] = [
+    pub const ALL: [Self; 16] = [
         Self::WhoPq,
         Self::FdaDrugRecall,
+        Self::FdaCrl,
         Self::Mychem,
         Self::Chembl,
         Self::Opentargets,
@@ -70,6 +73,7 @@ impl DrugSource {
     pub const fn source(self) -> crate::Source {
         match self {
             Self::FdaDrugRecall => crate::Source::FdaDrugRecall,
+            Self::FdaCrl => crate::Source::FdaCrl,
             Self::WhoPq => crate::Source::WhoPq,
             Self::Mychem => crate::Source::Mychem,
             Self::Chembl => crate::Source::Chembl,
@@ -149,11 +153,12 @@ impl DrugSource {
             Self::Civic => &[Civic],
             Self::OpenfdaLabel => &[Label],
             Self::Drugsfda => &[Approvals, LabelHistory],
-            Self::Ema => &[Regulatory],
+            Self::Ema => &[Regulatory, Label],
             Self::Ddinter => &[Interactions],
             Self::WhoEml => &[EssentialMedicines],
             Self::WhoPq
             | Self::FdaDrugRecall
+            | Self::FdaCrl
             | Self::FdaDsc
             | Self::FdaSafetySignals
             | Self::FdaWithdrawnApprovals
@@ -190,6 +195,14 @@ impl DrugSource {
                 id.strip_prefix(p)
                     .is_some_and(|s| s.len() == 6 && digits(s))
             }),
+            Self::FdaCrl => {
+                super::parse_crl_application(&id).is_some()
+                    || id.len() > 4
+                        && id
+                            .as_bytes()
+                            .get(id.len() - 4..)
+                            .is_some_and(|suffix| suffix.eq_ignore_ascii_case(b".pdf"))
+            }
             Self::Ema => id
                 .strip_prefix("EMEA/H/C/")
                 .is_some_and(|s| s.len() == 6 && digits(s)),
@@ -210,6 +223,15 @@ impl DrugSource {
     /// NDA212526 for nda212526; any other input stays as typed (1081).
     pub(super) fn listed_case(self, input: Text) -> Text {
         let upper = input.as_str().to_ascii_uppercase();
+        if self == Self::FdaCrl {
+            if !input.as_str().contains(char::is_whitespace)
+                && super::parse_crl_application(&upper).is_some()
+                && let Ok(upper) = Text::new(&upper)
+            {
+                return upper;
+            }
+            return input;
+        }
         let owner = match self {
             Self::Drugsfda | Self::OpenfdaLabel => Self::Drugsfda,
             Self::Ema => Self::Ema,
@@ -239,6 +261,12 @@ pub(super) fn inferred_source(sections: &[DrugSection]) -> DrugSource {
         // FDA context is an explicit Open Targets selection. Unqualified regulatory reads use EMA.
         .filter(|source| {
             *source != DrugSource::Opentargets || !sections.contains(&DrugSection::Regulatory)
+        })
+        // European product information is an explicit EMA selection. Unqualified label reads use openFDA.
+        .filter(|source| {
+            *source != DrugSource::Ema
+                || !sections.contains(&DrugSection::Label)
+                || sections.contains(&DrugSection::Regulatory)
         })
         .filter(|source| {
             !sections.is_empty()

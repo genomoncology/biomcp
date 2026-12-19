@@ -108,6 +108,7 @@ source_registry! {
     Source::Dailymed => &crate::dailymed::DECL,
     Source::PurpleBook => &crate::purple_book::decl::DECL,
     Source::FdaDrugRecall => &crate::fda_drug_recall::decl::DECL,
+    Source::FdaCrl => &crate::fda_crl::decl::DECL,
     Source::Drugsfda => &crate::drugsfda::decl::DECL,
     Source::Ema => &crate::ema::decl::DECL,
     Source::WhoPq => &crate::who_pq::decl::DECL,

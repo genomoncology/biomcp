@@ -1,0 +1,183 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/outage-doc",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 503,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Service Unavailable"
+      }
+    }
+  ]
+}

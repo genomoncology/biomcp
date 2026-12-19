@@ -44,7 +44,7 @@ mod sections;
 pub use sections::{
     DrugApprovalsPart, DrugCivicPart, DrugInteractionsPart, DrugLabelHistoryPart, DrugLabelPart,
     DrugRegulatoryPart, DrugSectionBody, DrugSectionPart, DrugSectionReply, DrugSections,
-    DrugTargetsPart, DrugXrefsPart,
+    DrugTargetsPart, DrugXrefsPart, EmaRegulatoryFlags,
 };
 
 pub use source::DrugSource;
@@ -63,6 +63,10 @@ mod history;
 pub use history::{
     DrugLabelHistory, LabelHistorySection, LabelHistorySource, LabelVersion, LabelVersionMatch,
     LabelVersionState, LabelVersionSummary,
+};
+mod crl;
+pub use crl::{
+    DrugCrlCard, DrugCrlHeader, DrugCrlMatch, DrugCrlPage, DrugCrlText, parse_crl_application,
 };
 mod dsc;
 mod safety_signal;

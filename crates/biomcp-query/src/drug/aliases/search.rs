@@ -19,10 +19,19 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         return out;
     }
     let Some(input) = query.query() else {
+        if query.source() == DrugSource::Drugsfda && query.applicant().is_some() {
+            crate::drug::crl::drugsfda_miss_pivot(cx, None, query.applicant(), &mut out);
+        }
         return out;
     };
     // Coverage guidance does not substitute a different name into the search.
-    if cber::search_miss(cx, query, input, &mut out) || query.exact_term() {
+    if cber::search_miss(cx, query, input, &mut out) {
+        return out;
+    }
+    if query.exact_term() || query.source() == DrugSource::FdaCrl {
+        if query.source() == DrugSource::Drugsfda {
+            crate::drug::crl::drugsfda_miss_pivot(cx, Some(input), query.applicant(), &mut out);
+        }
         return out;
     }
     let mut unanswered = Vec::new();
@@ -74,6 +83,9 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     finish_absent(cx.fresh, query, input, stated.as_ref(), &evidence, &mut out);
     if unfinished {
         retries_notice(&mut out, query.source(), input, &unanswered);
+    }
+    if query.source() == DrugSource::Drugsfda && zero(&out, DrugSource::Drugsfda) {
+        crate::drug::crl::drugsfda_miss_pivot(cx, Some(input), query.applicant(), &mut out);
     }
     out
 }

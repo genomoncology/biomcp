@@ -21,6 +21,8 @@ steps:
     /result/items/0/sections/constraint/data/version: v4
     /result/items/0/sections/constraint/data/transcript: ENST00000269305
     /result/items/0/sections/constraint/data/loeuf: 0.4183620979251529
+    /result/items/0/sections/constraint/data/obs_lof: 12
+    /result/items/0/sections/constraint/data/exp_lof: 46.47306585931068
 - run: [get, gene, TP53, BCR, constraint, --constraint-release, v4.1, --section-only]
   expect:
     /status: partial
@@ -36,6 +38,8 @@ steps:
     /result/items/0/sections/constraint/data/version: v4
     /result/items/0/sections/constraint/data/transcript: ENST00000269305
     /result/items/0/sections/constraint/data/loeuf: 0.4183620979251529
+    /result/items/0/sections/constraint/data/obs_lof: 12
+    /result/items/0/sections/constraint/data/exp_lof: 46.47306585931068
     /result/items/1/sections/constraint/data/version: v4
     /result/items/1/sections/constraint/data/transcript: ENST00000305877
     /result/items/1/sections/constraint/data/loeuf: 0.5209051001376047
@@ -84,6 +88,8 @@ steps:
     /result/items/0/sections/constraint/data/version: v4
     /result/items/0/sections/constraint/data/transcript: ENST00000269305
     /result/items/0/sections/constraint/data/loeuf: 0.4183620979251529
+    /result/items/0/sections/constraint/data/obs_lof: 12
+    /result/items/0/sections/constraint/data/exp_lof: 46.47306585931068
 - mcp_call:
     name: call_tool
     arguments:
@@ -130,6 +136,8 @@ steps:
     /result/items/0/sections/constraint/data/version: v4
     /result/items/0/sections/constraint/data/transcript: ENST00000269305
     /result/items/0/sections/constraint/data/loeuf: 0.4183620979251529
+    /result/items/0/sections/constraint/data/obs_lof: 12
+    /result/items/0/sections/constraint/data/exp_lof: 46.47306585931068
     /result/items/1/sections/constraint/data/version: v4
     /result/items/1/sections/constraint/data/transcript: ENST00000305877
     /result/items/1/sections/constraint/data/loeuf: 0.5209051001376047

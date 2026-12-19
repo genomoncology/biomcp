@@ -10,7 +10,7 @@ kind: reference
 verified: 2026-12-19
 ---
 
-Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
+Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
 Listed choices accept any letter case; replies use their listed spelling.
 Options apply to every listed source unless noted.
 Paging: --limit and --offset; --section-limit and --section-offset are the same options.
@@ -28,8 +28,8 @@ biomcp get drug [OPTIONS] <input>...
 | `--civic-cursor` | string | no |  |  | CIViC cursor. Continue this drug, profile and collection. Only with --source civic. Value form: string; example: --civic-cursor &lt;cursor from next&gt;. |
 | `--civic-kind` | string | no |  | `evidence`, `assertions` | CIViC collection. Evidence or assertions in this profile. Only with --source civic. Value form: string; example: --civic-kind assertions. |
 | `--civic-profile` | integer | no | min 1, max 2147483647 |  | CIViC profile. Selects a molecular profile for this drug. Only with --source civic. Value form: integer; example: --civic-profile 5117. |
-| `--decision-from` | string | no |  |  | From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda. |
-| `--decision-to` | string | no |  |  | To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda. |
+| `--decision-from` | string | no |  |  | From YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda or fda-crl. |
+| `--decision-to` | string | no |  |  | To YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda or fda-crl. |
 | `--document-id` | string | no |  |  | FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.<br />Only with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255. |
 | `--every-version` | boolean | no |  |  | All label-history versions; omit for binary-halving. Value form: boolean; example: --every-version. |
 | `--evidence-level` | array | no |  | `A`, `B`, `C`, `D`, `E` | A–E<br />Source CIViC evidence levels; repeat to include several levels.<br />Only with --source civic on get drug, and the civic section on get variant. Value form: repeatable values (repeat the flag); example: --evidence-level A. |
@@ -42,7 +42,7 @@ biomcp get drug [OPTIONS] <input>...
 | `--section` | array | no |  | `xrefs`, `targets`, `indications`, `civic`, `label`, `approvals`, `label-history`, `regulatory`, `interactions`, `markets`, `essential-medicines` | Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs. |
 | `--section-limit` | integer | no | min 1, max 200 |  | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2. |
 | `--section-offset` | integer | no | min 0 |  | Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 35. |
-| `--source` | string | no |  | `who-pq`, `fda-drug-recall`, `mychem`, `chembl`, `opentargets`, `civic`, `openfda-label`, `drugsfda`, `ema`, `ddinter`, `who-eml`, `fda-dsc` | Omit to infer from section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema. |
+| `--source` | string | no |  | `who-pq`, `fda-drug-recall`, `fda-crl`, `mychem`, `chembl`, `opentargets`, `civic`, `openfda-label`, `drugsfda`, `ema`, `ddinter`, `who-eml`, `fda-dsc` | Omit to infer from section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema. |
 | `input` (position 1) | array | yes | min 1, max 20 |  | 1–20 IDs or brand/generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines<br />Form: get drug INPUT...; not --input. |
 
 ## Sections
@@ -65,7 +65,7 @@ Sections; omit for card; label-history lists versions or searches with --find.
 
 ## Sources
 
-`--source` picks the source to ask: [who-pq](/sources/who-prequalification/), [fda-drug-recall](/sources/fda-drug-recall/), [mychem](/sources/mychem/), [chembl](/sources/chembl/), [opentargets](/sources/opentargets/), [civic](/sources/civic/), [openfda-label](/sources/openfda/), [drugsfda](/sources/drugsfda/), [ema](/sources/ema/), [ddinter](/sources/ddinter/), [who-eml](/sources/who-eml/), [fda-dsc](/sources/fda-dsc/).
+`--source` picks the source to ask: [who-pq](/sources/who-prequalification/), [fda-drug-recall](/sources/fda-drug-recall/), [fda-crl](/sources/fda-crl/), [mychem](/sources/mychem/), [chembl](/sources/chembl/), [opentargets](/sources/opentargets/), [civic](/sources/civic/), [openfda-label](/sources/openfda/), [drugsfda](/sources/drugsfda/), [ema](/sources/ema/), [ddinter](/sources/ddinter/), [who-eml](/sources/who-eml/), [fda-dsc](/sources/fda-dsc/).
 
 ## Examples
 
@@ -92,7 +92,7 @@ biomcp get drug NDA208065 label-history --source drugsfda \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.drug-approvals/10`](/reference/schemas/biomcp-drug-approvals-10/), [`biomcp.drug-batch/1`](/reference/schemas/biomcp-drug-batch-1/), [`biomcp.drug-card/9`](/reference/schemas/biomcp-drug-card-9/), [`biomcp.drug-civic/15`](/reference/schemas/biomcp-drug-civic-15/), [`biomcp.drug-essential-medicines/2`](/reference/schemas/biomcp-drug-essential-medicines-2/), [`biomcp.drug-indications/11`](/reference/schemas/biomcp-drug-indications-11/), [`biomcp.drug-interactions/10`](/reference/schemas/biomcp-drug-interactions-10/), [`biomcp.drug-label-history/2`](/reference/schemas/biomcp-drug-label-history-2/), [`biomcp.drug-label/9`](/reference/schemas/biomcp-drug-label-9/), [`biomcp.drug-markets/3`](/reference/schemas/biomcp-drug-markets-3/), [`biomcp.drug-recall-card/5`](/reference/schemas/biomcp-drug-recall-card-5/), [`biomcp.drug-regulatory/9`](/reference/schemas/biomcp-drug-regulatory-9/), [`biomcp.drug-safety-communication/2`](/reference/schemas/biomcp-drug-safety-communication-2/), [`biomcp.drug-sections/6`](/reference/schemas/biomcp-drug-sections-6/), [`biomcp.drug-targets/10`](/reference/schemas/biomcp-drug-targets-10/), [`biomcp.drug-who-card/5`](/reference/schemas/biomcp-drug-who-card-5/), [`biomcp.drug-xrefs/7`](/reference/schemas/biomcp-drug-xrefs-7/), whose page lists its fields.
+The reply is one JSON object. Its schema is one of [`biomcp.drug-approvals/10`](/reference/schemas/biomcp-drug-approvals-10/), [`biomcp.drug-batch/1`](/reference/schemas/biomcp-drug-batch-1/), [`biomcp.drug-card/9`](/reference/schemas/biomcp-drug-card-9/), [`biomcp.drug-civic/15`](/reference/schemas/biomcp-drug-civic-15/), [`biomcp.drug-crl-card/1`](/reference/schemas/biomcp-drug-crl-card-1/), [`biomcp.drug-essential-medicines/2`](/reference/schemas/biomcp-drug-essential-medicines-2/), [`biomcp.drug-indications/11`](/reference/schemas/biomcp-drug-indications-11/), [`biomcp.drug-interactions/10`](/reference/schemas/biomcp-drug-interactions-10/), [`biomcp.drug-label-history/2`](/reference/schemas/biomcp-drug-label-history-2/), [`biomcp.drug-label/9`](/reference/schemas/biomcp-drug-label-9/), [`biomcp.drug-markets/3`](/reference/schemas/biomcp-drug-markets-3/), [`biomcp.drug-recall-card/5`](/reference/schemas/biomcp-drug-recall-card-5/), [`biomcp.drug-regulatory/9`](/reference/schemas/biomcp-drug-regulatory-9/), [`biomcp.drug-safety-communication/2`](/reference/schemas/biomcp-drug-safety-communication-2/), [`biomcp.drug-sections/6`](/reference/schemas/biomcp-drug-sections-6/), [`biomcp.drug-targets/10`](/reference/schemas/biomcp-drug-targets-10/), [`biomcp.drug-who-card/5`](/reference/schemas/biomcp-drug-who-card-5/), [`biomcp.drug-xrefs/7`](/reference/schemas/biomcp-drug-xrefs-7/), whose page lists its fields.
 
 ## Next
 

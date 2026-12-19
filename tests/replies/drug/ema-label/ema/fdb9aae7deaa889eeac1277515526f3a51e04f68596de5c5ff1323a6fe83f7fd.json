@@ -1,0 +1,117 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/smop-initial/questions-answers-refusal-marketing-authorisation-turalio-pexidartinib_en.pdf",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "fdb9aae7deaa889eeac1277515526f3a51e04f68596de5c5ff1323a6fe83f7fd-0.bin"
+      }
+    }
+  ]
+}

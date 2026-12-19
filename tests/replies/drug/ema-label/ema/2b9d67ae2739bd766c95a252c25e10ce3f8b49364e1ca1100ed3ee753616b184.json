@@ -1,0 +1,117 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/smop-initial/chmp-summary-positive-opinion-beqalzi_en.pdf",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "2b9d67ae2739bd766c95a252c25e10ce3f8b49364e1ca1100ed3ee753616b184-0.bin"
+      }
+    }
+  ]
+}

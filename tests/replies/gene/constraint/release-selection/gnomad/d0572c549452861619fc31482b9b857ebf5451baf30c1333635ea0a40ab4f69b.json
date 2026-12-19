@@ -10,7 +10,7 @@
       "retry_after_ms": null,
       "body": {
         "kind": "text",
-        "value": "gene\ttranscript\tmane_select\tlof.pLI\tlof.oe_ci.upper\tlof.oe\tmis.z_score\tsyn.z_score\tconstraint_flags\nTP53\tENST00000269305\ttrue\t0.82\t0.44\t0.29\t1.9\t1.1\t[\"outlier_mis\"]\nBCR\tENST00000305877\tfalse\t0.22\t0.81\t0.28\tNA\t2.2\t[]\n"
+        "value": "gene\ttranscript\tmane_select\tlof.pLI\tlof.oe_ci.upper\tlof.oe\tlof.obs\tlof.exp\tmis.z_score\tsyn.z_score\tconstraint_flags\nTP53\tENST00000269305\ttrue\t0.82\t0.44\t0.29\t0\t0.0\t1.9\t1.1\t[\"outlier_mis\"]\nBCR\tENST00000305877\tfalse\t0.22\t0.81\t0.28\tNA\t\tNA\t2.2\t[]\n"
       }
     }
   ]

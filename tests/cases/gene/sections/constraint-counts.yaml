@@ -1,0 +1,52 @@
+feature: gene-constraint
+story: Stored gnomAD counts follow the selected release and transcript, preserving zero and omitting unstated values.
+replay: gene/constraint/release-selection
+config:
+  mcp_tool_mode: typed
+  mcp_catalog: compact
+steps:
+- run: [sync, gnomad-constraint-v4.0]
+  expect:
+    /status: complete
+- run: [get, gene, TP53, constraint, --section-only, --constraint-release, v4.0, "--fields=loeuf,obs_lof,exp_lof"]
+  expect:
+    /status: complete
+    /result/items/0/sections/constraint/data:
+      equals: {version: v4.0, transcript: ENST00000269305, loeuf: 0.44, obs_lof: 0, exp_lof: 0.0}
+- mcp_call:
+    name: call_tool
+    arguments:
+      name: gene
+      arguments:
+        action: get
+        get: {id: TP53, section: constraint, section_only: true, constraint_release: v4.0}
+        fields: [loeuf, obs_lof, exp_lof]
+  expect:
+    /status: complete
+    /result/items/0/sections/constraint/data:
+      equals: {version: v4.0, transcript: ENST00000269305, loeuf: 0.44, obs_lof: 0, exp_lof: 0.0}
+- run: [sync, gnomad-constraint-v4.1]
+  expect:
+    /status: complete
+- run: [get, gene, TP53, constraint, --section-only, --constraint-release, v4.1, "--fields=loeuf,obs_lof,exp_lof"]
+  expect:
+    /status: complete
+    /result/items/0/sections/constraint/data:
+      equals: {version: v4.1, transcript: ENST00000269305, loeuf: 0.42, obs_lof: 12, exp_lof: 60.0}
+- mcp_call:
+    name: call_tool
+    arguments:
+      name: gene
+      arguments:
+        action: get
+        get: {id: TP53, section: constraint, section_only: true, constraint_release: v4.1}
+        fields: [loeuf, obs_lof, exp_lof]
+  expect:
+    /status: complete
+    /result/items/0/sections/constraint/data:
+      equals: {version: v4.1, transcript: ENST00000269305, loeuf: 0.42, obs_lof: 12, exp_lof: 60.0}
+- run: [get, gene, BCR, constraint, --section-only, --constraint-release, v4.1, "--fields=loeuf,obs_lof,exp_lof"]
+  expect:
+    /status: complete
+    /result/items/0/sections/constraint/data:
+      equals: {version: v4.1, transcript: ENST00000305877, loeuf: 0.56, obs_lof: 0}

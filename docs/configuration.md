@@ -52,7 +52,7 @@ See the [MCP tool reference](reference/mcp-tools.md) for the default compact too
 
 ## Compact gene constraint batches
 
-For a compact gene constraint batch, request the constraint section with the fields you need.
+For a compact gene constraint batch, request the constraint section with the fields you need. Include `obs_lof` and `exp_lof` for observed and expected loss-of-function variant counts. A missing count means gnomAD did not state it. A reported zero stays zero.
 
 ```sh
 biomcp get gene ATR RAD17 KAT5 RAD51 CHEK1 constraint --section-only --fields=loeuf,transcript

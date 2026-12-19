@@ -1,0 +1,95 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/comtess",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<html><body><div class=\"mt-4 ema-file-wrapper\" role=\"group\" aria-label=\"Document\">\n  <div data-ema-document-type=\"product-information\" class=\"bcl-file\">\n    <div class=\"file-title-metadata\">\n      <h5 class=\"file-title\">Comtess : EPAR - Product Information</h5>\n      <div class=\"file-metadata\"></div>\n    </div>\n    <div class=\"file-language-links\">\n      <div class=\"file-language-item\" translate=\"no\">\n        <p class=\"language-meta\" lang=\"en\" translate=\"no\">\n          <a class=\"file-language-link\" href=\"/en/documents/product-information/comtess-epar-product-information_en.pdf\">English</a>\n        </p>\n        <div class=\"dates-metadata\">\n          <small class=\"metadata-row first-published\"><strong class=\"label\">First published: </strong><span class=\"value\"><time datetime=\"2009-09-23T02:00:00Z\">23/09/2009</time></span></small>\n          <small class=\"metadata-row last-updated\"><strong class=\"label\">Last updated: </strong><span class=\"value\"><time datetime=\"2026-11-26T01:00:00Z\">26/11/2026</time></span></small>\n        </div>\n      </div>\n    </div>\n  </div>\n</div></body></html>"
+      }
+    }
+  ]
+}

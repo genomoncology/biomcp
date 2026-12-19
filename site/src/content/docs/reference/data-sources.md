@@ -4,10 +4,10 @@ description: Every data source in BioMCP 1.0.0, with its use group, publisher te
 goal: Find a BioMCP source, its terms, its key and the commands that read it.
 reader: A BioMCP user choosing or checking sources
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-19
 ---
 
-BioMCP reads 69 sources. Each belongs to one use group, a label for its terms: 40 `open`, 6 `noncommercial`, 18 `attribution`, 2 `licensed`, 3 `per-record`. The table lists every source with its use group, key and publisher terms, as `biomcp --offline health` reports them without sending a request. The [data sources guide](/sources/) explains use groups and how to turn sources off, and each source links to its own page.
+BioMCP reads 70 sources. Each belongs to one use group, a label for its terms: 41 `open`, 6 `noncommercial`, 18 `attribution`, 2 `licensed`, 3 `per-record`. The table lists every source with its use group, key and publisher terms, as `biomcp --offline health` reports them without sending a request. The [data sources guide](/sources/) explains use groups and how to turn sources off, and each source links to its own page.
 
 | Source | Use group | Key | Terms |
 | --- | --- | --- | --- |
@@ -80,6 +80,7 @@ BioMCP reads 69 sources. Each belongs to one use group, a label for its terms: 4
 | [fda-safety-signals](/sources/fda-safety-signals/) | open |  | [FDA website policies: www.fda.gov content is public domain unless otherwise noted](https://www.fda.gov/about-fda/about-website/website-policies) |
 | [fda-withdrawn-approvals](/sources/fda-withdrawn-approvals/) | open |  | [FDA website policies: www.fda.gov content is public domain unless otherwise noted](https://www.fda.gov/about-fda/about-website/website-policies) |
 | [dbsnp](/sources/dbsnp/) | open | optional, `NCBI_API_KEY` | [NCBI website and data usage policies](https://www.ncbi.nlm.nih.gov/home/about/policies/) |
+| [fda-crl](/sources/fda-crl/) | open | optional, `OPENFDA_API_KEY` | [openFDA terms and license; third-party exceptions](https://open.fda.gov/terms/) |
 
 ## Next
 

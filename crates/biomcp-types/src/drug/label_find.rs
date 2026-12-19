@@ -16,7 +16,7 @@ pub(super) fn check(
     (limit, offset): (Option<u32>, Option<u32>),
     (finds, _, headings): (&[Text], bool, Option<&Text>),
 ) -> Result<(), QueryInvalid> {
-    if source != Some(DrugSource::OpenfdaLabel) {
+    if !matches!(source, Some(DrugSource::OpenfdaLabel | DrugSource::Ema)) {
         return Err(QueryInvalid::new(&["section", "source", "find"]));
     }
     if limit.is_some() || offset.is_some() {

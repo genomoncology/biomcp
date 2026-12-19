@@ -49,12 +49,13 @@ biodata::wire_enum! {
         NotStated => "not-stated"
     }
 }
-#[doc = " Search one drug source. FDA drug recalls accept a name or native firm, classification, \
+#[doc = " Search one drug source. Recalls take a name or firm, classification, \
     status, reason and initiation dates; counts are recall records. \
-    WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. \
-    Drugs@FDA accepts a name, applicant or approval dates. FDA signals take a drug or report text. \
-    FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). \
-    Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses."]
+    WHO PQ takes a name, area or date range. Labels take indication or mechanism wording. \
+    EMA takes a name, or indication and disease area wording. \
+    Drugs@FDA takes a name, applicant or approval dates. CRLs take a name, company or application number. \
+    FDA signals take a drug or report text. Withdrawals take a drug, indication or date. \
+    Purple Book takes a name or BLA."]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "SearchFields")]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -64,9 +65,9 @@ pub struct DrugSearch(SearchFields);
 #[serde(deny_unknown_fields)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct SearchFields {
-    /// Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).
+    /// Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).
     /// Optional for safety communications or with recall, WHO, label, applicant or approval date filters.
-    /// Labels and Drugs@FDA try exact names, then words. Labels also search label text.
+    /// Labels and Drugs@FDA try exact names then words; labels also search text.
     /// Recall aliases keep display names.
     /// Safety communications match titles, linked names and text.
     /// Zero matches does not establish that FDA issued no communication about this drug.
@@ -79,22 +80,22 @@ struct SearchFields {
     )]
     #[cfg_attr(feature = "schema", schemars(with = "Text"))]
     query: Option<Text>,
-    /// Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA.
+    /// Use typed text only (no drug-name widening).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     exact_term: bool,
     /// Reuse the first page’s name token with unchanged filters.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     name_snapshot: Option<Text>,
-    /// Exact Indications and Usage wording. No disease synonyms. Drug names narrow results.
+    /// Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results.
     #[serde(
         default,
         deserialize_with = "present_query",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(feature = "schema", schemars(with = "Text"))]
-    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::OpenfdaLabel)))]
+    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::OpenfdaLabel, crate::Source::Ema])))]
     indication: Option<Text>,
-    /// Exact Mechanism of Action wording. No synonyms or drug class inference.
+    /// Exact Mechanism of Action wording (no synonyms or class inference).
     #[serde(
         default,
         deserialize_with = "present_query",
@@ -103,31 +104,33 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(with = "Text"))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::OpenfdaLabel)))]
     mechanism_of_action: Option<Text>,
-    /// Filter by application type. For example, nda,bla excludes generics (ANDA).
+    /// Application type (e.g. nda,bla excludes ANDA).
     /// On openFDA labels, matching labels with no application numbers follow marked not-stated.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(extend("x-comma-separated" = true)))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::OpenfdaLabel, crate::Source::Drugsfda])))]
     application_type: Box<[LabelApplicationType]>,
-    /// Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results.
+    /// Case-insensitive sponsor_name prefix; drug name narrows results.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     applicant: Option<Text>,
-    /// Drugs@FDA order. newest uses the latest submission status date, including supplements.
-    /// original-approval uses original_approval. Recent first, then application number, with undated last. Default: FDA order.
+    /// CRL sponsor company phrase.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::FdaCrl)))]
+    company: Option<Text>,
+    /// Drugs@FDA order: newest (latest submission, incl. supplements) or original-approval; recent first, undated last. Default: FDA order.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     sort: Option<DrugFdaSort>,
-    /// Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.
-    /// Without a name or applicant, lists every approval in range, newest first.
+    /// Earliest original_approval (inclusive YYYY[-MM[-DD]]). Without name/applicant, lists all in range, newest first.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     approved_from: Option<biodata::PartialDate>,
-    /// Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD).
+    /// Latest original_approval (inclusive YYYY[-MM[-DD]]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Drugsfda)))]
     approved_to: Option<biodata::PartialDate>,
-    /// Exact phrase in the published recall firm name.
+    /// Exact phrase in recall firm name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::FdaDrugRecall)))]
     firm: Option<Text>,
@@ -152,15 +155,15 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::FdaDrugRecall)))]
     initiated_to: Option<biodata::PartialDate>,
 
-    /// First WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD).
+    /// First WHO prequalification date (inclusive YYYY[-MM[-DD]]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::WhoPq)))]
     prequalified_from: Option<biodata::PartialDate>,
-    /// Last WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD).
+    /// Last WHO prequalification date (inclusive YYYY[-MM[-DD]]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::WhoPq)))]
     prequalified_to: Option<biodata::PartialDate>,
-    /// WHO therapeutic area. Match whole words, ignoring case (e.g. Oncology).
+    /// WHO therapeutic area; whole words, case-insensitive (e.g. Oncology).
     #[serde(
         default,
         deserialize_with = "present_query",
@@ -174,11 +177,11 @@ struct SearchFields {
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::PurpleBook)))]
     presentations: bool,
-    /// FDA presentation strength. Ignores case and spaces.
+    /// Presentation strength (ignores case and spaces).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::PurpleBook)))]
     strength: Option<Text>,
-    /// FDA presentation device. Ignores case.
+    /// Presentation device (ignores case).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::PurpleBook)))]
     device: Option<Text>,
@@ -195,11 +198,11 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(with = "super::DrugNameSelector"))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::Chembl)))]
     name_selector: Option<super::DrugNameSelector>,
-    /// Rows per page. Purple Book product summaries always return the full roster.
+    /// Rows per page (Purple Book summaries return all rows).
     #[serde(default = "default_limit")]
     #[cfg_attr(feature = "schema", schemars(range(min = 1, max = 50)))]
     limit: u32,
-    /// Rows to skip. Purple Book applies this only to presentation rows.
+    /// Rows to skip (Purple Book: presentation rows only).
     #[serde(default)]
     offset: u32,
 }
@@ -208,74 +211,26 @@ impl TryFrom<SearchFields> for DrugSearch {
     type Error = QueryInvalid;
     fn try_from(fields: SearchFields) -> Result<Self, Self::Error> {
         let source = fields.source.effective();
-        if !(1..=50).contains(&fields.limit) {
-            return Err(QueryInvalid::new(&["limit"]));
-        }
-        if fields.indication.is_some() && source != DrugSource::OpenfdaLabel {
-            return Err(QueryInvalid::new(&["indication", "source"]));
-        }
-        if fields.mechanism_of_action.is_some() && source != DrugSource::OpenfdaLabel {
-            return Err(QueryInvalid::new(&["mechanism_of_action", "source"]));
-        }
-        if !fields.application_type.is_empty()
-            && !matches!(source, DrugSource::OpenfdaLabel | DrugSource::Drugsfda)
-        {
-            return Err(QueryInvalid::new(&["application_type", "source"]));
-        }
-        if fields.name_selector.is_some() && source != DrugSource::Chembl {
-            return Err(QueryInvalid::new(&["name_selector", "source"]));
-        }
-        if fields.applicant.is_some() && source != DrugSource::Drugsfda {
-            return Err(QueryInvalid::new(&["applicant", "source"]));
-        }
-        if fields.sort.is_some() && source != DrugSource::Drugsfda {
-            return Err(QueryInvalid::new(&["sort", "source"]));
-        }
+        validate_source_filters(&fields, source)?;
         validate_purple_book_selection(&fields, source)?;
         validate_approved(&fields, source)?;
-        let who_dates = fields.prequalified_from.is_some() || fields.prequalified_to.is_some();
-        if who_dates && source != DrugSource::WhoPq {
-            return Err(QueryInvalid::new(&[
-                "prequalified_from",
-                "prequalified_to",
-                "source",
-            ]));
-        }
-        if fields.therapeutic_area.is_some() && source != DrugSource::WhoPq {
-            return Err(QueryInvalid::new(&["therapeutic_area", "source"]));
-        }
-        let who_filters = who_dates || fields.therapeutic_area.is_some();
-        if source == DrugSource::WhoPq && fields.query.is_none() && !who_filters {
-            return Err(QueryInvalid::new(&[
-                "query",
-                "therapeutic_area",
-                "prequalified_from",
-                "prequalified_to",
-            ])
-            .with_message(crate::ErrorMessage::WhoSearchFilters));
-        }
-        if fields
-            .prequalified_from
-            .zip(fields.prequalified_to)
-            .is_some_and(|(a, b)| {
-                (a.year(), a.month().unwrap_or(1), a.day().unwrap_or(1))
-                    > (b.year(), b.month().unwrap_or(12), b.day().unwrap_or(31))
-            })
-        {
-            return Err(QueryInvalid::new(&["prequalified_from", "prequalified_to"]));
-        }
+        let who_filters = validate_who(&fields, source)?;
         super::recall::validate_search(
             source,
             fields.query.is_some()
                 || fields.indication.is_some()
                 || fields.mechanism_of_action.is_some()
                 || fields.applicant.is_some()
+                || fields.company.is_some()
                 || (source == DrugSource::WhoPq && who_filters)
                 // validate_approved keeps the approval window to Drugs@FDA.
                 || fields.approved_from.is_some()
                 || fields.approved_to.is_some()
-                // FDA's safety communications list newest first with no name.
-                || matches!(source, DrugSource::FdaDsc | DrugSource::FdaWithdrawnApprovals),
+                // FDA's safety communications and CRLs list newest first with no name.
+                || matches!(
+                    source,
+                    DrugSource::FdaDsc | DrugSource::FdaWithdrawnApprovals | DrugSource::FdaCrl
+                ),
             fields.firm.is_some()
                 || fields.classification.is_some()
                 || fields.status.is_some()
@@ -290,12 +245,86 @@ impl TryFrom<SearchFields> for DrugSearch {
         Ok(query)
     }
 }
+fn validate_source_filters(fields: &SearchFields, source: DrugSource) -> Result<(), QueryInvalid> {
+    if !(1..=50).contains(&fields.limit) {
+        return Err(QueryInvalid::new(&["limit"]));
+    }
+    if fields.indication.is_some() && !matches!(source, DrugSource::OpenfdaLabel | DrugSource::Ema)
+    {
+        return Err(QueryInvalid::new(&["indication", "source"]));
+    }
+    if fields.mechanism_of_action.is_some() && source != DrugSource::OpenfdaLabel {
+        return Err(QueryInvalid::new(&["mechanism_of_action", "source"]));
+    }
+    if !fields.application_type.is_empty()
+        && !matches!(source, DrugSource::OpenfdaLabel | DrugSource::Drugsfda)
+    {
+        return Err(QueryInvalid::new(&["application_type", "source"]));
+    }
+    if fields.name_selector.is_some() && source != DrugSource::Chembl {
+        return Err(QueryInvalid::new(&["name_selector", "source"]));
+    }
+    if fields.applicant.is_some() && source != DrugSource::Drugsfda {
+        return Err(QueryInvalid::new(&["applicant", "source"]));
+    }
+    if fields.company.is_some() && source != DrugSource::FdaCrl {
+        return Err(QueryInvalid::new(&["company", "source"]));
+    }
+    if fields.sort.is_some() && source != DrugSource::Drugsfda {
+        return Err(QueryInvalid::new(&["sort", "source"]));
+    }
+    Ok(())
+}
+fn validate_who(fields: &SearchFields, source: DrugSource) -> Result<bool, QueryInvalid> {
+    let who_dates = fields.prequalified_from.is_some() || fields.prequalified_to.is_some();
+    if who_dates && source != DrugSource::WhoPq {
+        return Err(QueryInvalid::new(&[
+            "prequalified_from",
+            "prequalified_to",
+            "source",
+        ]));
+    }
+    if fields.therapeutic_area.is_some() && source != DrugSource::WhoPq {
+        return Err(QueryInvalid::new(&["therapeutic_area", "source"]));
+    }
+    let who_filters = who_dates || fields.therapeutic_area.is_some();
+    if source == DrugSource::WhoPq && fields.query.is_none() && !who_filters {
+        return Err(QueryInvalid::new(&[
+            "query",
+            "therapeutic_area",
+            "prequalified_from",
+            "prequalified_to",
+        ])
+        .with_message(crate::ErrorMessage::WhoSearchFilters));
+    }
+    if fields
+        .prequalified_from
+        .zip(fields.prequalified_to)
+        .is_some_and(|(a, b)| {
+            (a.year(), a.month().unwrap_or(1), a.day().unwrap_or(1))
+                > (b.year(), b.month().unwrap_or(12), b.day().unwrap_or(31))
+        })
+    {
+        return Err(QueryInvalid::new(&["prequalified_from", "prequalified_to"]));
+    }
+    Ok(who_filters)
+}
 impl DrugSearch {
     /// Retry a source-stated name while preserving every native filter and page selector.
     pub fn with_name(&self, name: Text) -> Self {
         let mut query = self.clone();
         query.0.query = Some(name);
         query
+    }
+    /// Switch a drug name search to an indication search on the same source, from the first page.
+    pub fn as_indication(&self, indication: Text) -> Result<Self, QueryInvalid> {
+        let mut fields = self.0.clone();
+        fields.query = None;
+        fields.indication = Some(indication);
+        fields.exact_term = false;
+        fields.name_snapshot = None;
+        fields.offset = 0;
+        fields.try_into()
     }
     /// Select the native ChEMBL synonym filter without changing the request's other fields.
     pub fn with_name_selector(
@@ -335,6 +364,7 @@ impl DrugSearch {
             limit,
             offset: 0,
             applicant: None,
+            company: None,
             sort: None,
             approved_from: None,
             approved_to: None,
@@ -470,6 +500,47 @@ impl DrugSearch {
     pub fn applicant(&self) -> Option<&Text> {
         self.0.applicant.as_ref()
     }
+    /// Exact phrase in the published openFDA CRL company name.
+    pub fn company(&self) -> Option<&Text> {
+        self.0.company.as_ref()
+    }
+    /// Construct a company-filtered CRL search through the same checked fields as every input surface.
+    pub fn with_company(
+        company: Text,
+        source: DrugSource,
+        limit: u32,
+    ) -> Result<Self, QueryInvalid> {
+        SearchFields {
+            query: None,
+            exact_term: false,
+            name_snapshot: None,
+            indication: None,
+            mechanism_of_action: None,
+            application_type: Box::default(),
+            source: SearchSource(Some(source)),
+            limit,
+            offset: 0,
+            applicant: None,
+            company: Some(company),
+            sort: None,
+            approved_from: None,
+            approved_to: None,
+            firm: None,
+            classification: None,
+            status: None,
+            reason: None,
+            initiated_from: None,
+            initiated_to: None,
+            prequalified_from: None,
+            prequalified_to: None,
+            therapeutic_area: None,
+            presentations: false,
+            strength: None,
+            device: None,
+            name_selector: None,
+        }
+        .try_into()
+    }
     /// Requested Drugs@FDA application order; none keeps the source order.
     pub fn sort(&self) -> Option<DrugFdaSort> {
         self.0.sort
@@ -535,10 +606,11 @@ impl crate::Paged for DrugSearch {
 }
 
 /// Sources that search a typed drug name together with the drug's other names by default.
-const WIDENING: [DrugSource; 5] = [
+const WIDENING: [DrugSource; 6] = [
     DrugSource::OpenfdaLabel,
     DrugSource::Drugsfda,
     DrugSource::FdaDrugRecall,
+    DrugSource::FdaCrl,
     DrugSource::Ema,
     DrugSource::FdaDsc,
 ];
@@ -549,6 +621,10 @@ fn widens(fields: &SearchFields) -> bool {
         && WIDENING.contains(&source)
         && fields.query.as_ref().is_some_and(|name| {
             // A native record identifier names one record, never a drug with other names.
+            if source == DrugSource::FdaCrl && super::parse_crl_application(name.as_str()).is_some()
+            {
+                return false;
+            }
             match name.as_str().parse::<biodata::DrugId>() {
                 Ok(id) => !DrugSource::Drugsfda.accepts(&id) && !source.accepts(&id),
                 Err(_) => true,

@@ -279,6 +279,16 @@ Search rows carry the same classification. One exact enforcement request per pag
 
 The MAUDE next step selects the recall's product code across manufacturers. Recall records and adverse-event reports remain separate source facts. Neither establishes product-specific harm or clinical suitability.
 
+# fda-crl
+
+## Published letters
+
+`search drug QUERY --source fda-crl` searches openFDA's Complete Response Letters endpoint (`transparency/crl.json`) by drug name, company (`--company`) or application number, with or without the space openFDA stores (for example `NDA219624` or `"NDA 219624"`, and `BLA125845` matches both `BLA 125845` and `BL 125845`). Results come newest letter date first. For a drug-name search, each row's `matched_in` marks whether the name (or one of its widened names) was found in the letter's `opening` (the first 800 characters after the salutation, or start of text when none), in the `company` name, or only in `later-text`; application-number and `--company` searches carry no mark.
+
+FDA publishes only some complete response letters in openFDA. Zero matches does not establish that FDA issued no complete response letter for a drug or application. When Drugs@FDA has no record for a drug or application number, BioMCP offers a `fda-crl` search in `next` (after any Drugs@FDA search).
+
+`get drug INPUT --source fda-crl` reads one letter by application number (compact or spaced), published PDF file name or drug name, returning one mechanical 6,144-byte fragment at a time (`--offset N` or the returned `next` page step reads later fragments). For a drug name, BioMCP chooses the newest letter whose opening names the drug; when letters only mention the name further on, it answers absent, counts those later-mention letters and offers `search drug ... --source fda-crl` in `next`. BioMCP omits openFDA's company representative contact fields, leaves out the letter's address block and salutation (stating once that FDA's PDF has it), and replaces any later repetition of the representative's full name with `[name left out]`.
+
 # fda-dsc
 
 ## Communications

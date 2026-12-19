@@ -128,7 +128,7 @@ Commands:
   diagnostic     Search five source records by default. FDA device recalls cover every medical device and show class; totals count recall records, without harm inference.
   adverse-event  Search five report headers by default. MAUDE accepts device text or a manufacturer, product-code, problem or event-type filter. One report may list several devices; filters may match different devices. VAERS accepts MMR, COVID19, COVID-19 vaccine or one exact qualified source influenza code, matched without case; use influenza to list codes and labels. Tables remain separate and are never summed. One report may list several vaccines. VAERS returns five reported symptom rows by default; seriousness and age select independent tables. Counts are reports, not people. Reports do not show that a vaccine caused an event and cannot measure risk or compare vaccine safety.
   disease        Search by text, SEER site name, or HPO annotations.
-  drug           Search one drug source. FDA drug recalls accept a name or source firm, classification, status, reason and initiation dates; counts are recall records. WHO prequalification accepts a name, area or date range. openFDA labels also accept exact indication or mechanism wording. Drugs@FDA accepts a name, applicant or approval dates. FDA signals take a drug or report text. FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses.
+  drug           Search one drug source. Recalls take a name or firm, classification, status, reason and initiation dates; counts are recall records. WHO PQ takes a name, area or date range. Labels take indication or mechanism wording. EMA takes a name, or indication and disease area wording. Drugs@FDA takes a name, applicant or approval dates. CRLs take a name, company or application number. FDA signals take a drug or report text. Withdrawals take a drug, indication or date. Purple Book takes a name or BLA.
   gene           Search genes by text, cytoband, or their intersection, with ClinGen dosage regions that match.
   article        Checked search selectors and pool cursor.
   trial          Search ClinicalTrials.gov or keyed NCI with source counts. NCI --facility matches exact organization names; a listed site is not necessarily enrolling.
@@ -1416,15 +1416,15 @@ Form: search disease TEXT; not --text.
 ## biomcp search drug
 
 ```text
-Search one drug source. FDA drug recalls accept a name or source firm, classification, status, reason and initiation dates; counts are recall records. WHO prequalification accepts a name, area or date range. openFDA labels also accept exact indication or mechanism wording. Drugs@FDA accepts a name, applicant or approval dates. FDA signals take a drug or report text. FDA withdrawals take a drug, indication or withdrawal date (YYYY, YYYY-MM or YYYY-MM-DD). Purple Book takes a proprietary name, proper name or BLA and lists FDA licenses.
+Search one drug source. Recalls take a name or firm, classification, status, reason and initiation dates; counts are recall records. WHO PQ takes a name, area or date range. Labels take indication or mechanism wording. EMA takes a name, or indication and disease area wording. Drugs@FDA takes a name, applicant or approval dates. CRLs take a name, company or application number. FDA signals take a drug or report text. Withdrawals take a drug, indication or date. Purple Book takes a name or BLA.
 
 Usage: biomcp search drug [OPTIONS] [query]
 
 Arguments:
   [query]
-          Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).
+          Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).
           Optional for safety communications or with recall, WHO, label, applicant or approval date filters.
-          Labels and Drugs@FDA try exact names, then words. Labels also search label text.
+          Labels and Drugs@FDA try exact names then words; labels also search text.
           Recall aliases keep display names.
           Safety communications match titles, linked names and text.
           Zero matches does not establish that FDA issued no communication about this drug.
@@ -1432,7 +1432,7 @@ Arguments:
 
 Options:
       --applicant <applicant>
-          Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results.
+          Case-insensitive sponsor_name prefix; drug name narrows results.
 
       --format <format>
           Choose JSON or Markdown output; configuration can change the default.
@@ -1441,18 +1441,17 @@ Options:
           [possible values: json, md]
 
       --application-type <application_type>
-          Filter by application type. For example, nda,bla excludes generics (ANDA).
+          Application type (e.g. nda,bla excludes ANDA).
           On openFDA labels, matching labels with no application numbers follow marked not-stated.
 
       --disable-sources <disable-sources>
           Exclude source names or source terms groups. Example: --disable-sources civic.
 
       --approved-from <approved_from>
-          Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.
-          Without a name or applicant, lists every approval in range, newest first.
+          Earliest original_approval (inclusive YYYY[-MM[-DD]]). Without name/applicant, lists all in range, newest first.
 
       --approved-to <approved_to>
-          Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD).
+          Latest original_approval (inclusive YYYY[-MM[-DD]]).
 
       --source-pacing <source_pacing>
           Override source pacing with a JSON map of rate, keyed_rate and in_flight values. Example: --source-pacing '{}'.
@@ -1463,23 +1462,23 @@ Options:
       --config <config>
           Read configuration from this file. Example: --config config.json.
 
+      --company <company>
+          CRL sponsor company phrase.
+
       --device <device>
-          FDA presentation device. Ignores case.
+          Presentation device (ignores case).
 
       --exact-term[=<exact_term>]
-          Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA.
+          Use typed text only (no drug-name widening).
 
           [default: false]
           [possible values: true, false]
 
       --firm <firm>
-          Exact phrase in the published recall firm name.
+          Exact phrase in recall firm name.
 
       --indication <indication>
-          Exact Indications and Usage wording. No disease synonyms. Drug names narrow results.
-
-      --initiated-from <initiated_from>
-          Earliest recall initiation day, inclusive (YYYY-MM-DD).
+          Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results.
 
       --offline[=<offline>]
           Read local data without source requests.
@@ -1493,14 +1492,17 @@ Options:
           [default: false]
           [possible values: true, false]
 
+      --initiated-from <initiated_from>
+          Earliest recall initiation day, inclusive (YYYY-MM-DD).
+
       --initiated-to <initiated_to>
           Latest recall initiation day, inclusive (YYYY-MM-DD).
 
       --limit <limit>
-          Rows per page. Purple Book product summaries always return the full roster.
+          Rows per page (Purple Book summaries return all rows).
 
       --mechanism-of-action <mechanism_of_action>
-          Exact Mechanism of Action wording. No synonyms or drug class inference.
+          Exact Mechanism of Action wording (no synonyms or class inference).
 
       --name-selector <name_selector>
           ChEMBL name to match. Default: preferred name.
@@ -1509,13 +1511,13 @@ Options:
           Reuse the first page’s name token with unchanged filters.
 
       --offset <offset>
-          Rows to skip. Purple Book applies this only to presentation rows.
+          Rows to skip (Purple Book: presentation rows only).
 
       --prequalified-from <prequalified_from>
-          First WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD).
+          First WHO prequalification date (inclusive YYYY[-MM[-DD]]).
 
       --prequalified-to <prequalified_to>
-          Last WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD).
+          Last WHO prequalification date (inclusive YYYY[-MM[-DD]]).
 
       --presentations[=<presentations>]
           Return presentation rows, as do --strength and --device.
@@ -1527,8 +1529,7 @@ Options:
           Recall reason phrase.
 
       --sort <sort>
-          Drugs@FDA order. newest uses the latest submission status date, including supplements.
-          original-approval uses original_approval. Recent first, then application number, with undated last. Default: FDA order.
+          Drugs@FDA order: newest (latest submission, incl. supplements) or original-approval; recent first, undated last. Default: FDA order.
 
       --source <source>
           Drug source. An empty name search may retry names from other sources.
@@ -1537,54 +1538,53 @@ Options:
           Exact recall status.
 
       --strength <strength>
-          FDA presentation strength. Ignores case and spaces.
+          Presentation strength (ignores case and spaces).
 
       --therapeutic-area <therapeutic_area>
-          WHO therapeutic area. Match whole words, ignoring case (e.g. Oncology).
+          WHO therapeutic area; whole words, case-insensitive (e.g. Oncology).
 
 ```
 
-Search drugs and medicines by name, source label indication or mechanism of action. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, fda-safety-signals, fda-withdrawn-approvals, mychem, openfda-label, opentargets, purple-book, who-eml, who-pq.
+Search drugs and medicines by name, source label indication or mechanism of action. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, fda-safety-signals, fda-withdrawn-approvals, mychem, openfda-label, opentargets, purple-book, who-eml, who-pq.
 Listed choices accept any letter case; replies use their listed spelling.
 Options apply to every listed source unless noted.
 Paging: --limit and --offset.
 
-- `--applicant`: Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results. Value form: string; example: 'ALNYLAM PHARMS INC'; only with --source drugsfda.
-- `--application-type`: Filter by application type. For example, nda,bla excludes generics (ANDA).
+- `--applicant`: Case-insensitive sponsor_name prefix; drug name narrows results. Value form: string; example: 'ALNYLAM PHARMS INC'; only with --source drugsfda.
+- `--application-type`: Application type (e.g. nda,bla excludes ANDA).
 On openFDA labels, matching labels with no application numbers follow marked not-stated. Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda.
-- `--approved-from`: Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.
-Without a name or applicant, lists every approval in range, newest first. Value form: string; example: 2026-11-23; only with --source drugsfda.
-- `--approved-to`: Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: 2026-11-24; only with --source drugsfda.
+- `--approved-from`: Earliest original_approval (inclusive YYYY[-MM[-DD]]). Without name/applicant, lists all in range, newest first. Value form: string; example: 2026-11-23; only with --source drugsfda.
+- `--approved-to`: Latest original_approval (inclusive YYYY[-MM[-DD]]). Value form: string; example: 2026-11-24; only with --source drugsfda.
 - `--classification`: FDA recall classification. Value form: string; example: 'Class II'; only with --source fda-drug-recall.
-- `--device`: FDA presentation device. Ignores case. Value form: string; example: Autoinjector; only with --source purple-book.
-- `--exact-term`: Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA. Value form: boolean; example: --exact-term.
-- `--firm`: Exact phrase in the published recall firm name. Value form: string; example: Apotex; only with --source fda-drug-recall.
-- `--indication`: Exact Indications and Usage wording. No disease synonyms. Drug names narrow results. Value form: string; example: melanoma; only with --source openfda-label.
+- `--company`: CRL sponsor company phrase. Value form: string; example: Genzyme; only with --source fda-crl.
+- `--device`: Presentation device (ignores case). Value form: string; example: Autoinjector; only with --source purple-book.
+- `--exact-term`: Use typed text only (no drug-name widening). Value form: boolean; example: --exact-term.
+- `--firm`: Exact phrase in recall firm name. Value form: string; example: Apotex; only with --source fda-drug-recall.
+- `--indication`: Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results. Value form: string; example: 'tenosynovial giant cell'; only with --source openfda-label or ema.
 - `--initiated-from`: Earliest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-01-01; only with --source fda-drug-recall.
 - `--initiated-to`: Latest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-12-31; only with --source fda-drug-recall.
-- `--limit`: Rows per page. Purple Book product summaries always return the full roster. Value form: integer; example: 1.
-- `--mechanism-of-action`: Exact Mechanism of Action wording. No synonyms or drug class inference. Value form: string; example: CD3; only with --source openfda-label.
+- `--limit`: Rows per page (Purple Book summaries return all rows). Value form: integer; example: 1.
+- `--mechanism-of-action`: Exact Mechanism of Action wording (no synonyms or class inference). Value form: string; example: CD3; only with --source openfda-label.
 - `--name-selector`: ChEMBL name to match. Default: preferred name. Value form: string; example: preferred; only with --source chembl.
 - `--name-snapshot`: Reuse the first page’s name token with unchanged filters. Value form: string; example: <name-snapshot> (syntax; replace the placeholder with your retained value).
-- `--offset`: Rows to skip. Purple Book applies this only to presentation rows. Value form: integer; example: --offset 1.
-- `--prequalified-from`: First WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: 2020; only with --source who-pq.
-- `--prequalified-to`: Last WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: --prequalified-to 2020; only with --source who-pq.
+- `--offset`: Rows to skip (Purple Book: presentation rows only). Value form: integer; example: --offset 1.
+- `--prequalified-from`: First WHO prequalification date (inclusive YYYY[-MM[-DD]]). Value form: string; example: 2020; only with --source who-pq.
+- `--prequalified-to`: Last WHO prequalification date (inclusive YYYY[-MM[-DD]]). Value form: string; example: --prequalified-to 2020; only with --source who-pq.
 - `--presentations`: Return presentation rows, as do --strength and --device. Value form: boolean; example: --presentations; only with --source purple-book.
-- `query`: Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).
+- `query`: Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).
 Optional for safety communications or with recall, WHO, label, applicant or approval date filters.
-Labels and Drugs@FDA try exact names, then words. Labels also search label text.
+Labels and Drugs@FDA try exact names then words; labels also search text.
 Recall aliases keep display names.
 Safety communications match titles, linked names and text.
 Zero matches does not establish that FDA issued no communication about this drug.
 FDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications
 Form: search drug QUERY; not --query.
 - `--reason`: Recall reason phrase. Value form: string; example: 'Lack of Sterility Assurance'; only with --source fda-drug-recall.
-- `--sort`: Drugs@FDA order. newest uses the latest submission status date, including supplements.
-original-approval uses original_approval. Recent first, then application number, with undated last. Default: FDA order. Value form: string; example: newest; only with --source drugsfda.
+- `--sort`: Drugs@FDA order: newest (latest submission, incl. supplements) or original-approval; recent first, undated last. Default: FDA order. Value form: string; example: newest; only with --source drugsfda.
 - `--source`: Drug source. An empty name search may retry names from other sources. Value form: string; example: ema.
 - `--status`: Exact recall status. Value form: string; example: Ongoing; only with --source fda-drug-recall.
-- `--strength`: FDA presentation strength. Ignores case and spaces. Value form: string; example: 50MG/ML; only with --source purple-book.
-- `--therapeutic-area`: WHO therapeutic area. Match whole words, ignoring case (e.g. Oncology). Value form: string; example: oncology; only with --source who-pq.
+- `--strength`: Presentation strength (ignores case and spaces). Value form: string; example: 50MG/ML; only with --source purple-book.
+- `--therapeutic-area`: WHO therapeutic area; whole words, case-insensitive (e.g. Oncology). Value form: string; example: oncology; only with --source who-pq.
 
 ## biomcp search gene
 
@@ -3386,7 +3386,7 @@ Options:
           CIViC profile. Selects a molecular profile for this drug. Only with --source civic.
 
       --decision-from <decision_from>
-          From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
+          From YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl.
 
       --source-pacing <source_pacing>
           Override source pacing with a JSON map of rate, keyed_rate and in_flight values. Example: --source-pacing '{}'.
@@ -3395,7 +3395,7 @@ Options:
           Read configuration from this file. Example: --config config.json.
 
       --decision-to <decision_to>
-          To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.
+          To YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl.
 
       --document-id <document_id>
           FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
@@ -3471,7 +3471,7 @@ Options:
 
 ```
 
-Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
+Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
 Listed choices accept any letter case; replies use their listed spelling.
 Options apply to every listed source unless noted.
 Paging: --limit and --offset; --section-limit and --section-offset are the same options.
@@ -3479,8 +3479,8 @@ Paging: --limit and --offset; --section-limit and --section-offset are the same 
 - `--civic-cursor`: CIViC cursor. Continue this drug, profile and collection. Only with --source civic. Value form: string; example: --civic-cursor <cursor from next>.
 - `--civic-kind`: CIViC collection. Evidence or assertions in this profile. Only with --source civic. Value form: string; example: --civic-kind assertions.
 - `--civic-profile`: CIViC profile. Selects a molecular profile for this drug. Only with --source civic. Value form: integer; example: --civic-profile 5117.
-- `--decision-from`: From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda.
-- `--decision-to`: To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.
+- `--decision-from`: From YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda or fda-crl.
+- `--decision-to`: To YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda or fda-crl.
 - `--document-id`: FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.
 Only with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255.
 - `--every-version`: All label-history versions; omit for binary-halving. Value form: boolean; example: --every-version.
@@ -3588,7 +3588,7 @@ Options apply to every listed source unless noted.
 
 - `input`: Gene symbols or IDs in order. Use spaces or commas.
 Form: get gene INPUT...; not --input.
-- `--constraint-release`: Choose a gnomAD release for MANE Select. Value form: string; example: --constraint-release v4.1.
+- `--constraint-release`: Choose a gnomAD release for MANE Select. Value form: string; example: --constraint-release v4.0.
 - `--section`: Requested section words, preserving caller order and repetitions… (full rule with the sections). Value form: repeatable values (repeat the flag); example: --section clingen.
 - `--section-only`: Keep resolved identity and constraint rows. Use with the constraint section. Value form: boolean; example: --section-only.
 

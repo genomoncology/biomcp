@@ -83,9 +83,9 @@ fn an_empty_page_cannot_define_an_inventory() -> Check {
 
 use biomcp_adapters::{
     allele_registry, cellosaurus, chembl, civic, clinpgx, complex_portal, dbsnp, drugsfda, erepo,
-    europepmc, fda_510k, fda_device_recall, fda_drug_recall, fda_pma, gnomad, gwas, icite, litvar,
-    mychem, mydisease, myvariant, nih_reporter, ols, oncokb, openfda_label, opentargets, pubmed,
-    reactome, seer, semantic_scholar, uniprot,
+    europepmc, fda_510k, fda_crl, fda_device_recall, fda_drug_recall, fda_pma, gnomad, gwas, icite,
+    litvar, mychem, mydisease, myvariant, nih_reporter, ols, oncokb, openfda_label, opentargets,
+    pubmed, reactome, seer, semantic_scholar, uniprot,
 };
 use biomcp_types::ArticleSort;
 
@@ -283,6 +283,13 @@ inventory_trials![
             .map_err(|failure| failure.error)
     ),
     source!(
+        fda_crl,
+        "drug/fda-crl/fda-crl/373baf1a9a0923aa4b62fede24caa49bf5848356b91dc6cb6abc78f7074346c4.json",
+        Format::JsonRows("/results"),
+        false,
+        |_fetch, leg| fda_crl::fetch_letters(leg, "application_number:\"NDA 219624\"")
+    ),
+    source!(
         fda_device_recall,
         "diagnostic/native-recall-dates/fda-device-recall/a6e71a5b6685a2461e870e9521ab4b8efbac58e657fd171a10217a2ac7342735.json",
         Format::JsonRows("/results"),
@@ -307,7 +314,7 @@ inventory_trials![
     ),
     source!(
         gnomad,
-        "gene/constraint/gnomad/1f31a0cea7891ff58278d430757574d3fea0a23545c0f19f562fcf0e137403da.json",
+        "gene/constraint/gnomad/16ad9fd9f7f584b3a61dcf5dae2077bf7ba3dd4ad5175a6e0fae75fece584618.json",
         |leg| gnomad::constraints(leg, &["ENSG00000141510".parse()?])
     ),
     source!(

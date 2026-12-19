@@ -237,6 +237,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
         "Inspect native page consumption and retained member refusal facts omitted from command JSON.",
     ),
     (
+        "crates/biomcp-adapters/tests/fda_crl_text.rs",
+        "Verify FDA complete response letter opening-window matching, damaged-salutation fallback, address omission and repeated representative redaction across edge cases not present in one live letter.",
+    ),
+    (
         "crates/biomcp-adapters/tests/protein_storage.rs",
         "Read legacy serialized adapter values through the public storage type without a source request.",
     ),
@@ -299,6 +303,14 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
     (
         "crates/biomcp-adapters/src/openfda_label/search_tests.rs",
         "Check made-up labels through the private record: name page sections and brand matches.",
+    ),
+    (
+        "crates/biomcp-adapters/src/ema/documents_tests.rs",
+        "Check synthetic EMA medicine-page HTML link classification, look-alike host rejection and unparseable date retention at the private link parser.",
+    ),
+    (
+        "crates/biomcp-adapters/src/ema/smpc_tests.rs",
+        "Check synthetic EMA Annex I SmPC splitting, cited section and annex boundaries, and selector classification.",
     ),
     (
         "crates/biomcp-adapters/src/who_eml/matching_tests.rs",

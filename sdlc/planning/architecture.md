@@ -220,6 +220,7 @@ The runner tool proof `schema-discovery/capture-retains-replay-owner` drops the 
 | `crates/biomcp-adapters/tests/custom_refusals/collections.rs` | Inspect retained native member refusal facts, snapshot round trips and consumed counts omitted from command JSON. |
 | `crates/biomcp-adapters/tests/custom_refusals/stored.rs` | Inspect stored native relation refusal facts and source member indexes omitted from command JSON. |
 | `crates/biomcp-adapters/tests/custom_refusals/transport.rs` | Inspect native page consumption and retained member refusal facts omitted from command JSON. |
+| `crates/biomcp-adapters/tests/fda_crl_text.rs` | Verify FDA complete response letter opening-window matching, damaged-salutation fallback, address omission and repeated representative redaction across edge cases not present in one live letter. |
 | `crates/biomcp-adapters/tests/protein_storage.rs` | Read legacy serialized adapter values through the public storage type without a source request. |
 | `crates/biomcp-adapters/tests/pdf_reader.rs` | Read trimmed real FDA PDFs drawn through form objects or misdecoding fonts, and judge the garbled-text check on short synthetic text. |
 | `crates/biomcp-adapters/tests/pdf_maps.rs` | Count or refuse character maps written here however they tokenise, and mark unmapped glyphs as missing text. |
@@ -236,6 +237,8 @@ The runner tool proof `schema-discovery/capture-retains-replay-owner` drops the 
 | `crates/biomcp-adapters/src/native_window_tests.rs` | Check the private cache admission rule for empty, usable, mixed and all-refused native pages. |
 | `crates/biomcp-adapters/src/native_text_tests.rs` | Show CR, CR-LF and blank-line runs joining to one space through the private source text helper, with other controls still escaped (0961). |
 | `crates/biomcp-adapters/src/openfda_label/search_tests.rs` | Check made-up labels through the private record: name page sections and brand matches. |
+| `crates/biomcp-adapters/src/ema/documents_tests.rs` | Check synthetic EMA medicine-page HTML link classification, look-alike host rejection and unparseable date retention at the private link parser. |
+| `crates/biomcp-adapters/src/ema/smpc_tests.rs` | Check synthetic EMA Annex I SmPC splitting, cited section and annex boundaries, and selector classification. |
 | `crates/biomcp-adapters/src/who_eml/matching_tests.rs` | Check all WHO eEML names against the private matcher with one pinned source snapshot. |
 | `crates/biomcp-adapters/src/who_pq/raw_tests.rs` | Map WHO prequalification date cells and the shared private source date rule. |
 | `crates/biomcp-fetch/src/xml_tests.rs` | Cover inline XML markup and decoder limits with many tiny inputs. |

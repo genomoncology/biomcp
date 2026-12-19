@@ -63,6 +63,45 @@ struct Fragment {
     meta: DrugLabelFragment,
     text: String,
 }
+pub(crate) fn label_page_parts<'a>(
+    source: Source,
+    reference: biodata::DrugLabelReference,
+    heading: &str,
+    parts: impl Iterator<Item = (usize, usize, &'a str)>,
+    offset: u32,
+    limit: u32,
+    budget: usize,
+) -> Result<DrugLabelText, RequestError> {
+    let all = fragments(source, parts)?;
+    let total = all.len() as u64;
+    let mut text = String::new();
+    let mut selected = Vec::new();
+    let mut bytes = 0;
+    for fragment in all.into_iter().skip(offset as usize).take(limit as usize) {
+        let size = escaped_bytes(&fragment.text);
+        if bytes + size > budget {
+            break;
+        }
+        bytes += size;
+        text.push_str(&fragment.text);
+        selected.push(fragment.meta);
+    }
+    let remaining = total.saturating_sub(u64::from(offset) + selected.len() as u64);
+    Ok(DrugLabelText {
+        label: reference,
+        heading: biodata::DrugLabelHeading::new(
+            heading.parse().map_err(|_| bad_reply(source, Some(200)))?,
+        ),
+        remaining: (remaining > 0).then_some(remaining),
+        search: None,
+        text: text.into(),
+        retrieved: None,
+        fragments: selected.into(),
+        offset,
+        total: Some(total),
+    })
+}
+
 impl Record {
     /// Page whole text fragments until the next would pass `budget` escaped bytes of text.
     /// A budget of at least one fragment (6,144) always returns one; a section sharing a
@@ -99,36 +138,15 @@ impl Record {
         limit: u32,
         budget: usize,
     ) -> Result<DrugLabelText, RequestError> {
-        let all = fragments(self.source, parts)?;
-        let total = all.len() as u64;
-        let mut text = String::new();
-        let mut selected = Vec::new();
-        let mut bytes = 0;
-        for fragment in all.into_iter().skip(offset as usize).take(limit as usize) {
-            let size = escaped_bytes(&fragment.text);
-            if bytes + size > budget {
-                break;
-            }
-            bytes += size;
-            text.push_str(&fragment.text);
-            selected.push(fragment.meta);
-        }
-        let remaining = total.saturating_sub(u64::from(offset) + selected.len() as u64);
-        Ok(DrugLabelText {
-            label: self.reference()?,
-            heading: biodata::DrugLabelHeading::new(
-                heading
-                    .parse()
-                    .map_err(|_| bad_reply(self.source, Some(200)))?,
-            ),
-            remaining: (remaining > 0).then_some(remaining),
-            search: None,
-            text: text.into(),
-            retrieved: None,
-            fragments: selected.into(),
+        label_page_parts(
+            self.source,
+            self.reference()?,
+            heading,
+            parts,
             offset,
-            total: Some(total),
-        })
+            limit,
+            budget,
+        )
     }
 }
 impl super::Record {

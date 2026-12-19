@@ -148,3 +148,26 @@ fn device_report_refusals_preserve_native_positions_and_optional_values() -> Che
     }
     Ok(())
 }
+
+#[test]
+fn gnomad_refuses_fractional_observed_counts_without_rounding() -> Check {
+    use biomcp_adapters::decl::{Bundle, BundleReply};
+    use biomcp_types::ConstraintRelease;
+
+    let (_root, fetch) = replay("gene/constraint/release-selection", |source, record| {
+        if source == "gnomad"
+            && let Some(Value::String(table)) = record.pointer_mut("/exchanges/0/body/value")
+        {
+            // A conversion through f64 would silently turn this into 12.
+            *table = table.replace("\t12.0\t", "\t12.0000000000000001\t");
+        }
+    })?;
+    let bundle = Bundle::gnomad_constraint(ConstraintRelease::V4_1);
+    let BundleReply::Standard(receipt, _) = bundle.sync(&fetch) else {
+        return Err("expected a gnomAD sync receipt".into());
+    };
+    let receipt = receipt?;
+    assert_eq!(receipt.refusals, Refusal::Refused);
+    assert_eq!(receipt.value.rows, 3);
+    Ok(())
+}

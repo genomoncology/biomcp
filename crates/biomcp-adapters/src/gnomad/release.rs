@@ -1,5 +1,5 @@
 //! Indexed, versioned gnomAD constraint tables.
-use biodata::{Accession, AccessionBase, EnsemblFeature, FiniteNumber, Gene, Text};
+use biodata::{Accession, AccessionBase, EnsemblFeature, ExpectedCount, FiniteNumber, Gene, Text};
 use biomcp_fetch::{
     Bundle, Find, Freshness, KeyKind, Keys, Leg, RequestError, Row, RowFormat, SourceSpec,
 };
@@ -118,6 +118,10 @@ struct Native {
     loeuf: Option<FiniteNumber>,
     #[serde(rename = "lof.oe", deserialize_with = "number")]
     oe_lof: Option<FiniteNumber>,
+    #[serde(rename = "lof.obs", deserialize_with = "observed")]
+    obs_lof: Option<u64>,
+    #[serde(rename = "lof.exp", deserialize_with = "number")]
+    exp_lof: Option<ExpectedCount>,
     #[serde(rename = "mis.z_score", deserialize_with = "number")]
     mis_z: Option<FiniteNumber>,
     #[serde(rename = "syn.z_score", deserialize_with = "number")]
@@ -137,13 +141,33 @@ fn transcript<'de, D: Deserializer<'de>>(deserializer: D) -> Result<AccessionBas
     }
 }
 
-fn number<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<FiniteNumber>, D::Error> {
+fn observed<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<u64>, D::Error> {
+    let text = String::deserialize(deserializer)?;
+    if matches!(text.as_str(), "" | "NA") {
+        return Ok(None);
+    }
+    // Strip only an all-zero fraction, so floating-point rounding cannot hide a fractional count.
+    let whole = match text.split_once('.') {
+        Some((whole, fraction)) if !fraction.is_empty() && fraction.bytes().all(|b| b == b'0') => {
+            whole
+        }
+        _ => &text,
+    };
+    whole.parse().map(Some).map_err(serde::de::Error::custom)
+}
+
+fn number<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: TryFrom<f64>,
+    T::Error: std::fmt::Display,
+{
     let text = String::deserialize(deserializer)?;
     match text.as_str() {
         "" | "NA" => Ok(None),
         _ => {
             let value = text.parse::<f64>().map_err(serde::de::Error::custom)?;
-            FiniteNumber::new(value)
+            T::try_from(value)
                 .map(Some)
                 .map_err(serde::de::Error::custom)
         }
@@ -172,6 +196,8 @@ impl Native {
             record.pli = self.pli;
             record.loeuf = self.loeuf;
             record.oe_lof = self.oe_lof;
+            record.obs_lof = self.obs_lof;
+            record.exp_lof = self.exp_lof;
             record.mis_z = self.mis_z;
             record.syn_z = self.syn_z;
             record.flags = self.flags.clone();

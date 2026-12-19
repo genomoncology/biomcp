@@ -60,7 +60,7 @@ const GENES: Endpoint = SPEC
     .idempotent()
     .fresh(Freshness::Days(7));
 const FIELDS: &str = "gene_id canonical_transcript_id mane_select_transcript { ensembl_id ensembl_version } \
-    gnomad_constraint { pli oe_lof oe_lof_upper mis_z syn_z flags }";
+    gnomad_constraint { pli oe_lof oe_lof_upper obs_lof exp_lof mis_z syn_z flags }";
 
 /// One requested identity and its independent checked section data.
 #[derive(Debug)]

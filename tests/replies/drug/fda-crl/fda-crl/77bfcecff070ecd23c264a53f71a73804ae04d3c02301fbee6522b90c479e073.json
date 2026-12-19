@@ -1,0 +1,49 @@
+{
+  "method": "GET",
+  "source": "fda-crl",
+  "url": "https://api.fda.gov/transparency/crl.json?search=file_name%3A%22CRL_BLA125745_20250115.pdf%22&limit=50&skip=0&sort=letter_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797714811,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 508,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "letter_date": "01/15/2025",
+      "approver_title": null,
+      "file_name": "CRL_BLA125745_20250115.pdf",
+      "letter_year": "2025",
+      "approval_status": "Unapproved",
+      "approver_name": null,
+      "approver_center": [],
+      "company_rep": "Jim Sesic",
+      "company_address": "2380 Conejo Spectrum Street, Suite 200\nThousand Oaks, CA 91320",
+      "company_name": "Atara Biotherapeutics, Inc.",
+      "text": "¢ U.S. FOOD & DRUG\n‘ma ADMINISTRATION\n\nOur STN: BL 125745/0 COMPLETE RESPONSE\nJanuary 15, 2025\n\nAtara Biotherapeutics, Inc.\n\nAttention: Jim Sesic\n\n2380 Conejo Spectrum Street, Suite 200\nThousand Oaks, CA 91320\n\nDear Jim Sesic:\n\nPlease refer to your Biologics License Application (b) (4) , for\ntabelecleucel®) @) , 4\n\nWe have completed our review of all the submissions you have made relating to this\nBLA. After our complete review, we have concluded that we cannot grant final approval\nbecause of the deficiency outlined below.\n\nChemistry, Manufacturing, and Controls\n\n1. Corrections to FDA’s inspectional observations issued to | (6) (4)\n\nat the conclusion of the pre-license inspection conducted\nbetween (b) (4) of the facility located in (1b) (4) have not\nbeen adequately demonstrated, may require additional review during a follow-up\ninspection, and, therefore, remain unresolved. At this time, CBER cannot\ndetermine pursuant to 21 CFR 601.20(a) and (d) that the product and\nestablishment listed in the BLA comply with the standards established in the BLA\nand the requirements prescribed in FDA regulations, including current good\nmanufacturing practice requirements.\n\nLabeling\n\nWe reserve comment on the proposed labeling until the application is otherwise\nacceptable. We may have comments when we see the proposed final labeling.\n\nWithin one year after the date of this letter, you are required to resubmit or withdraw the\napplication (21 CFR 601.3(b)). If you do not take one of these actions, we may consider\nyour lack of response a request to withdraw the application under 21 CFR 601.3(c).\n\nYou may also request an extension of time in which to resubmit the application. A\nresubmission must fully address all the deficiencies listed. A partial response to this\nletter will not be processed as a resubmission and will not start a new review cycle.\n\nU.S. Food & Drug Administration\n10903 New Hampshire Avenue\nSilver Spring, MD 20993\nwww.fda.gov\n\nPage 2 — STN BL 125745/0 — Jim Sesic\n\nYou may request a meeting or teleconference with us to discuss the steps necessary for\napproval.\n\nPlease submit your meeting request as described in the guidance for industry Formal\nMeetings Between the FDA and Sponsors or Applicants of PDUFA Products at\nhttps://www.fda.gov/downloads/Drugs/GuidanceComplianceRegulatory\nInformation/Guidances/UCM590547.pdf, and CBER’s SOPP 8101.1 Scheduling and\nConduct of Regulatory Review Meetings with Sponsors and Applicants at\nhttp://www.fda.gov/BiologicsBloodVaccines/GuidanceComplianceRequlatoryInformation\n/ProceduresSOPPs/ucm079448.htm.\n\nIf you have any questions regarding the above, please contact the (b) (4)\n\nSincerely,\n\nb) (4\n\nCenter for Biologics Evaluation and Research\n",
+      "application_number": [
+        "BL 125745"
+      ],
+      "letter_type": "COMPLETE RESPONSE"
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -1303,8 +1303,11 @@
               "type": "null"
             }
           ],
-          "description": "From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.",
-          "x-required-component": "drugsfda"
+          "description": "From YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl.",
+          "x-required-component": [
+            "drugsfda",
+            "fda-crl"
+          ]
         },
         "decision_to": {
           "anyOf": [
@@ -1315,8 +1318,11 @@
               "type": "null"
             }
           ],
-          "description": "To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history.",
-          "x-required-component": "drugsfda"
+          "description": "To YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl.",
+          "x-required-component": [
+            "drugsfda",
+            "fda-crl"
+          ]
         },
         "document_id": {
           "anyOf": [
@@ -1749,6 +1755,7 @@
       "x-extensible-enum": [
         "who-pq",
         "fda-drug-recall",
+        "fda-crl",
         "mychem",
         "chembl",
         "opentargets",
@@ -2983,6 +2990,7 @@
         " FDA native 510(k) clearance records.",
         " openFDA medical device product recall records.",
         " FDA drug enforcement recall records.",
+        " openFDA published Complete Response Letters.",
         " FDA Drug Safety Communications web pages.",
         " FDA potential safety signals from quarterly reports.",
         " FDA cancer indications with withdrawn accelerated approval.",
@@ -3068,6 +3076,7 @@
         "fda-510k",
         "fda-device-recall",
         "fda-drug-recall",
+        "fda-crl",
         "fda-dsc",
         "fda-safety-signals",
         "fda-withdrawn-approvals",

@@ -1,0 +1,540 @@
+{
+  "feature": "drug-fda-crl",
+  "story": "An agent searches and reads FDA's published complete response letters by drug name, company, or application number (with or without openFDA's space), leaves out company representative contact fields, pages through letters longer than one reply, sees openFDA's dataset date and partial-publication caveat when no letter matches, and follows Drugs@FDA misses to fda-crl.",
+  "live_check": "public",
+  "verified": "Live openFDA transparency/crl.json and drug/drugsfda.json replies recorded unchanged on 2026-12-19; see tests/replies/drug/fda-crl/README.md.",
+  "replay": "drug/fda-crl",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "tolebrutinib",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "tolebrutinib",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 1,
+        "/result/items/0/application_numbers": [
+          "NDA 219624"
+        ],
+        "/result/items/0/letter_date": "2025-12-23",
+        "/result/items/0/letter_type": "COMPLETE RESPONSE",
+        "/result/items/0/approval_status": "Unapproved",
+        "/result/items/0/company_name": "Genzyme Corporation",
+        "/result/items/0/file_name": "CRL_NDA219624_20251223.pdf",
+        "/result/items/0/matched_in": "opening",
+        "/result/items/0": {
+          "omits": [
+            "company_rep",
+            "company_address"
+          ]
+        },
+        "/result/hint": "FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter.",
+        "/sources/0/source": "fda-crl",
+        "/sources/0/state": "ok",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "NDA219624",
+          "--source",
+          "fda-crl"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "NDA219624",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "NDA219624",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 1,
+        "/result/items/0/application_numbers": [
+          "NDA 219624"
+        ],
+        "/result/items/0/letter_date": "2025-12-23",
+        "/result/items/0": {
+          "omits": [
+            "matched_in"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "NDA 219624",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "NDA 219624",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 1,
+        "/result/items/0/application_numbers": [
+          "NDA 219624"
+        ],
+        "/result/items/0/letter_date": "2025-12-23",
+        "/result/items/0": {
+          "omits": [
+            "matched_in"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "BLA125845",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 1,
+        "/result/items/0/application_numbers": [
+          "BL 125845"
+        ],
+        "/result/items/0/letter_date": "2025-07-07",
+        "/result/items/0": {
+          "omits": [
+            "matched_in"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--company",
+        "Genzyme",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "--company",
+        "Genzyme",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 1,
+        "/result/items/0/company_name": "Genzyme Corporation",
+        "/result/items/0/application_numbers": [
+          "NDA 219624"
+        ],
+        "/result/items/0": {
+          "omits": [
+            "matched_in"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA219624",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "NDA219624",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "complete",
+        "/result/header/application_numbers": [
+          "NDA 219624"
+        ],
+        "/result/header/letter_date": "2025-12-23",
+        "/result/header": {
+          "omits": [
+            "company_rep",
+            "company_address",
+            "matched_in"
+          ]
+        },
+        "/result/text/offset": 0,
+        "/result/text/total": 4,
+        "/result/text/text": {
+          "max_bytes": 6146
+        },
+        "/result/hint": "The address block is left out; FDA's PDF has it. FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter.",
+        "/page/offset": 0,
+        "/page/returned": 1,
+        "/page/total": 4,
+        "/next/0/kind": "page",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "NDA219624",
+          "--offset",
+          "1",
+          "--source",
+          "fda-crl"
+        ]
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "complete",
+        "/result/text/offset": 1,
+        "/result/text/total": 4,
+        "/page/offset": 1,
+        "/page/returned": 1,
+        "/page/total": 4,
+        "/next/0/kind": "page",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "NDA219624",
+          "--offset",
+          "2",
+          "--source",
+          "fda-crl"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA 219624",
+        "--source",
+        "fda-crl",
+        "--offset",
+        "3"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "complete",
+        "/result/text/offset": 3,
+        "/result/text/total": 4,
+        "/result/text/text": {
+          "max_bytes": 6146
+        },
+        "/page/offset": 3,
+        "/page/returned": 1,
+        "/page/total": 4
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "tolebrutinib",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "complete",
+        "/result/header/application_numbers": [
+          "NDA 219624"
+        ],
+        "/result/header/letter_date": "2025-12-23",
+        "/result/text/offset": 0,
+        "/result/text/total": 4,
+        "/result/hint": "The address block is left out; FDA's PDF has it. FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "metformin",
+        "--source",
+        "fda-crl"
+      ],
+      "exit": 1,
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "absent",
+        "/sources/0/source": "fda-crl",
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {
+          "includes_all_of": [
+            "No published FDA complete response letter names \"metformin\" in its opening. 1 letter mentions it further on and may be about another drug; follow next to search fda-crl.",
+            "FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter."
+          ]
+        },
+        "/next/0/args": [
+          "search",
+          "drug",
+          "metformin",
+          "--source",
+          "fda-crl"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "metformin",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "metformin",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 1,
+        "/result/items/0/application_numbers": [
+          "NDA 215244"
+        ],
+        "/result/items/0/matched_in": "later-text"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "naloxone",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "naloxone",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 8,
+        "/result/items/*/matched_in": {
+          "includes_all_of": [
+            "opening",
+            "later-text"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "naloxone",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "complete",
+        "/result/header/application_numbers": [
+          "NDA 219045"
+        ],
+        "/result/header/letter_date": "2024-10-21",
+        "/result/hint": "Matched 7 published complete response letters; showing the newest. Follow next for earlier letters. The address block is left out; FDA's PDF has it. FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "CRL_BLA125745_20250115.pdf",
+        "--source",
+        "fda-crl"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "CRL_BLA125745_20250115.pdf",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "complete",
+        "/result/header/application_numbers": [
+          "BL 125745"
+        ],
+        "/result/header/letter_date": "2025-01-15",
+        "/result/header/file_name": "CRL_BLA125745_20250115.pdf",
+        "/result/header": {
+          "omits": [
+            "company_rep",
+            "company_address",
+            "matched_in"
+          ]
+        },
+        "/result/text/offset": 0,
+        "/result/text/total": 1,
+        "/result/text/text": "Please refer to your Biologics License Application (b) (4) , for\ntabelecleucel\u00ae) @) , 4\n\nWe have completed our review of all the submissions you have made relating to this\nBLA. After our complete review, we have concluded that we cannot grant final approval\nbecause of the deficiency outlined below.\n\nChemistry, Manufacturing, and Controls\n\n1. Corrections to FDA\u2019s inspectional observations issued to | (6) (4)\n\nat the conclusion of the pre-license inspection conducted\nbetween (b) (4) of the facility located in (1b) (4) have not\nbeen adequately demonstrated, may require additional review during a follow-up\ninspection, and, therefore, remain unresolved. At this time, CBER cannot\ndetermine pursuant to 21 CFR 601.20(a) and (d) that the product and\nestablishment listed in the BLA comply with the standards established in the BLA\nand the requirements prescribed in FDA regulations, including current good\nmanufacturing practice requirements.\n\nLabeling\n\nWe reserve comment on the proposed labeling until the application is otherwise\nacceptable. We may have comments when we see the proposed final labeling.\n\nWithin one year after the date of this letter, you are required to resubmit or withdraw the\napplication (21 CFR 601.3(b)). If you do not take one of these actions, we may consider\nyour lack of response a request to withdraw the application under 21 CFR 601.3(c).\n\nYou may also request an extension of time in which to resubmit the application. A\nresubmission must fully address all the deficiencies listed. A partial response to this\nletter will not be processed as a resubmission and will not start a new review cycle.\n\nU.S. Food & Drug Administration\n10903 New Hampshire Avenue\nSilver Spring, MD 20993\nwww.fda.gov\n\nPage 2 \u2014 STN BL 125745/0 \u2014 [name left out]\n\nYou may request a meeting or teleconference with us to discuss the steps necessary for\napproval.\n\nPlease submit your meeting request as described in the guidance for industry Formal\nMeetings Between the FDA and Sponsors or Applicants of PDUFA Products at\nhttps://www.fda.gov/downloads/Drugs/GuidanceComplianceRegulatory\nInformation/Guidances/UCM590547.pdf, and CBER\u2019s SOPP 8101.1 Scheduling and\nConduct of Regulatory Review Meetings with Sponsors and Applicants at\nhttp://www.fda.gov/BiologicsBloodVaccines/GuidanceComplianceRequlatoryInformation\n/ProceduresSOPPs/ucm079448.htm.\n\nIf you have any questions regarding the above, please contact the (b) (4)\n\nSincerely,\n\nb) (4\n\nCenter for Biologics Evaluation and Research\n",
+        "/result/hint": "The address block is left out; FDA's PDF has it. FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "imatinib",
+        "--source",
+        "fda-crl"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-crl-page/1",
+        "/status": "complete",
+        "/result/total": 0,
+        "/result/items": [],
+        "/result/source_updated": "2026-12-18",
+        "/result/hint": "FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter.",
+        "/sources/0/source": "fda-crl",
+        "/sources/0/state": "ok"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "imatinib",
+        "--source",
+        "fda-crl"
+      ],
+      "exit": 1,
+      "expect": {
+        "/schema": "biomcp.drug-crl-card/1",
+        "/status": "absent",
+        "/sources/0/source": "fda-crl",
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA publishes only some complete response letters in openFDA; zero matches does not establish that FDA issued no letter."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "tolebrutinib",
+        "markets",
+        "--source",
+        "drugsfda"
+      ],
+      "exit": 1,
+      "expect": {
+        "/schema": "biomcp.drug-markets/3",
+        "/status": "absent",
+        "/result/markets/0/source": "drugsfda",
+        "/result/markets/0/state": "no-record",
+        "/next/*/args": {
+          "includes_all_of": [
+            [
+              "search",
+              "drug",
+              "tolebrutinib",
+              "--source",
+              "fda-crl"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA219624",
+        "--source",
+        "drugsfda"
+      ],
+      "exit": 1,
+      "expect": {
+        "/schema": "biomcp.drug-card/9",
+        "/status": "absent",
+        "/next/*/args": {
+          "includes_all_of": [
+            [
+              "search",
+              "drug",
+              "NDA219624",
+              "--source",
+              "fda-crl"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "tolebrutinib",
+        "--source",
+        "drugsfda",
+        "--exact-term"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-fda-page/9",
+        "/status": "complete",
+        "/result/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Drugs@FDA lists approved applications; check fda-crl for published FDA complete response letters (FDA publishes only some)."
+        },
+        "/next/*/args": {
+          "includes_all_of": [
+            [
+              "search",
+              "drug",
+              "tolebrutinib",
+              "--source",
+              "fda-crl"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

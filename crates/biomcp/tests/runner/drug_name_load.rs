@@ -16,6 +16,7 @@ const AT_ONCE: usize = 25;
 const COMMAND_SECONDS: usize = AT_ONCE / 2;
 const TERM: &str = "Canonical therapy";
 
+mod ema;
 mod shared_budget;
 mod stale;
 
@@ -26,6 +27,7 @@ pub(super) fn trials() -> Vec<libtest_mimic::Trial> {
             || at_once().map_err(Into::into),
         ),
         stale::trial(),
+        ema::trial(),
     ];
     trials.extend(shared_budget::trials());
     trials

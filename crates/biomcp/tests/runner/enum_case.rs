@@ -46,7 +46,7 @@ fn declared_sources() -> Result<(), String> {
                 let mut values = seed(verb, entity, &schema)?;
                 values.insert("source".into(), source.clone());
                 values.extend(
-                    fact_context(verb, entity, key)
+                    fact_context(verb, entity, key, word)
                         .as_object()
                         .ok_or("context")?
                         .clone(),
@@ -82,7 +82,7 @@ fn declared_sources() -> Result<(), String> {
     }
 }
 
-fn fact_context(verb: &str, entity: &str, key: &str) -> Value {
+fn fact_context(verb: &str, entity: &str, key: &str, source: &str) -> Value {
     if (verb, entity) == ("search", "pgx") {
         return json!({});
     }
@@ -91,6 +91,8 @@ fn fact_context(verb: &str, entity: &str, key: &str) -> Value {
         ("pgx", "diplotype") => json!({"section":"diplotype"}),
         ("pgx", "drug_id") => json!({"section":"recommendations"}),
         ("pgx", "phenotype") => json!({"section":"recommendations","drug_id":"RxNorm:1234"}),
+        // Complete response letters have no sections; their dates filter the letters.
+        ("drug", "decision_from" | "decision_to") if source == "fda-crl" => json!({}),
         ("drug", "decision_from" | "decision_to") => json!({"section":"approvals"}),
         ("drug", "partner") => json!({"section":"interactions"}),
         ("variant", "tumor_type") => json!({"build":"GRCh38"}),

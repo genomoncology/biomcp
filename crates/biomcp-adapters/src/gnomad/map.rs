@@ -71,6 +71,8 @@ pub(super) fn constraint(
             record.pli = problems.field("pli", raw.pli);
             record.loeuf = problems.field("oe_lof_upper", raw.oe_lof_upper);
             record.oe_lof = problems.field("oe_lof", raw.oe_lof);
+            record.obs_lof = problems.field("obs_lof", raw.obs_lof);
+            record.exp_lof = problems.field("exp_lof", raw.exp_lof);
             record.mis_z = problems.field("mis_z", raw.mis_z);
             record.syn_z = problems.field("syn_z", raw.syn_z);
             record.flags = flags;

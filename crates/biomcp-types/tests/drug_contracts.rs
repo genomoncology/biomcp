@@ -459,6 +459,7 @@ fn drug_search_name_omission_and_present_values_match_the_schema() {
             json!({"source":"fda-drug-recall","firm":"Synthetic maker"}),
             true,
         ),
+        (json!({"source":"fda-crl","company":"Genzyme"}), true),
         (
             json!({"source":"fda-drug-recall","query":"Synthetic name"}),
             true,
@@ -473,10 +474,11 @@ fn drug_search_name_omission_and_present_values_match_the_schema() {
         );
     }
     for source in biomcp_types::DrugSource::ALL {
-        // Recalls can use filters alone. FDA communications and withdrawals can list their pages.
+        // Recalls and CRLs can use filters or list newest pages; FDA communications and
+        // withdrawals can also list their pages.
         let valid = matches!(
             source.as_str(),
-            "fda-drug-recall" | "fda-dsc" | "fda-withdrawn-approvals"
+            "fda-crl" | "fda-drug-recall" | "fda-dsc" | "fda-withdrawn-approvals"
         );
         let query = json!({"source":source});
         if valid {

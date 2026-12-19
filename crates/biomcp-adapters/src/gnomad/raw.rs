@@ -3,7 +3,7 @@
 use crate::raw::Field;
 #[cfg(feature = "fetch")]
 use biodata::EnsemblGeneId;
-use biodata::{AccessionBase, FiniteNumber};
+use biodata::{AccessionBase, ExpectedCount, FiniteNumber};
 use biomcp_decode::BadReply;
 #[cfg(feature = "fetch")]
 use biomcp_fetch::Reply;
@@ -106,6 +106,8 @@ pub(super) struct Constraint {
     pub pli: Option<Field<FiniteNumber>>,
     pub oe_lof: Option<Field<FiniteNumber>>,
     pub oe_lof_upper: Option<Field<FiniteNumber>>,
+    pub obs_lof: Option<Field<u64>>,
+    pub exp_lof: Option<Field<ExpectedCount>>,
     pub mis_z: Option<Field<FiniteNumber>>,
     pub syn_z: Option<Field<FiniteNumber>>,
     pub flags: Option<Field<Vec<Field<String>>>>,

@@ -187,6 +187,59 @@ pub struct DrugLabelHistoryPart {
 fn is_zero(value: &u32) -> bool {
     *value == 0
 }
+/// EMA regulatory flags as stated in EMA's medicines file (`Yes` as `true`, `No` as `false`).
+/// Any flag EMA leaves empty is omitted (not stated, not `false`).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct EmaRegulatoryFlags {
+    /// EMA `conditional_approval`: conditional marketing authorisation (or positive opinion for one).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub conditional_approval: Option<bool>,
+    /// EMA `orphan_medicine`: designated orphan medicine.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub orphan_medicine: Option<bool>,
+    /// EMA `prime_priority_medicine`: PRIME (Priority Medicines) scheme.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prime_priority_medicine: Option<bool>,
+    /// EMA `accelerated_assessment`: accelerated assessment procedure.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accelerated_assessment: Option<bool>,
+    /// EMA `exceptional_circumstances`: marketing authorisation under exceptional circumstances.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exceptional_circumstances: Option<bool>,
+    /// EMA `additional_monitoring`: subject to additional monitoring.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub additional_monitoring: Option<bool>,
+    /// EMA `advanced_therapy`: advanced therapy medicinal product (ATMP).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub advanced_therapy: Option<bool>,
+    /// EMA `biosimilar`: biosimilar medicine.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub biosimilar: Option<bool>,
+    /// EMA `generic`: generic medicine.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub generic: Option<bool>,
+    /// EMA `patient_safety`: patient safety flag as published by EMA.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub patient_safety: Option<bool>,
+}
+
+impl EmaRegulatoryFlags {
+    /// Whether EMA left every flag empty or absent.
+    pub fn is_empty(&self) -> bool {
+        self.conditional_approval.is_none()
+            && self.orphan_medicine.is_none()
+            && self.prime_priority_medicine.is_none()
+            && self.accelerated_assessment.is_none()
+            && self.exceptional_circumstances.is_none()
+            && self.additional_monitoring.is_none()
+            && self.advanced_therapy.is_none()
+            && self.biosimilar.is_none()
+            && self.generic.is_none()
+            && self.patient_safety.is_none()
+    }
+}
+
 /// Regulator events without the identity.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -194,6 +247,18 @@ pub struct DrugRegulatoryPart {
     /// EMA medicine events. Each indication is the publisher's web summary.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub regulatory: Option<Section<DrugRecords<AuthorizationEvent>>>,
+    /// EMA regulatory flags as stated in EMA's medicines file; omitted when EMA leaves every flag empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub flags: Option<EmaRegulatoryFlags>,
+    /// Disease or therapeutic area MeSH headings stated by EMA (`therapeutic_area_mesh`).
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub therapeutic_areas: Box<[Text]>,
+    /// Human ATC codes stated by EMA (`atc_code_human`).
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub atc_codes: Box<[Text]>,
+    /// Human pharmacotherapeutic groups stated by EMA (`pharmacotherapeutic_group_human`).
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub pharmacotherapeutic_groups: Box<[Text]>,
     /// The publisher's description of each date role.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     pub date_roles: Box<[biodata::AuthorizationDateRole]>,

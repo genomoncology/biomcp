@@ -1,6 +1,7 @@
 # 1605 — Read European product information and opinion summaries
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 891e6af00daab96bfcf1ec1162c456ae6655d828
 
 ## Outcome
 
@@ -29,3 +30,10 @@ This was the largest gap in the 48-question run on 576182672. Five of the 14 cho
 ## Defers
 
 - Assessment reports, other languages, and the European Commission's Union Register.
+
+## Reuse terms and crawl rules (checked 2026-12-19)
+
+- `https://www.ema.europa.eu/robots.txt`: allows `/en/medicines/`, `/en/documents/`, and `/*/documents/report/*.json$`; disallows only Drupal admin/core/profiles/user/search/media/oembed/README paths; no `Crawl-delay`.
+- `https://www.ema.europa.eu/en/about-us/about-website/legal-notice`: permits non-commercial and commercial reproduction and distribution in whole or in part with EMA acknowledged as source (third-party copyright excluded).
+- `https://www.ema.europa.eu/en/about-us/about-website/download-website-data-json-data-format`: explicitly targets automated systems programmatically fetching documents or metadata.
+- BioMCP retains the conservative local pacing ceiling (`1/1s`, concurrency `1`) and fetches medicine pages and PDFs only on demand.

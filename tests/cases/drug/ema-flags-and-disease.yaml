@@ -1,0 +1,193 @@
+feature: drug-ema
+story: "EMA regulatory replies show every flag EMA states (conditional approval, orphan medicine, PRIME and the other EMA medicine flags) along with disease area MeSH headings, ATC codes and pharmacotherapeutic groups. --indication searches EMA indication and disease area text, empty name searches offer --indication in next, and exact EMA medicine or active-substance names answer directly from EMA's local file with the brand or generic label and without waiting on MyChem or ChEMBL."
+live_check: "public EMA medicines report from 2026-12-19 trimmed to Beqalzi, Romvimza, Turalio, Pimjetmi and Keytruda, paired with the trimmed public referrals file; replay only"
+replay: drug/ema-flags-and-disease
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [sync, ema]
+    expect:
+      /status: complete
+      /result/rows: 6
+  # Brand label and exact-name fast path (no MyChem/ChEMBL replies exist in this fixture)
+  - run: [search, drug, Beqalzi, --source, ema]
+    expect:
+      /status: complete
+      /result/total: 1
+      /result/items/0/id: EMEA/H/C/006770
+      /result/items/0/name: Beqalzi
+      /result/items/0/matched_name: brand
+      /sources: {count: 1}
+      /sources/0/source: ema
+      /sources/0/state: ok
+  # Generic/active-substance exact match also answers locally without MyChem/ChEMBL
+  - run: [search, drug, sonrotoclax, --source, ema]
+    expect:
+      /status: complete
+      /result/total: 1
+      /result/items/0/id: EMEA/H/C/006770
+      /result/items/0/matched_name: generic
+      /sources: {count: 1}
+      /sources/0/source: ema
+  # Conditional positive opinion (Beqalzi)
+  - run: [get, drug, Beqalzi, regulatory, --source, ema]
+    expect:
+      /status: complete
+      /result/identity/id: EMEA/H/C/006770
+      /result/regulatory/data/records/0/status: Opinion
+      /result/regulatory/data/records/0/kind: Positive
+      /result/flags/conditional_approval: true
+      /result/flags/orphan_medicine: false
+      /result/flags/prime_priority_medicine: false
+      /result/flags/accelerated_assessment: false
+      /result/flags/exceptional_circumstances: false
+      /result/flags/additional_monitoring: false
+      /result/flags/advanced_therapy: false
+      /result/flags/biosimilar: false
+      /result/flags/generic: false
+      /result/flags/patient_safety: false
+      /result/therapeutic_areas: ["Lymphoma, Mantle-Cell"]
+      /result/atc_codes: ["L01XX"]
+      /result/pharmacotherapeutic_groups: ["Antineoplastic agents"]
+      "": {omits: [problems]}
+  - run: [get, drug, EMEA/H/C/006770, regulatory, --source, ema, --format, md]
+    expect:
+      "":
+        includes_all_of:
+          - '**conditional\_approval:** true'
+          - "Lymphoma, Mantle-Cell"
+          - L01XX
+  # Orphan authorised medicine (Romvimza)
+  - run: [get, drug, Romvimza, regulatory, --source, ema]
+    expect:
+      /status: complete
+      /result/identity/id: EMEA/H/C/006363
+      /result/regulatory/data/records/0/status: Authorised
+      /result/flags/conditional_approval: false
+      /result/flags/orphan_medicine: true
+      /result/flags/prime_priority_medicine: false
+      /result/flags/additional_monitoring: true
+      /result/therapeutic_areas: ["Giant Cell Tumor of Tendon Sheath"]
+      /result/atc_codes: ["L01EX"]
+      "": {omits: [problems]}
+  # Orphan + PRIME negative opinion (Pimjetmi)
+  - run: [get, drug, Pimjetmi, regulatory, --source, ema]
+    expect:
+      /status: complete
+      /result/identity/id: EMEA/H/C/006383
+      /result/regulatory/data/records/0/status: Opinion
+      /result/regulatory/data/records/0/kind: Negative
+      /result/flags/orphan_medicine: true
+      /result/flags/prime_priority_medicine: true
+      /result/flags/conditional_approval: false
+      "": {omits: [problems]}
+  # Refused medicine (Turalio)
+  - run: [get, drug, Turalio, regulatory, --source, ema]
+    expect:
+      /status: complete
+      /result/identity/id: EMEA/H/C/004832
+      /result/regulatory/data/records/0/status: Refused
+      /result/flags/orphan_medicine: true
+      /result/flags/conditional_approval: false
+      /result/flags/prime_priority_medicine: false
+      /result/flags/additional_monitoring: true
+      /result/therapeutic_areas:
+        - Giant Cell Tumor of Tendon Sheath
+        - Synovitis, Pigmented Villonodular
+      /result/atc_codes: ["L01XE"]
+      "": {omits: [problems]}
+  # Disease search with several hits via therapeutic_indication
+  - run: [search, drug, --indication, tenosynovial giant cell, --source, ema]
+    expect:
+      /status: complete
+      /result/total: 3
+      /result/items/*/id:
+        includes_all_of:
+          - EMEA/H/C/006363
+          - EMEA/H/C/004832
+          - EMEA/H/C/006383
+      /sources: {count: 1}
+      /sources/0/source: ema
+  # Disease search via therapeutic_area_mesh
+  - run: [search, drug, --indication, Giant Cell Tumor of Tendon Sheath, --source, ema]
+    expect:
+      /status: complete
+      /result/total: 3
+      /result/items/*/name:
+        includes_all_of:
+          - Romvimza
+          - Turalio
+          - Pimjetmi
+  # Name search that finds nothing offers --indication in next, and following it finds the three medicines
+  - run: [search, drug, tenosynovial giant cell, --source, ema, --exact-term]
+    expect:
+      /status: complete
+      /result/total: 0
+      /sources/0/source: ema
+      /sources/0/state: ok
+      /sources/0/count: 0
+      /next/0/kind: configure
+      /next/0/args:
+        - search
+        - drug
+        - --indication
+        - tenosynovial giant cell
+        - --source
+        - ema
+  - follow: configure
+    expect:
+      /status: complete
+      /result/total: 3
+      /result/items/*/name:
+        includes_all_of:
+          - Romvimza
+          - Turalio
+          - Pimjetmi
+  # Disease search with no hits
+  - run: [search, drug, --indication, nonexistent rare syndrome xyz, --source, ema]
+    expect:
+      /status: complete
+      /result/total: 0
+      /result/items: {count: 0}
+      /sources/0/source: ema
+      /sources/0/state: ok
+      /sources/0/count: 0
+      "": {omits: [next]}
+  # A short name is found as a word, not inside "trials"
+  - run: [search, drug, --indication, ALS, --source, ema]
+    expect:
+      /status: complete
+      /result/total: 0
+      /sources/0/source: ema
+      /sources/0/state: ok
+      /sources/0/count: 0
+  # A singular finds its plural: Keytruda's text says only "tumours"
+  - run: [search, drug, --indication, tumour, --source, ema]
+    expect:
+      /status: complete
+      /result/total: 4
+      /result/items/*/name: {includes_all_of: [Keytruda]}
+  # Typed MCP indication search and regulatory get
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search:
+          indication: tenosynovial giant cell
+          source: ema
+    expect:
+      /status: complete
+      /result/total: 3
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: EMEA/H/C/006770
+          section: regulatory
+          source: ema
+    expect:
+      /status: complete
+      /result/flags/conditional_approval: true
+      /result/atc_codes: ["L01XX"]

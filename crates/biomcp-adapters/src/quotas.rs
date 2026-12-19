@@ -144,8 +144,10 @@ quotas! {
     /// overlap, still paced at 240/minute, so a label name lookup's many slow 50-label pages do not wait on each other.
     OPENFDA = Quota::new(SourceKey::declare("openfda"), Rate::per_second(4), Some(Rate::per_second(4)), 4);
 
-    /// Checked 2026-11-01: https://www.ema.europa.eu/en/about-us/about-website/legal-notice . No published numeric limit found in service
-    /// documentation/terms and provider-domain policy search; retain conservative local ceiling.
+    /// Checked 2026-12-19: https://www.ema.europa.eu/robots.txt (allows /en/medicines/, /en/documents/ and /*/documents/report/*.json$, no Crawl-delay),
+    /// https://www.ema.europa.eu/en/about-us/about-website/legal-notice (permits reproduction and distribution with EMA attribution, third-party
+    /// copyright excluded), and https://www.ema.europa.eu/en/about-us/about-website/download-website-data-json-data-format (targets automated
+    /// fetching of documents and metadata). No published numeric limit; retain conservative local ceiling.
     EMA = Quota::new(SourceKey::declare("ema"), Rate::per_second(1), None, 1);
 
     /// Checked 2026-11-01: https://ddinter.scbdd.com/terms/ . No published numeric limit found in service documentation/terms and provider-domain policy

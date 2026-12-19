@@ -1,8 +1,9 @@
 //! Batch `get drug` reply carrying per-item outcomes in caller order.
 use super::{
-    DrugApprovals, DrugBatchGet, DrugCard, DrugCivic, DrugEssentialMedicines, DrugIndications,
-    DrugInteractions, DrugLabel, DrugLabelHistory, DrugMarkets, DrugPage, DrugRecallCard,
-    DrugRegulatory, DrugSafetyCommunicationCard, DrugSections, DrugTargets, DrugWhoCard, DrugXrefs,
+    DrugApprovals, DrugBatchGet, DrugCard, DrugCivic, DrugCrlCard, DrugEssentialMedicines,
+    DrugIndications, DrugInteractions, DrugLabel, DrugLabelHistory, DrugMarkets, DrugPage,
+    DrugRecallCard, DrugRegulatory, DrugSafetyCommunicationCard, DrugSections, DrugTargets,
+    DrugWhoCard, DrugXrefs,
 };
 use crate::{CacheProblem, PageInfo, Problem, ResponseBody, SourceOutcome, Status, Step};
 use biodata::Text;
@@ -54,6 +55,8 @@ pub enum DrugBatchBody {
     Card(Box<DrugCard>),
     /// FDA recall card.
     Recall(Box<DrugRecallCard>),
+    /// FDA Complete Response Letter card.
+    Crl(Box<DrugCrlCard>),
     /// FDA Drug Safety Communication card.
     SafetyCommunication(Box<DrugSafetyCommunicationCard>),
     /// WHO prequalification card.

@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.drug-batch/1
 kind: reference
-verified: 2026-12-16
+verified: 2026-12-19
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get drug`](/reference/commands/get-drug/) replies with `schema` set to `biomcp.drug-batch/1`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -69,6 +69,7 @@ One of these forms:
 
 - `kind` is `"card"`: Identity card. Fields: `data` ([Reply_DrugCard](/reference/schemas/types/#reply_drugcard)).
 - `kind` is `"recall"`: FDA recall card. Fields: `data` ([Reply_DrugRecall](/reference/schemas/types/#reply_drugrecall)).
+- `kind` is `"crl"`: FDA Complete Response Letter card. Fields: `data` ([Reply_DrugCrlCard](/reference/schemas/types/#reply_drugcrlcard)).
 - `kind` is `"safety-communication"`: FDA Drug Safety Communication card. Fields: `data` ([Reply_DrugSafetyCommunicationCard](/reference/schemas/types/#reply_drugsafetycommunicationcard)).
 - `kind` is `"who"`: WHO prequalification card. Fields: `data` ([Reply_DrugWhoCard](/reference/schemas/types/#reply_drugwhocard)).
 - `kind` is `"markets"`: Cross-market authorization comparison. Fields: `data` ([Reply_DrugMarkets](/reference/schemas/types/#reply_drugmarkets)).

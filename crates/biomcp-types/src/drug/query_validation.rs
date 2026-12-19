@@ -11,24 +11,12 @@ pub(super) fn validate_sections(fields: &GetFields) -> Result<(), QueryInvalid> 
     {
         return Err(QueryInvalid::new(&["section", "source"]));
     }
-    if fields.document_id.is_some()
-        && (fields.source != Some(DrugSource::Drugsfda)
-            || fields.section.as_ref() != [DrugSection::Approvals])
-    {
-        return Err(QueryInvalid::new(&["document_id", "source", "section"]));
-    }
-    if fields
-        .document_id
-        .as_ref()
-        .is_some_and(|id| id.as_str().contains(','))
-    {
-        return Err(QueryInvalid::new(&["document_id"])
-            .with_message(crate::ErrorMessage::DrugApprovalDocumentList));
-    }
+    validate_document_id(fields)?;
     let approvals = fields.source == Some(DrugSource::Drugsfda)
         && fields.section.as_ref() == [DrugSection::Approvals];
     if fields.section.is_empty()
-        && (fields.section_limit.is_some() || fields.section_offset.is_some())
+        && (fields.section_limit.is_some()
+            || (fields.section_offset.is_some() && fields.source != Some(DrugSource::FdaCrl)))
     {
         return Err(QueryInvalid::new(&[
             "section",
@@ -63,6 +51,28 @@ pub(super) fn validate_sections(fields: &GetFields) -> Result<(), QueryInvalid> 
     {
         return Err(QueryInvalid::new(&["partner", "source", "section"]));
     }
+    validate_single_surface_sources(fields)
+}
+
+fn validate_document_id(fields: &GetFields) -> Result<(), QueryInvalid> {
+    if fields.document_id.is_some()
+        && (fields.source != Some(DrugSource::Drugsfda)
+            || fields.section.as_ref() != [DrugSection::Approvals])
+    {
+        return Err(QueryInvalid::new(&["document_id", "source", "section"]));
+    }
+    if fields
+        .document_id
+        .as_ref()
+        .is_some_and(|id| id.as_str().contains(','))
+    {
+        return Err(QueryInvalid::new(&["document_id"])
+            .with_message(crate::ErrorMessage::DrugApprovalDocumentList));
+    }
+    Ok(())
+}
+
+fn validate_single_surface_sources(fields: &GetFields) -> Result<(), QueryInvalid> {
     // The WHO eEML answers only its own section, which a who-eml get reads with or without the word.
     let eml = fields.section.contains(&DrugSection::EssentialMedicines);
     if (fields.source == Some(DrugSource::WhoEml)
@@ -74,7 +84,11 @@ pub(super) fn validate_sections(fields: &GetFields) -> Result<(), QueryInvalid> 
     {
         return Err(QueryInvalid::new(&["source", "section"]));
     }
-    if fields.source == Some(DrugSource::FdaDrugRecall) && !fields.section.is_empty() {
+    if matches!(
+        fields.source,
+        Some(DrugSource::FdaDrugRecall | DrugSource::FdaCrl)
+    ) && !fields.section.is_empty()
+    {
         return Err(QueryInvalid::new(&["source", "section"]));
     }
     Ok(())
@@ -128,6 +142,7 @@ fn validate_window(fields: &GetFields, approvals: bool) -> Result<(), QueryInval
             .section
             .iter()
             .all(|section| matches!(section, Approvals | LabelHistory));
+    let crl = fields.source == Some(DrugSource::FdaCrl) && fields.section.is_empty();
     let window = (fields.decision_from, fields.decision_to);
     if window.0.zip(window.1).is_some_and(|(from, to)| {
         super::decision_date_key(from, false) > super::decision_date_key(to, true)
@@ -138,7 +153,7 @@ fn validate_window(fields: &GetFields, approvals: bool) -> Result<(), QueryInval
         .0
         .map(|_| "decision_from")
         .or(window.1.map(|_| "decision_to"))
-        && ((!approvals && !history) || fields.document_id.is_some())
+        && ((!approvals && !history && !crl) || fields.document_id.is_some())
     {
         return Err(QueryInvalid::new(&[
             option,

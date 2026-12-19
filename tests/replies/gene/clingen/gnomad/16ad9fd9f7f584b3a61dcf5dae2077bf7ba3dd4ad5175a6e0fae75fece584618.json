@@ -1,0 +1,21 @@
+{
+  "method": "POST",
+  "source": "gnomad",
+  "url": "https://gnomad.broadinstitute.org/api",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "27bf92b861447afbdd09fca7fd6214bb4a9f5ea39f73ce8338628e53d37010ec"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 200,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"g0":{"gene_id":"ENSG00000141510","canonical_transcript_id":"ENST00000269305","mane_select_transcript":{"ensembl_id":"ENST00000269305","ensembl_version":"9"},"gnomad_constraint":{"pli":0.999595868281925,"oe_lof":0.2582140811696815,"oe_lof_upper":0.4183620979251529,"obs_lof":12,"exp_lof":46.47306585931068,"mis_z":1.121638987172852,"syn_z":0.6508291842444744,"flags":[]}}}}
+      }
+    }
+  ]
+}

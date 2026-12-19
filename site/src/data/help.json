@@ -3522,8 +3522,9 @@
         "search",
         "drug"
       ],
-      "description": "Search drugs and medicines by name, source label indication or mechanism of action. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, fda-safety-signals, fda-withdrawn-approvals, mychem, openfda-label, opentargets, purple-book, who-eml, who-pq.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.",
+      "description": "Search drugs and medicines by name, source label indication or mechanism of action. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, fda-safety-signals, fda-withdrawn-approvals, mychem, openfda-label, opentargets, purple-book, who-eml, who-pq.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.",
       "reply_schemas": [
+        "biomcp.drug-crl-page/1",
         "biomcp.drug-fda-page/9",
         "biomcp.drug-page/9",
         "biomcp.drug-purple-book-page/2",
@@ -3537,13 +3538,13 @@
       "arguments": [
         {
           "name": "--applicant",
-          "description": "Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results. Value form: string; example: 'ALNYLAM PHARMS INC'; only with --source drugsfda.",
+          "description": "Case-insensitive sponsor_name prefix; drug name narrows results. Value form: string; example: 'ALNYLAM PHARMS INC'; only with --source drugsfda.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--application-type",
-          "description": "Filter by application type. For example, nda,bla excludes generics (ANDA).\nOn openFDA labels, matching labels with no application numbers follow marked not-stated. Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda.",
+          "description": "Application type (e.g. nda,bla excludes ANDA).\nOn openFDA labels, matching labels with no application numbers follow marked not-stated. Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda.",
           "value_type": "array",
           "required": false,
           "choices": [
@@ -3554,13 +3555,13 @@
         },
         {
           "name": "--approved-from",
-          "description": "Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.\nWithout a name or applicant, lists every approval in range, newest first. Value form: string; example: 2026-11-23; only with --source drugsfda.",
+          "description": "Earliest original_approval (inclusive YYYY[-MM[-DD]]). Without name/applicant, lists all in range, newest first. Value form: string; example: 2026-11-23; only with --source drugsfda.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--approved-to",
-          "description": "Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: 2026-11-24; only with --source drugsfda.",
+          "description": "Latest original_approval (inclusive YYYY[-MM[-DD]]). Value form: string; example: 2026-11-24; only with --source drugsfda.",
           "value_type": "string",
           "required": false
         },
@@ -3576,27 +3577,33 @@
           ]
         },
         {
+          "name": "--company",
+          "description": "CRL sponsor company phrase. Value form: string; example: Genzyme; only with --source fda-crl.",
+          "value_type": "string",
+          "required": false
+        },
+        {
           "name": "--device",
-          "description": "FDA presentation device. Ignores case. Value form: string; example: Autoinjector; only with --source purple-book.",
+          "description": "Presentation device (ignores case). Value form: string; example: Autoinjector; only with --source purple-book.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--exact-term",
           "default": "false",
-          "description": "Use only typed text. Name widening applies to labels, Drugs@FDA, FDA recalls and safety communications, and EMA. Value form: boolean; example: --exact-term.",
+          "description": "Use typed text only (no drug-name widening). Value form: boolean; example: --exact-term.",
           "value_type": "boolean",
           "required": false
         },
         {
           "name": "--firm",
-          "description": "Exact phrase in the published recall firm name. Value form: string; example: Apotex; only with --source fda-drug-recall.",
+          "description": "Exact phrase in recall firm name. Value form: string; example: Apotex; only with --source fda-drug-recall.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--indication",
-          "description": "Exact Indications and Usage wording. No disease synonyms. Drug names narrow results. Value form: string; example: melanoma; only with --source openfda-label.",
+          "description": "Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results. Value form: string; example: 'tenosynovial giant cell'; only with --source openfda-label or ema.",
           "value_type": "string",
           "required": false
         },
@@ -3615,7 +3622,7 @@
         {
           "name": "--limit",
           "default": "10",
-          "description": "Rows per page. Purple Book product summaries always return the full roster. Value form: integer; example: 1.",
+          "description": "Rows per page (Purple Book summaries return all rows). Value form: integer; example: 1.",
           "value_type": "integer",
           "required": false,
           "minimum": 1,
@@ -3623,7 +3630,7 @@
         },
         {
           "name": "--mechanism-of-action",
-          "description": "Exact Mechanism of Action wording. No synonyms or drug class inference. Value form: string; example: CD3; only with --source openfda-label.",
+          "description": "Exact Mechanism of Action wording (no synonyms or class inference). Value form: string; example: CD3; only with --source openfda-label.",
           "value_type": "string",
           "required": false
         },
@@ -3646,20 +3653,20 @@
         {
           "name": "--offset",
           "default": "0",
-          "description": "Rows to skip. Purple Book applies this only to presentation rows. Value form: integer; example: --offset 1.",
+          "description": "Rows to skip (Purple Book: presentation rows only). Value form: integer; example: --offset 1.",
           "value_type": "integer",
           "required": false,
           "minimum": 0
         },
         {
           "name": "--prequalified-from",
-          "description": "First WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: 2020; only with --source who-pq.",
+          "description": "First WHO prequalification date (inclusive YYYY[-MM[-DD]]). Value form: string; example: 2020; only with --source who-pq.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--prequalified-to",
-          "description": "Last WHO prequalification date. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: --prequalified-to 2020; only with --source who-pq.",
+          "description": "Last WHO prequalification date (inclusive YYYY[-MM[-DD]]). Value form: string; example: --prequalified-to 2020; only with --source who-pq.",
           "value_type": "string",
           "required": false
         },
@@ -3672,7 +3679,7 @@
         },
         {
           "name": "query",
-          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY, YYYY-MM or YYYY-MM-DD).\nOptional for safety communications or with recall, WHO, label, applicant or approval date filters.\nLabels and Drugs@FDA try exact names, then words. Labels also search label text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications\nForm: search drug QUERY; not --query.",
+          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).\nOptional for safety communications or with recall, WHO, label, applicant or approval date filters.\nLabels and Drugs@FDA try exact names then words; labels also search text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications\nForm: search drug QUERY; not --query.",
           "value_type": "string",
           "required": false,
           "position": 0
@@ -3685,7 +3692,7 @@
         },
         {
           "name": "--sort",
-          "description": "Drugs@FDA order. newest uses the latest submission status date, including supplements.\noriginal-approval uses original_approval. Recent first, then application number, with undated last. Default: FDA order. Value form: string; example: newest; only with --source drugsfda.",
+          "description": "Drugs@FDA order: newest (latest submission, incl. supplements) or original-approval; recent first, undated last. Default: FDA order. Value form: string; example: newest; only with --source drugsfda.",
           "value_type": "string",
           "required": false,
           "choices": [
@@ -3702,6 +3709,7 @@
           "choices": [
             "who-pq",
             "fda-drug-recall",
+            "fda-crl",
             "mychem",
             "chembl",
             "opentargets",
@@ -3725,13 +3733,13 @@
         },
         {
           "name": "--strength",
-          "description": "FDA presentation strength. Ignores case and spaces. Value form: string; example: 50MG/ML; only with --source purple-book.",
+          "description": "Presentation strength (ignores case and spaces). Value form: string; example: 50MG/ML; only with --source purple-book.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--therapeutic-area",
-          "description": "WHO therapeutic area. Match whole words, ignoring case (e.g. Oncology). Value form: string; example: oncology; only with --source who-pq.",
+          "description": "WHO therapeutic area; whole words, case-insensitive (e.g. Oncology). Value form: string; example: oncology; only with --source who-pq.",
           "value_type": "string",
           "required": false
         }
@@ -3765,12 +3773,13 @@
         "get",
         "drug"
       ],
-      "description": "Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.",
+      "description": "Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.",
       "reply_schemas": [
         "biomcp.drug-approvals/10",
         "biomcp.drug-batch/1",
         "biomcp.drug-card/9",
         "biomcp.drug-civic/15",
+        "biomcp.drug-crl-card/1",
         "biomcp.drug-essential-medicines/2",
         "biomcp.drug-indications/11",
         "biomcp.drug-interactions/10",
@@ -3812,13 +3821,13 @@
         },
         {
           "name": "--decision-from",
-          "description": "From YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda.",
+          "description": "From YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Value form: string; example: --decision-from 2020-08-01; only with --source drugsfda or fda-crl.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--decision-to",
-          "description": "To YYYY[-MM[-DD]]. Inclusive. Approvals or label-history. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda.",
+          "description": "To YYYY[-MM[-DD]]. Inclusive. Approvals, label-history or fda-crl. Value form: string; example: --decision-to 2020-08-31; only with --source drugsfda or fda-crl.",
           "value_type": "string",
           "required": false
         },
@@ -3967,6 +3976,7 @@
           "choices": [
             "who-pq",
             "fda-drug-recall",
+            "fda-crl",
             "mychem",
             "chembl",
             "opentargets",
@@ -4092,7 +4102,7 @@
         },
         {
           "name": "--constraint-release",
-          "description": "Choose a gnomAD release for MANE Select. Value form: string; example: --constraint-release v4.1.",
+          "description": "Choose a gnomAD release for MANE Select. Value form: string; example: --constraint-release v4.0.",
           "value_type": "string",
           "required": false,
           "choices": [
@@ -7325,6 +7335,7 @@
         "biomcp.disease-hpo-page/1",
         "biomcp.disease-page/7",
         "biomcp.disease-sites/7",
+        "biomcp.drug-crl-page/1",
         "biomcp.drug-fda-page/9",
         "biomcp.drug-page/9",
         "biomcp.drug-purple-book-page/2",
@@ -7408,6 +7419,7 @@
         "biomcp.drug-batch/1",
         "biomcp.drug-card/9",
         "biomcp.drug-civic/15",
+        "biomcp.drug-crl-card/1",
         "biomcp.drug-essential-medicines/2",
         "biomcp.drug-indications/11",
         "biomcp.drug-interactions/10",

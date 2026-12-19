@@ -47,27 +47,23 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         })
         .with_query(query.clone()),
     );
-    let Some(name) = query.query() else {
+    let indication = query.indication().map(biodata::Text::as_str);
+    if query.query().is_none() && indication.is_none() {
         return super::unsupported(query.source(), out);
-    };
-    if ema::is_veterinary(name.as_str()) {
+    }
+    if let Some(name) = query.query()
+        && ema::is_veterinary(name.as_str())
+    {
         scope_notice(&mut out, true);
         status::item(&mut out, false, false, false);
         return out;
     }
     let command = cx.fetch.command_deadline(cx.budget);
     let mut deadline = command.deadline();
-    // Each EMA name is its own local lookup, so no request bound limits the group.
-    let widened = match super::widen::begin::<()>(cx, query, &mut deadline, |_| true, &mut out) {
-        super::widen::Start::Typed => None,
-        super::widen::Start::Widened(saved) => Some(saved),
-        super::widen::Start::Answered => return out,
-    };
-    let leg = cx.fetch.leg(&ema::SPEC, deadline).fresh(cx.fresh);
-    let result = match &widened {
-        Some(saved) => union(&leg, &saved.names),
-        // No other names were looked up, so the typed name is sent as typed.
-        None => ema::search(&leg, &super::search_names::as_typed(name)),
+    let Some((leg, result, widened)) =
+        search_source(cx, query, indication, &mut deadline, &mut out)
+    else {
+        return out;
     };
     let (matches, error) = match result {
         Ok(matches) => (Some(matches), None),
@@ -99,6 +95,21 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
             if total == 0 {
                 status::item(&mut out, false, false, false);
             }
+        } else if total == 0
+            && query.indication().is_none()
+            && let Some(text) = query.query()
+            && let Some(by_indication) = crate::next::checked(
+                query.as_indication(text.clone()),
+                Source::Ema,
+                &mut out.problems,
+            )
+        {
+            out.next.push(crate::next::Step::run(
+                StepKind::Configure,
+                &[Source::Ema],
+                Request::SearchDrug(by_indication),
+                cx.fresh,
+            ));
         }
     }
     if let Some(saved) = widened {
@@ -109,26 +120,71 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     out
 }
 
+type SearchResult = Result<ema::NameMatches<biomcp_types::DrugHeader>, biomcp_fetch::RequestError>;
+
+fn search_source<'a>(
+    cx: &Ctx<'a>,
+    query: &DrugSearch,
+    indication: Option<&str>,
+    deadline: &mut biomcp_fetch::Deadline<'a>,
+    out: &mut Outcome,
+) -> Option<(
+    biomcp_fetch::Leg<'a>,
+    SearchResult,
+    Option<super::widen::Saved<()>>,
+)> {
+    let Some(name) = query.query() else {
+        let leg = cx.fetch.leg(&ema::SPEC, *deadline).fresh(cx.fresh);
+        let result = ema::search_indication(&leg, indication.unwrap_or_default());
+        return Some((leg, result, None));
+    };
+    if query.name_snapshot().is_none() && query.widens_drug_names() {
+        let leg = cx.fetch.leg(&ema::SPEC, *deadline).fresh(cx.fresh);
+        match ema::search_exact_name(&leg, &super::search_names::as_typed(name), indication) {
+            Ok(Some(matches)) => return Some((leg, Ok(matches), None)),
+            Err(error) => return Some((leg, Err(error), None)),
+            Ok(None) => {}
+        }
+    }
+    // Each EMA name is its own local lookup, so no request bound limits the group.
+    let widened = match super::widen::begin::<()>(cx, query, deadline, |_| true, out) {
+        super::widen::Start::Typed => None,
+        super::widen::Start::Widened(saved) => Some(saved),
+        super::widen::Start::Answered => return None,
+    };
+    let leg = cx.fetch.leg(&ema::SPEC, *deadline).fresh(cx.fresh);
+    let result = match &widened {
+        Some(saved) => union(&leg, name.as_str(), &saved.names, indication),
+        // No other names were looked up, so the typed name is sent as typed.
+        None => ema::search_with_indication(&leg, &super::search_names::as_typed(name), indication),
+    };
+    Some((leg, result, widened))
+}
+
 /// How the names were searched, for the one notice.
 const SEARCHED: &str = "each name; medicines once";
 
-/// Each name's medicines in turn, the typed name's first, each medicine once by its EMA ID.
+/// Each name's medicines in turn, each medicine once by its EMA ID; if the typed name itself
+/// matched a kept medicine, keep the typed name's brand/generic classification.
 fn union(
     leg: &biomcp_fetch::Leg<'_>,
+    typed: &str,
     names: &[biomcp_types::SearchName],
+    indication: Option<&str>,
 ) -> Result<ema::NameMatches<biomcp_types::DrugHeader>, biomcp_fetch::RequestError> {
-    let mut seen = std::collections::BTreeSet::new();
+    let mut seen: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
     let mut veterinary = false;
     let mut all = biomcp_adapters::Mapped {
         refusals: biomcp_adapters::Refusal::None,
-        value: Vec::new(),
+        value: Vec::<biomcp_types::DrugHeader>::new(),
         problems: Vec::new(),
     };
     for name in names {
         let ema::NameMatches {
             rows: found,
             veterinary: excluded,
-        } = ema::search(leg, name)?;
+        } = ema::search_with_indication(leg, name, indication)?;
+        let is_typed = biomcp_types::DrugNameMatch::same_identity(name.as_str(), typed);
         veterinary |= excluded;
         all.refusals.include(found.refusals);
         for problem in found.problems {
@@ -136,12 +192,20 @@ fn union(
                 all.problems.push(problem);
             }
         }
-        all.value.extend(
-            found
-                .value
-                .into_iter()
-                .filter(|row| seen.insert(row.id.to_string())),
-        );
+        for row in found.value {
+            let key = row.id.to_string();
+            if let Some(&index) = seen.get(&key) {
+                if is_typed
+                    && row.matched_name.is_some()
+                    && let Some(existing) = all.value.get_mut(index)
+                {
+                    existing.matched_name = row.matched_name;
+                }
+            } else {
+                seen.insert(key, all.value.len());
+                all.value.push(row);
+            }
+        }
     }
     Ok(ema::NameMatches {
         rows: all,
@@ -149,15 +213,30 @@ fn union(
     })
 }
 
+pub(super) fn get_label_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
+    super::ema_label::get_parts(cx, queries)
+}
+
 fn get_body(query: &DrugGet) -> biomcp_types::ReplyData {
     if query.sections() == [DrugSection::Regulatory] {
         biomcp_types::DrugRegulatory::into_reply(query.clone(), None)
+    } else if query.sections() == [DrugSection::Label] {
+        biomcp_types::DrugLabel::into_reply(query.clone(), None)
     } else {
         biomcp_types::DrugCard::into_reply(query.clone(), None)
     }
 }
 
 pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
+    if query.sections() == [DrugSection::Label] {
+        return super::ema_label::get_parts(cx, std::slice::from_ref(query))
+            .pop()
+            .unwrap_or_else(|| empty(get_body(query)));
+    }
+    get_card_or_regulatory(cx, query)
+}
+
+fn get_card_or_regulatory(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     let regulatory = query.sections() == [DrugSection::Regulatory];
     let mut out = empty(get_body(query));
     if !query.supports_sections() {

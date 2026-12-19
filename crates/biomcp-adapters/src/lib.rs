@@ -224,6 +224,11 @@ pub mod cpic;
 pub mod fda_510k;
 /// FDA companion table publisher policy.
 pub mod fda_cdx;
+#[cfg(feature = "fetch")]
+pub mod fda_crl;
+#[cfg(not(feature = "fetch"))]
+#[path = "fda_crl/conversions.rs"]
+pub mod fda_crl;
 /// Native medical device recall records and exact enforcement classification.
 pub mod fda_device_recall;
 #[cfg(feature = "fetch")]
@@ -253,16 +258,23 @@ pub mod fda_withdrawals;
 mod fda_withdrawals_table;
 /// Diagnostic publisher declarations; command dispatch is not yet implemented.
 pub mod gtr;
-#[cfg(feature = "fetch")]
-mod native_window;
-#[cfg(feature = "fetch")]
-#[cfg(test)]
-mod native_window_tests;
-#[cfg(feature = "fetch")]
-mod openfda_key;
-#[cfg(feature = "fetch")]
-/// Shared pharmacogenomics publisher policy.
-pub mod pgx_sources;
+fetch! {
+    mod native_window;
+    #[cfg(test)]
+    mod native_window_tests;
+    mod openfda_key;
+    /// Shared pharmacogenomics publisher policy.
+    pub mod pgx_sources;
+    /// WHO export publisher policy.
+    pub mod who_ivd;
+    pub use native_window::{NativeWindow, native_page_short};
+    pub use openfda::NamePageError;
+    /// Adapter-owned source and bundle declarations.
+    pub mod decl;
+    mod device_search;
+}
+/// GraphQL alias batches; without the fetch layer only their reply reader.
+mod graphql;
 #[cfg(feature = "fetch")]
 pub mod purple_book;
 #[cfg(not(feature = "fetch"))]
@@ -278,22 +290,8 @@ pub mod who_eml;
 #[path = "who_eml/conversions.rs"]
 pub mod who_eml;
 #[cfg(feature = "fetch")]
-/// WHO export publisher policy.
-pub mod who_ivd;
-#[cfg(feature = "fetch")]
 /// WHO finished pharmaceutical product prequalification.
 pub mod who_pq;
 #[cfg(not(feature = "fetch"))]
 #[path = "who_pq/conversions.rs"]
 pub mod who_pq;
-#[cfg(feature = "fetch")]
-pub use native_window::{NativeWindow, native_page_short};
-/// GraphQL alias batches; without the fetch layer only their reply reader.
-mod graphql;
-#[cfg(feature = "fetch")]
-pub use openfda::NamePageError;
-#[cfg(feature = "fetch")]
-/// Adapter-owned source and bundle declarations.
-pub mod decl;
-#[cfg(feature = "fetch")]
-mod device_search;

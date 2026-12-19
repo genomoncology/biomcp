@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json",
+  "exchanges": [
+    {
+      "fetched": 1797681600,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "{\"meta\": {\"total_records\": 1, \"timestamp\": \"2026-12-19T06:06:22Z\"}, \"data\": [{\"category\": \"Human\", \"ema_product_number\": \"EMEA/H/C/009999\", \"name_of_medicine\": \"Examplemed\", \"active_substance\": \"examplesubstance\", \"international_non_proprietary_name_common_name\": \"examplesubstance\", \"medicine_status\": \"Opinion\", \"opinion_status\": \"Positive\", \"conditional_approval\": \"\", \"orphan_medicine\": \"Yes\", \"prime_priority_medicine\": \"\", \"accelerated_assessment\": \"No\", \"exceptional_circumstances\": \"\", \"additional_monitoring\": \"\", \"advanced_therapy\": \"\", \"biosimilar\": \"\", \"generic\": \"\", \"patient_safety\": \"\", \"therapeutic_area_mesh\": \"Example Condition\", \"therapeutic_indication\": \"Treatment of example condition.\", \"atc_code_human\": \"L01XX\", \"pharmacotherapeutic_group_human\": \"Antineoplastic agents\", \"opinion_adopted_date\": \"10/12/2026\", \"first_published_date\": \"11/12/2026\", \"medicine_url\": \"https://www.ema.europa.eu/en/medicines/human/EPAR/examplemed\", \"marketing_authorisation_developer_applicant_holder\": \"Example Pharma B.V.\"}]}"
+      }
+    }
+  ]
+}

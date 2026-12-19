@@ -78,6 +78,8 @@ macro_rules! reply_types {
             drug_xrefs: $crate::DrugXrefs => "drug-xrefs",
             drug_recall_page: $crate::DrugRecallPage => "drug-recall-page",
             drug_recall_card: $crate::DrugRecallCard => "drug-recall-card",
+            drug_crl_page: $crate::DrugCrlPage => "drug-crl-page",
+            drug_crl_card: $crate::DrugCrlCard => "drug-crl-card",
             drug_card: $crate::DrugCard => "drug-card",
             drug_label: $crate::DrugLabel => "drug-label",
             drug_targets: $crate::DrugTargets => "drug-targets",
