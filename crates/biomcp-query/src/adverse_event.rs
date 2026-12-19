@@ -132,32 +132,12 @@ fn search<'a>(
         return counts::search(cx, query, navigation_query, deadline);
     }
     let source = query.source().source();
-    let spec = if source == Source::Faers {
-        &faers::SPEC
-    } else {
-        &maude::SPEC
-    };
-    let leg = cx.fetch.leg(spec, deadline).fresh(cx.fresh);
-    let (selector, reply) = if source == Source::Faers {
-        (faers::expression(query), faers::search(&leg, query))
-    } else {
-        (
-            maude::expression(query),
-            maude::search(&leg, query).map(faers::SearchResult::Page),
-        )
-    };
-    let error = reply.as_ref().err().copied();
-    let mut report = status::source(source, leg.finish(), error);
-    let reply = match reply {
-        Ok(faers::SearchResult::Page(page)) => Ok(page),
-        Ok(faers::SearchResult::CandidateCap(cap)) => {
+    let (selector, report, reply, error) = match fetch_reports(cx, source, query, deadline) {
+        ReportFetch::Ready(ready) => *ready,
+        ReportFetch::Capped(report, cap) => {
             return suspect::capped(navigation_query, report, cap);
         }
-        Err(error) => Err(error),
     };
-    if let (Source::Faers, Ok(page)) = (source, &reply) {
-        empty_faers_search(&mut report, query, page);
-    }
     let mut out = crate::status::finish(
         [crate::status::item_status(false, true, false)],
         crate::status::Parts {
@@ -174,6 +154,15 @@ fn search<'a>(
     if let Ok(page) = reply {
         let returned = page.items.len() as u32;
         navigation(navigation_query, &page, &mut out);
+        unmatched_reaction(
+            cx,
+            source,
+            &page,
+            query,
+            navigation_query,
+            deadline,
+            &mut out,
+        );
         out.include_refusals(page.refusals);
         out.problems.extend(page.problems);
         oversize::unread(&page.unread, &mut out);
@@ -194,6 +183,52 @@ fn search<'a>(
     }
     oversize::explain(navigation_query, error, &mut out);
     out
+}
+
+type ReadyReports = (
+    String,
+    biomcp_types::SourceOutcome,
+    Result<faers::Page, biomcp_fetch::RequestError>,
+    Option<biomcp_fetch::RequestError>,
+);
+
+enum ReportFetch {
+    Ready(Box<ReadyReports>),
+    Capped(biomcp_types::SourceOutcome, faers::CandidateCap),
+}
+
+fn fetch_reports<'a>(
+    cx: &Ctx<'a>,
+    source: Source,
+    query: &biomcp_types::ResolvedSearch<AdverseEventSearch>,
+    deadline: biomcp_fetch::Deadline<'a>,
+) -> ReportFetch {
+    let spec = if source == Source::Faers {
+        &faers::SPEC
+    } else {
+        &maude::SPEC
+    };
+    let leg = cx.fetch.leg(spec, deadline).fresh(cx.fresh);
+    let (selector, reply) = if source == Source::Faers {
+        (faers::expression(query), faers::search(&leg, query))
+    } else {
+        (
+            maude::expression(query),
+            maude::search(&leg, query).map(faers::SearchResult::Page),
+        )
+    };
+    let error = reply.as_ref().err().copied();
+    let mut report = status::source(source, leg.finish(), error);
+    match reply {
+        Ok(faers::SearchResult::Page(page)) => {
+            if source == Source::Faers {
+                empty_faers_search(&mut report, query, &page);
+            }
+            ReportFetch::Ready(Box::new((selector, report, Ok(page), error)))
+        }
+        Ok(faers::SearchResult::CandidateCap(cap)) => ReportFetch::Capped(report, cap),
+        Err(err) => ReportFetch::Ready(Box::new((selector, report, Err(err), error))),
+    }
 }
 
 fn report_body(query: &AdverseEventSearch, selector: String) -> AdverseEventPage {
@@ -258,6 +293,60 @@ fn empty_faers_search(
         "Zero matching reports in the available FAERS data. Coverage of the full requested \
          receipt-date range is unknown.",
     );
+}
+
+fn unmatched_reaction<'a>(
+    cx: &Ctx<'a>,
+    source: Source,
+    page: &faers::Page,
+    query: &biomcp_types::ResolvedSearch<AdverseEventSearch>,
+    navigation_query: &AdverseEventSearch,
+    deadline: biomcp_fetch::Deadline<'a>,
+    out: &mut Outcome,
+) {
+    if source != Source::Faers
+        || page.total != 0
+        || !page.unread.is_empty()
+        || query.reaction().is_none()
+    {
+        return;
+    }
+    let Some(probe) =
+        crate::next::checked(query.without_reaction(), Source::Faers, &mut out.problems)
+    else {
+        return;
+    };
+    // `query` already holds the resolved literal drug names, so probe those same names.
+    let probe = crate::drug::search_names::typed_search(probe);
+    let leg = cx.fetch.leg(&faers::SPEC, deadline).fresh(cx.fresh);
+    let has_reports = faers::has_reports(&leg, &probe);
+    let _ = leg.finish();
+    if !matches!(has_reports, Ok(true)) {
+        return;
+    }
+    if let Some(report) = out
+        .sources
+        .iter_mut()
+        .find(|report| report.source == Source::Faers)
+    {
+        report.guide(
+            "Zero reports matched this reaction, though FAERS has reports for this drug. FAERS \
+             uses MedDRA terms in British spelling; list this drug's reported reactions to find \
+             the source term.",
+        );
+    }
+    if let Some(reactions) = crate::next::checked(
+        navigation_query.reported_reactions(),
+        Source::Faers,
+        &mut out.problems,
+    ) {
+        out.next.push(crate::next::Step::run(
+            StepKind::Configure,
+            &[Source::Faers, Source::Meddra],
+            Request::SearchAdverseEvent(reactions),
+            false,
+        ));
+    }
 }
 
 /// An unimplemented report get has no source effects until its owning slice lands.

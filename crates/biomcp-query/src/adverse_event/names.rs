@@ -1,5 +1,7 @@
 //! Resolve once, retain evidence and keep native offset pages on the same spellings.
-use crate::{Ctx, Outcome, drug::search_names, source_snapshot, status};
+use crate::{
+    Ctx, Outcome, drug::ingredients::IngredientScope, drug::search_names, source_snapshot, status,
+};
 use biomcp_fetch::{Deadline, RequestError};
 use biomcp_types::{
     AdverseEventSearch, Paged, ReplyBody, ReplyData, Request, SearchName, Source, SourceNotice,
@@ -9,6 +11,9 @@ use serde::{Deserialize, Serialize};
 
 /// How every FAERS name search is sent and counted (1012).
 pub(super) const COUNTS_ONCE: &str = "one FAERS query, so a report naming several counts once";
+/// Disclosure for a single-ingredient FAERS search: openFDA phrase matching on generic_name
+/// also matches combination products containing that ingredient.
+const COUNTS_COMBINATIONS: &str = "counts combination products containing this ingredient";
 
 #[derive(Serialize, Deserialize)]
 struct Saved {
@@ -27,6 +32,9 @@ struct Saved {
     /// A name lookup failed and no later source gave names, so the count may miss records.
     #[serde(default)]
     unfinished: bool,
+    /// What the name lookup established about the searched drug's active-ingredient set.
+    #[serde(default)]
+    scope: IngredientScope,
 }
 
 pub(super) fn search<'a>(
@@ -139,6 +147,7 @@ fn resolve<'a>(cx: &Ctx<'a>, query: &AdverseEventSearch, deadline: &mut Deadline
         left_out: found.left_out,
         rejected: false,
         unfinished: found.failed,
+        scope: found.scope,
     }
 }
 
@@ -148,8 +157,10 @@ fn disclose(query: &AdverseEventSearch, saved: &Saved, out: &mut Outcome) {
         return;
     };
     let unfinished = saved.unfinished;
+    let silent_scope = saved.scope == IngredientScope::Unknown;
     // The query and native expression already identify one unchanged name.
-    if saved.names.len() == 1
+    if silent_scope
+        && saved.names.len() == 1
         && !saved.rejected
         && !unfinished
         && saved.unsettled.is_empty()
@@ -158,12 +169,7 @@ fn disclose(query: &AdverseEventSearch, saved: &Saved, out: &mut Outcome) {
         return;
     }
     let widened = saved.names.len() > typed(query).len();
-    let mut message = search_names::compact(
-        COUNTS_ONCE,
-        (widened, saved.rejected),
-        &saved.unsettled,
-        &saved.left_out,
-    );
+    let mut message = disclosure_message(saved, widened);
     if saved.rejected && unfinished {
         message.push_str("; ");
         message.push_str(search_names::UNFINISHED);
@@ -183,6 +189,68 @@ fn disclose(query: &AdverseEventSearch, saved: &Saved, out: &mut Outcome) {
         if unfinished {
             search_names::unfinished(out, Source::Faers, index, notice);
         }
+    }
+}
+
+fn disclosure_message(saved: &Saved, widened: bool) -> String {
+    match &saved.scope {
+        IngredientScope::Combination(ingredients) => {
+            let label = IngredientScope::combination_label(ingredients);
+            if !widened && !saved.rejected && saved.unsettled.is_empty() {
+                let mut parts = vec![format!("{label}; typed only")];
+                parts.extend(saved.left_out.iter().cloned());
+                parts.join("; ")
+            } else {
+                let searched = format!("{label}; {COUNTS_ONCE}");
+                let compact = search_names::compact(
+                    &searched,
+                    (widened, saved.rejected),
+                    &saved.unsettled,
+                    &saved.left_out,
+                );
+                if saved.rejected {
+                    format!("{label}; {compact}")
+                } else {
+                    compact
+                }
+            }
+        }
+        IngredientScope::Single => {
+            let searched = format!("{COUNTS_ONCE}; {COUNTS_COMBINATIONS}");
+            let mut body = search_names::compact(
+                &searched,
+                (widened, saved.rejected),
+                &saved.unsettled,
+                &saved.left_out,
+            );
+            if !body.contains(COUNTS_COMBINATIONS) {
+                if !body.is_empty() {
+                    body.push_str("; ");
+                }
+                body.push_str(COUNTS_COMBINATIONS);
+            }
+            body
+        }
+        IngredientScope::Unestablished => {
+            let fallback = ["ingredient set not established".to_owned()];
+            let unsettled = if saved.unsettled.is_empty() {
+                fallback.as_slice()
+            } else {
+                saved.unsettled.as_slice()
+            };
+            search_names::compact(
+                COUNTS_ONCE,
+                (widened, saved.rejected),
+                unsettled,
+                &saved.left_out,
+            )
+        }
+        IngredientScope::Unknown => search_names::compact(
+            COUNTS_ONCE,
+            (widened, saved.rejected),
+            &saved.unsettled,
+            &saved.left_out,
+        ),
     }
 }
 

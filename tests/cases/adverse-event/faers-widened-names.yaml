@@ -33,7 +33,7 @@
           "BMS-562247-01",
           "Apixaban accord"
         ],
-        "/sources/0/notices/1/message": "one FAERS query, so a report naming several counts once; skipped non-ascii: apixabán"
+        "/sources/0/notices/1/message": "one FAERS query, so a report naming several counts once; counts combination products containing this ingredient; skipped non-ascii: apixabán"
       }
     },
     {
@@ -59,7 +59,7 @@
           "Prexxartan",
           "valsartanin"
         ],
-        "/sources/0/notices/1/message": "one FAERS query, so a report naming several counts once; skipped bracketed: (S)-N-Valeryl-N-{[2'-(1H-tetrazol-5-yl)biphenyl-4-yl]-methyl}-valine, N-(P-(O-1H-Tetrazol-5-ylphenyl)benzyl)-N-valeryl-L-valine, N-pentanoyl-N-{[2'-(1H-tetrazol-5-yl)biphenyl-4-yl]methyl}-L-valine; skipped component of another product: Valsartan component of agsav301, Valsartan component of byvalson, Valsartan component of copalia, Valsartan component of copalia-hct, Valsartan component of dafiro, Valsartan component of dafiro-hct, Valsartan component of diovan hct, Valsartan component of entresto, Valsartan component of exforge, Valsartan component of exforge hct, Valsartan component of imprida, Valsartan component of imprida-hct, Valsartan component of valturna"
+        "/sources/0/notices/1/message": "one FAERS query, so a report naming several counts once; counts combination products containing this ingredient; skipped bracketed: (S)-N-Valeryl-N-{[2'-(1H-tetrazol-5-yl)biphenyl-4-yl]-methyl}-valine, N-(P-(O-1H-Tetrazol-5-ylphenyl)benzyl)-N-valeryl-L-valine, N-pentanoyl-N-{[2'-(1H-tetrazol-5-yl)biphenyl-4-yl]methyl}-L-valine; skipped component of another product: Valsartan component of agsav301, Valsartan component of byvalson, Valsartan component of copalia, Valsartan component of copalia-hct, Valsartan component of dafiro, Valsartan component of dafiro-hct, Valsartan component of diovan hct, Valsartan component of entresto, Valsartan component of exforge, Valsartan component of exforge hct, Valsartan component of imprida, Valsartan component of imprida-hct, Valsartan component of valturna"
       }
     }
   ]

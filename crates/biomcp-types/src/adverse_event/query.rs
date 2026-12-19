@@ -458,6 +458,27 @@ impl AdverseEventSearch {
         Self::try_from(fields)
     }
 
+    /// Probe whether this drug search has any FAERS reports without its reaction filter.
+    pub fn without_reaction(&self) -> Result<Self, QueryInvalid> {
+        let mut fields = self.0.clone();
+        fields.reaction = None;
+        fields.drug_role = None;
+        fields.aggregate = None;
+        fields.offset = first_page_offset();
+        fields.limit = 1;
+        Self::try_from(fields)
+    }
+
+    /// List this drug's reported MedDRA reactions without an unmatched reaction filter.
+    pub fn reported_reactions(&self) -> Result<Self, QueryInvalid> {
+        let mut fields = crate::Paged::restart(self).0;
+        fields.reaction = None;
+        fields.drug_role = None;
+        fields.aggregate = Some(AdverseEventAggregate::Reactions);
+        fields.limit = fields.limit.max(20);
+        Self::try_from(fields)
+    }
+
     /// Report page size.
     pub fn limit(&self) -> u32 {
         self.0.limit

@@ -126,7 +126,7 @@ pub(super) fn stated(names: &MychemNames, typed: &str) -> Option<Vec<String>> {
 /// hydrochlorothiazide. A part splits only when it is no record's own name and every piece is
 /// the own name of a record read, salt forms as their parent, so a drug's name of several
 /// words, as insulin glargine or folic acid, is never broken up (1433, by the 1426 split rule).
-pub(super) fn unjoined(parts: Vec<String>, records: &[String]) -> Vec<String> {
+pub(in crate::drug) fn unjoined(parts: Vec<String>, records: &[String]) -> Vec<String> {
     let records = molecules(records.iter().cloned());
     let own = |name: &str| {
         molecules([name.to_owned()])
@@ -185,7 +185,7 @@ fn abbreviations(names: &MychemNames) -> Vec<String> {
 /// read and the one left is an abbreviation the rows write, and one record is no component,
 /// that record's own name is the source's name for it, so the reason never calls an
 /// abbreviation an ingredient (1431 review). Aspirin, which the rows spell out, keeps its name.
-pub(super) fn as_records_name(
+pub(in crate::drug) fn as_records_name(
     mut set: Vec<String>,
     records: &[String],
     short: &[String],
@@ -335,7 +335,7 @@ pub(super) fn line_note(typed: &str, sets: &[Vec<String>]) -> String {
 }
 
 /// The ingredient names a text joins, one or more, as written.
-fn split(text: &str) -> Vec<String> {
+pub(in crate::drug) fn split(text: &str) -> Vec<String> {
     let mut parts = vec![text.to_lowercase()];
     for joint in JOINTS {
         parts = parts
@@ -359,7 +359,7 @@ fn joined(typed: &str) -> Option<Vec<String>> {
 }
 
 /// Two or more parts that each read as a name, each as its molecule, in name order.
-fn named_parts(parts: Vec<String>) -> Option<Vec<String>> {
+pub(in crate::drug) fn named_parts(parts: Vec<String>) -> Option<Vec<String>> {
     let names = parts.len() > 1
         && parts
             .iter()
@@ -395,7 +395,7 @@ fn ingredients(cx: &Ctx<'_>, parts: &[String]) -> bool {
 
 /// Each ingredient's molecule name, sorted, so every name of one combination opens one record.
 /// A bracketed note is not part of the name: NDC rows give "Aspirin (NSAID)" (1428).
-fn molecules(ingredients: impl IntoIterator<Item = String>) -> Vec<String> {
+pub(in crate::drug) fn molecules(ingredients: impl IntoIterator<Item = String>) -> Vec<String> {
     let mut names: Vec<String> = ingredients
         .into_iter()
         .map(|name| {
@@ -510,7 +510,7 @@ const ADDED: [&str; 14] = [
 
 /// Whether the words after a brand name add an ingredient: a joining or line-extension word, or
 /// a word of one of the product's own ingredient names.
-fn adds_ingredient(added: &str, ingredients: &[String]) -> bool {
+pub(in crate::drug) fn adds_ingredient(added: &str, ingredients: &[String]) -> bool {
     let words = |text: &str| -> Vec<String> {
         text.split(|c: char| !c.is_alphanumeric())
             .filter(|word| !word.is_empty())
@@ -525,7 +525,7 @@ fn adds_ingredient(added: &str, ingredients: &[String]) -> bool {
 }
 
 /// "a, b and c".
-fn listed(names: &[String]) -> String {
+pub(in crate::drug) fn listed(names: &[String]) -> String {
     match names.split_last() {
         Some((last, rest)) if !rest.is_empty() => format!("{} and {last}", rest.join(", ")),
         _ => names.join(""),

@@ -236,7 +236,7 @@ fn named(rows: &[(&str, Component)], query: &str) -> bool {
 }
 
 /// Whether a product row's brand is the asked name, or the asked name with words after it.
-fn sold_under(brand: &str, query: &str) -> bool {
+pub(super) fn sold_under(brand: &str, query: &str) -> bool {
     let query = query.trim().to_lowercase();
     DrugNameMatch::same_identity(brand, &query)
         || brand

@@ -69,14 +69,17 @@ pub(super) fn name_records(
     page: super::raw::Page,
     leg: &biomcp_fetch::Leg<'_>,
     query: &str,
-) -> Result<crate::Mapped<Vec<super::NameRecord>>, biomcp_decode::BadReply> {
+) -> Result<crate::Mapped<(Vec<super::NameRecord>, super::NamePageEvidence)>, biomcp_decode::BadReply>
+{
     let mut problems = crate::mapped::Problems {
         source: biomcp_types::Source::Mychem,
         record: None,
         list: Vec::new(),
     };
     let mut records = Vec::new();
+    let mut evidence = super::NamePageEvidence::default();
     let mut refusals = crate::Refusal::None;
+    let query_lower = query.trim().to_ascii_lowercase();
     for hit in page.hits {
         problems.record = None;
         let Some(hit) = problems.field("_id", Some(hit)) else {
@@ -93,6 +96,7 @@ pub(super) fn name_records(
             &crate::drug_sources::components::on_leg(leg),
             &mut problems,
         );
+        super::name_record::collect_page_evidence(&id, &rows, query, &query_lower, &mut evidence);
         let rows = speaking(rows);
         if matching(&rows, query).is_some()
             || stated(&rows)
@@ -118,10 +122,11 @@ pub(super) fn name_records(
     }
     Ok(crate::Mapped {
         refusals,
-        value: records,
+        value: (records, evidence),
         problems: problems.list,
     })
 }
+
 /// A product row describes a product, not the drug whose document holds it.
 pub(super) fn product(component: &str) -> bool {
     matches!(component, "ndc" | "openfda")
@@ -225,7 +230,7 @@ fn stated(rows: &[(&str, Component)]) -> Vec<String> {
 
 /// The structure a row describes: an InChIKey's skeleton, so stereo forms of one molecule agree.
 /// A row with no chemical identity of its own, such as an NDC product row, has none.
-fn structure(id: &str, rows: &[(&str, Component)]) -> Option<String> {
+pub(super) fn structure(id: &str, rows: &[(&str, Component)]) -> Option<String> {
     if let Some(skeleton) = inchikey_skeleton(id) {
         return Some(skeleton.to_owned());
     }

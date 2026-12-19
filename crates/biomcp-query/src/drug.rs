@@ -13,6 +13,7 @@ mod drugsfda;
 mod dsc;
 mod ema;
 mod fda_list;
+pub(crate) mod ingredients;
 mod label_application;
 mod label_choice;
 #[cfg(test)]

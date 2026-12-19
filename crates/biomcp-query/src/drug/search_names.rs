@@ -1,4 +1,5 @@
 //! Resolve one typed drug name to the names its sources state, for trial and article search.
+use super::ingredients::IngredientScope;
 use super::name_fit::capped;
 pub(crate) use super::name_fit::{
     Corpus, Fit, alternatives, any, one_request_each, pubmed_alternatives, ranked_terms, refused,
@@ -34,17 +35,33 @@ pub(crate) struct Resolved {
     pub unsettled: Option<&'static str>,
     /// Each stated name left out, as `name (reason)`, and counts past a limit.
     pub left_out: Vec<String>,
+    /// What the lookup established about the typed name's active-ingredient set.
+    pub scope: IngredientScope,
+}
+
+pub(super) struct FoundNames {
+    pub(super) names: Vec<Text>,
+    pub(super) preferred: Vec<String>,
+    pub(super) official: Vec<String>,
+    pub(super) record: String,
+    pub(super) evidence: Vec<SourceOutcome>,
+    pub(super) problems: Vec<biomcp_types::Problem>,
+    pub(super) scope: IngredientScope,
+}
+
+pub(super) struct FoundCombination {
+    pub(super) ingredients: Vec<String>,
+    pub(super) names: Vec<Text>,
+    pub(super) evidence: Vec<SourceOutcome>,
+    pub(super) problems: Vec<biomcp_types::Problem>,
 }
 
 pub(super) enum Found {
-    Names {
-        names: Vec<Text>,
-        preferred: Vec<String>,
-        official: Vec<String>,
-        record: String,
-        evidence: Vec<SourceOutcome>,
-        problems: Vec<biomcp_types::Problem>,
-    },
+    Names(FoundNames),
+    /// Combination product established from MyChem product or component rows.
+    Combination(FoundCombination),
+    /// Product line with multiple different active-ingredient sets; stays typed only.
+    MultipleSets(Vec<SourceOutcome>),
     Ambiguous(Vec<SourceOutcome>),
     Failed(Vec<SourceOutcome>),
     Nothing,
@@ -78,10 +95,6 @@ pub(crate) fn bounded<'a, T>(
 /// and where its short names were measured.
 /// Failed name reads are listed as skipped. The caller decides whether an unfinished lookup
 /// leaves its search incomplete.
-#[expect(
-    clippy::disallowed_methods,
-    reason = "Times nested commands, which charge their own command clocks; it opens no leg (1038)"
-)]
 pub(crate) fn resolve<'a>(
     cx: &Ctx<'a>,
     input: &Text,
@@ -120,48 +133,24 @@ pub(crate) fn resolve<'a>(
             ));
             continue;
         }
-        let stage = cx.fetch.deadline(deadline.remaining());
-        let started = stage.remaining();
-        let lookup = super::resolve::within(cx, deadline.remaining());
-        let found = if source == DrugSource::Mychem {
-            // A quarter of the share stays for the phrase names, the fallback when the get fails.
-            let get = super::resolve::within(cx, deadline.remaining() * 3 / 4);
-            let (found, unfinished) = super::resolver::record(&get, input, out);
-            guessed = guessed.or(unfinished);
-            found
-        } else if source == DrugSource::Chembl {
-            chembl(&lookup, input)
-        } else {
-            card(&lookup, source, input, out)
-        };
-        *deadline = deadline.after_stage(started.saturating_sub(stage.remaining()));
+        let (found, unfinished) = lookup_source(cx, source, input, out, deadline);
+        guessed = guessed.or(unfinished);
         match found {
-            Found::Names {
-                names,
-                preferred,
-                official,
-                record,
-                evidence,
-                problems,
-            } => {
-                let guessed = guessed.or(disabled).or(unread);
-                let names = fallback_molecules(names, &preferred, guessed, molecules);
-                let ranked = (preferred.as_slice(), official.as_slice());
-                let kept = capped(names, ranked, input, cx.drug_name_limit, provider);
-                let mut message = kept.message(source.source(), &record);
-                message.push_str(&super::resolver::guess_note(guessed));
-                let mut listed = kept.names.clone();
-                listed.sort_by_key(lowered);
-                record_evidence(out, evidence, input, &listed, message);
-                failed.extend(record_read_timed_out(guessed));
-                retain_unfinished(out, failed);
-                out.problems.extend(problems);
-                return Resolved {
-                    left_out: kept.left_out(),
-                    names: stated(kept.names),
-                    failed: guessed.is_some(),
-                    unsettled: guessed,
-                };
+            Found::Names(found) => {
+                return resolved_names(
+                    cx,
+                    input,
+                    out,
+                    (source, provider, molecules, guessed.or(disabled).or(unread)),
+                    failed,
+                    found,
+                );
+            }
+            Found::Combination(found) => {
+                return resolved_combination(cx, input, out, provider, failed, found);
+            }
+            Found::MultipleSets(evidence) => {
+                return resolved_multiple_sets(input, out, failed, evidence);
             }
             Found::Ambiguous(evidence) => ambiguous = ambiguous.or(Some(evidence)),
             Found::Failed(evidence) => {
@@ -172,7 +161,142 @@ pub(crate) fn resolve<'a>(
             Found::Unknown => unknown = true,
         }
     }
-    unexpanded(out, input, (failed, ambiguous), guessed.or(disabled))
+    unexpanded(
+        out,
+        input,
+        (failed, ambiguous),
+        guessed.or(disabled),
+        unknown,
+    )
+}
+
+#[expect(
+    clippy::disallowed_methods,
+    reason = "Times nested commands, which charge their own command clocks; it opens no leg (1038)"
+)]
+fn lookup_source<'a>(
+    cx: &Ctx<'a>,
+    source: DrugSource,
+    input: &Text,
+    out: &mut Outcome,
+    deadline: &mut Deadline<'a>,
+) -> (Found, Option<&'static str>) {
+    let stage = cx.fetch.deadline(deadline.remaining());
+    let started = stage.remaining();
+    let lookup = super::resolve::within(cx, deadline.remaining());
+    let result = if source == DrugSource::Mychem {
+        // A quarter of the share stays for the phrase names, the fallback when the get fails.
+        let get = super::resolve::within(cx, deadline.remaining() * 3 / 4);
+        super::resolver::record(&get, input, out)
+    } else if source == DrugSource::Chembl {
+        (chembl(&lookup, input), None)
+    } else {
+        (card(&lookup, source, input, out), None)
+    };
+    *deadline = deadline.after_stage(started.saturating_sub(stage.remaining()));
+    result
+}
+
+/// Names stated by one resolved drug or label record, ranked and capped for the provider.
+fn resolved_names(
+    cx: &Ctx<'_>,
+    input: &Text,
+    out: &mut Outcome,
+    (source, provider, molecules, guessed): (
+        DrugSource,
+        (Fit, Corpus),
+        Molecules,
+        Option<&'static str>,
+    ),
+    mut failed: Vec<SourceOutcome>,
+    found: FoundNames,
+) -> Resolved {
+    let FoundNames {
+        names,
+        preferred,
+        official,
+        record,
+        evidence,
+        problems,
+        scope,
+    } = found;
+    let names = fallback_molecules(names, &preferred, guessed, molecules);
+    let ranked = (preferred.as_slice(), official.as_slice());
+    let kept = capped(names, ranked, input, cx.drug_name_limit, provider);
+    let mut message = kept.message(source.source(), &record);
+    message.push_str(&super::resolver::guess_note(guessed));
+    let mut listed = kept.names.clone();
+    listed.sort_by_key(lowered);
+    record_evidence(out, evidence, input, &listed, message);
+    failed.extend(record_read_timed_out(guessed));
+    retain_unfinished(out, failed);
+    out.problems.extend(problems);
+    Resolved {
+        left_out: kept.left_out(),
+        names: stated(kept.names),
+        failed: guessed.is_some(),
+        unsettled: guessed,
+        scope,
+    }
+}
+
+/// Names for an established combination product: only names for that exact active-ingredient set.
+fn resolved_combination(
+    cx: &Ctx<'_>,
+    input: &Text,
+    out: &mut Outcome,
+    provider: (Fit, Corpus),
+    failed: Vec<SourceOutcome>,
+    found: FoundCombination,
+) -> Resolved {
+    let FoundCombination {
+        ingredients,
+        names,
+        evidence,
+        problems,
+    } = found;
+    let kept = capped(names, (&[], &[]), input, cx.drug_name_limit, provider);
+    let label = IngredientScope::combination_label(&ingredients);
+    let message = format!("Searched names for {label} stated by MyChem.info product rows.");
+    let mut listed = kept.names.clone();
+    listed.sort_by_key(lowered);
+    record_evidence(out, evidence, input, &listed, message);
+    retain_unfinished(out, failed);
+    out.problems.extend(problems);
+    Resolved {
+        left_out: kept.left_out(),
+        names: stated(kept.names),
+        failed: false,
+        unsettled: None,
+        scope: IngredientScope::Combination(ingredients),
+    }
+}
+
+/// A product line whose products list different sets of active ingredients stays typed only.
+fn resolved_multiple_sets(
+    input: &Text,
+    out: &mut Outcome,
+    failed: Vec<SourceOutcome>,
+    evidence: Vec<SourceOutcome>,
+) -> Resolved {
+    let typed = vec![input.clone()];
+    record_evidence(
+        out,
+        evidence,
+        input,
+        &typed,
+        "Products sold under this name list different sets of active ingredients; \
+         searched only the typed term."
+            .to_owned(),
+    );
+    retain_unfinished(out, failed);
+    Resolved {
+        names: stated(typed),
+        failed: false,
+        unsettled: Some("multiple products with different active ingredients"),
+        left_out: Vec::new(),
+        scope: IngredientScope::Unestablished,
+    }
 }
 
 /// MyChem's row for a record read that ran out of time while the phrase read gave the names: the
@@ -391,13 +515,20 @@ fn card(cx: &Ctx<'_>, source: DrugSource, input: &Text, out: &mut Outcome) -> Fo
     let names = names.into_iter().cloned().collect();
     let official = card.official_names.iter().map(Text::to_string).collect();
     let record = card.header.id.to_string();
-    with_other_names(
+    let scope = super::ingredients::card_scope(card);
+    match with_other_names(
         (names, preferred, official),
         input,
         record,
         found.sources,
         found.problems,
-    )
+    ) {
+        Found::Names(mut found) => {
+            found.scope = scope;
+            Found::Names(found)
+        }
+        other => other,
+    }
 }
 
 pub(super) fn with_other_names(
@@ -413,14 +544,15 @@ pub(super) fn with_other_names(
     {
         return Found::Nothing;
     }
-    Found::Names {
+    Found::Names(FoundNames {
         names,
         preferred,
         official,
         record,
         evidence,
         problems,
-    }
+        scope: IngredientScope::Single,
+    })
 }
 
 /// A lookup with no recording says nothing about its source; only replay reaches this.

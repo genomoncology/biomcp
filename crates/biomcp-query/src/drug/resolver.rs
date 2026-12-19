@@ -6,7 +6,9 @@
 //! A salt or ester form resolves to its base molecule, so a brand that names the salt, such as
 //! Plavix for clopidogrel bisulfate, searches the molecule's names. The phrase request is read
 //! once: when the record is not settled, its own names answer, as before 1420.
-use super::search_names::{Found, GUESSED, NAME_ROWS, phrase_found, with_other_names};
+use super::search_names::{
+    Found, FoundCombination, FoundNames, GUESSED, NAME_ROWS, phrase_found, with_other_names,
+};
 use crate::{Ctx, Outcome};
 use biodata::Text;
 use biomcp_types::{DrugGet, DrugSource, Reason, ReplyData, SourceState, Status};
@@ -23,7 +25,43 @@ pub(super) fn record(
     let deadline = super::resolve::lookup_deadline(cx);
     let left = || super::resolve::within(cx, deadline.remaining());
     let read = phrase_read(&left(), input);
-    let (asked, one) = match structure(&read) {
+    let stated = structure(&read);
+    match &read.result {
+        Ok(mapped) if mapped.refusals != biomcp_adapters::Refusal::Refused => {
+            let single_structure = matches!(stated, Stated::One(_) | Stated::Molecule(_));
+            let mut problems = mapped.problems.clone();
+            match super::ingredients::classify(
+                &mapped.value,
+                input,
+                single_structure,
+                &mut problems,
+            ) {
+                super::ingredients::PageIngredients::Combination { ingredients, names } => {
+                    let carried = super::components(cx, &read.parent, false, false);
+                    let evidence = std::iter::once(read.parent).chain(carried).collect();
+                    return (
+                        Found::Combination(FoundCombination {
+                            ingredients,
+                            names,
+                            evidence,
+                            problems,
+                        }),
+                        None,
+                    );
+                }
+                super::ingredients::PageIngredients::MultipleSets => {
+                    let carried = super::components(cx, &read.parent, false, false);
+                    let evidence = std::iter::once(read.parent).chain(carried).collect();
+                    return (Found::MultipleSets(evidence), None);
+                }
+                super::ingredients::PageIngredients::Single
+                | super::ingredients::PageIngredients::Unstated => {}
+            }
+        }
+        Ok(_) => {}
+        Err(_) => return (phrase_found(cx, read), None),
+    }
+    let (asked, one) = match stated {
         Stated::One(key) => (key, true),
         // The molecule's record is the one get drug reaches for the name through the salt form,
         // so its own names answer, as they do on that path (1442).
@@ -50,19 +88,20 @@ pub(super) fn record(
 fn joined(record: Found, rows: Found) -> Found {
     match (record, rows) {
         (
-            Found::Names {
+            Found::Names(FoundNames {
                 mut names,
                 preferred,
                 mut official,
                 record,
                 evidence,
                 problems,
-            },
-            Found::Names {
+                scope,
+            }),
+            Found::Names(FoundNames {
                 names: more,
                 official: more_official,
                 ..
-            },
+            }),
         ) => {
             for name in more {
                 if !names
@@ -80,14 +119,15 @@ fn joined(record: Found, rows: Found) -> Found {
                     official.push(name);
                 }
             }
-            Found::Names {
+            Found::Names(FoundNames {
                 names,
                 preferred,
                 official,
                 record,
                 evidence,
                 problems,
-            }
+                scope,
+            })
         }
         (record, _) => record,
     }

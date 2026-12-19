@@ -116,6 +116,22 @@ pub fn search(
     };
     Ok(SearchResult::Page(page))
 }
+/// Check whether FAERS holds at least one report for this drug query (without reading a page).
+pub fn has_reports(
+    leg: &Leg<'_>,
+    query: &biomcp_types::ResolvedSearch<AdverseEventSearch>,
+) -> Result<bool, RequestError> {
+    if query.source() != AdverseEventSource::Faers {
+        return Err(biomcp_fetch::InputError::Serialization.into());
+    }
+    let selector = expression(query);
+    let received = fetch::<raw::Header>(leg, &selector, 0, 1)?;
+    Ok(match received.value {
+        raw::Response::Page { meta, .. } => meta.results.total > 0,
+        raw::Response::Absent { .. } => false,
+    })
+}
+
 pub(super) fn fetch<T: crate::openfda::Item>(
     leg: &Leg<'_>,
     selector: &str,

@@ -35,7 +35,7 @@ use biomcp_types::{DrugCard, DrugPage};
 pub use chembl_names::{ChemblNames, ChemblRecord, chembl_names};
 pub use name_hits::{NameHit, NameHits, search_names};
 pub use name_record::NameRecord;
-use name_record::NameRow;
+use name_record::{NamePageEvidence, NameRow};
 pub use record::{DEFAULT_COMPONENTS, to_drug};
 /// Reviewed identity fields, excluding every unapproved source component.
 pub const SEARCH_FIELDS: &str = "drugbank.id,drugbank.name,chembl.molecule_chembl_id,chembl.pref_name,chembl.molecule_type,\
@@ -116,6 +116,7 @@ pub struct NamePage {
     pub received: u32,
     /// Admitted rows stating the requested name.
     pub records: Vec<NameRecord>,
+    evidence: NamePageEvidence,
 }
 /// Read the first rows stating one name, across free text and the synonym fields.
 pub fn name_records(
@@ -154,11 +155,7 @@ pub fn name_records(
         .map_err(|_| biomcp_fetch::bad_reply(Source::Mychem, None))?;
     Ok(crate::Mapped {
         refusals: mapped.refusals,
-        value: NamePage {
-            total,
-            received,
-            records: mapped.value,
-        },
+        value: NamePage::new(total, received, mapped.value),
         problems: mapped.problems,
     })
 }

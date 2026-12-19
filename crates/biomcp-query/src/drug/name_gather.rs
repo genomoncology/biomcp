@@ -1,4 +1,5 @@
 //! Gather drug names for searches that widen multiple typed names.
+use super::ingredients::IngredientScope;
 use super::name_fit::{Corpus, openfda};
 use super::search_names::{Resolved, UNFINISHED, bounded, record_evidence, resolve, stated};
 use crate::{Ctx, Outcome, status};
@@ -20,6 +21,8 @@ pub(crate) struct Gathered {
     pub left_out: Vec<String>,
     /// A lookup failed and no later source gave names, so the search may miss records.
     pub failed: bool,
+    /// What the lookups established about the active-ingredient set of the searched name(s).
+    pub scope: IngredientScope,
 }
 
 /// Look up each typed name under the lookup share and add every stated name the searching
@@ -37,6 +40,7 @@ pub(crate) fn gather<'a, 'q>(
     let mut unsettled = Vec::new();
     let mut left_out = Vec::new();
     let mut failed = false;
+    let mut scope = IngredientScope::Unknown;
     bounded(cx, deadline, |lookup| {
         for input in inputs {
             let found = resolve(
@@ -48,12 +52,18 @@ pub(crate) fn gather<'a, 'q>(
                 Molecules::ReadByCaller,
             );
             failed |= found.failed;
+            scope = std::mem::take(&mut scope).merge(found.scope.clone());
             let mut note = found.unsettled;
             left_out.extend(found.left_out);
             let mut stated = found.names;
             // A brand states its salt form and a generic its molecule, so each also takes the
-            // other form's names; Gleevec and imatinib search the same set (1405).
-            if let Some(molecule) = molecule_form(input, &stated) {
+            // other form's names; Gleevec and imatinib search the same set (1405). Never strip
+            // a combination product's generic name into a salt lookup.
+            if matches!(
+                found.scope,
+                IngredientScope::Single | IngredientScope::Unknown
+            ) && let Some(molecule) = molecule_form(input, &stated)
+            {
                 let more = molecule_names(cx, &molecule, &mut out, lookup);
                 if more.failed {
                     failed = true;
@@ -92,6 +102,7 @@ pub(crate) fn gather<'a, 'q>(
         unsettled,
         left_out,
         failed,
+        scope,
     }
 }
 
@@ -309,6 +320,7 @@ pub(super) fn unexpanded(
     input: &Text,
     (mut failed, ambiguous): (Vec<SourceOutcome>, Option<Vec<SourceOutcome>>),
     guessed: Option<&'static str>,
+    unknown: bool,
 ) -> Resolved {
     let typed = vec![input.clone()];
     if !failed.is_empty() || (guessed.is_some() && ambiguous.is_none()) {
@@ -340,6 +352,7 @@ pub(super) fn unexpanded(
             failed: true,
             unsettled: Some(if off { SOURCE_OFF } else { UNFINISHED }),
             left_out: Vec::new(),
+            scope: IngredientScope::Unknown,
         };
     }
     if let Some(evidence) = ambiguous {
@@ -353,9 +366,17 @@ pub(super) fn unexpanded(
             failed: false,
             unsettled: Some("name fits several drugs"),
             left_out: Vec::new(),
+            scope: IngredientScope::Unestablished,
         };
     }
-    Resolved::default()
+    Resolved {
+        scope: if unknown {
+            IngredientScope::Unestablished
+        } else {
+            IngredientScope::Unknown
+        },
+        ..Resolved::default()
+    }
 }
 
 fn skip_failed(evidence: &mut [SourceOutcome]) {
