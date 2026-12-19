@@ -536,6 +536,81 @@ fn a_silent_first_try_without_a_stall_limit_is_not_sent_again() {
     });
 }
 
+#[test]
+fn server_rejections_decode_accepted_500_without_retry_and_keep_outages_retryable() {
+    #[derive(serde::Deserialize)]
+    struct Reply500 {
+        message: String,
+    }
+    impl biomcp_fetch::Reply for Reply500 {
+        fn check_status(&self, status: u16) -> Result<(), biomcp_fetch::BadReply> {
+            if (200..300).contains(&status)
+                || status == 500 && self.message.starts_with("Unknown reference:")
+            {
+                Ok(())
+            } else {
+                Err(biomcp_fetch::BadReply)
+            }
+        }
+        fn check(&self) -> Result<(), biomcp_fetch::BadReply> {
+            Ok(())
+        }
+    }
+
+    let server = Server::new();
+    let spec = server.spec(quota(), KeyUse::None);
+    let fetch = Fetch::open(FetchConfig::default()).unwrap();
+    thread::scope(|scope| {
+        let worker = scope.spawn(|| {
+            fetch
+                .leg(spec, fetch.deadline(machine_wait(Duration::from_secs(5))))
+                .call(
+                    &spec.get("/allele").json_server_rejections(),
+                    Input::Params(&[]),
+                    Read::<Reply500>::json(),
+                )
+                .map(|received| received.value.message)
+        });
+        server.next().respond(
+            500,
+            "",
+            r#"{"message":"Unknown reference: ENST00000397752.1"}"#,
+        );
+        assert_eq!(
+            worker.join().unwrap().unwrap(),
+            "Unknown reference: ENST00000397752.1"
+        );
+        assert!(server.requests.try_recv().is_err());
+    });
+
+    let server = Server::new();
+    let spec = server.spec(quota(), KeyUse::None);
+    let fetch = Fetch::open(FetchConfig::default()).unwrap();
+    thread::scope(|scope| {
+        let worker = scope.spawn(|| {
+            fetch
+                .leg(spec, fetch.deadline(machine_wait(Duration::from_secs(5))))
+                .call(
+                    &spec.get("/allele").json_server_rejections(),
+                    Input::Params(&[]),
+                    Read::<Reply500>::json(),
+                )
+                .map(|received| received.value.message)
+        });
+        for _ in 0..3 {
+            server
+                .next()
+                .respond(500, "", r#"{"message":"database offline"}"#);
+        }
+        let error = source(worker.join().unwrap().unwrap_err());
+        assert_eq!(
+            (error.reason, error.status),
+            (Reason::Unavailable, Some(500))
+        );
+        assert!(server.requests.try_recv().is_err());
+    });
+}
+
 #[expect(
     clippy::panic,
     reason = "A cache error must never satisfy a provider-failure assertion"

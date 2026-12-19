@@ -1,5 +1,4 @@
 # Paths whose removal leaves the adapter projection unchanged.
-/data/*/published_date
 /metadata/current_url
 /metadata/db_published_date
 /metadata/elements_per_page

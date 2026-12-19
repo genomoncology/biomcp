@@ -63,8 +63,11 @@ pub(super) fn render(
         );
         sections.documents = Some(section(page, id));
     }
-    // All checked section continuations precede optional discovery actions under the shared next budget.
-    out.next
-        .sort_by_key(|step| if step.0 == StepKind::Page { 0 } else { 1 });
+    // Results search steps and checked section continuations precede optional discovery actions under the shared next budget.
+    out.next.sort_by_key(|step| match step.0 {
+        StepKind::Configure => 0,
+        StepKind::Page => 1,
+        _ => 2,
+    });
     Ok(())
 }

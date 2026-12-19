@@ -3,7 +3,7 @@ use biomcp_decode::BadReply;
 use serde::Deserialize;
 
 /// Every admitted file states this licence in its own `Availability` element.
-const LICENCE: &str = "CC-BY-4.0";
+pub(super) const LICENCE: &str = "CC-BY-4.0";
 
 /// Minimum disorder count in an Orphadata XML above which zero extracted mappings or associations
 /// indicates schema drift rather than an intentionally minimal synthetic test fixture.

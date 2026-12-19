@@ -57,6 +57,7 @@ impl From<wire::Record> for Record {
             })
             .collect();
         let mut record = Self {
+            source: biomcp_types::Source::OpenfdaLabel,
             id: row.id,
             set_id: row.set_id,
             version: p.field("version", row.version),

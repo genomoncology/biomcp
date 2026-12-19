@@ -3,8 +3,8 @@ use crate::{Ctx, Outcome};
 use biodata::Text;
 use biomcp_adapters::purple_book::{self, CberProduct};
 use biomcp_types::{
-    CopyReceipt, DrugApprovals, DrugGet, DrugLabel, DrugSearch, DrugSection, DrugSource, ReplyBody,
-    Request, Source, SourceNotice, SourceStatus, StepKind,
+    CopyReceipt, DrugApprovals, DrugGet, DrugLabel, DrugLabelHistory, DrugSearch, DrugSection,
+    DrugSource, ReplyBody, Request, Source, SourceNotice, SourceStatus, StepKind,
 };
 
 const SOURCE: Source = Source::PurpleBook;
@@ -19,7 +19,9 @@ pub(super) fn product(cx: &Ctx<'_>, name: &Text) -> Option<CberProduct> {
 pub(super) fn for_query(cx: &Ctx<'_>, query: &DrugGet) -> Option<CberProduct> {
     match (query.source(), query.sections()) {
         (DrugSource::OpenfdaLabel, [DrugSection::Label])
-        | (DrugSource::Drugsfda, [DrugSection::Approvals]) => product(cx, query.input()),
+        | (DrugSource::Drugsfda, [DrugSection::Approvals | DrugSection::LabelHistory]) => {
+            product(cx, query.input())
+        }
         _ => None,
     }
 }
@@ -55,10 +57,56 @@ pub(super) fn unresolved(
     let label = query.source() == DrugSource::OpenfdaLabel;
     discovery.body = if label {
         DrugLabel::into_reply(query.clone(), None)
+    } else if query.sections() == [DrugSection::LabelHistory] {
+        DrugLabelHistory::into_reply(query.clone(), None)
     } else {
         DrugApprovals::into_reply(query.clone(), None)
     };
     missing(cx, product, label, &mut discovery);
+    discovery
+}
+
+/// Report a CBER product whose label openFDA lacks after DailyMed also failed or listed no
+/// matching set; never marks the reply `partial` when nothing was read (1600).
+pub(super) fn no_label(
+    cx: &Ctx<'_>,
+    query: &DrugGet,
+    product: CberProduct,
+    mut discovery: Outcome,
+    dailymed_failure: Option<(
+        biomcp_types::SourceOutcome,
+        Option<biomcp_fetch::RequestError>,
+    )>,
+) -> Outcome {
+    discovery.body = DrugLabel::into_reply(query.clone(), None);
+    let url = format!(
+        "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=BLA{}",
+        product.number()
+    );
+    let failed = dailymed_failure.is_some();
+    if let Some((dm_source, local)) = dailymed_failure {
+        discovery.local = discovery.local.or(local);
+        if let Some(openfda) = discovery
+            .sources
+            .iter_mut()
+            .find(|s| s.source == Source::OpenfdaLabel)
+        {
+            openfda.guide(format!(
+                "openFDA does not carry this label, and DailyMed could not be read. Search DailyMed: {url}"
+            ));
+        }
+        discovery.sources.push(dm_source);
+    } else if let Some(openfda) = discovery
+        .sources
+        .iter_mut()
+        .find(|s| s.source == Source::OpenfdaLabel)
+    {
+        openfda.guide(format!(
+            "openFDA does not carry this label, and DailyMed lists no matching label set under this brand. Search DailyMed: {url}"
+        ));
+    }
+    disclose(cx, product, false, &mut discovery);
+    crate::status::item(&mut discovery, false, failed, false);
     discovery
 }
 

@@ -833,6 +833,18 @@
           },
           "type": "array"
         },
+        "application_type_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LabelApplicationTypeStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Application-type state on an openFDA label row kept under `--application-type` because\nopenFDA omitted its application numbers; omitted on confirmed rows and other searches.",
+          "x-kept": true
+        },
         "currency_notice": {
           "description": "DailyMed currency warning for this openFDA search row.",
           "type": [
@@ -1085,7 +1097,7 @@
           "x-required-component": "drugsfda"
         },
         "application_type": {
-          "description": "Filter by application type. For example, nda,bla excludes generics (ANDA).",
+          "description": "Filter by application type. For example, nda,bla excludes generics (ANDA).\nOn openFDA labels, matching labels with no application numbers follow marked not-stated.",
           "items": {
             "$ref": "#/$defs/Reply_LabelApplicationType"
           },
@@ -1387,6 +1399,13 @@
         "nda",
         "anda",
         "bla"
+      ],
+      "type": "string"
+    },
+    "Reply_LabelApplicationTypeStatus": {
+      "description": "Whether openFDA stated an application type for a label kept by an application-type filter.",
+      "enum": [
+        "not-stated"
       ],
       "type": "string"
     },
@@ -1711,6 +1730,7 @@
         " ChEMBL native records and carried component.",
         " Open Targets.",
         " openFDA SPL labels.",
+        " NLM DailyMed Structured Product Labels.",
         " Drugs@FDA application records.",
         " European Medicines Agency.",
         " WHO finished pharmaceutical products.",
@@ -1795,6 +1815,7 @@
         "chembl",
         "opentargets",
         "openfda-label",
+        "dailymed",
         "drugsfda",
         "ema",
         "who-pq",

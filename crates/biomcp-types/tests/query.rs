@@ -353,3 +353,34 @@ fn without_hyphenated_name_numbers_keeps_only_topical_remainders() {
         "date filter alone is not a topical fallback"
     );
 }
+
+#[test]
+fn variant_normalize_explains_missing_version_separately_from_gene_shorthand() {
+    use biomcp_types::{CheckedQuery, ErrorMessage, QueryInvalid, VariantNormalize};
+    use serde::de::value::MapDeserializer;
+
+    let check = |hgvs: &str| {
+        let fields = [("source", "car"), ("hgvs", hgvs)];
+        VariantNormalize::from_fields(MapDeserializer::<_, QueryInvalid>::new(fields.into_iter()))
+            .unwrap_err()
+    };
+    for hgvs in [
+        "ENST00000397752:c.3028G>A",
+        "ENST00000397752(MET):c.3028G>A",
+        "NM_000245:c.3028G>A",
+        "ENST00000397752.0:c.3028G>A",
+    ] {
+        assert_eq!(
+            check(hgvs).message(),
+            Some(ErrorMessage::VariantNormalizeVersion),
+            "{hgvs}"
+        );
+    }
+    for hgvs in ["MET:c.3028G>A", "BRAF V600E"] {
+        assert_eq!(
+            check(hgvs).message(),
+            Some(ErrorMessage::VariantNormalizeRoute),
+            "{hgvs}"
+        );
+    }
+}

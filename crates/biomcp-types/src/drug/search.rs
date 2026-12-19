@@ -42,6 +42,13 @@ impl LabelApplicationType {
         }
     }
 }
+biodata::wire_enum! {
+    /// Whether openFDA stated an application type for a label kept by an application-type filter.
+    LabelApplicationTypeStatus {
+        /// openFDA omitted application numbers on this label, so BioMCP kept it without inferring its type.
+        NotStated => "not-stated"
+    }
+}
 #[doc = " Search one drug source. FDA drug recalls accept a name or native firm, classification, \
     status, reason and initiation dates; counts are recall records. \
     WHO prequalification accepts a name, area or date range. openFDA labels also accept literal indication or mechanism wording. \
@@ -97,6 +104,7 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::OpenfdaLabel)))]
     mechanism_of_action: Option<Text>,
     /// Filter by application type. For example, nda,bla excludes generics (ANDA).
+    /// On openFDA labels, matching labels with no application numbers follow marked not-stated.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(extend("x-comma-separated" = true)))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::OpenfdaLabel, crate::Source::Drugsfda])))]

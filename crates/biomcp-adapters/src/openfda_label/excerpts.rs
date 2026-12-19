@@ -7,7 +7,7 @@ use super::{
 use crate::xml_element::{Element, body_nodes, descendants};
 use biodata::Text;
 use biomcp_fetch::{BadReply, RequestError};
-use biomcp_types::{DrugLabelExcerpt, DrugLabelMatches, DrugLabelText, Source};
+use biomcp_types::{DrugLabelExcerpt, DrugLabelMatches, DrugLabelText};
 use std::ops::Range;
 
 const EXCERPTS: usize = 5;
@@ -22,7 +22,7 @@ impl Record {
         terms: &[Text],
         budget: usize,
     ) -> Result<Option<DrugLabelText>, RequestError> {
-        let bad = || biomcp_fetch::bad_reply(Source::OpenfdaLabel, Some(200));
+        let bad = || biomcp_fetch::bad_reply(self.0.source, Some(200));
         if self.0.problems.iter().any(|p| p.field.as_ref() == heading) {
             return Err(bad());
         }

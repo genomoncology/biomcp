@@ -1,9 +1,16 @@
-//! Check current set IDs and versions without retrieving a second copy of the label.
+//! Check current set IDs and versions and read DailyMed SPL labels when openFDA lacks them.
+mod brand;
 mod history;
-use biodata::{DrugId, Text};
+mod loinc;
+mod spl;
+mod spl_parse;
+mod spl_text;
+use biodata::{DrugId, PartialDate, Text};
 use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, Read, Reply, RequestError, SourceSpec};
+pub use brand::title_lists_brand;
 pub use history::{HistoryVersion, history};
 use serde::Deserialize;
+pub use spl::{SplLabel, spl};
 
 /// Credential-free NLM lookup for a current Structured Product Label.
 pub static SPEC: SourceSpec = SourceSpec {
@@ -20,6 +27,43 @@ pub static SPEC: SourceSpec = SourceSpec {
     quota: &crate::quotas::DAILYMED,
     deadline: std::time::Duration::from_secs(4),
     command_budget: None,
+};
+
+/// Credential-free NLM Structured Product Label XML document read.
+pub static LABEL_SPEC: SourceSpec = SourceSpec {
+    destinations: biomcp_fetch::Destinations::Primary,
+    user_agent: None,
+    source: biomcp_types::Source::Dailymed,
+    terms: biomcp_fetch::Terms {
+        name: "DailyMed REST web services",
+        url: "https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm",
+        usage: biomcp_types::Use::Open,
+    },
+    base: "https://dailymed.nlm.nih.gov",
+    key: biomcp_fetch::KeyUse::None,
+    quota: &crate::quotas::DAILYMED,
+    deadline: std::time::Duration::from_secs(15),
+    command_budget: None,
+};
+
+/// Source declaration for DailyMed SPL labels read when openFDA lacks them.
+pub(crate) static DECL: crate::decl::SourceDecl = crate::decl::SourceDecl {
+    spec: &crate::dailymed::LABEL_SPEC,
+    display: "DailyMed",
+    discovery_aliases: &["DailyMed"],
+    registry_order: None,
+    probe: crate::decl::Probe::Get(
+        "/dailymed/services/v2/spls.json",
+        &[("pagesize", Arg::Num(1))],
+    ),
+    components: &[],
+    auxiliary: &[],
+    bundles: &[],
+    guidance: crate::decl::Guidance {
+        deadline: None,
+        quota: None,
+    },
+    key: None,
 };
 
 const CURRENT: biomcp_fetch::Endpoint = SPEC
@@ -66,6 +110,20 @@ struct LabelRow {
     spl_version: u32,
     /// The publisher's full title, which typically starts with the brand and ingredient.
     title: Text,
+    /// The publication date DailyMed lists for this revision, when present.
+    published_date: Option<PublishedDate>,
+}
+
+#[derive(Debug)]
+struct PublishedDate(PartialDate);
+
+impl<'de> Deserialize<'de> for PublishedDate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let raw = Text::deserialize(deserializer)?;
+        history::parse_published_date(raw.as_str())
+            .map(Self)
+            .map_err(serde::de::Error::custom)
+    }
 }
 impl CurrentLabel {
     /// The SPL set shared with openFDA.
@@ -79,6 +137,10 @@ impl CurrentLabel {
     /// The publisher's full title, which typically starts with the brand and ingredient.
     pub fn title(&self) -> &Text {
         &self.0.title
+    }
+    /// The publication date DailyMed lists for this revision, when stated.
+    pub fn published_date(&self) -> Option<PartialDate> {
+        self.0.published_date.as_ref().map(|date| date.0)
     }
 }
 impl Reply for Listing {

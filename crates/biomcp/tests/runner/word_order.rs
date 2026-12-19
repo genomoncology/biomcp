@@ -159,8 +159,13 @@ fn check() -> Check {
             "an unknown entity-first word must stay unknown: {reply}"
         ));
     }
-    let (_, reply) = cli(&env, &["help", "variant", "get"])?;
-    names_command(&reply, "get", "variant")?;
+    let (code, reversed_help) = cli(&env, &["help", "variant", "get"])?;
+    let (canonical_code, canonical_help) = cli(&env, &["help", "get", "variant"])?;
+    if code != Some(0) || canonical_code != Some(0) || reversed_help != canonical_help {
+        return Err(format!(
+            "help variant get must match help get variant: {code:?} {reversed_help}"
+        ));
+    }
     typed_help()
 }
 
@@ -171,21 +176,34 @@ fn typed_help() -> Check {
         .map_err(|error| error.to_string())?;
     let replies = mcp::exchange_with_globals(
         &typed,
-        &[mcp::request(
-            json!(1),
-            "tools/call",
-            json!({"name":"help","arguments":{"command":"variant get"}}),
-        )],
+        &[
+            mcp::request(
+                json!(1),
+                "tools/call",
+                json!({"name":"help","arguments":{"command":"variant get"}}),
+            ),
+            mcp::request(
+                json!(2),
+                "tools/call",
+                json!({"name":"help","arguments":{"command":"get variant"}}),
+            ),
+        ],
         &["--offline".into()],
     )?;
-    let reply = replies
-        .first()
+    let reversed = replies
+        .iter()
+        .find(|reply| reply.get("id") == Some(&json!(1)))
         .and_then(|reply| reply.pointer("/result/structuredContent"))
-        .ok_or("missing typed help reply")?;
-    if reply.pointer("/next/0/name") == Some(&json!("help"))
-        && reply.pointer("/next/0/arguments/command") == Some(&json!("get variant"))
-    {
+        .ok_or("missing reversed typed help reply")?;
+    let canonical = replies
+        .iter()
+        .find(|reply| reply.get("id") == Some(&json!(2)))
+        .and_then(|reply| reply.pointer("/result/structuredContent"))
+        .ok_or("missing canonical typed help reply")?;
+    if reversed.get("status") == Some(&json!("complete")) && reversed == canonical {
         return Ok(());
     }
-    Err(format!("typed help must name get variant: {reply}"))
+    Err(format!(
+        "typed help variant get must match get variant: {reversed}"
+    ))
 }

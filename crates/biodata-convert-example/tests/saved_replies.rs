@@ -492,7 +492,7 @@ fn gwas_catalog_association_becomes_a_gwas_association() {
 #[test]
 fn gnomad_variant_becomes_gnomad_population_counts() {
     let population: biodata::GnomadPopulation = gnomad::variant::to_population(&reply(
-        "variant/round-two-population/gnomad/d961ff24ba969da4ffcae21a7b5d62a705c87e1e551baabdc14af59dbdf04b3c.json",
+        "variant/round-two-population/gnomad/e0067c556c2d160afc3cca80e1b3cdd8ebe7abf51a05261e896c79de815683c5.json",
     ).unwrap())
     .unwrap()
     .unwrap();

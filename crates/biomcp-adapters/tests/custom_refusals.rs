@@ -8,7 +8,7 @@ mod replay;
 mod stored;
 #[path = "custom_refusals/transport.rs"]
 mod transport;
-use biomcp_adapters::{Refusal, chembl, drugsfda, gwas, jats, nci, semantic_scholar};
+use biomcp_adapters::{Refusal, chembl, drugsfda, gnomad, gwas, jats, nci, semantic_scholar};
 use biomcp_fetch::xml::XmlReply;
 use serde_json::json;
 type Check<T = ()> = Result<T, Box<dyn std::error::Error>>;
@@ -235,6 +235,84 @@ fn bibliography_identity_refusal_preserves_body_and_optional_metadata() -> Check
             "bibliography lost identity refusal"
         );
         assert!(!body.rows.is_empty());
+    }
+    Ok(())
+}
+
+fn mutate_joint_case(case: &str, variant: &mut serde_json::Value) {
+    let pointer = if case == "exome-dup-xx" {
+        "/exome/populations"
+    } else {
+        "/joint/populations"
+    };
+    let Some(pops) = variant
+        .pointer_mut(pointer)
+        .and_then(serde_json::Value::as_array_mut)
+    else {
+        return;
+    };
+    match case {
+        "mismatched-empty" => {
+            for row in pops {
+                if row.get("id") == Some(&json!(""))
+                    && let Some(obj) = row.as_object_mut()
+                {
+                    obj.insert("ac".into(), json!(99));
+                }
+            }
+        }
+        "conflicting-xx" => {
+            let mut seen = false;
+            for row in pops {
+                if row.get("id") == Some(&json!("XX")) {
+                    if seen && let Some(obj) = row.as_object_mut() {
+                        obj.insert("ac".into(), json!(3035));
+                    }
+                    seen = true;
+                }
+            }
+        }
+        "dup-ancestry" => pops.push(json!({
+            "id": "nfe", "ac": 3912, "an": 893709, "homozygote_count": 5, "hemizygote_count": 1278
+        })),
+        "exome-dup-xx" => pops.push(json!({
+            "id": "XX", "ac": 2788, "an": 700000, "homozygote_count": 9, "hemizygote_count": 0
+        })),
+        _ => {}
+    }
+}
+
+#[test]
+fn gnomad_joint_populations_dedup_and_refusal() -> Check {
+    for (case, expected) in [
+        ("live", Refusal::None),
+        ("mismatched-empty", Refusal::Refused),
+        ("conflicting-xx", Refusal::Refused),
+        ("dup-ancestry", Refusal::Refused),
+        ("exome-dup-xx", Refusal::Refused),
+    ] {
+        let (_root, fetch) = replay::replay("variant-population/hemizygotes", |source, record| {
+            if source == "gnomad"
+                && let Some(variant) = record.pointer_mut("/exchanges/0/body/value/data/variant")
+                && variant.get("variant_id") == Some(&json!("X-101398432-C-A"))
+            {
+                mutate_joint_case(case, variant);
+            }
+        })?;
+        let leg = fetch.leg(
+            &gnomad::SPEC,
+            fetch.deadline(std::time::Duration::from_secs(20)),
+        );
+        let mapped = gnomad::variant::population(&leg, "X-101398432-C-A", None)?;
+        assert_eq!(mapped.refusals, expected, "unexpected refusal for {case}");
+        if expected == Refusal::None {
+            let pop = mapped.value.ok_or("missing X-linked population")?;
+            assert_eq!(
+                pop.groups.len(),
+                337,
+                "expected 32 joint + 29 exome + 276 genome groups"
+            );
+        }
     }
     Ok(())
 }

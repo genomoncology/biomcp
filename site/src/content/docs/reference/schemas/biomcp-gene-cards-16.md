@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.gene-cards/16
 kind: reference
-verified: 2026-12-15
+verified: 2026-12-19
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get gene`](/reference/commands/get-gene/) replies with `schema` set to `biomcp.gene-cards/16`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -41,10 +41,10 @@ Get one to twenty human gene inputs in their original order.
 
 ### Other types in this reply
 
-40 more types appear only in this reply: [Reply_AccessionBase](#reply_accessionbase), [Reply_CancerPtpm](#reply_cancerptpm), [Reply_Capped_PathwayRef](#reply_capped_pathwayref), [Reply_CivicGene](#reply_civicgene), [Reply_ClinGenActionability](#reply_clingenactionability), [Reply_ClinGenActionabilityContext](#reply_clingenactionabilitycontext), [Reply_ClinGenActionabilityPair](#reply_clingenactionabilitypair), [Reply_ClinGenActionabilityRow](#reply_clingenactionabilityrow), [Reply_ClinGenGene](#reply_clingengene), [Reply_ClinGenGeneDosage](#reply_clingengenedosage), [Reply_ClinVarGeneCounts](#reply_clinvargenecounts), [Reply_ClinVarGermlineCounts](#reply_clinvargermlinecounts), [Reply_ClinVarReviewCounts](#reply_clinvarreviewcounts), [Reply_Constraint](#reply_constraint), [Reply_ConstraintRelease](#reply_constraintrelease), [Reply_GenccGene](#reply_genccgene), [Reply_GeneExpression](#reply_geneexpression), [Reply_GeneItem](#reply_geneitem), [Reply_GeneSection](#reply_genesection), [Reply_GeneSectionWord](#reply_genesectionword), [Reply_GeneSections](#reply_genesections), [Reply_Oncokb](#reply_oncokb), [Reply_OncokbCard](#reply_oncokbcard), [Reply_OncokbGeneType](#reply_oncokbgenetype), [Reply_OncokbTranscript](#reply_oncokbtranscript), [Reply_PathwayRef](#reply_pathwayref), [Reply_Protein_UniProtAcc](#reply_protein_uniprotacc), [Reply_RnaAbundance](#reply_rnaabundance), [Reply_RnaUnit](#reply_rnaunit), [Reply_Section_Array_of_Protein_UniProtAcc](#reply_section_array_of_protein_uniprotacc), [Reply_Section_Capped_PathwayRef](#reply_section_capped_pathwayref), [Reply_Section_CivicGene](#reply_section_civicgene), [Reply_Section_ClinGenGene](#reply_section_clingengene), [Reply_Section_ClinVarGeneCounts](#reply_section_clinvargenecounts), [Reply_Section_Constraint](#reply_section_constraint), [Reply_Section_GenccGene](#reply_section_genccgene), [Reply_Section_GeneExpression](#reply_section_geneexpression), [Reply_Section_Oncokb](#reply_section_oncokb), [Reply_TissueNtpm](#reply_tissuentpm), [Reply_WithUnit_RnaAbundance_RnaUnit](#reply_withunit_rnaabundance_rnaunit). Open the list below to read their fields.
+41 more types appear only in this reply: [Reply_AccessionBase](#reply_accessionbase), [Reply_CancerPtpm](#reply_cancerptpm), [Reply_Capped_PathwayRef](#reply_capped_pathwayref), [Reply_CivicGene](#reply_civicgene), [Reply_ClinGenActionability](#reply_clingenactionability), [Reply_ClinGenActionabilityContext](#reply_clingenactionabilitycontext), [Reply_ClinGenActionabilityPair](#reply_clingenactionabilitypair), [Reply_ClinGenActionabilityRow](#reply_clingenactionabilityrow), [Reply_ClinGenGene](#reply_clingengene), [Reply_ClinGenGeneDosage](#reply_clingengenedosage), [Reply_ClinVarGeneCounts](#reply_clinvargenecounts), [Reply_ClinVarGermlineCounts](#reply_clinvargermlinecounts), [Reply_ClinVarReviewCounts](#reply_clinvarreviewcounts), [Reply_Constraint](#reply_constraint), [Reply_ConstraintRelease](#reply_constraintrelease), [Reply_ExpectedCount](#reply_expectedcount), [Reply_GenccGene](#reply_genccgene), [Reply_GeneExpression](#reply_geneexpression), [Reply_GeneItem](#reply_geneitem), [Reply_GeneSection](#reply_genesection), [Reply_GeneSectionWord](#reply_genesectionword), [Reply_GeneSections](#reply_genesections), [Reply_Oncokb](#reply_oncokb), [Reply_OncokbCard](#reply_oncokbcard), [Reply_OncokbGeneType](#reply_oncokbgenetype), [Reply_OncokbTranscript](#reply_oncokbtranscript), [Reply_PathwayRef](#reply_pathwayref), [Reply_Protein_UniProtAcc](#reply_protein_uniprotacc), [Reply_RnaAbundance](#reply_rnaabundance), [Reply_RnaUnit](#reply_rnaunit), [Reply_Section_Array_of_Protein_UniProtAcc](#reply_section_array_of_protein_uniprotacc), [Reply_Section_Capped_PathwayRef](#reply_section_capped_pathwayref), [Reply_Section_CivicGene](#reply_section_civicgene), [Reply_Section_ClinGenGene](#reply_section_clingengene), [Reply_Section_ClinVarGeneCounts](#reply_section_clinvargenecounts), [Reply_Section_Constraint](#reply_section_constraint), [Reply_Section_GenccGene](#reply_section_genccgene), [Reply_Section_GeneExpression](#reply_section_geneexpression), [Reply_Section_Oncokb](#reply_section_oncokb), [Reply_TissueNtpm](#reply_tissuentpm), [Reply_WithUnit_RnaAbundance_RnaUnit](#reply_withunit_rnaabundance_rnaunit). Open the list below to read their fields.
 
 <details>
-<summary>Fields of the 40 other types</summary>
+<summary>Fields of the 41 other types</summary>
 
 ### Reply_AccessionBase
 
@@ -203,9 +203,11 @@ gnomAD's gene constraint metrics for its preferred transcript of the gene.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `exp_lof` | [Reply_ExpectedCount](#reply_expectedcount) or null | Expected number of loss-of-function variants gnomAD reports for this transcript. Optional. |
 | `flags` | list of [Reply_Text](/reference/schemas/types/#reply_text) | Quality flags gnomAD sets on the metrics, omitted when it sets none. Optional. |
 | `loeuf` | [Reply_FiniteNumber](/reference/schemas/types/#reply_finitenumber) or null | Upper confidence bound of the observed-to-expected loss-of-function ratio (LOEUF). Optional. |
 | `mis_z` | [Reply_FiniteNumber](/reference/schemas/types/#reply_finitenumber) or null | Missense Z score. Optional. |
+| `obs_lof` | integer or null | Number of loss-of-function variants gnomAD observed for this transcript. Optional. |
 | `oe_lof` | [Reply_FiniteNumber](/reference/schemas/types/#reply_finitenumber) or null | Observed-to-expected loss-of-function ratio. Optional. |
 | `pli` | [Reply_FiniteNumber](/reference/schemas/types/#reply_finitenumber) or null | Probability of loss-of-function intolerance (pLI). Optional. |
 | `syn_z` | [Reply_FiniteNumber](/reference/schemas/types/#reply_finitenumber) or null | Synonymous Z score. Optional. |
@@ -220,6 +222,12 @@ gnomAD releases with supported constraint tables.
 | --- | --- |
 | `v4.0` | Version 4.0 table. |
 | `v4.1` | Version 4.1 table. |
+
+### Reply_ExpectedCount
+
+A finite, nonnegative expected count that may include a fractional part.
+
+Type: number (double).
 
 ### Reply_GenccGene
 

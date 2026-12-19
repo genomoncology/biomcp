@@ -191,10 +191,7 @@ fn resolve_named(
     };
     distinct(&mut candidates);
     let Some((_, selected)) = candidates.first() else {
-        return vec![match product {
-            Some(product) => cber::unresolved(cx, query, product, discovery),
-            None => unresolved(query, discovery),
-        }];
+        return vec![no_candidate(cx, query, product, discovery)];
     };
     let (parts, skipped) = match recovered.map_or_else(
         || {
@@ -235,6 +232,20 @@ fn resolve_named(
             out
         })
         .collect()
+}
+
+fn no_candidate(
+    cx: &Ctx<'_>,
+    query: &DrugGet,
+    product: Option<CberProduct>,
+    discovery: Outcome,
+) -> Outcome {
+    match product {
+        Some(product) if query.source() == DrugSource::Drugsfda => {
+            cber::unresolved(cx, query, product, discovery)
+        }
+        _ => unresolved(query, discovery),
+    }
 }
 
 /// Each candidate record once, in first-seen order.

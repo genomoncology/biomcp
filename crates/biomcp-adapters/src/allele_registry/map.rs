@@ -58,6 +58,12 @@ pub(super) fn allele(raw: RawAllele, expected: Option<&str>) -> Resolution {
 }
 // Do not silently drop a source mismatch when its explanatory text cannot fit.
 fn rejection(raw: &RawAllele, error: &Text) -> Resolution {
+    if let Some(message) = raw.unknown_reference() {
+        return match Text::new(message) {
+            Ok(rejection) => Resolution::Rejected(rejection),
+            Err(_) => Resolution::Rejected(error.clone()),
+        };
+    }
     let actual = raw
         .actual_allele
         .as_ref()

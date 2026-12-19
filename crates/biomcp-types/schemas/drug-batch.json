@@ -2911,7 +2911,7 @@
               "type": "null"
             }
           ],
-          "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,\nwarnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.\nOnly with section label or label-history.",
+          "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, dosage_forms_and_strengths,\ncontraindications, warnings_and_cautions, adverse_reactions, drug_interactions or\nuse_in_specific_populations (comma-separated).\nOnly with section label or label-history.",
           "x-comma-separated": true
         },
         "partner": {
@@ -2984,6 +2984,18 @@
             "$ref": "#/$defs/Reply_Text"
           },
           "type": "array"
+        },
+        "application_type_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LabelApplicationTypeStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Application-type state on an openFDA label row kept under `--application-type` because\nopenFDA omitted its application numbers; omitted on confirmed rows and other searches.",
+          "x-kept": true
         },
         "currency_notice": {
           "description": "DailyMed currency warning for this openFDA search row.",
@@ -3689,7 +3701,7 @@
           "description": "The section searched, or requested when listing versions; omitted when listing all versions\nor searching every supported section."
         },
         "sections": {
-          "description": "Supported sections searched when `--find` is given without `--label-section`.",
+          "description": "Sections searched or requested when multiple sections are selected, or all supported\nsections when `--find` is given without `--label-section`.",
           "items": {
             "$ref": "#/$defs/Reply_LabelHistorySection"
           },
@@ -3776,7 +3788,7 @@
           "description": "The section searched, or requested when listing versions; omitted when listing all versions\nor searching every supported section."
         },
         "sections": {
-          "description": "Supported sections searched when `--find` is given without `--label-section`.",
+          "description": "Sections searched or requested when multiple sections are selected, or all supported\nsections when `--find` is given without `--label-section`.",
           "items": {
             "$ref": "#/$defs/Reply_LabelHistorySection"
           },
@@ -4351,6 +4363,24 @@
     "Reply_DrugPage": {
       "description": "A single source candidate page in native order, without selecting the first hit.",
       "properties": {
+        "application_type_matched": {
+          "description": "Labels carrying a requested application type when `--application-type` also kept labels\nwith no application numbers in openFDA; omitted otherwise.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "application_type_not_stated": {
+          "description": "Matching labels whose openFDA record states no application numbers, listed after the\nconfirmed rows under `--application-type`; omitted when none matched or no filter was set.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "items": {
           "default": [],
           "description": "Native candidates, preserving their separate identity levels.",
@@ -7028,12 +7058,20 @@
       ],
       "type": "object"
     },
+    "Reply_LabelApplicationTypeStatus": {
+      "description": "Whether openFDA stated an application type for a label kept by an application-type filter.",
+      "enum": [
+        "not-stated"
+      ],
+      "type": "string"
+    },
     "Reply_LabelHistorySection": {
       "description": "A prescribing-information section, named as openFDA names its label fields.",
       "type": "string",
       "x-enum-descriptions": [
         " The boxed warning.",
         " Section 1, Indications and Usage.",
+        " Section 3, Dosage Forms and Strengths.",
         " Section 4, Contraindications.",
         " Section 5, Warnings and Precautions; WARNINGS and PRECAUTIONS in older labels.",
         " Section 6, Adverse Reactions, including any postmarketing subsection.",
@@ -7043,6 +7081,7 @@
       "x-extensible-enum": [
         "boxed_warning",
         "indications_and_usage",
+        "dosage_forms_and_strengths",
         "contraindications",
         "warnings_and_cautions",
         "adverse_reactions",
@@ -7103,6 +7142,13 @@
         "submission": {
           "$ref": "#/$defs/Reply_Text",
           "description": "Submission type and number, such as `SUPPL 4`."
+        },
+        "unread_sections": {
+          "description": "Sections that could not be read in this version when other searched sections were read.",
+          "items": {
+            "$ref": "#/$defs/Reply_LabelHistorySection"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -7173,7 +7219,7 @@
               "type": "null"
             }
           ],
-          "description": "The section in which the match was found when searching every supported section."
+          "description": "The section in which the match was found when searching more than one section."
         },
         "sentences": {
           "description": "At most two distinct sentences holding a searched text, each at most 300 characters,\nas the PDF's text gives them.",
@@ -7189,6 +7235,13 @@
         "submission": {
           "$ref": "#/$defs/Reply_Text",
           "description": "Submission type and number, such as `SUPPL 4`."
+        },
+        "unread_sections": {
+          "description": "Sections that could not be read in this version when other searched sections were read.",
+          "items": {
+            "$ref": "#/$defs/Reply_LabelHistorySection"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -9145,6 +9198,7 @@
         " ChEMBL native records and carried component.",
         " Open Targets.",
         " openFDA SPL labels.",
+        " NLM DailyMed Structured Product Labels.",
         " Drugs@FDA application records.",
         " European Medicines Agency.",
         " WHO finished pharmaceutical products.",
@@ -9229,6 +9283,7 @@
         "chembl",
         "opentargets",
         "openfda-label",
+        "dailymed",
         "drugsfda",
         "ema",
         "who-pq",

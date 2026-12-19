@@ -39,7 +39,7 @@ Reply selectors with the resolver that actually answered, omitted when no named 
 | --- | --- | --- |
 | `build` | [Reply_Build](/reference/schemas/types/#reply_build) or null | Explicit source assembly when required by identity input. Optional. |
 | `dataset` | string or null | Population lookup scope as dataset selector/release. Optional. |
-| `detail` | boolean | Read source ancestry groups, preserving overlapping groups individually. Optional. |
+| `detail` | boolean | Read source ancestry groups; overlaps stay separate. Optional. |
 | `input` | [Reply_VariantLookupInput](/reference/schemas/types/#reply_variantlookupinput) | Exact published allele identity; ambiguous candidates must first be selected. |
 | `limit` | integer (uint32) | Maximum rows per page. Optional. |
 | `offset` | integer (uint32) | Native rows to skip. Optional. |

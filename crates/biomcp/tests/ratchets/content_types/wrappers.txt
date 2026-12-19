@@ -91,6 +91,7 @@ crates/biomcp-adapters/src/dailymed.rs::CurrentLabel | adapter-result | seeded: 
 crates/biomcp-adapters/src/dailymed.rs::Filter | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/dailymed.rs::Filter.Name.0 | the brand or generic name the caller typed, sent as DailyMed's filter
 crates/biomcp-adapters/src/dailymed/history.rs::HistoryVersion | adapter-result | one published SPL revision returned by DailyMed history
+crates/biomcp-adapters/src/dailymed/spl.rs::SplLabel | adapter-result | parsed DailyMed SPL record paired with its fetch ReplyMetadata
 crates/biomcp-adapters/src/decl.rs::Guidance | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/decl.rs::Guidance.deadline | BioMCP's reviewed text explaining a source's request deadline: its own declaration
 crates/biomcp-adapters/src/decl.rs::Guidance.quota | BioMCP's reviewed text explaining its local admission limit for a source: its own declaration
@@ -267,6 +268,7 @@ crates/biomcp-adapters/src/openfda_label/map.rs::Record | adapter-result | seede
 crates/biomcp-adapters/src/openfda_label/mod.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/openfda_label/page.rs::SubsectionPage | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/openfda_label/search.rs::Search | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/openfda_label/search.rs::Search.confirmed_rows | number of leading rows on the page confirmed under the requested application types
 crates/biomcp-adapters/src/openfda_label/search.rs::Search.free_text | the label-text selector BioMCP sent when the name fields found nothing
 crates/biomcp-adapters/src/openfda_label/search/expanded.rs::NameGroup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/openfda_label/search/expanded.rs::NameGroup.exact | a selector BioMCP builds from the caller's names
@@ -274,6 +276,9 @@ crates/biomcp-adapters/src/openfda_label/search/expanded.rs::NameGroup.indicatio
 crates/biomcp-adapters/src/openfda_label/search/expanded.rs::NameGroup.text | the openFDA search selector BioMCP builds from the caller's names
 crates/biomcp-adapters/src/openfda_label/search/expanded.rs::NameGroup.words | a selector BioMCP builds from the caller's names
 crates/biomcp-adapters/src/openfda_label/search/expanded.rs::NameStep | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/openfda_label/search/untagged.rs::ApplicationTypeCounts | adapter-result | confirmed and untagged openFDA label totals when an application-type filter also keeps labels without application numbers
+crates/biomcp-adapters/src/openfda_label/search/untagged.rs::ApplicationTypeCounts.matched | BioMCP's count of openFDA labels carrying a requested application type
+crates/biomcp-adapters/src/openfda_label/search/untagged.rs::ApplicationTypeCounts.not_stated | BioMCP's count of matching openFDA labels with no application numbers
 crates/biomcp-adapters/src/opentargets/map.rs::Drug | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/opentargets/map.rs::Indications | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/opentargets/map.rs::Mechanisms | adapter-result | seeded: an adapter result or an exposed decode row
@@ -581,6 +586,8 @@ crates/biomcp-types/src/drug/response.rs::DrugNameResolution.input | the caller'
 crates/biomcp-types/src/drug/response.rs::DrugNameResolution.ranking | the rule BioMCP applied to choose among records with the name
 crates/biomcp-types/src/drug/response.rs::DrugNameResolution.reason | why BioMCP chose this record
 crates/biomcp-types/src/drug/response.rs::DrugPage | section-holder | seeded: reply card, page, section or computed aggregate
+crates/biomcp-types/src/drug/response.rs::DrugPage.application_type_matched | BioMCP's count of openFDA labels carrying a requested application type when untagged labels also matched
+crates/biomcp-types/src/drug/response.rs::DrugPage.application_type_not_stated | BioMCP's count of matching openFDA labels with no application numbers kept after confirmed rows
 crates/biomcp-types/src/drug/response.rs::DrugRecords | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/response.rs::DrugRecords.content_revision | a revision BioMCP computes from the downloaded file's bytes, sha256 and its digest; never a version the publisher states
 crates/biomcp-types/src/drug/response.rs::DrugRegulatory | section-holder | seeded: reply card, page, section or computed aggregate
@@ -596,6 +603,7 @@ crates/biomcp-types/src/drug/safety_signal.rs::DrugSafetySignalPage.unread_quart
 crates/biomcp-types/src/drug/search.rs::DrugFdaSort | request | seeded: request, selector or research tool
 crates/biomcp-types/src/drug/search.rs::DrugSearch | request | seeded: request, selector or research tool
 crates/biomcp-types/src/drug/search.rs::LabelApplicationType | request | seeded: request, selector or research tool
+crates/biomcp-types/src/drug/search.rs::LabelApplicationTypeStatus | match | whether openFDA stated an application type for a label kept by an application-type filter
 crates/biomcp-types/src/drug/search.rs::SearchFields | request | seeded, not in the classification: request, selector or research tool
 crates/biomcp-types/src/drug/search.rs::SearchSource | request | seeded, not in the classification: request, selector or research tool
 crates/biomcp-types/src/drug/search_name.rs::SearchName | request | seeded: request, selector or research tool
@@ -1311,6 +1319,13 @@ crates/biomcp-types/src/response/trial_get.rs::TrialItemFailure.problem | BioMCP
 crates/biomcp-types/src/response/trial_get.rs::TrialLocationsPage | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/trial_get.rs::TrialLocationsPage.missing_coordinates | sites BioMCP counted without coordinates after its own filters: an aggregate
 crates/biomcp-types/src/response/trial_get.rs::TrialRecords | section-holder | seeded: reply card, page, section or computed aggregate
+crates/biomcp-types/src/response/trial_get.rs::TrialRemainingOutcome | paging | one outcome index row BioMCP projects from BioData TrialPostedOutcome for truncated results pages
+crates/biomcp-types/src/response/trial_get.rs::TrialRemainingOutcome.kind | registry outcome type carried from BioData TrialPostedOutcome into the remaining-outcomes index
+crates/biomcp-types/src/response/trial_get.rs::TrialRemainingOutcome.time_frame | registry outcome time frame carried from BioData TrialPostedOutcome into the remaining-outcomes index
+crates/biomcp-types/src/response/trial_get.rs::TrialRemainingOutcome.title | registry outcome title carried from BioData TrialPostedOutcome into the remaining-outcomes index
+crates/biomcp-types/src/response/trial_get.rs::TrialRemainingOutcomes | paging | bounded index of posted outcomes left off a trial results page
+crates/biomcp-types/src/response/trial_get.rs::TrialRemainingOutcomes.not_listed | count of remaining outcomes beyond BioMCP's summary cap
+crates/biomcp-types/src/response/trial_get.rs::TrialResultsPage | section-holder | posted results page holding BioData records plus BioMCP's remaining-outcomes index
 crates/biomcp-types/src/response/trial_get.rs::TrialSections | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/response/trial_get.rs::TrialSite | section-holder | holds a BioData value plus a field BioMCP adds
 crates/biomcp-types/src/response/trial_get.rs::TrialSite.distance_mi | the straight-line distance BioMCP computes from the requested point

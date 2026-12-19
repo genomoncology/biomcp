@@ -59,6 +59,40 @@ pub(super) fn prepare_with_catalog(
         }
         fields.insert("next".into(), json!([call]));
     }
+    if super::discovery::configured(context)
+        && value.get("status") == Some(&json!("usage"))
+        && matches!(
+            value.pointer("/error/code").and_then(Value::as_str),
+            Some(
+                "usage.arguments"
+                    | "usage.unsupported_filter"
+                    | "usage.schema"
+                    | "usage.unknown_command"
+            )
+        )
+        && let Some(tool) = advertised.current.as_deref()
+        && let Some(fields) = value.as_object_mut()
+    {
+        let lookup = json!({
+            "kind": "configure",
+            "name": "search_tools",
+            "arguments": {"name": tool}
+        });
+        let mut steps = fields
+            .remove("next")
+            .and_then(|next| match next {
+                Value::Array(steps) => Some(steps),
+                _ => None,
+            })
+            .unwrap_or_default();
+        steps.retain(|step| {
+            step != &lookup
+                && !(step.get("name") == Some(&json!("help"))
+                    && step.pointer("/arguments/command") == Some(&json!("")))
+        });
+        steps.insert(0, lookup);
+        fields.insert("next".into(), Value::Array(steps));
+    }
     Ok(())
 }
 
@@ -188,23 +222,16 @@ pub(super) fn parse(
     let root = context.root;
     let mut catalog = catalog(context, read_only).ok()?;
     let called = params.get("name")?.as_str()?;
+    catalog.current = Some(called.into());
     if called == saved::NAME {
         return saved::parse(context, params, read_only, catalog);
     }
-    if called == "help" {
-        let mut call = help::parse(params)?;
-        call.catalog = Some(catalog);
-        return Some(Ok(call));
-    }
-    if matches!(called, "biomcp" | "search" | "fetch") {
-        let mut call = super::research::parse(params)?;
-        call.catalog = Some(catalog);
-        return Some(Ok(call));
+    if matches!(called, "help" | "biomcp" | "search" | "fetch") {
+        return parse_fixed_tool(context, called, params, catalog);
     }
     let (tool, _, placed, ..) = catalog::front_map::ENTITY_TOOLS
         .iter()
         .find(|(tool, ..)| *tool == called)?;
-    catalog.current = Some((*tool).into());
     let empty = serde_json::Map::new();
     let fields = match params.get("arguments") {
         Some(Value::Object(fields)) => fields,
@@ -343,6 +370,69 @@ fn command_call(
     }))
 }
 
+fn parse_fixed_tool(
+    context: crate::command::Context<'_>,
+    called: &str,
+    params: &Value,
+    catalog: Catalog,
+) -> Option<Result<super::research::Call, Rejected>> {
+    if called != "help" && !catalog.tools.iter().any(|tool| tool["name"] == called) {
+        return None;
+    }
+    let parsed = if called == "help" {
+        help::parse(params)
+    } else {
+        super::research::parse(params)
+    };
+    match parsed {
+        Some(mut call) => {
+            call.catalog = Some(catalog);
+            Some(Ok(call))
+        }
+        None if super::discovery::configured(context) => {
+            let expected = match called {
+                "help" => "command",
+                "biomcp" => "args",
+                "search" => "query",
+                "fetch" => "id",
+                _ => return None,
+            };
+            simple_rejection(params, expected, catalog)
+        }
+        None => None,
+    }
+}
+
+/// Refuse a single-parameter tool call (`help`, `biomcp`, `search`, `fetch`) in compact mode
+/// as a usage error so its first next step offers `search_tools {"name": TOOL}`.
+fn simple_rejection(
+    params: &Value,
+    expected: &str,
+    catalog: Catalog,
+) -> Option<Result<super::research::Call, Rejected>> {
+    let empty = serde_json::Map::new();
+    let fields = match params.get("arguments") {
+        Some(Value::Object(fields)) => fields,
+        Some(Value::Null) | None => &empty,
+        Some(_) => return None,
+    };
+    if let Some(unknown) = fields.keys().find(|key| key.as_str() != expected) {
+        return Some(Err(rejected(
+            unknown,
+            &[expected.into()],
+            None,
+            catalog,
+            ErrorMessage::ArgumentUnknown,
+        )));
+    }
+    let message = if fields.contains_key(expected) {
+        ErrorMessage::ArgumentValue
+    } else {
+        ErrorMessage::ArgumentMissing
+    };
+    Some(Err(rejected(expected, &[], None, catalog, message)))
+}
+
 /// Refuse an entity call's own shape: a missing or unknown action, or a field beside it.
 /// A guessed action that is a section of get is answered with that get call.
 fn rejected(
@@ -367,11 +457,15 @@ fn rejected(
     };
     let error = biomcp_types::UsageError::Arguments(biomcp_types::UsageArguments {
         argument: Some(argument.into()),
-        valid_values: valid
-            .iter()
-            .map(|value| biodata::Text::new(value).ok())
-            .collect::<Option<Vec<_>>>()
-            .map(Into::into),
+        valid_values: (!valid.is_empty())
+            .then(|| {
+                valid
+                    .iter()
+                    .map(|value| biodata::Text::new(value).ok())
+                    .collect::<Option<Vec<_>>>()
+                    .map(Into::into)
+            })
+            .flatten(),
         next: vec![step],
         message: Some(message),
     });

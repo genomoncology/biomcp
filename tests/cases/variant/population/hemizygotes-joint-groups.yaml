@@ -1,0 +1,116 @@
+feature: variant-population
+story: Variant population reports hemizygote counts, joint filters, and per-group counts with joint groups ordered before exome and genome for X-linked, autosomal, and genome-only variants.
+live_check: recorded public source response
+replay: variant-population/hemizygotes
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [variant, population, X-101398432-C-A, --build, GRCh38]
+    expect: &xlinked_short
+      /status: complete
+      /result/population/state: data
+      /result/population/data/variant: X-101398432-C-A
+      /result/population/data/dataset: gnomad_r4
+      /result/population/data/dataset_version: "4.1.0"
+      /result/population/data/exome/ac: 4215
+      /result/population/data/exome/an: 1096579
+      /result/population/data/exome/homozygote_count: 9
+      /result/population/data/exome/hemizygote_count: 1427
+      /result/population/data/genome/ac: 350
+      /result/population/data/genome/an: 111368
+      /result/population/data/genome/homozygote_count: 1
+      /result/population/data/genome/hemizygote_count: 104
+      /result/population/data/joint/state: data
+      /result/population/data/joint/data/data_type: joint
+      /result/population/data/joint/data/ac: 4565
+      /result/population/data/joint/data/an: 1207947
+      /result/population/data/joint/data/homozygote_count: 10
+      /result/population/data/joint/data/hemizygote_count: 1531
+      /result/population/data/joint/data/filters: {equals: [discrepant_frequencies]}
+  - mcp_call:
+      name: variant
+      arguments:
+        action: population
+        population: {input: X-101398432-C-A, build: GRCh38}
+    expect: *xlinked_short
+  - run: [variant, population, X-101398432-C-A, --build, GRCh38, --detail, --limit, "35"]
+    expect:
+      /status: complete
+      /page/total: 337
+      /result/groups: {count: 35}
+      /result/groups/0/data_type: joint
+      /result/groups/0/group_id: remaining
+      /result/groups/0/ac: 157
+      /result/groups/0/an: 47550
+      /result/groups/0/homozygote_count: 1
+      /result/groups/0/hemizygote_count: 39
+      /result/groups/0/filters: {equals: [discrepant_frequencies]}
+      /result/groups/27/data_type: joint
+      /result/groups/27/group_id: nfe
+      /result/groups/27/homozygote_count: 5
+      /result/groups/27/hemizygote_count: 1278
+      /result/groups/31/data_type: joint
+      /result/groups/31/group_id: XY
+      /result/groups/31/homozygote_count: 0
+      /result/groups/31/hemizygote_count: 1531
+      /result/groups/32/data_type: exomes
+      /result/groups/32/group_id: remaining
+      /result/groups/32/homozygote_count: 0
+      /result/groups/32/hemizygote_count: 39
+  - run: [variant, population, X-101398432-C-A, --build, GRCh38, --detail, --offset, "61", --limit, "2"]
+    expect:
+      /status: complete
+      /page/total: 337
+      /result/groups/0/data_type: genomes
+      /result/groups/0/group_id: remaining
+      /result/groups/0/homozygote_count: 1
+      /result/groups/0/hemizygote_count: 0
+  - run: [variant, population, 1-11796321-G-A, --build, GRCh38, --detail, --limit, "35"]
+    expect:
+      /status: complete
+      /result/population/data/exome/homozygote_count: 80805
+      /result/population/data/exome/hemizygote_count: 0
+      /result/population/data/genome/homozygote_count: 6918
+      /result/population/data/genome/hemizygote_count: 0
+      /result/population/data/joint/data/homozygote_count: 87723
+      /result/population/data/joint/data/hemizygote_count: 0
+      /result/population/data/joint/data/filters: {equals: [discrepant_frequencies]}
+      /page/total: 337
+      /result/groups/0/data_type: joint
+      /result/groups/0/group_id: remaining
+      /result/groups/0/homozygote_count: 3108
+      /result/groups/0/hemizygote_count: 0
+      /result/groups/32/data_type: exomes
+      /result/groups/32/group_id: remaining
+      /result/groups/32/homozygote_count: 3007
+      /result/groups/32/hemizygote_count: 0
+  - run: [variant, population, 12-120291838-T-C, --build, GRCh38, --detail, --limit, "35"]
+    expect:
+      /status: complete
+      /result/population/data: {omits: [exome]}
+      /result/population/data/genome/ac: 1
+      /result/population/data/genome/an: 152248
+      /result/population/data/genome/homozygote_count: 0
+      /result/population/data/genome/hemizygote_count: 0
+      /result/population/data/joint/state: data
+      /result/population/data/joint/data/ac: 1
+      /result/population/data/joint/data/an: 152248
+      /result/population/data/joint/data/homozygote_count: 0
+      /result/population/data/joint/data/hemizygote_count: 0
+      /result/population/data/joint/data/filters: {equals: []}
+      /page/total: 144
+      /result/groups/0/data_type: joint
+      /result/groups/0/group_id: remaining
+      /result/groups/0/homozygote_count: 0
+      /result/groups/0/hemizygote_count: 0
+      /result/groups/31/data_type: joint
+      /result/groups/31/group_id: XY
+      /result/groups/31/ac: 1
+      /result/groups/31/an: 74444
+      /result/groups/31/homozygote_count: 0
+      /result/groups/31/hemizygote_count: 0
+      /result/groups/32/data_type: genomes
+      /result/groups/32/group_id: remaining
+      /result/groups/32/homozygote_count: 0
+      /result/groups/32/hemizygote_count: 0

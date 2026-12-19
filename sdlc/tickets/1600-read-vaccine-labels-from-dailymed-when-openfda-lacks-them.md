@@ -1,6 +1,7 @@
 # 1600 — Read vaccine labels from DailyMed when openFDA lacks them
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: a5670c183604661a1366a6f3a9759a4296fafd1b
 
 ## Outcome
 

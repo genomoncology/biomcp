@@ -141,7 +141,7 @@ pub use response::{RecurrenceGranularity, RecurrenceTerms, VariantRecurrence};
 pub use response::{
     TrialArmRecord, TrialCardItem, TrialCards, TrialContactRecord, TrialEligibilityAgeScope,
     TrialEligibilityArm, TrialEligibilityPage, TrialItemFailure, TrialLocationsPage, TrialRecords,
-    TrialSections, TrialSite,
+    TrialRemainingOutcome, TrialRemainingOutcomes, TrialResultsPage, TrialSections, TrialSite,
 };
 pub use response::{TrialConditionResolution, TrialPage, TrialSiteCount, TrialSiteCounts};
 pub use response::{
@@ -202,10 +202,11 @@ pub use drug::{
     DrugSearch, DrugSection, DrugSectionBody, DrugSectionPart, DrugSectionReply, DrugSections,
     DrugSource, DrugTargets, DrugTargetsPart, DrugWhoCard, DrugWhoGet, DrugWhoPage, DrugWhoRow,
     DrugWithdrawal, DrugWithdrawalPage, DrugXrefs, DrugXrefsPart, LabelApplicationType,
-    LabelHistorySection, LabelHistorySource, LabelVersion, LabelVersionMatch, LabelVersionState,
-    LabelVersionSummary, OPENFDA_LABEL_HEADINGS, PurpleBookDesignationCount, PurpleBookLicense,
-    PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, ResolvedSearch, SearchName,
-    WhoDateStatus, in_decision_window, openfda_label_field,
+    LabelApplicationTypeStatus, LabelHistorySection, LabelHistorySource, LabelVersion,
+    LabelVersionMatch, LabelVersionState, LabelVersionSummary, OPENFDA_LABEL_HEADINGS,
+    PurpleBookDesignationCount, PurpleBookLicense, PurpleBookPresentation, PurpleBookProduct,
+    PurpleBookReference, ResolvedSearch, SearchName, WhoDateStatus, in_decision_window,
+    openfda_label_field,
 };
 
 pub use query::{CheckedQuery, QueryInvalid};

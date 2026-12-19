@@ -89,7 +89,7 @@ pub fn history(leg: &Leg<'_>, set: &DrugId) -> Result<(Vec<HistoryVersion>, bool
 }
 
 /// Parse DailyMed's `"Mon DD, YYYY"` publication date (or ISO `YYYY-MM-DD`) into a `PartialDate`.
-fn parse_published_date(raw: &str) -> Result<biodata::PartialDate, &'static str> {
+pub(super) fn parse_published_date(raw: &str) -> Result<biodata::PartialDate, &'static str> {
     let trimmed = raw.trim();
     if trimmed.as_bytes().first().is_some_and(u8::is_ascii_digit) {
         return trimmed

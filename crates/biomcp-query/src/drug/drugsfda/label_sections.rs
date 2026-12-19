@@ -104,6 +104,7 @@ pub(super) fn find(flat: &str, section: LabelHistorySection) -> Found {
     let number = match section {
         S::BoxedWarning => None,
         S::IndicationsAndUsage => Some(1),
+        S::DosageFormsAndStrengths => Some(3),
         S::Contraindications => Some(4),
         S::WarningsAndCautions => Some(5),
         S::AdverseReactions => Some(6),

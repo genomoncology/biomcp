@@ -1,6 +1,7 @@
 # 1594 — Normalize Ensembl transcripts
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 2ba7fd453eb02313ff7bc2d94bbad2b5decd67c7
 
 ## Outcome
 

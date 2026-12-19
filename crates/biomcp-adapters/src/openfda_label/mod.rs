@@ -19,6 +19,10 @@ pub static SPEC: SourceSpec = SourceSpec {
     command_budget: None,
 };
 mod admit;
+#[cfg(feature = "fetch")]
+mod dailymed;
+#[cfg(feature = "fetch")]
+pub(crate) use dailymed::DailyMedSpl;
 mod excerpt_text;
 mod excerpts;
 mod label_identity;
@@ -63,8 +67,9 @@ pub struct Page {
 use biomcp_types::openfda_phrase as literal;
 mod search;
 pub use search::{
-    NameGroup, NameStep, Search, scope, search, search_expanded, search_names,
-    search_names_carrying, search_product, search_scoped, search_untagged,
+    ApplicationTypeCounts, NameGroup, NameStep, Search, scope, search, search_expanded,
+    search_names, search_names_carrying, search_product, search_scoped, search_untagged,
+    untagged_scope,
 };
 impl RawRecord {
     /// Compare complete publisher names under the one drug name identity rule.

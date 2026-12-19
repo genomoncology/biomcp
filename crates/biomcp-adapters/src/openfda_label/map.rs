@@ -6,10 +6,12 @@ use biomcp_decode::BadReply;
 #[cfg(feature = "fetch")]
 use biomcp_fetch::RequestError;
 use biomcp_types::{DrugCard, DrugHeader, DrugSection, DrugSource};
-/// A label the live read cannot map is a bad reply from openFDA's label service.
+/// A label the live read cannot map is a bad reply from its label service.
 #[cfg(feature = "fetch")]
-pub(super) fn unreadable(_: BadReply) -> RequestError {
-    biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200))
+pub(super) fn unreadable_from(
+    source: biomcp_types::Source,
+) -> impl FnOnce(BadReply) -> RequestError {
+    move |_| biomcp_fetch::bad_reply(source, Some(200))
 }
 impl RawRecord {
     fn url(&self) -> Result<Text, BadReply> {
@@ -41,6 +43,7 @@ impl RawRecord {
             matched_name: None,
             matched_sentence: None,
             currency_notice: None,
+            application_type_status: None,
             identity: {
                 let mut record = biodata::DrugIdentity::new(
                     self.set_id.clone(),
@@ -67,16 +70,13 @@ impl RawRecord {
     /// Version and revision ID remain source-scoped and separate from the set ID.
     #[cfg(feature = "fetch")]
     pub(super) fn reference(&self) -> Result<DrugLabelReference, RequestError> {
-        self.check().map_err(unreadable)?;
-        let url = self.url().map_err(unreadable)?;
+        let bad = || biomcp_fetch::bad_reply(self.source, Some(200));
+        self.check().map_err(|_| bad())?;
+        let url = self.url().map_err(|_| bad())?;
         Ok({
             let mut record = DrugLabelReference::new(self.set_id.clone(), {
-                let mut record = Attribution::new("openfda-label".parse().map_err(|_| {
-                    biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200))
-                })?);
-                record.record = Some(self.id.to_string().parse().map_err(|_| {
-                    biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200))
-                })?);
+                let mut record = Attribution::new(self.source.text());
+                record.record = Some(self.id.to_string().parse().map_err(|_| bad())?);
                 record.version = self.version.clone();
                 record.url = Some(url.clone());
                 record
@@ -143,26 +143,37 @@ impl RawRecord {
 pub struct Record(pub(super) super::raw::Record);
 #[cfg(feature = "fetch")]
 impl Record {
+    /// The source that supplied this SPL record (`openfda-label` or `dailymed`).
+    pub fn source(&self) -> biomcp_types::Source {
+        self.0.source
+    }
+    /// Rejected nonidentity fields recorded when admitting this SPL record.
+    pub fn problems(&self) -> &[biomcp_types::Problem] {
+        &self.0.problems
+    }
     /// Map the native identity and optional name.
     pub fn header(&self) -> Result<DrugHeader, RequestError> {
-        self.0.header().map_err(unreadable)
+        self.0.header().map_err(unreadable_from(self.0.source))
     }
     /// Map a mechanism search row with all brands named by the same label.
     pub fn mechanism_header(&self) -> Result<DrugHeader, RequestError> {
-        let mut header = self.0.header().map_err(unreadable)?;
+        let mut header = self.0.header().map_err(unreadable_from(self.0.source))?;
         if let Some(brands) = &self.0.openfda.brand_name
             && brands.len() > 1
         {
             let names: Vec<_> = brands.iter().map(|name| name.as_str()).collect();
-            header.name = Some(Text::from_source(&names.join(", ")).map_err(|_| {
-                biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200))
-            })?);
+            header.name = Some(
+                Text::from_source(&names.join(", "))
+                    .map_err(|_| biomcp_fetch::bad_reply(self.0.source, Some(200)))?,
+            );
         }
         Ok(header)
     }
     /// Map the source card and original retrieval date.
     pub fn card(&self, retrieved: Option<PartialDate>) -> Result<DrugCard, RequestError> {
-        self.0.card(retrieved).map_err(unreadable)
+        self.0
+            .card(retrieved)
+            .map_err(unreadable_from(self.0.source))
     }
     /// The label's recent major changes section, each native element as admitted text, with a
     /// problem for each element that cannot be admitted.

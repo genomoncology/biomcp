@@ -78,6 +78,8 @@ pub(super) struct Subset {
     pub(super) an: Option<Field<u64>>,
     /// Source total homozygote count.
     pub(super) homozygote_count: Option<Field<u64>>,
+    /// Source total hemizygote count.
+    pub(super) hemizygote_count: Option<Field<u64>>,
     /// Source filters, including an explicitly empty list.
     pub(super) filters: Option<Field<Vec<Field<Text>>>>,
     /// Every group in native source order, including sex-specific groups.
@@ -86,12 +88,16 @@ pub(super) struct Subset {
 /// Source group count without a derived allele frequency.
 #[derive(Debug, Deserialize)]
 pub(super) struct Group {
-    /// Native group identifier.
-    pub(super) id: Text,
+    /// Native group identifier; gnomAD v4 joint populations include an empty overall-total key.
+    pub(super) id: String,
     /// Source allele count.
     pub(super) ac: Option<Field<u64>>,
     /// Source allele number.
     pub(super) an: Option<Field<u64>>,
+    /// Source group homozygote count.
+    pub(super) homozygote_count: Option<Field<u64>>,
+    /// Source group hemizygote count.
+    pub(super) hemizygote_count: Option<Field<u64>>,
 }
 #[cfg(feature = "fetch")]
 impl Reply for Response {

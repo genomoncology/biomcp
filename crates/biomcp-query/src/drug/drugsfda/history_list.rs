@@ -31,7 +31,11 @@ pub(super) fn list(
     deadline: Deadline<'_>,
     out: &mut Outcome,
 ) -> Result<(), RequestError> {
-    let requested_section = query.label_history().2;
+    let requested_sections = query.label_history().2;
+    let single = match requested_sections.as_slice() {
+        [only] => Some(*only),
+        _ => None,
+    };
     let (fda_versions, coverage_gap) = timeline(cx, row, deadline, out)?;
     let has_fda_pdfs = fda_versions.iter().any(|v| v.label.is_some());
     let DailyMedHistory {
@@ -42,7 +46,8 @@ pub(super) fn list(
     } = dailymed_history(cx, row, deadline)?;
     let window = query.decision_window();
     let windowed = window.0.is_some() || window.1.is_some();
-    let mut entries = collect_entries(fda_versions, dailymed_entries, window, windowed);
+    let (mut entries, omitted, total_before_window) =
+        collect_entries(fda_versions, dailymed_entries, window, windowed);
     entries.sort_by_cached_key(|entry| std::cmp::Reverse(sort_key(entry)));
 
     let fda_count = entries
@@ -54,7 +59,12 @@ pub(super) fn list(
     let page_entries = page_entries(cx, query, entries, out);
     let returned = page_entries.len();
 
-    record_dailymed_notices(out, dailymed_unavailable, dailymed_truncated);
+    record_dailymed_notices(
+        out,
+        dailymed_unavailable,
+        dailymed_truncated,
+        super::history::window_omission_notice(window, &omitted, total_before_window),
+    );
     let incomplete = coverage_gap || (total == 0 && dailymed_unavailable);
     if total == 0 && dailymed_unavailable {
         status::missing(
@@ -65,7 +75,7 @@ pub(super) fn list(
         );
     }
     if has_fda_pdfs {
-        push_search_step(cx, query, requested_section, out)?;
+        push_search_step(cx, query, &requested_sections, out)?;
     }
 
     let answer = list_answer(
@@ -73,7 +83,7 @@ pub(super) fn list(
         returned,
         fda_count,
         dm_count,
-        requested_section,
+        &requested_sections,
         windowed,
         dailymed_unavailable,
     );
@@ -85,7 +95,7 @@ pub(super) fn list(
 
     let body = DrugLabelHistory {
         identity: row.header(),
-        section: requested_section,
+        section: single,
         answer: text(&answer)?,
         method: text(method)?,
         versions: total as u32,
@@ -96,7 +106,11 @@ pub(super) fn list(
         stopped: false,
         read: Box::default(),
         history: page_entries,
-        sections: Box::default(),
+        sections: if requested_sections.len() > 1 {
+            requested_sections.into_boxed_slice()
+        } else {
+            Box::default()
+        },
     };
     status::item(out, true, false, incomplete);
     out.body = body.with_query(query.clone());
@@ -108,7 +122,7 @@ fn collect_entries(
     dailymed_entries: Vec<LabelVersionSummary>,
     window: (Option<biodata::PartialDate>, Option<biodata::PartialDate>),
     windowed: bool,
-) -> Vec<LabelVersionSummary> {
+) -> (Vec<LabelVersionSummary>, Vec<String>, usize) {
     let mut entries = Vec::with_capacity(fda_versions.len() + dailymed_entries.len());
     for version in fda_versions {
         entries.push(LabelVersionSummary {
@@ -121,15 +135,23 @@ fn collect_entries(
         });
     }
     entries.extend(dailymed_entries);
+    let total = entries.len();
+    let mut omitted = Vec::new();
     if windowed {
+        entries.sort_by_cached_key(|entry| std::cmp::Reverse(sort_key(entry)));
         entries.retain(|entry| {
-            biomcp_types::in_decision_window(
-                entry.date.as_ref().and_then(biodata::PublisherDate::date),
-                window,
-            )
+            let date = entry.date.as_ref().and_then(biodata::PublisherDate::date);
+            let keep = biomcp_types::in_decision_window(date, window);
+            if !keep {
+                omitted.push(match date {
+                    Some(date) => format!("{} ({date})", entry.version.as_str()),
+                    None => format!("{} (undated)", entry.version.as_str()),
+                });
+            }
+            keep
         });
     }
-    entries
+    (entries, omitted, total)
 }
 
 fn page_entries(
@@ -171,7 +193,12 @@ fn page_entries(
     page
 }
 
-fn record_dailymed_notices(out: &mut Outcome, unavailable: bool, truncated: bool) {
+fn record_dailymed_notices(
+    out: &mut Outcome,
+    unavailable: bool,
+    truncated: bool,
+    window_notice: Option<String>,
+) {
     let Some(src) = out
         .sources
         .iter_mut()
@@ -185,16 +212,27 @@ fn record_dailymed_notices(out: &mut Outcome, unavailable: bool, truncated: bool
     if truncated {
         src.guide("DailyMed lists additional SPL history versions beyond this listing.");
     }
+    if let Some(notice) = window_notice {
+        src.guide(notice);
+    }
 }
 
 fn push_search_step(
     cx: &Ctx<'_>,
     query: &DrugGet,
-    requested_section: Option<LabelHistorySection>,
+    requested_sections: &[LabelHistorySection],
     out: &mut Outcome,
 ) -> Result<(), RequestError> {
-    let target_section = requested_section.unwrap_or(LabelHistorySection::WarningsAndCautions);
-    let request = query.history_search(text(<&str>::from(target_section))?, text("<TEXT>")?);
+    let target = if requested_sections.is_empty() {
+        <&str>::from(LabelHistorySection::WarningsAndCautions).to_owned()
+    } else {
+        requested_sections
+            .iter()
+            .map(|&section| <&str>::from(section))
+            .collect::<Vec<_>>()
+            .join(",")
+    };
+    let request = query.history_search(text(&target)?, text("<TEXT>")?);
     if let Some(request) = crate::next::checked(request, Source::Drugsfda, &mut out.problems) {
         out.next.push(crate::next::Step::run(
             StepKind::Section,
@@ -291,7 +329,7 @@ fn list_answer(
     returned: usize,
     fda_count: usize,
     dm_count: usize,
-    requested_section: Option<LabelHistorySection>,
+    requested_sections: &[LabelHistorySection],
     windowed: bool,
     dailymed_unavailable: bool,
 ) -> String {
@@ -318,12 +356,16 @@ fn list_answer(
             "Listed {returned} of {total} label versions newest first ({breakdown}); no label PDFs were opened."
         )
     };
-    let tail = match requested_section {
-        Some(section) => format!(" Add --find TEXT to search the wording of {section}."),
-        None => {
-            " Add --find TEXT (with optional --label-section) to search inside the label wording."
-                .into()
-        }
+    let tail = if requested_sections.is_empty() {
+        " Add --find TEXT (with optional --label-section) to search inside the label wording."
+            .into()
+    } else {
+        let names = requested_sections
+            .iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>()
+            .join(", ");
+        format!(" Add --find TEXT to search the wording of {names}.")
     };
     format!("{head}{tail}")
 }

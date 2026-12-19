@@ -6,6 +6,7 @@ use libtest_mimic::Trial;
 use serde_json::{Value, json};
 type Check = Result<(), String>;
 mod dailymed;
+mod dailymed_spl;
 mod holder;
 mod names;
 mod product_section;
@@ -28,6 +29,7 @@ pub(super) fn trials() -> Vec<Trial> {
             biologic_suffix_fallback().map_err(Into::into)
         }),
     ];
+    trials.extend(dailymed_spl::trials());
     trials.extend(names::trials());
     trials.extend(holder::trials());
     trials.extend(product_section::trials());

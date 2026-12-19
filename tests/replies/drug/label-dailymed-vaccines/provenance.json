@@ -1,0 +1,198 @@
+{
+ "projection": "DailyMed SPL XMLs keep document identity, product data elements (48780-1), recent major changes (43683-2), indications (34067-9), warnings and precautions (43685-7), and adverse reactions postmarketing (34084-4); every JSON reply is whole.",
+ "sha256": "SHA-256 of each original reply body as received",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Abrysvo%22%20OR%20openfda.generic_name%3A%22Abrysvo%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=spl_product_data_elements%3A%22Abrysvo%22%20AND%20spl_product_data_elements%3A%22Respiratory%20Syncytial%20Virus%20Vaccine%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22be18292e-b1a2-4815-a0ed-003efaa6bea3%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%22be18292e-b1a2-4815-a0ed-003efaa6bea3%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22BLA125769%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Shingrix%22%20OR%20openfda.generic_name%3A%22Shingrix%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=spl_product_data_elements%3A%22Shingrix%22%20AND%20spl_product_data_elements%3A%22Zoster%20Vaccine%20Recombinant%2C%20Adjuvanted%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%220280849d-5c78-4a9d-8941-4eab429f6bd8%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%220280849d-5c78-4a9d-8941-4eab429f6bd8%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22BLA125614%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Arexvy%22%20OR%20openfda.generic_name%3A%22Arexvy%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=spl_product_data_elements%3A%22Arexvy%22%20AND%20spl_product_data_elements%3A%22Respiratory%20Syncytial%20Virus%20Vaccine%2C%20Adjuvanted%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%221e50f275-002e-413f-a840-66ee3cb3740c%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%221e50f275-002e-413f-a840-66ee3cb3740c%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "ee65fd8e19fb18191dd4605b3dd631f2d8df2736e7e684303875cc7edd8c3101",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Abrysvo",
+   "sha256": "615fcfc1d5cce8311490ad1cf021ca20f6027c7a630b8925e6531ec5d3cc71db",
+   "status": 200,
+   "bytes": 650,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=BLA125769",
+   "sha256": "12aa85c86704e769d9d12d8fca6df205dfa533c7bdd527c26b09cd1052cd3d12",
+   "status": 200,
+   "bytes": 661,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/be18292e-b1a2-4815-a0ed-003efaa6bea3/packaging.json",
+   "sha256": "208cb94cfc9753cc7487d7382b48d65de62f6a67fb01159077f7ac53a792a449",
+   "status": 200,
+   "bytes": 2369,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Shingrix",
+   "sha256": "7d2c7bc272b7db614f32c87ef4f204091e4c098c456256a91db10a56eae77c56",
+   "status": 200,
+   "bytes": 1038,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=BLA125614",
+   "sha256": "fe5356a8bc5577871c439c1883f3dbbdd70daf81c1ff7e29caff700271bec71d",
+   "status": 200,
+   "bytes": 1048,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Arexvy",
+   "sha256": "cddb68eded8710e144a4cc6f143de564225ac6ff1344253f2e1afe43e9011db6",
+   "status": 200,
+   "bytes": 577,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1e50f275-002e-413f-a840-66ee3cb3740c/packaging.json",
+   "sha256": "1c63217ebd604015e59c381b0714bc1263e1e658f8bbf0b8e25e9b70897b5f46",
+   "status": 200,
+   "bytes": 3380,
+   "kept_whole": true,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/be18292e-b1a2-4815-a0ed-003efaa6bea3.xml",
+   "sha256": "28e0d2f3efa8a71b69eabf25656ae07f09f2dbc3d86b90c2a555fb646c571869",
+   "status": 200,
+   "bytes": 390454,
+   "kept_whole": false,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0280849d-5c78-4a9d-8941-4eab429f6bd8.xml",
+   "sha256": "5bed67a39aaf587f89c417263131232c92248382aa9f49bba265363f9f8fc8b7",
+   "status": 200,
+   "bytes": 296554,
+   "kept_whole": false,
+   "retrieved": "2026-12-19"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1e50f275-002e-413f-a840-66ee3cb3740c.xml",
+   "sha256": "1ef04ccf17913ff794cfd4c60c2f430b5f6d4b1d65ffe6a695d67bfec7dba97c",
+   "status": 200,
+   "bytes": 303121,
+   "kept_whole": false,
+   "retrieved": "2026-12-19"
+  }
+ ]
+}

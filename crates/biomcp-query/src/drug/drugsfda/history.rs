@@ -19,33 +19,39 @@ pub(super) fn select(
     deadline: biomcp_fetch::Deadline<'_>,
     out: &mut Outcome,
 ) -> Result<(), RequestError> {
-    let (finds, every, section) = query.label_history();
+    let (finds, every, requested) = query.label_history();
     if finds.is_empty() {
         return super::history_list::list(cx, query, row, deadline, out);
     }
+    let targets: Vec<LabelHistorySection> = if requested.is_empty() {
+        LabelHistorySection::ALL.to_vec()
+    } else {
+        requested
+    };
+    let single = match targets.as_slice() {
+        [only] => Some(*only),
+        _ => None,
+    };
     let (mut versions, coverage_gap) = timeline(cx, row, deadline, out)?;
-    if section.is_none() || section == Some(LabelHistorySection::BoxedWarning) {
+    if targets.contains(&LabelHistorySection::BoxedWarning) {
         super::history_timeline::readable_boxed_warning(&mut versions)?;
     }
     let window = query.decision_window();
-    let inside = |version: &super::history_timeline::Version| {
-        biomcp_types::in_decision_window(version.approved, window)
-    };
-    let omitted_earlier = versions.first().is_some_and(|first| !inside(first));
-    versions.retain(inside);
+    let windowed = window.0.is_some() || window.1.is_some();
+    let (omitted_earlier, omitted, total_before_window) = filter_window(&mut versions, window);
     let leg = cx.fetch.leg(&source::DOCUMENTS, deadline).fresh(cx.fresh);
     let mut found = Search {
         leg: &leg,
         versions: &versions,
         finds,
-        section,
+        sections: &targets,
         opened: BTreeMap::new(),
         stopped: false,
         why: None,
         pdf_busy: false,
         coverage_gap,
         limit: reads(query),
-        windowed: window.0.is_some() || window.1.is_some(),
+        windowed,
         omitted_earlier,
     };
     // A limit alone bounds the same search (1434).
@@ -56,51 +62,129 @@ pub(super) fn select(
     } else {
         search(&mut found)
     };
-    let (mut body, consistent, unbounded_older) = reply(&found, row, section, path)?;
+    let (mut body, meta) = reply(&found, row, path)?;
     if found.pdf_busy {
-        body.answer = text(
-            "BioMCP could not finish the label history because the hosted PDF reader was busy. Retry shortly.",
-        )?;
-        body.method = text(&format!("{} PDF reader busy.", body.method.as_str()))?;
-        body.first = None;
-        body.before = None;
-        body.on_or_before = false;
+        mark_pdf_busy(&mut body)?;
     }
     let open = coverage_gap
-        || !consistent
+        || !meta.consistent
         || found.stopped
         || (body.first.is_none() && body.not_opened > 0)
-        || body.on_or_before;
+        || meta.incomplete_before;
     let unread = open || found.opened.values().any(Opened::gap);
     // Labels after the first match cannot move it earlier, so a page of them would not help.
-    let resume = if found.pdf_busy || unbounded_older {
-        None
-    } else {
-        resume(&found, path)
-    };
-    let bounds = bounds(query.asked_section_limit(), &found, body.not_opened);
+    let resume = (!found.pdf_busy && !meta.unbounded_older)
+        .then(|| resume(&found, path))
+        .flatten();
+    let mut bounds = bounds(query.asked_section_limit(), &found, body.not_opened);
+    if let Some(notice) = window_omission_notice(window, &omitted, total_before_window) {
+        bounds.push(notice);
+    }
     drop(found);
     merge(leg, out, bounds);
     if open && body.not_opened > 0 {
         status::missing(out, text("/result/not_opened")?, Source::Drugsfda, None);
     }
     if let Some(from) = resume.filter(|from| open && *from < versions.len()) {
-        let request = query.every_version_from(from as u32);
-        if let Some(request) = crate::next::checked(request, Source::Drugsfda, &mut out.problems) {
-            out.next.push(crate::next::Step::run(
-                StepKind::Page,
-                &[Source::Drugsfda],
-                Request::GetDrug(request),
-                cx.fresh,
-            ));
-        }
+        push_page_step(cx, query, from, out);
     }
-    if unbounded_older && section == Some(LabelHistorySection::BoxedWarning) {
+    if meta.unbounded_older && single == Some(LabelHistorySection::BoxedWarning) {
         warnings_step(cx, query, out)?;
     }
     status::item(out, true, false, unread);
     out.body = body.with_query(query.clone());
     Ok(())
+}
+
+fn mark_pdf_busy(body: &mut DrugLabelHistory) -> Result<(), RequestError> {
+    body.answer = text(
+        "BioMCP could not finish the label history because the hosted PDF reader was busy. Retry shortly.",
+    )?;
+    body.method = text(&format!("{} PDF reader busy.", body.method.as_str()))?;
+    body.first = None;
+    body.before = None;
+    body.on_or_before = false;
+    Ok(())
+}
+
+fn push_page_step(cx: &Ctx<'_>, query: &DrugGet, from: usize, out: &mut Outcome) {
+    let request = query.every_version_from(from as u32);
+    if let Some(request) = crate::next::checked(request, Source::Drugsfda, &mut out.problems) {
+        out.next.push(crate::next::Step::run(
+            StepKind::Page,
+            &[Source::Drugsfda],
+            Request::GetDrug(request),
+            cx.fresh,
+        ));
+    }
+}
+
+fn filter_window(
+    versions: &mut Vec<super::history_timeline::Version>,
+    window: (Option<biodata::PartialDate>, Option<biodata::PartialDate>),
+) -> (bool, Vec<String>, usize) {
+    let windowed = window.0.is_some() || window.1.is_some();
+    let inside = |version: &super::history_timeline::Version| {
+        biomcp_types::in_decision_window(version.approved, window)
+    };
+    let omitted_earlier = versions.first().is_some_and(|first| !inside(first));
+    let total = versions.len();
+    let omitted = if windowed {
+        versions
+            .iter()
+            .filter(|version| !inside(version))
+            .map(omitted_label)
+            .collect()
+    } else {
+        Vec::new()
+    };
+    versions.retain(inside);
+    (omitted_earlier, omitted, total)
+}
+
+fn omitted_label(version: &super::history_timeline::Version) -> String {
+    match version.approved {
+        Some(date) => format!("{} ({date})", version.submission.as_str()),
+        None => format!("{} (undated)", version.submission.as_str()),
+    }
+}
+
+/// Name the label versions excluded by a caller-requested decision window.
+pub(super) fn window_omission_notice(
+    (from, to): (Option<biodata::PartialDate>, Option<biodata::PartialDate>),
+    omitted: &[String],
+    total: usize,
+) -> Option<String> {
+    if omitted.is_empty() {
+        return None;
+    }
+    let span = match (from, to) {
+        (Some(from), Some(to)) => format!("from {from} to {to}, inclusive"),
+        (Some(from), None) => format!("on or after {from}"),
+        (None, Some(to)) => format!("on or before {to}"),
+        (None, None) => return None,
+    };
+    let list = if omitted.len() <= 8 {
+        omitted.join(", ")
+    } else {
+        let head = omitted
+            .iter()
+            .take(3)
+            .cloned()
+            .collect::<Vec<_>>()
+            .join(", ");
+        let tail = omitted
+            .iter()
+            .skip(omitted.len().saturating_sub(2))
+            .cloned()
+            .collect::<Vec<_>>()
+            .join(", ");
+        format!("{head}, ..., {tail}")
+    };
+    Some(format!(
+        "Decision window ({span}) left out {} of {total} label versions: {list}.",
+        omitted.len()
+    ))
 }
 
 /// When an older label's boxed warning could not be read, its warnings and precautions, which

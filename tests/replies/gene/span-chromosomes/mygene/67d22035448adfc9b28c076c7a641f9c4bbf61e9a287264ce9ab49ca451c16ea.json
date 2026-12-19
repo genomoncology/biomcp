@@ -1,0 +1,99 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "107e88a3ba7853e944f74747a0b577777482a5100d463e80caaaa5ea8d5f9cc5"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "query": "8358",
+            "HGNC": "4776",
+            "_id": "8358",
+            "_version": 2,
+            "entrezgene": "8358",
+            "genomic_pos": {
+              "chr": "6",
+              "end": 26032102,
+              "ensemblgene": "ENSG00000286522",
+              "start": 26028850,
+              "strand": -1
+            },
+            "genomic_pos_hg19": [
+              {
+                "chr": "6",
+                "end": 26021186,
+                "start": 26020718,
+                "strand": 1
+              },
+              {
+                "chr": "6",
+                "end": 26032288,
+                "start": 26031817,
+                "strand": -1
+              },
+              {
+                "chr": "6",
+                "end": 26046097,
+                "start": 26045639,
+                "strand": 1
+              },
+              {
+                "chr": "6",
+                "end": 26199521,
+                "start": 26197068,
+                "strand": -1
+              },
+              {
+                "chr": "6",
+                "end": 26225844,
+                "start": 26225383,
+                "strand": 1
+              },
+              {
+                "chr": "6",
+                "end": 26250835,
+                "start": 26250370,
+                "strand": -1
+              },
+              {
+                "chr": "6",
+                "end": 26271612,
+                "start": 26271146,
+                "strand": -1
+              },
+              {
+                "chr": "6",
+                "end": 27778314,
+                "start": 27777842,
+                "strand": 1
+              },
+              {
+                "chr": "6",
+                "end": 27840099,
+                "start": 27839623,
+                "strand": -1
+              },
+              {
+                "chr": "6",
+                "end": 27860884,
+                "start": 27858093,
+                "strand": -1
+              }
+            ],
+            "summary": "Histones are basic nuclear proteins that are responsible for the nucleosome structure of the chromosomal fiber in eukaryotes. This structure consists of approximately 146 bp of DNA wrapped around a nucleosome, an octamer composed of pairs of each of the four core histones (H2A, H2B, H3, and H4). The chromatin fiber is further compacted through the interaction of a linker histone, H1, with the DNA between the nucleosomes to form higher order chromatin structures. This gene is intronless and encodes a replication-dependent histone that is a member of the histone H3 family. Transcripts from this gene lack polyA tails; instead, they contain a palindromic termination element. This gene is found in the large histone gene cluster on chromosome 6p22-p21.3. [provided by RefSeq, Aug 2015]."
+          }
+        ]
+      }
+    }
+  ]
+}

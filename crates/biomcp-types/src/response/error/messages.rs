@@ -23,6 +23,8 @@ singleton! {
  and --build; convert rsIDs, clinvar:N, VCV accessions and genomic coordinates with get variant <ID> first",
  VariantNormalizeRoute => "normalization needs reference-qualified HGVS; for gene shorthand use search variant \
  --gene <SYMBOL> --coding <CHANGE> or --protein <CHANGE>, then get variant <ID>",
+ VariantNormalizeVersion => "this HGVS reference needs a version number, such as NM_000245.4:c.3028G>A or \
+ ENST00000397752.8:c.3028G>A",
  GwasPositiveThreshold => "--p-value threshold must be a positive probability in scientific notation",
  WhoSearchFilters => "WHO PQ search requires a name, --therapeutic-area or a --prequalified-from/--prequalified-to date range",
  // Published in biomcp.error/5; DrugsfdaSearchSelectors replaced it (1571).

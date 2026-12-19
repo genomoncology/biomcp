@@ -54,7 +54,10 @@
             "baseline-measure"
           ]
         },
-        "/result/items/0/sections/results/data/items/0/data/title": "Confirmed Objective Response Rate (ORR) by Blinded Independent Central Review (BICR) - Cohort A Only",
+        "/result/items/0/sections/results/data/items/0/data/type": "PRIMARY",
+        "/result/items/0/sections/results/data/items/0/data/title": "Radiological Progression Free Survival (rPFS) by Blinded Independent Central Review (BICR) - Cohort A Only",
+        "/result/items/0/sections/results/data/items/1/data/type": "SECONDARY",
+        "/result/items/0/sections/results/data/items/1/data/title": "Confirmed Objective Response Rate (ORR) by Blinded Independent Central Review (BICR) - Cohort A Only",
         "/result/items/0/sections/results/data/items/10": {
           "equals": {
             "record": "flow-period",

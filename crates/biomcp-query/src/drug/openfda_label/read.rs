@@ -1,14 +1,15 @@
-//! Share one source read across requested headings for a label.
+//! Share one source read across requested headings for a label, reading DailyMed SPL XML
+//! when openFDA confirms it does not carry the set.
 use super::{
     SOURCE, currency,
     section::{fail_source, select},
 };
 use crate::status;
 use crate::{Ctx, Outcome};
-use biomcp_adapters::openfda_label as source;
+use biodata::DrugId;
+use biomcp_adapters::{dailymed, openfda_label as source};
 use biomcp_fetch::Deadline;
-use biomcp_types::DrugSource;
-use biomcp_types::{DrugGet, DrugSection, ReplyBody, Section};
+use biomcp_types::{DrugGet, DrugSection, DrugSource, ReplyBody, Section, Source};
 
 /// Approximate per-part JSON envelope overhead in multi-part `--find` replies so total reply
 /// bytes stay comfortably below ~18 KiB at the default 16 KiB label budget.
@@ -64,57 +65,156 @@ fn read(
     out.local = error.and_then(status::local);
     out.sources
         .push(status::source(SOURCE, leg.finish(), error));
-    if let Some(page) = page {
-        out.problems.extend(page.problems);
-        out.include_refusals(page.window.refusals());
+    let Some(page) = page else {
+        return queries.iter().map(|query| fork(&out, query)).collect();
+    };
+    out.problems.extend(page.problems);
+    out.include_refusals(page.window.refusals());
+    if let Some(source) = out.sources.first_mut() {
+        source.count = Some(page.window.total().unwrap_or(0));
+        source.retrieved_count = Some(page.window.rows.len() as u32);
+    }
+    if let Some(record) = page.window.rows.first() {
         crate::status::item(&mut out, true, false, false);
-        if let Some(source) = out.sources.first_mut() {
-            source.count = Some(page.window.total().unwrap_or(0));
-            source.retrieved_count = Some(page.window.rows.len() as u32);
-        }
-        // The label budget is per reply: sections named together share it in order, and a
-        // section left without room returns no text and continues by its remaining fragments.
-        let mut outcomes: Vec<_> = queries
-            .iter()
-            .enumerate()
-            .map(|(at, query)| {
-                let mut part = fork(&out, query);
-                let budget = if multi && !query.label_find().is_empty() {
-                    left.saturating_sub(FIND_PART_OVERHEAD)
-                } else {
-                    *left
-                };
-                let cx = &sharing(cx, budget);
-                if let Some(record) = page.window.rows.first() {
-                    let selected = select(cx, query, record, page.metadata.fetched, &mut part);
-                    // Recent major changes describe the label, not a heading: once per reply.
-                    if at > 0
-                        && let biomcp_types::ReplyData::DrugLabel {
-                            body: Some(body), ..
-                        } = &mut part.body
-                    {
-                        body.outline.recent_major_changes = Box::default();
-                    }
-                    *left = left.saturating_sub(used_bytes(&part, query));
-                    if let Err(error) = selected {
-                        fail_source(&mut part, error);
-                        crate::status::item(&mut part, false, true, false);
-                        part.local = status::local(error);
-                    }
-                } else {
-                    crate::status::item(&mut part, false, false, false);
-                }
-                part
-            })
-            .collect();
+        let mut outcomes = answer_queries(
+            cx,
+            queries,
+            record,
+            page.metadata.fetched,
+            &out,
+            multi,
+            left,
+        );
         // A bare set-ID get returns an identity card without prescribing information.
         if check && first.sections() == [DrugSection::Label] {
             currency::check(cx, deadline, &id, &mut outcomes);
         }
         return outcomes;
     }
-    queries.iter().map(|query| fork(&out, query)).collect()
+    if out.dropped {
+        return queries
+            .iter()
+            .map(|query| {
+                let mut part = fork(&out, query);
+                crate::status::item(&mut part, false, false, false);
+                part
+            })
+            .collect();
+    }
+    read_dailymed(cx, queries, &id, deadline, &mut out, multi, left)
 }
+
+/// Read the SPL XML directly from DailyMed when openFDA confirmed it has no copy of the set.
+fn read_dailymed(
+    cx: &Ctx<'_>,
+    queries: &[DrugGet],
+    id: &DrugId,
+    deadline: Deadline<'_>,
+    out: &mut Outcome,
+    multi: bool,
+    left: &mut usize,
+) -> Vec<Outcome> {
+    let dm_leg = cx
+        .fetch
+        .leg(&dailymed::LABEL_SPEC, deadline)
+        .fresh(cx.fresh);
+    let read = dailymed::spl(&dm_leg, id);
+    let dm_err = read.as_ref().err().copied();
+    let mut dm_source = status::source(Source::Dailymed, dm_leg.finish(), dm_err);
+    match read {
+        Ok(Some(spl)) => {
+            if let Some(openfda) = out.sources.first_mut() {
+                openfda.guide("openFDA does not carry this label; read from DailyMed.");
+            }
+            dm_source.count = Some(1);
+            dm_source.retrieved_count = Some(1);
+            out.sources.push(dm_source);
+            out.problems.extend(spl.record.problems().iter().cloned());
+            crate::status::item(out, true, false, false);
+            answer_queries(
+                cx,
+                queries,
+                &spl.record,
+                spl.metadata.fetched,
+                out,
+                multi,
+                left,
+            )
+        }
+        Ok(None) => {
+            dm_source.count = Some(0);
+            dm_source.retrieved_count = Some(0);
+            out.sources.push(dm_source);
+            queries
+                .iter()
+                .map(|query| {
+                    let mut part = fork(out, query);
+                    crate::status::item(&mut part, false, false, false);
+                    part
+                })
+                .collect()
+        }
+        Err(error) => {
+            out.local = out.local.or_else(|| status::local(error));
+            if let Some(openfda) = out.sources.first_mut() {
+                openfda.guide(format!(
+                    "openFDA does not carry this label, and DailyMed could not be read. View the label on DailyMed: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid={id}"
+                ));
+            }
+            out.sources.push(dm_source);
+            queries
+                .iter()
+                .map(|query| {
+                    let mut part = fork(out, query);
+                    crate::status::item(&mut part, false, true, false);
+                    part
+                })
+                .collect()
+        }
+    }
+}
+
+/// Answer each requested query against one parsed SPL record, sharing the reply label budget.
+fn answer_queries(
+    cx: &Ctx<'_>,
+    queries: &[DrugGet],
+    record: &source::Record,
+    fetched: Option<i64>,
+    base: &Outcome,
+    multi: bool,
+    left: &mut usize,
+) -> Vec<Outcome> {
+    queries
+        .iter()
+        .enumerate()
+        .map(|(at, query)| {
+            let mut part = fork(base, query);
+            let budget = if multi && !query.label_find().is_empty() {
+                left.saturating_sub(FIND_PART_OVERHEAD)
+            } else {
+                *left
+            };
+            let cx = &sharing(cx, budget);
+            let selected = select(cx, query, record, fetched, &mut part);
+            // Recent major changes describe the label, not a heading: once per reply.
+            if at > 0
+                && let biomcp_types::ReplyData::DrugLabel {
+                    body: Some(body), ..
+                } = &mut part.body
+            {
+                body.outline.recent_major_changes = Box::default();
+            }
+            *left = left.saturating_sub(used_bytes(&part, query));
+            if let Err(error) = selected {
+                fail_source(&mut part, record.source(), error);
+                crate::status::item(&mut part, false, true, false);
+                part.local = status::local(error);
+            }
+            part
+        })
+        .collect()
+}
+
 /// The same context with the label budget still left in this reply.
 fn sharing<'a>(cx: &Ctx<'a>, label_bytes: usize) -> Ctx<'a> {
     Ctx {
@@ -131,6 +231,7 @@ fn sharing<'a>(cx: &Ctx<'a>, label_bytes: usize) -> Ctx<'a> {
         fit_deadline: cx.fit_deadline,
     }
 }
+
 /// Budget bytes consumed by one part: serialized label body for `--find`, escaped text otherwise.
 fn used_bytes(part: &Outcome, query: &DrugGet) -> usize {
     if !query.label_find().is_empty() {
@@ -158,6 +259,7 @@ fn text_bytes(part: &Outcome) -> usize {
         _ => 0,
     }
 }
+
 fn empty(query: &DrugGet) -> Outcome {
     super::super::empty(if matches!(query.sections(), [DrugSection::Label]) {
         biomcp_types::DrugLabel::into_reply(query.clone(), None)
@@ -165,6 +267,7 @@ fn empty(query: &DrugGet) -> Outcome {
         biomcp_types::DrugCard::into_reply(query.clone(), None)
     })
 }
+
 /// One query's outcome carrying the shared record read.
 fn fork(read: &Outcome, query: &DrugGet) -> Outcome {
     super::super::fork(read, empty(query).body)

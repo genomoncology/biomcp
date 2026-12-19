@@ -57,8 +57,9 @@ pub(super) struct GetFields {
     /// Comma-separated. Omit to list fields.
     /// Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.
     /// warnings_and_precautions reads warnings_and_cautions.
-    /// For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,
-    /// warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.
+    /// For Drugs@FDA history: boxed_warning, indications_and_usage, dosage_forms_and_strengths,
+    /// contraindications, warnings_and_cautions, adverse_reactions, drug_interactions or
+    /// use_in_specific_populations (comma-separated).
     /// Only with section label or label-history.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-comma-separated" = true)))]
@@ -382,10 +383,11 @@ impl DrugGet {
             _ => &[],
         }
     }
-    /// A label history's texts, whether it reads every version, and its section.
-    pub fn label_history(&self) -> (&[Text], bool, Option<super::LabelHistorySection>) {
-        let section = super::history::section(self.fields.label_section.as_ref());
-        (&self.fields.find, self.fields.every_version, section)
+    /// A label history's texts, whether it reads every version, and any requested sections.
+    pub fn label_history(&self) -> (&[Text], bool, Vec<super::LabelHistorySection>) {
+        let sections =
+            super::history::sections(self.fields.label_section.as_ref()).unwrap_or_default();
+        (&self.fields.find, self.fields.every_version, sections)
     }
     /// The DDInter drug whose pairs with this drug the interactions section keeps.
     pub fn partner(&self) -> Option<&Text> {

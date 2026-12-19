@@ -2,7 +2,7 @@
   "verified": "tests/replies/drug/label-brand-fallbacks provenance.json records the live openFDA and Drugs@FDA replies of 2026-12-08 (job j58425) and their body hashes; the Purple Book reference designations come from the bundled October 2026 snapshot.",
   "live_check": "public",
   "feature": "drug-name-get",
-  "story": "Brands no label carries whole keep their fallbacks under the label rule: Lamisil reads a label whose brand begins with it, the first by application number of the two Lamisil AT reference products, Coumadin and Zyban read the label chosen for the ingredient their Drugs@FDA application lists, and each reply says so and is partial.",
+  "story": "Brands no label carries whole keep their fallbacks under the label rule: Lamisil reads a label whose brand begins with it, the first by application number of the two Lamisil AT reference products; Coumadin lists its two DailyMed sets rather than guessing another label; and Zyban reads the label chosen for the ingredient its Drugs@FDA application lists, saying so and marking the reply partial.",
   "replay": "drug/label-brand-fallbacks",
   "steps": [
     {
@@ -34,12 +34,15 @@
       ],
       "exit": 0,
       "expect": {
-        "/status": "partial",
-        "/result/identity/name_resolution/reason": "No openFDA label carries the name Coumadin, and none carries its Drugs@FDA application NDA009218. That application lists Coumadin with the ingredient WARFARIN SODIUM, so this is the label chosen for that ingredient, as `get drug \"WARFARIN SODIUM\" label` gives; it is not Coumadin's own label. Among its labels: chose Warfarin Sodium (8ad881e0-ca41-42ad-9d7d-eb85b3a30af0) of 78 labels: 78 carry the asked name as their own brand or generic name; none of those is marked a Reference Listed Drug in Drugs@FDA or a reference product in the Purple Book; the name matches 5 FDA products: Warfarin Sodium (ANDA040301, ORAL, set 8ad881e0-ca41-42ad-9d7d-eb85b3a30af0); Jantoven (ANDA040416, ORAL, set 19a69a72-ac5d-45d5-a94d-a5aaecbe4730); Warfarin Sodium (ANDA040616, ORAL, set 0cbce382-9c88-4f58-ae0f-532a841e8f95); Warfarin Sodium (ANDA090935, ORAL, set c0cc4511-e656-4b6d-96cd-e02e76173b9d); Warfarin Sodium (ANDA202202, ORAL, set 558b7a0d-5490-4c1b-802e-3ab3f1efe760); the first by application number is shown, as one of several; 2 of the 17 labels of its application are from the original packager; it has the most recent effective date, 2026-10-23",
-        "/result/identity/id": "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
-        "/incomplete/0/at": "/result/identity/name_resolution/reason"
+        "/status": "complete",
+        "/schema": "biomcp.drug-page/9",
+        "/page/total": 2,
+        "/result/items/*/id": [
+          "91fa852c-b43d-4a55-983b-74aa6827125d",
+          "ba41b963-ec4a-4421-ac93-26654876a6be"
+        ]
       },
-      "max_bytes": 5400
+      "max_bytes": 2400
     },
     {
       "run": [
@@ -63,7 +66,7 @@
       "run": [
         "get",
         "drug",
-        "Coumadin",
+        "Zyban",
         "label",
         "--label-section",
         "boxed_warning,contraindications"
@@ -71,7 +74,7 @@
       "exit": 0,
       "expect": {
         "/status": "partial",
-        "/result/identity/id": "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+        "/result/identity/id": "cbc8c074-f080-4489-a5ae-207b5fadeba3",
         "/result/parts": {
           "count": 2
         },

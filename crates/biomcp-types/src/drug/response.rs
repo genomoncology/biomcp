@@ -71,6 +71,14 @@ pub struct DrugPage {
     /// Native total when supplied; absent remains unknown.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub total: Option<u64>,
+    /// Labels carrying a requested application type when `--application-type` also kept labels
+    /// with no application numbers in openFDA; omitted otherwise.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub application_type_matched: Option<u64>,
+    /// Matching labels whose openFDA record states no application numbers, listed after the
+    /// confirmed rows under `--application-type`; omitted when none matched or no filter was set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub application_type_not_stated: Option<u64>,
     /// Native candidates, preserving their separate identity levels.
     #[serde(default)]
     pub items: Box<[DrugHeader]>,

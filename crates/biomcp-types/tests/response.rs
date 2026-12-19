@@ -378,8 +378,17 @@ fn header(id: &str, source: &str) -> serde_json::Value {
 fn drug_search_pages_state_their_total_before_their_rows() -> Outcome {
     use biomcp_types::{DrugFdaPage, DrugPage, DrugRecallPage, DrugWhoPage};
     totals_first::<DrugPage>(
-        json!({"items":[header("CHEMBL1", "chembl")],"total":42}),
-        &["total"],
+        json!({
+            "items":[header("CHEMBL1", "chembl")],
+            "total":42,
+            "application_type_matched":38,
+            "application_type_not_stated":4
+        }),
+        &[
+            "total",
+            "application_type_matched",
+            "application_type_not_stated",
+        ],
         "items",
     )?;
     totals_first::<DrugFdaPage>(
@@ -503,12 +512,22 @@ fn shared_and_pathway_pages_state_their_totals_before_their_items() -> Outcome {
 }
 #[test]
 fn other_bounded_collections_state_their_totals_before_their_rows() -> Outcome {
-    use biomcp_types::{Capped, GenePage, TrialRecords};
+    use biomcp_types::{Capped, GenePage, TrialRecords, TrialRemainingOutcomes, TrialResultsPage};
     use biomcp_types::{ProteinComplexes, ProteinDomains};
     declared_first::<Capped<serde_json::Value>>(json!({"total":0}), &["total"], "items")?;
     declared_first::<TrialRecords<serde_json::Value>>(
         json!({"offset":0,"total":0,"page":{"offset":0,"returned":0,"total":0}}),
         &["offset", "total", "page"],
+        "items",
+    )?;
+    declared_first::<TrialResultsPage>(
+        json!({"offset":0,"total":0,"page":{"offset":0,"returned":0,"total":0}}),
+        &["offset", "total", "page", "remaining_outcomes"],
+        "items",
+    )?;
+    declared_first::<TrialRemainingOutcomes>(
+        json!({"total":0,"not_listed":0}),
+        &["total", "not_listed"],
         "items",
     )?;
     declared_first::<GenePage>(json!({"regions_total":60}), &["regions_total"], "regions")?;

@@ -1317,6 +1317,122 @@
         }
       ]
     },
+    "Reply_Section_TrialResultsPage": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialResultsPage",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Reply_Source": {
       "description": "A source of BioMCP data, identified by its canonical short name.",
       "type": "string",
@@ -1359,6 +1475,7 @@
         " ChEMBL native records and carried component.",
         " Open Targets.",
         " openFDA SPL labels.",
+        " NLM DailyMed Structured Product Labels.",
         " Drugs@FDA application records.",
         " European Medicines Agency.",
         " WHO finished pharmaceutical products.",
@@ -1443,6 +1560,7 @@
         "chembl",
         "opentargets",
         "openfda-label",
+        "dailymed",
         "drugsfda",
         "ema",
         "who-pq",
@@ -4324,6 +4442,62 @@
       ],
       "type": "string"
     },
+    "Reply_TrialRemainingOutcome": {
+      "description": "One posted outcome measure left off a trial results page.",
+      "properties": {
+        "time_frame": {
+          "description": "When the measure was assessed, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the outcome measure.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Registry outcome type as reported, such as PRIMARY or SECONDARY.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialRemainingOutcomes": {
+      "description": "Bounded list of posted outcome titles left off a trial results page.",
+      "properties": {
+        "items": {
+          "description": "Remaining outcome titles with type and time frame, primary first, capped.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialRemainingOutcome"
+          },
+          "type": "array"
+        },
+        "not_listed": {
+          "description": "Remaining outcomes left off this list by the cap; `items.len() + not_listed == total`.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total posted outcomes after this page not shown in `items`.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "not_listed"
+      ],
+      "type": "object"
+    },
     "Reply_TrialResultAnalysis": {
       "description": "One posted statistical analysis and the groups it compares, as reported.",
       "properties": {
@@ -4824,6 +4998,62 @@
         }
       ]
     },
+    "Reply_TrialResultsPage": {
+      "description": "One page of posted trial results, with a bounded list of outcomes left off this page.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records on this page, primary outcomes before secondary ones.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultRecord"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the ordered results collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "remaining_outcomes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialRemainingOutcomes"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Posted outcomes after this page that did not fit here, primary first; absent when none remain."
+        },
+        "total": {
+          "description": "Ordered collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
     "Reply_TrialSection": {
       "description": "Available source protocol sections.",
       "enum": [
@@ -4963,13 +5193,13 @@
         "results": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialResultRecord"
+              "$ref": "#/$defs/Reply_Section_TrialResultsPage"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Posted outcomes, then participant flow, baseline and adverse events; each collection in source order."
+          "description": "Posted outcomes (primary first), then participant flow, baseline and adverse events."
         }
       },
       "type": "object"

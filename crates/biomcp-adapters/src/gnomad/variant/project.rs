@@ -92,10 +92,11 @@ fn coordinate_subject(id: &str) -> Result<VariantRef, Unparsed> {
         .map_err(|_| Unparsed)
 }
 
-/// Every native group of the exome then the genome dataset, in source order.
+/// Every native group of the joint, exome then genome dataset, in source order.
 fn groups(raw: &Variant) -> Vec<GnomadCounts> {
     let mut groups = Vec::new();
     for (data_type, data) in [
+        (PopulationDataType::Joint, &raw.joint),
         (PopulationDataType::Exomes, &raw.exome),
         (PopulationDataType::Genomes, &raw.genome),
     ] {
@@ -117,11 +118,8 @@ fn counts(raw: &Subset, data_type: PopulationDataType, group: Option<&Group>) ->
         record.sex = sex;
         record.ac = group.map_or(raw.ac, |g| g.ac);
         record.an = group.map_or(raw.an, |g| g.an);
-        record.homozygote_count = if group.is_none() {
-            raw.homozygote_count
-        } else {
-            None
-        };
+        record.homozygote_count = group.map_or(raw.homozygote_count, |g| g.homozygote_count);
+        record.hemizygote_count = group.map_or(raw.hemizygote_count, |g| g.hemizygote_count);
         record.filters = raw.filters.clone().map(Into::into);
         record
     }

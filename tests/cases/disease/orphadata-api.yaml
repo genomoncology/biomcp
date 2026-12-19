@@ -1,0 +1,19 @@
+feature: disease-orphadata
+live_check: synthetic authored Orphadata API reply
+story: Read one disorder's OMIM mappings from Orphadata's single-code API without syncing the full product 1 file.
+verified: Authored from the documented Orphadata API rd-cross-referencing JSON schema. See tests/replies/disease/orphadata-api/README.md.
+replay: disease/orphadata-api
+steps:
+  - run: [get, disease, "ORPHA:119", xrefs, --source, orphadata]
+    expect:
+      /status: complete
+      /sources/0/source: orphadata
+      /page/total: 1
+      /result/items/0/subject/id: "ORPHA:119"
+      /result/items/0/subject/label: "Synthetic disorder 119"
+      /result/items/0/object/id: "OMIM:604286"
+      /result/items/0/predicate: "orphadata:E"
+      /result/items/0/description: "E (Exact mapping: the two concepts are equivalent)"
+      /result/items/0/attribution/source: orphadata
+      /result/items/0/attribution/release: "2026-12-14 11:18:08"
+      /result/items/0/attribution/url: "https://api.orphadata.com/rd-cross-referencing/orphacodes/119"

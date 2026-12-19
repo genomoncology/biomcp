@@ -24,6 +24,13 @@ pub(crate) fn admit(value: &str) -> Result<Text, biodata::Error> {
 #[serde(transparent)]
 /// Native source prose admitted through the shared checked text constructor.
 pub(crate) struct NativeText(Text);
+impl NativeText {
+    /// Admit a native prose string through the shared checked text constructor.
+    #[cfg(feature = "fetch")]
+    pub(crate) fn parse(value: &str) -> Result<Self, biodata::Error> {
+        admit(value).map(Self)
+    }
+}
 impl<'de> Deserialize<'de> for NativeText {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         let value = String::deserialize(d)?;

@@ -39,6 +39,7 @@ fn header_and_card_exclude_deeper_disclosures_from_the_public_contract() {
         keys,
         [
             "application_numbers",
+            "application_type_status",
             "currency_notice",
             "effective_date",
             "id",

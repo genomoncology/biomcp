@@ -138,6 +138,30 @@ fn check_compact_list(compact_reply: &Value) -> Result<(), String> {
             compact.to_string().len()
         ));
     }
+    let input_schema = compact
+        .pointer("/0/inputSchema")
+        .ok_or("missing search_tools inputSchema")?;
+    if input_schema.get("type") != Some(&json!("object"))
+        || input_schema.get("oneOf").is_some()
+        || input_schema.get("anyOf").is_some()
+        || input_schema.get("not").is_some()
+        || input_schema.get("required").is_some()
+    {
+        return Err(format!(
+            "search_tools inputSchema must be a plain object schema without oneOf/not: {input_schema}"
+        ));
+    }
+    for property in ["query", "name", "output_schema"] {
+        let desc = input_schema
+            .pointer(&format!("/properties/{property}/description"))
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        if desc.trim().is_empty() {
+            return Err(format!(
+                "search_tools property {property} must have a description: {input_schema}"
+            ));
+        }
+    }
     let tool_desc = compact
         .pointer("/0/description")
         .and_then(Value::as_str)
@@ -241,31 +265,94 @@ pub(super) fn search_inputs() -> Result<(), String> {
     let env = Environment::new().map_err(|e| e.to_string())?;
     env.config(&json!({"mcp_tool_mode":"typed","mcp_catalog":"compact"}))
         .map_err(|e| e.to_string())?;
+    let cases = search_input_cases()?;
+    let mut frames = vec![compact_list()?];
+    frames.extend(
+        cases
+            .iter()
+            .enumerate()
+            .map(|(index, (args, _, _))| discovery(&index.to_string(), args.clone())),
+    );
+    let replies = exchange_with_globals(&env, &frames, &["--offline".into()])?;
+    let schema = reply(&replies, &json!("compact"))?
+        .pointer("/result/tools/0/inputSchema")
+        .ok_or("search_tools inputs")?;
+    if schema.get("oneOf").is_some() || schema.get("not").is_some() {
+        return Err(format!("search_tools schema kept oneOf or not: {schema}"));
+    }
+    let validator = jsonschema::validator_for(schema).map_err(|e| e.to_string())?;
+    for (index, (args, valid, schema_valid)) in cases.iter().enumerate() {
+        let response = reply(&replies, &json!(index.to_string()))?;
+        let runtime = if *valid {
+            response
+                .pointer("/result/structuredContent/tools")
+                .is_some_and(Value::is_array)
+        } else {
+            let message = response
+                .pointer("/error/message")
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            response.pointer("/error/code") == Some(&json!(-32602))
+                && message != "Invalid params"
+                && (message.contains("query")
+                    || message.contains("name")
+                    || message.contains("output_schema"))
+        };
+        if validator.is_valid(args) != *schema_valid || !runtime {
+            return Err(format!(
+                "search_tools {args}: expected valid={valid}, schema_valid={schema_valid}, schema={}, RPC error={}",
+                validator.is_valid(args),
+                response["error"]
+            ));
+        }
+    }
+    check_search_input_messages(&cases, &replies)
+}
+
+fn search_input_cases() -> Result<Vec<(Value, bool, bool)>, String> {
     let mut cases = Vec::new();
-    for (mut args, valid, accepts_output) in [
-        (json!({}), false, false),
-        (json!({"query":"drug"}), true, false),
-        (json!({"name":"drug"}), true, true),
-        (json!({"names":["drug"]}), false, false),
-        (json!({"names":["drug","trial"]}), false, false),
-        (json!({"query":"drug","name":"drug"}), false, false),
-        (json!({"name":"drug","names":["drug"]}), false, false),
+    for (mut args, valid, schema_valid, accepts_output, output_schema_valid) in [
+        (json!({}), false, true, false, true),
+        (json!({"query":"drug"}), true, true, false, true),
+        (json!({"name":"drug"}), true, true, true, true),
+        (json!({"names":["drug"]}), false, false, false, false),
+        (
+            json!({"names":["drug","trial"]}),
+            false,
+            false,
+            false,
+            false,
+        ),
+        (
+            json!({"query":"drug","name":"drug"}),
+            false,
+            true,
+            false,
+            true,
+        ),
+        (
+            json!({"name":"drug","names":["drug"]}),
+            false,
+            false,
+            false,
+            false,
+        ),
     ] {
-        cases.push((args.clone(), valid));
+        cases.push((args.clone(), valid, schema_valid));
         for flag in [false, true] {
             args.as_object_mut()
                 .ok_or("search arguments")?
                 .insert("output_schema".into(), json!(flag));
-            cases.push((args.clone(), accepts_output));
+            cases.push((args.clone(), accepts_output, output_schema_valid));
         }
     }
     cases.extend([
-        (json!({"name":["drug"]}), false),
-        (json!({"name":" "}), false),
-        (json!({"query":" "}), false),
-        (json!({"name":""}), false),
-        (json!({"name":"drug","output_schema":null}), false),
-        (json!({"name":"drug","extra":true}), false),
+        (json!({"name":["drug"]}), false, false),
+        (json!({"name":" "}), false, false),
+        (json!({"query":" "}), false, false),
+        (json!({"name":""}), false, false),
+        (json!({"name":"drug","output_schema":null}), false, false),
+        (json!({"name":"drug","extra":true}), false, false),
     ]);
     for (text, valid) in [
         ("\u{0085}", true),
@@ -273,36 +360,30 @@ pub(super) fn search_inputs() -> Result<(), String> {
         (" \t\u{feff}\n", false),
     ] {
         cases.extend([
-            (json!({"query":text}), valid),
-            (json!({"name":text}), valid),
+            (json!({"query":text}), valid, valid),
+            (json!({"name":text}), valid, valid),
         ]);
     }
-    let mut frames = vec![compact_list()?];
-    frames.extend(
-        cases
-            .iter()
-            .enumerate()
-            .map(|(index, (args, _))| discovery(&index.to_string(), args.clone())),
-    );
-    let replies = exchange_with_globals(&env, &frames, &["--offline".into()])?;
-    let schema = reply(&replies, &json!("compact"))?
-        .pointer("/result/tools/0/inputSchema")
-        .ok_or("search_tools inputs")?;
-    let validator = jsonschema::validator_for(schema).map_err(|e| e.to_string())?;
-    for (index, (args, valid)) in cases.iter().enumerate() {
-        let response = reply(&replies, &json!(index.to_string()))?;
-        let runtime = if *valid {
-            response
-                .pointer("/result/structuredContent/tools")
-                .is_some_and(Value::is_array)
-        } else {
-            response.pointer("/error/code") == Some(&json!(-32602))
-        };
-        if validator.is_valid(args) != *valid || !runtime {
+    Ok(cases)
+}
+
+fn check_search_input_messages(
+    cases: &[(Value, bool, bool)],
+    replies: &[Value],
+) -> Result<(), String> {
+    for (index, must_contain) in [
+        (0usize, &["query", "name"][..]),
+        (15usize, &["query", "name", "not both"][..]),
+        (4usize, &["output_schema", "name"][..]),
+    ] {
+        let message = reply(replies, &json!(index.to_string()))?
+            .pointer("/error/message")
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        if !must_contain.iter().all(|needle| message.contains(needle)) {
+            let input = cases.get(index).map(|(args, _, _)| args);
             return Err(format!(
-                "search_tools {args}: expected valid={valid}, schema={}, RPC error={}",
-                validator.is_valid(args),
-                response["error"]
+                "search_tools case {index} ({input:?}) message lacked {must_contain:?}: {message}"
             ));
         }
     }
@@ -317,8 +398,20 @@ fn check_search_matches(replies: &[Value]) -> Result<(), String> {
         ("fda_510k", "diagnostic"),
         ("side_effects", "adverse_event"),
     ] {
-        let found = reply(replies, &json!(id))?
-            .pointer("/result/structuredContent/tools/0")
+        let structured = reply(replies, &json!(id))?
+            .pointer("/result/structuredContent")
+            .ok_or_else(|| format!("{id}: missing structuredContent"))?;
+        let note = structured
+            .get("note")
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        if !note.contains("name") || !note.contains("search_tools") {
+            return Err(format!(
+                "{id}: query search_tools reply must explain that name loads the definition: {structured}"
+            ));
+        }
+        let found = structured
+            .pointer("/tools/0")
             .ok_or_else(|| format!("{id}: missing search match"))?;
         if found.get("name").and_then(Value::as_str) != Some(expected_name)
             || !found
@@ -815,4 +908,247 @@ fn copied_example(description: &str, field: &str) -> Option<Value> {
                 .ok()
         })
         .find(|example| example.to_string().contains(field))
+}
+
+/// An empty call to every tool in compact mode tells the caller how to load its definition,
+/// and wrong-argument calls put `search_tools {"name": TOOL}` first in `next`.
+pub(super) fn compact_empty_and_wrong_calls() -> Result<(), String> {
+    let env = Environment::new()
+        .map_err(|e| e.to_string())?
+        .with_product_defaults();
+    let full_replies = exchange_with_globals(
+        &env,
+        &[request(json!("full"), "tools/list", json!({}))],
+        &["--offline".into(), "--catalog".into(), "full".into()],
+    )?;
+    let all_tools = reply(&full_replies, &json!("full"))?
+        .pointer("/result/tools")
+        .and_then(Value::as_array)
+        .ok_or("full catalog tools")?
+        .iter()
+        .filter_map(|tool| tool["name"].as_str().map(str::to_owned))
+        .collect::<Vec<_>>();
+    if all_tools.len() != 18 {
+        return Err(format!("expected 18 tools, got {:?}", all_tools));
+    }
+    let wrong_cases: &[(&str, &str, Value)] = &[
+        ("wrong_drug_action", "drug", json!({"action": "bogus"})),
+        (
+            "wrong_drug_search_empty",
+            "drug",
+            json!({"action": "search", "search": {}}),
+        ),
+        (
+            "wrong_drug_get_key",
+            "drug",
+            json!({"action": "get", "get": {"bogus": "x"}}),
+        ),
+        (
+            "wrong_trial_id",
+            "trial",
+            json!({"action": "get", "get": {"id": "not-an-nct"}}),
+        ),
+        ("wrong_help_key", "help", json!({"topic": "gene"})),
+        ("wrong_saved_action", "saved", json!({"action": "bogus"})),
+    ];
+    let mut frames = vec![
+        discovery("empty_search_tools", json!({})),
+        request(
+            json!("empty_call_tool"),
+            "tools/call",
+            json!({"name": "call_tool", "arguments": {}}),
+        ),
+        request(
+            json!("missing_args_call_tool"),
+            "tools/call",
+            json!({"name": "call_tool", "arguments": {"name": "drug"}}),
+        ),
+    ];
+    for tool in &all_tools {
+        frames.push(request(
+            json!(format!("empty:{tool}")),
+            "tools/call",
+            json!({"name": "call_tool", "arguments": {"name": tool, "arguments": {}}}),
+        ));
+    }
+    for (id, tool, args) in wrong_cases {
+        frames.push(request(
+            json!(*id),
+            "tools/call",
+            json!({"name": "call_tool", "arguments": {"name": *tool, "arguments": args}}),
+        ));
+    }
+    let replies = exchange_with_globals(&env, &frames, &["--offline".into()])?;
+    check_empty_compact_wrappers(&replies)?;
+    check_empty_catalog_tools(&env, &all_tools, &replies)?;
+    check_wrong_catalog_calls(wrong_cases, &replies)
+}
+
+fn check_empty_compact_wrappers(replies: &[Value]) -> Result<(), String> {
+    for (id, needles) in [
+        ("empty_search_tools", &["query", "name"][..]),
+        (
+            "empty_call_tool",
+            &["search_tools", "name", "arguments"][..],
+        ),
+        ("missing_args_call_tool", &["search_tools", "drug"][..]),
+    ] {
+        let response = reply(replies, &json!(id))?;
+        let message = response
+            .pointer("/error/message")
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        if response.pointer("/error/code") != Some(&json!(-32602))
+            || !needles.iter().all(|needle| message.contains(needle))
+        {
+            return Err(format!(
+                "{id}: expected clear -32602 with {needles:?}, got {response}"
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn check_empty_catalog_tools(
+    env: &Environment,
+    all_tools: &[String],
+    replies: &[Value],
+) -> Result<(), String> {
+    let mut followups = Vec::new();
+    for tool in all_tools {
+        let id = format!("empty:{tool}");
+        let response = reply(replies, &json!(id))?;
+        let content = response
+            .pointer("/result/structuredContent")
+            .ok_or_else(|| format!("{id}: expected usage reply, got {response}"))?;
+        let expected_next =
+            json!({"kind": "configure", "name": "search_tools", "arguments": {"name": tool}});
+        if response.pointer("/result/isError") != Some(&json!(true))
+            || content.get("status") != Some(&json!("usage"))
+            || content.pointer("/error/code") != Some(&json!("usage.arguments"))
+            || content.pointer("/next/0") != Some(&expected_next)
+        {
+            return Err(format!(
+                "{id}: expected next[0]={expected_next}, got {content}"
+            ));
+        }
+        let has_empty_help = content
+            .get("next")
+            .and_then(Value::as_array)
+            .is_some_and(|steps| {
+                steps.iter().any(|step| {
+                    step.get("name") == Some(&json!("help"))
+                        && step.pointer("/arguments/command") == Some(&json!(""))
+                })
+            });
+        if has_empty_help {
+            return Err(format!(
+                "{id}: must not suggest empty-command help: {content}"
+            ));
+        }
+        followups.push(request(
+            json!(format!("load:{tool}")),
+            "tools/call",
+            json!({"name": "search_tools", "arguments": {"name": tool}}),
+        ));
+    }
+    let loaded = exchange_with_globals(env, &followups, &["--offline".into()])?;
+    for tool in all_tools {
+        let id = format!("load:{tool}");
+        let def = definition(reply(&loaded, &json!(id))?)?;
+        if def.get("name").and_then(Value::as_str) != Some(tool.as_str())
+            || !def.get("inputSchema").is_some_and(Value::is_object)
+        {
+            return Err(format!(
+                "{id}: next[0] did not load definition for {tool}: {def}"
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn check_wrong_catalog_calls(
+    wrong_cases: &[(&str, &str, Value)],
+    replies: &[Value],
+) -> Result<(), String> {
+    for (id, tool, _) in wrong_cases {
+        let response = reply(replies, &json!(*id))?;
+        let content = response
+            .pointer("/result/structuredContent")
+            .ok_or_else(|| format!("{id}: expected usage reply, got {response}"))?;
+        let expected_next =
+            json!({"kind": "configure", "name": "search_tools", "arguments": {"name": *tool}});
+        if response.pointer("/result/isError") != Some(&json!(true))
+            || content.get("status") != Some(&json!("usage"))
+            || content.pointer("/next/0") != Some(&expected_next)
+        {
+            return Err(format!(
+                "{id}: expected next[0]={expected_next}, got {content}"
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// `help` accepts either word order in compact MCP (and still refuses unknown paths).
+pub(super) fn help_word_order() -> Result<(), String> {
+    let env = Environment::new()
+        .map_err(|e| e.to_string())?
+        .with_product_defaults();
+    let pairs = [
+        ("get gene", "gene get"),
+        ("search variant", "variant search"),
+        ("get variant", "variant get"),
+        ("get drug", "drug get"),
+        ("get drug approvals", "drug get approvals"),
+        ("search cell-line", "cell-line search"),
+        ("search cell-line", "cell_line search"),
+        ("get adverse-event", "adverse-event get"),
+        ("get adverse-event", "adverse_event get"),
+        ("variant population", "population variant"),
+        ("article citations", "citations article"),
+    ];
+    let mut frames = Vec::new();
+    for (index, (canonical, reversed)) in pairs.iter().enumerate() {
+        for (side, command) in [("canonical", canonical), ("reversed", reversed)] {
+            frames.push(request(
+                json!(format!("{index}:{side}")),
+                "tools/call",
+                json!({"name": "call_tool", "arguments": {"name": "help", "arguments": {"command": command}}}),
+            ));
+        }
+    }
+    for (id, command) in [
+        ("bad:unknown_verb", "unknown get"),
+        ("bad:unknown_section", "gene bogus_section"),
+    ] {
+        frames.push(request(
+            json!(id),
+            "tools/call",
+            json!({"name": "call_tool", "arguments": {"name": "help", "arguments": {"command": command}}}),
+        ));
+    }
+    let replies = exchange_with_globals(&env, &frames, &["--offline".into()])?;
+    for (index, (canonical, reversed)) in pairs.iter().enumerate() {
+        let left = reply(&replies, &json!(format!("{index}:canonical")))?;
+        let right = reply(&replies, &json!(format!("{index}:reversed")))?;
+        if left.pointer("/result/isError") != Some(&json!(false))
+            || right.pointer("/result/isError") != Some(&json!(false))
+            || left.pointer("/result/structuredContent")
+                != right.pointer("/result/structuredContent")
+        {
+            return Err(format!(
+                "help '{reversed}' must match help '{canonical}': left={left}, right={right}"
+            ));
+        }
+    }
+    for id in ["bad:unknown_verb", "bad:unknown_section"] {
+        let response = reply(&replies, &json!(id))?;
+        if response.pointer("/result/isError") != Some(&json!(true))
+            || response.pointer("/result/structuredContent/status") != Some(&json!("usage"))
+        {
+            return Err(format!("{id}: expected usage refusal, got {response}"));
+        }
+    }
+    Ok(())
 }

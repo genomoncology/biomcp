@@ -76,6 +76,7 @@ steps:
       /result/sections:
         - boxed_warning
         - indications_and_usage
+        - dosage_forms_and_strengths
         - contraindications
         - warnings_and_cautions
         - adverse_reactions
@@ -98,7 +99,7 @@ steps:
       /status: partial
       /result/first/submission: "SUPPL 26"
       /result/first/section: warnings_and_cautions
-      /result/sections: {count: 7}
+      /result/sections: {count: 8}
   - run: [get, drug, BLA761077, label-history, --find, Raynaud, --every-version, --limit, "2"]
     expect:
       /status: partial

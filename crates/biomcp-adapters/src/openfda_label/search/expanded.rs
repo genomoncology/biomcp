@@ -1,6 +1,6 @@
 //! A widened name group searched at the step its typed name selects, with exact-name hits in
 //! any letter case first and the step kept on later pages.
-use super::{Search, candidates, names};
+use super::{ScopedPage, Search, candidates, names, split_page, with_untagged};
 use crate::openfda_label::literal;
 use biomcp_fetch::{Leg, RequestError};
 use serde::{Deserialize, Serialize};
@@ -96,16 +96,30 @@ fn words(name: &str) -> String {
 pub fn search_expanded(
     leg: &Leg<'_>,
     group: &NameGroup,
+    untagged: Option<&NameGroup>,
     (limit, offset): (u32, u32),
     selected: Option<NameStep>,
 ) -> (Search, NameStep) {
-    let found = |step: NameStep, page: Result<super::Page, RequestError>| {
-        let page = super::super::with_empty_date(leg, page);
+    let step_page = |step: NameStep| match untagged {
+        Some(untagged) => with_untagged(
+            limit,
+            offset,
+            |l, o| group.page(leg, step, l, o),
+            |l, o| untagged.page(leg, step, l, o),
+        ),
+        None => group
+            .page(leg, step, limit, offset)
+            .map(ScopedPage::confirmed),
+    };
+    let found = |step: NameStep, found: Result<ScopedPage, RequestError>| {
+        let (page, confirmed_rows, application_types) = split_page(leg, found);
         if step == NameStep::Names {
             return (
                 Search {
                     page,
                     free_text: None,
+                    confirmed_rows,
+                    application_types,
                 },
                 step,
             );
@@ -114,6 +128,8 @@ pub fn search_expanded(
             Ok(term) => Search {
                 page,
                 free_text: Some(term),
+                confirmed_rows,
+                application_types,
             },
             Err(_) => Search {
                 page: Err(biomcp_fetch::bad_reply(
@@ -121,31 +137,30 @@ pub fn search_expanded(
                     Some(200),
                 )),
                 free_text: None,
+                confirmed_rows: 0,
+                application_types: None,
             },
         };
         (search, step)
     };
     if let Some(step) = selected {
-        return found(step, group.page(leg, step, limit, offset));
+        return found(step, step_page(step));
     }
-    let page = group.page(leg, NameStep::Names, limit, offset);
+    let page = step_page(NameStep::Names);
     let names_found = match &page {
         Err(_) => return found(NameStep::Names, page),
-        Ok(page) => page.window.total().is_some_and(|total| total > 0),
+        Ok(found) => found.page.window.total().is_some_and(|total| total > 0),
     };
     if names_found {
         return found(NameStep::Names, page);
     }
-    let page = group.page(leg, NameStep::Indication, limit, offset);
+    let page = step_page(NameStep::Indication);
     let settled = match &page {
         Err(_) => true,
-        Ok(page) => page.window.total().is_some_and(|total| total > 0),
+        Ok(found) => found.page.window.total().is_some_and(|total| total > 0),
     };
     if settled {
         return found(NameStep::Indication, page);
     }
-    found(
-        NameStep::Text,
-        group.page(leg, NameStep::Text, limit, offset),
-    )
+    found(NameStep::Text, step_page(NameStep::Text))
 }

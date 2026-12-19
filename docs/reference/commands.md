@@ -1442,6 +1442,7 @@ Options:
 
       --application-type <application_type>
           Filter by application type. For example, nda,bla excludes generics (ANDA).
+          On openFDA labels, matching labels with no application numbers follow marked not-stated.
 
       --disable-sources <disable-sources>
           Exclude source names or source terms groups. Example: --disable-sources civic.
@@ -1549,7 +1550,8 @@ Options apply to every listed source unless noted.
 Paging: --limit and --offset.
 
 - `--applicant`: Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results. Value form: string; example: 'ALNYLAM PHARMS INC'; only with --source drugsfda.
-- `--application-type`: Filter by application type. For example, nda,bla excludes generics (ANDA). Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda.
+- `--application-type`: Filter by application type. For example, nda,bla excludes generics (ANDA).
+On openFDA labels, matching labels with no application numbers follow marked not-stated. Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda.
 - `--approved-from`: Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.
 Without a name or applicant, lists every approval in range, newest first. Value form: string; example: 2026-11-23; only with --source drugsfda.
 - `--approved-to`: Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: 2026-11-24; only with --source drugsfda.
@@ -1561,7 +1563,7 @@ Without a name or applicant, lists every approval in range, newest first. Value 
 - `--initiated-from`: Earliest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-01-01; only with --source fda-drug-recall.
 - `--initiated-to`: Latest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-12-31; only with --source fda-drug-recall.
 - `--limit`: Rows per page. Purple Book product summaries always return the full roster. Value form: integer; example: 1.
-- `--mechanism-of-action`: Exact Mechanism of Action wording. No synonyms or drug class inference. Value form: string; example: 'Janus kinase'; only with --source openfda-label.
+- `--mechanism-of-action`: Exact Mechanism of Action wording. No synonyms or drug class inference. Value form: string; example: CD3; only with --source openfda-label.
 - `--name-selector`: ChEMBL name to match. Default: preferred name. Value form: string; example: preferred; only with --source chembl.
 - `--name-snapshot`: Reuse the first page’s name token with unchanged filters. Value form: string; example: <name-snapshot> (syntax; replace the placeholder with your retained value).
 - `--offset`: Rows to skip. Purple Book applies this only to presentation rows. Value form: integer; example: --offset 1.
@@ -3437,8 +3439,9 @@ Options:
           Comma-separated. Omit to list fields.
           Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.
           warnings_and_precautions reads warnings_and_cautions.
-          For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,
-          warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.
+          For Drugs@FDA history: boxed_warning, indications_and_usage, dosage_forms_and_strengths,
+          contraindications, warnings_and_cautions, adverse_reactions, drug_interactions or
+          use_in_specific_populations (comma-separated).
           Only with section label or label-history.
 
       --partner <partner>
@@ -3494,8 +3497,9 @@ Form: get drug INPUT...; not --input.
 Comma-separated. Omit to list fields.
 Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.
 warnings_and_precautions reads warnings_and_cautions.
-For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,
-warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.
+For Drugs@FDA history: boxed_warning, indications_and_usage, dosage_forms_and_strengths,
+contraindications, warnings_and_cautions, adverse_reactions, drug_interactions or
+use_in_specific_populations (comma-separated).
 Only with section label or label-history. Value form: string; example: --label-section warnings_and_cautions.
 - `--partner`: Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.
 Only with section interactions. Value form: string; example: --partner DDInter9005; only with --source ddinter.
@@ -5603,7 +5607,7 @@ Options:
           [possible values: json, md]
 
       --detail[=<detail>]
-          Read source ancestry groups, preserving overlapping groups individually.
+          Read source ancestry groups; overlaps stay separate.
 
           [default: false]
           [possible values: true, false]
@@ -5646,7 +5650,7 @@ Options apply to every listed source unless noted.
 Paging: --limit and --offset.
 
 - `--build`: Explicit source assembly when required by identity input. Value form: string; example: --build GRCh38.
-- `--detail`: Read source ancestry groups, preserving overlapping groups individually. Value form: boolean; example: --detail.
+- `--detail`: Read source ancestry groups; overlaps stay separate. Value form: boolean; example: --detail.
 - `input`: Exact published allele identity; ambiguous candidates must first be selected.
 Form: variant population INPUT; not --input.
 - `--limit`: Maximum rows per page. Value form: integer; example: --limit 3.

@@ -123,13 +123,24 @@ fn read_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
                 Ok(application) => application,
                 Err(_) => return vec![super::rejected_input(query.source(), "input", found)],
             };
-            if let Some(recovered) = super::openfda_label::recover(
+            match super::openfda_label::recover(
                 &within(cx, deadline.remaining()),
                 queries,
                 biomcp_adapters::dailymed::Filter::Application(&application),
                 &mut found,
             ) {
-                return recovered;
+                super::openfda_label::Recovery::Answered(recovered) => return recovered,
+                super::openfda_label::Recovery::Absent => {}
+                super::openfda_label::Recovery::Failed { dailymed, local } => {
+                    found.local = found.local.or(local);
+                    if let Some(source) = found.sources.first_mut() {
+                        source.guide(format!(
+                            "openFDA does not carry this label, and DailyMed could not be read. Search DailyMed: https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query={application}"
+                        ));
+                    }
+                    found.sources.push(dailymed);
+                    status::item(&mut found, false, true, false);
+                }
             }
         } else {
             choices(queries, &mut found);

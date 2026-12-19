@@ -86,6 +86,7 @@ pub(super) fn header(row: &raw::Medicine, problems: &mut crate::mapped::Problems
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
+        application_type_status: None,
         identity: {
             let mut record = biodata::DrugIdentity::new(
                 row.id.clone(),

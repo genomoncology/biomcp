@@ -179,7 +179,8 @@ pub struct DrugLabelHistoryPart {
     /// Label versions listed newest first without opening label PDFs, when `--find` is omitted.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     pub history: Box<[LabelVersionSummary]>,
-    /// Supported sections searched when `--find` is given without `--label-section`.
+    /// Sections searched or requested when multiple sections are selected, or all supported
+    /// sections when `--find` is given without `--label-section`.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     pub sections: Box<[LabelHistorySection]>,
 }

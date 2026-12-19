@@ -45,23 +45,61 @@ pub(super) fn check() -> Result<(), String> {
             json!({"name":name,"arguments":arguments}),
         )?;
         let direct = call(&full, name, arguments)?;
-        if routed != direct || routed.get("isError") != Some(&json!(is_error)) {
-            return Err(format!(
-                "dispatched trial reply differs from direct reply: {routed} vs {direct}"
-            ));
-        }
-        let content = routed
-            .get("structuredContent")
-            .ok_or("missing structured reply")?;
-        let schema = dispatcher
-            .get("outputSchema")
-            .ok_or("missing dispatcher output schema")?;
-        jsonschema::validator_for(schema)
-            .map_err(|error| error.to_string())?
-            .validate(content)
-            .map_err(|error| error.to_string())?;
+        check_dispatched_reply(dispatcher, name, &routed, &direct, is_error)?;
     }
     Ok(())
+}
+
+fn check_dispatched_reply(
+    dispatcher: &Value,
+    name: &str,
+    routed: &Value,
+    direct: &Value,
+    is_error: bool,
+) -> Result<(), String> {
+    if routed.get("isError") != Some(&json!(is_error)) {
+        return Err(format!(
+            "dispatched trial isError mismatch: {routed} vs {direct}"
+        ));
+    }
+    if is_error {
+        let expected_lookup = json!({
+            "kind": "configure",
+            "name": "search_tools",
+            "arguments": {"name": name}
+        });
+        if routed.pointer("/structuredContent/next/0") != Some(&expected_lookup) {
+            return Err(format!(
+                "compact usage refusal must offer {expected_lookup} first: {routed}"
+            ));
+        }
+        let mut without_lookup = routed
+            .get("structuredContent")
+            .cloned()
+            .ok_or("missing structured reply")?;
+        if let Some(steps) = without_lookup.get_mut("next").and_then(Value::as_array_mut) {
+            steps.remove(0);
+        }
+        if Some(&without_lookup) != direct.get("structuredContent") {
+            return Err(format!(
+                "dispatched trial usage reply differs beyond search_tools step: {routed} vs {direct}"
+            ));
+        }
+    } else if routed != direct {
+        return Err(format!(
+            "dispatched trial reply differs from direct reply: {routed} vs {direct}"
+        ));
+    }
+    let content = routed
+        .get("structuredContent")
+        .ok_or("missing structured reply")?;
+    let schema = dispatcher
+        .get("outputSchema")
+        .ok_or("missing dispatcher output schema")?;
+    jsonschema::validator_for(schema)
+        .map_err(|error| error.to_string())?
+        .validate(content)
+        .map_err(|error| error.to_string())
 }
 
 fn check_compact_drug_discovery(compact: &Server, search: &str) -> Result<(), String> {

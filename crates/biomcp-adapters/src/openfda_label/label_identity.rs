@@ -6,7 +6,10 @@ impl super::Record {
     /// sharing one name (an oral tablet, a topical solution) can be told apart. openFDA label
     /// records carry no structured dosage form.
     pub fn label_header(&self) -> Result<DrugHeader, RequestError> {
-        let mut header = self.0.header().map_err(super::map::unreadable)?;
+        let mut header = self
+            .0
+            .header()
+            .map_err(super::map::unreadable_from(self.0.source))?;
         header.route = self
             .0
             .openfda

@@ -26,7 +26,7 @@ biomcp variant population [OPTIONS] <input>
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
 | `--build` | string | no |  | `GRCh37`, `GRCh38` | Explicit source assembly when required by identity input. Value form: string; example: --build GRCh38. |
-| `--detail` | boolean | no |  |  | Read source ancestry groups, preserving overlapping groups individually. Value form: boolean; example: --detail. |
+| `--detail` | boolean | no |  |  | Read source ancestry groups; overlaps stay separate. Value form: boolean; example: --detail. |
 | `--limit` | integer | no | min 1, max 200 |  | Maximum rows per page. Value form: integer; example: --limit 3. |
 | `--offset` | integer | no | min 0 |  | Source rows to skip. Value form: integer; example: --offset 10. |
 | `--resolver` | string | no |  | `car`, `mutalyzer`, `variantvalidator` | Resolver for reference-qualified input. Value form: string; example: --resolver variantvalidator. |

@@ -95,7 +95,7 @@
       "x-required-component": "drugsfda"
     },
     "application_type": {
-      "description": "Filter by application type. For example, nda,bla excludes; help search drug\nFilter by application type. For example, nda,bla excludes generics (ANDA).",
+      "description": "Filter by application type. For example, nda,bla excludes; help search drug\nFilter by application type. For example, nda,bla excludes generics (ANDA).\nOn openFDA labels, matching labels with no application numbers follow marked not-stated.",
       "items": {
         "$ref": "#/$defs/LabelApplicationType"
       },

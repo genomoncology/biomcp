@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search drug
 kind: reference
-verified: 2026-12-18
+verified: 2026-12-19
 ---
 
 Search drugs and medicines by name, source label indication or mechanism of action. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, fda-safety-signals, fda-withdrawn-approvals, mychem, openfda-label, opentargets, purple-book, who-eml, who-pq.
@@ -26,7 +26,7 @@ biomcp search drug [OPTIONS] [query]
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
 | `--applicant` | string | no |  |  | Case-insensitive sponsor_name prefix. Matches listed sponsors. A drug name narrows results. Value form: string; example: 'ALNYLAM PHARMS INC'; only with --source drugsfda. |
-| `--application-type` | array | no |  | `nda`, `anda`, `bla` | Filter by application type. For example, nda,bla excludes generics (ANDA). Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda. |
+| `--application-type` | array | no |  | `nda`, `anda`, `bla` | Filter by application type. For example, nda,bla excludes generics (ANDA).<br />On openFDA labels, matching labels with no application numbers follow marked not-stated. Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda. |
 | `--approved-from` | string | no |  |  | Earliest original_approval (inclusive, YYYY, YYYY-MM or YYYY-MM-DD). Counts matches in range.<br />Without a name or applicant, lists every approval in range, newest first. Value form: string; example: 2026-11-23; only with --source drugsfda. |
 | `--approved-to` | string | no |  |  | Latest original_approval. Inclusive (YYYY, YYYY-MM or YYYY-MM-DD). Value form: string; example: 2026-11-24; only with --source drugsfda. |
 | `--classification` | string | no |  | `Class I`, `Class II`, `Class III` | FDA recall classification. Value form: string; example: 'Class II'; only with --source fda-drug-recall. |
@@ -37,7 +37,7 @@ biomcp search drug [OPTIONS] [query]
 | `--initiated-from` | string | no |  |  | Earliest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-01-01; only with --source fda-drug-recall. |
 | `--initiated-to` | string | no |  |  | Latest recall initiation day, inclusive (YYYY-MM-DD). Value form: string; example: 2024-12-31; only with --source fda-drug-recall. |
 | `--limit` | integer | no | min 1, max 50 |  | Rows per page. Purple Book product summaries always return the full roster. Value form: integer; example: 1. |
-| `--mechanism-of-action` | string | no |  |  | Exact Mechanism of Action wording. No synonyms or drug class inference. Value form: string; example: 'Janus kinase'; only with --source openfda-label. |
+| `--mechanism-of-action` | string | no |  |  | Exact Mechanism of Action wording. No synonyms or drug class inference. Value form: string; example: CD3; only with --source openfda-label. |
 | `--name-selector` | string | no |  | `preferred`, `synonym` | ChEMBL name to match. Default: preferred name. Value form: string; example: preferred; only with --source chembl. |
 | `--name-snapshot` | string | no |  |  | Reuse the first page’s name token with unchanged filters. Value form: string; example: &lt;name-snapshot&gt; (syntax; replace the placeholder with your retained value). |
 | `--offset` | integer | no | min 0 |  | Rows to skip. Purple Book applies this only to presentation rows. Value form: integer; example: --offset 1. |

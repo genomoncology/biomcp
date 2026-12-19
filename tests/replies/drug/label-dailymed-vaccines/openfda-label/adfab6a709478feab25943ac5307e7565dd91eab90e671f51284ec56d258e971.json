@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Arexvy",
+  "exchanges": [
+    {
+      "fetched": 1797685000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 13,
+              "published_date": "Aug 10, 2026",
+              "title": "AREXVY (RESPIRATORY SYNCYTIAL VIRUS VACCINE RECOMBINANT, ADJUVANTED) KIT [GLAXOSMITHKLINE BIOLOGICALS SA]",
+              "setid": "1e50f275-002e-413f-a840-66ee3cb3740c"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 18, 2026 07:52:36PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Arexvy",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

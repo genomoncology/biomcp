@@ -1,0 +1,49 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797685242,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 4
+            }
+          },
+          "results": [
+            {
+              "id": "cc3e8671-e1bd-494e-bedb-de8dc0e2f482",
+              "set_id": "6a2b6dc2-48bd-4da7-a611-bc6bae2893c8",
+              "version": "4",
+              "effective_time": "20260629",
+              "openfda": {},
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Mosunetuzumab-axgb is a T-cell engaging bispecific antibody that binds to the CD3 receptor expressed on the surface of T-cells and CD20 expressed on the surface of lymphoma cells and some healthy B-lineage cells. In vitro, mosunetuzumab-axgb activated T-cells, caused the release of proinflammatory cytokines, and induced lysis of B-cells."
+              ],
+              "spl_product_data_elements": [
+                "Lunsumio Velo Mosunetuzumab MOSUNETUZUMAB MOSUNETUZUMAB HISTIDINE ACETIC ACID SUCROSE POLYSORBATE 20 METHIONINE WATER Lunsumio Velo Mosunetuzumab MOSUNETUZUMAB MOSUNETUZUMAB HISTIDINE ACETIC ACID SUCROSE POLYSORBATE 20 METHIONINE WATER"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 5 mg/0.5 mL Vial Carton NDC 50242-177-01 Lunsumio Velo\u2122 (mosunetuzumab-axgb) Injection 5 mg/0.5 mL For Subcutaneous Use Only. Single-Dose Vial. Discard Unused Portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. 1 vial Rx only Genentech 11027680 PRINCIPAL DISPLAY PANEL - 5 mg/0.5 mL Vial Carton",
+                "PRINCIPAL DISPLAY PANEL - 45 mg/mL Vial Carton NDC 50242-201-01 Lunsumio Velo\u2122 (mosunetuzumab-axgb) Injection 45 mg/mL For Subcutaneous Use Only. Single-Dose Vial. Discard Unused Portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. 1 vial Rx only Genentech 11027612 PRINCIPAL DISPLAY PANEL - 45 mg/mL Vial Carton"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

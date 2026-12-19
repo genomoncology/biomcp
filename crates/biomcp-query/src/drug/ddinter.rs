@@ -13,6 +13,8 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         (DrugPage {
             items: Box::default(),
             total: None,
+            application_type_matched: None,
+            application_type_not_stated: None,
         })
         .with_query(query.clone()),
     );
@@ -39,6 +41,8 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
                 .take(query.limit() as usize)
                 .collect(),
             total: Some(total),
+            application_type_matched: None,
+            application_type_not_stated: None,
         };
         searched(query, cx.fresh, page, &mut out);
     }

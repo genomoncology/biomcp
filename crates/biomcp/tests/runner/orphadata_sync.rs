@@ -7,7 +7,7 @@ use std::path::Path;
 const SYNTHETIC: &str = "disease/orphadata-synthetic";
 const ORPHANET_ID: &str = "disease/orphanet-id";
 
-const NJDBOR_PRODUCT1_XML: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
+pub(super) const NJDBOR_PRODUCT1_XML: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 <NJDBOR date="2026-12-14 10:53:03" version="1.15 [2026-12-13]" copyright="Orphanet (c) 2026" dbserver="synthetic">
   <Availability>
     <Licence>
@@ -288,7 +288,7 @@ const DRIFT_RENAMED_SOURCE_XML: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 </NJDBOR>"#;
 
 pub(super) fn trials() -> Vec<Trial> {
-    vec![
+    let mut trials = vec![
         super::transcript::trial("disease-orphadata/other-licence-keeps-set", || {
             other_licence().map_err(Into::into)
         }),
@@ -301,7 +301,9 @@ pub(super) fn trials() -> Vec<Trial> {
         super::transcript::trial("disease-orphadata/schema-drift-refused", || {
             schema_drift_refused().map_err(Into::into)
         }),
-    ]
+    ];
+    trials.extend(super::orphadata_api::trials());
+    trials
 }
 
 fn other_licence() -> Result<(), String> {
@@ -655,7 +657,7 @@ fn replace_product9(dest: &Path, prev_xml: &str, ages_xml: &str) -> Result<(), S
 }
 
 /// Runs one command and returns its JSON reply whatever its exit, which the caller judges.
-fn run(env: &Environment, args: Vec<String>) -> Result<Value, String> {
+pub(super) fn run(env: &Environment, args: Vec<String>) -> Result<Value, String> {
     let output = env
         .command(env!("CARGO_BIN_EXE_biomcp"), &args)
         .output()

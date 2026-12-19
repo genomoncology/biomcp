@@ -45,7 +45,7 @@ pub fn to_diseases(reply: &[u8]) -> Result<Vec<Disease>, crate::ConvertError> {
             record: crate::mapped::record(&id),
             list: Vec::new(),
         };
-        diseases.push(row.disease(id, &mut cx));
+        diseases.push(row.disease(id, &format!("{BASE}{PATH}"), &mut cx));
     }
     Ok(diseases)
 }
@@ -83,7 +83,7 @@ fn digits(value: &str) -> bool {
 
 impl Native {
     /// The disease this disorder states; the public conversion and the card share it.
-    fn disease(&self, id: Curie, cx: &mut Problems) -> Disease {
+    pub(super) fn disease(&self, id: Curie, url: &str, cx: &mut Problems) -> Disease {
         {
             let mut record = Disease::new(
                 {
@@ -92,19 +92,19 @@ impl Native {
                     record.label = cx.text("Name", self.name.as_deref());
                     record
                 },
-                self.attribution(cx),
+                self.attribution(url, cx),
             );
             record.disorder_type = cx.text("DisorderType", self.disorder_type.as_deref());
             record
         }
     }
-    fn attribution(&self, cx: &mut Problems) -> Attribution {
+    fn attribution(&self, url: &str, cx: &mut Problems) -> Attribution {
         {
             let mut converted = Attribution::new(biomcp_types::Source::Orphadata.text());
             converted.record = cx.record.clone();
             converted.release = cx.text("JDBOR.date", Some(&self.date));
             converted.version = cx.text("JDBOR.version", self.version.as_deref());
-            converted.url = cx.text("url", Some(&format!("{BASE}{PATH}")));
+            converted.url = cx.text("url", Some(url));
             converted
         }
     }
@@ -143,6 +143,11 @@ pub(super) fn state(leg: &Leg<'_>) -> Result<biomcp_types::LocalBundleState, Req
     leg.stored_bundle_state(&FILE)
 }
 
+/// Whether the product 1 cross-reference file is already stored locally.
+pub fn xrefs_stored(leg: &Leg<'_>) -> Result<bool, RequestError> {
+    Ok(leg.stored_bundle_state(&FILE)? != biomcp_types::LocalBundleState::Missing)
+}
+
 fn disorder_rows(
     leg: &Leg<'_>,
     id: &Curie,
@@ -163,11 +168,12 @@ pub fn card(leg: &Leg<'_>, id: &Curie) -> Result<Mapped<Option<DiseaseCard>>, Re
         record: crate::mapped::record(&returned_id),
         list: crate::mapped::bundle_problems(FILE.spec.source, &info),
     };
+    let url = format!("{BASE}{PATH}");
     let value = rows.first().map(|row| DiseaseCard {
         requested_id: id.clone(),
         returned_id: returned_id.clone(),
         alias: None,
-        disease: row.disease(returned_id.clone(), &mut cx),
+        disease: row.disease(returned_id.clone(), &url, &mut cx),
         sections: Box::new([DiseaseSection::Prevalence]),
         components: Box::default(),
     });
@@ -186,28 +192,38 @@ pub fn omim_xrefs(leg: &Leg<'_>, id: &Curie) -> Result<Mapped<Vec<DiseaseRelatio
         problems: crate::mapped::bundle_problems(FILE.spec.source, &info),
         refusals: crate::bundle_mapping::bundle_refusals(&info),
     };
+    let url = format!("{BASE}{PATH}");
     for row in rows {
-        let mut cx = Problems {
-            source: FILE.spec.source,
-            record: crate::mapped::record(&subject_id),
-            list: Vec::new(),
-        };
-        let subject = {
-            let mut record = DiseaseEndpoint::new(subject_id.clone());
-            record.label = cx.text("Name", row.name.as_deref());
-            record
-        };
-        let attribution = row.attribution(&mut cx);
-        for mapping in row.omim {
-            if let Some(relation) = relation(mapping, &subject, &attribution, &mut cx) {
-                mapped.value.push(relation);
-            } else {
-                mapped.refusals = crate::Refusal::Refused;
-            }
-        }
-        mapped.problems.extend(cx.list);
+        push_omim_relations(&mut mapped, &subject_id, row, &url);
     }
     Ok(mapped)
+}
+
+pub(super) fn push_omim_relations(
+    mapped: &mut Mapped<Vec<DiseaseRelation>>,
+    subject_id: &Curie,
+    row: Native,
+    url: &str,
+) {
+    let mut cx = Problems {
+        source: biomcp_types::Source::Orphadata,
+        record: crate::mapped::record(subject_id),
+        list: Vec::new(),
+    };
+    let subject = {
+        let mut record = DiseaseEndpoint::new(subject_id.clone());
+        record.label = cx.text("Name", row.name.as_deref());
+        record
+    };
+    let attribution = row.attribution(url, &mut cx);
+    for mapping in row.omim {
+        if let Some(relation) = relation(mapping, &subject, &attribution, &mut cx) {
+            mapped.value.push(relation);
+        } else {
+            mapped.refusals = crate::Refusal::Refused;
+        }
+    }
+    mapped.problems.extend(cx.list);
 }
 
 fn relation(

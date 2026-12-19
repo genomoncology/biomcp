@@ -190,6 +190,7 @@ fn join(
     extras: &[biomcp_adapters::Mapped<mygene::GeneExtras>],
     ids: &[biodata::NcbiGeneId],
     problems: &mut Vec<Problem>,
+    notices: &mut Vec<String>,
 ) {
     let Some(GeneResolution::Resolved { gene, .. }) = &mut item.answer else {
         return;
@@ -205,7 +206,14 @@ fn join(
         .filter(|extra| extra.value.hgnc_id == Some(gene.hgnc_id) && extra.value.entrez_id == id)
     {
         gene.summary = extra.value.summary.clone();
-        gene.spans = extra.value.spans.clone();
+        let filtered =
+            super::spans::filter(&gene.symbol, gene.location.as_ref(), &extra.value.spans);
+        gene.spans = filtered.spans;
+        for notice in filtered.notices {
+            if !notices.contains(&notice) {
+                notices.push(notice);
+            }
+        }
         if extra.refusals == biomcp_adapters::Refusal::Refused {
             item.status = crate::status::item_status(true, false, true);
         }
@@ -415,12 +423,13 @@ fn mygene_join(
 ) -> Vec<Incomplete> {
     let mut error = None;
     let mut missing = Vec::new();
+    let mut notices = Vec::new();
     for batch in batches {
         status::append(problems, batch.problems);
         match batch.result {
             Ok(extras) => {
                 for item in &mut *items {
-                    join(item, &extras, &batch.ids, problems);
+                    join(item, &extras, &batch.ids, problems, &mut notices);
                 }
             }
             Err(failure) => {
@@ -437,6 +446,9 @@ fn mygene_join(
         }
     }
     let mut source = status::source(Source::MyGene, report, error);
+    for notice in notices {
+        source.guide(notice);
+    }
     if source.state == SourceState::Stale {
         for item in items {
             if matches!(&item.answer, Some(GeneResolution::Resolved { gene, .. }) if gene.entrez_id.is_some())

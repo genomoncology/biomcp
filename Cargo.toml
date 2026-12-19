@@ -37,7 +37,7 @@ debug = false
 lopdf = { version = "=0.47.0", default-features = false }
 biomcp-test-support = { version = "=1.0.0", path = "crates/biomcp-test-support" }
 # Pin BioData at an exact commit; it is 1.0.0-dev until its first release.
-biodata = { version = "=1.0.0-dev.1", git = "https://github.com/genomoncology/biodata", rev = "3d2e7d1f61f7ff411d04c0342332f606bd8b9050", features = ["schema"] }
+biodata = { version = "=1.0.0-dev.1", git = "https://github.com/genomoncology/biodata", rev = "f7ca318d8d2ccfdbbef1d6c78b979a0c9eb3ac75", features = ["schema"] }
 biomcp-adapters = { version = "=1.0.0", path = "crates/biomcp-adapters", default-features = false }
 biomcp-decode = { version = "=1.0.0", path = "crates/biomcp-decode" }
 biomcp-fetch = { version = "=1.0.0", path = "crates/biomcp-fetch" }

@@ -49,6 +49,7 @@ impl SourceSpec {
             publisher: false,
             byte_limit: None,
             json_rejections: false,
+            json_server_rejections: false,
             json_absence: false,
             json_see_other: false,
             exact_count: false,
@@ -112,6 +113,7 @@ pub struct Endpoint {
     pub(crate) publisher: bool,
     pub(crate) byte_limit: Option<u64>,
     pub(crate) json_rejections: bool,
+    pub(crate) json_server_rejections: bool,
     pub(crate) json_absence: bool,
     pub(crate) json_see_other: bool,
     pub(crate) exact_count: bool,
@@ -247,6 +249,12 @@ impl Endpoint {
     /// The reply type must check both success and rejection schemas. Other statuses retain normal retry semantics.
     pub const fn json_rejections(mut self) -> Self {
         self.json_rejections = true;
+        self
+    }
+    /// Decode a typed JSON HTTP 500 input-rejection envelope when `Reply::check_status(500)` accepts it.
+    /// Any other HTTP 500 retains normal unavailable and retry semantics and is never cached.
+    pub const fn json_server_rejections(mut self) -> Self {
+        self.json_server_rejections = true;
         self
     }
     /// Decode a typed JSON HTTP 303 body without following the Location header.

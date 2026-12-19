@@ -34,7 +34,7 @@ struct Fields<R: ResolverChoice = VariantResolver> {
     /// Explicit source assembly when required by identity input.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     build: Option<Build>,
-    /// Read source ancestry groups, preserving overlapping groups individually.
+    /// Read source ancestry groups; overlaps stay separate.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     detail: bool,
     /// Maximum rows per page.

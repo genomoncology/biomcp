@@ -1,0 +1,39 @@
+feature: trial-results
+story: When more than 20 posted outcomes remain off a results page, BioMCP lists the first 20 primary-first with type and time frame, reports the count left unlisted, and offers the find step before the page step over CLI and typed MCP (1603).
+live_check: public
+replay: trial/get/NCT03511664
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT03511664, results, --limit, "1"]
+    max_bytes: 20000
+    expect:
+      /status: complete
+      /result/items/0/sections/results/data/items: {count: 1}
+      /result/items/0/sections/results/data/items/0/data/type: PRIMARY
+      /result/items/0/sections/results/data/remaining_outcomes/total: 30
+      /result/items/0/sections/results/data/remaining_outcomes/not_listed: 10
+      /result/items/0/sections/results/data/remaining_outcomes/items: {count: 20}
+      /result/items/0/sections/results/data/remaining_outcomes/items/0/type: PRIMARY
+      /result/items/0/sections/results/data/remaining_outcomes/items/0/title: "Overall Survival (OS)"
+      /result/items/0/sections/results/data/remaining_outcomes/items/1/type: SECONDARY
+      /next/0/kind: configure
+      /next/0/args: [get, trial, NCT03511664, results, --find, "<TEXT>"]
+      /next/1/kind: page
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {id: [NCT03511664], section: [results], limit: 1}
+    max_bytes: 20000
+    expect:
+      /status: complete
+      /result/items/0/sections/results/data/items: {count: 1}
+      /result/items/0/sections/results/data/remaining_outcomes/total: 30
+      /result/items/0/sections/results/data/remaining_outcomes/not_listed: 10
+      /result/items/0/sections/results/data/remaining_outcomes/items: {count: 20}
+      /result/items/0/sections/results/data/remaining_outcomes/items/0/type: PRIMARY
+      /next/0/kind: configure
+      /next/0/name: trial
+      /next/0/arguments/get/find: "<TEXT>"
+      /next/1/kind: page

@@ -36,3 +36,5 @@ The synthetic GWAS zero, positive and error recordings use the sorted request id
 `clinvar-no-record` also retains the MyVariant identity fields from the rs121917919 lookup, which uses the same gnomAD request as the ClinVar case.
 
 `zero-count` supplies a synthetic record for the existing CA123643 request with exome AC 0 and AN 100 to distinguish source-reported counts from a no-record answer.
+
+1591 extends the gnomAD variant request with `hemizygote_count`, per-group `homozygote_count` and `hemizygote_count`, and `joint { filters populations { id ac an homozygote_count hemizygote_count } }`. Existing gnomAD variant recordings are rebound to the updated GraphQL POST request identity with their exchanges unchanged, except `homozygotes-joint` which is refreshed from the 2026-12-19 public gnomAD capture for `1-11796321-G-A`. `hemizygotes` contains actual public gnomAD v4 replies captured on 2026-12-19 for `X-101398432-C-A` (X-linked), `1-11796321-G-A` (autosomal), and `12-120291838-T-C` (genome-only); their response SHA-256 digests are recorded in `hemizygotes/source-binding.json`.

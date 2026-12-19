@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761435s000lbl.pdf",
+  "exchanges": [
+    {
+      "fetched": 1797600000,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "c093f1b29a1aa335aa947f596add551656355d46cb7e443cd9c9b4eba5e857f7-0.bin"
+      }
+    }
+  ]
+}

@@ -32,6 +32,19 @@ struct Fields<H = String> {
 fn limit() -> u32 {
     10
 }
+fn needs_version(input: &str) -> bool {
+    let Some((reference, rest)) = input.split_once(':') else {
+        return false;
+    };
+    let split = reference.find('(').unwrap_or(reference.len());
+    let (accession, suffix) = reference.split_at(split);
+    let base = accession
+        .split_once('.')
+        .map_or(accession, |(base, _)| base);
+    format!("{base}.1{suffix}:{rest}")
+        .parse::<HgvsText>()
+        .is_ok()
+}
 crate::query::validation::checked_query!(VariantNormalize, Fields);
 impl TryFrom<Fields> for VariantNormalize {
     type Error = super::gene::QueryInvalid;
@@ -43,8 +56,12 @@ impl TryFrom<Fields> for VariantNormalize {
             return Err(super::gene::QueryInvalid::new(&["hgvs"]));
         }
         let hgvs = VariantInput::new(&f.hgvs).map_err(|_| {
-            super::gene::QueryInvalid::new(&["hgvs"])
-                .with_message(crate::ErrorMessage::VariantNormalizeRoute)
+            let message = if needs_version(&f.hgvs) {
+                crate::ErrorMessage::VariantNormalizeVersion
+            } else {
+                crate::ErrorMessage::VariantNormalizeRoute
+            };
+            super::gene::QueryInvalid::new(&["hgvs"]).with_message(message)
         })?;
         if !(hgvs.hgvs().is_some()
             || f.source == NormalizationSource::Car

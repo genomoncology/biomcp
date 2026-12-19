@@ -77,7 +77,9 @@ pub(super) struct Coordinate {
 }
 impl Reply for Allele {
     fn check_status(&self, status: u16) -> Result<(), BadReply> {
-        if (200..300).contains(&status) || matches!(status, 400 | 422) && self.error_type.is_some()
+        if (200..300).contains(&status)
+            || matches!(status, 400 | 422) && self.error_type.is_some()
+            || status == 500 && self.unknown_reference().is_some()
         {
             Ok(())
         } else {
@@ -134,6 +136,16 @@ pub(super) struct Hgvs {
 }
 
 impl Allele {
+    /// CAR reports an unknown reference accession as HTTP 500 `InternalServerError`
+    /// with an `"Unknown reference: ..."` message.
+    pub(super) fn unknown_reference(&self) -> Option<&str> {
+        (self.error_type.as_ref().map(Text::as_str) == Some("InternalServerError"))
+            .then(|| self.message.as_ref().and_then(Field::as_ref))
+            .flatten()
+            .map(biodata::SourceText::as_str)
+            .filter(|message| message.starts_with("Unknown reference:"))
+    }
+
     pub(super) fn identity(
         &self,
         expected: Option<&str>,

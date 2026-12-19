@@ -12,6 +12,8 @@ biodata::canonical_enum! {
         BoxedWarning => "boxed_warning",
         /// Section 1, Indications and Usage.
         IndicationsAndUsage => "indications_and_usage",
+        /// Section 3, Dosage Forms and Strengths.
+        DosageFormsAndStrengths => "dosage_forms_and_strengths",
         /// Section 4, Contraindications.
         Contraindications => "contraindications",
         /// Section 5, Warnings and Precautions; WARNINGS and PRECAUTIONS in older labels.
@@ -122,7 +124,7 @@ fn valid(
             super::DrugSection::LabelHistory | super::DrugSection::Approvals
         )
     });
-    allowed && drugsfda && (section.is_none() || self::section(section).is_some())
+    allowed && drugsfda && (section.is_none() || self::sections(section).is_some())
 }
 
 /// Validate the selectors and allow offsets on ordered pages.
@@ -140,14 +142,14 @@ pub(super) fn checked(
             )
         });
     // A label-history search requires --every-version (or --limit) with --offset;
-    // any unsupported --label-section names the seven supported sections.
+    // any unsupported --label-section names the supported sections.
     if history_group {
         use crate::ErrorMessage::{
             LabelHistoryOffset, LabelHistoryOffsetSection, LabelHistorySectionUnknown,
         };
         let searching = !options.0.is_empty();
         let offset = searching && offset.is_some() && !options.1 && limit.is_none();
-        let unknown = options.2.is_some() && section(options.2).is_none();
+        let unknown = options.2.is_some() && self::sections(options.2).is_none();
         let refused: Option<(&[&str], _)> = match (offset, unknown) {
             (true, true) => Some((
                 &["section_offset", "every_version", "label_section"],
@@ -177,9 +179,21 @@ pub(super) fn checked(
     Ok(())
 }
 
-/// The label-history section a `--label-section` value names.
-pub(super) fn section(value: Option<&Text>) -> Option<LabelHistorySection> {
-    value.and_then(|s| super::openfda_label_field(s.as_str())?.parse().ok())
+/// The label-history sections a `--label-section` value names, deduplicated in caller order.
+pub(super) fn sections(value: Option<&Text>) -> Option<Vec<LabelHistorySection>> {
+    let value = value?;
+    let mut out = Vec::new();
+    for raw in value.as_str().split(',') {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        let parsed: LabelHistorySection = super::openfda_label_field(trimmed)?.parse().ok()?;
+        if !out.contains(&parsed) {
+            out.push(parsed);
+        }
+    }
+    (!out.is_empty()).then_some(out)
 }
 
 /// Label versions listed for an application, or the version in which searched text first appears.
@@ -225,7 +239,8 @@ pub struct DrugLabelHistory {
     /// Label versions listed newest first without opening label PDFs, when `--find` is omitted.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     pub history: Box<[LabelVersionSummary]>,
-    /// Supported sections searched when `--find` is given without `--label-section`.
+    /// Sections searched or requested when multiple sections are selected, or all supported
+    /// sections when `--find` is given without `--label-section`.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     pub sections: Box<[LabelHistorySection]>,
 }
@@ -245,6 +260,9 @@ pub struct LabelVersion {
     pub record: DrugLabelVersion,
     /// What reading this version found.
     pub state: LabelVersionState,
+    /// Sections that could not be read in this version when other searched sections were read.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub unread_sections: Box<[LabelHistorySection]>,
 }
 
 impl std::ops::Deref for LabelVersion {
@@ -261,7 +279,7 @@ pub struct LabelVersionMatch {
     /// The version.
     #[serde(flatten)]
     pub version: LabelVersion,
-    /// The section in which the match was found when searching every supported section.
+    /// The section in which the match was found when searching more than one section.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub section: Option<LabelHistorySection>,
     /// The subsection heading above the first match, as the label's contents name it, such as

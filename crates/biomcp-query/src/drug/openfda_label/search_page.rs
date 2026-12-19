@@ -10,6 +10,7 @@ pub(super) fn apply(
     cx: &Ctx<'_>,
     query: &DrugSearch,
     window: biomcp_adapters::NativeWindow<biomcp_types::DrugHeader>,
+    application_types: Option<source::ApplicationTypeCounts>,
     per_row_disambiguate: bool,
     out: &mut Outcome,
 ) {
@@ -23,6 +24,7 @@ pub(super) fn apply(
         source.retrieved_count = Some(returned);
     }
     out.page = Some(crate::status::page_info(query.offset(), returned, total));
+    untagged_application_types(query, application_types, out);
     nameless(&items, out);
     // Search pages already list every SPL set ID in `items`; emit at most one example get step
     // unless a single-record application lookup genuinely tied across multiple labels.
@@ -54,16 +56,20 @@ pub(super) fn apply(
     out.body = (DrugPage {
         items: items.into(),
         total: Some(total),
+        application_type_matched: application_types.map(|counts| counts.matched),
+        application_type_not_stated: application_types.map(|counts| counts.not_stated),
     })
     .with_query(query.clone());
 }
 
 pub(super) fn headers(
     rows: &[source::Record],
+    confirmed_rows: usize,
     query: &DrugSearch,
 ) -> Result<Vec<biomcp_types::DrugHeader>, RequestError> {
     rows.iter()
-        .map(|record| {
+        .enumerate()
+        .map(|(index, record)| {
             let mut header = if let Some(mechanism) = query.mechanism_of_action() {
                 let mut header = record.mechanism_header()?;
                 header.matched_sentence = record.sentence(MECHANISM, mechanism.as_str())?;
@@ -72,6 +78,10 @@ pub(super) fn headers(
                 record.header()?
             };
             header.matched_name = query.query().and_then(|name| record.name_match(name));
+            if index >= confirmed_rows {
+                header.application_type_status =
+                    Some(biomcp_types::LabelApplicationTypeStatus::NotStated);
+            }
             Ok(header)
         })
         .collect()
@@ -98,6 +108,53 @@ pub(super) fn mechanism(query: &DrugSearch, out: &mut Outcome) {
         "The search uses \"{words}\" in the {MECHANISM} field only. Labels without that field or with different wording are excluded. \
          No synonyms or drug class inference are used. Totals count matching labels. When present, matched_sentence quotes the label."
     );
+    source
+        .notices
+        .push(biomcp_types::SourceNotice::RequestGuidance {
+            data_date: None,
+            message: message.into(),
+            retry_after_seconds: None,
+        });
+}
+
+/// Disclose separate confirmed and untagged totals when `--application-type` also kept labels
+/// whose openFDA record states no application numbers (1598).
+fn untagged_application_types(
+    query: &DrugSearch,
+    counts: Option<source::ApplicationTypeCounts>,
+    out: &mut Outcome,
+) {
+    let (Some(counts), Some(source)) = (counts, out.sources.first_mut()) else {
+        return;
+    };
+    let types: Vec<&str> = query
+        .application_type()
+        .iter()
+        .map(|kind| kind.prefix())
+        .collect();
+    let matched_label = if counts.matched == 1 {
+        "label states"
+    } else {
+        "labels state"
+    };
+    let message = if counts.not_stated == 1 {
+        format!(
+            "{} {matched_label} a requested application type ({}) and 1 more matching label has no \
+             application numbers in openFDA; it follows the confirmed rows marked \
+             application_type_status=not-stated without inferring its application type.",
+            counts.matched,
+            types.join(", ")
+        )
+    } else {
+        format!(
+            "{} {matched_label} a requested application type ({}) and {} more matching labels have \
+             no application numbers in openFDA; they follow the confirmed rows marked \
+             application_type_status=not-stated without inferring their application type.",
+            counts.matched,
+            types.join(", "),
+            counts.not_stated
+        )
+    };
     source
         .notices
         .push(biomcp_types::SourceNotice::RequestGuidance {

@@ -18,6 +18,8 @@ fn run(cx: &Ctx<'_>, query: &DrugSearch, read_single: bool) -> Outcome {
         (DrugPage {
             items: Box::default(),
             total: None,
+            application_type_matched: None,
+            application_type_not_stated: None,
         })
         .with_query(query.clone()),
     );
@@ -43,22 +45,14 @@ fn run(cx: &Ctx<'_>, query: &DrugSearch, read_single: bool) -> Outcome {
         None
     };
     let leg = cx.fetch.leg(&source::SPEC, deadline).fresh(cx.fresh);
-    let discovery = if let Some(saved) = expanded.as_mut() {
-        names::search(&leg, query, saved)
-    } else {
-        // Without a widened group the typed name, if any, is sent as typed.
-        let typed = query.query().map(crate::drug::search_names::as_typed);
-        match (source::scope(query), typed.as_ref()) {
-            (Some(scope), name) => {
-                source::search_scoped(&leg, &scope, name, query.limit(), query.offset())
-            }
-            (None, Some(name)) => source::search(&leg, name, query.limit(), query.offset()),
-            (None, None) => return super::super::unsupported(query.source(), out),
-        }
+    let Some(discovery) = discover_page(&leg, query, expanded.as_mut()) else {
+        return super::super::unsupported(query.source(), out);
     };
+    let confirmed_rows = discovery.confirmed_rows;
+    let application_types = discovery.application_types;
     let result = discovery.page.and_then(|page| {
         out.problems.extend(page.problems);
-        let items = search_page::headers(&page.window.rows, query)?;
+        let items = search_page::headers(&page.window.rows, confirmed_rows, query)?;
         Ok(page.window.with_rows(items))
     });
     let (window, error) = match result {
@@ -79,7 +73,7 @@ fn run(cx: &Ctx<'_>, query: &DrugSearch, read_single: bool) -> Outcome {
     search_page::mechanism(query, &mut out);
     disclosure(&mut out, discovery.free_text);
     if let Some(window) = window {
-        search_page::apply(cx, &sent, window, read_single, &mut out);
+        search_page::apply(cx, &sent, window, application_types, read_single, &mut out);
     }
     status::search(&mut out);
     names::finish(query, expanded, &mut out);
@@ -96,6 +90,31 @@ fn run(cx: &Ctx<'_>, query: &DrugSearch, read_single: bool) -> Outcome {
     command.finish(deadline.remaining());
     out
 }
+fn discover_page(
+    leg: &biomcp_fetch::Leg<'_>,
+    query: &DrugSearch,
+    expanded: Option<&mut names::Saved>,
+) -> Option<source::Search> {
+    if let Some(saved) = expanded {
+        return Some(names::search(leg, query, saved));
+    }
+    // Without a widened group the typed name, if any, is sent as typed.
+    let typed = query.query().map(crate::drug::search_names::as_typed);
+    let untagged = source::untagged_scope(query);
+    match (source::scope(query), typed.as_ref()) {
+        (Some(scope), name) => Some(source::search_scoped(
+            leg,
+            &scope,
+            untagged.as_deref(),
+            name,
+            query.limit(),
+            query.offset(),
+        )),
+        (None, Some(name)) => Some(source::search(leg, name, query.limit(), query.offset())),
+        (None, None) => None,
+    }
+}
+
 fn disclosure(out: &mut Outcome, selector: Option<biodata::Text>) {
     if let Some(selector) = selector
         && let Some(source) = out.sources.first_mut()

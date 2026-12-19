@@ -152,6 +152,7 @@ pub(super) fn older(flat: &str, section: biomcp_types::LabelHistorySection) -> F
 pub(super) fn numbered(flat: &str, number: u8) -> Found {
     let ends: &[u8] = match number {
         1 => &[2],
+        3 => &[4],
         4 => &[5],
         5 => &[6],
         6 => &[7],

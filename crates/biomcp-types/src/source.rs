@@ -79,6 +79,8 @@ canonical_enum! {
         Opentargets => "opentargets",
         /// openFDA SPL labels.
         OpenfdaLabel => "openfda-label",
+        /// NLM DailyMed Structured Product Labels.
+        Dailymed => "dailymed",
         /// Drugs@FDA application records.
         Drugsfda => "drugsfda",
         /// European Medicines Agency.

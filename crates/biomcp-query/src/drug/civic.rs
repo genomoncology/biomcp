@@ -12,6 +12,8 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         (DrugPage {
             items: Box::default(),
             total: None,
+            application_type_matched: None,
+            application_type_not_stated: None,
         })
         .with_query(query.clone()),
     );

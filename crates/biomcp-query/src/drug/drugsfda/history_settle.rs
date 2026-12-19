@@ -6,18 +6,24 @@ pub(super) struct Settled {
     pub(super) first: Option<usize>,
     pub(super) before: Option<usize>,
     pub(super) on_or_before: bool,
+    /// True when an unreadable/unopened version inside the requested window, a coverage gap,
+    /// or an undated match leaves the reply incomplete; false when `on_or_before` is caused
+    /// only by versions outside the user's decision window.
+    pub(super) incomplete_before: bool,
 }
 
 pub(super) fn settle(search: &Search<'_, '_>) -> Settled {
     let mut before = None;
-    let mut gap = search.coverage_gap || search.omitted_earlier;
+    let mut gap = search.coverage_gap;
     for (at, version) in search.versions.iter().enumerate() {
         match search.get(at).map(|opened| opened.state) {
             Some(State::Match) => {
+                let incomplete = gap || version.approved.is_none();
                 return Settled {
                     first: Some(at),
                     before,
-                    on_or_before: gap || version.approved.is_none(),
+                    on_or_before: incomplete || search.omitted_earlier,
+                    incomplete_before: incomplete,
                 };
             }
             Some(State::NoMatch) if version.approved.is_some() => before = Some(at),
@@ -29,6 +35,7 @@ pub(super) fn settle(search: &Search<'_, '_>) -> Settled {
         first: None,
         before: None,
         on_or_before: false,
+        incomplete_before: false,
     }
 }
 

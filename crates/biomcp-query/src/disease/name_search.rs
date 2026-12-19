@@ -6,8 +6,8 @@ use super::page::{page_info, run};
 use crate::Outcome;
 use biomcp_adapters::ols;
 use biomcp_types::{
-    ComponentLabel, DiseaseHeader, DiseaseOntology, DiseaseSearch, Paged, ReplyData, Request,
-    Source, SourceOutcome, StepKind,
+    ComponentLabel, DiseaseGet, DiseaseHeader, DiseaseOntology, DiseaseSearch, NumericDiseaseId,
+    Paged, QueryInvalid, ReplyData, Request, Source, SourceOutcome, StepKind, canonical_disease_id,
 };
 
 /// The rows one page shows, the total they are a page of, and where the next page starts.
@@ -35,6 +35,7 @@ pub(super) fn apply(
     query: &DiseaseSearch,
     named: ols::NamedTerms,
     listing: Listing,
+    can_get: bool,
 ) {
     out.include_refusals(named.rows.refusals);
     out.problems.extend(named.rows.problems);
@@ -61,9 +62,20 @@ pub(super) fn apply(
     }
     spelling_notice(source, query);
     if unmatched_name {
-        source
-            .notices
-            .push(search_notice(unmatched(query, &named.ontologies, &other)));
+        let external_id = other
+            .is_empty()
+            .then(|| external_disease_id(query))
+            .flatten();
+        let offered = external_id
+            .as_deref()
+            .is_some_and(|id| can_get && offer_external_get(out, id));
+        source.notices.push(search_notice(unmatched(
+            query,
+            &named.ontologies,
+            &other,
+            external_id.as_deref(),
+            offered,
+        )));
     }
     disambiguate(out, &shown.items);
     if let Some((start, rows, received)) = listing.short {
@@ -170,13 +182,57 @@ fn spelling_notice(source: &mut SourceOutcome, query: &DiseaseSearch) {
     }
 }
 
+/// A disease ID from another vocabulary (such as OMIM or Orphanet) that `get disease` resolves.
+fn external_disease_id(query: &DiseaseSearch) -> Option<String> {
+    let text = query.text()?.trim();
+    match NumericDiseaseId::parse(text)? {
+        NumericDiseaseId::Omim(_) | NumericDiseaseId::Orpha(_) => Some(canonical_disease_id(text)),
+        NumericDiseaseId::Mondo(_) | NumericDiseaseId::Doid(_) => None,
+    }
+}
+
+fn offer_external_get(out: &mut Outcome, id: &str) -> bool {
+    let Some(get) = crate::next::checked(
+        id.parse()
+            .map_err(|_| QueryInvalid::new(&["id"]))
+            .and_then(DiseaseGet::from_id),
+        Source::Ols,
+        &mut out.problems,
+    ) else {
+        return false;
+    };
+    out.next.push(crate::next::Step::new(
+        StepKind::Disambiguate,
+        &[Source::MyDisease],
+        run(Request::GetDisease(get)),
+    ));
+    true
+}
+
 /// Say that the selected ontology has no term for the name, and what the rows are instead.
-fn unmatched(query: &DiseaseSearch, asked: &[DiseaseOntology], other: &[DiseaseHeader]) -> String {
+fn unmatched(
+    query: &DiseaseSearch,
+    asked: &[DiseaseOntology],
+    other: &[DiseaseHeader],
+    external_id: Option<&str>,
+    offered: bool,
+) -> String {
     let name = query.text().map(ols::plain_name).unwrap_or_default();
     let upper = |ontology: &DiseaseOntology| ontology.as_str().to_uppercase();
     let rule = "Disease search matches term names, synonyms and IDs, not description text.";
     if other.is_empty() {
         let all = series(asked.iter().map(upper).collect(), "or");
+        if let Some(id) = external_id {
+            if offered {
+                return format!(
+                    "No term in {all} has ID \"{id}\": OLS disease search indexes {all} terms. \
+                     Follow the next step to look up {id} directly."
+                );
+            }
+            return format!(
+                "No term in {all} has ID \"{id}\": OLS disease search indexes {all} terms."
+            );
+        }
         return format!(
             "No disease concept matched \"{name}\": no term in {all} has that name, synonym or \
              ID. {rule}"

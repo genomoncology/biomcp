@@ -35,9 +35,16 @@
         "--label-section",
         "indications_and_usage"
       ],
+      "exit": 5,
       "expect": {
-        "/status": "partial",
-        "/sources/1/source": "purple-book",
+        "/status": "failed",
+        "/sources/0/source": "openfda-label",
+        "/sources/0/notices/*/message": {
+          "includes": "openFDA does not carry this label, and DailyMed could not be read. Search DailyMed: https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=BLA125614"
+        },
+        "/sources/1/source": "dailymed",
+        "/sources/1/state": "failed",
+        "/sources/2/source": "purple-book",
         "/next/0/args": [
           "search",
           "drug",
@@ -47,9 +54,9 @@
           "--source",
           "purple-book"
         ],
-        "/sources/1/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125614&event=productdetails. For the label, search DailyMed: https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=BLA125614"
+        "/sources/2/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125614&event=productdetails"
       },
-      "max_bytes": 2000
+      "max_bytes": 2400
     }
   ]
 }

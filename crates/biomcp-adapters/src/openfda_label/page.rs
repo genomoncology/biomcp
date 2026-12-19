@@ -99,7 +99,7 @@ impl Record {
         limit: u32,
         budget: usize,
     ) -> Result<DrugLabelText, RequestError> {
-        let all = fragments(parts)?;
+        let all = fragments(self.source, parts)?;
         let total = all.len() as u64;
         let mut text = String::new();
         let mut selected = Vec::new();
@@ -119,7 +119,7 @@ impl Record {
             heading: biodata::DrugLabelHeading::new(
                 heading
                     .parse()
-                    .map_err(|_| bad_reply(Source::OpenfdaLabel, Some(200)))?,
+                    .map_err(|_| bad_reply(self.source, Some(200)))?,
             ),
             remaining: (remaining > 0).then_some(remaining),
             search: None,
@@ -159,7 +159,7 @@ impl super::Record {
                 .map(|title| {
                     biodata::Text::new(&title)
                         .map(biodata::DrugLabelHeading::new)
-                        .map_err(|_| bad_reply(Source::OpenfdaLabel, Some(200)))
+                        .map_err(|_| bad_reply(self.0.source, Some(200)))
                 })
                 .collect::<Result<_, _>>()?;
             return Ok(SubsectionPage::Ambiguous(titles));
@@ -195,9 +195,10 @@ impl super::Record {
 }
 
 fn fragments<'a>(
+    source: Source,
     parts: impl Iterator<Item = (usize, usize, &'a str)>,
 ) -> Result<Vec<Fragment>, RequestError> {
-    let bad = || bad_reply(Source::OpenfdaLabel, Some(200));
+    let bad = || bad_reply(source, Some(200));
     let mut fragments = Vec::new();
     for (source_part, start, part) in parts {
         let mut source_offset = u32::try_from(start).map_err(|_| bad())?;

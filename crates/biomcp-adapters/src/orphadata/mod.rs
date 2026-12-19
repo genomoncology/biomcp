@@ -1,5 +1,7 @@
 //! Orphadata Science published epidemiology and identifier mappings.
 #[cfg(feature = "fetch")]
+mod api;
+#[cfg(feature = "fetch")]
 mod bundle;
 /// Complete source policy and command declaration.
 #[cfg(feature = "fetch")]
@@ -12,6 +14,8 @@ mod raw;
 mod read;
 mod xml;
 #[cfg(feature = "fetch")]
+pub use api::{API_SPEC, api_card, api_omim_xrefs};
+#[cfg(feature = "fetch")]
 pub(crate) use bundle::{HEALTH_PATH, SCHEDULED, bundle_state};
 #[cfg(feature = "fetch")]
 pub use bundle::{NOTICE, SPEC, sync};
@@ -19,6 +23,6 @@ pub use bundle::{NOTICE, SPEC, sync};
 pub(crate) use mappings::SCHEDULED as SCHEDULED_XREFS;
 pub use mappings::to_diseases;
 #[cfg(feature = "fetch")]
-pub use mappings::{card, omim_xrefs};
+pub use mappings::{card, omim_xrefs, xrefs_stored};
 #[cfg(feature = "fetch")]
 pub use read::{epidemiology, orpha_code};

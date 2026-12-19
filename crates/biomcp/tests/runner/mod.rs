@@ -106,6 +106,7 @@ mod first_read;
 mod normalization;
 mod oncokb;
 mod oncokb_context;
+mod orphadata_api;
 mod orphadata_sync;
 mod output_stream;
 mod pathway_budgets;

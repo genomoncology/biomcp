@@ -1,6 +1,7 @@
 # 1590 — Keep other genes' locations off a gene card
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ba31f6f8d14ff1f3e33d262c29accc0bd6d1a88b
 
 ## Outcome
 

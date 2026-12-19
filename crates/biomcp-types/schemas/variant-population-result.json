@@ -2921,6 +2921,16 @@
           ],
           "description": "Whole gnomAD group key, including its sex suffix when present, such as `afr_XX`."
         },
+        "hemizygote_count": {
+          "description": "Total hemizygotes gnomAD published for this dataset or group.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "homozygote_count": {
           "description": "Total homozygotes gnomAD published, never calculated from other counts.",
           "format": "uint64",
@@ -6016,6 +6026,7 @@
         " ChEMBL native records and carried component.",
         " Open Targets.",
         " openFDA SPL labels.",
+        " NLM DailyMed Structured Product Labels.",
         " Drugs@FDA application records.",
         " European Medicines Agency.",
         " WHO finished pharmaceutical products.",
@@ -6100,6 +6111,7 @@
         "chembl",
         "opentargets",
         "openfda-label",
+        "dailymed",
         "drugsfda",
         "ema",
         "who-pq",
@@ -8899,7 +8911,7 @@
           ]
         },
         "detail": {
-          "description": "Read source ancestry groups, preserving overlapping groups individually.",
+          "description": "Read source ancestry groups; overlaps stay separate.",
           "type": "boolean"
         },
         "input": {

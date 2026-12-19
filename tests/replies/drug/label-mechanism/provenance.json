@@ -43,5 +43,5 @@
       "note": "Live openFDA page at offset 12"
     }
   ],
-  "controls": "The name fallback control uses authored no-match responses and projects the first recorded label into a one-row response for the scoped text selector. It does not assert live search membership. The normalized-mechanism failure is an authored HTTP 400 response."
+  "controls": "The name fallback control uses authored no-match responses and projects the first recorded label into a one-row response for the scoped text selector. It does not assert live search membership. The normalized-mechanism failure is an authored HTTP 400 response. The untagged application-number probes use authored HTTP 404 no-match responses so this 2026-11-20 fixture keeps its 15 confirmed NDA/BLA rows."
 }

@@ -1,7 +1,7 @@
 //! Request specifications that share a source ID with another adapter request.
 use super::{Format, check_request, documents, trial};
 use biomcp_adapters::{
-    chembl, clingen, clinvar, dailymed, drugsfda, fda_pma, gnomad, hgnc, hpo, monarch,
+    chembl, clingen, clinvar, dailymed, drugsfda, fda_pma, gnomad, hgnc, hpo, monarch, orphadata,
     semantic_scholar,
 };
 use biomcp_fetch::SourceSpec;
@@ -179,6 +179,20 @@ requests![
         fda_pma_documents,
         fda_pma::DOCUMENTS,
         "diagnostic/pma-summary-find/fda-pma/de2c2f69831314028261780ff0a88ee2095df7e6df69f167288d56fb7f705c8b.json"
+    ),
+    request!(
+        orphadata_api,
+        orphadata::API_SPEC,
+        "disease/orphadata-api/orphadata/11f59c80ecc7a40088ea51d5d63d46bece2492078b2061fa980000aa859781b2.json",
+        Format::Json,
+        false,
+        |leg| {
+            let id = "ORPHA:119".parse()?;
+            Ok::<_, Box<dyn std::error::Error>>((
+                orphadata::api_card(leg, &id)?,
+                orphadata::api_omim_xrefs(leg, &id)?,
+            ))
+        }
     ),
 ];
 

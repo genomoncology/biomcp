@@ -33,6 +33,8 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         (DrugPage {
             items: Box::default(),
             total: None,
+            application_type_matched: None,
+            application_type_not_stated: None,
         })
         .with_query(query.clone()),
     );
@@ -49,6 +51,8 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         let next_offset = window.next_offset().filter(|_| window.total().is_some());
         let page = DrugPage {
             total: window.total(),
+            application_type_matched: None,
+            application_type_not_stated: None,
             items: window.rows.into(),
         };
         let returned = page.items.len() as u32;

@@ -297,6 +297,13 @@ impl TrialGet {
             source: TrialSource::Ctgov,
         })
     }
+    /// Search posted results by substring, used by typed next steps.
+    pub fn find_results(input: NctId, find: Text, record_type: Option<TrialRecordType>) -> Self {
+        let mut next = Self::single(input, Some(TrialSection::Results), default_limit());
+        next.0.find = Some(find);
+        next.0.record_type = record_type;
+        next
+    }
     /// Continue one immutable source record at a checked position.
     pub fn page(&self, input: NctId, section: TrialSection, pool: Text, offset: u32) -> Self {
         let mut next = Self::single(input, Some(section), self.limit());

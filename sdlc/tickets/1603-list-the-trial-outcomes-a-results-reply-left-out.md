@@ -1,6 +1,7 @@
 # 1603 — List the trial outcomes a results reply left out
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0d7c1ec8f02476442d4749b4dddffe0d4d97b91a
 
 ## Outcome
 

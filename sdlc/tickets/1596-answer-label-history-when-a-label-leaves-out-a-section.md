@@ -1,6 +1,7 @@
 # 1596 — Answer label history when a label leaves out a section
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: cc2e31ff651591868f69a925522faf584bc07a8d
 
 ## Outcome
 

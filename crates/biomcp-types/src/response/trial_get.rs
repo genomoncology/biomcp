@@ -78,9 +78,9 @@ pub struct TrialSections {
     /// Whole registered outcomes.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub outcomes: Option<Section<TrialRecords<TrialOutcome>>>,
-    /// Posted outcomes, then participant flow, baseline and adverse events; each collection in source order.
+    /// Posted outcomes (primary first), then participant flow, baseline and adverse events.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub results: Option<Section<TrialRecords<crate::TrialResultRecord>>>,
+    pub results: Option<Section<TrialResultsPage>>,
     /// Participant-flow records from the posted results alone, in source order.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flow: Option<Section<TrialRecords<crate::TrialResultRecord>>>,
@@ -207,6 +207,57 @@ impl<T> TrialRecords<T> {
         }
     }
 }
+/// One page of posted trial results, with a bounded list of outcomes left off this page.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct TrialResultsPage {
+    /// Checked request for the next intact records, absent when complete.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub continuation: Option<crate::TrialGet>,
+    // The total comes before the rows (0942): a reader of only the start sees it.
+    /// Offset in the ordered results collection.
+    pub offset: u32,
+    /// Ordered collection size.
+    pub total: u32,
+    /// The page every list states: offset, rows returned and total (1061).
+    pub page: crate::PageInfo,
+    /// Posted outcomes after this page that did not fit here, primary first; absent when none remain.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub remaining_outcomes: Option<TrialRemainingOutcomes>,
+    /// Complete records on this page, primary outcomes before secondary ones.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub items: Box<[crate::TrialResultRecord]>,
+}
+
+/// Bounded list of posted outcome titles left off a trial results page.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct TrialRemainingOutcomes {
+    // The total comes before the rows (0942): a reader of only the start sees it.
+    /// Total posted outcomes after this page not shown in `items`.
+    pub total: u32,
+    /// Remaining outcomes left off this list by the cap; `items.len() + not_listed == total`.
+    pub not_listed: u32,
+    /// Remaining outcome titles with type and time frame, primary first, capped.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub items: Box<[TrialRemainingOutcome]>,
+}
+
+/// One posted outcome measure left off a trial results page.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct TrialRemainingOutcome {
+    /// Registry outcome type as reported, such as PRIMARY or SECONDARY.
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<Box<str>>,
+    /// Title of the outcome measure.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<Box<str>>,
+    /// When the measure was assessed, in the registry's words.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time_frame: Option<Box<str>>,
+}
+
 /// Source arm rows followed by source intervention rows, each in its native order.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "record", content = "data", rename_all = "kebab-case")]

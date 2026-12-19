@@ -12,6 +12,8 @@ use serde::Deserialize;
 #[derive(Debug, Deserialize)]
 #[serde(from = "super::wire::Record")]
 pub(super) struct Record {
+    /// Source that supplied this SPL record (`openfda-label` or `dailymed`).
+    pub source: biomcp_types::Source,
     /// Native revision identifier, distinct from its SPL set.
     pub id: DrugId,
     /// Native SPL set identifier.
@@ -54,7 +56,7 @@ impl Record {
     /// Check product-data text without changing the original section strings.
     pub(super) fn product_name(&self) -> (Option<Text>, Vec<biomcp_types::Problem>) {
         let mut problems = crate::mapped::Problems {
-            source: biomcp_types::Source::OpenfdaLabel,
+            source: self.source,
             record: crate::mapped::record(&self.id),
             list: Vec::new(),
         };
@@ -79,7 +81,7 @@ impl Record {
     /// Admit each recent major changes element, naming any that cannot be admitted.
     pub(super) fn recent_major_changes(&self) -> (Box<[Text]>, Vec<biomcp_types::Problem>) {
         let mut problems = crate::mapped::Problems {
-            source: biomcp_types::Source::OpenfdaLabel,
+            source: self.source,
             record: crate::mapped::record(&self.id),
             list: Vec::new(),
         };

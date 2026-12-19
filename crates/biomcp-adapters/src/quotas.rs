@@ -164,8 +164,8 @@ quotas! {
     /// provider-domain policy search; retain conservative local ceiling.
     SEER = Quota::new(SourceKey::declare("seer"), Rate::per_second(1), None, 1);
 
-    /// Checked 2026-11-13: https://www.orphadata.com/legal-notice/ . No published numeric limit found in the legal notice, the Orphadata FAQ and
-    /// provider-domain policy search; retain conservative local ceiling.
+    /// Checked 2026-12-19: https://www.orphadata.com/legal-notice/ and https://api.orphadata.com/openapi.json . No published numeric limit found in
+    /// the legal notice, OpenAPI description, the Orphadata FAQ and provider-domain policy search; retain conservative local ceiling.
     ORPHADATA = Quota::new(SourceKey::declare("orphadata"), Rate::per_second(1), None, 1);
 
     /// Checked 2026-11-17: https://api.reporter.nih.gov/ . Published limit: no more than one request per second, and

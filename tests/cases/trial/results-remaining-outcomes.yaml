@@ -1,0 +1,88 @@
+feature: trial-results
+story: A trial results page that cannot show every outcome lists the remaining outcome titles with type and time frame, primary first, offers the find step before the page step, keeps reply size within budget, and handles both matching and empty find queries over CLI and typed MCP (1603).
+live_check: public
+replay: trial/results/NCT02623699
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT02623699, results]
+    max_bytes: 46000
+    expect: &many
+      /status: complete
+      /result/items/0/sections/results/data/total: 245
+      /result/items/0/sections/results/data/items: {count: 8}
+      /result/items/0/sections/results/data/items/*/record: [outcome, outcome, outcome, outcome, outcome, outcome, outcome, outcome]
+      /result/items/0/sections/results/data/items/*/data/type: [PRIMARY, PRIMARY, PRIMARY, PRIMARY, PRIMARY, PRIMARY, PRIMARY, PRIMARY]
+      /result/items/0/sections/results/data/remaining_outcomes/total: 14
+      /result/items/0/sections/results/data/remaining_outcomes/not_listed: 0
+      /result/items/0/sections/results/data/remaining_outcomes/items: {count: 14}
+      /result/items/0/sections/results/data/remaining_outcomes/items/0/type: PRIMARY
+      /result/items/0/sections/results/data/remaining_outcomes/items/0/title: "Parts A and B: PK Parameter of BIIB067 in Plasma: Area Under the Concentration-Time Curve From Time Zero to 24 Hours (AUC0-24h)"
+      /result/items/0/sections/results/data/remaining_outcomes/items/5/type: PRIMARY
+      /result/items/0/sections/results/data/remaining_outcomes/items/5/title: "Part C: Change From Baseline in Amyotrophic Lateral Sclerosis Functional Rating Scale-Revised (ALSFRS-R) Total Score at Week 28"
+      /result/items/0/sections/results/data/remaining_outcomes/items/5/time_frame: "Baseline, Week 28 (Day 197)"
+      /result/items/0/sections/results/data/remaining_outcomes/items/6/type: SECONDARY
+      /result/items/0/sections/results/data/remaining_outcomes/items/8/type: SECONDARY
+      /result/items/0/sections/results/data/remaining_outcomes/items/8/title: "Part C: Neurofilament Light Chain (NfL) Plasma Concentration Ratio to Baseline"
+      /result/items/0/sections/results/data/remaining_outcomes/items/8/time_frame: "Baseline, Day 197 (Week 28)"
+      /next/0/kind: configure
+      /next/0/args: [get, trial, NCT02623699, results, --find, "<TEXT>"]
+      /next/1/kind: page
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {id: [NCT02623699], section: [results]}
+    max_bytes: 46000
+    expect:
+      /status: complete
+      /result/items/0/sections/results/data/total: 245
+      /result/items/0/sections/results/data/items: {count: 8}
+      /result/items/0/sections/results/data/remaining_outcomes/total: 14
+      /result/items/0/sections/results/data/remaining_outcomes/not_listed: 0
+      /result/items/0/sections/results/data/remaining_outcomes/items/0/type: PRIMARY
+      /result/items/0/sections/results/data/remaining_outcomes/items/5/title: "Part C: Change From Baseline in Amyotrophic Lateral Sclerosis Functional Rating Scale-Revised (ALSFRS-R) Total Score at Week 28"
+      /result/items/0/sections/results/data/remaining_outcomes/items/8/title: "Part C: Neurofilament Light Chain (NfL) Plasma Concentration Ratio to Baseline"
+      /next/0/kind: configure
+      /next/0/name: trial
+      /next/0/arguments/action: get
+      /next/0/arguments/get/find: "<TEXT>"
+      /next/1/kind: page
+  - run: [get, trial, NCT02623699, results, --find, neurofilament]
+    max_bytes: 8000
+    expect: &found
+      /status: complete
+      /result/items/0/sections/results/data/total: 2
+      /result/items/0/sections/results/data/items: {count: 2}
+      /result/items/0/sections/results/data/items/0/record: outcome
+      /result/items/0/sections/results/data/items/0/data/type: SECONDARY
+      /result/items/0/sections/results/data/items/0/data/title: "Part C: Neurofilament Light Chain (NfL) Plasma Concentration Ratio to Baseline"
+      /result/items/0/sections/results/data/items/1/record: baseline-measure
+      /result/items/0/sections/results/data/items/1/data/title: "Neurofilament Light Chain (NfL) Concentration in Plasma"
+      /result/items/0/sections/results/data: {omits: [remaining_outcomes, continuation]}
+      /next/*/kind: {excludes: page}
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {id: [NCT02623699], section: [results], find: neurofilament}
+    max_bytes: 8000
+    expect: *found
+  - run: [get, trial, NCT02623699, results, --find, no-such-outcome]
+    expect:
+      /status: complete
+      /result/items/0/sections/results/state: empty
+      /next/0/kind: configure
+      /next/0/args: [get, trial, NCT02623699, results, --find, "<TEXT>"]
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {id: [NCT02623699], section: [results], find: no-such-outcome}
+    expect:
+      /status: complete
+      /result/items/0/sections/results/state: empty
+      /next/0/kind: configure
+      /next/0/name: trial
+      /next/0/arguments/action: get
+      /next/0/arguments/get/find: "<TEXT>"

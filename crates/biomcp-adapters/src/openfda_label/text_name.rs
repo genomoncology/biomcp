@@ -12,10 +12,11 @@ const LOOSE: [char; 13] = [
 impl Record {
     /// The longest run of leading product-data words, no word twice, that a display panel text
     /// prints whole, in any letter case, ended by an opening parenthesis with at most one ® or ™
-    /// directly before it, as in `IBRANCE ® (palbociclib)` or `Itovebi™ (inavolisib)`, or that is
-    /// the whole of that text. Any other stop gives no name, because a name cut there can be a
-    /// brand alone or another product, as in `Vicks® VapoRub`. The indications section is never
-    /// read, because it names the drug family, such as ZYPREXA for ZYPREXA Zydis.
+    /// directly before it, as in `IBRANCE ® (palbociclib)` or `Itovebi™ (inavolisib)`, by ® or ™
+    /// directly before `NDC`, as in `Breyanzi ® NDC 73153-900-01` or `KYMRIAH ® NDC 0078-0958-19`,
+    /// or that is the whole of that text. Any other stop gives no name, because a name cut there
+    /// can be a brand alone or another product, as in `Vicks® VapoRub`. The indications section is
+    /// never read, because it names the drug family, such as ZYPREXA for ZYPREXA Zydis.
     pub(super) fn text_name(&self) -> Result<Option<Text>, biomcp_decode::BadReply> {
         let Some(product) = self.product_name().0 else {
             return Ok(None);
@@ -66,14 +67,14 @@ enum Token {
 }
 
 /// Whether the text ends a name that starts at `start` at position `at`: an opening parenthesis
-/// after at most one mark, or the text's end when the name is the whole text.
+/// after at most one mark, a mark directly before `NDC`, or the text's end when the name is the
+/// whole text.
 fn ends(text: &[Token], start: usize, at: usize) -> bool {
-    let at = if text.get(at) == Some(&Token::Mark) {
-        at + 1
-    } else {
-        at
-    };
-    text.get(at).map_or(start == 0, |next| *next == Token::Open)
+    let marked = text.get(at) == Some(&Token::Mark);
+    let at = if marked { at + 1 } else { at };
+    text.get(at).map_or(start == 0, |next| {
+        *next == Token::Open || (marked && matches!(next, Token::Word(w) if w == "ndc"))
+    })
 }
 
 /// Whether any printed text holds the run, and whether one such place ends the name.

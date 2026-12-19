@@ -31,9 +31,14 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DiseaseSearch) -> Outcome {
     );
     let mut source = status::source(Source::Ols, leg.finish(), error);
     match reply {
-        Ok((named, listing)) => {
-            super::name_search::apply(&mut out, &mut source, query, named, listing)
-        }
+        Ok((named, listing)) => super::name_search::apply(
+            &mut out,
+            &mut source,
+            query,
+            named,
+            listing,
+            !cx.fetch.disabled(Source::MyDisease),
+        ),
         Err(error) => out.local = status::local(error),
     }
     out.sources.push(source);

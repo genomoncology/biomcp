@@ -3,11 +3,16 @@
 //! Publisher fields: <https://open.fda.gov/apis/drug/label/searchable-fields/>.
 use super::{Page, literal, page};
 use crate::openfda::{NamePageError, PageAgreement};
-use biodata::{DrugId, Text};
+use biodata::Text;
 use biomcp_fetch::{Leg, RequestError};
+mod discover;
 mod expanded;
 mod names;
+mod untagged;
+use discover::discover;
 pub use expanded::{NameGroup, NameStep, search_expanded};
+pub use untagged::ApplicationTypeCounts;
+use untagged::{ScopedPage, split_page, with_untagged};
 
 /// The native discovery result and the recovery step attempted.
 #[derive(Debug)]
@@ -16,19 +21,30 @@ pub struct Search {
     pub page: Result<Page, RequestError>,
     /// Native label-text selector when discovery passed the name fields.
     pub free_text: Option<Text>,
+    /// Leading rows in `page` confirmed under the requested application types; any later rows came
+    /// from the untagged query and have no stated application type.
+    pub confirmed_rows: usize,
+    /// Separate confirmed and untagged totals when `--application-type` was active and at least
+    /// one untagged label matched.
+    pub application_types: Option<ApplicationTypeCounts>,
 }
+
 /// Discover applications or names, then indication wording, then other label text.
 pub fn search(leg: &Leg<'_>, name: &biomcp_types::SearchName, limit: u32, offset: u32) -> Search {
     let mut free_text = None;
-    let page = super::with_empty_date(
+    let (page, confirmed_rows, application_types) = split_page(
         leg,
-        discover(leg, name.text(), limit, offset, &mut free_text, None),
+        discover(leg, name.text(), limit, offset, &mut free_text, None, None),
     );
-    Search { page, free_text }
+    Search {
+        page,
+        free_text,
+        confirmed_rows,
+        application_types,
+    }
 }
-/// The selector that narrows every request of one search: the label's own indication and
-/// mechanism wording, each a literal phrase, and its application types by number prefix.
-pub fn scope(query: &biomcp_types::DrugSearch) -> Option<String> {
+
+fn base_scope_parts(query: &biomcp_types::DrugSearch) -> Vec<String> {
     let mut parts = Vec::new();
     if let Some(indication) = query.indication() {
         parts.push(format!(
@@ -42,6 +58,13 @@ pub fn scope(query: &biomcp_types::DrugSearch) -> Option<String> {
             literal(mechanism.as_str())
         ));
     }
+    parts
+}
+
+/// The selector that narrows every request of one search: the label's own indication and
+/// mechanism wording, each a literal phrase, and its application types by number prefix.
+pub fn scope(query: &biomcp_types::DrugSearch) -> Option<String> {
+    let mut parts = base_scope_parts(query);
     if !query.application_type().is_empty() {
         let types: Vec<String> = query
             .application_type()
@@ -55,22 +78,55 @@ pub fn scope(query: &biomcp_types::DrugSearch) -> Option<String> {
     }
     (!parts.is_empty()).then(|| parts.join(" AND "))
 }
-/// Search within a scope, optionally constrained by a name.
+
+/// The companion selector for labels excluded by `--application-type` only because openFDA gave
+/// them no application numbers (1598).
+pub fn untagged_scope(query: &biomcp_types::DrugSearch) -> Option<String> {
+    if query.application_type().is_empty() {
+        return None;
+    }
+    let mut parts = base_scope_parts(query);
+    parts.push("NOT _exists_:openfda.application_number".to_owned());
+    Some(parts.join(" AND "))
+}
+
+/// Search within a scope, optionally constrained by a name, keeping untagged labels after
+/// confirmed rows when an application-type filter is active.
 pub fn search_scoped(
     leg: &Leg<'_>,
     scope: &str,
+    untagged: Option<&str>,
     name: Option<&biomcp_types::SearchName>,
     limit: u32,
     offset: u32,
 ) -> Search {
     let mut free_text = None;
-    let page = match name {
-        Some(name) => discover(leg, name.text(), limit, offset, &mut free_text, Some(scope)),
-        None => candidates(leg, scope, limit, offset),
+    let found = match name {
+        Some(name) => discover(
+            leg,
+            name.text(),
+            limit,
+            offset,
+            &mut free_text,
+            Some(scope),
+            untagged,
+        ),
+        None => match untagged {
+            Some(untagged) => with_untagged(
+                limit,
+                offset,
+                |l, o| candidates(leg, scope, l, o),
+                |l, o| candidates(leg, untagged, l, o),
+            ),
+            None => candidates(leg, scope, limit, offset).map(ScopedPage::confirmed),
+        },
     };
+    let (page, confirmed_rows, application_types) = split_page(leg, found);
     Search {
-        page: super::with_empty_date(leg, page),
+        page,
         free_text,
+        confirmed_rows,
+        application_types,
     }
 }
 /// Labels per name page; openFDA's largest page.
@@ -206,74 +262,6 @@ fn choice_sections(rows: &mut [super::Record]) {
     for row in rows {
         row.0.sections.clear();
     }
-}
-fn discover(
-    leg: &Leg<'_>,
-    name: &Text,
-    limit: u32,
-    offset: u32,
-    free_text: &mut Option<Text>,
-    indication: Option<&str>,
-) -> Result<Page, RequestError> {
-    let scoped = |selector: String| match indication {
-        Some(indication) => format!("({selector}) AND {indication}"),
-        None => selector,
-    };
-    if !(1..=50).contains(&limit) {
-        return Err(biomcp_fetch::bad_reply(
-            biomcp_types::Source::OpenfdaLabel,
-            Some(200),
-        ));
-    }
-    if name
-        .as_str()
-        .parse::<DrugId>()
-        .is_ok_and(|id| biomcp_types::DrugSource::Drugsfda.accepts(&id))
-    {
-        let found = candidates(
-            leg,
-            &scoped(format!(
-                "openfda.application_number.exact:{}",
-                literal(name.as_str())
-            )),
-            limit,
-            offset,
-        )?;
-        return Ok(found);
-    }
-    let words = {
-        let name = literal(name.as_str());
-        format!("openfda.brand_name:{name} OR openfda.generic_name:{name}")
-    };
-    let found = names::union(
-        leg,
-        &scoped(names::exact(name.as_str())),
-        &scoped(words),
-        limit,
-        offset,
-    )?;
-    // Select by native total so exhausted pages never broaden the query.
-    if found.window.total().is_some_and(|total| total > 0) {
-        return Ok(found);
-    }
-    let selector = scoped(format!("indications_and_usage:{}", literal(name.as_str())));
-    let found = candidates(leg, &selector, limit, offset)?;
-    if found.window.total().is_some_and(|total| total > 0) {
-        *free_text =
-            Some(selector.parse().map_err(|_| {
-                biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200))
-            })?);
-        return Ok(found);
-    }
-    let selector = scoped(literal(name.as_str()));
-    *free_text = Some(
-        selector
-            .parse()
-            .map_err(|_| biomcp_fetch::bad_reply(biomcp_types::Source::OpenfdaLabel, Some(200)))?,
-    );
-    // The publisher searched label text, so a matching passage need not name
-    // this product. Preserve its candidates and mark exact name matches separately.
-    candidates(leg, &selector, limit, offset)
 }
 
 fn candidates(

@@ -1,7 +1,7 @@
 {
   "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
   "feature": "drug-label-history",
-  "story": "A label-history call refused before any source is read names every cause in one refusal: --offset without --every-version on a --find search is refused with that cause and the same call reading every version from that offset; a --label-section that label-history does not read is refused with the seven sections it reads and the call that reads that section from the label, with --offset also named when given on a search (1081, 1586).",
+  "story": "A label-history call refused before any source is read names every cause in one refusal: --offset without --every-version on a --find search is refused with that cause and the same call reading every version from that offset; a --label-section that label-history does not read is refused with the eight sections it reads and the call that reads that section from the label, with --offset also named when given on a search (1081, 1586, 1596).",
   "steps": [
     {
       "run": [
@@ -85,6 +85,7 @@
         "/error/valid_values": [
           "boxed_warning",
           "indications_and_usage",
+          "dosage_forms_and_strengths",
           "contraindications",
           "warnings_and_cautions",
           "adverse_reactions",
@@ -155,6 +156,7 @@
         "/error/valid_values": [
           "boxed_warning",
           "indications_and_usage",
+          "dosage_forms_and_strengths",
           "contraindications",
           "warnings_and_cautions",
           "adverse_reactions",
@@ -193,6 +195,7 @@
         "/error/valid_values": [
           "boxed_warning",
           "indications_and_usage",
+          "dosage_forms_and_strengths",
           "contraindications",
           "warnings_and_cautions",
           "adverse_reactions",
@@ -313,6 +316,7 @@
         "/error/valid_values": [
           "boxed_warning",
           "indications_and_usage",
+          "dosage_forms_and_strengths",
           "contraindications",
           "warnings_and_cautions",
           "adverse_reactions",
@@ -351,6 +355,7 @@
         "/error/valid_values": [
           "boxed_warning",
           "indications_and_usage",
+          "dosage_forms_and_strengths",
           "contraindications",
           "warnings_and_cautions",
           "adverse_reactions",

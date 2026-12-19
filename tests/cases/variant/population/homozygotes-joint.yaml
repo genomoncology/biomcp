@@ -17,17 +17,29 @@
         "/result/population/state": "data",
         "/result/population/data/dataset": "gnomad_r4",
         "/result/population/data/exome/homozygote_count": 80805,
+        "/result/population/data/exome/hemizygote_count": 0,
         "/result/population/data/genome/homozygote_count": 6918,
-        "/page/total": 305,
+        "/result/population/data/genome/hemizygote_count": 0,
+        "/page/total": 337,
         "/result/population/data/dataset_version": "4.1.0",
-        "/result/groups/0": {
-          "omits": [
-            "homozygote_count"
+        "/result/groups/0/data_type": "joint",
+        "/result/groups/0/group_id": "remaining",
+        "/result/groups/0/homozygote_count": 3108,
+        "/result/groups/0/hemizygote_count": 0,
+        "/result/groups/0/filters": {
+          "equals": [
+            "discrepant_frequencies"
           ]
         },
         "/result/population/data/joint/data/ac": 513548,
         "/result/population/data/joint/data/an": 1613846,
         "/result/population/data/joint/data/homozygote_count": 87723,
+        "/result/population/data/joint/data/hemizygote_count": 0,
+        "/result/population/data/joint/data/filters": {
+          "equals": [
+            "discrepant_frequencies"
+          ]
+        },
         "/result/population/data/joint/data/data_type": "joint",
         "/result/population/data/joint/data": {
           "omits": [

@@ -1,6 +1,6 @@
 mod eligibility;
 mod publications;
-mod results;
+pub(in crate::trial) mod results;
 mod sites;
 use super::Snapshot;
 use crate::{Outcome, TrialArmProjection};

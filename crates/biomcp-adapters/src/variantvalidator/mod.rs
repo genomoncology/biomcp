@@ -31,6 +31,10 @@ const VALIDATE: Endpoint = SPEC
     .get("/variantvalidator")
     .json_rejections()
     .fresh(biomcp_fetch::Freshness::Days(1));
+const VALIDATE_ENSEMBL: Endpoint = SPEC
+    .get("/variantvalidator_ensembl")
+    .json_rejections()
+    .fresh(biomcp_fetch::Freshness::Days(1));
 /// Explicit service response, without a local consensus or preferred transcript.
 #[derive(Debug)]
 pub struct Resolution {
@@ -47,6 +51,16 @@ pub struct Resolution {
 fn fetch(leg: &Leg<'_>, input: &str, build: Build) -> Result<Response, RequestError> {
     fetch_on(leg, input, build, "all")
 }
+fn endpoint_for(input: &str) -> Endpoint {
+    if input
+        .split_once(':')
+        .is_some_and(|(reference, _)| reference.starts_with("ENST"))
+    {
+        VALIDATE_ENSEMBL
+    } else {
+        VALIDATE
+    }
+}
 /// Validate on the named transcripts (`all`, or accessions joined by `|`).
 fn fetch_on(
     leg: &Leg<'_>,
@@ -55,7 +69,7 @@ fn fetch_on(
     transcripts: &str,
 ) -> Result<Response, RequestError> {
     let build = build.to_string();
-    let endpoint = VALIDATE.clone().with_segments(&[
+    let endpoint = endpoint_for(input).with_segments(&[
         PathSegment::new(&build)?,
         PathSegment::new(input)?,
         PathSegment::new(transcripts)?,

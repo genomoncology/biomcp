@@ -7,7 +7,7 @@ steps:
   - run: [variant, population, 1-11796321-G-A, --detail, --limit, '3', --fields, ac]
     max_bytes: 4000
     expect: &groups
-      /page/total: 305
+      /page/total: 337
       /result/groups: {count: 3}
       /result/unknown_population_groups: 244
       /problems: {equals: [{source: gnomad, field: population_group, code: value.unknown}]}

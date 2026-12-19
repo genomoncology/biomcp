@@ -1,0 +1,293 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20openfda.application_number%3A%28BLA%2A%29&limit=10&sort=effective_time%3Adesc&skip=10",
+  "exchanges": [
+    {
+      "fetched": 1797685242,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 10,
+              "limit": 10,
+              "total": 17
+            }
+          },
+          "results": [
+            {
+              "id": "5ff8c7fb-5a15-4817-bd53-ae3ea48d8449",
+              "set_id": "4fef6986-b988-45e4-8c20-b14f0ef1f538",
+              "version": "6",
+              "effective_time": "20260623",
+              "openfda": {
+                "application_number": [
+                  "BLA125813"
+                ],
+                "brand_name": [
+                  "AUCATZYL"
+                ],
+                "generic_name": [
+                  "OBECABTAGENE AUTOLEUCEL"
+                ],
+                "spl_set_id": [
+                  "4fef6986-b988-45e4-8c20-b14f0ef1f538"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action AUCATZYL is a CD19-directed genetically modified autologous T cell immunotherapy consisting of the patient's own T cells expressing an anti-CD19 CAR. Engagement of anti-CD19 CAR-positive T cells with CD19 expressed on target cells, such as cancer cells and normal B cells, leads to activation of the anti-CD19 CAR-positive T cells and downstream signaling through the CD3-zeta domain. Proliferation and persistence by the anti-CD19 CAR-positive T cells following activation are enhanced by the presence of the 4-1BB co-stimulatory domain. This binding to CD19 results in anti-tumor activity and killing of CD19-expressing target cells."
+              ],
+              "spl_product_data_elements": [
+                "AUCATZYL Obecabtagene autoleucel AUCATZYL Obecabtagene autoleucel Obecabtagene autoleucel Obecabtagene autoleucel AUCATZYL Obecabtagene autoleucel Obecabtagene autoleucel Obecabtagene autoleucel AUCATZYL Obecabtagene autoleucel Obecabtagene autoleucel Obecabtagene autoleucel"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 10 mL Infusion Bag Label - 10 x 10 10x10 6 bag configuration EXTRACT SPECIFIED VOLUME VIA SYRINGE obecabtagene autoleucel AUCATZYL \u00ae FOR AUTOLOGOUS & INTRAVENOUS USE ONLY. Dosage: See prescribing information and release for infusion certificate. Discard unused portion. Contains: Up to 100x10 6 CD19 CAR-positive viable T cells in 10mL suspension containing 7.5% DMSO USP. DO NOT USE A LEUKODEPLETING FILTER OR IRRADIATE. Storage: Ship and store in vapor phase of liquid nitrogen \u2264 -150\u00b0C. Not evaluated for infectious substances. Rx Only US License 2339 A1001-01 Autolus Mfd by: Autolus Ltd, Stevenage, SG1 1FR, UK Mfd for: Autolus Inc., Gaithersburg, MD, 20877 Phone: 1-855-288-5227 PRINCIPAL DISPLAY PANEL - 10 mL Infusion Bag Label - 10 x 10",
+                "PRINCIPAL DISPLAY PANEL - 10 mL to 20 mL Infusion Bag Label - 100 x 10 100x10 6 bag configuration obecabtagene autoleucel AUCATZYL \u00ae FOR AUTOLOGOUS & INTRAVENOUS USE ONLY. Dosage: See prescribing information and the release for infusion certificate. Contains: 100x10 6 CD19 CAR-positive viable T cells in 10mL to 20mL suspension containing 7.5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). DO NOT USE A LEUKODEPLETING FILTER OR IRRADIATE. Storage: Ship and store in vapor phase of liquid nitrogen \u2264 -150\u00b0C. Not evaluated for infectious substances. Rx Only US License 2339 D1001-01 Autolus Mfd by: Autolus Ltd, Stevenage, SG1 1FR, UK Mfd for: Autolus Inc., Gaithersburg, MD, 20877 Phone: 1-855-288-5227 PRINCIPAL DISPLAY PANEL - 10 mL to 20 mL Infusion Bag Label - 100 x 10",
+                "PRINCIPAL DISPLAY PANEL - 30 mL to 70 mL Infusion Bag Label - 100 x 10 100x10 6 bag configuration obecabtagene autoleucel AUCATZYL \u00ae FOR AUTOLOGOUS & INTRAVENOUS USE ONLY. Dosage: See prescribing information and the release for infusion certificate. Contains: 100x10 6 CD19 CAR-positive viable T cells in 30mL to 70mL suspension containing 7.5% DMSO USP. DO NOT USE A LEUKODEPLETING FILTER OR IRRADIATE. Storage: Ship and store in vapor phase of liquid nitrogen \u2264 -150\u00b0C. Not evaluated for infectious substances. Rx Only US License 2339 B1001-01 Autolus Mfd by: Autolus Ltd, Stevenage, SG1 1FR, UK Mfd for: Autolus Inc., Gaithersburg, MD, 20877 Phone: 1-855-288-5227 PRINCIPAL DISPLAY PANEL 30 mL to 70 mL Infusion Bag Label - 100 x 10",
+                "PRINCIPAL DISPLAY PANEL - 30 mL to 70 mL Infusion Bag Label - 300 x 10 300x10 6 bag configuration obecabtagene autoleucel AUCATZYL \u00ae FOR AUTOLOGOUS & INTRAVENOUS USE ONLY. Dosage: See prescribing information and the release for infusion certificate. Contains: 300x10 6 CD19 CAR-positive viable T cells in 30mL to 70mL suspension containing 7.5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). DO NOT USE A LEUKODEPLETING FILTER OR IRRADIATE. Storage: Ship and store in vapor phase of liquid nitrogen \u2264 -150\u00b0C. Not evaluated for infectious substances. Rx Only US License 2339 C1001-01 Autolus Mfd by: Autolus Ltd, Stevenage, SG1 1FR, UK Mfd for: Autolus Inc., Gaithersburg, MD, 20877 Phone: 1-855-288-5227 PRINCIPAL DISPLAY PANEL - 30 mL to 70 mL Infusion Bag Label - 300 x 10",
+                "PRINCIPAL DISPLAY PANEL - Patient Information Label obecabtagene autoleucel AUCATZYL \u00ae VERIFY PATIENT ID Aph ID: Lot/COI ID: Patient Hospital ID: First Name M.I.: Last Name: DOB: DD-MMM-YYYY Expiry: DD-MMM-YYYY S/N: A P1001-01 PRINCIPAL DISPLAY PANEL - Patient Information Label",
+                "PRINCIPAL DISPLAY PANEL - Kit Label obecabtagene autoleucel AUCATZYL \u00ae FOR AUTOLOGOUS & INTRAVENOUS USE ONLY. Dose: 410 x 10 6 CD19 CAR-positive viable T cells Dosage: See prescribing information and the release for infusion certificate. Contains: AUCATZYL is a frozen cell suspension containing 7.5% DMSO. Supplied in three to five infusion bag(s) in one or two packs. Ship and store in vapor phase of liquid nitrogen \u2264 -150\u00b0C. Upon receipt, immediately transfer to a vapor phase liquid nitrogen environment (\u2264 -150\u00b0C). Do not refreeze. DO NOT USE A LEUKODEPLETING FILTER OR IRRADIATE. Rx Only KIT NDC: 83047-410-04 Lot/COI ID : Aph ID : Expiry : DD-MMM-YYYY 1/X Pack Autolus M3001-01 Manufactured by Autolus Ltd, Stevenage, SG1 1FR, UK Manufactured for Autolus Inc., Gaithersburg, MD, 20877 Phone: 1-855-288-5227 US License 2339 PRINCIPAL DISPLAY PANEL - Kit Label"
+              ]
+            },
+            {
+              "id": "e2f39a72-c677-4ded-a10c-da739f457180",
+              "set_id": "d7836711-b677-412d-bf2d-0f7c8444103a",
+              "version": "11",
+              "effective_time": "20260622",
+              "openfda": {
+                "application_number": [
+                  "BLA761324"
+                ],
+                "brand_name": [
+                  "EPKINLY"
+                ],
+                "generic_name": [
+                  "EPCORITAMAB-BYSP"
+                ],
+                "route": [
+                  "SUBCUTANEOUS"
+                ],
+                "spl_set_id": [
+                  "d7836711-b677-412d-bf2d-0f7c8444103a"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Epcoritamab-bysp is a T-cell engaging bispecific antibody that binds to the CD3 receptor expressed on the surface of T-cells and CD20 expressed on the surface of lymphoma cells and healthy B-lineage cells. In vitro, epcoritamab-bysp activated T-cells, caused the release of proinflammatory cytokines, and induced lysis of B-cells. In nonclinical studies, the combination of epcoritamab-bysp and rituximab resulted in both T-cell mediated cytotoxicity and natural killer (NK) cell mediated antibody-dependent cellular cytotoxicity (ADCC)."
+              ],
+              "spl_product_data_elements": [
+                "EPKINLY epcoritamab-bysp epcoritamab epcoritamab acetic acid Sorbitol polysorbate 80 sodium acetate EPKINLY epcoritamab-bysp epcoritamab epcoritamab acetic acid Sorbitol polysorbate 80 sodium acetate"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 48 mg/0.8 mL Vial Carton NDC 82705-010-01 Rx only epkinly \u00ae (epcoritamab-bysp) Injection 48 mg/0.8 mL For subcutaneous injection by a healthcare provider only. Provide enclosed Medication Guide to patient. One single-dose vial. Discard unused portion. Genmab abbvie PRINCIPAL DISPLAY PANEL - 48 mg/0.8 mL Vial Carton",
+                "PRINCIPAL DISPLAY PANEL - 4 mg/0.8 mL Vial Carton NDC 82705-002-01 Rx only epkinly \u00ae (epcoritamab-bysp) Injection 4 mg/0.8 mL For subcutaneous injection by a healthcare provider only. Provide enclosed Medication Guide to patient. One single-dose vial. Discard unused portion. Genmab abbvie PRINCIPAL DISPLAY PANEL - 4 mg/0.8 mL Vial Carton"
+              ]
+            },
+            {
+              "id": "17c4a716-a22e-486d-b633-4be6c2453266",
+              "set_id": "a16108c2-7ca7-45af-965e-54bda4713022",
+              "version": "17",
+              "effective_time": "20260616",
+              "openfda": {
+                "application_number": [
+                  "BLA125703"
+                ],
+                "brand_name": [
+                  "TECARTUS"
+                ],
+                "generic_name": [
+                  "BREXUCABTAGENE AUTOLEUCEL"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "spl_set_id": [
+                  "a16108c2-7ca7-45af-965e-54bda4713022"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action TECARTUS, a CD19-directed genetically modified autologous T cell immunotherapy, binds to CD19-expressing cancer cells and normal B cells. Studies demonstrated that following anti-CD19 CAR T cell engagement with CD19-expressing target cells, the CD28 and CD3-zeta co-stimulatory domains activate downstream signaling cascades that lead to T cell activation, proliferation, acquisition of effector functions, and secretion of inflammatory cytokines and chemokines. This sequence of events leads to killing of CD19-expressing cells."
+              ],
+              "spl_product_data_elements": [
+                "TECARTUS brexucabtagene autoleucel BREXUCABTAGENE AUTOLEUCEL BREXUCABTAGENE AUTOLEUCEL DIMETHYL SULFOXIDE ALBUMIN HUMAN TECARTUS brexucabtagene autoleucel BREXUCABTAGENE AUTOLEUCEL BREXUCABTAGENE AUTOLEUCEL DIMETHYL SULFOXIDE ALBUMIN HUMAN"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Product - MK-00515 NDC 71287-219-01 brexucabtagene autoleucel TECARTUS \u00ae RX ONLY FOR AUTOLOGOUS & INTRAVENOUS USE ONLY No U.S. standard of potency Dose: One sterile bag for infusion. Contents: Maximum of 2 x 10 8 autologous anti-CD19 CAR T cells in approximately 68 mL suspension containing 5% DMSO USP. Gently mix the contents of the bag while thawing Shipped in a liquid nitrogen dry shipper. Store at temperatures at or below -120\u00b0C. Optional one time storage at -80\u00b0C as indicated in the package insert. See package insert for full prescribing instructions, administration, and storage information. DO NOT USE A LEUKODEPLETING FILTER DO NOT IRRADIATE Manufactured with gentamicin Not evaluated for infectious substances No preservatives Manufacturer: Kite Pharma, Inc., 2400 Broadway, Santa Monica, CA 90404 Phone: 1-844-454-KITE U.S. Lic. #2064 MK-00515 PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Product - AS-02685",
+                "PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Product - MK-00512 NDC 71287-219-02 brexucabtagene autoleucel TECARTUS \u00ae RX ONLY FOR AUTOLOGOUS & INTRAVENOUS USE ONLY No U.S. standard of potency Dose: One sterile bag for infusion. Contents: Maximum of 2 x 10 8 autologous anti-CD19 CAR T cells in approximately 68 mL suspension containing 5% DMSO USP. Gently mix the contents of the bag while thawing Shipped in a liquid nitrogen dry shipper. Store at temperatures at or below -120\u00b0C. Optional one time storage at -80\u00b0C as indicated in the package insert. See package insert for full prescribing instructions, administration, and storage information. DO NOT USE A LEUKODEPLETING FILTER DO NOT IRRADIATE Manufactured with gentamicin Not evaluated for infectious substances No preservatives Manufacturer: Kite Pharma, Inc., 2400 Broadway, Santa Monica, CA 90404 Phone: 1-844-454-KITE U.S. Lic. #2064 Kite A GILEAD Company MK-00512 PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Product - AS-02860",
+                "PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Patient - AS-02442 VERIFY PATIENT ID brexucabtagene autoleucel TECARTUS \u00ae Lot: 123456789-0X Kite Patient ID: 987654321 Expiration Date: YYYY-Mmm-DD First Name M.I.: FIRST NAME W Last Name: LAST NAME DOB: YYYY-Mmm-DD Hospital Patient ID: 1234567890123456 DIN: W0123 45 678900 00 9 AS-02442 PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Patient - AS-02442",
+                "PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Patient - AS-02444 STOP Confirm patient ID prior to infusion VERIFY PATIENT ID brexucabtagene autoleucel TECARTUS \u00ae Lot: 123456789-0X Kite Patient ID: 987654321 Expiration Date: YYYY-Mmm-DD First Name M.I.: FIRST NAME W Last Name: LAST NAME DOB: YYYY-Mmm-DD Hospital Patient ID: 1234567890123456 DIN: W0123 45 678900 00 9 AS-02444 PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Patient - AS-02444",
+                "PRINCIPAL DISPLAY PANEL - 68 mL LN2 Label - MK-00518 brexucabtagene autoleucel TECARTUS \u00ae Kite Pharma, Inc. Site: FXX Expiration Date: YYYY-Mmm-DD Cell Order: 123456789 LOT: 123456789-01 Shipped in a liquid nitrogen dry shipper. Store at temperatures at or below -120\u00b0C. 2400 Broadway, Santa Monica, CA 90404 (XXX) XXX-XXXX MK-00518 PRINCIPAL DISPLAY PANEL - 68 mL LN2 Label - AS-02447",
+                "PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Product - MK-00516 NDC 71287-220-01 brexucabtagene autoleucel TECARTUS \u00ae RX ONLY FOR AUTOLOGOUS & INTRAVENOUS USE ONLY No U.S. standard of potency Dose: One sterile bag for infusion. Contents: Maximum of 1 x 10 8 autologous anti-CD19 CAR T cells in approximately 68 mL suspension containing 5% DMSO USP. Gently mix the contents of the bag while thawing Shipped in a liquid nitrogen dry shipper. Store at temperatures at or below -120\u00b0C. Optional one time storage at -80\u00b0C as indicated in the package insert. See package insert for full prescribing instructions, administration, and storage information. DO NOT USE A LEUKODEPLETING FILTER DO NOT IRRADIATE Manufactured with gentamicin Not evaluated for infectious substances No preservatives Manufacturer: Kite Pharma, Inc., 2400 Broadway, Santa Monica, CA 90404 Phone: 1-844-454-KITE U.S. Lic. #2064 MK-00516 PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Product - AS-02535",
+                "PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Product - MK-00513 NDC 71287-220-02 brexucabtagene autoleucel TECARTUS \u00ae RX ONLY FOR AUTOLOGOUS & INTRAVENOUS USE ONLY No U.S. standard of potency Dose: One sterile bag for infusion. Contents: Maximum of 1 x 10 8 autologous anti-CD19 CAR T cells in approximately 68 mL suspension containing 5% DMSO USP. Gently mix the contents of the bag while thawing Shipped in a liquid nitrogen dry shipper. Store at temperatures at or below -120\u00b0C. Optional one time storage at -80\u00b0C as indicated in the package insert. See package insert for full prescribing instructions, administration, and storage information. DO NOT USE A LEUKODEPLETING FILTER DO NOT IRRADIATE Manufactured with gentamicin Not evaluated for infectious substances No preservatives Manufacturer: Kite Pharma, Inc., 2400 Broadway, Santa Monica, CA 90404 Phone: 1-844-454-KITE U.S. Lic. #2064 Kite A GILEAD Company MK-00513 PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Product - AS-02861",
+                "PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Patient - AS-02532 VERIFY PATIENT ID brexucabtagene autoleucel TECARTUS \u00ae Lot: 123456789-0X Kite Patient ID: 987654321 Expiration Date: YYYY-Mmm-DD First Name M.I.: FIRST NAME W Last Name: LAST NAME DOB: YYYY-Mmm-DD Hospital Patient ID: 1234567890123456 DIN: W0123 45 678900 00 9 AS-02532 PRINCIPAL DISPLAY PANEL - 68 mL Bag Label - Patient - AS-02532",
+                "PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Patient - AS-02534 STOP Confirm patient ID prior to infusion VERIFY PATIENT ID brexucabtagene autoleucel TECARTUS \u00ae Lot: 123456789-0X Kite Patient ID: 987654321 Expiration Date: YYYY-Mmm-DD First Name M.I.: FIRST NAME W Last Name: LAST NAME DOB: YYYY-Mmm-DD Hospital Patient ID: 1234567890123456 DIN: W0123 45 678900 00 9 AS-02534 PRINCIPAL DISPLAY PANEL - 68 mL Cassette Label - Patient - AS-02534",
+                "PRINCIPAL DISPLAY PANEL - 68 mL LN2 Label - MK-00519 brexucabtagene autoleucel TECARTUS \u00ae Kite Pharma, Inc. Site: FXX Expiration Date: YYYY-Mmm-DD Cell Order: 123456789 LOT: 123456789-01 Shipped in a liquid nitrogen dry shipper. Store at temperatures at or below -120\u00b0C. 2400 Broadway, Santa Monica, CA 90404 (XXX) XXX-XXXX MK-00519 PRINCIPAL DISPLAY PANEL - 68 mL LN2 Label - AS-02536"
+              ]
+            },
+            {
+              "id": "e5f013ba-4382-4ce2-8650-2ce23a5aaa5b",
+              "set_id": "aa044060-5b4b-4692-bf0f-9a50e140b10e",
+              "version": "5",
+              "effective_time": "20260514",
+              "openfda": {
+                "application_number": [
+                  "BLA761345"
+                ],
+                "brand_name": [
+                  "Elrexfio"
+                ],
+                "generic_name": [
+                  "ELRANATAMAB-BCMM"
+                ],
+                "route": [
+                  "SUBCUTANEOUS"
+                ],
+                "spl_set_id": [
+                  "aa044060-5b4b-4692-bf0f-9a50e140b10e"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Elranatamab-bcmm is a bispecific B-cell maturation antigen (BCMA)-directed T-cell engaging antibody that binds BCMA on plasma cells, plasmablasts, and multiple myeloma cells and CD3 on T-cells leading to cytolysis of the BCMA-expressing cells. Elranatamab-bcmm activated T-cells, caused proinflammatory cytokine release, and resulted in multiple myeloma cell lysis."
+              ],
+              "spl_product_data_elements": [
+                "Elrexfio elranatamab-bcmm ELRANATAMAB ELRANATAMAB HISTIDINE HISTIDINE MONOHYDROCHLORIDE MONOHYDRATE EDETATE DISODIUM POLYSORBATE 80 SUCROSE WATER"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL \u2013 44 mg/1.1 mL Vial DISPENSE THE ACCOMPANYING MEDICATION GUIDE TO EACH PATIENT PROFESSIONAL SAMPLE \u2013 NOT FOR SALE NDC 63539-252-01 Rx only ELREXFIO TM (elranatamab-bcmm) INJECTION FOR SUBCUTANEOUS USE 44 mg/1.1 mL (40 mg/mL) One SINGLE-DOSE VIAL DISCARD UNUSED PORTION. Pfizer PRINCIPAL DISPLAY PANEL \u2013 44 mg/1.1 mL Vial",
+                "PRINCIPAL DISPLAY PANEL \u2013 44 mg/1.1 mL Vial Carton DISPENSE THE ACCOMPANYING MEDICATION GUIDE TO EACH PATIENT PROFESSIONAL SAMPLE \u2013 NOT FOR SALE NDC 63539-252-02 ELREXFIO TM (elranatamab- bcmm) INJECTION 44 mg/1.1 mL (40 mg/mL) For Subcutaneous Injection by a Healthcare Provider Only One SINGLE-DOSE VIAL DISCARD UNUSED PORTION. Rx only Pfizer Oncology PRINCIPAL DISPLAY PANEL \u2013 44 mg/1.1 mL Vial Carton"
+              ]
+            },
+            {
+              "id": "4a2c4b49-a991-4ac7-80b3-4b2f8f62de30",
+              "set_id": "38b482a8-960b-4591-9857-5031ecb830aa",
+              "version": "42",
+              "effective_time": "20260414",
+              "openfda": {
+                "application_number": [
+                  "BLA125557"
+                ],
+                "brand_name": [
+                  "BLINCYTO"
+                ],
+                "generic_name": [
+                  "BLINATUMOMAB"
+                ],
+                "spl_set_id": [
+                  "38b482a8-960b-4591-9857-5031ecb830aa"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Blinatumomab is a bispecific CD19-directed CD3 T-cell engager that binds to CD19 expressed on the surface of cells of B-lineage origin and CD3 expressed on the surface of T-cells. It activates endogenous T-cells by connecting CD3 in the T-cell receptor (TCR) complex with CD19 on benign and malignant B-cells. Blinatumomab mediates the formation of a synapse between the T-cell and the tumor cell, upregulation of cell adhesion molecules, production of cytolytic proteins, release of inflammatory cytokines, and proliferation of T-cells, which result in redirected lysis of CD19+ cells."
+              ],
+              "spl_product_data_elements": [
+                "BLINCYTO blinatumomab BLINCYTO blinatumomab BLINATUMOMAB BLINATUMOMAB CITRIC ACID MONOHYDRATE LYSINE HYDROCHLORIDE POLYSORBATE 80 TREHALOSE DIHYDRATE SODIUM HYDROXIDE IV Stabilizer IV Stabilizer CITRIC ACID MONOHYDRATE LYSINE HYDROCHLORIDE POLYSORBATE 80 SODIUM HYDROXIDE WATER"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - Kit Package AMGEN \u00ae 35 mcg/vial 1 BLINCYTO \u00ae Single-Dose Vial 1 IV Solution Stabilizer Vial NDC 55513-160-01 BLINCYTO \u00ae (blinatumomab) for Injection 35 mcg/vial For Intravenous Infusion Only Store refrigerated at 2\u00b0C to 8\u00b0C (36\u00b0F to 46\u00b0F). Store in carton to protect from light. DO NOT SHAKE reconstituted solution. Dispense the enclosed Medication Guide to each patient. No Preservative Single-Dose Vial \u2013 Discard unused portion. Rx Only Principal Display Panel - Kit Package"
+              ]
+            },
+            {
+              "id": "4adbd9af-42bb-4e51-86fc-b06ccd213b43",
+              "set_id": "b90c1fe7-f5cc-464e-958a-af36e9c26d7c",
+              "version": "20",
+              "effective_time": "20251125",
+              "openfda": {
+                "application_number": [
+                  "BLA125736"
+                ],
+                "brand_name": [
+                  "Abecma"
+                ],
+                "generic_name": [
+                  "IDECABTAGENE VICLEUCEL"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "spl_set_id": [
+                  "b90c1fe7-f5cc-464e-958a-af36e9c26d7c"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action ABECMA is a chimeric antigen receptor (CAR)-positive T cell therapy targeting B-cell maturation antigen (BCMA), which is expressed on the surface of normal and malignant plasma cells. The CAR construct includes an anti-BCMA scFv-targeting domain for antigen specificity, a transmembrane domain, a CD3-zeta T cell activation domain, and a 4-1BB costimulatory domain. Antigen-specific activation of ABECMA results in CAR-positive T cell proliferation, cytokine secretion, and subsequent cytolytic killing of BCMA-expressing cells."
+              ],
+              "spl_product_data_elements": [
+                "Abecma idecabtagene vicleucel IDECABTAGENE VICLEUCEL IDECABTAGENE VICLEUCEL DIMETHYL SULFOXIDE WATER"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 30 mL Bag Label idecabtagene vicleucel Abecma\u2122 NDC 59572-515-01 Genetically modified autologous T cells FOR AUTOLOGOUS AND INTRAVENOUS USE ONLY Suspension for IV Infusion Rx Only Acceptable Volume 10mL - 30mL per bag Dosage: See prescribing information and Release for Infusion Certificate (inside shipper). Contains: 300 to 510 x 10 6 anti-BCMA02 CAR-positive T cells in cryopreservative solution containing 5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). Do not use a leukodepleting filter or irradiate. Not evaluated for infectious substances. Preservative free. Store in vapor phase of liquid nitrogen (\u2264 -130\u00b0C). Mfd by: Celgene Corporation, a Bristol-Myers Squibb Company Summit, NJ 07901 USA Phone: 1-888-805-4555 US License No. 2252 First: FIRST NAME Last: LAST NAME Date of birth: DD-MMM-YYYY DIN/Aph ID: W0000 00 000000 JOIN: XXXX-XXXXX LOT: XXXX-XXXXXY EXP: DD-MMM-YYYY Bag ID: XX XXXX-XXXXXY-XX 304492 30 ml bag label",
+                "PRINCIPAL DISPLAY PANEL - 30 mL Cassette Label idecabtagene vicleucel Abecma\u2122 NDC 59572-515-01 Genetically modified autologous T cells FOR AUTOLOGOUS AND INTRAVENOUS USE ONLY Suspension for IV Infusion Rx Only Acceptable Volume 10mL - 30mL per bag Dosage: See prescribing information and Release for Infusion Certificate (inside shipper). Contains: 300 to 510 x 10 6 anti-BCMA02 CAR-positive T cells in cryopreservative solution containing 5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). Do not use a leukodepleting filter or irradiate. Not evaluated for infectious substances. Preservative free. Store in vapor phase of liquid nitrogen (\u2264 -130\u00b0C). Mfd by: Celgene Corporation, a Bristol-Myers Squibb Company Summit, NJ 07901 USA Phone: 1-888-805-4555 US License No. 2252 First: FIRST NAME Last: LAST NAME Date of birth: DD-MMM-YYYY DIN/Aph ID: W0000 00 000000 JOIN: XXXX-XXXXX LOT: XXXX-XXXXXY EXP: DD-MMM-YYYY Bag ID: XX XXXX-XXXXXY-XX 304493 30 ml cassette label",
+                "PRINCIPAL DISPLAY PANEL - 70 mL Bag Label idecabtagene vicleucel Abecma\u2122 NDC 59572-515-02 Genetically modified autologous T cells FOR AUTOLOGOUS AND INTRAVENOUS USE ONLY Suspension for IV Infusion Rx Only Acceptable Volume 30mL - 70mL per bag Dosage: See prescribing information and Release for Infusion Certificate (inside shipper). Contains: 300 to 510 x 10 6 anti-BCMA02 CAR-positive T cells in cryopreservative solution containing 5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). Do not use a leukodepleting filter or irradiate. Not evaluated for infectious substances. Preservative free. Store in vapor phase of liquid nitrogen (\u2264 -130\u00b0C). Mfd by: Celgene Corporation, a Bristol-Myers Squibb Company Summit, NJ 07901 USA Phone: 1-888-805-4555 US License No. 2252 First: FIRST NAME Last: LAST NAME Date of birth: DD-MMM-YYYY DIN/Aph ID: W0000 00 000000 JOIN: XXXX-XXXXX LOT: XXXX-XXXXXY EXP: DD-MMM-YYYY Bag ID: XX XXXX-XXXXXY-XX 304492 70 ml bag label",
+                "PRINCIPAL DISPLAY PANEL - 70 mL Cassette Label idecabtagene vicleucel Abecma\u2122 NDC 59572-515-02 Genetically modified autologous T cells FOR AUTOLOGOUS AND INTRAVENOUS USE ONLY Suspension for IV Infusion Rx Only Acceptable Volume 30mL - 70mL per bag Dosage: See prescribing information and Release for Infusion Certificate (inside shipper). Contains: 300 to 510 x 10 6 anti-BCMA02 CAR-positive T cells in cryopreservative solution containing 5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). Do not use a leukodepleting filter or irradiate. Not evaluated for infectious substances. Preservative free. Store in vapor phase of liquid nitrogen (\u2264 -130\u00b0C). Mfd by: Celgene Corporation, a Bristol-Myers Squibb Company Summit, NJ 07901 USA Phone: 1-888-805-4555 US License No. 2252 First: FIRST NAME Last: LAST NAME Date of birth: DD-MMM-YYYY DIN/Aph ID: W0000 00 000000 JOIN: XXXX-XXXXX LOT: XXXX-XXXXXY EXP: DD-MMM-YYYY Bag ID: XX XXXX-XXXXXY-XX 304493 70ml cassette label",
+                "PRINCIPAL DISPLAY PANEL - 100 mL Bag Label idecabtagene vicleucel Abecma\u2122 NDC 59572-515-03 Genetically modified autologous T cells FOR AUTOLOGOUS AND INTRAVENOUS USE ONLY Suspension for IV Infusion Rx Only Acceptable Volume 55mL - 100mL per bag Dosage: See prescribing information and Release for Infusion Certificate (inside shipper). Contains: 300 to 510 x 10 6 anti-BCMA02 CAR-positive T cells in cryopreservative solution containing 5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). Do not use a leukodepleting filter or irradiate. Not evaluated for infectious substances. Preservative free. Store in vapor phase of liquid nitrogen (\u2264 -130\u00b0C). Mfd by: Celgene Corporation, a Bristol-Myers Squibb Company Summit, NJ 07901 USA Phone: 1-888-805-4555 US License No. 2252 First: FIRST NAME Last: LAST NAME Date of birth: DD-MMM-YYYY DIN/Aph ID: W0000 00 000000 JOIN: XXXX-XXXXX LOT: XXXX-XXXXXY EXP: DD-MMM-YYYY Bag ID: XX XXXX-XXXXXY-XX 304492 100ml bag label",
+                "PRINCIPAL DISPLAY PANEL - 100 mL Cassette Label idecabtagene vicleucel Abecma\u2122 NDC 59572-515-03 Genetically modified autologous T cells FOR AUTOLOGOUS AND INTRAVENOUS USE ONLY Suspension for IV Infusion Rx Only Acceptable Volume 55mL - 100mL per bag Dosage: See prescribing information and Release for Infusion Certificate (inside shipper). Contains: 300 to 510 x 10 6 anti-BCMA02 CAR-positive T cells in cryopreservative solution containing 5% DMSO USP. Dose may be suspended in 1 or more infusion bag(s). Do not use a leukodepleting filter or irradiate. Not evaluated for infectious substances. Preservative free. Store in vapor phase of liquid nitrogen (\u2264 -130\u00b0C). Mfd by: Celgene Corporation, a Bristol-Myers Squibb Company Summit, NJ 07901 USA Phone: 1-888-805-4555 US License No. 2252 First: FIRST NAME Last: LAST NAME Date of birth: DD-MMM-YYYY DIN/Aph ID: W0000 00 000000 JOIN: XXXX-XXXXX LOT: XXXX-XXXXXY EXP: DD-MMM-YYYY Bag ID: XX XXXX-XXXXXY-XX 304493 100ml cassette"
+              ]
+            },
+            {
+              "id": "1bf2a69b-ca3c-40fc-8b19-df4f0caf4ef7",
+              "set_id": "7d040b91-3fb8-41db-ba7f-60a36f06e2c2",
+              "version": "19",
+              "effective_time": "20251016",
+              "openfda": {
+                "application_number": [
+                  "BLA125746"
+                ],
+                "brand_name": [
+                  "CARVYKTI"
+                ],
+                "generic_name": [
+                  "CILTACABTAGENE AUTOLEUCEL"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "spl_set_id": [
+                  "7d040b91-3fb8-41db-ba7f-60a36f06e2c2"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action CARVYKTI is a BCMA-directed, genetically modified autologous T cell immunotherapy, which involves reprogramming a patient's own T cells with a transgene encoding a CAR that identifies and eliminates cells that express BCMA. The CARVYKTI CAR protein features two BCMA-targeting single-domain antibodies designed to confer high avidity against human BCMA, a 4-1BB co-stimulatory domain and a CD3-zeta (CD3\u03b6) signaling cytoplasmic domain. Upon binding to BCMA-expressing cells, the CAR promotes T cell activation, expansion, and elimination of target cells."
+              ],
+              "spl_product_data_elements": [
+                "CARVYKTI ciltacabtagene autoleucel CILTACABTAGENE AUTOLEUCEL CILTACABTAGENE AUTOLEUCEL DIMETHYL SULFOXIDE"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 70 mL Bag Label ciltacabtagene autoleucel CARVYKTI\u2122 Suspension for Intravenous Infusion NDC 57894-111-01 Dose: One sterile bag for infusion. Contents: A maximum of 1x10 8 CAR-positive viable T cells in a 70 mL frozen suspension per patient-specific infusion bag, containing 5% DMSO. FOR AUTOLOGOUS USE ONLY. FOR INTRAVENOUS USE ONLY. Dosage: See Prescribing Information. Storage: Store and transport in a vapor phase of liquid nitrogen \u2264 -120\u00b0C (-184\u00b0F). Thaw before using. DO NOT re-freeze or refrigerate once thawed. DO NOT irradiate. DO NOT use a leukodepleting filter. CULTURED, GENETICALLY MODIFIED. NO U.S. STANDARD OF POTENCY. NOT EVALUATED FOR INFECTIOUS SUBSTANCES. NO PRESERVATIVE Attention: Dispense the enclosed Medication Guide to each patient. Rx only One Sterile Bag for Infusion Mfg./Mktd. by: Janssen Biotech, Inc., Horsham, PA 19044, USA; U.S. License No. 1864 Mktd. by: Legend Biotech, Somerset, NJ 08873, USA Upon receipt: Match the identity of the patient with the patient identifiers on the cassette and infusion bag. BAG ID: COI [followed by Bag Number] LOT: XXXXXXXX EXP: YYYY-MMM-DD ORDER ID: PATIENT NAME: DOB: YYYY-MMM-DD MEDICAL RECORD NO.: DIN: \u00a9 2022 Janssen 10579200 LEGEND BIOTECH janssen carvykti-001-70mL",
+                "PRINCIPAL DISPLAY PANEL - 30 mL Bag Label ciltacabtagene autoleucel CARVYKTI\u2122 Suspension for Intravenous Infusion NDC 57894-111-02 Dose: One sterile bag for infusion. Contents: A maximum of 1x10 8 CAR-positive viable T cells in a 30 mL frozen suspension per patient-specific infusion bag, containing 5% DMSO. FOR AUTOLOGOUS USE ONLY. FOR INTRAVENOUS USE ONLY. Dosage: See Prescribing Information. Storage: Store and transport in a vapor phase of liquid nitrogen \u2264 -120\u00b0C (-184\u00b0F). Thaw before using. DO NOT re-freeze or refrigerate once thawed. DO NOT irradiate. DO NOT use a leukodepleting filter. CULTURED, GENETICALLY MODIFIED. NO U.S. STANDARD OF POTENCY. NOT EVALUATED FOR INFECTIOUS SUBSTANCES. NO PRESERVATIVE Attention: Dispense the enclosed Medication Guide to each patient. Rx only One Sterile Bag for Infusion Mfg./Mktd. by: Janssen Biotech, Inc., Horsham, PA 19044, USA; U.S. License No. 1864 Mktd. by: Legend Biotech, Somerset, NJ 08873, USA Upon receipt: Match the identity of the patient with the patient identifiers on the cassette and infusion bag. BAG ID: COI [followed by Bag Number] LOT: XXXXXXXX EXP: YYYY-MMM-DD ORDER ID: PATIENT NAME: DOB: YYYY-MMM-DD MEDICAL RECORD NO.: DIN: \u00a9 2022 Janssen 10580600 LEGEND BIOTECH janssen carvykti-002-30mL"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

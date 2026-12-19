@@ -17,11 +17,23 @@ pub(super) fn card(
     deadline: biomcp_fetch::Deadline<'_>,
     out: &mut Outcome,
 ) {
-    let leg = cx.fetch.leg(&orphadata::SPEC, deadline);
-    let reply = orphadata::card(&leg, id);
+    let stored_leg = cx.fetch.leg(&orphadata::SPEC, deadline);
+    let (reply, report, from_file) = match orphadata::xrefs_stored(&stored_leg) {
+        Ok(true) => {
+            let reply = orphadata::card(&stored_leg, id);
+            (reply, stored_leg.finish(), true)
+        }
+        Ok(false) => {
+            drop(stored_leg);
+            let api_leg = cx.fetch.leg(&orphadata::API_SPEC, deadline).fresh(cx.fresh);
+            let reply = orphadata::api_card(&api_leg, id);
+            (reply, api_leg.finish(), false)
+        }
+        Err(error) => (Err(error), stored_leg.finish(), true),
+    };
     let error = reply.as_ref().err().copied();
-    let mut source = status::source(Source::Orphadata, leg.finish(), error);
-    if crate::next::wants_sync(&source) {
+    let mut source = status::source(Source::Orphadata, report, error);
+    if from_file && crate::next::wants_sync(&source) {
         sync_step(out, Bundle::ORPHADATA_XREFS);
     }
     out.local = error.and_then(status::local);
@@ -124,11 +136,23 @@ fn xrefs(
         components: Box::default(),
     };
     let mut out = empty(body.clone().with_query(query.clone()));
-    let leg = cx.fetch.leg(&orphadata::SPEC, deadline);
-    let reply = orphadata::omim_xrefs(&leg, id);
+    let stored_leg = cx.fetch.leg(&orphadata::SPEC, deadline);
+    let (reply, report, from_file) = match orphadata::xrefs_stored(&stored_leg) {
+        Ok(true) => {
+            let reply = orphadata::omim_xrefs(&stored_leg, id);
+            (reply, stored_leg.finish(), true)
+        }
+        Ok(false) => {
+            drop(stored_leg);
+            let api_leg = cx.fetch.leg(&orphadata::API_SPEC, deadline).fresh(cx.fresh);
+            let reply = orphadata::api_omim_xrefs(&api_leg, id);
+            (reply, api_leg.finish(), false)
+        }
+        Err(error) => (Err(error), stored_leg.finish(), true),
+    };
     let error = reply.as_ref().err().copied();
-    let mut source = status::source(Source::Orphadata, leg.finish(), error);
-    if crate::next::wants_sync(&source) {
+    let mut source = status::source(Source::Orphadata, report, error);
+    if from_file && crate::next::wants_sync(&source) {
         sync_step(&mut out, Bundle::ORPHADATA_XREFS);
     }
     out.local = error.and_then(status::local);

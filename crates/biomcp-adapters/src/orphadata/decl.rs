@@ -7,7 +7,7 @@ pub(crate) static DECL: SourceDecl = SourceDecl {
     registry_order: Some(60),
     probe: Probe::Get(super::HEALTH_PATH, &[]),
     components: &[],
-    auxiliary: &[],
+    auxiliary: &[&super::api::API_SPEC],
     bundles: &[&BUNDLE],
     guidance: Guidance {
         deadline: None,

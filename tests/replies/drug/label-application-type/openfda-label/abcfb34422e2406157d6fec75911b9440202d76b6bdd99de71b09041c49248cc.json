@@ -1,0 +1,68 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20openfda.application_number%3A%28BLA%2A%29&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797685245,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 17
+            }
+          },
+          "results": [
+            {
+              "id": "71529f93-667f-4562-9cd6-21570ce0ba18",
+              "set_id": "9001355e-003d-4d4e-b4ce-337e0fd14952",
+              "version": "7",
+              "effective_time": "20261215",
+              "openfda": {
+                "application_number": [
+                  "BLA761342"
+                ],
+                "brand_name": [
+                  "TALVEY"
+                ],
+                "generic_name": [
+                  "TALQUETAMAB-TGVS"
+                ],
+                "route": [
+                  "SUBCUTANEOUS"
+                ],
+                "spl_set_id": [
+                  "9001355e-003d-4d4e-b4ce-337e0fd14952"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Talquetamab-tgvs is a bispecific T-cell engaging antibody that binds to the CD3 receptor expressed on the surface of T-cells and G protein-coupled receptor class C group 5 member D (GPRC5D) expressed on the surface of multiple myeloma cells and non-malignant plasma cells, as well as healthy tissues such as epithelial cells in keratinized tissues of the skin and tongue. In vitro, talquetamab-tgvs activated T-cells, caused the release of proinflammatory cytokines and resulted in the lysis of multiple myeloma cells. Talquetamab-tgvs had anti-tumor activity in mouse models of multiple myeloma."
+              ],
+              "spl_product_data_elements": [
+                "TALVEY talquetamab-tgvs TALQUETAMAB TALQUETAMAB EDETATE DISODIUM ACETIC ACID SUCROSE POLYSORBATE 20 SODIUM ACETATE WATER Colorless to light yellow TALVEY talquetamab-tgvs TALQUETAMAB TALQUETAMAB EDETATE DISODIUM ACETIC ACID SUCROSE POLYSORBATE 20 SODIUM ACETATE WATER Colorless to light yellow"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 3 mg Vial Carton NDC 57894-469-01 One Vial Rx only Talvey\u2122 (talquetamab-tgvs) Injection 3 mg/1.5 mL (2 mg/mL) Vials of different concentrations should not be combined to achieve treatment dose. For subcutaneous injection by a healthcare provider only. Attention: Dispense the enclosed Medication Guide to each patient. Single-dose vial Discard unused portion. janssen PRINCIPAL DISPLAY PANEL - 3 mg Vial Carton",
+                "PRINCIPAL DISPLAY PANEL - 40 mg Vial Carton NDC 57894-470-01 One Vial Rx only Talvey\u2122 (talquetamab-tgvs) Injection 40 mg/mL Vials of different concentrations should not be combined to achieve treatment dose. For subcutaneous injection by a healthcare provider only. Attention: Dispense the enclosed Medication Guide to each patient. Single-dose vial Discard unused portion. janssen PRINCIPAL DISPLAY PANEL - 40 mg Vial Carton"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

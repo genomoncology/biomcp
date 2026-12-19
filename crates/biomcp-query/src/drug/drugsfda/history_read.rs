@@ -26,6 +26,8 @@ pub(super) enum Stop {
 pub(super) struct Opened {
     pub(super) state: State,
     pub(super) matched_section: Option<LabelHistorySection>,
+    pub(super) read_sections: Vec<LabelHistorySection>,
+    pub(super) unread_sections: Vec<LabelHistorySection>,
     pub(super) private_use: bool,
     pub(super) heading: Option<String>,
     pub(super) sentences: Vec<String>,
@@ -49,7 +51,7 @@ pub(super) struct Search<'a, 'b> {
     pub(super) leg: &'a Leg<'b>,
     pub(super) versions: &'a [Version],
     pub(super) finds: &'a [biodata::Text],
-    pub(super) section: Option<LabelHistorySection>,
+    pub(super) sections: &'a [LabelHistorySection],
     pub(super) opened: BTreeMap<usize, Opened>,
     /// The read bound or the time limit stopped the search before it finished.
     pub(super) stopped: bool,
@@ -128,17 +130,20 @@ impl Search<'_, '_> {
         {
             return state(State::NoText);
         }
-        if let Some(section) = self.section {
-            return self.searched_section(partial, &flat, section, false);
+        if let [section] = self.sections {
+            return self.searched_section(partial, &flat, *section, false);
         }
+        self.searched_many(partial, &flat)
+    }
+
+    fn searched_many(&self, partial: bool, flat: &str) -> Opened {
         let mut saw_not_prescribing = true;
-        let mut saw_unbounded = false;
-        let mut saw_private_use = false;
-        let mut saw_partial = false;
-        let mut saw_older = false;
+        let mut unread_state: Option<State> = None;
         let mut saw_no_match = false;
-        for &section in LabelHistorySection::ALL {
-            let outcome = self.searched_section(partial, &flat, section, true);
+        let mut read_sections = Vec::new();
+        let mut unread_sections = Vec::new();
+        for &section in self.sections {
+            let outcome = self.searched_section(partial, flat, section, true);
             if outcome.state == State::Match {
                 return outcome;
             }
@@ -146,28 +151,48 @@ impl Search<'_, '_> {
                 saw_not_prescribing = false;
             }
             match outcome.state {
-                State::SectionNotBounded => saw_unbounded = true,
-                State::PrivateUse => saw_private_use = true,
-                State::Partial => saw_partial = true,
-                State::OlderFormat => saw_older = true,
-                State::NoMatch => saw_no_match = true,
+                State::SectionNotBounded
+                | State::PrivateUse
+                | State::Partial
+                | State::OlderFormat => {
+                    unread_state = Some(higher_unread(unread_state, outcome.state));
+                    unread_sections.push(section);
+                }
+                State::NoMatch => {
+                    saw_no_match = true;
+                    read_sections.push(section);
+                }
+                State::SectionAbsent => read_sections.push(section),
                 _ => {}
             }
         }
         if saw_not_prescribing {
-            state(State::NotPrescribingInformation)
-        } else if saw_unbounded {
-            state(State::SectionNotBounded)
-        } else if saw_private_use {
-            state(State::PrivateUse)
-        } else if saw_partial {
-            state(State::Partial)
-        } else if saw_older {
-            state(State::OlderFormat)
-        } else if saw_no_match {
-            state(State::NoMatch)
+            return state(State::NotPrescribingInformation);
+        }
+        if let Some(summary_state) = unread_state {
+            let partial_read = !read_sections.is_empty();
+            return Opened {
+                read_sections: if partial_read {
+                    read_sections
+                } else {
+                    Vec::new()
+                },
+                unread_sections: if partial_read {
+                    unread_sections
+                } else {
+                    Vec::new()
+                },
+                ..state(summary_state)
+            };
+        }
+        let summary_state = if saw_no_match {
+            State::NoMatch
         } else {
-            state(State::SectionAbsent)
+            State::SectionAbsent
+        };
+        Opened {
+            read_sections,
+            ..state(summary_state)
         }
     }
 
@@ -205,6 +230,8 @@ impl Search<'_, '_> {
         Opened {
             state: State::Match,
             matched_section: record_section.then_some(target),
+            read_sections: Vec::new(),
+            unread_sections: Vec::new(),
             private_use,
             heading: super::label_contents::subheading(flat, &section, at),
             sentences: label_text::sentences(&section, &hits),
@@ -216,10 +243,26 @@ impl Search<'_, '_> {
     }
 }
 
+fn higher_unread(current: Option<State>, next: State) -> State {
+    let rank = |s| match s {
+        State::SectionNotBounded => 4,
+        State::PrivateUse => 3,
+        State::Partial => 2,
+        State::OlderFormat => 1,
+        _ => 0,
+    };
+    match current {
+        Some(prev) if rank(prev) >= rank(next) => prev,
+        _ => next,
+    }
+}
+
 fn state(state: State) -> Opened {
     Opened {
         state,
         matched_section: None,
+        read_sections: Vec::new(),
+        unread_sections: Vec::new(),
         private_use: false,
         heading: None,
         sentences: Vec::new(),

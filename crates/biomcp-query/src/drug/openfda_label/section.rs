@@ -1,5 +1,4 @@
 //! Map full current-label section reads and phrase searches to the reply.
-use super::SOURCE;
 use crate::{Ctx, Outcome};
 use biomcp_adapters::{openfda_label as source, received_date};
 use biomcp_fetch::RequestError;
@@ -74,6 +73,7 @@ pub(super) fn select(
         out.body = absent_heading(query, record, field, recent_major_changes)?;
         return Ok(());
     };
+    let label_source = record.source();
     let offset = query.section_offset().unwrap_or(0);
     let limit = fragment_limit(query);
     let identity = record.label_header()?;
@@ -92,17 +92,17 @@ pub(super) fn select(
         (record.label(heading, offset, limit, cx.label_bytes)?, None)
     };
     if !matching.is_empty() {
-        ambiguous(out);
+        ambiguous(out, label_source);
     }
-    let label = section_page(query, cx.fresh, fetched, data, out);
+    let label = section_page(query, cx.fresh, fetched, label_source, data, out);
     let hint = if let Some(message) = subsection_hint {
         Some(
             message
                 .parse()
-                .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))?,
+                .map_err(|_| biomcp_fetch::bad_reply(label_source, Some(200)))?,
         )
     } else {
-        no_room(&label)?.or(printed_name(field, heading)?)
+        no_room(&label, label_source)?.or(printed_name(field, heading, label_source)?)
     };
     out.body = (DrugLabel {
         identity,
@@ -127,11 +127,11 @@ const AMBIGUOUS: &str = "More than one subsection matches; sections lists them. 
 
 /// A subsection that matches several headings is an unsettled lookup, as an ambiguous name is
 /// elsewhere: the reply is `partial` and names the listed headings as what is missing.
-fn ambiguous(out: &mut Outcome) {
+fn ambiguous(out: &mut Outcome, source: biomcp_types::Source) {
     if out.status() == biomcp_types::Status::Complete {
         crate::status::item(out, true, false, true);
     }
-    crate::status::missing(out, biodata::text!("/result/sections"), SOURCE, None);
+    crate::status::missing(out, biodata::text!("/result/sections"), source, None);
 }
 
 /// The selected subsection's text, or the hint saying why there is none. When several
@@ -169,6 +169,7 @@ fn section_page(
     query: &DrugGet,
     fresh: bool,
     fetched: Option<i64>,
+    label_source: biomcp_types::Source,
     data: Option<DrugLabelText>,
     out: &mut Outcome,
 ) -> Section<DrugLabelText> {
@@ -184,7 +185,7 @@ fn section_page(
                 .filter(|n| u64::from(*n) < total)
                 && let Some(request) = crate::next::checked(
                     query.at_section_offset(next),
-                    biomcp_types::Source::OpenfdaLabel,
+                    label_source,
                     &mut out.problems,
                 )
             {
@@ -196,12 +197,12 @@ fn section_page(
                 ));
             }
             Section::Data {
-                source: SOURCE,
+                source: label_source,
                 data,
             }
         }
         None => Section::Empty {
-            source: SOURCE,
+            source: label_source,
             record: None,
         },
     }
@@ -215,6 +216,7 @@ fn find(
     fetched: Option<i64>,
     out: &mut Outcome,
 ) -> Result<(), RequestError> {
+    let label_source = record.source();
     let identity = record.label_header()?;
     let Some(asked) = query.label_section().map(biodata::Text::as_str) else {
         out.body = find_all(record, query, fetched, cx.label_bytes, out)?.with_query(query.clone());
@@ -226,10 +228,10 @@ fn find(
     let (label, hint) = match result {
         Ok(Some(mut data)) => {
             data.retrieved = received_date(fetched);
-            let hint = printed_name(asked, data.heading.heading.as_str())?;
+            let hint = printed_name(asked, data.heading.heading.as_str(), label_source)?;
             (
                 Section::Data {
-                    source: SOURCE,
+                    source: label_source,
                     data,
                 },
                 hint,
@@ -240,10 +242,10 @@ fn find(
             return Ok(());
         }
         Err(error) => {
-            fail_source(out, error);
+            fail_source(out, label_source, error);
             crate::status::item(out, true, false, true);
             (
-                Section::unavailable(SOURCE, biomcp_types::Reason::BadReply),
+                Section::unavailable(label_source, biomcp_types::Reason::BadReply),
                 None,
             )
         }
@@ -266,6 +268,7 @@ fn find_all(
     budget: usize,
     out: &mut Outcome,
 ) -> Result<DrugLabel, RequestError> {
+    let label_source = record.source();
     let mut readable = None;
     let mut matched = None;
     let mut sections = Vec::new();
@@ -283,7 +286,7 @@ fn find_all(
             Ok(_) => {}
             Err(error) => {
                 unread = true;
-                fail_source(out, error);
+                fail_source(out, label_source, error);
             }
         }
     }
@@ -306,13 +309,13 @@ fn find_all(
         Some(mut data) => {
             data.retrieved = received_date(fetched);
             Section::Data {
-                source: SOURCE,
+                source: label_source,
                 data,
             }
         }
-        None if unread => Section::unavailable(SOURCE, biomcp_types::Reason::BadReply),
+        None if unread => Section::unavailable(label_source, biomcp_types::Reason::BadReply),
         None => Section::Empty {
-            source: SOURCE,
+            source: label_source,
             record: None,
         },
     };
@@ -321,7 +324,7 @@ fn find_all(
         hint: hint
             .map(str::parse)
             .transpose()
-            .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))?,
+            .map_err(|_| biomcp_fetch::bad_reply(label_source, Some(200)))?,
         outline: {
             let mut record = biodata::DrugLabelOutline::default();
 
@@ -333,9 +336,11 @@ fn find_all(
 }
 
 /// Keep the source read's counts and notices when its label section cannot be used.
-pub(super) fn fail_source(out: &mut Outcome, error: RequestError) {
-    if let Some(source) = out.sources.first_mut() {
-        source.set_status(SourceStatus::Failed(crate::status::reason(error)));
+pub(super) fn fail_source(out: &mut Outcome, source: biomcp_types::Source, error: RequestError) {
+    if let Some(row) = out.sources.iter_mut().find(|row| row.source == source) {
+        row.set_status(SourceStatus::Failed(crate::status::reason(error)));
+    } else if let Some(row) = out.sources.first_mut() {
+        row.set_status(SourceStatus::Failed(crate::status::reason(error)));
     }
 }
 
@@ -359,13 +364,16 @@ fn recent(
 
 /// Say why a section sharing a spent reply budget returned no text, since an empty text
 /// alone reads as a section with none.
-fn no_room(label: &Section<DrugLabelText>) -> Result<Option<biodata::Text>, RequestError> {
+fn no_room(
+    label: &Section<DrugLabelText>,
+    source: biomcp_types::Source,
+) -> Result<Option<biodata::Text>, RequestError> {
     match label {
         Section::Data { data, .. } if data.fragments.is_empty() && data.remaining.is_some() => {
             "No text: earlier sections in this reply used the label budget; follow next to read this section."
                 .parse()
                 .map(Some)
-                .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))
+                .map_err(|_| biomcp_fetch::bad_reply(source, Some(200)))
         }
         _ => Ok(None),
     }
@@ -373,14 +381,25 @@ fn no_room(label: &Section<DrugLabelText>) -> Result<Option<biodata::Text>, Requ
 
 /// Name the openFDA field read when the caller asked by the printed label's name for it, so the
 /// reply says which field the text came from.
-fn printed_name(asked: &str, heading: &str) -> Result<Option<biodata::Text>, RequestError> {
+fn printed_name(
+    asked: &str,
+    heading: &str,
+    source: biomcp_types::Source,
+) -> Result<Option<biodata::Text>, RequestError> {
     if asked == heading {
         return Ok(None);
     }
-    format!("{asked} is the printed label's name for this section; this reply reads openFDA's {heading} field")
+    let message = if source == biomcp_types::Source::Dailymed {
+        format!("{asked} is the printed label's name for this section; this reply reads {heading}")
+    } else {
+        format!(
+            "{asked} is the printed label's name for this section; this reply reads openFDA's {heading} field"
+        )
+    };
+    message
         .parse()
         .map(Some)
-        .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))
+        .map_err(|_| biomcp_fetch::bad_reply(source, Some(200)))
 }
 
 /// A bare label read: list the section names and say how to read one.
@@ -389,22 +408,23 @@ fn section_names(
     record: &source::Record,
     recent_major_changes: Box<[biodata::Text]>,
 ) -> Result<biomcp_types::ReplyData, RequestError> {
+    let label_source = record.source();
     Ok(DrugLabel {
         identity: record.label_header()?,
         outline: {
-let mut converted = biodata::DrugLabelOutline::default();
-converted.recent_major_changes = recent_major_changes;
-converted.sections = headings(record)?;
-converted
-},
+            let mut converted = biodata::DrugLabelOutline::default();
+            converted.recent_major_changes = recent_major_changes;
+            converted.sections = headings(record)?;
+            converted
+        },
         label: Section::Empty {
-            source: SOURCE,
+            source: label_source,
             record: None,
         },
         hint: Some(
             "pass sections as label_section (--label-section on the command line), several separated by commas, to read their text"
                 .parse()
-                .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))?,
+                .map_err(|_| biomcp_fetch::bad_reply(label_source, Some(200)))?,
         ),
     }
     .with_query(query.clone()))
@@ -419,6 +439,7 @@ fn absent_heading(
     heading: &str,
     recent_major_changes: Box<[biodata::Text]>,
 ) -> Result<biomcp_types::ReplyData, RequestError> {
+    let label_source = record.source();
     let identity = record.label_header()?;
     let hint = format!(
         "{} has no {heading} section; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
@@ -433,12 +454,12 @@ fn absent_heading(
             converted
         },
         label: Section::Empty {
-            source: SOURCE,
+            source: label_source,
             record: None,
         },
         hint: Some(
             hint.parse()
-                .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))?,
+                .map_err(|_| biomcp_fetch::bad_reply(label_source, Some(200)))?,
         ),
     }
     .with_query(query.clone()))
@@ -459,11 +480,12 @@ fn label_name(identity: &biomcp_types::DrugHeader) -> String {
 }
 
 fn headings(record: &source::Record) -> Result<Box<[biodata::Text]>, RequestError> {
+    let label_source = record.source();
     source::HEADINGS
         .iter()
         .filter(|h| record.has_heading(h))
         .map(|h| h.parse())
         .collect::<Result<Vec<_>, _>>()
-        .map_err(|_| biomcp_fetch::bad_reply(SOURCE, Some(200)))
+        .map_err(|_| biomcp_fetch::bad_reply(label_source, Some(200)))
         .map(Into::into)
 }

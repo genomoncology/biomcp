@@ -111,7 +111,7 @@ mod trial_get;
 pub use trial_get::{
     TrialArmRecord, TrialCardItem, TrialCards, TrialContactRecord, TrialEligibilityAgeScope,
     TrialEligibilityArm, TrialEligibilityPage, TrialItemFailure, TrialLocationsPage, TrialRecords,
-    TrialSections, TrialSite,
+    TrialRemainingOutcome, TrialRemainingOutcomes, TrialResultsPage, TrialSections, TrialSite,
 };
 
 mod nci_trial;

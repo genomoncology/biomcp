@@ -25,11 +25,11 @@ macro_rules! dataset {
 const QUERY: &str = concat!(
     "query($id:String!){variant(variantId:$id,dataset:",
     dataset!(),
-    "){variant_id exome{ac an ho",
-    "mozygote_count filters populations{id ac an}} genome{ac an homozygote_count filters p",
-    "opulations{id ac an}} joint{ac an homozygote_count} va{exome{derivedFrom{version} foc",
-    "usAlleleCount locusAlleleCount cohort{id}} genome{derivedFrom{version} focusAlleleCou",
-    "nt locusAlleleCount cohort{id}}}}}",
+    "){variant_id exome{ac an homozygote_count hemizygote_count filters populations{id ac an homozygote_count hemizygote_count}} ",
+    "genome{ac an homozygote_count hemizygote_count filters populations{id ac an homozygote_count hemizygote_count}} ",
+    "joint{ac an homozygote_count hemizygote_count filters populations{id ac an homozygote_count hemizygote_count}} ",
+    "va{exome{derivedFrom{version} focusAlleleCount locusAlleleCount cohort{id}} ",
+    "genome{derivedFrom{version} focusAlleleCount locusAlleleCount cohort{id}}}}}",
 );
 /// Dataset selector sent unchanged to the source.
 pub const DATASET: &str = dataset!();
@@ -109,6 +109,8 @@ pub(crate) struct Subset {
     pub(crate) an: Option<u64>,
     /// Source total homozygote count, including a reported zero.
     pub(crate) homozygote_count: Option<u64>,
+    /// Source total hemizygote count, including a reported zero.
+    pub(crate) hemizygote_count: Option<u64>,
     /// Source filters, including an explicitly empty list.
     pub(crate) filters: Option<Vec<Text>>,
     /// Every group in native source order, including sex-specific groups.
@@ -123,6 +125,10 @@ pub(crate) struct Group {
     pub(crate) ac: Option<u64>,
     /// Source allele number.
     pub(crate) an: Option<u64>,
+    /// Source group homozygote count, including a reported zero.
+    pub(crate) homozygote_count: Option<u64>,
+    /// Source group hemizygote count, including a reported zero.
+    pub(crate) hemizygote_count: Option<u64>,
 }
 /// One gnomAD allele as BioData counts, read from one reply.
 #[derive(Debug)]
@@ -131,7 +137,7 @@ pub struct Population {
     pub counts: biodata::GnomadPopulation,
     /// Joint totals gnomAD published beside the datasets, without a release.
     pub joint: Option<Box<biodata::GnomadCounts>>,
-    /// Every native group of the exome then the genome dataset, in source order.
+    /// Every native group of the joint, exome then genome dataset, in source order.
     pub groups: Vec<biodata::GnomadCounts>,
 }
 #[cfg(feature = "fetch")]

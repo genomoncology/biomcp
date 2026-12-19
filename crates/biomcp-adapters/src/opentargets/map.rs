@@ -28,6 +28,7 @@ fn native_header(
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
+        application_type_status: None,
         identity: {
             let mut converted = biodata::DrugIdentity::new(
                 id.parse()?,
@@ -88,6 +89,8 @@ pub fn search_headers(raw: Search, skip: usize) -> Mapped<biomcp_types::DrugPage
         value: biomcp_types::DrugPage {
             items: items.into(),
             total: Some(raw.total),
+            application_type_matched: None,
+            application_type_not_stated: None,
         },
         problems: p.list,
     }

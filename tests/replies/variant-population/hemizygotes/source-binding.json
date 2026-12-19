@@ -1,0 +1,19 @@
+{
+  "query": "query($id:String!){variant(variantId:$id,dataset:gnomad_r4){variant_id exome{ac an homozygote_count hemizygote_count filters populations{id ac an homozygote_count hemizygote_count}} genome{ac an homozygote_count hemizygote_count filters populations{id ac an homozygote_count hemizygote_count}} joint{ac an homozygote_count hemizygote_count filters populations{id ac an homozygote_count hemizygote_count}} va{exome{derivedFrom{version} focusAlleleCount locusAlleleCount cohort{id}} genome{derivedFrom{version} focusAlleleCount locusAlleleCount cohort{id}}}}}",
+  "source": "https://gnomad.broadinstitute.org/api",
+  "captured": "2026-12-19",
+  "variants": [
+    {
+      "variant_id": "X-101398432-C-A",
+      "response_sha256": "573c4a15e5575d8dd7714d0226d8d647bc169dffb7cf6940886404bd92e73d52"
+    },
+    {
+      "variant_id": "1-11796321-G-A",
+      "response_sha256": "5507cfca5afbe77b7f5c60ed496a098fcc81ccf021aee879c354f11f5b400d6b"
+    },
+    {
+      "variant_id": "12-120291838-T-C",
+      "response_sha256": "045d18e4ce521eb2352428d93fbe0675f3f841d4859a1792ecadd9d971745be2"
+    }
+  ]
+}

@@ -53,6 +53,7 @@ impl Therapy {
             matched_name: None,
             matched_sentence: None,
             currency_notice: None,
+            application_type_status: None,
             identity: {
                 let mut converted = biodata::DrugIdentity::new(
                     cx.optional("id", Some(id.to_string().parse()))?,
@@ -172,6 +173,8 @@ pub fn drug_search(
                     DrugPage {
                         items: items.into(),
                         total: Some(rows.total_count),
+                        application_type_matched: None,
+                        application_type_not_stated: None,
                     },
                     consumed,
                 ),

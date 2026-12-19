@@ -24,6 +24,7 @@ pub struct Read<'a, T> {
     pub(crate) limit: Option<u64>,
     pub(crate) overflow_reason: biomcp_types::Reason,
     pub(crate) json_rejections: bool,
+    pub(crate) json_server_rejections: bool,
     pub(crate) json_absence: bool,
     pub(crate) json_see_other: bool,
     octet_stream: Option<&'static str>,
@@ -117,6 +118,10 @@ impl<'a, T: Reply> Read<'a, T> {
         }
     }
 
+    pub(crate) fn decodes_server_rejection(&self, status: u16) -> bool {
+        status == 500 && self.json_server_rejections
+    }
+
     pub(crate) fn decode_response(
         &self,
         body: &[u8],
@@ -151,6 +156,7 @@ impl<'a, T: Reply> Read<'a, T> {
             limit: None,
             overflow_reason: biomcp_types::Reason::TooLarge,
             json_rejections: false,
+            json_server_rejections: false,
             json_absence: false,
             json_see_other: false,
             parse: |body| serde_json::from_slice(body).ok(),
@@ -186,6 +192,7 @@ impl<'a, T: Reply> Read<'a, T> {
             limit: None,
             overflow_reason: biomcp_types::Reason::TooLarge,
             json_rejections: false,
+            json_server_rejections: false,
             json_absence: false,
             json_see_other: false,
             parse: |body| T::decode_xml(biomcp_decode::xml::document(body)?).ok(),
@@ -252,6 +259,7 @@ impl Read<'_, Probe> {
             limit: None,
             overflow_reason: biomcp_types::Reason::TooLarge,
             json_rejections: false,
+            json_server_rejections: false,
             json_absence: false,
             json_see_other: false,
             octet_stream: None,
@@ -295,6 +303,7 @@ impl<'a> Read<'a, Bytes> {
             limit: None,
             overflow_reason: biomcp_types::Reason::TooLarge,
             json_rejections: false,
+            json_server_rejections: false,
             json_absence: false,
             json_see_other: false,
             parse: |body| Some(Bytes(body.to_vec())),

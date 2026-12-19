@@ -199,8 +199,9 @@ fn call(
         && params.get("name").and_then(Value::as_str) == Some(discovery::DISPATCH)
         && let Some(fields) = params.as_object_mut()
     {
-        let Some(target) = discovery::target(fields) else {
-            return Message::Reply(protocol::error(id, -32602, "Invalid params"));
+        let target = match discovery::target(fields) {
+            Ok(target) => target,
+            Err(message) => return Message::Reply(protocol::error(id, -32602, &message)),
         };
         fields.extend(target);
     }

@@ -222,6 +222,8 @@ fn reply_page(
         DrugPage {
             items: page.records.iter().map(|r| r.header()).collect(),
             total: Some(page.total),
+            application_type_matched: None,
+            application_type_not_stated: None,
         },
         out,
     );

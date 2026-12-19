@@ -1,6 +1,7 @@
 # 1598 — Keep untagged labels in an application type search
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: c89b93dc27f5026a709f4ea93b14a7f656b1fe17
 
 ## Outcome
 

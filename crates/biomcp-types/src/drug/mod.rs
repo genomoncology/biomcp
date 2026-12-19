@@ -39,7 +39,7 @@ pub use response::{
     DrugLabelText, DrugLevelCount, DrugNameResolution, DrugPage, DrugRecords, DrugRegulatory,
     DrugRegulatoryContext, DrugTargets, DrugXrefs,
 };
-pub use search::{DrugFdaSort, DrugSearch, LabelApplicationType};
+pub use search::{DrugFdaSort, DrugSearch, LabelApplicationType, LabelApplicationTypeStatus};
 mod sections;
 pub use sections::{
     DrugApprovalsPart, DrugCivicPart, DrugInteractionsPart, DrugLabelHistoryPart, DrugLabelPart,

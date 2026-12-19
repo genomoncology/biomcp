@@ -55,7 +55,7 @@ The `locations` section lists each site with its own recruitment status:
 
 The [get trial reference](/reference/commands/get-trial/#sections) lists all sections. For a trial with posted results, the `results`, `flow` and `baseline` sections read ClinicalTrials.gov's outcome measures, participant flow and baseline table, for example `biomcp get trial NCT04303780 results`. `biomcp trial document NCT FILE --save PATH` saves one exact filename listed in `documents`.
 
-To find serious events in the cardiac disorders table, run `biomcp get trial NCT02987543 results --record-type serious-event --find cardiac`. The record type matches the row’s `record` tag. Use `--find` alone to match any title, term or organ system regardless of case. The total counts matching records, and the next page keeps both filters.
+To find serious events in the cardiac disorders table, run `biomcp get trial NCT02987543 results --record-type serious-event --find cardiac`. The record type matches the row’s `record` tag. Use `--find` alone to match any title, term or organ system regardless of case. The total counts matching records, and the next page keeps both filters. Posted outcomes are ordered primary before secondary; when a results page leaves outcomes out, `remaining_outcomes` lists up to 20 remaining titles with type and time frame (primary first, with `not_listed` for any beyond the cap) and puts a `--find` step before the next page.
 
 ## Search NCI instead
 

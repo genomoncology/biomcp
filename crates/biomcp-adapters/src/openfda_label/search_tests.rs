@@ -44,3 +44,79 @@ fn a_brand_spelled_like_its_generic_is_the_generic_name() {
         Some(biomcp_types::DrugNameMatch::Generic)
     );
 }
+
+#[test]
+fn untagged_text_name_stops_at_mark_before_ndc_without_cutting_other_brands() {
+    let label = |set_id: &str, pde: &str, pdp: &str| {
+        Record(
+            serde_json::from_value::<raw::Record>(serde_json::json!({
+                "id": set_id,
+                "set_id": set_id,
+                "version": "1",
+                "effective_time": "20260220",
+                "openfda": {},
+                "spl_product_data_elements": [pde],
+                "package_label_principal_display_panel": [pdp]
+            }))
+            .expect("label decodes"),
+        )
+    };
+    let breyanzi = label(
+        "594bb413-af3b-4b97-afb3-bfe2b174f2ed",
+        "BREYANZI Lisocabtagene maraleucel BREYANZI (CD4) LISOCABTAGENE MARALEUCEL",
+        "PRINCIPAL DISPLAY PANEL - Kit Carton lisocabtagene maraleucel Breyanzi ™ lisocabtagene maraleucel Breyanzi ® NDC 73153-900-01 Rx only",
+    );
+    assert_eq!(
+        breyanzi
+            .header()
+            .expect("header")
+            .name
+            .as_ref()
+            .map(biodata::Text::as_str),
+        Some("BREYANZI")
+    );
+    let kymriah = label(
+        "aad3ba54-dfd3-4cb3-9e2b-c5ef89559189",
+        "KYMRIAH tisagenlecleucel TISAGENLECLEUCEL",
+        "PRINCIPAL DISPLAY PANEL tisagenlecleucel KYMRIAH ® NDC 0078-0958-19 Human T cells",
+    );
+    assert_eq!(
+        kymriah
+            .header()
+            .expect("header")
+            .name
+            .as_ref()
+            .map(biodata::Text::as_str),
+        Some("KYMRIAH")
+    );
+    let unmarked_ndc = label(
+        "11111111-1111-4111-8111-111111111111",
+        "Vicks VapoRub ADVANCED PLUS Camphor",
+        "NEW VICKS ® VapoRub™ ADVANCED PLUS COUGH SUPPRESSANT",
+    );
+    assert_eq!(unmarked_ndc.header().expect("header").name, None);
+}
+
+#[test]
+fn untagged_scope_replaces_only_the_application_number_clause() {
+    let query: biomcp_types::DrugSearch = serde_json::from_value(serde_json::json!({
+        "source": "openfda-label",
+        "mechanism_of_action": "CD3",
+        "application_type": ["bla"]
+    }))
+    .expect("query");
+    assert_eq!(
+        super::scope(&query).as_deref(),
+        Some("mechanism_of_action:\"CD3\" AND openfda.application_number:(BLA*)")
+    );
+    assert_eq!(
+        super::untagged_scope(&query).as_deref(),
+        Some("mechanism_of_action:\"CD3\" AND NOT _exists_:openfda.application_number")
+    );
+    let unfiltered: biomcp_types::DrugSearch = serde_json::from_value(serde_json::json!({
+        "source": "openfda-label",
+        "mechanism_of_action": "CD3"
+    }))
+    .expect("query");
+    assert_eq!(super::untagged_scope(&unfiltered), None);
+}

@@ -52,8 +52,69 @@ fn table_rows_that_look_like_subsections_are_never_headings() {
 #[test]
 fn an_omitted_numbered_section_is_unread_and_a_bounded_opening_can_confirm_no_box() {
     let label = keytruda();
-    assert_eq!(found(&label, S::DrugInteractions), Found::Unbounded);
-    assert_eq!(found(&label, S::BoxedWarning), Found::Absent);
+    assert_eq!(
+        found(&label, S::DrugInteractions),
+        Found::Absent,
+        "contents skips 7 between 6 and 8 and no section 7 heading appears"
+    );
+    assert_eq!(
+        found(&label, S::DosageFormsAndStrengths),
+        Found::Absent,
+        "contents skips 3 between 2 and 4 and no section 3 heading appears"
+    );
+    assert_eq!(
+        found(&label, S::BoxedWarning),
+        Found::Absent,
+        "bounded opening with no box confirms absence"
+    );
+    // Any missing neighbour or present heading keeps the section unreadable.
+    let missing_body_neighbour = label.replace("8 USE IN SPECIFIC POPULATIONS\n", "");
+    assert_eq!(
+        found(&missing_body_neighbour, S::DrugInteractions),
+        Found::Unbounded,
+        "missing following neighbour in body stays unreadable"
+    );
+    let heading_in_highlights = label.replace(
+        "----INDICATIONS AND USAGE----",
+        "----INDICATIONS AND USAGE---- ----DRUG INTERACTIONS----",
+    );
+    assert_eq!(
+        found(&heading_in_highlights, S::DrugInteractions),
+        Found::Unbounded,
+        "heading in highlights keeps omitted section unreadable"
+    );
+    let heading_in_body = label.replace(
+        "8 USE IN SPECIFIC POPULATIONS\n",
+        "7 DRUG INTERACTIONS\nAvoid live vaccines.\n8 USE IN SPECIFIC POPULATIONS\n",
+    );
+    assert_eq!(
+        found(&heading_in_body, S::DrugInteractions),
+        Found::Unbounded,
+        "heading in body keeps omitted section unreadable"
+    );
+    // Section 3 (DOSAGE FORMS AND STRENGTHS) bounds both via contents and numbered headings.
+    let with_three = label
+        .replace(
+            "2.1 Patient Selection 4 CONTRAINDICATIONS",
+            "2.1 Patient Selection 3 DOSAGE FORMS AND STRENGTHS 4 CONTRAINDICATIONS",
+        )
+        .replace(
+            "4 CONTRAINDICATIONS\nNone.",
+            "3 DOSAGE FORMS AND STRENGTHS\nInjection: 100 mg prefilled syringe.\n4 CONTRAINDICATIONS\nNone.",
+        );
+    let dosage_forms = section(&with_three, S::DosageFormsAndStrengths);
+    assert!(
+        dosage_forms.starts_with("3 DOSAGE FORMS AND STRENGTHS")
+            && dosage_forms.contains("prefilled syringe"),
+        "{dosage_forms}"
+    );
+    let no_contents = "FULL PRESCRIBING INFORMATION 2 DOSAGE AND ADMINISTRATION Inject. \
+        3 DOSAGE FORMS AND STRENGTHS Prefilled syringe 100 mg. 4 CONTRAINDICATIONS None.";
+    let plain = section(no_contents, S::DosageFormsAndStrengths);
+    assert!(
+        plain.starts_with("3 DOSAGE FORMS AND STRENGTHS") && plain.contains("Prefilled syringe"),
+        "{plain}"
+    );
 }
 
 #[test]

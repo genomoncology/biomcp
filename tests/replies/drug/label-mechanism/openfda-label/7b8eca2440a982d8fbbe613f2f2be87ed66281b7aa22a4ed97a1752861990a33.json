@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage%3A%22kinase%22%29%20AND%20mechanism_of_action%3A%22Janus%20kinase%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1795206095,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "error": {
+            "code": "NOT_FOUND",
+            "message": "No matches found!"
+          }
+        }
+      }
+    }
+  ]
+}

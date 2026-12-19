@@ -122,6 +122,13 @@
         "purple-book"
       ]
     },
+    "Reply_LabelApplicationTypeStatus": {
+      "description": "Whether openFDA stated an application type for a label kept by an application-type filter.",
+      "enum": [
+        "not-stated"
+      ],
+      "type": "string"
+    },
     "Reply_PartialDate": {
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
@@ -213,6 +220,18 @@
         "$ref": "#/$defs/Reply_Text"
       },
       "type": "array"
+    },
+    "application_type_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_LabelApplicationTypeStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Application-type state on an openFDA label row kept under `--application-type` because\nopenFDA omitted its application numbers; omitted on confirmed rows and other searches.",
+      "x-kept": true
     },
     "currency_notice": {
       "description": "DailyMed currency warning for this openFDA search row.",

@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: biomcp.trial-cards/16
 kind: reference
-verified: 2026-12-15
+verified: 2026-12-19
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. [`biomcp get trial`](/reference/commands/get-trial/) replies with `schema` set to `biomcp.trial-cards/16`. Read this page when your code parses that reply: it shows the fields this schema defines. [Shared types](/reference/schemas/types/) defines the rest.
@@ -32,10 +32,10 @@ Trial answers in original input order, retaining independent states.
 
 ### Other types in this reply
 
-56 more types appear only in this reply: [Reply_Section_TrialEligibilityPage](#reply_section_trialeligibilitypage), [Reply_Section_TrialRecords_TrialArmRecord](#reply_section_trialrecords_trialarmrecord), [Reply_Section_TrialRecords_TrialContactRecord](#reply_section_trialrecords_trialcontactrecord), [Reply_Section_TrialRecords_TrialDocument](#reply_section_trialrecords_trialdocument), [Reply_Section_TrialRecords_TrialLocation](#reply_section_trialrecords_triallocation), [Reply_Section_TrialRecords_TrialOutcome](#reply_section_trialrecords_trialoutcome), [Reply_Section_TrialRecords_TrialReference](#reply_section_trialrecords_trialreference), [Reply_Section_TrialRecords_TrialResultRecord](#reply_section_trialrecords_trialresultrecord), [Reply_TrialAdverseEvents](#reply_trialadverseevents), [Reply_TrialArmRecord](#reply_trialarmrecord), [Reply_TrialBaseline](#reply_trialbaseline), [Reply_TrialBaselineMeasure](#reply_trialbaselinemeasure), [Reply_TrialCardItem](#reply_trialcarditem), [Reply_TrialContact](#reply_trialcontact), [Reply_TrialContactRecord](#reply_trialcontactrecord), [Reply_TrialContactRole](#reply_trialcontactrole), [Reply_TrialEligibilityAgeScope](#reply_trialeligibilityagescope), [Reply_TrialEligibilityArm](#reply_trialeligibilityarm), [Reply_TrialEligibilityPage](#reply_trialeligibilitypage), [Reply_TrialEnrollment](#reply_trialenrollment), [Reply_TrialEvent](#reply_trialevent), [Reply_TrialEventGroup](#reply_trialeventgroup), [Reply_TrialEventStats](#reply_trialeventstats), [Reply_TrialFlowAchievement](#reply_trialflowachievement), [Reply_TrialFlowDrop](#reply_trialflowdrop), [Reply_TrialFlowMilestone](#reply_trialflowmilestone), [Reply_TrialFlowPeriod](#reply_trialflowperiod), [Reply_TrialFlowReason](#reply_trialflowreason), [Reply_TrialIntervention](#reply_trialintervention), [Reply_TrialInterventionKind](#reply_trialinterventionkind), [Reply_TrialItemFailure](#reply_trialitemfailure), [Reply_TrialLocation](#reply_triallocation), [Reply_TrialOfficial](#reply_trialofficial), [Reply_TrialOfficialRole](#reply_trialofficialrole), [Reply_TrialOutcome](#reply_trialoutcome), [Reply_TrialParticipantFlow](#reply_trialparticipantflow), [Reply_TrialPostedCard](#reply_trialpostedcard), [Reply_TrialPostedOutcome](#reply_trialpostedoutcome), [Reply_TrialRecords_TrialArmRecord](#reply_trialrecords_trialarmrecord), [Reply_TrialRecords_TrialContactRecord](#reply_trialrecords_trialcontactrecord), [Reply_TrialRecords_TrialDocument](#reply_trialrecords_trialdocument), [Reply_TrialRecords_TrialLocation](#reply_trialrecords_triallocation), [Reply_TrialRecords_TrialOutcome](#reply_trialrecords_trialoutcome), [Reply_TrialRecords_TrialReference](#reply_trialrecords_trialreference), [Reply_TrialRecords_TrialResultRecord](#reply_trialrecords_trialresultrecord), [Reply_TrialReference](#reply_trialreference), [Reply_TrialReferenceKind](#reply_trialreferencekind), [Reply_TrialResultAnalysis](#reply_trialresultanalysis), [Reply_TrialResultCategory](#reply_trialresultcategory), [Reply_TrialResultClass](#reply_trialresultclass), [Reply_TrialResultCount](#reply_trialresultcount), [Reply_TrialResultDenominator](#reply_trialresultdenominator), [Reply_TrialResultGroup](#reply_trialresultgroup), [Reply_TrialResultMeasurement](#reply_trialresultmeasurement), [Reply_TrialResultRecord](#reply_trialresultrecord), [Reply_TrialSections](#reply_trialsections). Open the list below to read their fields.
+60 more types appear only in this reply: [Reply_Section_TrialEligibilityPage](#reply_section_trialeligibilitypage), [Reply_Section_TrialRecords_TrialArmRecord](#reply_section_trialrecords_trialarmrecord), [Reply_Section_TrialRecords_TrialContactRecord](#reply_section_trialrecords_trialcontactrecord), [Reply_Section_TrialRecords_TrialDocument](#reply_section_trialrecords_trialdocument), [Reply_Section_TrialRecords_TrialLocation](#reply_section_trialrecords_triallocation), [Reply_Section_TrialRecords_TrialOutcome](#reply_section_trialrecords_trialoutcome), [Reply_Section_TrialRecords_TrialReference](#reply_section_trialrecords_trialreference), [Reply_Section_TrialRecords_TrialResultRecord](#reply_section_trialrecords_trialresultrecord), [Reply_Section_TrialResultsPage](#reply_section_trialresultspage), [Reply_TrialAdverseEvents](#reply_trialadverseevents), [Reply_TrialArmRecord](#reply_trialarmrecord), [Reply_TrialBaseline](#reply_trialbaseline), [Reply_TrialBaselineMeasure](#reply_trialbaselinemeasure), [Reply_TrialCardItem](#reply_trialcarditem), [Reply_TrialContact](#reply_trialcontact), [Reply_TrialContactRecord](#reply_trialcontactrecord), [Reply_TrialContactRole](#reply_trialcontactrole), [Reply_TrialEligibilityAgeScope](#reply_trialeligibilityagescope), [Reply_TrialEligibilityArm](#reply_trialeligibilityarm), [Reply_TrialEligibilityPage](#reply_trialeligibilitypage), [Reply_TrialEnrollment](#reply_trialenrollment), [Reply_TrialEvent](#reply_trialevent), [Reply_TrialEventGroup](#reply_trialeventgroup), [Reply_TrialEventStats](#reply_trialeventstats), [Reply_TrialFlowAchievement](#reply_trialflowachievement), [Reply_TrialFlowDrop](#reply_trialflowdrop), [Reply_TrialFlowMilestone](#reply_trialflowmilestone), [Reply_TrialFlowPeriod](#reply_trialflowperiod), [Reply_TrialFlowReason](#reply_trialflowreason), [Reply_TrialIntervention](#reply_trialintervention), [Reply_TrialInterventionKind](#reply_trialinterventionkind), [Reply_TrialItemFailure](#reply_trialitemfailure), [Reply_TrialLocation](#reply_triallocation), [Reply_TrialOfficial](#reply_trialofficial), [Reply_TrialOfficialRole](#reply_trialofficialrole), [Reply_TrialOutcome](#reply_trialoutcome), [Reply_TrialParticipantFlow](#reply_trialparticipantflow), [Reply_TrialPostedCard](#reply_trialpostedcard), [Reply_TrialPostedOutcome](#reply_trialpostedoutcome), [Reply_TrialRecords_TrialArmRecord](#reply_trialrecords_trialarmrecord), [Reply_TrialRecords_TrialContactRecord](#reply_trialrecords_trialcontactrecord), [Reply_TrialRecords_TrialDocument](#reply_trialrecords_trialdocument), [Reply_TrialRecords_TrialLocation](#reply_trialrecords_triallocation), [Reply_TrialRecords_TrialOutcome](#reply_trialrecords_trialoutcome), [Reply_TrialRecords_TrialReference](#reply_trialrecords_trialreference), [Reply_TrialRecords_TrialResultRecord](#reply_trialrecords_trialresultrecord), [Reply_TrialReference](#reply_trialreference), [Reply_TrialReferenceKind](#reply_trialreferencekind), [Reply_TrialRemainingOutcome](#reply_trialremainingoutcome), [Reply_TrialRemainingOutcomes](#reply_trialremainingoutcomes), [Reply_TrialResultAnalysis](#reply_trialresultanalysis), [Reply_TrialResultCategory](#reply_trialresultcategory), [Reply_TrialResultClass](#reply_trialresultclass), [Reply_TrialResultCount](#reply_trialresultcount), [Reply_TrialResultDenominator](#reply_trialresultdenominator), [Reply_TrialResultGroup](#reply_trialresultgroup), [Reply_TrialResultMeasurement](#reply_trialresultmeasurement), [Reply_TrialResultRecord](#reply_trialresultrecord), [Reply_TrialResultsPage](#reply_trialresultspage), [Reply_TrialSections](#reply_trialsections). Open the list below to read their fields.
 
 <details>
-<summary>Fields of the 56 other types</summary>
+<summary>Fields of the 60 other types</summary>
 
 ### Reply_Section_TrialEligibilityPage
 
@@ -128,6 +128,18 @@ One section of a record. `state` says whether the source returned data (`data`),
 One of these forms:
 
 - `state` is `"data"`: The source returned data for the section. Fields: `data` ([Reply_TrialRecords_TrialResultRecord](#reply_trialrecords_trialresultrecord)), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
+- `state` is `"empty"`: The source answered, with no data for this section. Fields: `record` ([Reply_SourceRecord](/reference/schemas/types/#reply_sourcerecord) or null, optional), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
+- `state` is `"unavailable"`: The source failed to answer. Fields: `reason` ([Reply_Reason](/reference/schemas/types/#reply_reason)), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
+- `state` is `"skipped"`: Your settings turned the source off, or a key it needs is missing, so BioMCP did not ask it. Fields: `reason` ([Reply_Reason](/reference/schemas/types/#reply_reason)), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
+- `state` is `"not-applicable"`: The section does not apply to this record.
+
+### Reply_Section_TrialResultsPage
+
+One section of a record. `state` says whether the source returned data (`data`), answered with nothing (`empty`), failed (`unavailable`), was turned off (`skipped`), or the section does not apply to this record.
+
+One of these forms:
+
+- `state` is `"data"`: The source returned data for the section. Fields: `data` ([Reply_TrialResultsPage](#reply_trialresultspage)), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
 - `state` is `"empty"`: The source answered, with no data for this section. Fields: `record` ([Reply_SourceRecord](/reference/schemas/types/#reply_sourcerecord) or null, optional), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
 - `state` is `"unavailable"`: The source failed to answer. Fields: `reason` ([Reply_Reason](/reference/schemas/types/#reply_reason)), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
 - `state` is `"skipped"`: Your settings turned the source off, or a key it needs is missing, so BioMCP did not ask it. Fields: `reason` ([Reply_Reason](/reference/schemas/types/#reply_reason)), `source` ([Reply_Source](/reference/schemas/types/#reply_source)).
@@ -603,6 +615,26 @@ ClinicalTrials.gov's classification of a study citation, such as background or r
 
 Values: `BACKGROUND`, `RESULT`, `DERIVED`.
 
+### Reply_TrialRemainingOutcome
+
+One posted outcome measure left off a trial results page.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `time_frame` | string or null | When the measure was assessed, in the registry's words. Optional. |
+| `title` | string or null | Title of the outcome measure. Optional. |
+| `type` | string or null | Registry outcome type as reported, such as PRIMARY or SECONDARY. Optional. |
+
+### Reply_TrialRemainingOutcomes
+
+Bounded list of posted outcome titles left off a trial results page.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `items` | list of [Reply_TrialRemainingOutcome](#reply_trialremainingoutcome) | Remaining outcome titles with type and time frame, primary first, capped. Optional. |
+| `not_listed` | integer (uint32) | Remaining outcomes left off this list by the cap; `items.len() + not_listed == total`. |
+| `total` | integer (uint32) | Total posted outcomes after this page not shown in `items`. |
+
 ### Reply_TrialResultAnalysis
 
 One posted statistical analysis and the groups it compares, as reported.
@@ -708,6 +740,19 @@ One of these forms:
 - `record` is `"serious-event"`: One serious adverse-event term with its group statistics. Fields: `data` ([Reply_TrialEvent](#reply_trialevent)).
 - `record` is `"other-event"`: One other (not serious) adverse-event term with its group statistics. Fields: `data` ([Reply_TrialEvent](#reply_trialevent)).
 
+### Reply_TrialResultsPage
+
+One page of posted trial results, with a bounded list of outcomes left off this page.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `continuation` | [Reply_TrialGet](/reference/schemas/types/#reply_trialget) or null | The request that reads the next records. Missing when there are no more. Optional. |
+| `items` | list of [Reply_TrialResultRecord](#reply_trialresultrecord) | Complete records on this page, primary outcomes before secondary ones. Optional. |
+| `offset` | integer (uint32) | Offset in the ordered results collection. |
+| `page` | [Reply_PageInfo](/reference/schemas/types/#reply_pageinfo) | The page every list states: offset, rows returned and total (1061). |
+| `remaining_outcomes` | [Reply_TrialRemainingOutcomes](#reply_trialremainingoutcomes) or null | Posted outcomes after this page that did not fit here, primary first; absent when none remain. Optional. |
+| `total` | integer (uint32) | Ordered collection size. |
+
 ### Reply_TrialSections
 
 Independently bounded sections from the same source protocol snapshot.
@@ -723,7 +768,7 @@ Independently bounded sections from the same source protocol snapshot.
 | `locations` | [Reply_Section_TrialRecords_TrialLocation](#reply_section_trialrecords_triallocation) or null | Whole sites with their original contacts attached. Optional. |
 | `outcomes` | [Reply_Section_TrialRecords_TrialOutcome](#reply_section_trialrecords_trialoutcome) or null | Whole registered outcomes. Optional. |
 | `references` | [Reply_Section_TrialRecords_TrialReference](#reply_section_trialrecords_trialreference) or null | Source publication records, without inferred roles. Optional. |
-| `results` | [Reply_Section_TrialRecords_TrialResultRecord](#reply_section_trialrecords_trialresultrecord) or null | Posted outcomes, then participant flow, baseline and adverse events; each collection in source order. Optional. |
+| `results` | [Reply_Section_TrialResultsPage](#reply_section_trialresultspage) or null | Posted outcomes (primary first), then participant flow, baseline and adverse events. Optional. |
 
 </details>
 

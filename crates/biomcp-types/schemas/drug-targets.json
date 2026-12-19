@@ -370,7 +370,7 @@
               "type": "null"
             }
           ],
-          "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,\nwarnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.\nOnly with section label or label-history.",
+          "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).\nComma-separated. Omit to list fields.\nCurrent subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.\nwarnings_and_precautions reads warnings_and_cautions.\nFor Drugs@FDA history: boxed_warning, indications_and_usage, dosage_forms_and_strengths,\ncontraindications, warnings_and_cautions, adverse_reactions, drug_interactions or\nuse_in_specific_populations (comma-separated).\nOnly with section label or label-history.",
           "x-comma-separated": true
         },
         "partner": {
@@ -443,6 +443,18 @@
             "$ref": "#/$defs/Reply_Text"
           },
           "type": "array"
+        },
+        "application_type_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LabelApplicationTypeStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Application-type state on an openFDA label row kept under `--application-type` because\nopenFDA omitted its application numbers; omitted on confirmed rows and other searches.",
+          "x-kept": true
         },
         "currency_notice": {
           "description": "DailyMed currency warning for this openFDA search row.",
@@ -1133,6 +1145,13 @@
       ],
       "type": "object"
     },
+    "Reply_LabelApplicationTypeStatus": {
+      "description": "Whether openFDA stated an application type for a label kept by an application-type filter.",
+      "enum": [
+        "not-stated"
+      ],
+      "type": "string"
+    },
     "Reply_NcbiGeneId": {
       "description": "A positive NCBI Gene identifier in canonical decimal text.",
       "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
@@ -1509,6 +1528,7 @@
         " ChEMBL native records and carried component.",
         " Open Targets.",
         " openFDA SPL labels.",
+        " NLM DailyMed Structured Product Labels.",
         " Drugs@FDA application records.",
         " European Medicines Agency.",
         " WHO finished pharmaceutical products.",
@@ -1593,6 +1613,7 @@
         "chembl",
         "opentargets",
         "openfda-label",
+        "dailymed",
         "drugsfda",
         "ema",
         "who-pq",

@@ -1,6 +1,7 @@
 # 1593 — Read one disease's Orphanet links without the whole file
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 29f90f9e328ffd9bc48a7e97994d7132c45b6786
 
 ## Outcome
 

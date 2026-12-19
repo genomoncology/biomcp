@@ -1,0 +1,68 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761998%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1797600000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "application_number": "BLA761998",
+              "products": [
+                {
+                  "product_number": "001",
+                  "brand_name": "UNBOUNDMAB"
+                }
+              ],
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20240410",
+                  "application_docs": [
+                    {
+                      "id": "9981",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761998s000lbl.pdf",
+                      "date": "20240410",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250815",
+                  "application_docs": [
+                    {
+                      "id": "9982",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761998s001lbl.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

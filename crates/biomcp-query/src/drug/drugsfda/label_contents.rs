@@ -164,15 +164,11 @@ pub(super) fn listed_section(flat: &str, number: Option<u8>) -> Option<Found> {
         return Some(boxed(flat, (start, block, body), &listed, &places));
     };
     let Some(i) = listed.iter().position(|l| l.number == number) else {
-        return Some(
-            if block.contains(label_plain::OMITTED)
-                && bounded_omission(flat, number, &listed, &places)
-            {
-                Found::Absent
-            } else {
-                Found::Unbounded
-            },
-        );
+        return Some(if bounded_omission(flat, number, &listed, &places) {
+            Found::Absent
+        } else {
+            Found::Unbounded
+        });
     };
     let begin = places.get(i).copied().flatten();
     let end = places.get(i + 1).copied().flatten();
@@ -187,13 +183,14 @@ pub(super) fn listed_section(flat: &str, number: Option<u8>) -> Option<Found> {
     })
 }
 
-/// The omitted section has no body when the immediately preceding section explicitly says
-/// "None." and the heading of the immediately following section starts right after it.
+/// A section is absent when the contents list skips its number, both immediate neighbours
+/// (`number - 1` and `number + 1`) are found in the body, and its heading appears nowhere
+/// in the text. If any of these fails, it stays unreadable.
 fn bounded_omission(flat: &str, number: u8, listed: &[Listed], places: &[Option<usize>]) -> bool {
     let Some(i) = listed.iter().position(|l| l.number + 1 == number) else {
         return false;
     };
-    let (Some(before), Some(after)) = (listed.get(i), listed.get(i + 1)) else {
+    let Some(after) = listed.get(i + 1) else {
         return false;
     };
     if after.number != number + 1 {
@@ -202,16 +199,25 @@ fn bounded_omission(flat: &str, number: u8, listed: &[Listed], places: &[Option<
     let (Some(Some(start)), Some(Some(end))) = (places.get(i), places.get(i + 1)) else {
         return false;
     };
-    let Some(region) = flat.get(*start..*end) else {
-        return false;
-    };
-    before
-        .numbered()
+    *end > *start && !heading_present(flat, number)
+}
+
+/// Whether any numbered or plain heading for `number` stands as a heading anywhere in `flat`.
+fn heading_present(flat: &str, number: u8) -> bool {
+    TITLES
         .iter()
-        .any(|form| region.strip_prefix(form).map(str::trim) == Some("None."))
-        && after.numbered().iter().any(|form| {
-            flat.get(*end..).is_some_and(|tail| tail.starts_with(form))
-                && heading_at(flat, *end, form)
+        .find(|(n, _)| *n == number)
+        .is_some_and(|(_, titles)| {
+            titles.iter().any(|title| {
+                let forms = [
+                    format!("{number} {title}"),
+                    format!("{number}. {title}"),
+                    (*title).to_owned(),
+                ];
+                forms
+                    .iter()
+                    .any(|form| heading_from(flat, form, 0).is_some())
+            })
         })
 }
 

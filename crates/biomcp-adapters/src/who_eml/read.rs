@@ -185,6 +185,7 @@ pub(super) fn header(
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
+        application_type_status: None,
         identity: {
             let mut converted = biodata::DrugIdentity::new(
                 number

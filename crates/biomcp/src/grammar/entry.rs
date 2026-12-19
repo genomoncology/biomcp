@@ -33,6 +33,10 @@ pub(crate) fn entry_aliases() -> &'static [EntryAlias] {
 }
 
 pub(super) fn arguments(args: &[OsString], root: &Command) -> Vec<OsString> {
+    help_word_order(root, normalize_aliases(args, root))
+}
+
+fn normalize_aliases(args: &[OsString], root: &Command) -> Vec<OsString> {
     if args.is_empty() {
         return vec!["help".into()];
     }
@@ -90,6 +94,78 @@ pub(super) fn arguments(args: &[OsString], root: &Command) -> Vec<OsString> {
         return globals;
     }
     args.to_vec()
+}
+
+/// Accept `help` in either word order (`help gene get` as well as `help get gene`,
+/// `help variant search` as well as `help search variant`, `help population variant`
+/// as well as `help variant population`, and tool-name underscores such as `cell_line`).
+fn help_word_order(root: &Command, mut args: Vec<OsString>) -> Vec<OsString> {
+    let start = super::command_start(root, &args, false);
+    if args.get(start).and_then(|word| word.to_str()) != Some("help") {
+        return args;
+    }
+    let (mut first_index, mut second_index) = (None, None);
+    let mut index = start + 1;
+    while let Some(word) = args.get(index).and_then(|word| word.to_str()) {
+        if word == "--" {
+            break;
+        }
+        if let Some((arg, inline)) = argument(root, word) {
+            index += 1;
+            if !inline {
+                let mut rest = args.get(index..).unwrap_or_default().iter().peekable();
+                if takes_value(arg, &mut rest) {
+                    index += 1;
+                }
+            }
+            continue;
+        }
+        if word.starts_with('-') {
+            return args;
+        }
+        if first_index.is_none() {
+            first_index = Some(index);
+        } else {
+            second_index = Some(index);
+            break;
+        }
+        index += 1;
+    }
+    let (Some(first_index), Some(second_index)) = (first_index, second_index) else {
+        return args;
+    };
+    let (Some(first), Some(second)) = (
+        args.get(first_index).and_then(|word| word.to_str()),
+        args.get(second_index).and_then(|word| word.to_str()),
+    ) else {
+        return args;
+    };
+    if root
+        .find_subcommand(first)
+        .is_some_and(|cmd| cmd.find_subcommand(second).is_some())
+    {
+        return args;
+    }
+    let first_kebab = first.replace('_', "-");
+    let second_kebab = second.replace('_', "-");
+    let paths = super::command_paths();
+    let matched = paths
+        .iter()
+        .find(|&&(verb, entity, _)| verb == first_kebab && entity == second_kebab)
+        .or_else(|| {
+            paths
+                .iter()
+                .find(|&&(verb, entity, _)| verb == second_kebab && entity == first_kebab)
+        });
+    if let Some(&(verb, entity, _)) = matched {
+        if let Some(slot) = args.get_mut(first_index) {
+            *slot = OsString::from(verb);
+        }
+        if let Some(slot) = args.get_mut(second_index) {
+            *slot = OsString::from(entity);
+        }
+    }
+    args
 }
 
 pub(super) fn argument<'a>(command: &'a Command, word: &str) -> Option<(&'a clap::Arg, bool)> {

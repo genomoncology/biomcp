@@ -46,6 +46,7 @@ fn header(id: &str, rows: &[(&str, Component)]) -> Result<DrugHeader, BadReply> 
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
+        application_type_status: None,
         identity: {
             let mut record = biodata::DrugIdentity::new(
                 id.parse().map_err(|_| BadReply)?,
@@ -126,6 +127,8 @@ pub(super) fn page(
         value: DrugPage {
             items: items.into(),
             total: Some(page.total),
+            application_type_matched: None,
+            application_type_not_stated: None,
         },
         problems: problems.list,
     })

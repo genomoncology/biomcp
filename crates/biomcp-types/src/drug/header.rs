@@ -28,6 +28,11 @@ pub struct DrugHeader {
     /// DailyMed currency warning for this openFDA search row.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub currency_notice: Option<Box<str>>,
+    /// Application-type state on an openFDA label row kept under `--application-type` because
+    /// openFDA omitted its application numbers; omitted on confirmed rows and other searches.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-kept" = true)))]
+    pub application_type_status: Option<super::LabelApplicationTypeStatus>,
 }
 
 impl DrugHeader {
@@ -47,6 +52,7 @@ impl DrugHeader {
             matched_name: None,
             matched_sentence: None,
             currency_notice: None,
+            application_type_status: None,
         }
     }
     /// The single source responsible for this header.

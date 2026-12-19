@@ -1,6 +1,7 @@
 # 1591 — Show hemizygote counts and combined totals for a variant
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 58819e2e9671936a86d40b841aeda81253fd6d4c
 
 ## Outcome
 

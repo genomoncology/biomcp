@@ -179,6 +179,8 @@ impl Leg<'_> {
             codec.limit = Some(codec.limit.map_or(limit, |old| old.min(limit)));
         }
         codec.json_rejections = ep.json_rejections && codec.name() == "application/json";
+        codec.json_server_rejections =
+            ep.json_server_rejections && codec.name() == "application/json";
         codec.json_absence = ep.json_absence && codec.name() == "application/json";
         codec.json_see_other = ep.json_see_other && codec.name() == "application/json";
         let (reply, origin, fetched, content_range, pagination) =
@@ -229,6 +231,11 @@ impl Leg<'_> {
                     let status = response.status;
                     if (200..300).contains(&status) || codec.decodes_error_status(status) {
                         return self.decode(response, codec).map_err(Into::into);
+                    }
+                    if codec.decodes_server_rejection(status)
+                        && let Some(decoded) = self.decode_server_rejection(&response, codec)
+                    {
+                        return Ok(decoded);
                     }
                     let delay = response
                         .retry_after
@@ -459,7 +466,8 @@ impl Leg<'_> {
             recording
                 || self.keyed()
                 || !prepared.outgoing.is_empty()
-                || codec.decodes_error_status(status),
+                || codec.decodes_error_status(status)
+                || codec.decodes_server_rejection(status),
             limit,
             codec.overflow_reason,
         )?;
@@ -532,6 +540,36 @@ impl Leg<'_> {
             exchange,
             codec.set_part,
         )
+    }
+
+    fn decode_server_rejection<T: Reply>(
+        &self,
+        response: &Wire,
+        codec: &Read<T>,
+    ) -> Option<Decoded<T>> {
+        if !codec.accepts(&response.content_type)
+            || self.budget().expired()
+            || codec.validate(&response.body).is_err()
+        {
+            return None;
+        }
+        let body = codec.normalized_body(&response.content_type, &response.body);
+        if body.len() as u64 > codec.limit.unwrap_or(self.fetch.config.max_body) {
+            return None;
+        }
+        let reply =
+            codec.decode_response(&body, response.content_range.as_deref(), response.status)?;
+        if self.budget().expired() {
+            return None;
+        }
+        Some(Decoded {
+            reply,
+            status: response.status,
+            body: body.into_owned(),
+            fetched: response.fetched,
+            content_range: response.content_range.clone(),
+            pagination: response.pagination.clone(),
+        })
     }
 
     fn decode<T: Reply>(&self, response: Wire, codec: &Read<T>) -> Result<Decoded<T>, SourceError> {

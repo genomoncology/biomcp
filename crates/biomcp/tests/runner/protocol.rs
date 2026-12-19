@@ -145,6 +145,12 @@ fn discovery_trials() -> Vec<Trial> {
         transcript_trial("mcp-typed-discovery/search-inputs", || {
             typed_discovery::search_inputs().map_err(Into::into)
         }),
+        transcript_trial("mcp-typed-discovery/compact-empty-and-wrong-calls", || {
+            typed_discovery::compact_empty_and_wrong_calls().map_err(Into::into)
+        }),
+        transcript_trial("mcp-typed-discovery/help-word-order", || {
+            typed_discovery::help_word_order().map_err(Into::into)
+        }),
         transcript_trial(super::pool_contract::TYPED_CATALOG.0, || {
             typed_dispatch::check().map_err(Into::into)
         }),

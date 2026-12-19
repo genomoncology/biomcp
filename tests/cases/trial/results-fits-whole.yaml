@@ -1,0 +1,23 @@
+feature: trial-results
+story: A trial whose posted results fit whole on one page omits remaining_outcomes and continuation and offers neither a find step nor a page step over CLI and typed MCP (1603).
+live_check: public
+replay: trial/get/NCT03220035
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT03220035, results, --limit, "50"]
+    expect: &whole
+      /status: complete
+      /result/items/0/sections/results/data/total: 34
+      /result/items/0/sections/results/data/items: {count: 34}
+      /result/items/0/sections/results/data/items/0/record: outcome
+      /result/items/0/sections/results/data/items/0/data/type: PRIMARY
+      /result/items/0/sections/results/data/items/0/data/title: "Objective Response Rate (ORR)"
+      /result/items/0/sections/results/data: {omits: [remaining_outcomes, continuation]}
+      /next/*/kind: [section, section, section, section, section]
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {id: [NCT03220035], section: [results], limit: 50}
+    expect: *whole

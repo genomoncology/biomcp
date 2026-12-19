@@ -44,7 +44,7 @@
       "description": "Explicit source assembly when required by identity; help variant population\nExplicit source assembly when required by identity input."
     },
     "detail": {
-      "description": "Read source ancestry groups, preserving overlapping groups individually.",
+      "description": "Read source ancestry groups; overlaps stay separate.",
       "type": "boolean"
     },
     "input": {
