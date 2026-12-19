@@ -137,14 +137,29 @@ fn prepare_card(
     more_ids
 }
 
-/// Keep only identity, concise title, acronym, status and phases in repeated batch section cards.
+/// Keep identity, title, acronym, status, phases, sponsor, enrollment and dates in batch
+/// section cards while trimming long card prose and repeated lists.
 fn compact_card(card: &mut biodata::TrialProtocol) {
     let mut summary = biodata::TrialProtocolSummary::default();
     summary.title = card.summary.title.take();
     summary.acronym = card.summary.acronym.take();
     summary.status = card.summary.status.take();
     summary.phases = std::mem::take(&mut card.summary.phases);
+    summary.sponsor = card.summary.sponsor.take();
+    summary.start = card.summary.start.take();
+    summary.primary_completion = card.summary.primary_completion.take();
+    summary.updated = card.summary.updated.take();
+    let enrollment = card.enrollment.take();
+    let completion = card.completion.take();
+    let updated_kind = card.updated_kind.take();
+    let updated_unlisted_kind = card.updated_unlisted_kind.take();
+    let results_first_posted = card.results_first_posted.take();
     *card = biodata::TrialProtocol::new(card.id.clone(), summary);
+    card.enrollment = enrollment;
+    card.completion = completion;
+    card.updated_kind = updated_kind;
+    card.updated_unlisted_kind = updated_unlisted_kind;
+    card.results_first_posted = results_first_posted;
 }
 
 pub(in crate::trial) fn records<T: Clone>(

@@ -1,0 +1,1123 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA301999%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Synthetic openFDA Drugs@FDA fixture for ten-drug batch tests.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-10-28",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "application_number": "NDA301999",
+              "sponsor_name": "SYNTHETIC PHARMA 99 INC",
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210115",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "TYPE 1",
+                  "submission_class_code_description": "New Molecular Entity",
+                  "application_docs": [
+                    {
+                      "id": "9901001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9901003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9901005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9901007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9901009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9901011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9901013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9901015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9901016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s001lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20210915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9902001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9902003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9902005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9902007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9902009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9902011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9902013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9902015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9902016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s002lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20220915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20230115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9903001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9903003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9903005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9903007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9903009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9903011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9903013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9903015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9903016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s003lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20230915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "20240115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9904001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9904003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9904005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9904007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9904009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9904011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9904013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9904015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9904016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s004lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20240915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9905001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9905003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9905005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9905007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9905009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9905011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9905013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9905015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9905016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/NDA301999Orig1s005lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "6",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9906001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9906003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9906005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9906007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9906009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9906011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9906013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9906015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9906016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/NDA301999Orig1s006lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9907001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9907003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9907005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9907007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9907009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9907011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9907013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9907015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9907016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301999Orig1s007lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9908001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9908003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9908005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9908007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9908009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9908011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9908013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9908015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9908016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301999Orig1s008lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9909001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9909003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9909005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9909007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9909009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9909011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9909013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9909015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9909016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301999Orig1s009lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "10",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "9910001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_01_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_02_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250215",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9910003",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_03_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250315",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910004",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_04_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9910005",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_05_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250515",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910006",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_06_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250615",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9910007",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_07_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910008",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_08_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250815",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9910009",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_09_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910010",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_10_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9910011",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_11_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_12_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9910013",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_13_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910014",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_14_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "9910015",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_15_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "9910016",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/NDA301999Orig1s010lbl_doc_16_extended_synthetic_review_document_payload_for_oversized_batch_record.pdf",
+                      "date": "20250915",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "products": [
+                {
+                  "product_number": "001",
+                  "brand_name": "SYNTEN99",
+                  "active_ingredients": [
+                    {
+                      "name": "SYNDRUG99",
+                      "strength": "10MG"
+                    }
+                  ],
+                  "dosage_form": "TABLET",
+                  "route": "ORAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

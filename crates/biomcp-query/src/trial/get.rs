@@ -46,7 +46,7 @@ type FetchRow = Result<(ctgov::detail::Detail, biomcp_fetch::ReplyMetadata), Req
 
 struct FetchedBatch {
     rows: Vec<(NctId, FetchRow)>,
-    deferred_from: Option<usize>,
+    deferred: Vec<NctId>,
 }
 
 fn fetch_rows(
@@ -57,25 +57,27 @@ fn fetch_rows(
 ) -> Result<FetchedBatch, RequestError> {
     let batch = query.input().len() > 1;
     let mut rows = Vec::with_capacity(query.input().len());
+    let mut deferred = Vec::new();
     let mut batch_bytes = 0usize;
-    for (index, id) in query.input().iter().enumerate() {
-        let row = ctgov::detail::get_with_alias(leg, *id);
+    for (index, &id) in query.input().iter().enumerate() {
+        if batch && !rows.is_empty() && batch_bytes >= cx.trial_batch_bytes {
+            if let Some(rest) = query.input().get(index..) {
+                deferred.extend_from_slice(rest);
+            }
+            break;
+        }
+        let row = ctgov::detail::get_with_alias(leg, id);
         if batch {
-            let size = preview_item_bytes(query, *id, &row, cx.trial_batch_bytes, arm_projection)?;
+            let size = preview_item_bytes(query, id, &row, cx.trial_batch_bytes, arm_projection)?;
             if !rows.is_empty() && batch_bytes + size > cx.trial_batch_bytes {
-                return Ok(FetchedBatch {
-                    rows,
-                    deferred_from: Some(index),
-                });
+                deferred.push(id);
+                continue;
             }
             batch_bytes += size;
         }
-        rows.push((*id, row));
+        rows.push((id, row));
     }
-    Ok(FetchedBatch {
-        rows,
-        deferred_from: None,
-    })
+    Ok(FetchedBatch { rows, deferred })
 }
 
 fn fetch(
@@ -91,7 +93,7 @@ fn fetch(
         .fresh(cx.fresh);
     let FetchedBatch {
         rows: fetched,
-        deferred_from,
+        deferred,
     } = fetch_rows(cx, query, &leg, arm_projection)?;
     let version = fetched
         .iter()
@@ -160,8 +162,8 @@ fn fetch(
         }
     }
     say_unread(query, &unread, out);
-    if let Some(remaining) = deferred_from.and_then(|index| query.input().get(index..)) {
-        say_deferred(cx, query, items.len(), remaining, out);
+    if !deferred.is_empty() {
+        say_deferred(cx, query, items.len(), &deferred, out);
     }
     finish(query, items, source_updated, out);
     Ok(())
@@ -514,6 +516,7 @@ fn finish(
     source_updated: Option<biomcp_types::SourceTimestamp>,
     out: &mut Outcome,
 ) {
+    let returned = items.len();
     status::get(out, items.iter().map(|i| i.status));
     out.body = (TrialCards {
         items: items.into(),
@@ -521,6 +524,13 @@ fn finish(
         attribution: "ClinicalTrials.gov; registry protocol text, no eligibility assessment".into(),
     })
     .with_query(query.clone());
+    if query.input().len() > 1 && out.page.is_none() && out.body_visible() {
+        out.page = Some(status::page_info(
+            0,
+            returned as u32,
+            query.input().len() as u64,
+        ));
+    }
 }
 fn empty(query: &TrialGet) -> Outcome {
     crate::status::empty(

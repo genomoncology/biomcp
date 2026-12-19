@@ -55,6 +55,10 @@ impl Outcome {
     }
 }
 impl Encoding {
+    pub(crate) fn is_mcp(self) -> bool {
+        matches!(self, Self::Mcp)
+    }
+
     pub(crate) fn cli(
         root: &clap::Command,
         settings: &crate::config::Settings,

@@ -35,18 +35,25 @@ pub const DRUG_NAME_LOOKUP: Duration = Duration::from_secs(8);
 pub const LABEL_BYTES: usize = 16 * 1024;
 /// The PM ruling of 2026-11-13 allows label section text up to 32 KiB a reply when configured.
 pub const MAX_LABEL_BYTES: usize = 32 * 1024;
-/// Default for [`Ctx::trial_batch_bytes`]: 16 KiB of serialized trial items keeps multi-trial
-/// `get trial` replies (items plus envelope, notices and next step) under ~18 KiB, below typical
-/// ~20.5 KiB MCP client truncation caps (ticket 1535).
+/// Default for [`Ctx::trial_batch_bytes`] over MCP: 16 KiB of serialized trial items keeps
+/// multi-trial `get trial` replies (items plus envelope, notices and next step) under ~18 KiB,
+/// below typical ~20.5 KiB MCP client truncation caps (ticket 1535).
 pub const TRIAL_BATCH_BYTES: usize = 16 * 1024;
+/// Default for [`Ctx::trial_batch_bytes`] on the command line: 40 KiB of serialized trial items
+/// fits within shell agent read limits (~50 KB) while returning full batches in one call (ticket 1585).
+pub const CLI_TRIAL_BATCH_BYTES: usize = 40 * 1024;
 /// Lowest accepted value for `trial_batch_bytes` in `config.json`.
 pub const MIN_TRIAL_BATCH_BYTES: usize = 4 * 1024;
 /// Highest accepted value for `trial_batch_bytes` in `config.json`.
 pub const MAX_TRIAL_BATCH_BYTES: usize = 256 * 1024;
-/// Default serialized item byte limit for multi-drug `get drug` replies: 16 KiB keeps batched
-/// replies (items plus envelope, notices and next step) under ~18 KiB, below typical ~20.5 KiB
-/// MCP client truncation caps (ticket 1539).
+/// Default serialized item byte limit for multi-drug `get drug` replies over MCP: 16 KiB keeps
+/// batched replies (items plus envelope, notices and next step) under ~18 KiB, below typical
+/// ~20.5 KiB MCP client truncation caps (ticket 1539).
 pub const DRUG_BATCH_BYTES: usize = 16 * 1024;
+/// Default serialized item byte limit for multi-drug `get drug` replies on the command line:
+/// 40 KiB fits within shell agent read limits (~50 KB) while returning full batches in one call
+/// (ticket 1585).
+pub const CLI_DRUG_BATCH_BYTES: usize = 40 * 1024;
 /// Lowest accepted value for `drug_batch_bytes` in `config.json`.
 pub const MIN_DRUG_BATCH_BYTES: usize = 4 * 1024;
 /// Highest accepted value for `drug_batch_bytes` in `config.json`.

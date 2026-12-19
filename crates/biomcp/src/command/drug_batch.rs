@@ -54,9 +54,7 @@ pub(super) fn run(
     encoding: Encoding,
     allow_fresh: bool,
 ) -> io::Result<Outcome> {
-    let byte_budget = crate::config::drug_batch_bytes(settings);
-    let mut acc = BatchAccum::with_capacity(query.input().len());
-    let mut deferred = None;
+    let byte_budget = crate::config::drug_batch_bytes(settings, encoding);
     let ctx = BatchCtx {
         fetch,
         settings,
@@ -65,38 +63,12 @@ pub(super) fn run(
         encoding,
         allow_fresh,
     };
-
-    for (index, input) in query.input().iter().enumerate() {
-        let item_request = query.item_request(index).map_err(io::Error::other)?;
-        let (item, item_incomplete, item_local) = match run_item(&ctx, item_request, input.clone())?
-        {
-            ItemRun::Item(item, item_incomplete, item_local) => (item, item_incomplete, item_local),
-            ItemRun::Usage(error) => return super::usage_envelope(error, encoding),
-        };
-        if let Some(reason) = interrupted_reason(&item) {
-            if !acc.items.is_empty() {
-                acc.local |= item_local;
-                merge_sources(&mut acc.top_sources, &item.sources, true);
-                deferred = Some((index, StopReason::Interrupted(reason)));
-                break;
-            }
-            acc.push(item, item_incomplete, item_local);
-            if index + 1 < query.input().len() {
-                deferred = Some((index + 1, StopReason::Interrupted(reason)));
-            }
-            break;
-        }
-        let item_bytes = serde_json::to_vec(&item)?.len() + 1;
-        if !acc.items.is_empty() && acc.bytes + item_bytes > byte_budget {
-            deferred = Some((index, StopReason::Budget(byte_budget)));
-            break;
-        }
-        acc.bytes += item_bytes;
-        acc.push(item, item_incomplete, item_local);
-    }
-
-    let status =
-        biomcp_query::batch_status_deferred(acc.statuses.iter().copied(), deferred.is_some());
+    let (acc, deferred, stop_reason) = match collect_items(&ctx, query, byte_budget)? {
+        BatchRun::Ready(acc, deferred, stop_reason) => (acc, deferred, stop_reason),
+        BatchRun::Usage(error) => return super::usage_envelope(error, encoding),
+    };
+    let truncated = !deferred.is_empty();
+    let status = biomcp_query::batch_status_deferred(acc.statuses.iter().copied(), truncated);
     let returned = acc.items.len();
     let mut envelope = Envelope::new(
         status,
@@ -105,13 +77,20 @@ pub(super) fn run(
             items: acc.items.into(),
         }),
     );
+    envelope.page = Some(PageInfo {
+        offset: 0,
+        returned: returned as u32,
+        total: query.input().len() as u64,
+        pool: None,
+        truncated: truncated.then_some(true),
+    });
     envelope.sources = acc.top_sources;
     envelope.absent = super::reply::absent(&envelope);
-    if let Some((start, reason)) = deferred {
+    if let Some(reason) = stop_reason {
         attach_continuation(
             &mut envelope,
             query,
-            start,
+            &deferred,
             returned,
             reason,
             fresh,
@@ -125,6 +104,58 @@ pub(super) fn run(
         crate::exit::Status::from(envelope.status)
     };
     encode_batch(envelope, query, globals, encoding, exit)
+}
+
+enum BatchRun {
+    Ready(BatchAccum, Vec<usize>, Option<StopReason>),
+    Usage(UsageError),
+}
+
+fn collect_items(
+    ctx: &BatchCtx<'_>,
+    query: &DrugBatchGet,
+    byte_budget: usize,
+) -> io::Result<BatchRun> {
+    let mut acc = BatchAccum::with_capacity(query.input().len());
+    let mut deferred = Vec::new();
+    let mut stop_reason = None;
+    for (index, input) in query.input().iter().enumerate() {
+        if !acc.items.is_empty() && acc.bytes >= byte_budget {
+            deferred.extend(index..query.input().len());
+            stop_reason.get_or_insert(StopReason::Budget(byte_budget));
+            break;
+        }
+        let item_request = query.item_request(index).map_err(io::Error::other)?;
+        let (item, item_incomplete, item_local) = match run_item(ctx, item_request, input.clone())?
+        {
+            ItemRun::Item(item, item_incomplete, item_local) => (item, item_incomplete, item_local),
+            ItemRun::Usage(error) => return Ok(BatchRun::Usage(error)),
+        };
+        if let Some(reason) = interrupted_reason(&item) {
+            if !acc.items.is_empty() {
+                acc.local |= item_local;
+                merge_sources(&mut acc.top_sources, &item.sources, true);
+                deferred.extend(index..query.input().len());
+                stop_reason = Some(StopReason::Interrupted(reason));
+                break;
+            }
+            acc.push(item, item_incomplete, item_local);
+            if index + 1 < query.input().len() {
+                deferred.extend((index + 1)..query.input().len());
+                stop_reason = Some(StopReason::Interrupted(reason));
+            }
+            break;
+        }
+        let item_bytes = serde_json::to_vec(&item)?.len() + 1;
+        if !acc.items.is_empty() && acc.bytes + item_bytes > byte_budget {
+            deferred.push(index);
+            stop_reason.get_or_insert(StopReason::Budget(byte_budget));
+            continue;
+        }
+        acc.bytes += item_bytes;
+        acc.push(item, item_incomplete, item_local);
+    }
+    Ok(BatchRun::Ready(acc, deferred, stop_reason))
 }
 
 fn interrupted_reason(item: &DrugBatchItem) -> Option<Reason> {
@@ -145,30 +176,29 @@ fn interrupted_reason(item: &DrugBatchItem) -> Option<Reason> {
 fn attach_continuation(
     envelope: &mut Envelope<DrugBatch>,
     query: &DrugBatchGet,
-    start: usize,
+    deferred: &[usize],
     returned: usize,
     reason: StopReason,
     fresh: bool,
     globals: &crate::grammar::Globals,
 ) -> io::Result<()> {
-    let Some(remaining) = query.input().get(start..) else {
+    if deferred.is_empty() {
         return Ok(());
-    };
-    envelope.page = Some(PageInfo {
-        offset: 0,
-        returned: returned as u32,
-        total: query.input().len() as u64,
-        pool: None,
-        truncated: Some(true),
-    });
-    let next_request = if remaining.len() == 1 {
-        query.item_request(start).map_err(io::Error::other)?
-    } else {
-        Request::GetDrugBatch(
+    }
+    let remaining: Vec<biodata::Text> = deferred
+        .iter()
+        .filter_map(|&index| query.input().get(index).cloned())
+        .collect();
+    if remaining.is_empty() {
+        return Ok(());
+    }
+    let next_request = match deferred {
+        [only] => query.item_request(*only).map_err(io::Error::other)?,
+        _ => Request::GetDrugBatch(
             query
-                .with_input(remaining.to_vec())
+                .with_input(remaining.clone())
                 .map_err(io::Error::other)?,
-        )
+        ),
     };
     let action = biomcp_query::Action::Run {
         request: next_request,
@@ -267,6 +297,7 @@ fn run_item(ctx: &BatchCtx<'_>, request: Request, input: biodata::Text) -> io::R
         ctx.settings,
         ctx.allow_fresh,
         &ctx.globals.fields,
+        ctx.encoding,
     )?;
     finish_single(ctx, request, result, input)
 }

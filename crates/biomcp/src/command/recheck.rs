@@ -70,12 +70,13 @@ pub(crate) fn recheck(
         Ok(transport) => transport,
         Err(error) => return Ok(Err(super::local::startup(error, encoding)?)),
     };
+    let fetch = &transport.fetch;
     let settings = transport.settings.as_deref().unwrap_or(settings);
     let entity = crate::spell::command_entity(&request);
     let mut walk = Walk::default();
     let mut next = Some(request);
     while let Some(request) = next.take() {
-        let result = super::run_request(&transport.fetch, &request, true, settings, false, &[])?;
+        let result = super::run_request(fetch, &request, true, settings, false, &[], encoding)?;
         let page = result
             .next
             .iter()
@@ -85,7 +86,7 @@ pub(crate) fn recheck(
                 _ => None,
             });
         let mut outcome = super::response(
-            &transport.fetch,
+            fetch,
             request,
             result,
             true,

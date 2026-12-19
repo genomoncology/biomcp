@@ -1,6 +1,7 @@
 # 1585 — Return every trial or drug asked for when they fit
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1581cff808c51977ff868982298b5c1b4bcc3a87
 
 ## Outcome
 

@@ -235,6 +235,7 @@ pub(crate) fn execute(
                 settings,
                 allow_save,
                 &globals.fields,
+                encoding,
             )?;
             response(fetch, request, result, fresh, globals, encoding, allow_save)
         }
@@ -521,6 +522,7 @@ fn query_context<'a>(
     fetch: &'a biomcp_fetch::Fetch,
     fresh: bool,
     settings: &crate::config::Settings,
+    encoding: Encoding,
 ) -> io::Result<biomcp_query::Ctx<'a>> {
     Ok(biomcp_query::Ctx {
         ncbi_email: crate::config::ncbi_email(settings)
@@ -531,7 +533,7 @@ fn query_context<'a>(
         drug_name_limit: crate::config::drug_name_limit(settings),
         drug_name_lookup: crate::config::drug_name_lookup(settings),
         label_bytes: crate::config::drug_label_bytes(settings),
-        trial_batch_bytes: crate::config::trial_batch_bytes(settings),
+        trial_batch_bytes: crate::config::trial_batch_bytes(settings, encoding),
         fit_deadline: crate::config::transcript_fit_deadline(settings),
     })
 }
@@ -542,6 +544,7 @@ fn run_parts(
     parts: &[biomcp_types::DrugGet],
     fresh: bool,
     settings: &crate::config::Settings,
+    encoding: Encoding,
 ) -> io::Result<Vec<(Request, biomcp_query::Outcome)>> {
     let requests = parts
         .iter()
@@ -555,7 +558,7 @@ fn run_parts(
             _ => Err(io::Error::other("drug section part")),
         })
         .collect::<io::Result<Vec<_>>>()?;
-    let cx = query_context(fetch, fresh, settings)?;
+    let cx = query_context(fetch, fresh, settings, encoding)?;
     Ok(requests
         .into_iter()
         .zip(biomcp_query::run_drug_parts(&cx, &parts))

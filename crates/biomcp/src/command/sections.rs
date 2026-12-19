@@ -38,7 +38,7 @@ pub(super) fn collect(
     let mut local = false;
     let batch = !query.label_batch().is_empty();
     let requested = requested(query).map_err(io::Error::other)?;
-    for (request, result) in super::run_parts(fetch, &requested, fresh, settings)? {
+    for (request, result) in super::run_parts(fetch, &requested, fresh, settings, encoding)? {
         if !sectioned(&result.body) {
             return Ok(Collected::Single {
                 request: Box::new(request),

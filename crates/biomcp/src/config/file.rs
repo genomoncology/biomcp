@@ -409,18 +409,32 @@ pub(super) fn bundle_settings(file: Option<&ConfigFile>) -> biomcp_fetch::FetchC
     settings
 }
 
-pub(crate) fn drug_batch_bytes(settings: &super::Settings) -> usize {
+pub(crate) fn drug_batch_bytes(
+    settings: &super::Settings,
+    encoding: crate::command::Encoding,
+) -> usize {
     match settings {
         Ok(Some(file)) => file.drug_batch_bytes,
         _ => None,
     }
-    .unwrap_or(biomcp_query::DRUG_BATCH_BYTES)
+    .unwrap_or(if encoding.is_mcp() {
+        biomcp_query::DRUG_BATCH_BYTES
+    } else {
+        biomcp_query::CLI_DRUG_BATCH_BYTES
+    })
 }
 
-pub(crate) fn trial_batch_bytes(settings: &super::Settings) -> usize {
+pub(crate) fn trial_batch_bytes(
+    settings: &super::Settings,
+    encoding: crate::command::Encoding,
+) -> usize {
     match settings {
         Ok(Some(file)) => file.trial_batch_bytes,
         _ => None,
     }
-    .unwrap_or(biomcp_query::TRIAL_BATCH_BYTES)
+    .unwrap_or(if encoding.is_mcp() {
+        biomcp_query::TRIAL_BATCH_BYTES
+    } else {
+        biomcp_query::CLI_TRIAL_BATCH_BYTES
+    })
 }

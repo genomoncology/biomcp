@@ -1,0 +1,122 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA301008%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Synthetic openFDA Drugs@FDA fixture for ten-drug batch tests.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-10-28",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "application_number": "NDA301008",
+              "sponsor_name": "SYNTHETIC PHARMA 8 INC",
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210115",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "TYPE 1",
+                  "submission_class_code_description": "New Molecular Entity",
+                  "application_docs": [
+                    {
+                      "id": "801001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301008Orig1s001lbl_doc_01.pdf",
+                      "date": "20210115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "801002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/NDA301008Orig1s001lbl_doc_02.pdf",
+                      "date": "20210215",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "802001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301008Orig1s002lbl_doc_01.pdf",
+                      "date": "20220115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "802002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/NDA301008Orig1s002lbl_doc_02.pdf",
+                      "date": "20220215",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20230115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "803001",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301008Orig1s003lbl_doc_01.pdf",
+                      "date": "20230115",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "803002",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/NDA301008Orig1s003lbl_doc_02.pdf",
+                      "date": "20230215",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "products": [
+                {
+                  "product_number": "001",
+                  "brand_name": "SYNTEN08",
+                  "active_ingredients": [
+                    {
+                      "name": "SYNDRUG08",
+                      "strength": "10MG"
+                    }
+                  ],
+                  "dosage_form": "TABLET",
+                  "route": "ORAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

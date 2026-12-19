@@ -9,11 +9,12 @@ pub(super) fn run_request(
     settings: &crate::config::Settings,
     allow_save: bool,
     fields: &[String],
+    encoding: super::Encoding,
 ) -> io::Result<biomcp_query::Outcome> {
     let configured_request = crate::config::request_defaults(settings, request)
         .map_err(|_| io::Error::other("local configuration failed"))?;
     let request = &configured_request;
-    let cx = super::query_context(fetch, fresh, settings)?;
+    let cx = super::query_context(fetch, fresh, settings, encoding)?;
     Ok(match request {
         Request::TrialDocument(query) if let Some(path) = &query.save => {
             crate::save::trial::document(&cx, query, path, allow_save)

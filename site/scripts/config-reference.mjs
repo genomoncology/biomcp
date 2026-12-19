@@ -66,7 +66,11 @@ export function configRows(notes, defaults, validate) {
     const example = name.split('.').reduceRight((value, key) => ({ [key]: value }), info.example);
     validate(name, example);
     const base = info.from ? rustDefault(info.from) : Array.isArray(info.default) ? jsonCode(info.default) : String(info.default);
-    const defaultValue = info.alternate ? `${base} with output schemas enabled, ${rustDefault(info.alternate)} otherwise` : base;
+    const defaultValue = info.mcp
+      ? `${base} on CLI, ${rustDefault(info.mcp)} on MCP`
+      : info.alternate
+        ? `${base} with output schemas enabled, ${rustDefault(info.alternate)} otherwise`
+        : base;
     return `| \`${name}\` | ${valueType(name, type)} | ${defaultValue} | ${jsonCode(example)} | ${notes[name]} |`;
   });
 }

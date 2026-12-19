@@ -12,7 +12,8 @@ use std::fs;
 pub(super) fn trials() -> Vec<Trial> {
     vec![
         trial("drug-approvals/cli-globals-and-exclusions", || {
-            cli_drug_globals_and_exclusions().map_err(Into::into)
+            cli_drug_globals_and_exclusions()?;
+            explicit_batch_limits_override_cli_and_mcp().map_err(Into::into)
         }),
         trial("mcp-parity/typed-fresh-batch-pages", || {
             typed_stdio_fresh_trial_pages()?;
@@ -90,6 +91,120 @@ fn cli_drug_globals_and_exclusions() -> Result<(), String> {
     let second_markets = run_cli_vec(&env, &markets_replay, &markets_args)?;
     assert_source_disabled(&second_markets, "drugsfda")?;
     Ok(())
+}
+
+fn explicit_batch_limits_override_cli_and_mcp() -> Result<(), String> {
+    explicit_batch_limits_override_cli()?;
+    explicit_batch_limits_override_mcp()
+}
+
+fn explicit_batch_limits_override_cli() -> Result<(), String> {
+    let env = Environment::new().map_err(|error| error.to_string())?;
+    let cap_16k = env.root().join("cap-16k.json");
+    fs::write(
+        &cap_16k,
+        br#"{"trial_batch_bytes":16384,"drug_batch_bytes":16384}"#,
+    )
+    .map_err(|error| error.to_string())?;
+    let cap_16k_str = cap_16k.to_string_lossy().into_owned();
+
+    let trial_replay = fixtures().join("replies/trial/get/synthetic-batch-flow");
+    let cli_trials = run_cli(
+        &env,
+        &trial_replay,
+        &[
+            "--config",
+            &cap_16k_str,
+            "get",
+            "trial",
+            "NCT04184622",
+            "NCT04657003",
+            "NCT04657016",
+            "NCT04660643",
+            "NCT05412004",
+            "NCT05556512",
+            "NCT05822830",
+            "flow",
+        ],
+    )?;
+    expect(&cli_trials, "/page/returned", &json!(3))?;
+    expect(&cli_trials, "/page/total", &json!(7))?;
+    expect(&cli_trials, "/page/truncated", &json!(true))?;
+
+    let drug_replay = fixtures().join("replies/drug/batch-drugsfda-budget");
+    let cli_drugs = run_cli(
+        &env,
+        &drug_replay,
+        &[
+            "--config",
+            &cap_16k_str,
+            "get",
+            "drug",
+            "NDA201001",
+            "NDA201002",
+            "NDA201003",
+            "NDA201004",
+            "NDA201005",
+            "approvals",
+        ],
+    )?;
+    expect(&cli_drugs, "/page/returned", &json!(2))?;
+    expect(&cli_drugs, "/page/total", &json!(5))?;
+    expect(&cli_drugs, "/page/truncated", &json!(true))
+}
+
+fn explicit_batch_limits_override_mcp() -> Result<(), String> {
+    let env = Environment::new().map_err(|error| error.to_string())?;
+    let cap_40k = env.root().join("cap-40k.json");
+    fs::write(
+        &cap_40k,
+        br#"{"trial_batch_bytes":40960,"drug_batch_bytes":40960}"#,
+    )
+    .map_err(|error| error.to_string())?;
+    let cap_40k_str = cap_40k.to_string_lossy().into_owned();
+
+    let (trial_env, trial_globals) = stdio_replay(
+        "trial/get/synthetic-batch-flow",
+        &["--config", &cap_40k_str],
+    )?;
+    let mcp_trials = stdio_call(
+        &trial_env,
+        &trial_globals,
+        json!({
+            "name": "trial",
+            "arguments": {
+                "action": "get",
+                "get": {
+                    "input": [
+                        "NCT04184622", "NCT04657003", "NCT04657016", "NCT04660643",
+                        "NCT05412004", "NCT05556512", "NCT05822830"
+                    ],
+                    "section": ["flow"]
+                }
+            }
+        }),
+    )?;
+    expect(&mcp_trials, "/page/returned", &json!(7))?;
+    expect(&mcp_trials, "/page/total", &json!(7))?;
+
+    let (drug_env, drug_globals) =
+        stdio_replay("drug/batch-drugsfda-budget", &["--config", &cap_40k_str])?;
+    let mcp_drugs = stdio_call(
+        &drug_env,
+        &drug_globals,
+        json!({
+            "name": "drug",
+            "arguments": {
+                "action": "get",
+                "get": {
+                    "id": ["NDA201001", "NDA201002", "NDA201003", "NDA201004", "NDA201005"],
+                    "section": ["approvals"]
+                }
+            }
+        }),
+    )?;
+    expect(&mcp_drugs, "/page/returned", &json!(5))?;
+    expect(&mcp_drugs, "/page/total", &json!(5))
 }
 
 fn typed_stdio_fresh_trial_pages() -> Result<(), String> {

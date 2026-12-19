@@ -91,6 +91,7 @@ fn fetch(
             }),
         }
     }
+    let returned = items.len();
     status::get(out, items.iter().map(|i| i.status));
     if let ReplyData::NciTrialCards {
         body: Some(body), ..
@@ -99,6 +100,13 @@ fn fetch(
         body.items = items.into();
     }
     finish(out, source, error);
+    if q.input().len() > 1 && out.page.is_none() && out.body_visible() {
+        out.page = Some(status::page_info(
+            0,
+            returned as u32,
+            q.input().len() as u64,
+        ));
+    }
     Ok(())
 }
 fn restore(

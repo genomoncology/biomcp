@@ -165,6 +165,7 @@ fn adjust(
     if !matches!(result.status(), Complete | Partial)
         || result.page.is_none()
         || matches!(request, biomcp_types::Request::GetDrug(query) if query.sections() == [biomcp_types::DrugSection::Label])
+        || matches!(request, biomcp_types::Request::GetTrial(query) if query.input().len() > 1)
         || !crate::grammar::first_page(request)
         || !crate::grammar::section_page(request)
     {

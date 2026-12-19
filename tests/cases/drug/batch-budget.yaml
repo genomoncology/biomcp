@@ -1,8 +1,11 @@
 {
   "feature": "drug-approvals",
-  "story": "A five-drug approvals batch stays under 18 KiB per reply, emits truncated page metadata and a runnable page step at next[0], and retrieves every remaining drug in caller order via follow: page.",
+  "story": "A five-drug approvals batch fits in one 40 KiB CLI reply while MCP keeps the 16 KiB budget under 18 KiB per reply, emits truncated page metadata and a runnable page step at next[0], and retrieves every remaining drug in caller order via follow: page.",
   "live_check": "synthetic five-drug Drugs@FDA approvals replies",
   "replay": "drug/batch-drugsfda-budget",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
   "steps": [
     {
       "run": [
@@ -10,11 +13,32 @@
         "NDA201001", "NDA201002", "NDA201003", "NDA201004", "NDA201005",
         "approvals"
       ],
-      "mcp": [
-        "get", "drug",
-        "NDA201001", "NDA201002", "NDA201003", "NDA201004", "NDA201005",
-        "approvals"
-      ],
+      "starts_within": {
+        "/page/returned": 400,
+        "/page/total": 400
+      },
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/page/offset": 0,
+        "/page/returned": 5,
+        "/page/total": 5,
+        "/page": {"omits": ["truncated"]},
+        "/result/items": {"count": 5},
+        "/result/items/*/input": ["NDA201001", "NDA201002", "NDA201003", "NDA201004", "NDA201005"]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": ["NDA201001", "NDA201002", "NDA201003", "NDA201004", "NDA201005"],
+            "section": ["approvals"]
+          }
+        }
+      },
       "expect": {
         "/schema": "biomcp.drug-batch/1",
         "/status": "complete",
@@ -25,12 +49,8 @@
         "/result/items": {"count": 2},
         "/result/items/*/input": ["NDA201001", "NDA201002"],
         "/next/0/kind": "page",
-        "/next/0/args": [
-          "get", "drug",
-          "NDA201003", "NDA201004", "NDA201005",
-          "approvals",
-          "--source", "drugsfda"
-        ],
+        "/next/0/name": "drug",
+        "/next/0/arguments/get/id": ["NDA201003", "NDA201004", "NDA201005"],
         "/sources/0/notices/*/message": {
           "includes": "Returned 2 of 5 requested drugs within the 16384-byte batch reply limit; follow the page step for the remaining 3 drugs (NDA201003, NDA201004, NDA201005)."
         }
@@ -49,12 +69,8 @@
         "/result/items": {"count": 2},
         "/result/items/*/input": ["NDA201003", "NDA201004"],
         "/next/0/kind": "page",
-        "/next/0/args": [
-          "get", "drug",
-          "NDA201005",
-          "approvals",
-          "--source", "drugsfda"
-        ]
+        "/next/0/name": "drug",
+        "/next/0/arguments/get/id": "NDA201005"
       },
       "max_bytes": 18432
     },

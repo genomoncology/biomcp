@@ -5,7 +5,10 @@ ca_bundle: { default: Platform trust roots, example: /etc/ssl/certs/company-root
 command_timeout_seconds: { from: biomcp/src/config.rs#BUDGET, example: 30 }
 disable_sources: { default: [], example: [noncommercial, licensed] }
 drug_approvals_limit: { from: biomcp-types/src/drug/mod.rs#DEFAULT_DRUG_APPROVALS_LIMIT, example: 20 }
-drug_batch_bytes: { from: biomcp-query/src/context.rs#DRUG_BATCH_BYTES, example: 32768 }
+drug_batch_bytes:
+  from: biomcp-query/src/context.rs#CLI_DRUG_BATCH_BYTES
+  mcp: biomcp-query/src/context.rs#DRUG_BATCH_BYTES
+  example: 32768
 drug_label_bytes: { from: biomcp-query/src/context.rs#LABEL_BYTES, example: 24576 }
 drug_name_lookup_seconds: { from: biomcp-query/src/context.rs#DRUG_NAME_LOOKUP, example: 12 }
 drug_search_name_limit: { from: biomcp-query/src/context.rs#DRUG_NAME_LIMIT, example: 12 }
@@ -50,4 +53,7 @@ source_pacing:
 source_timeout_seconds: { default: Each source's declared limit, example: { europepmc: 40, all: 20 } }
 sync_timeout_seconds: { from: biomcp-fetch/src/config_default.rs#sync_budget, example: 900 }
 transcript_fit_seconds: { from: biomcp-query/src/context.rs#FIT_DEADLINE, example: 12 }
-trial_batch_bytes: { from: biomcp-query/src/context.rs#TRIAL_BATCH_BYTES, example: 32768 }
+trial_batch_bytes:
+  from: biomcp-query/src/context.rs#CLI_TRIAL_BATCH_BYTES
+  mcp: biomcp-query/src/context.rs#TRIAL_BATCH_BYTES
+  example: 32768
