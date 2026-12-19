@@ -1,0 +1,167 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22Soliqua%22%20OR%20patient.drug.openfda.brand_name%3A%22Soliqua%22%20OR%20patient.drug.medicinalproduct%3A%22Soliqua%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Soliqua%20100%2F33%22%20OR%20patient.drug.openfda.brand_name%3A%22Soliqua%20100%2F33%22%20OR%20patient.drug.medicinalproduct%3A%22Soliqua%20100%2F33%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22insulin%20glargine%20and%20lixisenatide%22%20OR%20patient.drug.openfda.brand_name%3A%22insulin%20glargine%20and%20lixisenatide%22%20OR%20patient.drug.medicinalproduct%3A%22insulin%20glargine%20and%20lixisenatide%22%29%29&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797684869,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 353,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 3688
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "27326651",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20261008",
+      "reporttype": "1",
+      "serious": "2",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "2",
+      "receivedateformat": "102",
+      "receivedate": "20260930",
+      "receiptdateformat": "102",
+      "receiptdate": "20260930",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-SANOFI-03029481",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "SANOFI AVENTIS"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientagegroup": "6",
+        "patientsex": "1",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Accidental exposure to product",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Exposure via skin contact",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "SOLIQUA 100/33",
+            "drugbatchnumb": "6F853A",
+            "drugauthorizationnumb": "208673",
+            "drugstructuredosagenumb": "48",
+            "drugstructuredosageunit": "025",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "48 IU QD",
+            "drugindication": "Type 2 diabetes mellitus",
+            "actiondrug": "5",
+            "drugrecurreadministration": "3",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "INSULIN GLARGINE\\LIXISENATIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA208673"
+              ],
+              "brand_name": [
+                "SOLIQUA 100/33"
+              ],
+              "generic_name": [
+                "INSULIN GLARGINE AND LIXISENATIDE"
+              ],
+              "manufacturer_name": [
+                "Sanofi-Aventis U.S. LLC"
+              ],
+              "product_ndc": [
+                "0024-5761"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "INSULIN GLARGINE",
+                "LIXISENATIDE"
+              ],
+              "rxcui": [
+                "1858995",
+                "1859000"
+              ],
+              "spl_id": [
+                "dd3cca75-32f2-4e6d-8121-20f47e101495"
+              ],
+              "spl_set_id": [
+                "4bba538b-cf7c-4310-ae8f-cb711ed21bcc"
+              ],
+              "package_ndc": [
+                "0024-5761-02",
+                "0024-5761-05",
+                "0024-5761-01"
+              ],
+              "nui": [
+                "M0011417",
+                "N0000175453",
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_cs": [
+                "Insulin [CS]",
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_epc": [
+                "Insulin Analog [EPC]",
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "2ZM8CX04RZ",
+                "74O62BB01U"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

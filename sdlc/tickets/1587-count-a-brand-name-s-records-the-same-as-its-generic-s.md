@@ -1,6 +1,7 @@
 # 1587 — Count a brand name's records the same as its generic's
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 17bd61979dfe002780767271b44b730c2f557222
 
 ## Outcome
 

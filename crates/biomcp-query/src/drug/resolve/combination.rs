@@ -409,7 +409,7 @@ pub(in crate::drug) fn molecules(ingredients: impl IntoIterator<Item = String>) 
 }
 
 /// A name without its bracketed notes, as "Aspirin" for "Aspirin (NSAID)".
-fn unbracketed(name: &str) -> String {
+pub(in crate::drug) fn unbracketed(name: &str) -> String {
     let mut kept = String::new();
     let mut depth = 0_usize;
     for c in name.chars() {

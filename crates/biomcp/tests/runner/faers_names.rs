@@ -4,6 +4,7 @@ use super::{configuration::invoke, launch::Environment, network_stub::Stub};
 use serde_json::{Value, json};
 use std::sync::mpsc;
 type Check = Result<(), String>;
+mod brand_parity;
 mod combinations;
 mod meddra;
 
@@ -28,6 +29,10 @@ pub(super) fn trials() -> Vec<libtest_mimic::Trial> {
         (
             "adverse-event-search/combination-ingredients-and-reaction-miss",
             combinations::check,
+        ),
+        (
+            "adverse-event-search/brand-generic-parity",
+            brand_parity::check,
         ),
     ]
     .into_iter()

@@ -1,0 +1,57 @@
+{
+  "feature": "trial-search",
+  "story": "Ordinary single-ingredient brand names (Tylenol, Advil, Ozempic) count the same ClinicalTrials.gov trials as their generic names across CLI and MCP.",
+  "live_check": "public",
+  "verified": "Recorded live on 2026-12-19 with scripts/fill_replays.py --replace for ticket 1587. Live totals: Tylenol and acetaminophen both 2,869; Advil and ibuprofen both 1,196; Ozempic and semaglutide both 838.",
+  "replay": "trial/brand-generic-parity",
+  "steps": [
+    {
+      "run": ["search", "trial", "--intervention", "Tylenol", "--count-only"],
+      "mcp": ["search", "trial", "--intervention", "Tylenol", "--count-only"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2869
+      }
+    },
+    {
+      "run": ["search", "trial", "--intervention", "acetaminophen", "--count-only"],
+      "mcp": ["search", "trial", "--intervention", "acetaminophen", "--count-only"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2869
+      }
+    },
+    {
+      "run": ["search", "trial", "--intervention", "Advil", "--count-only"],
+      "mcp": ["search", "trial", "--intervention", "Advil", "--count-only"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1196
+      }
+    },
+    {
+      "run": ["search", "trial", "--intervention", "ibuprofen", "--count-only"],
+      "mcp": ["search", "trial", "--intervention", "ibuprofen", "--count-only"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1196
+      }
+    },
+    {
+      "run": ["search", "trial", "--intervention", "Ozempic", "--count-only"],
+      "mcp": ["search", "trial", "--intervention", "Ozempic", "--count-only"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 838
+      }
+    },
+    {
+      "run": ["search", "trial", "--intervention", "semaglutide", "--count-only"],
+      "mcp": ["search", "trial", "--intervention", "semaglutide", "--count-only"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 838
+      }
+    }
+  ]
+}

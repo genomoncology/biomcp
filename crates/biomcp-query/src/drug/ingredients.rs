@@ -1,13 +1,135 @@
 //! Establish a typed drug name's active-ingredient set from MyChem's phrase page so combination
 //! products expand only to names for the same set of active ingredients, never to one ingredient.
 use super::resolve::{
-    adds_ingredient, as_records_name, listed, molecules, named_parts, split, unjoined,
+    adds_ingredient, as_records_name, listed, molecules, named_parts, split, unbracketed, unjoined,
 };
 use biodata::Text;
 use biomcp_adapters::mychem::NamePage;
 use biomcp_types::{DrugCard, DrugNameMatch, Problem, Source};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
+
+/// Leading or trailing route words in FDA generic/nonproprietary names (for example,
+/// "oral semaglutide" or "fluticasone propionate nasal spray").
+const ROUTE_WORDS: &[&str] = &[
+    "buccal",
+    "cutaneous",
+    "epidural",
+    "inhalation",
+    "injectable",
+    "intraarticular",
+    "intradermal",
+    "intramuscular",
+    "intranasal",
+    "intraocular",
+    "intrathecal",
+    "intravenous",
+    "intravesical",
+    "intravitreal",
+    "nasal",
+    "ophthalmic",
+    "oral",
+    "oromucosal",
+    "otic",
+    "parenteral",
+    "percutaneous",
+    "rectal",
+    "subcutaneous",
+    "sublingual",
+    "topical",
+    "transdermal",
+    "transmucosal",
+    "urethral",
+    "vaginal",
+];
+
+/// Trailing dosage-form words in FDA generic/nonproprietary names (for example,
+/// "Ibuprofen Tablets, coated" or "naproxen sodium tablet").
+const FORM_WORDS: &[&str] = &[
+    "aerosol",
+    "caplet",
+    "caplets",
+    "capsule",
+    "capsules",
+    "chew",
+    "chews",
+    "concentrate",
+    "cream",
+    "drops",
+    "elixir",
+    "emulsion",
+    "enema",
+    "film",
+    "foam",
+    "gel",
+    "gelcap",
+    "gelcaps",
+    "granules",
+    "implant",
+    "inhaler",
+    "injection",
+    "kit",
+    "liniment",
+    "liquid",
+    "lotion",
+    "lozenge",
+    "lozenges",
+    "mist",
+    "ointment",
+    "paste",
+    "patch",
+    "pellet",
+    "pellets",
+    "powder",
+    "rinse",
+    "shampoo",
+    "softgel",
+    "softgels",
+    "solution",
+    "spray",
+    "suppositories",
+    "suppository",
+    "suspension",
+    "swab",
+    "syrup",
+    "tablet",
+    "tablets",
+    "tincture",
+    "troche",
+    "wafer",
+    "wafers",
+    "wash",
+];
+
+/// Trailing dosage-form modifiers in FDA generic/nonproprietary names (for example,
+/// "coated", "film coated", "extended-release", "orally disintegrating").
+const FORM_MODIFIERS: &[&str] = &[
+    "biphasic",
+    "chewable",
+    "coated",
+    "controlled",
+    "delayed",
+    "disintegrating",
+    "dispersible",
+    "effervescent",
+    "enteric",
+    "extended",
+    "filled",
+    "gelatin",
+    "immediate",
+    "liposomal",
+    "lyophilized",
+    "metered",
+    "micronized",
+    "modified",
+    "multilayer",
+    "orally",
+    "prefilled",
+    "release",
+    "sustained",
+    "timed",
+    "uncoated",
+];
 
 /// What drug-name resolution established about a typed name's active-ingredient set.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -67,7 +189,6 @@ pub(super) enum PageIngredients {
 pub(super) fn classify(
     page: &NamePage,
     input: &Text,
-    single_structure: bool,
     problems: &mut Vec<Problem>,
 ) -> PageIngredients {
     let typed = input.as_str();
@@ -85,7 +206,7 @@ pub(super) fn classify(
         })
         .collect();
 
-    if let Some(found) = by_brand(&parsed, input, single_structure, problems) {
+    if let Some(found) = by_brand(&parsed, page, input, problems) {
         return found;
     }
     if let Some(typed_set) = named_parts(split(typed)) {
@@ -122,8 +243,8 @@ pub(super) fn card_scope(card: &DrugCard) -> IngredientScope {
 
 fn by_brand(
     parsed: &[(&str, &str, Vec<String>)],
+    page: &NamePage,
     input: &Text,
-    single_structure: bool,
     problems: &mut Vec<Problem>,
 ) -> Option<PageIngredients> {
     let typed = input.as_str();
@@ -165,12 +286,41 @@ fn by_brand(
             }
         });
     }
-    // One single-ingredient molecule can carry a route word on an NDC row (for example,
-    // Ozempic's "semaglutide" and "oral semaglutide" on semaglutide's single structure).
-    if single_structure && sets.iter().all(|set| set.len() == 1) {
+    // When one single-ingredient molecule is sold under the typed brand alongside sibling
+    // combination products (for example, Tylenol alongside Tylenol cold/sinus products), expand
+    // to that ingredient's names — never when single-ingredient products have different molecules
+    // (Dramamine) or when no drug record on the page matches that molecule (Neosporin, Theraflu).
+    let singles: Vec<&str> = sets
+        .iter()
+        .filter_map(|set| {
+            (set.len() == 1)
+                .then(|| set.first().map(String::as_str))
+                .flatten()
+        })
+        .collect();
+    if let [only] = singles.as_slice()
+        && matches_drug_records(page, only)
+    {
         return Some(PageIngredients::Single);
     }
     Some(PageIngredients::MultipleSets)
+}
+
+fn matches_drug_records(page: &NamePage, molecule: &str) -> bool {
+    page.records
+        .iter()
+        .filter(|row| row.structure().is_some())
+        .any(|row| {
+            row.preferred()
+                .iter()
+                .map(String::as_str)
+                .chain(row.names().iter().map(|name| name.as_str()))
+                .any(|name| {
+                    let clean = unbracketed(name).trim().to_lowercase();
+                    let base = crate::drug::search_names::salt_base(&clean).unwrap_or(&clean);
+                    DrugNameMatch::same_identity(base, molecule)
+                })
+        })
 }
 
 fn by_component_of(entries: &[(String, String, String)], input: &Text) -> Option<PageIngredients> {
@@ -205,14 +355,92 @@ fn by_component_of(entries: &[(String, String, String)], input: &Text) -> Option
 }
 
 fn ingredient_set(generic: &str, records: &[String], short_abbrs: &[String]) -> Vec<String> {
+    let own = molecules(records.iter().cloned());
     let strip_short_salt = |name: String| {
         name.strip_suffix(" hbr")
             .or_else(|| name.strip_suffix(" hcl"))
             .map_or_else(|| name.clone(), str::to_owned)
     };
-    let written = split(generic).into_iter().map(strip_short_salt).collect();
+    let written = split(generic)
+        .into_iter()
+        .map(|part| strip_route_and_form(&part, &own))
+        .filter(|part| !part.is_empty())
+        .map(strip_short_salt)
+        .collect();
     let set = molecules(unjoined(written, records));
     as_records_name(set, records, short_abbrs)
+}
+
+fn is_route_word(word: &str) -> bool {
+    ROUTE_WORDS.contains(&word)
+}
+
+fn is_form_or_route_token(word: &str) -> bool {
+    ROUTE_WORDS.contains(&word) || FORM_WORDS.contains(&word) || FORM_MODIFIERS.contains(&word)
+}
+
+fn is_trailing_qualifier(word: &str) -> bool {
+    is_form_or_route_token(word)
+        || word == "sugar-coated"
+        || (word.contains('-')
+            && word
+                .split('-')
+                .all(|part| !part.is_empty() && is_form_or_route_token(part)))
+}
+
+/// Strip leading route words and trailing dosage-form/route qualifiers from one split generic-name
+/// segment so route or form differences (such as "oral semaglutide" vs "semaglutide", or
+/// "Ibuprofen Tablets, coated" vs "Ibuprofen") do not look like different ingredients.
+fn strip_route_and_form(part: &str, own: &[String]) -> String {
+    let clean = unbracketed(part).trim().to_lowercase();
+    if clean.is_empty() {
+        return clean;
+    }
+    let is_own = |words: &[&str]| {
+        let joined = words.join(" ");
+        own.iter()
+            .any(|name| DrugNameMatch::same_identity(name, &joined))
+    };
+    let words: Vec<&str> = clean.split_whitespace().collect();
+    if is_own(&words) {
+        return words.join(" ");
+    }
+    let mut start = 0;
+    while let Some(&first) = words.get(start) {
+        if !is_route_word(first) {
+            break;
+        }
+        start += 1;
+        if let Some(rest) = words.get(start..)
+            && is_own(rest)
+        {
+            break;
+        }
+    }
+    let mut words: Vec<&str> = words.get(start..).unwrap_or_default().to_vec();
+    let mut stripped_any = false;
+    let mut last_popped = "";
+    while let Some(&last) = words.last() {
+        if is_own(&words) {
+            break;
+        }
+        let prev = words
+            .len()
+            .checked_sub(2)
+            .and_then(|idx| words.get(idx))
+            .copied();
+        let drop = is_trailing_qualifier(last)
+            || (stripped_any && last == "for")
+            || (last == "use" && prev.is_some_and(is_route_word))
+            || (last == "sugar" && last_popped == "coated");
+        if !drop {
+            break;
+        }
+        words.pop();
+        stripped_any = true;
+        last_popped = last;
+    }
+    words.join(" ")
 }
 
 fn abbreviations(products: &[(String, String)]) -> Vec<String> {

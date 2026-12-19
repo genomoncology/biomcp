@@ -7,7 +7,8 @@ mod products;
 #[cfg(test)]
 mod rules_tests;
 pub(super) use combination::{
-    adds_ingredient, as_records_name, lined, listed, molecules, named_parts, split, unjoined,
+    adds_ingredient, as_records_name, lined, listed, molecules, named_parts, split, unbracketed,
+    unjoined,
 };
 pub(super) use named::{
     Rank, applications, carry, get, get_parts, get_parts_and_line, get_with_name_state,

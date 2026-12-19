@@ -1,0 +1,408 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22semaglutide%22%20OR%20patient.drug.openfda.brand_name%3A%22semaglutide%22%20OR%20patient.drug.medicinalproduct%3A%22semaglutide%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22NN9535%22%20OR%20patient.drug.openfda.brand_name%3A%22NN9535%22%20OR%20patient.drug.medicinalproduct%3A%22NN9535%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Wegovy%22%20OR%20patient.drug.openfda.brand_name%3A%22Wegovy%22%20OR%20patient.drug.medicinalproduct%3A%22Wegovy%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22NN-9535%22%20OR%20patient.drug.openfda.brand_name%3A%22NN-9535%22%20OR%20patient.drug.medicinalproduct%3A%22NN-9535%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Ozempic%22%20OR%20patient.drug.openfda.brand_name%3A%22Ozempic%22%20OR%20patient.drug.medicinalproduct%3A%22Ozempic%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Kayshild%22%20OR%20patient.drug.openfda.brand_name%3A%22Kayshild%22%20OR%20patient.drug.medicinalproduct%3A%22Kayshild%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Rybelsus%22%20OR%20patient.drug.openfda.brand_name%3A%22Rybelsus%22%20OR%20patient.drug.medicinalproduct%3A%22Rybelsus%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22NNC0480%200389%22%20OR%20patient.drug.openfda.brand_name%3A%22NNC0480%200389%22%20OR%20patient.drug.medicinalproduct%3A%22NNC0480%200389%22%29%29&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797684866,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 348,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 111489
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "27325228",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20261008",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "1",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20260930",
+      "receiptdateformat": "102",
+      "receiptdate": "20260930",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-NOVOPROD-3710583",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "NOVO NORDISK A/S"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "32",
+        "patientonsetageunit": "801",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Impaired gastric emptying",
+            "reactionoutcome": "3"
+          },
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Emotional distress",
+            "reactionoutcome": "3"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OZEMPIC",
+            "drugauthorizationnumb": "209637",
+            "drugseparatedosagenumb": "1",
+            "drugdosagetext": "UNKNOWN",
+            "drugdosageform": "Solution for injection",
+            "drugindication": "Type 2 diabetes mellitus",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "OZEMPIC"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-1704",
+                "0169-1715",
+                "0169-1709",
+                "0169-4303",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OZEMPIC",
+            "drugauthorizationnumb": "209637",
+            "drugindication": "Cardiovascular event prophylaxis",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "OZEMPIC"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-1704",
+                "0169-1715",
+                "0169-1709",
+                "0169-4303",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "OZEMPIC",
+            "drugauthorizationnumb": "209637",
+            "drugindication": "Weight control",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "SEMAGLUTIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA213051"
+              ],
+              "brand_name": [
+                "OZEMPIC"
+              ],
+              "generic_name": [
+                "ORAL SEMAGLUTIDE"
+              ],
+              "manufacturer_name": [
+                "Novo Nordisk Pharmaceutical Industries, LP"
+              ],
+              "product_ndc": [
+                "0169-1704",
+                "0169-1715",
+                "0169-1709",
+                "0169-4303",
+                "0169-4307",
+                "0169-4314",
+                "0169-4815",
+                "0169-4804",
+                "0169-4809"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "SEMAGLUTIDE"
+              ],
+              "rxcui": [
+                "2200644",
+                "2200650",
+                "2200652",
+                "2200654",
+                "2200656",
+                "2200658",
+                "2707547",
+                "2707549",
+                "2707551",
+                "2707553",
+                "2707555",
+                "2707557",
+                "2736944",
+                "2736946",
+                "2736948"
+              ],
+              "spl_id": [
+                "6834044a-22f1-4f35-b846-b3448ee84c16"
+              ],
+              "spl_set_id": [
+                "27f15fac-7d98-4114-a2ec-92494a91da98"
+              ],
+              "package_ndc": [
+                "0169-1715-30",
+                "0169-1715-90",
+                "0169-1704-30",
+                "0169-1709-30",
+                "0169-4303-01",
+                "0169-4303-13",
+                "0169-4303-90",
+                "0169-4303-93",
+                "0169-4303-30",
+                "0169-4303-99",
+                "0169-4307-01",
+                "0169-4307-13",
+                "0169-4307-30",
+                "0169-4314-01",
+                "0169-4314-13",
+                "0169-4314-30",
+                "0169-4815-30",
+                "0169-4815-90",
+                "0169-4804-30",
+                "0169-4809-30"
+              ],
+              "nui": [
+                "N0000178480",
+                "M0160181",
+                "N0000020058"
+              ],
+              "pharm_class_epc": [
+                "GLP-1 Receptor Agonist [EPC]"
+              ],
+              "pharm_class_cs": [
+                "Glucagon-Like Peptide 1 [CS]"
+              ],
+              "pharm_class_moa": [
+                "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+              ],
+              "unii": [
+                "53AXN4NNHX"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -28,14 +28,8 @@ pub(super) fn record(
     let stated = structure(&read);
     match &read.result {
         Ok(mapped) if mapped.refusals != biomcp_adapters::Refusal::Refused => {
-            let single_structure = matches!(stated, Stated::One(_) | Stated::Molecule(_));
             let mut problems = mapped.problems.clone();
-            match super::ingredients::classify(
-                &mapped.value,
-                input,
-                single_structure,
-                &mut problems,
-            ) {
+            match super::ingredients::classify(&mapped.value, input, &mut problems) {
                 super::ingredients::PageIngredients::Combination { ingredients, names } => {
                     let carried = super::components(cx, &read.parent, false, false);
                     let evidence = std::iter::once(read.parent).chain(carried).collect();

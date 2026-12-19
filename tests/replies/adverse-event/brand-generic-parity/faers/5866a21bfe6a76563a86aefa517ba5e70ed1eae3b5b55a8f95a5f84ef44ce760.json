@@ -1,0 +1,609 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22Paxlovid%22%20OR%20patient.drug.openfda.brand_name%3A%22Paxlovid%22%20OR%20patient.drug.medicinalproduct%3A%22Paxlovid%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22nirmatrelvir%20and%20ritonavir%22%20OR%20patient.drug.openfda.brand_name%3A%22nirmatrelvir%20and%20ritonavir%22%20OR%20patient.drug.medicinalproduct%3A%22nirmatrelvir%20and%20ritonavir%22%29%29&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797684872,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 458,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 53967
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "27328364",
+      "primarysourcecountry": "EU",
+      "occurcountry": "EU",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20261010",
+      "reporttype": "2",
+      "serious": "1",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "1",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "2",
+      "receivedateformat": "102",
+      "receivedate": "20260930",
+      "receiptdateformat": "102",
+      "receiptdate": "20260930",
+      "fulfillexpeditecriteria": "1",
+      "companynumb": "EU-PFIZER INC-202600166732",
+      "primarysource": {
+        "reportercountry": "EU",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "PFIZER"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "81",
+        "patientonsetageunit": "801",
+        "patientweight": "62",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Toxicity to various agents",
+            "reactionoutcome": "1"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "ELREXFIO",
+            "drugauthorizationnumb": "761345",
+            "drugstructuredosagenumb": "76",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "803",
+            "drugcumulativedosagenumb": "6536",
+            "drugcumulativedosageunit": "003",
+            "drugdosagetext": "76 MG, WEEKLY",
+            "drugdosageform": "Solution for injection",
+            "drugadministrationroute": "058",
+            "drugindication": "Plasma cell myeloma refractory",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20240621",
+            "drugenddateformat": "102",
+            "drugenddate": "20260209",
+            "drugtreatmentduration": "599",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "ELRANATAMAB-BCMM"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA761345"
+              ],
+              "brand_name": [
+                "ELREXFIO"
+              ],
+              "generic_name": [
+                "ELRANATAMAB-BCMM"
+              ],
+              "manufacturer_name": [
+                "U.S. Pharmaceuticals",
+                "Pfizer Laboratories Div Pfizer Inc"
+              ],
+              "product_ndc": [
+                "63539-252",
+                "0069-2522",
+                "0069-4494"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "ELRANATAMAB"
+              ],
+              "rxcui": [
+                "2644885",
+                "2644891",
+                "2644893",
+                "2644894"
+              ],
+              "spl_id": [
+                "e5f013ba-4382-4ce2-8650-2ce23a5aaa5b",
+                "0835fd76-fbb7-49aa-99bc-2a29e35c5252"
+              ],
+              "spl_set_id": [
+                "aa044060-5b4b-4692-bf0f-9a50e140b10e",
+                "f6fea598-ff58-4a20-b5e8-8a51f37d8beb"
+              ],
+              "package_ndc": [
+                "63539-252-01",
+                "63539-252-02",
+                "0069-2522-01",
+                "0069-2522-02",
+                "0069-4494-01",
+                "0069-4494-02"
+              ],
+              "unii": [
+                "L0HR9A577V"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PAXLOVID",
+            "drugauthorizationnumb": "000105",
+            "drugseparatedosagenumb": "1",
+            "drugdosagetext": "UNK",
+            "drugdosageform": "Tablet",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "NIRMATRELVIR\\RITONAVIR"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA217188"
+              ],
+              "brand_name": [
+                "PAXLOVID"
+              ],
+              "generic_name": [
+                "NIRMATRELVIR AND RITONAVIR"
+              ],
+              "manufacturer_name": [
+                "Pfizer Laboratories Div Pfizer Inc"
+              ],
+              "product_ndc": [
+                "0069-5045",
+                "0069-5321",
+                "0069-5317",
+                "0069-0521",
+                "0069-5434",
+                "0069-5450"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "rxcui": [
+                "900575",
+                "2587897",
+                "2587898",
+                "2587899",
+                "2599542",
+                "2599543",
+                "2704986",
+                "2704987"
+              ],
+              "spl_id": [
+                "d20f905e-5c85-4ad4-ab46-871ce4f6669e"
+              ],
+              "spl_set_id": [
+                "8a99d6d6-fd9e-45bb-b1bf-48c7f761232a"
+              ],
+              "package_ndc": [
+                "0069-5045-06",
+                "0069-5045-30",
+                "0069-2085-02",
+                "0069-1345-11",
+                "0069-5321-03",
+                "0069-5321-30",
+                "0069-1735-11",
+                "0069-5317-02",
+                "0069-5317-20",
+                "0069-2085-11",
+                "0069-0521-11",
+                "0069-2085-06",
+                "0069-1735-05",
+                "0069-5434-02",
+                "0069-5434-20",
+                "0069-5450-11",
+                "0069-1345-05"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "TACROLIMUS",
+            "drugseparatedosagenumb": "1",
+            "drugdosagetext": "UNK",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "TACROLIMUS"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA210393",
+                "ANDA211688",
+                "ANDA203740",
+                "NDA050777",
+                "ANDA206662",
+                "ANDA215012",
+                "ANDA206651",
+                "ANDA090509",
+                "NDA050708",
+                "NDA210115",
+                "NDA050709",
+                "ANDA090802",
+                "ANDA200744",
+                "ANDA212387",
+                "ANDA091195",
+                "ANDA213112",
+                "ANDA212297",
+                "NDA206406",
+                "ANDA090596",
+                "ANDA065461",
+                "ANDA090687",
+                "ANDA217108"
+              ],
+              "brand_name": [
+                "TACROLIMUS",
+                "PROGRAF",
+                "ENVARSUS XR"
+              ],
+              "generic_name": [
+                "TACROLIMUS",
+                "TACROLIMUS OINTMENT 0.1%",
+                "TACROLIMUS EXTENDED-RELEASE CAPSULES"
+              ],
+              "manufacturer_name": [
+                "Glenmark Pharmaceuticals Inc., USA",
+                "Accord Healthcare Inc.",
+                "Ascend Laboratories, LLC",
+                "Padagis Israel Pharmaceuticals Ltd",
+                "NORTHSTAR RX LLC",
+                "Amneal Pharmaceuticals NY LLC",
+                "BPI Labs LLC",
+                "Quallent Pharmaceuticals Health LLC",
+                "Astellas Pharma US, Inc.",
+                "Jubilant Cadista Pharmaceuticals Inc.",
+                "E. Fougera & Co. a division of Fougera Pharmaceuticals, LLC",
+                "Encube Ethicals, Inc.",
+                "Dr. Reddy's Laboratories Limited",
+                "Stellon Biotech Inc.",
+                "Biocon Pharma Inc.",
+                "Veloxis Pharmaceuticals, Inc",
+                "Mylan Pharmaceuticals Inc.",
+                "Sandoz Inc.",
+                "Strides Pharma Science Limited",
+                "Chengdu Suncadia Medicine Co., Ltd.",
+                "Nexus Pharmaceuticals, LLC",
+                "Panacea Biotec Limited",
+                "CONCORD BIOTECH LIMITED",
+                "Ajenat Pharmaceuticals LLC"
+              ],
+              "product_ndc": [
+                "68462-534",
+                "68462-881",
+                "16729-421",
+                "16729-422",
+                "67877-278",
+                "67877-279",
+                "67877-280",
+                "45802-390",
+                "45802-700",
+                "16714-098",
+                "16714-099",
+                "16714-100",
+                "69238-2780",
+                "69238-2781",
+                "69238-2782",
+                "54288-133",
+                "54288-135",
+                "54288-134",
+                "82009-054",
+                "82009-164",
+                "82009-165",
+                "0469-0607",
+                "0469-0617",
+                "0469-0657",
+                "0469-3016",
+                "0469-1230",
+                "0469-1330",
+                "59746-798",
+                "59746-799",
+                "59746-800",
+                "0168-0416",
+                "0168-0417",
+                "21922-011",
+                "68462-685",
+                "68462-686",
+                "68462-687",
+                "55111-525",
+                "55111-526",
+                "55111-527",
+                "16729-041",
+                "16729-042",
+                "16729-043",
+                "85972-101",
+                "85972-102",
+                "85972-103",
+                "70377-014",
+                "70377-015",
+                "70377-016",
+                "68992-3010",
+                "68992-3075",
+                "68992-3040",
+                "0378-2045",
+                "0378-2046",
+                "0378-2047",
+                "0781-2102",
+                "0781-2103",
+                "0781-2104",
+                "64380-720",
+                "64380-721",
+                "64380-722",
+                "71432-2001",
+                "71432-2002",
+                "71432-2003",
+                "14789-135",
+                "43817-421",
+                "43817-422",
+                "43817-423",
+                "68254-5004",
+                "68254-5005",
+                "68254-5006",
+                "82983-400",
+                "82983-401",
+                "82983-402"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "TOPICAL",
+                "ORAL",
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "TACROLIMUS"
+              ],
+              "rxcui": [
+                "313189",
+                "314266",
+                "198377",
+                "198378",
+                "313190",
+                "1431971",
+                "1431980",
+                "1431985",
+                "108513",
+                "108514",
+                "108515",
+                "198379",
+                "261134",
+                "2052605",
+                "2052609",
+                "2052703",
+                "2052704",
+                "2665161",
+                "2665162",
+                "2665163",
+                "1664434",
+                "1664440",
+                "1664456",
+                "1664458",
+                "1664461",
+                "1664463"
+              ],
+              "spl_id": [
+                "15dcd504-ee3e-4f0f-a765-55e31511641e",
+                "23a804e6-2854-6b9b-e063-6394a90af669",
+                "46ed8f56-e67b-4faa-9ad3-1c07ae46e8ac",
+                "ca08f41f-bc87-45bb-91b8-1d89adfba78f",
+                "0e68684e-7947-40a2-b17c-7919e94163a5",
+                "05c70395-3037-4e8a-be20-dd9f4aebbe06",
+                "f2e9bcc1-fc42-4fab-a6b2-aceaa77fb2b9",
+                "3e44dd25-4ad2-6ddc-f77b-7a66fc7fb89a",
+                "e9157663-1515-4ba3-83b5-1622cf6f0f99",
+                "0a8529f7-641b-4952-bdab-bb25184f88b1",
+                "a63cc4f4-5aba-4e02-915a-5535f2b625aa",
+                "9197a805-bb44-44b8-9ae7-d39a01acb1a7",
+                "13e3f94c-d4c5-4b5b-a51a-0e87eadc5718",
+                "706bafff-d629-291c-5ce5-83d74a638860",
+                "3622f4f5-48bd-9035-e063-6294a90afac2",
+                "53396094-b61b-4383-a680-82974cc9c159",
+                "05f1f8c4-a781-7d60-4856-c23349ef1958",
+                "163c129d-f4e2-484d-af96-c265c9a5e38c",
+                "7d8a5bab-a744-4aa7-b28f-d0c2c5a53628",
+                "e8767e7d-c178-4939-b486-0215796e5d9b",
+                "d4a7fb82-5ff6-4ffc-bec5-ff0d50347a9b",
+                "102bdf7c-9d79-0124-e063-6394a90aced9",
+                "44fc0987-ff9d-3099-e063-6394a90a7a55",
+                "5ddea519-e472-1380-e063-6394a90a5cd3",
+                "76ffdfc1-7f00-49da-9578-5352593b4830",
+                "6b08720e-dc88-4731-8863-af564a293b5a"
+              ],
+              "spl_set_id": [
+                "c2d2e3a1-f346-4245-b445-6dd44e371180",
+                "80e6817a-9b1e-4f0f-e053-2a91aa0a3d15",
+                "55467f4b-8437-43a3-b6d9-1bc2a13b4c11",
+                "6b601eaf-4f3a-4a8b-8cd8-1000defa9822",
+                "875f4962-557e-4e12-ad7b-cb5fb6f2a65f",
+                "4eb1b6bd-beec-4dd5-9a48-c93a9fe918b3",
+                "3e8bc65e-8048-4073-8e45-570330603000",
+                "23b7b4d7-1431-e9f2-43ba-eabd169dc2dd",
+                "7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+                "651bd506-96b0-43e5-a4dd-db03bf9154c9",
+                "1bf44a84-14fd-4f80-ad8a-99b1431d631f",
+                "43b38551-6c5e-48a4-a453-9286f1c16b34",
+                "4b310c6b-e035-4e44-9573-4001d58b2ad5",
+                "61dee012-43af-0e9a-3843-9b9b91e022c4",
+                "bd447ffa-9196-4c3c-accf-5adf29b84665",
+                "6b89e8a4-9f11-42e3-8e79-fe617e7c461f",
+                "0a557ca9-b1a1-cf8f-a317-e4d8d4d6e60f",
+                "de2315b0-6344-43ac-9aea-3e3b68d828e7",
+                "45af3eda-caaa-4478-9372-95aa65adc9b3",
+                "46ac55cf-d85e-4c34-bb33-f49e078c4a03",
+                "ed7d1495-3585-409d-94f1-b3d2469d222c",
+                "08cf2861-2483-405d-a872-a88a5c235f9a",
+                "9d502961-e9c0-4611-92bf-ce742a7b962c",
+                "bd9fea26-0236-d437-c7df-4b7636210875",
+                "823b11cb-d873-4017-a861-d22d2c5a8a49",
+                "ca08d4aa-3de2-4a9d-9554-6288e5d36f29"
+              ],
+              "package_ndc": [
+                "68462-534-35",
+                "68462-534-65",
+                "68462-534-94",
+                "68462-881-35",
+                "68462-881-65",
+                "68462-881-94",
+                "16729-422-10",
+                "16729-422-12",
+                "16729-422-01",
+                "16729-421-10",
+                "16729-421-12",
+                "16729-421-01",
+                "67877-278-33",
+                "67877-278-01",
+                "67877-279-33",
+                "67877-279-01",
+                "67877-280-33",
+                "67877-280-01",
+                "45802-390-00",
+                "45802-390-01",
+                "45802-390-02",
+                "45802-700-00",
+                "45802-700-01",
+                "45802-700-02",
+                "16714-098-01",
+                "16714-099-01",
+                "16714-100-01",
+                "69238-2780-3",
+                "69238-2781-3",
+                "69238-2782-3",
+                "54288-135-01",
+                "54288-134-01",
+                "54288-133-01",
+                "82009-164-01",
+                "82009-054-01",
+                "82009-165-01",
+                "0469-0607-73",
+                "0469-0617-73",
+                "0469-0617-11",
+                "0469-0657-73",
+                "0469-0657-11",
+                "0469-3016-01",
+                "0469-1230-50",
+                "0469-1330-50",
+                "59746-798-01",
+                "59746-799-01",
+                "59746-800-01",
+                "0168-0416-30",
+                "0168-0416-60",
+                "0168-0416-99",
+                "0168-0417-30",
+                "0168-0417-60",
+                "0168-0417-99",
+                "21922-011-05",
+                "21922-011-07",
+                "21922-011-09",
+                "68462-685-01",
+                "68462-686-01",
+                "68462-686-14",
+                "68462-687-01",
+                "68462-687-14",
+                "55111-525-30",
+                "55111-525-01",
+                "55111-525-05",
+                "55111-525-79",
+                "55111-525-78",
+                "55111-526-30",
+                "55111-526-01",
+                "55111-526-05",
+                "55111-526-79",
+                "55111-526-78",
+                "55111-527-30",
+                "55111-527-01",
+                "55111-527-05",
+                "55111-527-79",
+                "55111-527-78",
+                "16729-041-01",
+                "16729-042-01",
+                "16729-043-01",
+                "85972-101-30",
+                "85972-101-01",
+                "85972-102-30",
+                "85972-102-01",
+                "85972-103-30",
+                "85972-103-01",
+                "70377-014-11",
+                "70377-015-11",
+                "70377-016-11",
+                "68992-3075-3",
+                "68992-3075-1",
+                "68992-3010-3",
+                "68992-3010-1",
+                "68992-3040-3",
+                "68992-3040-1",
+                "0378-2045-01",
+                "0378-2046-01",
+                "0378-2047-01",
+                "0781-2102-01",
+                "0781-2103-01",
+                "0781-2104-01",
+                "64380-720-06",
+                "64380-720-01",
+                "64380-721-06",
+                "64380-721-01",
+                "64380-722-01",
+                "64380-722-06",
+                "71432-2001-1",
+                "71432-2002-1",
+                "71432-2003-1",
+                "14789-135-07",
+                "14789-135-05",
+                "43817-421-01",
+                "43817-422-01",
+                "43817-423-01",
+                "68254-5004-5",
+                "68254-5004-1",
+                "68254-5005-5",
+                "68254-5005-1",
+                "68254-5006-5",
+                "68254-5006-1",
+                "82983-400-10",
+                "82983-401-10",
+                "82983-402-10"
+              ],
+              "unii": [
+                "WM0HAQ4WNM"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20260209"
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}
