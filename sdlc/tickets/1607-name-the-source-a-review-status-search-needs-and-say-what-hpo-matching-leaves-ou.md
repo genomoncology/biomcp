@@ -1,6 +1,7 @@
 # 1607 — Name the source a review status search needs and say what HPO matching leaves out
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 6b8a0969e192189aa53140a2debe98d7370a6eb2
 
 ## Outcome
 

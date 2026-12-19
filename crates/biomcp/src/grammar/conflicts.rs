@@ -1,6 +1,7 @@
 //! Recover source-specific sub-questions from conflicting selectors.
 use biomcp_types::{
     DrugSource, ErrorMessage, LabelHistorySection, QueryInvalid, Rewrite, Step, UsageError,
+    VariantSearchSource,
 };
 use serde_json::{Map, Value, json};
 
@@ -65,6 +66,13 @@ fn next(
             fields.remove("supplement");
             fields.remove("bundle_revision");
             ErrorMessage::PmaSupplementRead
+        }
+        ("search", "variant")
+            if exact(cause, &["source"])
+                && cause.message() == Some(ErrorMessage::VariantReviewStatusSource) =>
+        {
+            fields.insert("source".into(), json!(VariantSearchSource::Clinvar));
+            ErrorMessage::VariantReviewStatusSource
         }
         _ => return None,
     };

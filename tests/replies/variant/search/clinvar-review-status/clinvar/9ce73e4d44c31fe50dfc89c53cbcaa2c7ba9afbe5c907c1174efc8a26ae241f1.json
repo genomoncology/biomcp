@@ -1,0 +1,118 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=9000001&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esummary",
+            "version": "0.3"
+          },
+          "result": {
+            "uids": [
+              "9000001"
+            ],
+            "9000001": {
+              "uid": "9000001",
+              "obj_type": "single nucleotide variant",
+              "accession": "VCV009000001",
+              "accession_version": "VCV009000001.1",
+              "title": "NM_007294.4(BRCA1):c.100G>A (p.Synthetic)",
+              "variation_set": [
+                {
+                  "measure_id": "9000001",
+                  "variation_xrefs": [],
+                  "variation_name": "NM_007294.4(BRCA1):c.100G>A (p.Synthetic)",
+                  "cdna_change": "c.100G>A",
+                  "aliases": [],
+                  "variation_loc": [
+                    {
+                      "status": "current",
+                      "assembly_name": "GRCh38",
+                      "chr": "17",
+                      "band": "17q21.31",
+                      "start": "43094000",
+                      "stop": "43094000",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "43094000",
+                      "display_stop": "43094000",
+                      "assembly_acc_ver": "GCF_000001405.38",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    }
+                  ],
+                  "allele_freq_set": [],
+                  "variant_type": "single nucleotide variant",
+                  "canonical_spdi": "",
+                  "common_name": ""
+                }
+              ],
+              "supporting_submissions": {
+                "scv": [
+                  "SCV009000001"
+                ],
+                "rcv": [
+                  "RCV009000001"
+                ]
+              },
+              "germline_classification": {
+                "description": "Pathogenic",
+                "last_evaluated": "2026/01/01 00:00",
+                "review_status": "practice guideline",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [],
+                    "trait_name": "Synthetic BRCA1 condition"
+                  }
+                ]
+              },
+              "clinical_impact_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "oncogenicity_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "record_status": "",
+              "gene_sort": "BRCA1",
+              "chr_sort": "17",
+              "location_sort": "00000000000043094000",
+              "variation_set_name": "",
+              "variation_set_id": "",
+              "genes": [
+                {
+                  "symbol": "BRCA1",
+                  "geneid": "672",
+                  "strand": "-",
+                  "source": "submitted"
+                }
+              ],
+              "molecular_consequence_list": [],
+              "protein_change": "",
+              "fda_recognized_database": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

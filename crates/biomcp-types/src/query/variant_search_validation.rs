@@ -38,6 +38,13 @@ impl Fields {
         Ok(())
     }
 
+    pub(super) fn needs_clinvar_source(&self) -> bool {
+        self.source.is_none()
+            && self.coding.is_none()
+            && self.review_status.is_some()
+            && self.validate_clinvar().is_ok()
+    }
+
     pub(super) fn invalid_combination(&self) -> QueryInvalid {
         if self.coding.is_some() {
             let conflicts = present_flags(&[

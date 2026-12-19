@@ -1,0 +1,30 @@
+feature: disease-hpo-release
+story: Phenotype-based HPO disease searches keep excluding zero-frequency and excluded annotations and state that rule in a source notice on CLI and typed MCP.
+replay: disease/hpo-release
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [search, disease, --source, hpo, --hpo-release, v2099-01-01, --phenotype, "HP:0001083", --phenotype, "HP:0000098", --phenotype, "HP:0001634"]
+    expect:
+      /status: complete
+      /page/total: 3
+      /result/items/*/id:
+        equals: [OMIM:900001, OMIM:900007, ORPHA:900001]
+      /sources/0/notices/*/message:
+        includes: "Annotations stating zero frequency or excluded (HP:0040285) are not counted as matches."
+  - mcp_call:
+      name: disease
+      arguments:
+        action: search
+        search:
+          source: hpo
+          hpo_release: v2099-01-01
+          phenotype: ["HP:0001083", "HP:0000098", "HP:0001634"]
+    expect:
+      /status: complete
+      /page/total: 3
+      /result/items/*/id:
+        equals: [OMIM:900001, OMIM:900007, ORPHA:900001]
+      /sources/0/notices/*/message:
+        includes: "Annotations stating zero frequency or excluded (HP:0040285) are not counted as matches."

@@ -1,0 +1,32 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=BRCA1%5BGENE%5D%20AND%20%22practice_guideline%22%5Brvst%5D&retmode=json&retmax=10&tool=biomcp",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esearch",
+            "version": "0.3"
+          },
+          "esearchresult": {
+            "count": "1",
+            "retmax": "1",
+            "retstart": "0",
+            "idlist": [
+              "9000001"
+            ],
+            "translationset": [],
+            "querytranslation": "BRCA1[GENE] AND \"practice_guideline\"[rvst]"
+          }
+        }
+      }
+    }
+  ]
+}

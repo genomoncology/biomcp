@@ -239,6 +239,9 @@ impl TryFrom<Fields> for VariantSearch {
         let clinvar = f.source == Some(VariantSearchSource::Clinvar) && f.coding.is_none();
         if clinvar {
             f.validate_clinvar()?;
+        } else if f.needs_clinvar_source() {
+            return Err(QueryInvalid::new(&["source"])
+                .with_message(crate::ErrorMessage::VariantReviewStatusSource));
         } else if f.classification.is_some() {
             return Err(QueryInvalid::new(if f.coding.is_some() {
                 &["coding", "classification"]

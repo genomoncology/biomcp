@@ -1,0 +1,70 @@
+feature: variant-search
+story: A variant search by gene and review status without a source names --source clinvar, puts the corrected call first in next on CLI and typed MCP, and leaves --condition and --has refused without suggesting ClinVar.
+replay: variant/search/clinvar-review-status
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [search, variant, --gene, BRCA1, --review-status, practice_guideline]
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --source
+      /error/message: "Add --source clinvar to search a gene by review status."
+      /error/valid_values:
+        equals: [clinvar]
+      /next/0/args:
+        equals: [search, variant, --gene, BRCA1, --review-status, practice_guideline, --source, clinvar]
+  - follow: configure
+    expect:
+      /status: complete
+      /sources/1/source: clinvar
+      /page/total: 1
+      /result/items/0/record/id: VCV009000001
+  - mcp_call:
+      name: variant
+      arguments:
+        action: search
+        search:
+          gene: BRCA1
+          review_status: practice_guideline
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --source
+      /error/message: "Add --source clinvar to search a gene by review status."
+      /error/valid_values:
+        equals: [clinvar]
+      /next/0/name: variant
+      /next/0/arguments/action: search
+      /next/0/arguments/search:
+        equals: {gene: BRCA1, review_status: practice_guideline, source: clinvar}
+  - follow: configure
+    expect:
+      /status: complete
+      /sources/1/source: clinvar
+      /page/total: 1
+      /result/items/0/record/id: VCV009000001
+  - run: [search, variant, --gene, BRCA1, --condition, "Breast cancer"]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --gene
+      /error/valid_values:
+        equals: [--gene, --condition]
+  - run: [search, variant, --gene, BRCA1, --has, clinvar]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --gene
+      /error/valid_values:
+        equals: [--gene, --has]

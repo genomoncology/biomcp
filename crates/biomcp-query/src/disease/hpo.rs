@@ -33,7 +33,8 @@ pub(super) fn search(
     let mut out = status::empty(HpoDiseasePage::into_reply(query.clone(), None));
     match answer {
         Ok((pinned, tag, result)) => {
-            if !result.unknown.is_empty() {
+            let has_unknown = !result.unknown.is_empty();
+            if has_unknown {
                 let terms = result
                     .unknown
                     .iter()
@@ -48,6 +49,12 @@ pub(super) fn search(
                 "This product uses Human Phenotype Ontology release {tag}. \
                  HPO marks IEA annotations as derived from OMIM's clinical features."
             )));
+            if !has_unknown {
+                source.guide(
+                    "Annotations stating zero frequency or excluded (HP:0040285) \
+                     are not counted as matches.",
+                );
+            }
             apply(&mut out, query, pinned, tag, result);
         }
         Err(error) => {

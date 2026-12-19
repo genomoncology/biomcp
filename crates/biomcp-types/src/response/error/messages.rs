@@ -210,6 +210,7 @@ singleton! {
         VariantCgi => "deferred; no proved current CGI section", VariantCspec => "deferred until a harvested question requires variant cspec",
         VariantRawQuery => "--query takes MyVariant query syntax and needs --source myvariant; for a gene and change use \
             --gene <SYMBOL> --coding <CHANGE> or --protein <CHANGE>",
+        VariantReviewStatusSource => "Add --source clinvar to search a gene by review status.",
         VariantQueryPolicy => "raw --query cannot enforce disabled source component terms; use declared protein or region \
             selectors and named filters, or clear the component restriction",
         TrialFacilityRadius => "the registry cannot bind --facility and radius to one site; choose one filter",
