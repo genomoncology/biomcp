@@ -230,6 +230,13 @@ fn empty_faers_search(
     if query.received_from().is_none() && query.received_to().is_none() {
         return;
     }
+    // When the requested range starts after the publisher dataset date, the shared
+    // range-after-dataset-date notice explains why the search found nothing (1581).
+    if let Some((updated, start)) = page.updated.zip(query.received_from())
+        && crate::status::range_starts_after(&updated.to_string(), start).is_some()
+    {
+        return;
+    }
     // openFDA's last_updated is an endpoint update, not the last date covered by its reports.
     // A search ending after that update cannot establish a zero through its requested end.
     if let Some((updated, end)) = page.updated.zip(query.received_to()) {

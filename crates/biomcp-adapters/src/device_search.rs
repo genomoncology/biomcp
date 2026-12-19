@@ -70,14 +70,15 @@ pub(crate) fn page<T: DeserializeOwned + crate::openfda::Item>(
     if !selector.is_empty() {
         args.push(("search", Arg::Text(&selector)));
     }
+    let endpoint = spec
+        .get("")
+        .fresh(Freshness::Days(1))
+        .bytes(2 * 1024 * 1024)
+        .json_absence();
     let reply = crate::openfda::page(
         spec.source,
         leg,
-        &spec
-            .get("")
-            .fresh(Freshness::Days(1))
-            .bytes(2 * 1024 * 1024)
-            .json_absence(),
+        &endpoint,
         &args,
         q.offset(),
         q.limit(),
@@ -92,7 +93,15 @@ pub(crate) fn page<T: DeserializeOwned + crate::openfda::Item>(
     )?
     .value;
     Ok(match reply {
-        crate::openfda::Envelope::Page { meta, results } => (results, meta.results.total),
-        crate::openfda::Envelope::Absent { .. } => (vec![], 0),
+        crate::openfda::Envelope::Page { meta, results } => {
+            if meta.results.total == 0 && meta.last_updated().is_none() {
+                crate::openfda::date::ensure_empty(leg, &endpoint);
+            }
+            (results, meta.results.total)
+        }
+        crate::openfda::Envelope::Absent { .. } => {
+            crate::openfda::date::ensure_empty(leg, &endpoint);
+            (vec![], 0)
+        }
     })
 }

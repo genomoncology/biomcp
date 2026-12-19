@@ -506,7 +506,7 @@ pub struct LegReport {
 }
 mod data_age;
 pub use data_age::{
-    BundleCopy, BundleNotice, BundleUpdate, CopyRowDate, ReplyMetadata, Unrefreshed,
+    BundleCopy, BundleNotice, BundleUpdate, CopyRowDate, ReplyMetadata, Unrefreshed, dataset_day,
 };
 impl Leg<'_> {
     /// Keep this leg's replies out of the cache: text filtered on an unfinished

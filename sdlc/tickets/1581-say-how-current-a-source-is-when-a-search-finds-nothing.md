@@ -1,6 +1,7 @@
 # 1581 — Say how current a source is when a search finds nothing
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 8ec9bd96b4d779a3cd01e31a80518ef6e0507161
 
 ## Outcome
 

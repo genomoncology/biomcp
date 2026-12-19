@@ -78,20 +78,31 @@ pub fn search(
     };
     let mut refusals = crate::Refusal::None;
     let (items, total, updated) = match reply {
-        raw::Response::Page { meta, results } => (
-            results
-                .into_iter()
-                .map(|r| {
-                    let mapped = super::map::report(r);
-                    refusals.include(mapped.refusals);
-                    problems.list.extend(mapped.problems);
-                    header(&mapped.value.data)
-                })
-                .collect(),
-            meta.results.total,
-            meta.last_updated(),
+        raw::Response::Page { meta, results } => {
+            let updated = meta.last_updated().or_else(|| {
+                (meta.results.total == 0)
+                    .then(|| crate::openfda::date::ensure_empty(leg, &endpoint))
+                    .flatten()
+            });
+            (
+                results
+                    .into_iter()
+                    .map(|r| {
+                        let mapped = super::map::report(r);
+                        refusals.include(mapped.refusals);
+                        problems.list.extend(mapped.problems);
+                        header(&mapped.value.data)
+                    })
+                    .collect(),
+                meta.results.total,
+                updated,
+            )
+        }
+        raw::Response::Absent { .. } => (
+            Vec::new(),
+            0,
+            crate::openfda::date::ensure_empty(leg, &endpoint),
         ),
-        raw::Response::Absent { .. } => (Vec::new(), 0, None),
     };
     Ok(crate::faers::Page {
         refusals,

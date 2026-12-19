@@ -1,6 +1,8 @@
 //! Feature source-data-age: retained source dates survive paging and hosted restrictions.
 #[path = "source_age/disease_validity.rs"]
 mod disease_validity;
+#[path = "source_age/empty_openfda.rs"]
+mod empty_openfda;
 #[path = "source_age/name_recovery.rs"]
 mod name_recovery;
 #[path = "source_age/named_calls.rs"]
@@ -21,7 +23,7 @@ use serde_json::{Value, json};
 type Check = Result<(), String>;
 
 pub(super) fn trials() -> Vec<libtest_mimic::Trial> {
-    vec![
+    let mut list = vec![
         crate::runner::transcript::trial("disease-gene-validity/stale-copy", || {
             disease_validity::check().map_err(Into::into)
         }),
@@ -92,7 +94,9 @@ pub(super) fn trials() -> Vec<libtest_mimic::Trial> {
         crate::runner::transcript::trial("source-data-age/stale-market-unfound", || {
             names::market().map_err(Into::into)
         }),
-    ]
+    ];
+    list.extend(empty_openfda::trials());
+    list
 }
 fn restored() -> Check {
     let env = Environment::new().map_err(|e| e.to_string())?;

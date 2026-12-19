@@ -273,6 +273,7 @@ Drugs and regulators:
 - Variant card sections for assertions (including the `variant assertions` reply), CIViC, hotspots, OncoKB and GWAS add a top-level `total`, the rows in the whole section, equal to the nested `page.total`, which stays. Read `total`.
 - FDA drug recalls: `--status` and `--reason` searches return full pages, and older recall numbers such as `D-502-2013` appear and can be read. A recall page names each record it drops with the new `record.declined` problem.
 - openFDA text filters accept punctuation and accented letters: accents become base letters, other marks become spaces, and a notice shows what was searched.
+- Empty openFDA searches still state the publisher dataset date (reusing a fresh cached reply for the endpoint or making one small request, or saying the dataset date is unknown if it cannot be learned), and searches whose asked date range starts after the publisher dataset date say so plainly.
 
 Devices and diagnostics:
 

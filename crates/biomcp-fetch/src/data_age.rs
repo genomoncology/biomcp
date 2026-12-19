@@ -241,6 +241,70 @@ impl Leg<'_> {
         self.retain_date_notice(self.fetch.data_date_notice(date));
     }
 
+    /// Return the publisher dataset date already retained on this leg, if any.
+    pub fn retained_data_date(&self) -> Option<String> {
+        let report = self
+            .report
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        report.data_notices.iter().find_map(|notice| match notice {
+            SourceNotice::RequestGuidance {
+                data_date: Some(date),
+                ..
+            } => Some(date.as_str().to_owned()),
+            _ => None,
+        })
+    }
+
+    /// Decode the newest fresh cached HTTP 200 JSON reply for this leg's source and endpoint URL.
+    /// Skipped when `--fresh` is active so callers bypass cached dates too.
+    pub fn latest_cached_json<T: serde::de::DeserializeOwned>(
+        &self,
+        endpoint: &crate::Endpoint,
+    ) -> Option<T> {
+        if self.fresh {
+            return None;
+        }
+        let cache = self.fetch.cache.as_ref()?;
+        let base_url = if endpoint.publisher {
+            endpoint.path.to_string()
+        } else {
+            format!("{}{}", self.spec.base.trim_end_matches('/'), endpoint.path)
+        };
+        let limit = endpoint.byte_limit.unwrap_or(self.fetch.config.max_body);
+        let body = cache
+            .latest_fresh_body(self.spec.source, &base_url, limit, self.budget())
+            .ok()
+            .flatten()?;
+        serde_json::from_slice(&body).ok()
+    }
+
+    /// Make one bounded non-retrying request on an isolated child leg to learn a publisher dataset
+    /// date when a search found nothing. Failures and stale fallbacks are dropped without marking
+    /// this leg failed or stale.
+    pub fn probe_data_date<T: crate::Reply>(
+        &self,
+        endpoint: &crate::Endpoint,
+        input: crate::Input<'_>,
+        read: crate::Read<'_, T>,
+    ) -> Option<(T, String)> {
+        let probe_leg = self.fetch.leg(self.spec, self.deadline).fresh(self.fresh);
+        let probe_endpoint = endpoint.clone().no_retry().without_json_absence();
+        let received = probe_leg.call(&probe_endpoint, input, read).ok()?;
+        let report = probe_leg.finish();
+        if report.stale {
+            return None;
+        }
+        let date = received.value.data_date()?;
+        self.data_date(&date);
+        Some((received.value, date))
+    }
+
+    /// Disclose that the publisher dataset date could not be learned for an empty search.
+    pub fn unknown_data_date(&self) {
+        self.retain_date_notice(self.fetch.unknown_data_date_notice());
+    }
+
     /// Disclose the release from a request independent of the returned records.
     pub fn registry_release(
         &self,
@@ -406,6 +470,15 @@ impl Fetch {
             retry_after_seconds: None,
         }
     }
+
+    /// Disclose that an empty search could not learn the publisher dataset date.
+    pub fn unknown_data_date_notice(&self) -> SourceNotice {
+        SourceNotice::RequestGuidance {
+            data_date: None,
+            message: "Publisher dataset date is unknown. An empty search without a dataset date cannot confirm how current the source is.".into(),
+            retry_after_seconds: None,
+        }
+    }
     fn older_than_limit(&self, value: &str) -> bool {
         day(value).is_some_and(|date| {
             let today = crate::cache::now().div_euclid(86_400);
@@ -435,6 +508,13 @@ pub(crate) fn replay_day(dir: &Path) -> Result<Option<i64>, RecordError> {
         return Err(RecordError::Malformed);
     }
     day(date).map(Some).ok_or(RecordError::Malformed)
+}
+
+/// Return the validated `YYYY-MM-DD` day prefix of a publisher dataset date or timestamp,
+/// if it carries day precision.
+pub fn dataset_day(value: &str) -> Option<&str> {
+    day(value)?;
+    value.get(..10)
 }
 
 fn day(value: &str) -> Option<i64> {

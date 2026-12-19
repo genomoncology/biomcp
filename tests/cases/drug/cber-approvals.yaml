@@ -106,8 +106,9 @@
         "/page/total": 0,
         "/sources/0/source": "drugsfda",
         "/sources/0/state": "ok",
-        "/sources/0/notices/0/names": ["qzxvbnt"],
-        "/sources/0/notices/0/message": "name source disabled; typed only",
+        "/sources/0/notices/0/message": "Publisher dataset date is unknown. An empty search without a dataset date cannot confirm how current the source is.",
+        "/sources/0/notices/1/names": ["qzxvbnt"],
+        "/sources/0/notices/1/message": "name source disabled; typed only",
         "/sources/1/source": "mychem",
         "/sources/*/source": {
           "excludes": "purple-book"

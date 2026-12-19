@@ -53,10 +53,11 @@ steps:
       /sources/0/notices/*/message:
         includes: "--approved-from/--approved-to: BioMCP read all 17 applications with a submission dated in the window and kept the 0 whose original_approval date falls in the window, inclusive; the total counts those."
   - run: [search, drug, --source, drugsfda, --approved-from, "2026-12-12", --approved-to, "2026-12-13"]
-    max_bytes: 610
+    max_bytes: 760
     expect:
       /status: complete
       /page/total: 0
       /result/items: []
+      /sources/0/notices/0/data_date: "2026-12-16"
       /sources/0/notices/*/message:
         includes: "--approved-from/--approved-to: openFDA lists no matching application with a submission dated in the window, so none was first approved in it."

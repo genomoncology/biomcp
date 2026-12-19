@@ -105,14 +105,15 @@ fn search_selector(leg: &Leg<'_>, q: &DrugSearch, selector: &str) -> Result<Page
         ("skip", Arg::Num(q.offset().into())),
         ("sort", Arg::Text("recall_initiation_date:desc")),
     ]);
+    let endpoint = SPEC
+        .get("/drug/enforcement.json")
+        .fresh(Freshness::Days(1))
+        .bytes(2 * 1024 * 1024)
+        .json_absence();
     let (reply, _) = crate::openfda::page(
         Source::FdaDrugRecall,
         leg,
-        &SPEC
-            .get("/drug/enforcement.json")
-            .fresh(Freshness::Days(1))
-            .bytes(2 * 1024 * 1024)
-            .json_absence(),
+        &endpoint,
         &args,
         q.offset(),
         q.limit(),
@@ -126,18 +127,26 @@ fn search_selector(leg: &Leg<'_>, q: &DrugSearch, selector: &str) -> Result<Page
         refusals: crate::Refusal::None,
         consumed: 0,
     };
-    if let raw::Response::Page { meta, results } = reply {
-        page.total = meta.results.total;
-        page.consumed = u32::try_from(results.len()).unwrap_or(u32::MAX);
-        page.items = results
-            .into_iter()
-            .filter_map(|row| {
-                let row = map::mapped(row);
-                crate::mapped::page_problems(&mut page.problems, row.problems);
-                page.refusals.include(row.refusals);
-                row.value.map(|card| card.header)
-            })
-            .collect();
+    match reply {
+        raw::Response::Page { meta, results } => {
+            if meta.results.total == 0 && meta.last_updated().is_none() {
+                crate::openfda::date::ensure_empty(leg, &endpoint);
+            }
+            page.total = meta.results.total;
+            page.consumed = u32::try_from(results.len()).unwrap_or(u32::MAX);
+            page.items = results
+                .into_iter()
+                .filter_map(|row| {
+                    let row = map::mapped(row);
+                    crate::mapped::page_problems(&mut page.problems, row.problems);
+                    page.refusals.include(row.refusals);
+                    row.value.map(|card| card.header)
+                })
+                .collect();
+        }
+        raw::Response::Absent { .. } => {
+            crate::openfda::date::ensure_empty(leg, &endpoint);
+        }
     }
     Ok(page)
 }

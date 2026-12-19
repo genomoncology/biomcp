@@ -20,7 +20,10 @@ pub struct Search {
 /// Discover applications or names, then indication wording, then other label text.
 pub fn search(leg: &Leg<'_>, name: &biomcp_types::SearchName, limit: u32, offset: u32) -> Search {
     let mut free_text = None;
-    let page = discover(leg, name.text(), limit, offset, &mut free_text, None);
+    let page = super::with_empty_date(
+        leg,
+        discover(leg, name.text(), limit, offset, &mut free_text, None),
+    );
     Search { page, free_text }
 }
 /// The selector that narrows every request of one search: the label's own indication and
@@ -65,7 +68,10 @@ pub fn search_scoped(
         Some(name) => discover(leg, name.text(), limit, offset, &mut free_text, Some(scope)),
         None => candidates(leg, scope, limit, offset),
     };
-    Search { page, free_text }
+    Search {
+        page: super::with_empty_date(leg, page),
+        free_text,
+    }
 }
 /// Labels per name page; openFDA's largest page.
 const NAME_PAGE: u32 = 50;

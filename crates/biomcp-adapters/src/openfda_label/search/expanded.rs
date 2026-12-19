@@ -100,6 +100,7 @@ pub fn search_expanded(
     selected: Option<NameStep>,
 ) -> (Search, NameStep) {
     let found = |step: NameStep, page: Result<super::Page, RequestError>| {
+        let page = super::super::with_empty_date(leg, page);
         if step == NameStep::Names {
             return (
                 Search {

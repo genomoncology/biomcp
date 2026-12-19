@@ -119,6 +119,8 @@ pub(crate) fn rows<T: Item>(reply: &[u8]) -> Result<Vec<T>, crate::ConvertError>
     })
 }
 fetch! {
+#[path = "openfda_date.rs"]
+pub(crate) mod date;
 use biodata::DrugId;
 use biomcp_fetch::{Reply, RequestError};
 use std::collections::HashSet;

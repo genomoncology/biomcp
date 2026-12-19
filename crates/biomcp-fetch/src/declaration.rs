@@ -233,6 +233,16 @@ impl Endpoint {
         self.json_absence = true;
         self
     }
+    /// Admit only 2xx replies when probing an endpoint for metadata.
+    pub const fn without_json_absence(mut self) -> Self {
+        self.json_absence = false;
+        self
+    }
+    /// Make at most one wire attempt without retrying transient errors.
+    pub const fn no_retry(mut self) -> Self {
+        self.idempotent = false;
+        self
+    }
     /// Decode typed JSON validation rejections (HTTP 400/422), never admitting them to cache.
     /// The reply type must check both success and rejection schemas. Other statuses retain normal retry semantics.
     pub const fn json_rejections(mut self) -> Self {

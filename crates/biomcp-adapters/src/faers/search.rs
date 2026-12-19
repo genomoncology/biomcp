@@ -80,19 +80,25 @@ pub fn search(
         record: None,
         list: Vec::new(),
     };
+    let endpoint = SPEC.get("").fresh(Freshness::Days(1)).json_absence();
     let page = match value {
         raw::Response::Page { meta, results } => {
             let items = results
                 .into_iter()
                 .map(|v| header(v, &mut problems))
                 .collect();
+            let updated = meta.last_updated().or_else(|| {
+                (meta.results.total == 0)
+                    .then(|| crate::openfda::date::ensure_empty(leg, &endpoint))
+                    .flatten()
+            });
             Page {
                 refusals: crate::Refusal::None,
                 components,
                 items,
                 total: meta.results.total,
                 unread,
-                updated: meta.last_updated(),
+                updated,
                 problems: problems.list,
                 metadata,
             }
@@ -103,7 +109,7 @@ pub fn search(
             items: Vec::new(),
             total: 0,
             unread,
-            updated: None,
+            updated: crate::openfda::date::ensure_empty(leg, &endpoint),
             problems: Vec::new(),
             metadata,
         },

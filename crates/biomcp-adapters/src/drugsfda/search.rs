@@ -20,9 +20,18 @@ pub fn search(
     };
     let exact = at(NameStep::Exact)?;
     if exact.found() || text.is_none() {
-        return Ok(exact);
+        return with_empty_date(leg, Ok(exact));
     }
-    at(NameStep::Words)
+    with_empty_date(leg, at(NameStep::Words))
+}
+
+fn with_empty_date(leg: &Leg<'_>, page: Result<Page, RequestError>) -> Result<Page, RequestError> {
+    page.map(|mut page| {
+        if page.total == 0 && page.updated.is_none() {
+            page.updated = crate::openfda::date::ensure_empty(leg, &super::APPLICATION);
+        }
+        page
+    })
 }
 
 /// BioMCP's own bound on one native Drugs@FDA request, so a name group stays one request.
@@ -151,7 +160,7 @@ pub fn search_widened(
         )
     };
     if let Some(step) = selected {
-        return (at(step), step);
+        return (with_empty_date(leg, at(step)), step);
     }
     let exact = at(NameStep::Exact);
     match &exact {
@@ -159,5 +168,5 @@ pub fn search_widened(
         Ok(page) if page.found() => return (exact, NameStep::Exact),
         Ok(_) => {}
     }
-    (at(NameStep::Words), NameStep::Words)
+    (with_empty_date(leg, at(NameStep::Words)), NameStep::Words)
 }

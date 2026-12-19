@@ -38,6 +38,17 @@ fn local_copy_dates_invert_calendar_days() {
 }
 
 #[test]
+fn dataset_day_validates_calendar_dates_and_timestamps() {
+    assert_eq!(super::dataset_day("2026-12-07"), Some("2026-12-07"));
+    assert_eq!(
+        super::dataset_day("2026-10-29T09:00:05Z"),
+        Some("2026-10-29")
+    );
+    assert_eq!(super::dataset_day("2026-09"), None);
+    assert_eq!(super::dataset_day("2026-02-29"), None);
+}
+
+#[test]
 fn bundle_notice_formats_retrieved_and_snapshot_copies_for_local_and_hosted() {
     use super::{BundleCopy, BundleNotice, BundleUpdate, CopyRowDate, Unrefreshed};
     use biomcp_types::SourceNotice;

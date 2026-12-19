@@ -136,6 +136,10 @@ pub fn counts(
             *total = total.saturating_add(day.count);
         }
     }
+    if updated.is_none() && months.is_empty() {
+        let endpoint = spec.get("").fresh(Freshness::Days(1)).json_absence();
+        updated = crate::openfda::date::ensure_empty(leg, &endpoint);
+    }
     Ok(ReceivedPage {
         items: periods(aggregate, (from, to), &months, updated)?,
         updated,

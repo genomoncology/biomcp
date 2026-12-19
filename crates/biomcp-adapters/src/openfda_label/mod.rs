@@ -44,7 +44,7 @@ use raw::Record as RawRecord;
 /// fit in 28 MiB. Halving the page still left quetiapine at 7.5 MiB under the former 8 MiB
 /// body bound and doubled the requests. A larger page still fails as too-large, never trimmed.
 const PAGE_BYTES: u64 = 32 * 1024 * 1024;
-const LABEL: Endpoint = SPEC
+pub(super) const LABEL: Endpoint = SPEC
     .get("")
     .fresh(Freshness::Days(1))
     .bytes(PAGE_BYTES)
@@ -160,6 +160,18 @@ fn page(
         updated,
         problems,
         metadata,
+    })
+}
+
+pub(super) fn with_empty_date(
+    leg: &Leg<'_>,
+    page: Result<Page, RequestError>,
+) -> Result<Page, RequestError> {
+    page.map(|mut page| {
+        if page.window.total().unwrap_or(0) == 0 && page.updated.is_none() {
+            page.updated = crate::openfda::date::ensure_empty(leg, &LABEL);
+        }
+        page
     })
 }
 

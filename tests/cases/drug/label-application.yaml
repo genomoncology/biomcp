@@ -138,7 +138,8 @@
       "expect": {
         "/status": "absent",
         "/page/total": 0,
-        "/sources/0/notices/0/message": "openFDA lists no label under this application number.",
+        "/sources/0/notices/0/data_date": "2026-11-19",
+        "/sources/0/notices/1/message": "openFDA lists no label under this application number.",
         "/next": {
           "count": 1
         },

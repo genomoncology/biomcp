@@ -358,9 +358,9 @@
         "/query/received_to": "2026-10-31",
         "/page/total": 0,
         "/page/returned": 0,
-        "/result": {"omits": ["source_updated"]},
+        "/result/source_updated": "2026-10-28",
         "/sources/0/state": "ok",
-        "/sources/0/notices/*/message": {"includes": "Zero matching reports in the available FAERS data. Coverage of the full requested receipt-date range is unknown."}
+        "/sources/0/notices/*/message": {"includes": "Zero matching reports in the available FAERS data. openFDA last updated FAERS on 2026-10-28, before the requested end date 2026-10-31."}
       }
     },
     {
@@ -440,9 +440,9 @@
       "expect": {
         "/status": "complete",
         "/page/total": 0,
-        "/result": {"omits": ["source_updated"]},
+        "/result/source_updated": "2026-10-28",
         "/sources/0/state": "ok",
-        "/sources/0/notices/*/message": {"includes": "Zero matching reports in the available FAERS data. Coverage of the full requested receipt-date range is unknown."}
+        "/sources/0/notices/*/message": {"includes": "Zero matching reports in the available FAERS data. openFDA last updated FAERS on 2026-10-28, before the requested end date 2026-10-31."}
       }
     }
   ]

@@ -294,6 +294,39 @@ impl Cache {
         }
     }
 
+    /// Read the newest fresh 200 reply body cached for `source` under `base_url` (either exact
+    /// URL or with query parameters). Used to recover a dataset date without an extra request.
+    pub(crate) fn latest_fresh_body(
+        &self,
+        source: biomcp_types::Source,
+        base_url: &str,
+        max_body: u64,
+        deadline: Deadline<'_>,
+    ) -> Result<Option<Vec<u8>>, CacheError> {
+        let limit = i64::try_from(max_body).unwrap_or(i64::MAX);
+        let escaped = base_url
+            .replace('\\', "\\\\")
+            .replace('%', "\\%")
+            .replace('_', "\\_");
+        let query_prefix = format!("{escaped}?%");
+        let source_name = source.to_string();
+        let at = now();
+        self.try_sql(deadline, |connection| {
+            connection
+                .query_row(
+                    "SELECT body FROM reply \
+                     WHERE source=?1 AND status=200 \
+                     AND (url=?2 OR url LIKE ?3 ESCAPE '\\') \
+                     AND fresh_until>?4 AND length(body)<=?5 \
+                     ORDER BY fetched_at DESC, rowid DESC LIMIT 1",
+                    params![source_name, base_url, query_prefix, at, limit],
+                    |row| row.get::<_, Vec<u8>>(0),
+                )
+                .optional()
+                .map_err(|error| db_error(error))
+        })
+    }
+
     // Sibling legs share this connection. Wait for their local SQL work within
     // the command budget; external SQLite contention still falls through at once.
     fn try_sql<T>(

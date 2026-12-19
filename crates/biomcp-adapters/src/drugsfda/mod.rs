@@ -62,7 +62,7 @@ impl Order<'_> {
             || self.approved_to.is_some()
     }
 }
-const APPLICATION: Endpoint = SPEC.get("").fresh(Freshness::Days(1)).json_absence();
+pub(super) const APPLICATION: Endpoint = SPEC.get("").fresh(Freshness::Days(1)).json_absence();
 /// One native application candidate page and its original retrieval metadata.
 #[derive(Debug)]
 pub struct Page {

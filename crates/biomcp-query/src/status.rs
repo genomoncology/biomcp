@@ -69,6 +69,7 @@ impl Outcome {
         crate::drug::label_bound::bound(fetch, request, self, fresh)?;
         crate::next::finish(fetch, self);
         fetch.refresh_data_dates(&mut self.sources);
+        range_after_dataset_date(request, &mut self.sources);
         Ok(())
     }
 
@@ -487,5 +488,82 @@ pub(crate) fn reason(error: RequestError) -> Option<biomcp_types::Reason> {
             biomcp_fetch::RecordError::Missing | biomcp_fetch::RecordError::Exhausted,
         ) => Some(biomcp_types::Reason::ReplayMiss),
         _ => None,
+    }
+}
+
+pub(crate) fn range_starts_after(
+    dataset_date: &str,
+    start: biodata::PartialDate,
+) -> Option<(&str, String)> {
+    let dataset_day = biomcp_fetch::dataset_day(dataset_date)?;
+    let start_day = format!(
+        "{:04}-{:02}-{:02}",
+        start.year(),
+        start.month().unwrap_or(1),
+        start.day().unwrap_or(1)
+    );
+    (start_day.as_str() > dataset_day).then_some((dataset_day, start_day))
+}
+
+fn asked_range_start(request: &Request) -> Option<(Source, biodata::PartialDate)> {
+    match request {
+        Request::SearchDiagnostic(q) => {
+            let start = q.decision_from().or_else(|| q.initiated_from())?;
+            Some((q.source().source(), start))
+        }
+        Request::SearchAdverseEvent(q) => {
+            let start = q.received_from()?;
+            Some((q.source().source(), start))
+        }
+        Request::SearchDrug(q) => {
+            let start = q.approved_from().or_else(|| q.initiated_from())?;
+            Some((q.source().source(), start))
+        }
+        Request::SearchTrial(q) => {
+            let start = q.updated_since()?;
+            Some((q.source().source(), *start))
+        }
+        _ => None,
+    }
+}
+
+/// When the asked date range starts strictly after the answering source's publisher dataset date,
+/// say so plainly in a notice (1581).
+fn range_after_dataset_date(request: &Request, sources: &mut [SourceOutcome]) {
+    let Some((target, start)) = asked_range_start(request) else {
+        return;
+    };
+    for source in sources {
+        if source.source != target || !matches!(source.state, SourceState::Ok | SourceState::Stale)
+        {
+            continue;
+        }
+        let Some((dataset_day, start_day)) =
+            source.notices.iter().find_map(|notice| match notice {
+                biomcp_types::SourceNotice::RequestGuidance {
+                    data_date: Some(date),
+                    ..
+                }
+                | biomcp_types::SourceNotice::RegistryRelease {
+                    data_date: Some(date),
+                    ..
+                } => range_starts_after(date.as_str(), start)
+                    .map(|(dataset_day, start_day)| (dataset_day.to_owned(), start_day)),
+                _ => None,
+            })
+        else {
+            continue;
+        };
+        let notice = biomcp_types::SourceNotice::RequestGuidance {
+            data_date: None,
+            message: format!(
+                "The requested date range starts on {start_day}, after the publisher dataset date {dataset_day}."
+            )
+            .into(),
+            retry_after_seconds: None,
+        };
+        if !source.notices.contains(&notice) {
+            source.notices.push(notice);
+        }
     }
 }

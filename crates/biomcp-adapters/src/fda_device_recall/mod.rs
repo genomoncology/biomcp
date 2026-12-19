@@ -83,18 +83,27 @@ fn selected<T: crate::openfda::Item>(
         ("skip", Arg::Num(q.offset().into())),
         ("sort", Arg::Text(sort)),
     ]);
+    let ep = endpoint(path);
     let reply = crate::openfda::page(
         Source::FdaDeviceRecall,
         leg,
-        &endpoint(path),
+        &ep,
         &args,
         q.offset(),
         q.limit(),
         &|reply| counts(reply, q.offset(), q.limit(), false),
     )?;
     Ok(match reply.value {
-        raw::Response::Page { meta, results } => (results, meta.results.total),
-        raw::Response::Absent { .. } => (Vec::new(), 0),
+        raw::Response::Page { meta, results } => {
+            if meta.results.total == 0 && meta.last_updated().is_none() {
+                crate::openfda::date::ensure_empty(leg, &ep);
+            }
+            (results, meta.results.total)
+        }
+        raw::Response::Absent { .. } => {
+            crate::openfda::date::ensure_empty(leg, &ep);
+            (Vec::new(), 0)
+        }
     })
 }
 /// The page's records with a well-formed recall number; each declined record adds a problem.

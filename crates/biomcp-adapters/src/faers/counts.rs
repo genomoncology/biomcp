@@ -50,8 +50,19 @@ pub fn reactions(
         }),
     )?;
     let (items, updated) = match received.value {
-        Response::Page { meta, results } => (results, meta.last_updated()),
-        Response::Absent { .. } => (Vec::new(), None),
+        Response::Page { meta, results } => {
+            let updated = meta.last_updated().or_else(|| {
+                results
+                    .is_empty()
+                    .then(|| crate::openfda::date::ensure_empty(leg, &endpoint))
+                    .flatten()
+            });
+            (results, updated)
+        }
+        Response::Absent { .. } => (
+            Vec::new(),
+            crate::openfda::date::ensure_empty(leg, &endpoint),
+        ),
     };
     Ok(CountPage {
         items,
