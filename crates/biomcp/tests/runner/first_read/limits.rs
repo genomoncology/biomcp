@@ -4,7 +4,8 @@
 //! tool call (1258).
 use super::{Check, GENCC_VALIDITY, Stub, configured, invoke, words};
 use crate::runner::{
-    configuration::cached, launch::fixtures, mcp::request, publication::Peer, transcript,
+    configuration::cached, http::Server, launch::fixtures, mcp::request, publication::Peer,
+    transcript,
 };
 use libtest_mimic::Trial;
 use serde_json::{Value, json};
@@ -18,8 +19,14 @@ const CONSTRAINT: &[&str] = &[
     "v4.1",
     "--section-only",
 ];
+const CONSTRAINT_LIVE: &[&str] = &["get", "gene", "TP53", "constraint", "--section-only"];
 const CONSTRAINT_SYNC: &[&str] = &["sync", "gnomad-constraint-v4.1"];
 const CONSTRAINT_REPLAY: &str = "gene/constraint/release-selection";
+const CONSTRAINT_FALLBACK_REPLAY: &str = "gene/constraint/release-fallback";
+const CONSTRAINT_FALLBACK_NOTICE: &str = "gnomAD v4.1 constraint table is unavailable locally. \
+    The follow-up read without a release reports gnomAD's live v4 values \
+    and names its transcript (MANE Select when present, otherwise canonical); \
+    live values can differ from the v4.1 table even for the same transcript.";
 const GENCC_SYNC: &[&str] = &["sync", "gencc"];
 const GENCC_REPLAY: &str = "disease/gene-validity";
 
@@ -34,6 +41,10 @@ pub(super) fn trials() -> Vec<Trial> {
         transcript::trial(
             "gene-constraint/typed-mcp-oversized-read-offers-a-sync-call",
             || constraint_over_mcp().map_err(Into::into),
+        ),
+        transcript::trial(
+            "gene-constraint/hosted-v4-1-offers-live-read-as-first-next",
+            || constraint_hosted_live_fallback().map_err(Into::into),
         ),
         transcript::trial(
             "disease-gene-validity/oversized-first-read-asks-for-sync",
@@ -136,6 +147,14 @@ fn constraint_oversized() -> Check {
     }
     for reply in [&first, &again, &fresh] {
         limited(reply, "gnomad", "too-large", "size limit", CONSTRAINT_SYNC)?;
+        if reply.pointer("/next/1/kind") != Some(&json!("restart"))
+            || reply.pointer("/next/1/args") != Some(&json!(CONSTRAINT_LIVE))
+            || !has_notice(reply, "gnomad", CONSTRAINT_FALLBACK_NOTICE)
+        {
+            return Err(format!(
+                "expected the live constraint read as second next step with notice: {reply}"
+            ));
+        }
     }
     served_after_sync(
         &env,
@@ -171,6 +190,8 @@ fn constraint_over_mcp() -> Check {
         let first = typed(&server.next()?)?;
         let sync = json!({"kind":"sync","name":"biomcp",
             "arguments":{"args":CONSTRAINT_SYNC}});
+        let live = json!({"kind":"restart","name":"gene",
+            "arguments":{"action":"get","get":{"id":["TP53"],"section":["constraint"],"section_only":true}}});
         let gnomad = first
             .get("sources")
             .and_then(Value::as_array)
@@ -179,8 +200,12 @@ fn constraint_over_mcp() -> Check {
             .find(|outcome| outcome.get("source") == Some(&json!("gnomad")));
         if gnomad.and_then(|outcome| outcome.get("reason")) != Some(&json!("too-large"))
             || first.pointer("/next/0") != Some(&sync)
+            || first.pointer("/next/1") != Some(&live)
+            || !has_notice(&first, "gnomad", CONSTRAINT_FALLBACK_NOTICE)
         {
-            return Err(format!("expected the MCP sync call first: {first}"));
+            return Err(format!(
+                "expected the MCP sync call first and live read second: {first}"
+            ));
         }
         let mut call = sync;
         call.as_object_mut().ok_or("call")?.remove("kind");
@@ -211,6 +236,115 @@ fn typed(reply: &Value) -> Result<Value, String> {
         .pointer("/result/structuredContent")
         .cloned()
         .ok_or_else(|| format!("missing typed reply: {reply}"))
+}
+
+fn has_notice(reply: &Value, source: &str, expected: &str) -> bool {
+    reply
+        .get("sources")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|outcome| outcome.get("source") == Some(&json!(source)))
+        .flat_map(|outcome| {
+            outcome
+                .get("notices")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+        })
+        .any(|notice| notice.get("message").and_then(Value::as_str) == Some(expected))
+}
+
+/// Hosted compact MCP never suggests a sync; when v4.1 is not stored, its first next step is the
+/// live constraint read for one gene or several genes, and following it returns live v4 values (1588).
+fn constraint_hosted_live_fallback() -> Check {
+    let server = Server::configured_globals(
+        "127.0.0.1:0",
+        Some(json!({"mcp_tool_mode":"typed","mcp_catalog":"compact"})),
+        Some(fixtures().join("replies").join(CONSTRAINT_FALLBACK_REPLAY)),
+        None,
+        None,
+        &["--hosted".into()],
+    )?;
+    hosted_live_case(
+        &server,
+        json!("TP53"),
+        &[("ENST00000269305", 0.4183620979251529)],
+    )?;
+    hosted_live_case(
+        &server,
+        json!(["TP53", "BCR"]),
+        &[
+            ("ENST00000269305", 0.4183620979251529),
+            ("ENST00000305877", 0.5209051001376047),
+        ],
+    )
+}
+
+fn hosted_live_case(server: &Server, id: Value, expected: &[(&str, f64)]) -> Check {
+    let read = request(
+        json!("v41"),
+        "tools/call",
+        json!({"name":"call_tool","arguments":{"name":"gene","arguments":{"action":"get",
+            "get":{"id":id,"section":"constraint","constraint_release":"v4.1","section_only":true}}}}),
+    );
+    let (_, raw) = server.request("POST", "/mcp", &read.to_string())?;
+    let first = typed(&raw)?;
+    let steps = first
+        .get("next")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("hosted reply missing next steps: {first}"))?;
+    if first.get("status") != Some(&json!("partial"))
+        || !has_notice(&first, "gnomad", CONSTRAINT_FALLBACK_NOTICE)
+        || steps
+            .iter()
+            .any(|step| step.get("kind") == Some(&json!("sync")))
+    {
+        return Err(format!(
+            "hosted reply must omit sync and explain live v4 fallback: {first}"
+        ));
+    }
+    let step = steps
+        .first()
+        .ok_or_else(|| format!("hosted reply has empty next: {first}"))?;
+    let name = step
+        .get("name")
+        .and_then(Value::as_str)
+        .ok_or_else(|| format!("missing next tool name: {step}"))?;
+    let arguments = step
+        .get("arguments")
+        .cloned()
+        .ok_or_else(|| format!("missing next arguments: {step}"))?;
+    if step.get("kind") != Some(&json!("restart"))
+        || name != "gene"
+        || arguments.pointer("/get/constraint_release").is_some()
+    {
+        return Err(format!(
+            "hosted first next step is not the live constraint read: {step}"
+        ));
+    }
+    let follow = request(
+        json!("live"),
+        "tools/call",
+        json!({"name":"call_tool","arguments":{"name":name,"arguments":arguments}}),
+    );
+    let (_, raw_live) = server.request("POST", "/mcp", &follow.to_string())?;
+    let live = typed(&raw_live)?;
+    if live.get("status") != Some(&json!("complete")) {
+        return Err(format!("following hosted next did not complete: {live}"));
+    }
+    for (index, (transcript, loeuf)) in expected.iter().enumerate() {
+        let data = live.pointer(&format!("/result/items/{index}/sections/constraint/data"));
+        if data.and_then(|d| d.get("version")) != Some(&json!("v4"))
+            || data.and_then(|d| d.get("transcript")) != Some(&json!(transcript))
+            || data.and_then(|d| d.get("loeuf")) != Some(&json!(loeuf))
+        {
+            return Err(format!(
+                "hosted follow-up returned unexpected constraint at {index}: {live}"
+            ));
+        }
+    }
+    Ok(())
 }
 
 /// The gnomAD publisher never answers, so the first read runs out of time.

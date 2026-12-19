@@ -9,6 +9,16 @@ use biomcp_types::{ConstraintRelease, GeneSection, Reason, Section, SourceNotice
 pub(super) fn applicable(gene: &Gene) -> bool {
     gene.locus_group == Some(LocusGroup::ProteinCoding) && gene.ensembl_id.is_some()
 }
+pub(in crate::gene) fn table_unavailable(reason: Reason) -> bool {
+    matches!(
+        reason,
+        Reason::TooLarge
+            | Reason::DeadlineExceeded
+            | Reason::Syncing
+            | Reason::NotFound
+            | Reason::Offline
+    )
+}
 pub(super) fn run(
     cx: &Ctx<'_>,
     deadline: Deadline<'_>,
@@ -134,20 +144,18 @@ fn from_release(
         }
         Err(error) => {
             let reason = status::reason(error).unwrap_or(Reason::Unavailable);
-            if matches!(
-                reason,
-                Reason::TooLarge
-                    | Reason::DeadlineExceeded
-                    | Reason::Syncing
-                    | Reason::NotFound
-                    | Reason::Offline
-            ) {
-                // The reply's sync step names the call that fills the table on each transport
-                // that permits it; prose naming a command would mislead MCP and hosted callers (1258).
+            if table_unavailable(reason) {
+                // The reply's sync and live-read steps name the calls each transport permits;
+                // prose naming a command would mislead MCP and hosted callers (1258, 1588).
                 source.notices.push(SourceNotice::RequestGuidance {
                     data_date: None,
-                    message: format!("gnomAD {release} constraint table is unavailable locally.")
-                        .into(),
+                    message: format!(
+                        "gnomAD {release} constraint table is unavailable locally. \
+                         The follow-up read without a release reports gnomAD's live v4 values \
+                         and names its transcript (MANE Select when present, otherwise canonical); \
+                         live values can differ from the {release} table even for the same transcript."
+                    )
+                    .into(),
                     retry_after_seconds: None,
                 });
             }

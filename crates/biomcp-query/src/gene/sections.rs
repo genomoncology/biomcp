@@ -2,6 +2,7 @@ mod civic;
 mod clingen;
 mod clinvar;
 mod constraint;
+pub(super) use constraint::table_unavailable as constraint_table_unavailable;
 mod expression;
 mod gencc;
 mod oncokb;

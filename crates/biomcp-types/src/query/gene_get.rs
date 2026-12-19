@@ -83,6 +83,12 @@ impl GeneGet {
     pub fn constraint_release(&self) -> Option<ConstraintRelease> {
         self.0.constraint_release
     }
+    /// Same gene read without an explicit gnomAD release, for the live constraint read.
+    pub fn without_constraint_release(&self) -> Self {
+        let mut fields = self.0.clone();
+        fields.constraint_release = None;
+        Self(fields)
+    }
     /// Whether to return only identity and the constraint section.
     pub fn section_only(&self) -> bool {
         self.0.section_only

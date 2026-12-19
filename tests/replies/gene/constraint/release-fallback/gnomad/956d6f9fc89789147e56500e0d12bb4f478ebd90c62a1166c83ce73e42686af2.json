@@ -1,0 +1,21 @@
+{
+  "method": "POST",
+  "source": "gnomad",
+  "url": "https://gnomad.broadinstitute.org/api",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "6f90f488de2af485135d08ee5c9f796225a5a75034bf624860200be9ef1cb6ef"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 200,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"g0":{"gene_id":"ENSG00000141510","canonical_transcript_id":"ENST00000269305","mane_select_transcript":{"ensembl_id":"ENST00000269305","ensembl_version":"9"},"gnomad_constraint":{"pli":0.999595868281925,"oe_lof":0.2582140811696815,"oe_lof_upper":0.4183620979251529,"mis_z":1.121638987172852,"syn_z":0.6508291842444744,"flags":[]}},"g1":{"gene_id":"ENSG00000186716","canonical_transcript_id":"ENST00000305877","mane_select_transcript":{"ensembl_id":"ENST00000305877","ensembl_version":"13"},"gnomad_constraint":{"pli":0.06463054565694812,"oe_lof":0.4185899171010249,"oe_lof_upper":0.5209051001376047,"mis_z":1.315409697502577,"syn_z":-1.2337903558041965,"flags":[]}}}}
+      }
+    }
+  ]
+}

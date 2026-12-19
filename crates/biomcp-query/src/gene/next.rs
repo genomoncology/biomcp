@@ -73,6 +73,9 @@ pub(crate) fn get(
         steps.push(retry(&get_sources(query), Request::GetGene(query.clone())));
     }
     steps.extend(unsynced.into_iter().map(sync));
+    if let Some(step) = live_constraint_fallback(query, outcome(Source::Gnomad)) {
+        steps.push(step);
+    }
     if sources.iter().any(|source| {
         source.source == biomcp_types::Source::Oncokb
             && source.state == SourceState::Skipped
@@ -114,6 +117,30 @@ pub(crate) fn get(
     section_steps(items, &mut steps, problems);
     also(&mut steps, also_ids, problems);
     steps
+}
+
+/// Offer the live constraint read without a release when a named release table is not stored
+/// locally, so MCP and hosted callers always have a route to constraint values (1588).
+fn live_constraint_fallback(
+    query: &GeneGet,
+    gnomad: Option<&SourceOutcome>,
+) -> Option<crate::next::Step> {
+    query.constraint_release()?;
+    let gnomad = gnomad?;
+    if !matches!(gnomad.state, SourceState::Failed | SourceState::Syncing)
+        || !gnomad
+            .reason
+            .is_some_and(super::sections::constraint_table_unavailable)
+    {
+        return None;
+    }
+    let live = query.without_constraint_release();
+    Some(crate::next::Step::run(
+        StepKind::Restart,
+        &get_sources(&live),
+        Request::GetGene(live),
+        false,
+    ))
 }
 
 /// Offer first each other gene a typed symbol is also an alias or previous symbol of (1430).

@@ -17,8 +17,20 @@
         "/status": "partial",
         "/result/items/0/sections/constraint/reason": "offline",
         "/sources/*/notices/*/message": {
-          "includes": "gnomAD v4.1 constraint table is unavailable locally."
-        }
+          "includes": "gnomAD v4.1 constraint table is unavailable locally. The follow-up read without a release reports gnomAD's live v4 values and names its transcript (MANE Select when present, otherwise canonical); live values can differ from the v4.1 table even for the same transcript."
+        },
+        "/next/0/args": [
+          "sync",
+          "gnomad-constraint-v4.1"
+        ],
+        "/next/1/kind": "restart",
+        "/next/1/args": [
+          "--fields=loeuf",
+          "get",
+          "gene",
+          "TP53",
+          "constraint"
+        ]
       }
     },
     {
