@@ -21,12 +21,14 @@ biodata::wire_enum! { described
         Complexes => "complexes",
         /// STRING partners with combined scores of 0.4 or higher.
         Interactions => "interactions",
-        /// ChEMBL single-protein target with its assay and activity totals.
+        /// ChEMBL human single-protein target with assay and activity totals and curated drug mechanisms.
         Chembl => "chembl",
         /// Native structure cross-reference links.
         Structures => "structures",
         /// One whole native function text record with all source paragraphs.
         Function => "function",
+        /// UniProt disease notes, including free-text comments without a disease accession.
+        Diseases => "diseases",
         /// Direct exact-identity sequence and audit metadata.
         Sequence => "sequence",
         /// Bounded first page of every named section.
@@ -219,6 +221,9 @@ struct GetFields {
     #[serde(default = "limit")]
     #[cfg_attr(feature = "schema", schemars(range(min = 1, max = ProteinGet::MAX_SECTION_LIMIT)))]
     section_limit: u32,
+    /// Zero-based row offset when paging one protein's `chembl` mechanisms.
+    #[serde(default)]
+    section_offset: u32,
 }
 crate::query::validation::checked_query!(ProteinGet, GetFields);
 impl TryFrom<GetFields> for ProteinGet {
@@ -229,6 +234,14 @@ impl TryFrom<GetFields> for ProteinGet {
         }
         if !(1..=Self::MAX_SECTION_LIMIT).contains(&v.section_limit) {
             return Err(QueryInvalid::new(&["section_limit"]));
+        }
+        if v.section_offset != 0 {
+            if v.input.len() != 1 {
+                return Err(QueryInvalid::new(&["input", "section_offset"]));
+            }
+            if v.section.as_ref() != [ProteinSection::Chembl] {
+                return Err(QueryInvalid::new(&["section", "section_offset"]));
+            }
         }
         Ok(Self(v))
     }
@@ -243,6 +256,22 @@ impl ProteinGet {
             input,
             section: Box::default(),
             section_limit: limit(),
+            section_offset: 0,
+        }
+        .try_into()
+    }
+
+    /// Build a paged `chembl` section request for one exact UniProt accession.
+    pub fn chembl_page(
+        accession: UniProtIsoform,
+        limit: u32,
+        offset: u32,
+    ) -> Result<Self, QueryInvalid> {
+        GetFields {
+            input: vec![ProteinInput::Accession(accession)].into(),
+            section: vec![ProteinSection::Chembl].into(),
+            section_limit: limit,
+            section_offset: offset,
         }
         .try_into()
     }
@@ -251,6 +280,7 @@ impl ProteinGet {
     pub fn with_section(&self, section: ProteinSection) -> Self {
         let mut q = self.clone();
         q.0.section = vec![section].into();
+        q.0.section_offset = 0;
         q
     }
 
@@ -265,6 +295,10 @@ impl ProteinGet {
     /// Bound for each first section page.
     pub fn section_limit(&self) -> u32 {
         self.0.section_limit
+    }
+    /// Zero-based row offset for paging one protein's `chembl` mechanisms.
+    pub fn section_offset(&self) -> u32 {
+        self.0.section_offset
     }
 }
 mod relation;
@@ -283,6 +317,7 @@ impl ProteinSection {
             | Self::Isoforms
             | Self::Structures
             | Self::Function
+            | Self::Diseases
             | Self::Sequence => Some(Source::UniProt),
             Self::All => None,
         }

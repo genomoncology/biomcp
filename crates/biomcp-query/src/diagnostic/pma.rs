@@ -29,8 +29,9 @@ pub(super) fn get(cx: &Ctx<'_>, q: &DiagnosticGet) -> Outcome {
     let leg = cx.fetch.leg(&fda_pma::SPEC, deadline).fresh(cx.fresh);
     let result = fda_pma::get(&leg, q).and_then(|records| {
         let gap = records.revision_gap;
-        let missing_supplement = selected(&mut out, q, records, cx.fresh)?;
-        Ok((gap, missing_supplement))
+        let data_date = leg.retained_data_date();
+        let missing = selected(&mut out, q, records, data_date.as_deref(), cx.fresh)?;
+        Ok((gap, missing))
     });
     let ((gap, missing_supplement), error) = match result {
         Ok(notes) => (notes, None),
@@ -71,6 +72,7 @@ fn selected(
     out: &mut Outcome,
     q: &DiagnosticGet,
     records: fda_pma::Records,
+    data_date: Option<&str>,
     fresh: bool,
 ) -> Result<Option<String>, biomcp_fetch::RequestError> {
     out.problems.extend(records.problems);
@@ -101,29 +103,7 @@ fn selected(
         crate::status::item(out, found, false, false);
     };
     let Some(row) = selected else {
-        if let Some(supplement) = q.supplement() {
-            if let Some(query) = crate::next::checked(
-                q.with_supplement(None)
-                    .and_then(|base| base.with_section(DiagnosticSection::Supplements)),
-                Source::FdaPma,
-                &mut out.problems,
-            ) {
-                next::push(
-                    out,
-                    StepKind::Configure,
-                    &[Source::FdaPma],
-                    Request::GetDiagnostic(query),
-                    fresh,
-                );
-            }
-            return Ok(Some(format!(
-                "FDA PMA has no supplement {supplement} for {}. List existing supplements with: \
-                 get diagnostic {} supplements --source fda-pma",
-                q.id(),
-                q.id()
-            )));
-        }
-        return Ok(None);
+        return Ok(Some(missing_record(out, q, data_date, fresh)));
     };
     match q.section() {
         None => card(out, q, row, fresh)?,
@@ -142,6 +122,49 @@ fn selected(
         ));
     }
     Ok(None)
+}
+fn missing_record(
+    out: &mut Outcome,
+    q: &DiagnosticGet,
+    data_date: Option<&str>,
+    fresh: bool,
+) -> String {
+    let url = fda_pma::record_url(
+        q.id().as_str(),
+        q.supplement().map(biodata::PmaSupplement::as_str),
+    );
+    let copy_note = match data_date {
+        Some(date) => {
+            format!("not in openFDA's copy dated {date}; a later decision may not be there yet")
+        }
+        None => {
+            "not in openFDA's copy (dataset date unknown); a later decision may not be there yet"
+                .to_owned()
+        }
+    };
+    if let Some(supplement) = q.supplement() {
+        if let Some(query) = crate::next::checked(
+            q.with_supplement(None)
+                .and_then(|base| base.with_section(DiagnosticSection::Supplements)),
+            Source::FdaPma,
+            &mut out.problems,
+        ) {
+            next::push(
+                out,
+                StepKind::Configure,
+                &[Source::FdaPma],
+                Request::GetDiagnostic(query),
+                fresh,
+            );
+        }
+        return format!(
+            "Supplement {supplement} for {} is {copy_note}. Check FDA's record at {url}. \
+             List existing supplements with: get diagnostic {} supplements --source fda-pma",
+            q.id(),
+            q.id()
+        );
+    }
+    format!("{} is {copy_note}. Check FDA's record at {url}.", q.id())
 }
 fn card(
     out: &mut Outcome,

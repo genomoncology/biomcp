@@ -5,6 +5,8 @@ use serde::Deserialize;
 #[derive(Deserialize)]
 pub(super) struct Records {
     pub id: Option<String>,
+    #[cfg(feature = "fetch")]
+    pub title: Option<biodata::Text>,
     pub rows: Vec<VariantAssertion>,
     pub included_only: Option<ClinvarIncluded>,
     pub problems: Vec<biomcp_types::Problem>,
@@ -25,6 +27,20 @@ impl biomcp_fetch::xml::XmlReply for Records {
     }
 }
 impl Records {
+    fn empty() -> Self {
+        Self {
+            id: None,
+            #[cfg(feature = "fetch")]
+            title: None,
+            rows: Vec::new(),
+            included_only: None,
+            problems: Vec::new(),
+            refusals: crate::Refusal::None,
+            accession: None,
+            version: None,
+        }
+    }
+
     /// Map one VCV archive's rows, or its included-only record, keeping each field problem.
     pub(super) fn decode(xml: &str) -> Result<Self, BadReply> {
         let root = Element::root(xml, "ClinVarResult-Set")?;
@@ -33,15 +49,7 @@ impl Records {
         }
         let archives = root.children("VariationArchive")?;
         if archives.is_empty() {
-            return Ok(Self {
-                id: None,
-                rows: Vec::new(),
-                included_only: None,
-                problems: Vec::new(),
-                refusals: crate::Refusal::None,
-                accession: None,
-                version: None,
-            });
+            return Ok(Self::empty());
         }
         if archives.len() != 1 {
             return Err(BadReply);
@@ -51,16 +59,23 @@ impl Records {
             id: archive.attr("VariationID")?,
             accession: archive.attr("Accession")?,
             version: archive.attr("Version")?,
-            rows: Vec::new(),
-            included_only: None,
-            problems: Vec::new(),
-            refusals: crate::Refusal::None,
+            ..Self::empty()
         };
         let mut problems = crate::mapped::Problems {
             source: biomcp_types::Source::ClinVar,
             record: reply.accession.as_ref().and_then(crate::mapped::record),
             list: Vec::new(),
         };
+        #[cfg(feature = "fetch")]
+        {
+            reply.title = problems.optional(
+                "VariationName",
+                archive
+                    .attr("VariationName")?
+                    .as_deref()
+                    .map(crate::mapped::source_text),
+            );
+        }
         let id = problems.optional(
             "VariationID",
             Some(reply.id.as_ref().ok_or(BadReply).and_then(|id| {

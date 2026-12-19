@@ -77,18 +77,27 @@ fn checked_requests_refuse_conflicts_and_bounds_before_io() -> Result<(), Box<dy
         "domains",
         "isoforms",
         "complexes",
+        "interactions",
+        "chembl",
         "structures",
         "function",
+        "diseases",
         "sequence",
         "all",
     ] {
         roundtrip::<ProteinGet>(json!({"input":["P00533", "P38398-2"],"section":[section]}))?;
     }
     roundtrip::<ProteinGet>(json!({"input":["CDKN2A"]}))?;
+    roundtrip::<ProteinGet>(
+        json!({"input":["P00533"],"section":["chembl"],"section_limit":5,"section_offset":5}),
+    )?;
     for value in [
         json!({"input":[]}),
         json!({"input":["P00533"],"section_limit":0}),
         json!({"input":["P00533"],"section":["associations"]}),
+        json!({"input":["P00533"],"section_offset":5}),
+        json!({"input":["P00533"],"section":["features"],"section_offset":5}),
+        json!({"input":["P00533","P48067"],"section":["chembl"],"section_offset":5}),
     ] {
         assert!(serde_json::from_value::<ProteinGet>(value).is_err());
     }

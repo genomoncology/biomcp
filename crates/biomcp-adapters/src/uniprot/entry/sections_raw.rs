@@ -51,6 +51,27 @@ pub(in crate::uniprot) struct Comment {
     pub molecule: Option<Field<NativeText>>,
     pub texts: Option<Field<Vec<Field<Paragraph>>>>,
     pub isoforms: Option<Field<Vec<Field<Isoform>>>>,
+    pub disease: Option<Field<Disease>>,
+    pub note: Option<Field<Note>>,
+}
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(in crate::uniprot) struct Disease {
+    pub disease_id: Option<Field<NativeText>>,
+    pub disease_accession: Option<Field<NativeText>>,
+    pub acronym: Option<Field<NativeText>>,
+    pub description: Option<Field<NativeText>>,
+    pub disease_cross_reference: Option<Field<DiseaseCrossReference>>,
+    pub evidences: Option<Field<Vec<Field<Evidence>>>>,
+}
+#[derive(Debug, Deserialize)]
+pub(in crate::uniprot) struct DiseaseCrossReference {
+    pub database: Option<Field<NativeText>>,
+    pub id: Option<Field<NativeText>>,
+}
+#[derive(Debug, Deserialize)]
+pub(in crate::uniprot) struct Note {
+    pub texts: Option<Field<Vec<Field<Paragraph>>>>,
 }
 #[derive(Debug, Deserialize)]
 pub(in crate::uniprot) struct Paragraph {
@@ -68,8 +89,10 @@ pub(in crate::uniprot) struct Isoform {
     pub isoform_sequence_status: Option<Field<Box<str>>>,
 }
 #[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub(in crate::uniprot) struct CrossReference {
     pub database: Text,
     pub id: Text,
+    pub isoform_id: Option<Field<UniProtIsoform>>,
     pub properties: Option<Field<Vec<Field<ProteinStructureProperty>>>>,
 }

@@ -1,0 +1,36 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL1201577%2CCHEMBL1201827&only=molecule_chembl_id%2Cpref_name&limit=2&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685547,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 706,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "molecules": [
+            {
+              "molecule_chembl_id": "CHEMBL1201577",
+              "pref_name": "CETUXIMAB"
+            },
+            {
+              "molecule_chembl_id": "CHEMBL1201827",
+              "pref_name": "PANITUMUMAB"
+            }
+          ],
+          "page_meta": {
+            "limit": 2,
+            "next": null,
+            "offset": 0,
+            "previous": null,
+            "total_count": 2
+          }
+        }
+      }
+    }
+  ]
+}

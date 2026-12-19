@@ -11,6 +11,8 @@ pub(super) struct Evidence {
     pub(super) local: Option<biomcp_fetch::RequestError>,
     /// A source's one record for the typed name also names it for veterinary use.
     pub(super) veterinary: bool,
+    /// Drugs@FDA application numbers stated by an openFDA label for the typed name.
+    pub(super) label_applications: Vec<biodata::DrugId>,
 }
 impl Evidence {
     /// What another source's name for the typed one opened, with these lookups, qualified by

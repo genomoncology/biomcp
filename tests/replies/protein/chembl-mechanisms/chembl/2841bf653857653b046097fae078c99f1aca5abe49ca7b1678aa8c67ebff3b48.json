@@ -1,0 +1,82 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL2337&limit=1&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685574,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 745,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "activities": [
+            {
+              "action_type": null,
+              "activity_comment": null,
+              "activity_id": 514950,
+              "activity_properties": [],
+              "assay_chembl_id": "CHEMBL680370",
+              "assay_description": "Inhibition of [3H]glycine uptake using CHO cells transfected with GlyT-1b transporter",
+              "assay_type": "B",
+              "assay_variant_accession": null,
+              "assay_variant_mutation": null,
+              "bao_endpoint": "BAO_0000190",
+              "bao_format": "BAO_0000219",
+              "bao_label": "cell-based format",
+              "canonical_smiles": "CN(CCCC(=O)[O-])CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1.[Li+]",
+              "data_validity_comment": null,
+              "data_validity_description": null,
+              "document_chembl_id": "CHEMBL1133889",
+              "document_journal": "Bioorg Med Chem Lett",
+              "document_year": 2001,
+              "ligand_efficiency": {
+                "bei": "10.12",
+                "le": "0.20",
+                "lle": "-1.01",
+                "sei": "8.04"
+              },
+              "modality": null,
+              "molecule_chembl_id": "CHEMBL64102",
+              "molecule_pref_name": null,
+              "parent_molecule_chembl_id": "CHEMBL1204469",
+              "pchembl_value": "4.00",
+              "potential_duplicate": 0,
+              "qudt_units": "http://www.openphacts.org/units/Nanomolar",
+              "record_id": 106046,
+              "relation": "=",
+              "src_id": 1,
+              "standard_flag": 1,
+              "standard_relation": "=",
+              "standard_text_value": null,
+              "standard_type": "IC50",
+              "standard_units": "nM",
+              "standard_upper_value": null,
+              "standard_value": "100000.0",
+              "target_chembl_id": "CHEMBL2337",
+              "target_organism": "Homo sapiens",
+              "target_pref_name": "Sodium- and chloride-dependent glycine transporter 1",
+              "target_tax_id": "9606",
+              "text_value": null,
+              "toid": null,
+              "type": "Log IC50",
+              "units": null,
+              "uo_units": "UO_0000065",
+              "upper_value": null,
+              "value": "-4.0"
+            }
+          ],
+          "page_meta": {
+            "limit": 1,
+            "next": "/chembl/api/data/activity.json?limit=1&offset=1&target_chembl_id=CHEMBL2337",
+            "offset": 0,
+            "previous": null,
+            "total_count": 2134
+          }
+        }
+      }
+    }
+  ]
+}

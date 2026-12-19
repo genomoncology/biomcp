@@ -143,22 +143,17 @@ fn apply_sections<'a>(
             }
         }
         if existing_clinvar || !query.sections().is_empty() {
+            if candidate.label.label.is_none()
+                && let Some(Section::Data { data, .. }) = &sections.clinvar
+                && data.label.label.is_some()
+            {
+                candidate.label = data.label.clone();
+            }
             candidate.sections = Some(Box::new(sections));
         }
     }
     if population_reason == Some(Reason::NoJoinId) {
-        let missing = super::identity::missing(Source::Gnomad);
-        if collected.problems.contains(&missing) {
-            collected.problems.retain(|problem| problem != &missing);
-            collected.problems.push(Problem {
-                field: concat!(
-                    "input: multiple candidate alleles match this input; ",
-                    "select one exact allele to read gnomAD population data"
-                )
-                .into(),
-                ..missing
-            });
-        }
+        rewrite_no_join_problem(&mut collected.problems);
     }
     (
         collected.sources,
@@ -166,6 +161,20 @@ fn apply_sections<'a>(
         collected.local,
         collected.incomplete,
     )
+}
+fn rewrite_no_join_problem(problems: &mut Vec<Problem>) {
+    let missing = super::identity::missing(Source::Gnomad);
+    if problems.contains(&missing) {
+        problems.retain(|problem| problem != &missing);
+        problems.push(Problem {
+            field: concat!(
+                "input: multiple candidate alleles match this input; ",
+                "select one exact allele to read gnomAD population data"
+            )
+            .into(),
+            ..missing
+        });
+    }
 }
 fn read<'a>(
     cx: &Ctx<'_>,

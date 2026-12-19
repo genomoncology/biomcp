@@ -190,7 +190,7 @@ fn candidates() -> Check {
                     *rows = match case {
                         "identity" => json!([false]),
                         "absent" => json!([]),
-                        _ => json!(["1321696"]),
+                        _ => json!(["3669092"]),
                     };
                     if case == "absent" {
                         replace(&mut document, "/esearchresult/count", &(json!("0")));

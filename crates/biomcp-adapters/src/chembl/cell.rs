@@ -95,12 +95,22 @@ pub(super) struct PageMeta {
 }
 impl PageMeta {
     pub(super) fn check(&self, count: usize, limit: u32, offset: u32) -> Result<(), BadReply> {
+        self.check_bounded(count, limit, offset, 25)
+    }
+
+    pub(super) fn check_bounded(
+        &self,
+        count: usize,
+        limit: u32,
+        offset: u32,
+        max_limit: u32,
+    ) -> Result<(), BadReply> {
         let expected = self
             .total_count
             .saturating_sub(u64::from(offset))
             .min(u64::from(limit));
         let more = u64::from(offset) + u64::from(limit) < self.total_count;
-        if (1..=25).contains(&limit)
+        if (1..=max_limit).contains(&limit)
             && self.limit == limit
             && self.offset == offset
             && count as u64 == expected

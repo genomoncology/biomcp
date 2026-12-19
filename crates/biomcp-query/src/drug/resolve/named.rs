@@ -310,9 +310,10 @@ fn discover(
     (out, candidates, None)
 }
 
-/// Salt and ester forms retain the generic tier in the existing FDA application order.
-fn fda_rank_order(rank: &Rank) -> (u8, u8, &str) {
-    (u8::from(rank.0 != 0), rank.1, &rank.4)
+/// Product matches come before openFDA fallback matches; salt and ester forms retain the
+/// generic tier in the existing FDA application order.
+fn fda_rank_order(rank: &Rank) -> (u8, u8, u8, &str) {
+    (rank.2, u8::from(rank.0 != 0), rank.1, &rank.4)
 }
 
 /// Whether MyChem answered every attempted native read with a definite miss.

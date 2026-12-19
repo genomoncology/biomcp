@@ -99,6 +99,86 @@ pub(super) struct VariationSummary {
     /// One member per allele; a haplotype or compound record has several. A summary without
     /// it is never read as one allele.
     pub(super) variation_set: Option<Vec<VariationMember>>,
+    pub(super) germline_classification: Option<SummaryClassification>,
+    pub(super) clinical_impact_classification: Option<SummaryClassification>,
+    pub(super) oncogenicity_classification: Option<SummaryClassification>,
+}
+#[derive(Deserialize)]
+pub(super) struct SummaryClassification {
+    pub(super) description: Option<String>,
+    pub(super) review_status: Option<String>,
+    pub(super) last_evaluated: Option<String>,
+}
+impl VariationSummary {
+    pub(super) fn variation_title(
+        &self,
+        problems: &mut crate::mapped::Problems,
+    ) -> biodata::ClinvarVariationTitle {
+        let label = problems.optional("title", Some(crate::mapped::source_text(&self.title)));
+        let mut classifications = Vec::new();
+        for (field, domain, raw) in [
+            (
+                "germline_classification",
+                biodata::ClinvarClassificationCode::GERMLINE,
+                self.germline_classification.as_ref(),
+            ),
+            (
+                "clinical_impact_classification",
+                biodata::ClinvarClassificationCode::SOMATIC_CLINICAL_IMPACT,
+                self.clinical_impact_classification.as_ref(),
+            ),
+            (
+                "oncogenicity_classification",
+                biodata::ClinvarClassificationCode::ONCOGENICITY,
+                self.oncogenicity_classification.as_ref(),
+            ),
+        ] {
+            if let Some(row) = summary_classification(field, domain, raw, problems) {
+                classifications.push(row);
+            }
+        }
+        let mut record = biodata::ClinvarVariationTitle::default();
+        record.label = label;
+        record.classifications = classifications.into();
+        record
+    }
+}
+fn summary_classification(
+    field: &str,
+    domain: biodata::ClinvarClassificationCode,
+    raw: Option<&SummaryClassification>,
+    problems: &mut crate::mapped::Problems,
+) -> Option<biodata::ClinvarSummaryClassification> {
+    let raw = raw?;
+    let description = raw.description.as_deref().filter(|s| !s.trim().is_empty())?;
+    let classification =
+        problems.optional(field, Some(crate::mapped::source_text(description)))?;
+    let review_status = raw
+        .review_status
+        .as_deref()
+        .filter(|s| !s.trim().is_empty())
+        .and_then(|s| {
+            problems.optional(
+                &format!("{field}.review_status"),
+                Some(crate::mapped::source_text(s)),
+            )
+        });
+    let evaluated = raw.last_evaluated.as_deref().and_then(summary_date);
+    let mut row = biodata::ClinvarSummaryClassification::new(domain, classification);
+    row.review_status = review_status;
+    row.evaluated = evaluated;
+    Some(row)
+}
+fn summary_date(raw: &str) -> Option<biodata::PublisherDate> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() || trimmed == "1/01/01 00:00" || trimmed == "1/01/01" {
+        return None;
+    }
+    let date_part = trimmed.split_whitespace().next().unwrap_or(trimmed);
+    match date_part.replace('/', "-").parse::<biodata::PartialDate>() {
+        Ok(date) => Some(biodata::PublisherDate::Date(date)),
+        Err(_) => Some(biodata::PublisherDate::SourceText(trimmed.into())),
+    }
 }
 #[derive(Deserialize)]
 pub(super) struct VariationMember {

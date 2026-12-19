@@ -286,6 +286,8 @@ singleton! {
         DrugProductType => "--product-type is retired: WHO prequalification is outside this question bank.",
         DrugUnsupportedFilters => "drug search filters --target, --type, --atc and --pharm-class are not yet supported; \
             select a drug identity to read source sections.",
+        DrugTargetSearch => "drug search filter --target is not yet supported; \
+            use get protein <ID> chembl to list ChEMBL mechanisms acting on a protein or set of proteins.",
         DrugName => "--name is retired: use search drug <TEXT> --source <SOURCE> and select a native identity.",
         DrugRaw => "--raw is retired: use get drug <SPL-SET-ID> label --source openfda-label --label-section <NATIVE-HEADING>.",
         DrugSafety => "safety is retired: use get drug <SPL-SET-ID> label --source openfda-label --label-section <NATIVE-HEADING>.",

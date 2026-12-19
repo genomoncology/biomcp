@@ -1,0 +1,85 @@
+{
+  "feature": "protein-chembl",
+  "live_check": "public",
+  "story": "An agent asks which drugs ChEMBL says act on SLC6A9 (P48067 / CHEMBL2337) and pages through its curated mechanisms; the reply states its Homo sapiens SINGLE PROTEIN filter, total count, drug name, ChEMBL molecule ID, action type, mechanism wording and highest phase.",
+  "verified": "tests/replies/protein/chembl-mechanisms/provenance.json records the live UniProt and ChEMBL replies for P48067 (SLC6A9 / CHEMBL2337) of 2026-12-19 and their body hashes.",
+  "replay": "protein/chembl-mechanisms",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "protein",
+        "P48067",
+        "chembl"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "P48067",
+        "/result/items/0/sections/chembl/state": "data",
+        "/result/items/0/sections/chembl/source": "chembl",
+        "/result/items/0/sections/chembl/data/accession": "P48067",
+        "/result/items/0/sections/chembl/data/target_type": "SINGLE PROTEIN",
+        "/result/items/0/sections/chembl/data/organism": "Homo sapiens",
+        "/result/items/0/sections/chembl/data/total": 1,
+        "/result/items/0/sections/chembl/data/items/0/id": "CHEMBL2337",
+        "/result/items/0/sections/chembl/data/mechanisms/state": "data",
+        "/result/items/0/sections/chembl/data/mechanisms/data/total": 3,
+        "/result/items/0/sections/chembl/data/mechanisms/data/offset": 0,
+        "/result/items/0/sections/chembl/data/mechanisms/data/items": {
+          "count": 3
+        },
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/drug": "BITOPERTIN",
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/molecule_chembl_id": "CHEMBL1171829",
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/target_chembl_id": "CHEMBL2337",
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/action_type": "INHIBITOR",
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/mechanism": "Glycine transporter 1 inhibitor",
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/max_phase": "3"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "P48067",
+        "chembl",
+        "--section-limit",
+        "2"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/chembl/data/mechanisms/data/total": 3,
+        "/result/items/0/sections/chembl/data/mechanisms/data/offset": 0,
+        "/result/items/0/sections/chembl/data/mechanisms/data/items": {
+          "count": 2
+        },
+        "/next/0/kind": "page"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "P48067",
+        "chembl",
+        "--section-limit",
+        "2",
+        "--section-offset",
+        "2"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/chembl/data/mechanisms/data/total": 3,
+        "/result/items/0/sections/chembl/data/mechanisms/data/offset": 2,
+        "/result/items/0/sections/chembl/data/mechanisms/data/items": {
+          "count": 1
+        },
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/drug": "ORG-25935",
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/molecule_chembl_id": "CHEMBL4228124",
+        "/result/items/0/sections/chembl/data/mechanisms/data/items/0/max_phase": "2"
+      }
+    }
+  ]
+}

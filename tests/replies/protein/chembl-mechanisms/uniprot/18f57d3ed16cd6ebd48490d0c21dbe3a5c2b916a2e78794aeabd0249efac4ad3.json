@@ -1,0 +1,4911 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/P48067.json",
+  "exchanges": [
+    {
+      "fetched": 1797685564,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 685,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "entryType": "UniProtKB reviewed (Swiss-Prot)",
+          "primaryAccession": "P48067",
+          "secondaryAccessions": [
+            "A6NDH1",
+            "A6NII2",
+            "A6NNZ8",
+            "Q5TAB8",
+            "Q5TAB9",
+            "Q5TAC0"
+          ],
+          "uniProtkbId": "SC6A9_HUMAN",
+          "entryAudit": {
+            "firstPublicDate": "1996-02-01",
+            "lastAnnotationUpdateDate": "2026-11-04",
+            "lastSequenceUpdateDate": "2010-08-10",
+            "entryVersion": 197,
+            "sequenceVersion": 3
+          },
+          "annotationScore": 5.0,
+          "organism": {
+            "scientificName": "Homo sapiens",
+            "commonName": "Human",
+            "taxonId": 9606,
+            "lineage": [
+              "Eukaryota",
+              "Metazoa",
+              "Chordata",
+              "Craniata",
+              "Vertebrata",
+              "Euteleostomi",
+              "Mammalia",
+              "Eutheria",
+              "Euarchontoglires",
+              "Primates",
+              "Haplorrhini",
+              "Catarrhini",
+              "Hominidae",
+              "Homo"
+            ]
+          },
+          "proteinExistence": "1: Evidence at protein level",
+          "proteinDescription": {
+            "recommendedName": {
+              "fullName": {
+                "value": "Sodium- and chloride-dependent glycine transporter 1"
+              },
+              "shortNames": [
+                {
+                  "value": "GlyT-1"
+                },
+                {
+                  "value": "GlyT1"
+                }
+              ]
+            },
+            "alternativeNames": [
+              {
+                "fullName": {
+                  "value": "Solute carrier family 6 member 9"
+                }
+              }
+            ]
+          },
+          "genes": [
+            {
+              "geneName": {
+                "value": "SLC6A9"
+              }
+            }
+          ],
+          "comments": [
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000250",
+                      "source": "UniProtKB",
+                      "id": "P28571"
+                    },
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "37962965"
+                    },
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Sodium- and chloride-dependent glycine transporter (PubMed:37962965, PubMed:8183239). Essential for regulating glycine concentrations at inhibitory glycinergic synapses"
+                }
+              ],
+              "commentType": "FUNCTION"
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Sodium- and chloride-dependent glycine transporter"
+                }
+              ],
+              "commentType": "FUNCTION",
+              "molecule": "Isoform GlyT-1B"
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Sodium- and chloride-dependent glycine transporter"
+                }
+              ],
+              "commentType": "FUNCTION",
+              "molecule": "Isoform GlyT-1C"
+            },
+            {
+              "commentType": "CATALYTIC ACTIVITY",
+              "molecule": "Isoform GlyT-1B",
+              "reaction": {
+                "name": "glycine(out) + chloride(out) + 2 Na(+)(out) = glycine(in) + chloride(in) + 2 Na(+)(in)",
+                "reactionCrossReferences": [
+                  {
+                    "database": "Rhea",
+                    "id": "RHEA:70691"
+                  },
+                  {
+                    "database": "ChEBI",
+                    "id": "CHEBI:17996"
+                  },
+                  {
+                    "database": "ChEBI",
+                    "id": "CHEBI:29101"
+                  },
+                  {
+                    "database": "ChEBI",
+                    "id": "CHEBI:57305"
+                  }
+                ],
+                "evidences": [
+                  {
+                    "evidenceCode": "ECO:0000269",
+                    "source": "PubMed",
+                    "id": "8183239"
+                  }
+                ]
+              }
+            },
+            {
+              "commentType": "CATALYTIC ACTIVITY",
+              "molecule": "Isoform GlyT-1C",
+              "reaction": {
+                "name": "glycine(out) + chloride(out) + 2 Na(+)(out) = glycine(in) + chloride(in) + 2 Na(+)(in)",
+                "reactionCrossReferences": [
+                  {
+                    "database": "Rhea",
+                    "id": "RHEA:70691"
+                  },
+                  {
+                    "database": "ChEBI",
+                    "id": "CHEBI:17996"
+                  },
+                  {
+                    "database": "ChEBI",
+                    "id": "CHEBI:29101"
+                  },
+                  {
+                    "database": "ChEBI",
+                    "id": "CHEBI:57305"
+                  }
+                ],
+                "evidences": [
+                  {
+                    "evidenceCode": "ECO:0000269",
+                    "source": "PubMed",
+                    "id": "8183239"
+                  }
+                ]
+              }
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Inhibited by sarcosine"
+                }
+              ],
+              "commentType": "ACTIVITY REGULATION",
+              "molecule": "Isoform GlyT-1B"
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Inhibited by sarcosine"
+                }
+              ],
+              "commentType": "ACTIVITY REGULATION",
+              "molecule": "Isoform GlyT-1C"
+            },
+            {
+              "commentType": "BIOPHYSICOCHEMICAL PROPERTIES",
+              "molecule": "Isoform GlyT-1C",
+              "kineticParameters": {
+                "michaelisConstants": [
+                  {
+                    "constant": 90.0,
+                    "unit": "uM",
+                    "substrate": "glycine",
+                    "evidences": [
+                      {
+                        "evidenceCode": "ECO:0000269",
+                        "source": "PubMed",
+                        "id": "8183239"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000250",
+                      "source": "UniProtKB",
+                      "id": "P28572"
+                    }
+                  ],
+                  "value": "Interacts with EXOC1; interaction increases the transporter capacity of SLC6A9 probably by promoting its insertion into the cell membrane (By similarity). Interacts with EXOC3 and EXOC4 (By similarity)"
+                }
+              ],
+              "commentType": "SUBUNIT"
+            },
+            {
+              "commentType": "SUBCELLULAR LOCATION",
+              "subcellularLocations": [
+                {
+                  "location": {
+                    "evidences": [
+                      {
+                        "evidenceCode": "ECO:0000269",
+                        "source": "PubMed",
+                        "id": "37962965"
+                      }
+                    ],
+                    "value": "Cell membrane",
+                    "id": "SL-0039"
+                  },
+                  "topology": {
+                    "evidences": [
+                      {
+                        "evidenceCode": "ECO:0000255"
+                      }
+                    ],
+                    "value": "Multi-pass membrane protein",
+                    "id": "SL-9909"
+                  }
+                }
+              ]
+            },
+            {
+              "commentType": "ALTERNATIVE PRODUCTS",
+              "events": [
+                "Alternative splicing"
+              ],
+              "isoforms": [
+                {
+                  "name": {
+                    "value": "GlyT-1C"
+                  },
+                  "isoformIds": [
+                    "P48067-1"
+                  ],
+                  "isoformSequenceStatus": "Displayed"
+                },
+                {
+                  "name": {
+                    "value": "GlyT-1A"
+                  },
+                  "isoformIds": [
+                    "P48067-2"
+                  ],
+                  "sequenceIds": [
+                    "VSP_006270"
+                  ],
+                  "isoformSequenceStatus": "Described"
+                },
+                {
+                  "name": {
+                    "value": "GlyT-1B"
+                  },
+                  "isoformIds": [
+                    "P48067-3"
+                  ],
+                  "sequenceIds": [
+                    "VSP_006271"
+                  ],
+                  "isoformSequenceStatus": "Described"
+                }
+              ]
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Expressed in the brain, kidney, pancreas, lung, placenta and liver"
+                }
+              ],
+              "commentType": "TISSUE SPECIFICITY",
+              "molecule": "Isoform GlyT-1A"
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Expressed in the brain, kidney, pancreas, lung, placenta and liver"
+                }
+              ],
+              "commentType": "TISSUE SPECIFICITY",
+              "molecule": "Isoform GlyT-1B"
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000269",
+                      "source": "PubMed",
+                      "id": "8183239"
+                    }
+                  ],
+                  "value": "Expressed only in the brain"
+                }
+              ],
+              "commentType": "TISSUE SPECIFICITY",
+              "molecule": "Isoform GlyT-1C"
+            },
+            {
+              "commentType": "DISEASE",
+              "disease": {
+                "diseaseId": "Glycine encephalopathy with normal serum glycine",
+                "diseaseAccession": "DI-04929",
+                "acronym": "GCENSG",
+                "description": "An autosomal recessive, severe metabolic disorder characterized by arthrogryposis multiplex congenita, joint hyperlaxity, lack of neonatal respiratory effort, axial hypotonia, hypertonia with pronounced clonus, and delayed psychomotor development. Some patients may have dysmorphic facial features and/or brain imaging abnormalities. Laboratory studies show increased CSF glycine and normal or only mildly increased serum glycine. Most patients die in infancy.",
+                "diseaseCrossReference": {
+                  "database": "MIM",
+                  "id": "617301"
+                },
+                "evidences": [
+                  {
+                    "evidenceCode": "ECO:0000269",
+                    "source": "PubMed",
+                    "id": "27481395"
+                  },
+                  {
+                    "evidenceCode": "ECO:0000269",
+                    "source": "PubMed",
+                    "id": "27773429"
+                  }
+                ]
+              },
+              "note": {
+                "texts": [
+                  {
+                    "value": "The disease is caused by variants affecting the gene represented in this entry"
+                  }
+                ]
+              }
+            },
+            {
+              "commentType": "DISEASE",
+              "disease": {
+                "diseaseId": "Scoliosis, isolated, 6",
+                "diseaseAccession": "DI-07119",
+                "acronym": "IS6",
+                "description": "A form of idiopathic scoliosis, an abnormality of the vertebral column in which patients develop lateral curvature of the spine of at least 10 degrees. The transmission pattern of IS6 is consistent with autosomal dominant inheritance.",
+                "diseaseCrossReference": {
+                  "database": "MIM",
+                  "id": "621428"
+                },
+                "evidences": [
+                  {
+                    "evidenceCode": "ECO:0000269",
+                    "source": "PubMed",
+                    "id": "37962965"
+                  }
+                ]
+              },
+              "note": {
+                "texts": [
+                  {
+                    "value": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+                  }
+                ]
+              }
+            },
+            {
+              "texts": [
+                {
+                  "evidences": [
+                    {
+                      "evidenceCode": "ECO:0000305"
+                    }
+                  ],
+                  "value": "Belongs to the sodium:neurotransmitter symporter (SNF) (TC 2.A.22) family. SLC6A9 subfamily"
+                }
+              ],
+              "commentType": "SIMILARITY"
+            },
+            {
+              "commentType": "SEQUENCE CAUTION",
+              "sequenceCautionType": "Frameshift",
+              "sequence": "AAB30784.1",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000305"
+                }
+              ]
+            },
+            {
+              "commentType": "SEQUENCE CAUTION",
+              "sequenceCautionType": "Frameshift",
+              "sequence": "AAB30785.1",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000305"
+                }
+              ]
+            }
+          ],
+          "features": [
+            {
+              "type": "Chain",
+              "location": {
+                "start": {
+                  "value": 1,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 706,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Sodium- and chloride-dependent glycine transporter 1",
+              "featureId": "PRO_0000214780"
+            },
+            {
+              "type": "Topological domain",
+              "location": {
+                "start": {
+                  "value": 1,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 108,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Cytoplasmic",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 109,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 129,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=1",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 136,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 156,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=2",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 188,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 208,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=3",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Topological domain",
+              "location": {
+                "start": {
+                  "value": 209,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 285,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Extracellular",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 286,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 306,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=4",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 315,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 335,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=5",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 360,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 380,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=6",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 407,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 427,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=7",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 450,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 470,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=8",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 506,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 526,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=9",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 530,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 550,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=10",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 570,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 590,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=11",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Transmembrane",
+              "location": {
+                "start": {
+                  "value": 610,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 630,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Helical; Name=12",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Topological domain",
+              "location": {
+                "start": {
+                  "value": 631,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 706,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Cytoplasmic",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000255"
+                }
+              ]
+            },
+            {
+              "type": "Region",
+              "location": {
+                "start": {
+                  "value": 1,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 26,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Disordered",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000256",
+                  "source": "SAM",
+                  "id": "MobiDB-lite"
+                }
+              ]
+            },
+            {
+              "type": "Region",
+              "location": {
+                "start": {
+                  "value": 695,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 706,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Essential for interaction with EXOC1",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000250",
+                  "source": "UniProtKB",
+                  "id": "P28572"
+                }
+              ]
+            },
+            {
+              "type": "Compositional bias",
+              "location": {
+                "start": {
+                  "value": 7,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 18,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Low complexity",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000256",
+                  "source": "SAM",
+                  "id": "MobiDB-lite"
+                }
+              ]
+            },
+            {
+              "type": "Modified residue",
+              "location": {
+                "start": {
+                  "value": 673,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 673,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Phosphoserine",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000250",
+                  "source": "UniProtKB",
+                  "id": "P28571"
+                }
+              ]
+            },
+            {
+              "type": "Modified residue",
+              "location": {
+                "start": {
+                  "value": 698,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 698,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "Phosphoserine",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007744",
+                  "source": "PubMed",
+                  "id": "23186163"
+                }
+              ]
+            },
+            {
+              "type": "Alternative sequence",
+              "location": {
+                "start": {
+                  "value": 1,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 83,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in isoform GlyT-1A",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000303",
+                  "source": "PubMed",
+                  "id": "8183239"
+                }
+              ],
+              "featureId": "VSP_006270",
+              "alternativeSequence": {
+                "originalSequence": "MSGGDTRAAIARPRMAAAHGPVAPSSPEQVTLLPVQRSFFLPPFSGATPSTSLAESVLKVWHGAYNSGLLPQLMAQHSLAMAQ",
+                "alternativeSequences": [
+                  "MVGKGAKGML"
+                ]
+              }
+            },
+            {
+              "type": "Alternative sequence",
+              "location": {
+                "start": {
+                  "value": 29,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 82,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in isoform GlyT-1B",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000303",
+                  "source": "PubMed",
+                  "id": "8183239"
+                }
+              ],
+              "featureId": "VSP_006271",
+              "alternativeSequence": {}
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 206,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 206,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; risk factor; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091416",
+              "alternativeSequence": {
+                "originalSequence": "Y",
+                "alternativeSequences": [
+                  "F"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 207,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 207,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091417",
+              "alternativeSequence": {
+                "originalSequence": "F",
+                "alternativeSequences": [
+                  "Y"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 231,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 231,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; no effect on glycine transport; no effect on expression at the cell membrane",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091418",
+              "alternativeSequence": {
+                "originalSequence": "G",
+                "alternativeSequences": [
+                  "S"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 333,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 333,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091419",
+              "alternativeSequence": {
+                "originalSequence": "R",
+                "alternativeSequences": [
+                  "H"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 338,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 338,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091420",
+              "alternativeSequence": {
+                "originalSequence": "E",
+                "alternativeSequences": [
+                  "K"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 407,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 407,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in GCENSG; likely pathogenic; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention; dbSNP:rs1057519313",
+              "featureCrossReferences": [
+                {
+                  "database": "dbSNP",
+                  "id": "rs1057519313"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "27481395"
+                },
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_078074",
+              "alternativeSequence": {
+                "originalSequence": "S",
+                "alternativeSequences": [
+                  "G"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 408,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 408,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; no effect on glycine transport; no effect on expression at the cell membrane",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091421",
+              "alternativeSequence": {
+                "originalSequence": "V",
+                "alternativeSequences": [
+                  "I"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 446,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 446,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091422",
+              "alternativeSequence": {
+                "originalSequence": "E",
+                "alternativeSequences": [
+                  "K"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 643,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 643,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091423",
+              "alternativeSequence": {
+                "originalSequence": "R",
+                "alternativeSequences": [
+                  "H"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 662,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 662,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; risk factor; decreased function in glycine transport; decreased expression at the cell membrane due to intracellular retention",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091424",
+              "alternativeSequence": {
+                "originalSequence": "R",
+                "alternativeSequences": [
+                  "W"
+                ]
+              }
+            },
+            {
+              "type": "Natural variant",
+              "location": {
+                "start": {
+                  "value": 677,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 677,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in IS6; uncertain significance; no effect on glycine transport; no effect on expression at the cell membrane",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "featureId": "VAR_091425",
+              "alternativeSequence": {
+                "originalSequence": "G",
+                "alternativeSequences": [
+                  "S"
+                ]
+              }
+            },
+            {
+              "type": "Mutagenesis",
+              "location": {
+                "start": {
+                  "value": 687,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 687,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "No effect on glycine transport. No effect on expression at the cell membrane.",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ],
+              "alternativeSequence": {
+                "originalSequence": "K",
+                "alternativeSequences": [
+                  "R"
+                ]
+              }
+            },
+            {
+              "type": "Sequence conflict",
+              "location": {
+                "start": {
+                  "value": 373,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 373,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in Ref. 1; AAB30784/AAB30785",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000305"
+                }
+              ],
+              "alternativeSequence": {
+                "originalSequence": "G",
+                "alternativeSequences": [
+                  "A"
+                ]
+              }
+            },
+            {
+              "type": "Sequence conflict",
+              "location": {
+                "start": {
+                  "value": 682,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 682,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "in Ref. 1; AAB30784/AAB30785",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000305"
+                }
+              ],
+              "alternativeSequence": {
+                "originalSequence": "P",
+                "alternativeSequences": [
+                  "S"
+                ]
+              }
+            },
+            {
+              "type": "Turn",
+              "location": {
+                "start": {
+                  "value": 103,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 105,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "6ZBV"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 106,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 117,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 121,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 125,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 126,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 132,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 135,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 137,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 139,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 145,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 146,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 150,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 151,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 164,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 170,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 173,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 176,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 178,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 180,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 209,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 212,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 214,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 218,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 220,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFK"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 258,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 260,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFL"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 264,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 268,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 269,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 273,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 278,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 281,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFL"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 288,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 306,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 309,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 311,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 313,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 319,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 322,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 334,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 335,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 337,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "9J8D"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 340,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 348,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 354,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 357,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 358,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 372,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Turn",
+              "location": {
+                "start": {
+                  "value": 373,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 375,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "9J8C"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 378,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 383,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 392,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 425,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 429,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 433,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 435,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 437,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "9J8C"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 439,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 448,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 451,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 453,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "9J8C"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 454,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 488,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 491,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 494,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 497,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 512,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 513,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 516,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 520,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 526,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 527,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 531,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 532,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 534,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "9J8C"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 535,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 545,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 546,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 552,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 553,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 564,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 570,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 574,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 575,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 579,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 580,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 593,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Turn",
+              "location": {
+                "start": {
+                  "value": 597,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 601,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "9J8C"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 607,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 621,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 623,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 632,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Turn",
+              "location": {
+                "start": {
+                  "value": 633,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 636,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFL"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 637,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 639,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "9J8D"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 640,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 648,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Beta strand",
+              "location": {
+                "start": {
+                  "value": 655,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 657,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "6ZBV"
+                }
+              ]
+            },
+            {
+              "type": "Helix",
+              "location": {
+                "start": {
+                  "value": 659,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 661,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFI"
+                }
+              ]
+            },
+            {
+              "type": "Turn",
+              "location": {
+                "start": {
+                  "value": 663,
+                  "modifier": "EXACT"
+                },
+                "end": {
+                  "value": 665,
+                  "modifier": "EXACT"
+                }
+              },
+              "description": "",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0007829",
+                  "source": "PDB",
+                  "id": "8WFL"
+                }
+              ]
+            }
+          ],
+          "keywords": [
+            {
+              "id": "KW-0002",
+              "category": "Technical term",
+              "name": "3D-structure"
+            },
+            {
+              "id": "KW-0025",
+              "category": "Coding sequence diversity",
+              "name": "Alternative splicing"
+            },
+            {
+              "id": "KW-0029",
+              "category": "Biological process",
+              "name": "Amino-acid transport"
+            },
+            {
+              "id": "KW-1003",
+              "category": "Cellular component",
+              "name": "Cell membrane"
+            },
+            {
+              "id": "KW-0225",
+              "category": "Disease",
+              "name": "Disease variant"
+            },
+            {
+              "id": "KW-0472",
+              "category": "Cellular component",
+              "name": "Membrane"
+            },
+            {
+              "id": "KW-0532",
+              "category": "Biological process",
+              "name": "Neurotransmitter transport"
+            },
+            {
+              "id": "KW-0597",
+              "category": "PTM",
+              "name": "Phosphoprotein"
+            },
+            {
+              "id": "KW-1267",
+              "category": "Technical term",
+              "name": "Proteomics identification"
+            },
+            {
+              "id": "KW-1185",
+              "category": "Technical term",
+              "name": "Reference proteome"
+            },
+            {
+              "id": "KW-0769",
+              "category": "Biological process",
+              "name": "Symport"
+            },
+            {
+              "id": "KW-0812",
+              "category": "Domain",
+              "name": "Transmembrane"
+            },
+            {
+              "id": "KW-1133",
+              "category": "Domain",
+              "name": "Transmembrane helix"
+            },
+            {
+              "id": "KW-0813",
+              "category": "Biological process",
+              "name": "Transport"
+            }
+          ],
+          "references": [
+            {
+              "referenceNumber": 1,
+              "citation": {
+                "id": "8183239",
+                "citationType": "journal article",
+                "authors": [
+                  "Kim K.-M.",
+                  "Kingsmore S.F.",
+                  "Han H.",
+                  "Yang-Feng T.L.",
+                  "Godinot N.",
+                  "Seldin M.F.",
+                  "Caron M.G.",
+                  "Giros B."
+                ],
+                "citationCrossReferences": [
+                  {
+                    "database": "PubMed",
+                    "id": "8183239"
+                  },
+                  {
+                    "database": "DOI",
+                    "id": "10.1016/s0026-895x(25)10145-4"
+                  }
+                ],
+                "title": "Cloning of the human glycine transporter type 1: molecular and pharmacological characterization of novel isoform variants and chromosomal localization of the gene in the human and mouse genomes.",
+                "publicationDate": "1994",
+                "journal": "Mol. Pharmacol.",
+                "firstPage": "608",
+                "lastPage": "617",
+                "volume": "45"
+              },
+              "referencePositions": [
+                "NUCLEOTIDE SEQUENCE [MRNA] (ISOFORMS GLYT-1A; GLYT-1B AND GLYT-1C)",
+                "FUNCTION (ISOFORMS GLYT-1B AND GLYT-1C)",
+                "TRANSPORTER ACTIVITY (ISOFORMS GLYT-1B AND GLYT-1C)",
+                "BIOPHYSICOCHEMICAL PROPERTIES (ISOFORMS GLYT-1B AND GLYT-1C)",
+                "ACTIVITY REGULATION (ISOFORMS GLYT-1B AND GLYT-1C)",
+                "TISSUE SPECIFICITY (ISOFORMS GLYT-1A; GLYT-1B AND GLYT-1C)"
+              ],
+              "referenceComments": [
+                {
+                  "value": "Brain",
+                  "type": "TISSUE"
+                }
+              ]
+            },
+            {
+              "referenceNumber": 2,
+              "citation": {
+                "id": "16710414",
+                "citationType": "journal article",
+                "authors": [
+                  "Gregory S.G.",
+                  "Barlow K.F.",
+                  "McLay K.E.",
+                  "Kaul R.",
+                  "Swarbreck D.",
+                  "Dunham A.",
+                  "Scott C.E.",
+                  "Howe K.L.",
+                  "Woodfine K.",
+                  "Spencer C.C.A.",
+                  "Jones M.C.",
+                  "Gillson C.",
+                  "Searle S.",
+                  "Zhou Y.",
+                  "Kokocinski F.",
+                  "McDonald L.",
+                  "Evans R.",
+                  "Phillips K.",
+                  "Atkinson A.",
+                  "Cooper R.",
+                  "Jones C.",
+                  "Hall R.E.",
+                  "Andrews T.D.",
+                  "Lloyd C.",
+                  "Ainscough R.",
+                  "Almeida J.P.",
+                  "Ambrose K.D.",
+                  "Anderson F.",
+                  "Andrew R.W.",
+                  "Ashwell R.I.S.",
+                  "Aubin K.",
+                  "Babbage A.K.",
+                  "Bagguley C.L.",
+                  "Bailey J.",
+                  "Beasley H.",
+                  "Bethel G.",
+                  "Bird C.P.",
+                  "Bray-Allen S.",
+                  "Brown J.Y.",
+                  "Brown A.J.",
+                  "Buckley D.",
+                  "Burton J.",
+                  "Bye J.",
+                  "Carder C.",
+                  "Chapman J.C.",
+                  "Clark S.Y.",
+                  "Clarke G.",
+                  "Clee C.",
+                  "Cobley V.",
+                  "Collier R.E.",
+                  "Corby N.",
+                  "Coville G.J.",
+                  "Davies J.",
+                  "Deadman R.",
+                  "Dunn M.",
+                  "Earthrowl M.",
+                  "Ellington A.G.",
+                  "Errington H.",
+                  "Frankish A.",
+                  "Frankland J.",
+                  "French L.",
+                  "Garner P.",
+                  "Garnett J.",
+                  "Gay L.",
+                  "Ghori M.R.J.",
+                  "Gibson R.",
+                  "Gilby L.M.",
+                  "Gillett W.",
+                  "Glithero R.J.",
+                  "Grafham D.V.",
+                  "Griffiths C.",
+                  "Griffiths-Jones S.",
+                  "Grocock R.",
+                  "Hammond S.",
+                  "Harrison E.S.I.",
+                  "Hart E.",
+                  "Haugen E.",
+                  "Heath P.D.",
+                  "Holmes S.",
+                  "Holt K.",
+                  "Howden P.J.",
+                  "Hunt A.R.",
+                  "Hunt S.E.",
+                  "Hunter G.",
+                  "Isherwood J.",
+                  "James R.",
+                  "Johnson C.",
+                  "Johnson D.",
+                  "Joy A.",
+                  "Kay M.",
+                  "Kershaw J.K.",
+                  "Kibukawa M.",
+                  "Kimberley A.M.",
+                  "King A.",
+                  "Knights A.J.",
+                  "Lad H.",
+                  "Laird G.",
+                  "Lawlor S.",
+                  "Leongamornlert D.A.",
+                  "Lloyd D.M.",
+                  "Loveland J.",
+                  "Lovell J.",
+                  "Lush M.J.",
+                  "Lyne R.",
+                  "Martin S.",
+                  "Mashreghi-Mohammadi M.",
+                  "Matthews L.",
+                  "Matthews N.S.W.",
+                  "McLaren S.",
+                  "Milne S.",
+                  "Mistry S.",
+                  "Moore M.J.F.",
+                  "Nickerson T.",
+                  "O'Dell C.N.",
+                  "Oliver K.",
+                  "Palmeiri A.",
+                  "Palmer S.A.",
+                  "Parker A.",
+                  "Patel D.",
+                  "Pearce A.V.",
+                  "Peck A.I.",
+                  "Pelan S.",
+                  "Phelps K.",
+                  "Phillimore B.J.",
+                  "Plumb R.",
+                  "Rajan J.",
+                  "Raymond C.",
+                  "Rouse G.",
+                  "Saenphimmachak C.",
+                  "Sehra H.K.",
+                  "Sheridan E.",
+                  "Shownkeen R.",
+                  "Sims S.",
+                  "Skuce C.D.",
+                  "Smith M.",
+                  "Steward C.",
+                  "Subramanian S.",
+                  "Sycamore N.",
+                  "Tracey A.",
+                  "Tromans A.",
+                  "Van Helmond Z.",
+                  "Wall M.",
+                  "Wallis J.M.",
+                  "White S.",
+                  "Whitehead S.L.",
+                  "Wilkinson J.E.",
+                  "Willey D.L.",
+                  "Williams H.",
+                  "Wilming L.",
+                  "Wray P.W.",
+                  "Wu Z.",
+                  "Coulson A.",
+                  "Vaudin M.",
+                  "Sulston J.E.",
+                  "Durbin R.M.",
+                  "Hubbard T.",
+                  "Wooster R.",
+                  "Dunham I.",
+                  "Carter N.P.",
+                  "McVean G.",
+                  "Ross M.T.",
+                  "Harrow J.",
+                  "Olson M.V.",
+                  "Beck S.",
+                  "Rogers J.",
+                  "Bentley D.R."
+                ],
+                "citationCrossReferences": [
+                  {
+                    "database": "PubMed",
+                    "id": "16710414"
+                  },
+                  {
+                    "database": "DOI",
+                    "id": "10.1038/nature04727"
+                  }
+                ],
+                "title": "The DNA sequence and biological annotation of human chromosome 1.",
+                "publicationDate": "2006",
+                "journal": "Nature",
+                "firstPage": "315",
+                "lastPage": "321",
+                "volume": "441"
+              },
+              "referencePositions": [
+                "NUCLEOTIDE SEQUENCE [LARGE SCALE GENOMIC DNA]"
+              ]
+            },
+            {
+              "referenceNumber": 3,
+              "citation": {
+                "id": "CI-5GBD0VIIJ7C63",
+                "citationType": "submission",
+                "authors": [
+                  "Mural R.J.",
+                  "Istrail S.",
+                  "Sutton G.G.",
+                  "Florea L.",
+                  "Halpern A.L.",
+                  "Mobarry C.M.",
+                  "Lippert R.",
+                  "Walenz B.",
+                  "Shatkay H.",
+                  "Dew I.",
+                  "Miller J.R.",
+                  "Flanigan M.J.",
+                  "Edwards N.J.",
+                  "Bolanos R.",
+                  "Fasulo D.",
+                  "Halldorsson B.V.",
+                  "Hannenhalli S.",
+                  "Turner R.",
+                  "Yooseph S.",
+                  "Lu F.",
+                  "Nusskern D.R.",
+                  "Shue B.C.",
+                  "Zheng X.H.",
+                  "Zhong F.",
+                  "Delcher A.L.",
+                  "Huson D.H.",
+                  "Kravitz S.A.",
+                  "Mouchard L.",
+                  "Reinert K.",
+                  "Remington K.A.",
+                  "Clark A.G.",
+                  "Waterman M.S.",
+                  "Eichler E.E.",
+                  "Adams M.D.",
+                  "Hunkapiller M.W.",
+                  "Myers E.W.",
+                  "Venter J.C."
+                ],
+                "publicationDate": "SEP-2005",
+                "submissionDatabase": "EMBL/GenBank/DDBJ databases"
+              },
+              "referencePositions": [
+                "NUCLEOTIDE SEQUENCE [LARGE SCALE GENOMIC DNA]"
+              ]
+            },
+            {
+              "referenceNumber": 4,
+              "citation": {
+                "id": "23186163",
+                "citationType": "journal article",
+                "authors": [
+                  "Zhou H.",
+                  "Di Palma S.",
+                  "Preisinger C.",
+                  "Peng M.",
+                  "Polat A.N.",
+                  "Heck A.J.",
+                  "Mohammed S."
+                ],
+                "citationCrossReferences": [
+                  {
+                    "database": "PubMed",
+                    "id": "23186163"
+                  },
+                  {
+                    "database": "DOI",
+                    "id": "10.1021/pr300630k"
+                  }
+                ],
+                "title": "Toward a comprehensive characterization of a human cancer cell phosphoproteome.",
+                "publicationDate": "2013",
+                "journal": "J. Proteome Res.",
+                "firstPage": "260",
+                "lastPage": "271",
+                "volume": "12"
+              },
+              "referencePositions": [
+                "PHOSPHORYLATION [LARGE SCALE ANALYSIS] AT SER-698",
+                "IDENTIFICATION BY MASS SPECTROMETRY [LARGE SCALE ANALYSIS]"
+              ],
+              "referenceComments": [
+                {
+                  "value": "Erythroleukemia",
+                  "type": "TISSUE"
+                }
+              ]
+            },
+            {
+              "referenceNumber": 5,
+              "citation": {
+                "id": "27773429",
+                "citationType": "journal article",
+                "authors": [
+                  "Kurolap A.",
+                  "Armbruster A.",
+                  "Hershkovitz T.",
+                  "Hauf K.",
+                  "Mory A.",
+                  "Paperna T.",
+                  "Hannappel E.",
+                  "Tal G.",
+                  "Nijem Y.",
+                  "Sella E.",
+                  "Mahajnah M.",
+                  "Ilivitzki A.",
+                  "Hershkovitz D.",
+                  "Ekhilevitch N.",
+                  "Mandel H.",
+                  "Eulenburg V.",
+                  "Baris H.N."
+                ],
+                "citationCrossReferences": [
+                  {
+                    "database": "PubMed",
+                    "id": "27773429"
+                  },
+                  {
+                    "database": "DOI",
+                    "id": "10.1016/j.ajhg.2016.09.004"
+                  }
+                ],
+                "title": "Loss of Glycine Transporter 1 Causes a Subtype of Glycine Encephalopathy with Arthrogryposis and Mildly Elevated Cerebrospinal Fluid Glycine.",
+                "publicationDate": "2016",
+                "journal": "Am. J. Hum. Genet.",
+                "firstPage": "1172",
+                "lastPage": "1180",
+                "volume": "99"
+              },
+              "referencePositions": [
+                "INVOLVEMENT IN GCENSG"
+              ]
+            },
+            {
+              "referenceNumber": 6,
+              "citation": {
+                "id": "27481395",
+                "citationType": "journal article",
+                "authors": [
+                  "Alfadhel M.",
+                  "Nashabat M.",
+                  "Qahtani H.A.",
+                  "Alfares A.",
+                  "Mutairi F.A.",
+                  "Shaalan H.A.",
+                  "Douglas G.V.",
+                  "Wierenga K.",
+                  "Juusola J.",
+                  "Alrifai M.T.",
+                  "Arold S.T.",
+                  "Alkuraya F.",
+                  "Ali Q.A."
+                ],
+                "citationCrossReferences": [
+                  {
+                    "database": "PubMed",
+                    "id": "27481395"
+                  },
+                  {
+                    "database": "DOI",
+                    "id": "10.1007/s00439-016-1719-x"
+                  }
+                ],
+                "title": "Mutation in SLC6A9 encoding a glycine transporter causes a novel form of non-ketotic hyperglycinemia in humans.",
+                "publicationDate": "2016",
+                "journal": "Hum. Genet.",
+                "firstPage": "1263",
+                "lastPage": "1268",
+                "volume": "135"
+              },
+              "referencePositions": [
+                "VARIANT GCENSG GLY-407",
+                "INVOLVEMENT IN GCENSG"
+              ]
+            },
+            {
+              "referenceNumber": 7,
+              "citation": {
+                "id": "37962965",
+                "citationType": "journal article",
+                "authors": [
+                  "Wang X.",
+                  "Yue M.",
+                  "Cheung J.P.Y.",
+                  "Cheung P.W.H.",
+                  "Fan Y.",
+                  "Wu M.",
+                  "Wang X.",
+                  "Zhao S.",
+                  "Khanshour A.M.",
+                  "Rios J.J.",
+                  "Chen Z.",
+                  "Wang X.",
+                  "Tu W.",
+                  "Chan D.",
+                  "Yuan Q.",
+                  "Qin D.",
+                  "Qiu G.",
+                  "Wu Z.",
+                  "Zhang T.J.",
+                  "Ikegawa S.",
+                  "Wu N.",
+                  "Wise C.A.",
+                  "Hu Y.",
+                  "Luk K.D.K.",
+                  "Song Y.Q.",
+                  "Gao B."
+                ],
+                "citationCrossReferences": [
+                  {
+                    "database": "PubMed",
+                    "id": "37962965"
+                  },
+                  {
+                    "database": "DOI",
+                    "id": "10.1172/jci168783"
+                  }
+                ],
+                "title": "Impaired glycine neurotransmission causes adolescent idiopathic scoliosis.",
+                "publicationDate": "2024",
+                "journal": "J. Clin. Invest.",
+                "firstPage": "0",
+                "lastPage": "0",
+                "volume": "134"
+              },
+              "referencePositions": [
+                "VARIANTS IS6 PHE-206; TYR-207; SER-231; HIS-333; LYS-338; ILE-408; LYS-446; HIS-643; TRP-662 AND SER-677",
+                "CHARACTERIZATION OF VARIANTS PHE-206; TYR-207; SER-231; HIS-333; LYS-338; ILE-408; LYS-446; HIS-643; TRP-662 AND SER-677",
+                "CHARACTERIZATION OF VARIANT GLY-407",
+                "INVOLVEMENT IN IS6",
+                "FUNCTION",
+                "SUBCELLULAR LOCATION",
+                "MUTAGENESIS OF LYS-687"
+              ]
+            }
+          ],
+          "uniProtKBCrossReferences": [
+            {
+              "database": "EMBL",
+              "id": "S70609",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "AAB30784.1"
+                },
+                {
+                  "key": "Status",
+                  "value": "ALT_FRAME"
+                },
+                {
+                  "key": "MoleculeType",
+                  "value": "mRNA"
+                }
+              ]
+            },
+            {
+              "database": "EMBL",
+              "id": "S70612",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "AAB30785.1"
+                },
+                {
+                  "key": "Status",
+                  "value": "ALT_FRAME"
+                },
+                {
+                  "key": "MoleculeType",
+                  "value": "mRNA"
+                }
+              ]
+            },
+            {
+              "database": "EMBL",
+              "id": "AL139220",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "-"
+                },
+                {
+                  "key": "Status",
+                  "value": "NOT_ANNOTATED_CDS"
+                },
+                {
+                  "key": "MoleculeType",
+                  "value": "Genomic_DNA"
+                }
+              ]
+            },
+            {
+              "database": "EMBL",
+              "id": "CH471059",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "EAX07056.1"
+                },
+                {
+                  "key": "Status",
+                  "value": "-"
+                },
+                {
+                  "key": "MoleculeType",
+                  "value": "Genomic_DNA"
+                }
+              ]
+            },
+            {
+              "database": "EMBL",
+              "id": "CH471059",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "EAX07057.1"
+                },
+                {
+                  "key": "Status",
+                  "value": "-"
+                },
+                {
+                  "key": "MoleculeType",
+                  "value": "Genomic_DNA"
+                }
+              ]
+            },
+            {
+              "database": "CCDS",
+              "id": "CCDS30695.1",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "CCDS",
+              "id": "CCDS41316.1",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ],
+              "isoformId": "P48067-3"
+            },
+            {
+              "database": "CCDS",
+              "id": "CCDS41317.1",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ],
+              "isoformId": "P48067-1"
+            },
+            {
+              "database": "PIR",
+              "id": "I57956",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "I57956"
+                }
+              ]
+            },
+            {
+              "database": "PIR",
+              "id": "I77912",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "I77912"
+                }
+              ]
+            },
+            {
+              "database": "RefSeq",
+              "id": "NP_001020016.1",
+              "properties": [
+                {
+                  "key": "NucleotideSequenceId",
+                  "value": "NM_001024845.3"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "RefSeq",
+              "id": "NP_001315558.1",
+              "properties": [
+                {
+                  "key": "NucleotideSequenceId",
+                  "value": "NM_001328629.1"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "RefSeq",
+              "id": "NP_008865.2",
+              "properties": [
+                {
+                  "key": "NucleotideSequenceId",
+                  "value": "NM_006934.4"
+                }
+              ],
+              "isoformId": "P48067-3"
+            },
+            {
+              "database": "RefSeq",
+              "id": "NP_964012.2",
+              "properties": [
+                {
+                  "key": "NucleotideSequenceId",
+                  "value": "NM_201649.4"
+                }
+              ],
+              "isoformId": "P48067-1"
+            },
+            {
+              "database": "RefSeq",
+              "id": "XP_047284696.1",
+              "properties": [
+                {
+                  "key": "NucleotideSequenceId",
+                  "value": "XM_047428740.1"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "RefSeq",
+              "id": "XP_054194413.1",
+              "properties": [
+                {
+                  "key": "NucleotideSequenceId",
+                  "value": "XM_054338438.1"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "PDB",
+              "id": "6ZBV",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "X-ray"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "3.40 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=91-684"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "6ZPL",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "X-ray"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "3.94 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A/B=92-684"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "8WFI",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "EM"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "2.58 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=100-668"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "8WFJ",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "EM"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "3.35 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=1-706"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "8WFK",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "EM"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "3.22 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=1-706"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "8WFL",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "EM"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "3.03 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=1-706"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "9J8B",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "EM"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "3.90 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=1-706"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "9J8C",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "EM"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "2.90 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=1-706"
+                }
+              ]
+            },
+            {
+              "database": "PDB",
+              "id": "9J8D",
+              "properties": [
+                {
+                  "key": "Method",
+                  "value": "EM"
+                },
+                {
+                  "key": "Resolution",
+                  "value": "3.00 A"
+                },
+                {
+                  "key": "Chains",
+                  "value": "A=1-706"
+                }
+              ]
+            },
+            {
+              "database": "AlphaFoldDB",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "EMDB",
+              "id": "EMD-37492",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "EMDB",
+              "id": "EMD-37493",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "EMDB",
+              "id": "EMD-37494",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "EMDB",
+              "id": "EMD-37495",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "EMDB",
+              "id": "EMD-61226",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "EMDB",
+              "id": "EMD-61227",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "EMDB",
+              "id": "EMD-61228",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "SMR",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "BioGRID",
+              "id": "112427",
+              "properties": [
+                {
+                  "key": "Interactions",
+                  "value": "39"
+                }
+              ]
+            },
+            {
+              "database": "FunCoup",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Number of interactors",
+                  "value": "336"
+                }
+              ]
+            },
+            {
+              "database": "IntAct",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Interactions",
+                  "value": "33"
+                }
+              ]
+            },
+            {
+              "database": "NDEx",
+              "id": "IQUERY-CP-SLC6A9",
+              "properties": [
+                {
+                  "key": "Evidences",
+                  "value": "4 NDEx IQuery Curated Pathways"
+                }
+              ]
+            },
+            {
+              "database": "STRING",
+              "id": "9606.ENSP00000353791",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "BindingDB",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "ChEMBL",
+              "id": "CHEMBL2337",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "DrugBank",
+              "id": "DB01431",
+              "properties": [
+                {
+                  "key": "GenericName",
+                  "value": "Allylestrenol"
+                }
+              ]
+            },
+            {
+              "database": "DrugBank",
+              "id": "DB12426",
+              "properties": [
+                {
+                  "key": "GenericName",
+                  "value": "Bitopertin"
+                }
+              ]
+            },
+            {
+              "database": "DrugBank",
+              "id": "DB00145",
+              "properties": [
+                {
+                  "key": "GenericName",
+                  "value": "Glycine"
+                }
+              ]
+            },
+            {
+              "database": "DrugBank",
+              "id": "DB19058",
+              "properties": [
+                {
+                  "key": "GenericName",
+                  "value": "Iclepertin"
+                }
+              ]
+            },
+            {
+              "database": "DrugBank",
+              "id": "DB12220",
+              "properties": [
+                {
+                  "key": "GenericName",
+                  "value": "ORG-25935"
+                }
+              ]
+            },
+            {
+              "database": "DrugBank",
+              "id": "DB11993",
+              "properties": [
+                {
+                  "key": "GenericName",
+                  "value": "PF-03463275"
+                }
+              ]
+            },
+            {
+              "database": "DrugCentral",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "GuidetoPHARMACOLOGY",
+              "id": "935",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "TCDB",
+              "id": "2.A.22.2.12",
+              "properties": [
+                {
+                  "key": "FamilyName",
+                  "value": "the neurotransmitter:sodium symporter (nss) family"
+                }
+              ]
+            },
+            {
+              "database": "GlyCosmos",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "glycosylation",
+                  "value": "3 sites, 2 glycans"
+                }
+              ]
+            },
+            {
+              "database": "GlyGen",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "glycosylation",
+                  "value": "3 sites, 2 N-linked glycans (2 sites)"
+                }
+              ]
+            },
+            {
+              "database": "iPTMnet",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "PhosphoSitePlus",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "SwissPalm",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "BioMuta",
+              "id": "SLC6A9",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "DMDM",
+              "id": "302393807",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "jPOST",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "MassIVE",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "PaxDb",
+              "id": "9606-ENSP00000353791",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "PeptideAtlas",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "ProteomicsDB",
+              "id": "55861",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ],
+              "isoformId": "P48067-1"
+            },
+            {
+              "database": "ProteomicsDB",
+              "id": "55862",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "ProteomicsDB",
+              "id": "55863",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ],
+              "isoformId": "P48067-3"
+            },
+            {
+              "database": "Pumba",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "ABCD",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "antibodies",
+                  "value": "1 sequenced antibody"
+                }
+              ]
+            },
+            {
+              "database": "Antibodypedia",
+              "id": "2813",
+              "properties": [
+                {
+                  "key": "antibodies",
+                  "value": "91 antibodies from 17 providers"
+                }
+              ]
+            },
+            {
+              "database": "DNASU",
+              "id": "6536",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000357730.6",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000350362.2"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-3"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000360584.6",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000353791.2"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-1"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000372310.8",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000361384.4"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000673836.1",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000501314.1"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000857499.1",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000527558.1"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000857500.1",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000527559.1"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000857502.1",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000527561.1"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000857504.1",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000527563.1"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "Ensembl",
+              "id": "ENST00000912216.1",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000582275.1"
+                },
+                {
+                  "key": "GeneId",
+                  "value": "ENSG00000196517.14"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "GeneID",
+              "id": "6536",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "KEGG",
+              "id": "hsa:6536",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "MANE-Select",
+              "id": "ENST00000372310.8",
+              "properties": [
+                {
+                  "key": "ProteinId",
+                  "value": "ENSP00000361384.4"
+                },
+                {
+                  "key": "RefSeqNucleotideId",
+                  "value": "NM_001024845.3"
+                },
+                {
+                  "key": "RefSeqProteinId",
+                  "value": "NP_001020016.1"
+                }
+              ],
+              "isoformId": "P48067-2"
+            },
+            {
+              "database": "UCSC",
+              "id": "uc001cll.5",
+              "properties": [
+                {
+                  "key": "OrganismName",
+                  "value": "human"
+                }
+              ],
+              "isoformId": "P48067-1"
+            },
+            {
+              "database": "AGR",
+              "id": "HGNC:11056",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "ClinPGx",
+              "id": "PA35916",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "CTD",
+              "id": "6536",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "DisGeNET",
+              "id": "6536",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "GeneCards",
+              "id": "SLC6A9",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "HGNC",
+              "id": "HGNC:11056",
+              "properties": [
+                {
+                  "key": "GeneName",
+                  "value": "SLC6A9"
+                }
+              ]
+            },
+            {
+              "database": "HPA",
+              "id": "ENSG00000196517",
+              "properties": [
+                {
+                  "key": "ExpressionPatterns",
+                  "value": "Tissue enhanced (brain, skin)"
+                }
+              ]
+            },
+            {
+              "database": "MalaCards",
+              "id": "SLC6A9",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "MIM",
+              "id": "601019",
+              "properties": [
+                {
+                  "key": "Type",
+                  "value": "gene"
+                }
+              ]
+            },
+            {
+              "database": "MIM",
+              "id": "617301",
+              "properties": [
+                {
+                  "key": "Type",
+                  "value": "phenotype"
+                }
+              ]
+            },
+            {
+              "database": "MIM",
+              "id": "621428",
+              "properties": [
+                {
+                  "key": "Type",
+                  "value": "phenotype"
+                }
+              ]
+            },
+            {
+              "database": "OpenTargets",
+              "id": "ENSG00000196517",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "Orphanet",
+              "id": "289863",
+              "properties": [
+                {
+                  "key": "Disease",
+                  "value": "Atypical glycine encephalopathy"
+                }
+              ]
+            },
+            {
+              "database": "Orphanet",
+              "id": "289860",
+              "properties": [
+                {
+                  "key": "Disease",
+                  "value": "Infantile glycine encephalopathy"
+                }
+              ]
+            },
+            {
+              "database": "VEuPathDB",
+              "id": "HostDB:ENSG00000196517",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "eggNOG",
+              "id": "KOG3660",
+              "properties": [
+                {
+                  "key": "ToxonomicScope",
+                  "value": "Eukaryota"
+                }
+              ]
+            },
+            {
+              "database": "GeneTree",
+              "id": "ENSGT00940000157263",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "HOGENOM",
+              "id": "CLU_006855_9_5_1",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "InParanoid",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "OrthoDB",
+              "id": "6581954at2759",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "PAN-GO",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Number of GO annotations",
+                  "value": "4 GO annotations based on evolutionary models"
+                }
+              ]
+            },
+            {
+              "database": "PhylomeDB",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "PathwayCommons",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "Reactome",
+              "id": "R-HSA-442660",
+              "properties": [
+                {
+                  "key": "PathwayName",
+                  "value": "SLC-mediated transport of neurotransmitters"
+                }
+              ]
+            },
+            {
+              "database": "SignaLink",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "SIGNOR",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "Agora",
+              "id": "ENSG00000196517",
+              "properties": [
+                {
+                  "key": "NominatedTarget",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "BioGRID-ORCS",
+              "id": "6536",
+              "properties": [
+                {
+                  "key": "hits",
+                  "value": "24 hits in 1166 CRISPR screens"
+                }
+              ]
+            },
+            {
+              "database": "ChiTaRS",
+              "id": "SLC6A9",
+              "properties": [
+                {
+                  "key": "OrganismName",
+                  "value": "human"
+                }
+              ]
+            },
+            {
+              "database": "GeneWiki",
+              "id": "Glycine_transporter_1",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "GenomeRNAi",
+              "id": "6536",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "Pharos",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "DevelopmentLevel",
+                  "value": "Tchem"
+                }
+              ]
+            },
+            {
+              "database": "PRO",
+              "id": "PR:P48067",
+              "properties": [
+                {
+                  "key": "Description",
+                  "value": "-"
+                }
+              ]
+            },
+            {
+              "database": "Proteomes",
+              "id": "UP000005640",
+              "properties": [
+                {
+                  "key": "Component",
+                  "value": "Chromosome 1"
+                }
+              ]
+            },
+            {
+              "database": "RNAct",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "moleculeType",
+                  "value": "protein"
+                }
+              ]
+            },
+            {
+              "database": "Bgee",
+              "id": "ENSG00000196517",
+              "properties": [
+                {
+                  "key": "ExpressionPatterns",
+                  "value": "Expressed in C1 segment of cervical spinal cord and 106 other cell types or tissues"
+                }
+              ]
+            },
+            {
+              "database": "ExpressionAtlas",
+              "id": "P48067",
+              "properties": [
+                {
+                  "key": "ExpressionPatterns",
+                  "value": "baseline and differential"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0016324",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:apical plasma membrane"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IDA:ARUK-UCL"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000314",
+                  "source": "PubMed",
+                  "id": "11159884"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0009925",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:basal plasma membrane"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IDA:ARUK-UCL"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000314",
+                  "source": "PubMed",
+                  "id": "11159884"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0016323",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:basolateral plasma membrane"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IDA:ARUK-UCL"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000314",
+                  "source": "PubMed",
+                  "id": "11159884"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0031045",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:dense core granule"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:ARUK-UCL"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0005768",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:endosome"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:ARUK-UCL"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0016328",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:lateral plasma membrane"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IDA:ARUK-UCL"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000314",
+                  "source": "PubMed",
+                  "id": "11159884"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0016020",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:membrane"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "TAS:ProtInc"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000304",
+                  "source": "PubMed",
+                  "id": "8183239"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0005886",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "C:plasma membrane"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IDA:UniProtKB"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000314",
+                  "source": "PubMed",
+                  "id": "37962965"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0005283",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "F:amino acid:sodium symporter activity"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IBA:GO_Central"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0015187",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "F:glycine transmembrane transporter activity"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:ARUK-UCL"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0015375",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "F:glycine:sodium symporter activity"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IDA:UniProtKB"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:1903804",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:glycine import across plasma membrane"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:ARUK-UCL"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0015816",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:glycine transport"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:ARUK-UCL"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0006836",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:neurotransmitter transport"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "TAS:Reactome"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0070455",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:positive regulation of heme biosynthetic process"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:ARUK-UCL"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0046985",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:positive regulation of hemoglobin biosynthetic process"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:ARUK-UCL"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0060092",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:regulation of synaptic transmission, glycinergic"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "ISS:UniProtKB"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0035725",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:sodium ion transmembrane transport"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "IBA:GO_Central"
+                }
+              ]
+            },
+            {
+              "database": "GO",
+              "id": "GO:0150104",
+              "properties": [
+                {
+                  "key": "GoTerm",
+                  "value": "P:transport across blood-brain barrier"
+                },
+                {
+                  "key": "GoEvidenceType",
+                  "value": "NAS:ARUK-UCL"
+                }
+              ],
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000303",
+                  "source": "PubMed",
+                  "id": "26590417"
+                },
+                {
+                  "evidenceCode": "ECO:0000303",
+                  "source": "PubMed",
+                  "id": "30280653"
+                }
+              ]
+            },
+            {
+              "database": "CDD",
+              "id": "cd11498",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "SLC6sbd_GlyT1"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "database": "InterPro",
+              "id": "IPR000175",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "Na/ntran_symport"
+                }
+              ]
+            },
+            {
+              "database": "InterPro",
+              "id": "IPR003028",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "Na/ntran_symport_glycine_GLY1"
+                }
+              ]
+            },
+            {
+              "database": "InterPro",
+              "id": "IPR037272",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "SNS_sf"
+                }
+              ]
+            },
+            {
+              "database": "PANTHER",
+              "id": "PTHR11616:SF263",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "SODIUM- AND CHLORIDE-DEPENDENT GLYCINE TRANSPORTER 1"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "database": "PANTHER",
+              "id": "PTHR11616",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "SODIUM/CHLORIDE DEPENDENT TRANSPORTER"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "database": "Pfam",
+              "id": "PF00209",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "SNF"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "database": "PRINTS",
+              "id": "PR01204",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "GLY1TRNSPORT"
+                }
+              ]
+            },
+            {
+              "database": "PRINTS",
+              "id": "PR00176",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "NANEUSMPORT"
+                }
+              ]
+            },
+            {
+              "database": "SUPFAM",
+              "id": "SSF161070",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "SNF-like"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "database": "PROSITE",
+              "id": "PS00610",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "NA_NEUROTRAN_SYMP_1"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "database": "PROSITE",
+              "id": "PS00754",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "NA_NEUROTRAN_SYMP_2"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "database": "PROSITE",
+              "id": "PS50267",
+              "properties": [
+                {
+                  "key": "EntryName",
+                  "value": "NA_NEUROTRAN_SYMP_3"
+                },
+                {
+                  "key": "MatchStatus",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "sequence": {
+            "value": "MSGGDTRAAIARPRMAAAHGPVAPSSPEQVTLLPVQRSFFLPPFSGATPSTSLAESVLKVWHGAYNSGLLPQLMAQHSLAMAQNGAVPSEATKRDQNLKRGNWGNQIEFVLTSVGYAVGLGNVWRFPYLCYRNGGGAFMFPYFIMLIFCGIPLFFMELSFGQFASQGCLGVWRISPMFKGVGYGMMVVSTYIGIYYNVVICIAFYYFFSSMTHVLPWAYCNNPWNTHDCAGVLDASNLTNGSRPAALPSNLSHLLNHSLQRTSPSEEYWRLYVLKLSDDIGNFGEVRLPLLGCLGVSWLVVFLCLIRGVKSSGKVVYFTATFPYVVLTILFVRGVTLEGAFDGIMYYLTPQWDKILEAKVWGDAASQIFYSLGCAWGGLITMASYNKFHNNCYRDSVIISITNCATSVYAGFVIFSILGFMANHLGVDVSRVADHGPGLAFVAYPEALTLLPISPLWSLLFFFMLILLGLGTQFCLLETLVTAIVDEVGNEWILQKKTYVTLGVAVAGFLLGIPLTSQAGIYWLLLMDNYAASFSLVVISCIMCVAIMYIYGHRNYFQDIQMMLGFPPPLFFQICWRFVSPAIIFFILVFTVIQYQPITYNHYQYPGWAVAIGFLMALSSVLCIPLYAMFRLCRTDGDTLLQRLKNATKPSRDWGPALLEHRTGRYAPTIAPSPEDGFEVQPLHPDKAQIPIVGSNGSSRLQDSRI",
+            "length": 706,
+            "molWeight": 78260,
+            "crc64": "654B208568F843F4",
+            "md5": "3A6D5645C62E9CD8E189640AC8F6A417"
+          },
+          "extraAttributes": {
+            "countByCommentType": {
+              "FUNCTION": 3,
+              "CATALYTIC ACTIVITY": 2,
+              "ACTIVITY REGULATION": 2,
+              "BIOPHYSICOCHEMICAL PROPERTIES": 1,
+              "SUBUNIT": 1,
+              "SUBCELLULAR LOCATION": 1,
+              "ALTERNATIVE PRODUCTS": 3,
+              "TISSUE SPECIFICITY": 3,
+              "DISEASE": 2,
+              "SIMILARITY": 1,
+              "SEQUENCE CAUTION": 2
+            },
+            "countByFeatureType": {
+              "Chain": 1,
+              "Topological domain": 3,
+              "Transmembrane": 12,
+              "Region": 2,
+              "Compositional bias": 1,
+              "Modified residue": 2,
+              "Alternative sequence": 2,
+              "Natural variant": 11,
+              "Mutagenesis": 1,
+              "Sequence conflict": 2,
+              "Turn": 5,
+              "Helix": 37,
+              "Beta strand": 12
+            },
+            "uniParcId": "UPI000053030B"
+          }
+        }
+      }
+    }
+  ]
+}

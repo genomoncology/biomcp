@@ -1,0 +1,48 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL1094636%2CCHEMBL3137318%2CCHEMBL3137320%2CCHEMBL3644587%2CCHEMBL3989922&only=molecule_chembl_id%2Cpref_name&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685502,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 689,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "molecules": [
+            {
+              "molecule_chembl_id": "CHEMBL1094636",
+              "pref_name": "NIRAPARIB"
+            },
+            {
+              "molecule_chembl_id": "CHEMBL3137318",
+              "pref_name": "TALAZOPARIB TOSYLATE"
+            },
+            {
+              "molecule_chembl_id": "CHEMBL3137320",
+              "pref_name": "TALAZOPARIB"
+            },
+            {
+              "molecule_chembl_id": "CHEMBL3644587",
+              "pref_name": "2X-121"
+            },
+            {
+              "molecule_chembl_id": "CHEMBL3989922",
+              "pref_name": "NIRAPARIB TOSYLATE MONOHYDRATE"
+            }
+          ],
+          "page_meta": {
+            "limit": 5,
+            "next": null,
+            "offset": 0,
+            "previous": null,
+            "total_count": 5
+          }
+        }
+      }
+    }
+  ]
+}

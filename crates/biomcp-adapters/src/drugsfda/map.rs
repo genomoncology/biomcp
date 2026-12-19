@@ -8,7 +8,7 @@ use biomcp_types::{
     DrugFdaCandidate, DrugFdaLatestSubmission, DrugFdaOriginalApproval, DrugHeader, DrugSource,
 };
 #[cfg(feature = "fetch")]
-use biomcp_types::{DrugFdaProduct, DrugFdaSubmission, DrugNameMatch};
+use biomcp_types::{DrugFdaProduct, DrugFdaSubmission};
 /// One application's approval facts as BioData records: its identity, its products, its newest
 /// submission and its original approval, as an approvals row shows them, then every submission
 /// with the documents it lists, in openFDA's order.
@@ -44,18 +44,31 @@ impl RawApplication {
             submissions,
         ))
     }
-    /// Expose an application name only when all native products share exact brand wording.
+    /// Expose an application name when all native products share exact brand wording,
+    /// or when the record has no products and openFDA's brand names share exact wording.
     pub(super) fn candidate(&self) -> DrugFdaCandidate {
         let identity = self.header();
-        let name = self
-            .products
-            .first()
-            .filter(|first| {
-                self.products
-                    .iter()
-                    .all(|p| p.brand_name == first.brand_name)
-            })
-            .and_then(|product| product.brand_name.clone());
+        let name = if !self.products.is_empty() {
+            self.products
+                .first()
+                .filter(|first| {
+                    self.products
+                        .iter()
+                        .all(|p| p.brand_name == first.brand_name)
+                })
+                .and_then(|product| product.brand_name.clone())
+        } else {
+            self.openfda
+                .as_ref()
+                .and_then(|openfda| openfda.brand_name.as_deref())
+                .and_then(|brands| {
+                    let first = brands.first()?;
+                    brands
+                        .iter()
+                        .all(|brand| brand == first)
+                        .then(|| first.clone().into())
+                })
+        };
         DrugFdaCandidate {
             id: identity.id.clone(),
             identity,
@@ -133,23 +146,6 @@ impl RawApplication {
         rows
     }
 }
-#[cfg(feature = "fetch")]
-/// Name rank that marks an approvals lookup matched through an ingredient form.
-pub const SALT_OR_ESTER_RANK: u8 = 2;
-
-#[cfg(feature = "fetch")]
-fn ingredient_rank(ingredient: &str, name: &str, approvals: bool) -> Option<u8> {
-    // The one salt list (1420) holds dihydrochloride, which FDA lists as a single trailing
-    // form, e.g. on NDA209936.
-    DrugNameMatch::generic_name(ingredient, name).then_some(
-        if approvals && !DrugNameMatch::same_identity(ingredient, name) {
-            SALT_OR_ESTER_RANK
-        } else {
-            1
-        },
-    )
-}
-
 /// Accepted application facts with native wire fields private to the adapter.
 #[cfg(feature = "fetch")]
 #[derive(Debug, serde::Deserialize)]
@@ -157,58 +153,6 @@ fn ingredient_rank(ingredient: &str, name: &str, approvals: bool) -> Option<u8> 
 pub struct Application(pub(super) super::raw::Application);
 #[cfg(feature = "fetch")]
 impl Application {
-    /// Exact native brand or ingredient match, original application first, then earliest approved submission.
-    pub fn name_rank(&self, name: &str) -> Option<(u8, u8, Option<String>)> {
-        self.rank_name(name, false)
-    }
-    /// Approvals also accept additional salt forms listed by Drugs@FDA and mark form matches.
-    pub fn approval_name_rank(&self, name: &str) -> Option<(u8, u8, Option<String>)> {
-        self.rank_name(name, true)
-    }
-    fn rank_name(&self, name: &str, approvals: bool) -> Option<(u8, u8, Option<String>)> {
-        let brand = self.0.products.iter().any(|p| {
-            p.brand_name.as_ref().is_some_and(|brand| {
-                DrugNameMatch::same_identity(brand.as_str(), name)
-                    && !p.active_ingredients.iter().any(|i| {
-                        i.name.as_ref().is_some_and(|ingredient| {
-                            DrugNameMatch::same_identity(brand.as_str(), ingredient.as_str())
-                        })
-                    })
-            })
-        });
-        let rank = if brand {
-            0
-        } else {
-            self.0
-                .products
-                .iter()
-                .flat_map(|p| &p.active_ingredients)
-                .filter_map(|i| i.name.as_ref())
-                .filter_map(|i| ingredient_rank(i.as_str(), name, approvals))
-                .min()?
-        };
-        let first = self
-            .0
-            .submissions
-            .iter()
-            .filter(|s| {
-                s.submission_status
-                    .as_ref()
-                    .is_some_and(|s| s.as_str() == "AP")
-            })
-            .filter_map(|s| {
-                s.submission_status_date
-                    .as_ref()?
-                    .date()
-                    .map(|d| d.to_string())
-            })
-            .min();
-        Some((
-            rank,
-            u8::from(self.0.application_number.to_string().starts_with("ANDA")),
-            first,
-        ))
-    }
     /// Native sponsor name.
     pub fn sponsor(&self) -> Option<&biodata::Text> {
         self.0.sponsor_name.as_ref()

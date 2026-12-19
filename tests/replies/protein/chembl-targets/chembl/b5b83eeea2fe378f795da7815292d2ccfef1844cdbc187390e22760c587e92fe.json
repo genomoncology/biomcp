@@ -1,0 +1,27 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL6025&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685500,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1971,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "mechanisms": [],
+          "page_meta": {
+            "limit": 5,
+            "next": null,
+            "offset": 0,
+            "previous": null,
+            "total_count": 0
+          }
+        }
+      }
+    }
+  ]
+}

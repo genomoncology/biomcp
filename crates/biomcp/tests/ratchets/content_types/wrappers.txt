@@ -761,9 +761,19 @@ crates/biomcp-types/src/protein/response.rs::ProteinCard.coordinate_note | a not
 crates/biomcp-types/src/protein/response.rs::ProteinCardItem | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/protein/response.rs::ProteinChembl | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/protein/response.rs::ProteinChembl.accession | an echo of the canonical accession BioMCP asked ChEMBL about
+crates/biomcp-types/src/protein/response.rs::ProteinChembl.organism | an echo of the ChEMBL organism filter BioMCP sent
+crates/biomcp-types/src/protein/response.rs::ProteinChembl.target_type | an echo of the ChEMBL target_type filter BioMCP sent
+crates/biomcp-types/src/protein/response.rs::ProteinChemblMechanism | section-holder | compact ChEMBL mechanism row joined with its molecule preferred name for the protein chembl section
+crates/biomcp-types/src/protein/response.rs::ProteinChemblMechanism.action_type | ChEMBL mechanism action_type string carried into the compact protein mechanism row
+crates/biomcp-types/src/protein/response.rs::ProteinChemblMechanism.drug | ChEMBL molecule pref_name joined onto the compact protein mechanism row
+crates/biomcp-types/src/protein/response.rs::ProteinChemblMechanism.max_phase | ChEMBL mechanism max_phase value carried into the compact protein mechanism row
+crates/biomcp-types/src/protein/response.rs::ProteinChemblMechanism.mechanism | ChEMBL mechanism_of_action wording carried into the compact protein mechanism row
+crates/biomcp-types/src/protein/response.rs::ProteinChemblMechanism.target_chembl_id | ChEMBL target_chembl_id identifying which protein target the mechanism acts on
+crates/biomcp-types/src/protein/response.rs::ProteinChemblMechanisms | section-holder | paged ChEMBL curated mechanisms for a protein's targets
 crates/biomcp-types/src/protein/response.rs::ProteinComplexMembers | section-holder | declared by a local macro: a page or section of rows
 crates/biomcp-types/src/protein/response.rs::ProteinComplexes | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/protein/response.rs::ProteinComplexes.native_total | the source's own search total before BioMCP selects and admits rows: paging
+crates/biomcp-types/src/protein/response.rs::ProteinDiseasesResult | section-holder | reply card section holding BioData UniProt disease comments and their count
 crates/biomcp-types/src/protein/response.rs::ProteinDomains | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/protein/response.rs::ProteinDomains.coordinate_note | a note BioMCP writes on how to read the spans in this reply
 crates/biomcp-types/src/protein/response.rs::ProteinDomains.native_total | the source's own search total before BioMCP selects and admits rows: paging

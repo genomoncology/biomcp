@@ -5,7 +5,7 @@ description: The 19 BioMCP 1.0.0 entities, their search and get commands,
 goal: Find which commands and sections each BioMCP entity has.
 reader: A BioMCP user or agent choosing a command
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-19
 ---
 
 BioMCP groups commands by [entity](/concepts/progressive-disclosure/#entities), the kind of record they read. Each row lists the entity's commands and the [section words](/concepts/progressive-disclosure/#sections-disclose-more) its `get` command accepts.
@@ -17,7 +17,7 @@ BioMCP groups commands by [entity](/concepts/progressive-disclosure/#entities), 
 | organization | [search organization](/reference/commands/search-organization/) |  |
 | cell-line | [cell-line assay-count](/reference/commands/cell-line-assay-count/)<br/>[search cell-line](/reference/commands/search-cell-line/)<br/>[get cell-line](/reference/commands/get-cell-line/)<br/>[cell-line](/reference/commands/cell-line/) | `names` `identity` `xrefs` `variants` `chembl` `all` |
 | gwas | [get gwas](/reference/commands/get-gwas/)<br/>[search gwas](/reference/commands/search-gwas/) | `loci` `associations` `ancestries` |
-| protein | [protein features](/reference/commands/protein-features/)<br/>[protein isoforms](/reference/commands/protein-isoforms/)<br/>[protein domains](/reference/commands/protein-domains/)<br/>[protein complexes](/reference/commands/protein-complexes/)<br/>[protein complex-members](/reference/commands/protein-complex-members/)<br/>[protein structures](/reference/commands/protein-structures/)<br/>[protein sequence](/reference/commands/protein-sequence/)<br/>[search protein](/reference/commands/search-protein/)<br/>[get protein](/reference/commands/get-protein/)<br/>[protein](/reference/commands/protein/) | `features` `domains` `isoforms` `complexes` `interactions` `chembl` `structures` `function` `sequence` `all` |
+| protein | [protein features](/reference/commands/protein-features/)<br/>[protein isoforms](/reference/commands/protein-isoforms/)<br/>[protein domains](/reference/commands/protein-domains/)<br/>[protein complexes](/reference/commands/protein-complexes/)<br/>[protein complex-members](/reference/commands/protein-complex-members/)<br/>[protein structures](/reference/commands/protein-structures/)<br/>[protein sequence](/reference/commands/protein-sequence/)<br/>[search protein](/reference/commands/search-protein/)<br/>[get protein](/reference/commands/get-protein/)<br/>[protein](/reference/commands/protein/) | `features` `domains` `isoforms` `complexes` `interactions` `chembl` `structures` `function` `diseases` `sequence` `all` |
 | phenotype | [search phenotype](/reference/commands/search-phenotype/)<br/>[get phenotype](/reference/commands/get-phenotype/) | `synonyms` `xrefs` `hierarchy` `diseases` `genes` `ancestors` |
 | pathway | [search pathway](/reference/commands/search-pathway/)<br/>[get pathway](/reference/commands/get-pathway/)<br/>[pathway genes](/reference/commands/pathway-genes/)<br/>[pathway events](/reference/commands/pathway-events/)<br/>[pathway](/reference/commands/pathway/) | `summary` `genes` `events` `all` |
 | study | [search study](/reference/commands/search-study/)<br/>[get study](/reference/commands/get-study/) | `profiles` `sample-lists` `mutations` `structural-variants` `samples` `cna` `files` `all` |

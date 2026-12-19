@@ -31,6 +31,9 @@ impl From<wire::Application> for Application {
                     .filter_map(|v| p.field("openfda.spl_set_id", Some(v)))
                     .collect()
             }),
+            brand_name: p.optional_fields("openfda.brand_name", v.brand_name),
+            #[cfg(feature = "fetch")]
+            generic_name: p.optional_fields("openfda.generic_name", v.generic_name),
         });
         Self {
             #[cfg(feature = "fetch")]

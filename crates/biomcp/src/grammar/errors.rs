@@ -353,6 +353,7 @@ fn parser_argument_refusal(
     let corrected = if registered_argument {
         parser_correction(root, path, error, args)
             .or_else(|| super::repeated::joined(root, path, error, args))
+            .or_else(|| over_limit_correction(root, command, path, error, args))
             .or_else(|| {
                 let step = super::context::without(root, path, error, args);
                 only_dropped = step.is_some();
@@ -378,6 +379,130 @@ fn parser_argument_refusal(
         prefer_argument_error: registered_argument,
         dropped: only_dropped,
     })
+}
+
+/// When a limit argument exceeds its schema maximum, offer the same command clamped to the maximum.
+fn over_limit_correction(
+    root: &Command,
+    command: &Command,
+    path: &[&str],
+    error: &clap::Error,
+    args: &[std::ffi::OsString],
+) -> Option<biomcp_types::Step> {
+    if error.kind() != ErrorKind::ValueValidation || super::context::valueless(error) {
+        return None;
+    }
+    let [verb, entity] = path else { return None };
+    let argument = invalid_argument(command, path, error)?;
+    let schema_field = match argument.get_id().as_str() {
+        "limit" | "candidate_limit" => "limit",
+        "section_limit" => "section_limit",
+        _ => return None,
+    };
+    let schema = super::validation::schema(verb, entity)?;
+    let max = schema
+        .get("properties")?
+        .get(schema_field)?
+        .get("maximum")
+        .and_then(serde_json::Value::as_u64)?;
+    let mut flags = Vec::new();
+    super::context::spellings(command, &argument.to_string(), &mut flags);
+    let clamped = clamp_limit_arg(args, &flags, max)?;
+    match super::parse(root, &clamped) {
+        Ok(parsed) => {
+            crate::fields::check(&parsed).ok()?;
+            let biomcp_query::Action::Run { request, .. } = parsed.action? else {
+                return None;
+            };
+            let action = biomcp_query::Action::Run {
+                request: request.clone(),
+                fresh: false,
+            };
+            let mut step = match action.prepare() {
+                Ok(_) => super::recovery::run(&request)?,
+                Err(err) => match super::recovery::prepared(&request, err) {
+                    UsageError::Arguments(arguments) => arguments
+                        .next
+                        .into_iter()
+                        .next()
+                        .filter(|step| !super::recovery::is_help(step))?,
+                    _ => return None,
+                },
+            };
+            crate::fields::carry_to_correction(&request, &parsed.globals.fields, &mut step);
+            Some(step)
+        }
+        Err(invalid) => {
+            // A tighter section-specific limit (such as label-history's 50 under drug-get's 200)
+            // already produces the clamped runnable step on the second parse.
+            if let Some(UsageError::Arguments(arguments)) = invalid.usage
+                && arguments.message == Some(biomcp_types::ErrorMessage::DrugSectionLimitFifty)
+            {
+                arguments
+                    .next
+                    .into_iter()
+                    .next()
+                    .filter(|step| !super::recovery::is_help(step))
+            } else {
+                None
+            }
+        }
+    }
+}
+
+/// Replace the first over-maximum limit spelling in `args` with `max`.
+fn clamp_limit_arg(
+    args: &[std::ffi::OsString],
+    flags: &[String],
+    max: u64,
+) -> Option<Vec<std::ffi::OsString>> {
+    if flags.is_empty() {
+        return None;
+    }
+    let mut clamped = args.to_vec();
+    let mut index = 0;
+    while let Some(word) = clamped.get(index) {
+        let Some(text) = word.to_str() else {
+            index += 1;
+            continue;
+        };
+        if text == "--" {
+            break;
+        }
+        if let Some((flag, value)) = flags.iter().find_map(|flag| {
+            text.strip_prefix(flag.as_str())
+                .and_then(|rest| rest.strip_prefix('='))
+                .map(|value| (flag.as_str(), value))
+        }) {
+            if value
+                .parse::<u128>()
+                .is_ok_and(|asked| asked > u128::from(max))
+            {
+                if let Some(slot) = clamped.get_mut(index) {
+                    *slot = format!("{flag}={max}").into();
+                }
+                return Some(clamped);
+            }
+            index += 1;
+            continue;
+        }
+        if flags.iter().any(|flag| flag == text) {
+            if let Some(value) = clamped.get(index + 1).and_then(|next| next.to_str())
+                && value
+                    .parse::<u128>()
+                    .is_ok_and(|asked| asked > u128::from(max))
+            {
+                if let Some(slot) = clamped.get_mut(index + 1) {
+                    *slot = max.to_string().into();
+                }
+                return Some(clamped);
+            }
+            index += 2;
+            continue;
+        }
+        index += 1;
+    }
+    None
 }
 
 fn scoped_values(

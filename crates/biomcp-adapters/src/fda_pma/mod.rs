@@ -32,7 +32,7 @@ mod map;
 pub use crate::text_parts::escaped_bytes;
 mod detail;
 pub use detail::{Records, get};
-pub use map::{fragments, header, regulatory};
+pub use map::{fragments, header, record_url, regulatory};
 
 /// Complete source policy and command declaration.
 pub(crate) mod decl;

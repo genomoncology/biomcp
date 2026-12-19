@@ -183,6 +183,7 @@ fn candidate(
     let mut candidate = super::direct::candidate(query, Source::ClinVar);
     candidate.record = SourceRecord::asked(None, &id).ok_or_else(invalid_archive)?;
     candidate.identity.ids = Box::new([id, VariantId::Vcv(vcv)]);
+    candidate.label = Box::new(archive.label.clone());
     let page = VariantAssertionsGet::from_identity(
         VariantId::Vcv(vcv),
         query.assertion_limit(AssertionSource::Clinvar),
@@ -190,7 +191,8 @@ fn candidate(
         query.clinvar_kind(),
     )
     .map_err(|_| invalid_archive())?;
-    let mut data = super::assertions::page(&page, archive.rows, archive.included_only);
+    let mut data =
+        super::assertions::page(&page, archive.rows, archive.included_only, archive.label);
     if let Some(assertion) = query.input().clinvar_assertion() {
         data.next = data.next.and_then(|next| {
             crate::next::checked(

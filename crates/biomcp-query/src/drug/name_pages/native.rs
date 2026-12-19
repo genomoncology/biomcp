@@ -68,44 +68,72 @@ pub(super) fn native_names<C>(
 }
 /// Drugs@FDA and openFDA label name lookups read every page on purpose, unlike MyChem's
 /// 250-row cap: the ranking (NDA/BLA before ANDA, then earliest approval; labels by the label
-/// rule) needs the whole set, so a lookup answers whole or fails, never partly.
+/// rule) needs the whole set, so a lookup answers whole or fails, never partly. Product
+/// matches are read first; openFDA's own brand and generic fields are read only when products
+/// yield no match.
 pub(in crate::drug::resolve) fn fda(
     cx: &Ctx<'_>,
     name: &Text,
     query: &DrugSearch,
     approvals: bool,
 ) -> (Outcome, Vec<(Rank, DrugHeader)>) {
+    native_names(cx, query, &biomcp_adapters::drugsfda::SPEC, |leg, _| {
+        let mut first = fda_pass(leg, name, approvals, false)?;
+        if !first.candidates.is_empty() {
+            return Ok(first);
+        }
+        let fallback = fda_pass(leg, name, approvals, true)?;
+        first.refusals.include(fallback.refusals);
+        first.problems.extend(fallback.problems);
+        first.candidates = fallback.candidates;
+        Ok(first)
+    })
+}
+
+fn fda_pass(
+    leg: &biomcp_fetch::Leg<'_>,
+    name: &Text,
+    approvals: bool,
+    openfda: bool,
+) -> Result<NativePage<(Rank, DrugHeader)>, NamePageError> {
     let mut pages = biomcp_adapters::drugsfda::NamePages::default();
-    native_names(
-        cx,
-        query,
-        &biomcp_adapters::drugsfda::SPEC,
-        |leg, offset| {
-            let page = biomcp_adapters::drugsfda::search_names(leg, name, 50, offset)?;
-            if let Some(message) = pages.agree(&page) {
-                return Err(NamePageError::Gap(message));
+    let mut out = NativePage {
+        candidates: Vec::new(),
+        next_offset: None,
+        problems: Vec::new(),
+        refusals: biomcp_adapters::Refusal::None,
+    };
+    let mut offset = 0u32;
+    loop {
+        let page = if openfda {
+            biomcp_adapters::drugsfda::search_openfda_names(leg, name, 50, offset)?
+        } else {
+            biomcp_adapters::drugsfda::search_names(leg, name, 50, offset)?
+        };
+        if let Some(message) = pages.agree(&page) {
+            return Err(NamePageError::Gap(message));
+        }
+        out.refusals.include(page.refusals);
+        out.problems.extend(page.problems);
+        out.candidates.extend(page.records.iter().filter_map(|row| {
+            let (rank, app, from_openfda, date) = if approvals {
+                row.approval_name_rank(name.as_str())
+            } else {
+                row.name_rank(name.as_str())
+            }?;
+            if !openfda && from_openfda != 0 {
+                return None;
             }
-            let next = offset + page.records.len() as u32;
-            Ok(NativePage {
-                candidates: page
-                    .records
-                    .iter()
-                    .filter_map(|row| {
-                        let (name, app, date) = if approvals {
-                            row.approval_name_rank(name.as_str())
-                        } else {
-                            row.name_rank(name.as_str())
-                        }?;
-                        let date = date.unwrap_or_else(|| "9999".into());
-                        Some((plain(name, app, date), row.header()))
-                    })
-                    .collect(),
-                next_offset: (next > offset && u64::from(next) < page.total).then_some(next),
-                problems: page.problems,
-                refusals: page.refusals,
-            })
-        },
-    )
+            let date = date.unwrap_or_else(|| "9999".into());
+            Some(((rank, app, from_openfda, Reverse(0), date), row.header()))
+        }));
+        let next = offset + page.records.len() as u32;
+        if next <= offset || u64::from(next) >= page.total {
+            break;
+        }
+        offset = next;
+    }
+    Ok(out)
 }
 pub(in crate::drug::resolve) fn label(
     cx: &Ctx<'_>,

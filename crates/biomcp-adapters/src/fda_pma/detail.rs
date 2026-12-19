@@ -2,11 +2,16 @@
 use super::{SPEC, raw};
 use crate::openfda::{Meta, revision_gap};
 use biodata::{DeviceSubmission, PartialDate};
-use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, Read, RequestError};
+use biomcp_fetch::{Arg, BadReply, Endpoint, Freshness, Input, Leg, Read, RequestError};
 use biomcp_types::{DiagnosticGet, DiagnosticSection, Source};
 use std::collections::BTreeSet;
 
 const NATIVE_PAGE: u32 = 100;
+const ENDPOINT: Endpoint = SPEC
+    .get("")
+    .fresh(Freshness::Days(1))
+    .bytes(10 * 1024 * 1024)
+    .json_absence();
 
 /// Checked native rows for a PMA detail reply.
 #[derive(Debug)]
@@ -31,6 +36,7 @@ pub fn get(leg: &Leg<'_>, query: &DiagnosticGet) -> Result<Records, RequestError
     }
     let reply = page(leg, query, &selector, 0, NATIVE_PAGE, None)?;
     let raw::Response::Page { meta, results } = reply else {
+        crate::openfda::date::ensure_empty(leg, &ENDPOINT);
         return Ok(mapped(vec![], None, None, None));
     };
     let conflict = identity(&results, query);
@@ -93,11 +99,6 @@ fn page(
     limit: u32,
     sorted_total: Option<u64>,
 ) -> Result<raw::Response, RequestError> {
-    let endpoint = SPEC
-        .get("")
-        .fresh(Freshness::Days(1))
-        .bytes(10 * 1024 * 1024)
-        .json_absence();
     let mut args = vec![
         ("search", Arg::Text(selector)),
         ("limit", Arg::Num(limit.into())),
@@ -107,7 +108,7 @@ fn page(
         args.push(("sort", Arg::Text("supplement_number:asc")));
     }
     leg.call(
-        &endpoint,
+        &ENDPOINT,
         Input::Params(&args),
         Read::<raw::Response>::json()
             .check(&|reply| {

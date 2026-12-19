@@ -1,0 +1,36 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL1171829%2CCHEMBL563251&only=molecule_chembl_id%2Cpref_name&limit=2&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685584,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1304,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "molecules": [
+            {
+              "molecule_chembl_id": "CHEMBL563251",
+              "pref_name": "PF-03463275"
+            },
+            {
+              "molecule_chembl_id": "CHEMBL1171829",
+              "pref_name": "BITOPERTIN"
+            }
+          ],
+          "page_meta": {
+            "limit": 2,
+            "next": null,
+            "offset": 0,
+            "previous": null,
+            "total_count": 2
+          }
+        }
+      }
+    }
+  ]
+}

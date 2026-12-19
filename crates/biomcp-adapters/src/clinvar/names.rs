@@ -142,6 +142,7 @@ fn rows<'a>(
     let mut refusals = crate::Refusal::None;
     let mut value = Vec::new();
     for (id, summary) in chosen {
+        problems.record = None;
         // An ID ClinVar lists that is not a Variation ID is refused, so the page says a row
         // is missing.
         let identity = match format!("clinvar:{id}").parse::<ClinVarVariationId>() {
@@ -158,7 +159,8 @@ fn rows<'a>(
             refusals = crate::Refusal::Refused;
             continue;
         };
-        let label = problems.optional("title", Some(crate::mapped::source_text(&summary.title)));
+        problems.record = Some(record_id.clone());
+        let label = summary.variation_title(&mut problems);
         value.push(VariantHeader {
             identity: {
                 let mut record = Variant::default();
@@ -171,11 +173,7 @@ fn rows<'a>(
                 record
             },
             requested: None,
-            label: Box::new({
-                let mut record = biodata::ClinvarVariationTitle::default();
-                record.label = label;
-                record
-            }),
+            label: Box::new(label),
             transcripts: Box::default(),
             source: Source::ClinVar,
             record: SourceRecord::unstated(record_id, None),

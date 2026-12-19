@@ -1,6 +1,7 @@
 # 1595 — Name ClinVar variants in search and keep UniProt's isoform transcripts and disease notes
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: d54a15e3950934edc8eaf18cdc59ed32e2031ffa
 
 ## Outcome
 

@@ -172,7 +172,9 @@ pub use map::{molecule_card, molecule_header};
 
 pub use cell::{CellPage, assay_count, cells, release};
 mod target;
-pub use target::{TARGET_COUNTS, canonical, protein_targets};
+mod target_mechanisms;
+pub use target::{ORGANISM, TARGET_COUNTS, TARGET_TYPE, canonical, protein_targets};
+pub use target_mechanisms::{molecule_names, target_mechanisms_page, targets_mechanisms_batch};
 
 /// Complete source policy and command declaration.
 pub(crate) mod decl;

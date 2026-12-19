@@ -1368,6 +1368,17 @@ Checked ClinVar review status codes.
 
 Values: `practice_guideline`, `expert_panel`, `criteria_provided_multiple_submitters_no_conflicts`, `criteria_provided_conflicting_classifications`, `criteria_provided_multiple_submitters`, `criteria_provided_single_submitter`, `no_assertion_criteria_provided`, `no_classification_provided`, `no_classification_for_the_individual_variant`.
 
+### Reply_ClinvarSummaryClassification
+
+One classification from a ClinVar variation summary.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `classification` | [Reply_Text](#reply_text) | Conclusion in ClinVar's own words. |
+| `domain` | [Reply_ClinvarClassificationCode](#reply_clinvarclassificationcode) | Whether ClinVar reports germline significance, somatic clinical impact or oncogenicity. |
+| `evaluated` | [Reply_PublisherDate](#reply_publisherdate) or null | Date ClinVar gives for the last evaluation of this conclusion. Optional. |
+| `review_status` | [Reply_Text](#reply_text) or null | Review wording that accompanies this conclusion. Optional. |
+
 ### Reply_ClinVarVariationId
 
 A ClinVar variation record, which may represent a compound.
@@ -4540,6 +4551,7 @@ Read source protein cards; a symbol returns candidates without choosing a protei
 | `input` | list of [Reply_ProteinInput](#reply_proteininput) | Source accessions or gene symbols, preserving caller order. |
 | `section` | list of [Reply_ProteinSection](#reply_proteinsection) | Select native sections or all bounded first pages; function keeps one whole text record. Optional. |
 | `section_limit` | integer (uint32) | First-page row limit; function keeps one whole native text record and does not page its paragraphs. Optional. |
+| `section_offset` | integer (uint32) | Zero-based row offset when paging one protein's `chembl` mechanisms. Optional. |
 
 ### Reply_ProteinHeader
 
@@ -4573,6 +4585,7 @@ One source alternative-product row; all stated identifiers stay together.
 | `sequence_ids` | list of [Reply_Text](#reply_text) | Source VSP sequence identifiers. Optional. |
 | `sequence_status` | [Reply_ProteinIsoformStatus](#reply_proteinisoformstatus) or null | How UniProt identifies the isoform's sequence, such as the displayed sequence or an external sequence. Optional. |
 | `synonyms` | list of [Reply_Text](#reply_text) | Every source synonym. Optional. |
+| `transcripts` | list of [Reply_ProteinIsoformTranscript](#reply_proteinisoformtranscript) | Transcript cross-references UniProt assigns to this isoform. Optional. |
 | `unlisted_sequence_status` | string or null | Sequence status outside the listed statuses, kept as the source wrote it while<br />sequence_status stays empty. Optional. |
 
 ### Reply_ProteinIsoformStatus
@@ -4580,6 +4593,16 @@ One source alternative-product row; all stated identifiers stay together.
 How UniProt identifies a sequence for an alternative isoform.
 
 Values: `Displayed`, `Described`, `External`.
+
+### Reply_ProteinIsoformTranscript
+
+A versioned transcript that UniProt links to a protein isoform.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `database` | [Reply_Text](#reply_text) | Database that issued the accessions, such as RefSeq or Ensembl. |
+| `protein_id` | [Reply_Text](#reply_text) or null | Protein accession from the same cross-reference, when supplied. Optional. |
+| `transcript` | [Reply_TranscriptId](#reply_transcriptid) | Transcript accession including its version. |
 
 ### Reply_ProteinMemberSignature
 
@@ -4619,9 +4642,10 @@ Named protein sections; all expands to bounded first pages.
 | `isoforms` | Native alternative products. |
 | `complexes` | Exact human Complex Portal complex headers. |
 | `interactions` | STRING partners with combined scores of 0.4 or higher. |
-| `chembl` | ChEMBL single-protein target with its assay and activity totals. |
+| `chembl` | ChEMBL human single-protein target with assay and activity totals and curated drug mechanisms. |
 | `structures` | Native structure cross-reference links. |
 | `function` | One whole native function text record with all source paragraphs. |
+| `diseases` | UniProt disease notes, including free-text comments without a disease accession. |
 | `sequence` | Direct exact-identity sequence and audit metadata. |
 | `all` | Bounded first page of every named section. |
 
@@ -6166,7 +6190,9 @@ One source-ordered page, with native record and classification boundaries intact
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `assertions` | list of [Reply_VariantAssertion](#reply_variantassertion) | Source assertion rows in native order. Optional. |
+| `classifications` | list of [Reply_ClinvarSummaryClassification](#reply_clinvarsummaryclassification) | Conclusions reported separately for each classification domain. Optional. |
 | `included_only` | [Reply_ClinvarIncluded](#reply_clinvarincluded) or null | ClinVar record that appears only as a member of other variations. Optional. |
+| `label` | [Reply_Text](#reply_text) or null | The variation's name as ClinVar gives it, including range records that have no small-variant HGVS; absent when ClinVar gives none. Optional. |
 | `next` | [Reply_VariantAssertionsGet](#reply_variantassertionsget) or null | Typed continuation preserving source and selectors. Optional. |
 | `page` | [Reply_PageInfo](#reply_pageinfo) | Page bounds over native rows. |
 | `total` | integer (uint64) | Rows in the whole section, equal to `page.total`; the count to report (1026). Optional. |
@@ -6291,6 +6317,7 @@ Consumer identity header with an exact source selection and compact annotation e
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `classifications` | list of [Reply_ClinvarSummaryClassification](#reply_clinvarsummaryclassification) | Conclusions reported separately for each classification domain. Optional. |
 | `component_terms` | list of [Reply_ComponentLabel](#reply_componentlabel) | Terms for carried component identifiers on this consumer header. Optional. |
 | `identity` | [Reply_Variant](#reply_variant) | Source-qualified variant entity. |
 | `label` | [Reply_Text](#reply_text) or null | The variation's name as ClinVar gives it, including range records that have no small-variant HGVS; absent when ClinVar gives none. Optional. |

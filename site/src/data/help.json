@@ -1375,7 +1375,7 @@
         "get",
         "protein"
       ],
-      "description": "Get protein details and source annotations. Sources: chembl, complex-portal, hgnc, interpro, string-db, uniprot.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit; --section-limit is the same option.",
+      "description": "Get protein details and source annotations. Sources: chembl, complex-portal, hgnc, interpro, string-db, uniprot.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.",
       "reply_schemas": [
         "biomcp.protein-card/14",
         "biomcp.protein-function/5"
@@ -1404,6 +1404,7 @@
             "chembl",
             "structures",
             "function",
+            "diseases",
             "sequence",
             "all"
           ]
@@ -1416,6 +1417,14 @@
           "required": false,
           "minimum": 1,
           "maximum": 25
+        },
+        {
+          "name": "--section-offset",
+          "default": "0",
+          "description": "Zero-based row offset when paging one protein's `chembl` mechanisms. Value form: integer; example: --section-offset 2.",
+          "value_type": "integer",
+          "required": false,
+          "minimum": 0
         }
       ],
       "sections": [
@@ -1441,7 +1450,7 @@
         },
         {
           "word": "chembl",
-          "description": "ChEMBL single-protein target with its assay and activity totals."
+          "description": "ChEMBL human single-protein target with assay and activity totals and curated drug mechanisms."
         },
         {
           "word": "structures",
@@ -1450,6 +1459,10 @@
         {
           "word": "function",
           "description": "One whole source function text record with all source paragraphs."
+        },
+        {
+          "word": "diseases",
+          "description": "UniProt disease notes, including free-text comments without a disease accession."
         },
         {
           "word": "sequence",
@@ -6418,7 +6431,7 @@
         },
         {
           "name": "--coding",
-          "description": "Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional. Value form: string; example: --coding 'c.333G>T'.",
+          "description": "Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional. Value form: string; example: --coding 'c.3028G>A'.",
           "value_type": "string",
           "required": false
         },
@@ -9461,7 +9474,7 @@
         "help",
         "relations"
       ],
-      "description": "Follow source relationships through a named get section or a search filter. These links retrieve source records without deciding their clinical meaning.\nadverse-event -> drug (get section drugs)\nauthor -> article (search --author)\nbiomarker -> diagnostic (search --biomarker)\ncell-line -> variant (get section variants)\ndiagnostic -> gene (get section genes)\ndisease -> article (search --disease), cell-line (search --disease), gene (get section genes), phenotype (get section phenotypes)\ndrug -> adverse-event (search --drug), article (search --drug), pgx (search --drug)\ngene -> article (search --gene), cell-line (search --gene), diagnostic (search --gene), diagnostic (search --gene-id), gwas (search --gene), pathway (get section pathways), pathway (search --gene), pgx (search --gene), protein (get section protein), protein (search --gene), trial (search --gene), variant (search --gene)\npathway -> gene (get section genes)\nphenotype -> disease (get section diseases), disease (search --phenotype), gene (get section genes)\nprotein -> cell-line (search --protein), variant (search --protein)\nstudy -> gwas (search --study)\ntrial -> disease (get section diseases)\nvariant -> article (search --variant), gwas (get section gwas), gwas (search --variant), pgx (search --variant), trial (search --variant)",
+      "description": "Follow source relationships through a named get section or a search filter. These links retrieve source records without deciding their clinical meaning.\nadverse-event -> drug (get section drugs)\nauthor -> article (search --author)\nbiomarker -> diagnostic (search --biomarker)\ncell-line -> variant (get section variants)\ndiagnostic -> gene (get section genes)\ndisease -> article (search --disease), cell-line (search --disease), gene (get section genes), phenotype (get section phenotypes)\ndrug -> adverse-event (search --drug), article (search --drug), pgx (search --drug)\ngene -> article (search --gene), cell-line (search --gene), diagnostic (search --gene), diagnostic (search --gene-id), gwas (search --gene), pathway (get section pathways), pathway (search --gene), pgx (search --gene), protein (get section protein), protein (search --gene), trial (search --gene), variant (search --gene)\npathway -> gene (get section genes)\nphenotype -> disease (get section diseases), disease (search --phenotype), gene (get section genes)\nprotein -> cell-line (search --protein), disease (get section diseases), variant (search --protein)\nstudy -> gwas (search --study)\ntrial -> disease (get section diseases)\nvariant -> article (search --variant), gwas (get section gwas), gwas (search --variant), pgx (search --variant), trial (search --variant)",
       "reply_schemas": [
         "biomcp.help/7"
       ]

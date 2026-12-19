@@ -98,6 +98,54 @@
       "kept_whole": true,
       "retrieved": "2026-11-17",
       "note": "recorded live in pm job j42236 (biomcp --record)"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=O75417&target_type=SINGLE%20PROTEIN&organism=Homo%20sapiens&limit=5&offset=0",
+      "sha256": "2481468075732f0de5135e242f4f1410f55d1cc073062bb67190c6261ee53156",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=P09874&target_type=SINGLE%20PROTEIN&organism=Homo%20sapiens&limit=5&offset=0",
+      "sha256": "05f8a6b58d3e5e066717277fc762cc24215367718b99acb4a0faf5658e29b1ba",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=Q8N726&target_type=SINGLE%20PROTEIN&organism=Homo%20sapiens&limit=5&offset=0",
+      "sha256": "fcebd06140e9f66dee2f5e77b033b8fc6db1f3cf9cb4399d4a91ca875835c404",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id__in=CHEMBL3105%2CCHEMBL6025&limit=1000&offset=0",
+      "sha256": "7daa9d5dfecd6c60bc418168ca392ca4adb1a66d5055d4bda479458a3c9f066f",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL6025&limit=5&offset=0",
+      "sha256": "039fab27824d8462823adb6383636af12714419d6f1d2ec8abd70dd9d7041816",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL1094636%2CCHEMBL3137318%2CCHEMBL3137320%2CCHEMBL3644587%2CCHEMBL3989922&only=molecule_chembl_id%2Cpref_name&limit=5&offset=0",
+      "sha256": "7f098921003ab427e449850ee17a77593bcc121ad499e666145a1dd4abd467b8",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
     }
   ]
 }

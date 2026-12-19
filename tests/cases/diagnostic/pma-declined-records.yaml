@@ -30,8 +30,9 @@ steps:
     expect:
       /status: absent
       /sources/0/state: ok
+      /sources/0/notices/0/data_date: '2026-12-07'
       /sources/0/notices/*/message:
-        includes: "FDA PMA has no supplement S999 for P170019. List existing supplements with: get diagnostic P170019 supplements --source fda-pma"
+        includes: "Supplement S999 for P170019 is not in openFDA's copy dated 2026-12-07; a later decision may not be there yet. Check FDA's record at https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm?ID=P170019S999. List existing supplements with: get diagnostic P170019 supplements --source fda-pma"
       /next/0/kind: configure
       /next/0/args: [get, diagnostic, P170019, supplements, --source, fda-pma]
   - run: [get, diagnostic, P170019, --source, fda-pma, --supplement, S01]

@@ -333,24 +333,29 @@ fn missing(
         dropped,
     )
 }
-fn read(
-    cx: &Ctx<'_>,
+type FetchedAssertions = (
+    (
+        Vec<biomcp_types::VariantAssertion>,
+        Option<biomcp_types::SourceRecord>,
+        biodata::ClinvarVariationTitle,
+    ),
+    Option<biodata::ClinvarIncluded>,
+    Vec<biomcp_types::Problem>,
+    biomcp_adapters::Refusal,
+);
+
+fn fetch_source(
+    leg: &biomcp_fetch::Leg<'_>,
     query: &VariantAssertionsGet,
-    deadline: Deadline<'_>,
-) -> super::sections::Result<VariantAssertions> {
-    let spec = match query.source() {
-        AssertionSource::Clinvar => &biomcp_adapters::clinvar::SPEC,
-        AssertionSource::Erepo => &biomcp_adapters::erepo::SPEC,
-    };
-    let leg = cx.fetch.leg(spec, deadline).fresh(cx.fresh);
+) -> Result<FetchedAssertions, biomcp_fetch::RequestError> {
     let native = query.input().source_id();
     let input = native.as_ref();
     let selection = query
         .assertion()
         .map(|id| (id, query.version().map(|v| v.as_str())));
-    let result = match query.source() {
+    match query.source() {
         AssertionSource::Clinvar => biomcp_adapters::clinvar::assertions(
-            &leg,
+            leg,
             input.strip_prefix("clinvar:").unwrap_or(input),
             query.input().versioned_vcv(),
             selection,
@@ -363,15 +368,40 @@ fn read(
                 Err(_) => biomcp_types::SourceRecord::asked(None, input),
             };
             (
-                (mapped.value.rows, record),
+                (mapped.value.rows, record, mapped.value.label),
                 mapped.value.included_only,
                 mapped.problems,
                 mapped.refusals,
             )
         }),
-        AssertionSource::Erepo => biomcp_adapters::erepo::assertions(&leg, input, selection)
-            .map(|mapped| ((mapped.value, None), None, mapped.problems, mapped.refusals)),
+        AssertionSource::Erepo => {
+            biomcp_adapters::erepo::assertions(leg, input, selection).map(|mapped| {
+                (
+                    (
+                        mapped.value,
+                        None,
+                        biodata::ClinvarVariationTitle::default(),
+                    ),
+                    None,
+                    mapped.problems,
+                    mapped.refusals,
+                )
+            })
+        }
+    }
+}
+
+fn read(
+    cx: &Ctx<'_>,
+    query: &VariantAssertionsGet,
+    deadline: Deadline<'_>,
+) -> super::sections::Result<VariantAssertions> {
+    let spec = match query.source() {
+        AssertionSource::Clinvar => &biomcp_adapters::clinvar::SPEC,
+        AssertionSource::Erepo => &biomcp_adapters::erepo::SPEC,
     };
+    let leg = cx.fetch.leg(spec, deadline).fresh(cx.fresh);
+    let result = fetch_source(&leg, query);
     let error = result.as_ref().err().copied();
     let mut outcome = status::source(spec.source, leg.finish(), error);
     if spec.source == biomcp_types::Source::Erepo {
@@ -380,10 +410,10 @@ fn read(
     let mut dropped = false;
     let mut problems = Vec::new();
     let section = match result {
-        Ok(((rows, record), included_only, mapped_problems, refusals)) => {
+        Ok(((rows, record, label), included_only, mapped_problems, refusals)) => {
             dropped = refusals == biomcp_adapters::Refusal::Refused;
             problems = mapped_problems;
-            let data = page(query, rows, included_only);
+            let data = page(query, rows, included_only, label);
             if data.page.total == 0 && data.included_only.is_none() {
                 // An empty section names the archive ClinVar served, as the archive route's does;
                 // with no archive there is no such variation (1416).
@@ -435,6 +465,7 @@ pub(super) fn page(
     query: &VariantAssertionsGet,
     mut rows: Vec<VariantAssertion>,
     included_only: Option<ClinvarIncluded>,
+    label: biodata::ClinvarVariationTitle,
 ) -> VariantAssertions {
     if let Some(id) = query.assertion() {
         let id = id.to_string();
@@ -487,6 +518,7 @@ pub(super) fn page(
     let returned = rows.len() as u32;
     VariantAssertions {
         total,
+        label: Box::new(label),
         assertions: rows.into(),
         included_only,
         page: PageInfo {
@@ -503,6 +535,7 @@ pub(super) fn page(
 fn empty(query: &VariantAssertionsGet) -> VariantAssertions {
     VariantAssertions {
         total: 0,
+        label: Box::default(),
         assertions: Box::default(),
         included_only: None,
         page: PageInfo {

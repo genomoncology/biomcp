@@ -1,10 +1,12 @@
 use super::sections_raw as raw;
 use crate::mapped::Problems;
 use biodata::{
-    Attribution, Bound, ProteinAudit, ProteinCoordinateConvention, ProteinFeature, ProteinFunction,
-    ProteinIsoform, ProteinIsoformStatus, ProteinSequenceAvailability, ProteinStructureRef, Term,
-    Text, UncertainSpan0, UniProtFeature, UniProtIsoform,
+    Attribution, Bound, ProteinAudit, ProteinCoordinateConvention, ProteinDiseaseComment,
+    ProteinFeature, ProteinFunction, ProteinIsoform, ProteinIsoformStatus,
+    ProteinIsoformTranscript, ProteinSequenceAvailability, ProteinStructureProperty,
+    ProteinStructureRef, Term, Text, TranscriptId, UncertainSpan0, UniProtFeature, UniProtIsoform,
 };
+use std::collections::BTreeMap;
 
 pub(super) fn evidence(rows: Vec<raw::Evidence>, p: &mut Problems) -> Box<[Text]> {
     rows.into_iter()
@@ -116,45 +118,21 @@ pub(super) fn features(
 }
 pub(super) fn comments(
     rows: Vec<raw::Comment>,
+    isoform_transcripts: &BTreeMap<UniProtIsoform, Vec<ProteinIsoformTranscript>>,
     _id: &UniProtIsoform,
     p: &mut Problems,
-) -> (Vec<ProteinIsoform>, Vec<ProteinFunction>) {
+) -> (
+    Vec<ProteinIsoform>,
+    Vec<ProteinFunction>,
+    Vec<ProteinDiseaseComment>,
+) {
     let mut isoforms = Vec::new();
     let mut function = Vec::new();
+    let mut diseases = Vec::new();
     for row in rows {
         if row.comment_type == "ALTERNATIVE PRODUCTS" {
             for r in p.fields("isoforms", row.isoforms) {
-                let name = p
-                    .field("isoforms.name", r.name)
-                    .and_then(|n| p.source_field("isoforms.name", n.value));
-                let synonyms = p
-                    .fields("isoforms.synonyms", r.synonyms)
-                    .into_iter()
-                    .filter_map(|v| p.source_field("isoforms.synonyms", v.value))
-                    .collect();
-                let sequence_ids = p
-                    .fields("isoforms.sequenceIds", r.sequence_ids)
-                    .into_iter()
-                    .map(Into::into)
-                    .collect();
-                // A status outside UniProt's published list is kept as written.
-                let status = p.field("isoforms.isoformSequenceStatus", r.isoform_sequence_status);
-                let (sequence_status, unlisted_sequence_status) =
-                    match status.as_deref().map(str::parse::<ProteinIsoformStatus>) {
-                        None => (None, None),
-                        Some(Ok(listed)) => (Some(listed), None),
-                        Some(Err(_)) => (None, status),
-                    };
-                isoforms.push({
-                    let mut record = ProteinIsoform::new(ProteinSequenceAvailability::NotChecked);
-                    record.ids = p.fields("isoforms.isoformIds", r.isoform_ids);
-                    record.name = name;
-                    record.synonyms = synonyms;
-                    record.sequence_status = sequence_status;
-                    record.unlisted_sequence_status = unlisted_sequence_status;
-                    record.sequence_ids = sequence_ids;
-                    record
-                });
+                isoforms.push(isoform(r, isoform_transcripts, p));
             }
         } else if row.comment_type == "FUNCTION" {
             let molecule = p.source_field("function.molecule", row.molecule);
@@ -167,17 +145,74 @@ pub(super) fn comments(
                     record
                 });
             }
+        } else if row.comment_type == "DISEASE"
+            && let Some(comment) = super::diseases_map::disease_comment(row, p)
+        {
+            diseases.push(comment);
         }
     }
-    (isoforms, function)
+    (isoforms, function, diseases)
 }
-pub(super) fn structures(
+
+fn isoform(
+    r: raw::Isoform,
+    isoform_transcripts: &BTreeMap<UniProtIsoform, Vec<ProteinIsoformTranscript>>,
+    p: &mut Problems,
+) -> ProteinIsoform {
+    let name = p
+        .field("isoforms.name", r.name)
+        .and_then(|n| p.source_field("isoforms.name", n.value));
+    let synonyms = p
+        .fields("isoforms.synonyms", r.synonyms)
+        .into_iter()
+        .filter_map(|v| p.source_field("isoforms.synonyms", v.value))
+        .collect();
+    let sequence_ids = p
+        .fields("isoforms.sequenceIds", r.sequence_ids)
+        .into_iter()
+        .map(Into::into)
+        .collect();
+    // A status outside UniProt's published list is kept as written.
+    let status = p.field("isoforms.isoformSequenceStatus", r.isoform_sequence_status);
+    let (sequence_status, unlisted_sequence_status) =
+        match status.as_deref().map(str::parse::<ProteinIsoformStatus>) {
+            None => (None, None),
+            Some(Ok(listed)) => (Some(listed), None),
+            Some(Err(_)) => (None, status),
+        };
+    let ids = p.fields("isoforms.isoformIds", r.isoform_ids);
+    let mut transcripts = Vec::new();
+    for id in &ids {
+        if let Some(rows) = isoform_transcripts.get(id) {
+            for row in rows {
+                if !transcripts.contains(row) {
+                    transcripts.push(row.clone());
+                }
+            }
+        }
+    }
+    let mut record = ProteinIsoform::new(ProteinSequenceAvailability::NotChecked);
+    record.ids = ids;
+    record.name = name;
+    record.synonyms = synonyms;
+    record.sequence_status = sequence_status;
+    record.unlisted_sequence_status = unlisted_sequence_status;
+    record.sequence_ids = sequence_ids;
+    record.transcripts = transcripts.into();
+    record
+}
+
+pub(super) fn cross_references(
     rows: Vec<raw::CrossReference>,
     p: &mut Problems,
-) -> Vec<ProteinStructureRef> {
-    rows.into_iter()
-        .filter(|r| r.database.as_str() == "PDB")
-        .map(|r| {
+) -> (
+    Vec<ProteinStructureRef>,
+    BTreeMap<UniProtIsoform, Vec<ProteinIsoformTranscript>>,
+) {
+    let mut structures = Vec::new();
+    let mut transcripts: BTreeMap<UniProtIsoform, Vec<ProteinIsoformTranscript>> = BTreeMap::new();
+    for r in rows {
+        if r.database.as_str() == "PDB" {
             let mut record = ProteinStructureRef::new(r.database, r.id);
             record.url = p.optional(
                 "structures.url",
@@ -187,7 +222,49 @@ pub(super) fn structures(
                 ))),
             );
             record.properties = p.fields("structures.properties", r.properties);
-            record
-        })
-        .collect()
+            structures.push(record);
+        } else if let Some(isoform_id) = p.field("uniProtKBCrossReferences.isoformId", r.isoform_id)
+            && let Some(row) = isoform_transcript(r.database, r.id, r.properties, p)
+        {
+            let list = transcripts.entry(isoform_id).or_default();
+            if !list.contains(&row) {
+                list.push(row);
+            }
+        }
+    }
+    (structures, transcripts)
+}
+
+fn isoform_transcript(
+    database: Text,
+    id: Text,
+    properties: Option<crate::raw::Field<Vec<crate::raw::Field<ProteinStructureProperty>>>>,
+    p: &mut Problems,
+) -> Option<ProteinIsoformTranscript> {
+    let props = p.fields("uniProtKBCrossReferences.properties", properties);
+    let (transcript_text, protein_id) = match database.as_str() {
+        "RefSeq" => (
+            prop(&props, "NucleotideSequenceId")?,
+            (id.as_str() != "-").then_some(id),
+        ),
+        "Ensembl" | "MANE-Select" => (id, prop(&props, "ProteinId")),
+        _ => return None,
+    };
+    let transcript = p.optional(
+        "isoforms.transcripts.transcript",
+        Some(transcript_text.as_str().parse::<TranscriptId>()),
+    )?;
+    p.optional(
+        "isoforms.transcripts",
+        Some(ProteinIsoformTranscript::new(
+            database, transcript, protein_id,
+        )),
+    )
+}
+
+fn prop(props: &[ProteinStructureProperty], key: &str) -> Option<Text> {
+    props
+        .iter()
+        .find(|prop| prop.key.as_str() == key && prop.value.as_str() != "-")
+        .map(|prop| prop.value.clone())
 }

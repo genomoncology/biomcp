@@ -16,11 +16,16 @@ pub(super) struct Application {
     /// Optional source-supplied cross references.
     pub openfda: Option<Field<OpenFda>>,
 }
-/// Source-given label links, without an inferred product association.
+/// Source-given label links and fallback names, without an inferred product association.
 #[derive(Debug, Deserialize)]
 pub(super) struct OpenFda {
     /// Complete explicit SPL set identifiers.
     pub spl_set_id: Option<Field<Vec<Field<DrugId>>>>,
+    /// Source-supplied brand names.
+    pub brand_name: Option<Field<Vec<Field<NativeText>>>>,
+    /// Source-supplied generic names.
+    #[cfg(feature = "fetch")]
+    pub generic_name: Option<Field<Vec<Field<NativeText>>>>,
 }
 /// One native product, independent of application history.
 #[derive(Debug, Deserialize)]

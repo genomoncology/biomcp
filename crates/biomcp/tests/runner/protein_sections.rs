@@ -5,13 +5,25 @@ use libtest_mimic::Trial;
 use serde_json::{Value, json};
 use std::{fs, path::Path};
 mod boundaries;
+mod chembl_mechanisms;
 
 pub(super) fn trials() -> Vec<Trial> {
     // The peer checks exact source coordinates, bound page identities and request counts after section continuations.
-    vec![transcript_trial(
-        crate::runner::pool_contract::FEATURES.0,
-        || boundaries::features().map_err(Into::into),
-    )]
+    vec![
+        transcript_trial(crate::runner::pool_contract::FEATURES.0, || {
+            boundaries::features().map_err(Into::into)
+        }),
+        transcript_trial("protein-chembl/mechanisms-single-and-paging", || {
+            chembl_mechanisms::single_and_paging().map_err(Into::into)
+        }),
+        transcript_trial(
+            "protein-chembl/mechanisms-failed-distinct-from-zero",
+            || chembl_mechanisms::failed_mechanisms_distinct_from_zero().map_err(Into::into),
+        ),
+        transcript_trial("protein-chembl/mechanisms-fourteen-proteins", || {
+            chembl_mechanisms::fourteen_proteins_in_one_call().map_err(Into::into)
+        }),
+    ]
 }
 fn setup(stub: &Stub) -> Result<Environment, String> {
     let env = Environment::new().map_err(|e| e.to_string())?;

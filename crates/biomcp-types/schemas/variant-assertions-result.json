@@ -896,6 +896,46 @@
       ],
       "type": "string"
     },
+    "Reply_ClinvarSummaryClassification": {
+      "description": "One classification from a ClinVar variation summary.",
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Conclusion in ClinVar's own words."
+        },
+        "domain": {
+          "$ref": "#/$defs/Reply_ClinvarClassificationCode",
+          "description": "Whether ClinVar reports germline significance, somatic clinical impact or oncogenicity."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date ClinVar gives for the last evaluation of this conclusion."
+        },
+        "review_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Review wording that accompanies this conclusion."
+        }
+      },
+      "required": [
+        "domain",
+        "classification"
+      ],
+      "type": "object"
+    },
     "Reply_CopyOrigin": {
       "description": "Where BioMCP obtained the copy used in the answer.",
       "enum": [
@@ -3731,6 +3771,13 @@
           },
           "type": "array"
         },
+        "classifications": {
+          "description": "Conclusions reported separately for each classification domain.",
+          "items": {
+            "$ref": "#/$defs/Reply_ClinvarSummaryClassification"
+          },
+          "type": "array"
+        },
         "included_only": {
           "anyOf": [
             {
@@ -3741,6 +3788,17 @@
             }
           ],
           "description": "ClinVar record that appears only as a member of other variations."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The variation's name as ClinVar gives it, including range records that have no small-variant HGVS; absent when ClinVar gives none."
         },
         "next": {
           "anyOf": [

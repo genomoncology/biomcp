@@ -527,6 +527,27 @@ fn signal_index_and_quarter_table_become_signals() -> Result<(), Failure> {
         fda_signals::to_signals(&index, "/drugs/not-a-linked-report", &table).is_err(),
         "an address the index does not link is refused"
     );
+    let dated_table = concat!(
+        "<table><tr><th>Product Name</th><th>Potential Signal</th>",
+        "<th>Additional Information(as of&nbsp;June 4, 2026)</th></tr>",
+        "<tr><td>Drug A</td><td>Signal A</td><td>FDA is evaluating.</td></tr>",
+        "<tr><td>Drug B</td><td>Signal B</td><td></td></tr></table>",
+    );
+    let dated = record(fda_signals::to_signals(
+        &index,
+        url,
+        dated_table.as_bytes(),
+    )?)?;
+    assert_eq!(
+        dated.pointer("/0/additional_information"),
+        Some(&Value::from("FDA is evaluating. (as of June 4, 2026)")),
+        "{dated:#}"
+    );
+    assert_eq!(
+        dated.pointer("/1/additional_information"),
+        Some(&Value::from("as of June 4, 2026")),
+        "{dated:#}"
+    );
     Ok(())
 }
 

@@ -1,0 +1,95 @@
+{
+  "projection": "None: the UniProt and ChEMBL replies are kept whole.",
+  "sha256": "SHA-256 of each original reply body serialized as compact JSON",
+  "licenses": "UniProt CC BY 4.0 (https://www.uniprot.org/help/license); ChEMBL CC BY-SA 3.0 (https://chembl.github.io/chembl-licensing/), attribution: ChEMBL, EMBL-EBI, replies unchanged.",
+  "originals": [
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/P48067.json",
+      "sha256": "1f4879189c2c72d44ac139336ec8625e70d2e0cfa61c69a3a38397b8020d6598",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=P48067&target_type=SINGLE%20PROTEIN&organism=Homo%20sapiens&limit=5&offset=0",
+      "sha256": "bb4611a0f23a5b7e4f9e85640f62b688131220e44de03f74d86a4050948d940e",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=P48067&target_type=SINGLE%20PROTEIN&organism=Homo%20sapiens&limit=2&offset=0",
+      "sha256": "7d15a06281f1564a4d99d9079b3eb546a24ec7d8b597672a205b041eb898c9ab",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay.json?target_chembl_id=CHEMBL2337&limit=1&offset=0",
+      "sha256": "8091abd50ddf51878049c886425cf5fc47059179e3072169c4ec2f0dffbdba5f",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL2337&limit=1&offset=0",
+      "sha256": "420df15eac1a9062dfb4a7523ffb982b1fe69b9ae1423db00cf5d408a1a89c34",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL2337&limit=5&offset=0",
+      "sha256": "f77dbc70fbe239bd7fb586a09724e79002a7355f1848e811ccb4cd3c6b98ffa8",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL1171829%2CCHEMBL4228124%2CCHEMBL563251&only=molecule_chembl_id%2Cpref_name&limit=3&offset=0",
+      "sha256": "3fe2c70c03ea2bd2623bca63d56baad04718ab8dee1e11d36b49f99d509fb7fc",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL2337&limit=2&offset=0",
+      "sha256": "0c0103d059696f2f00920292158269fb97a215028db9048a715056c7143bb899",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL1171829%2CCHEMBL563251&only=molecule_chembl_id%2Cpref_name&limit=2&offset=0",
+      "sha256": "d9a7f22b1536f29f7fa273a827a3f45a129e7289278aef6cb3bb4ff18195d07b",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL2337&limit=2&offset=2",
+      "sha256": "888c9bc6f6e2e5fa9fdbfde00a366e860d0d8cce695a2126fa416526570ea06e",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL4228124&only=molecule_chembl_id%2Cpref_name&limit=1&offset=0",
+      "sha256": "df178cbbff78be386a1df47922e94044dff8f4e205f6d47c3ce43047c6130e7f",
+      "status": 200,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "recorded live for ticket 1592"
+    }
+  ]
+}

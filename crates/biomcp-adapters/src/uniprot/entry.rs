@@ -3,6 +3,7 @@ use super::SPEC;
 use biodata::{ProteinAudit, ProteinHeader, UniProtIsoform};
 use biomcp_fetch::{Freshness, RequestError};
 use serde::{Deserialize, Serialize};
+mod diseases_map;
 mod lookup;
 pub use lookup::{Lookup, Scope, lookup};
 pub(super) mod map;
@@ -24,6 +25,8 @@ pub struct Entry {
     pub structures: Vec<biodata::ProteinStructureRef>,
     /// Complete source paragraphs with their own evidence.
     pub function: Vec<biodata::ProteinFunction>,
+    /// Native UniProt disease comments, including note-only comments without a disease accession.
+    pub diseases: Vec<biodata::ProteinDiseaseComment>,
     /// Direct displayed sequence, when supplied by the entry.
     pub sequence: Option<biodata::ProteinSequence>,
 }

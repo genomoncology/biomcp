@@ -259,7 +259,7 @@ pub(super) fn next(arguments: &mut biomcp_types::UsageArguments, corrected: Opti
     }
 }
 
-fn is_help(step: &Step) -> bool {
+pub(super) fn is_help(step: &Step) -> bool {
     step.args
         .first()
         .is_some_and(|word| word.as_ref() == "help")

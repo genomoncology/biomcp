@@ -173,16 +173,18 @@ pub fn search(leg: &Leg<'_>, query: &VariantSearch) -> Result<SearchPage, Reques
         )?
         .value;
     let page = reply.esearchresult;
-    let summaries = if query.clinvar_gene_listing() {
-        Some(summaries(leg, &ids(&page))?)
-    } else {
-        None
-    };
     let matched = query
         .uses_synonymous_selector()
         .then(|| super::synonymous::matches(leg, &ids(&page), query))
         .transpose()?;
-    Ok(mapped_page(page, summaries, matched.as_ref()))
+    let summary_ids = summary_ids(&page, matched.as_ref());
+    let summaries = summaries(leg, &summary_ids)?;
+    Ok(mapped_page(
+        page,
+        &summaries,
+        matched.as_ref(),
+        query.clinvar_gene_listing(),
+    ))
 }
 
 fn ids(page: &Page) -> Vec<Box<str>> {
@@ -193,7 +195,22 @@ fn ids(page: &Page) -> Vec<Box<str>> {
         .collect()
 }
 
-fn mapped_page(page: Page, summaries: Option<Summaries>, matched: Option<&Matches>) -> SearchPage {
+fn summary_ids(page: &Page, matched: Option<&Matches>) -> Vec<Box<str>> {
+    page.idlist
+        .iter()
+        .filter_map(|id| id.as_ref())
+        .map(|id| id.identity.get().to_string())
+        .filter(|id| matched.is_none_or(|m| m.confirmed.contains(id)))
+        .map(Into::into)
+        .collect()
+}
+
+fn mapped_page(
+    page: Page,
+    summaries: &Summaries,
+    matched: Option<&Matches>,
+    gene_listing: bool,
+) -> SearchPage {
     let consumed = page.idlist.len() as u32;
     let mut problems = Problems {
         source: Source::ClinVar,
@@ -206,6 +223,7 @@ fn mapped_page(page: Page, summaries: Option<Summaries>, matched: Option<&Matche
         .idlist
         .into_iter()
         .filter_map(|id| {
+            problems.record = None;
             let Some(id) = problems.required("idlist", id.value()) else {
                 refusals = crate::Refusal::Refused;
                 return None;
@@ -214,17 +232,17 @@ fn mapped_page(page: Page, summaries: Option<Summaries>, matched: Option<&Matche
                 excluded += 1;
                 return None;
             }
-            let mut ids = vec![VariantId::ClinVarVariation(id.identity)];
-            let mut record_id = id.text;
-            let mut label = None;
-            if let Some(summaries) = &summaries {
-                let Some(summary) =
-                    problems.required("uid", summaries.get(&id.identity.get().to_string()))
-                else {
-                    refusals = crate::Refusal::Refused;
-                    return None;
-                };
-                ids.push(VariantId::Vcv(summary.accession));
+            let Some(summary) =
+                problems.required("uid", summaries.get(&id.identity.get().to_string()))
+            else {
+                refusals = crate::Refusal::Refused;
+                return None;
+            };
+            let ids = vec![
+                VariantId::ClinVarVariation(id.identity),
+                VariantId::Vcv(summary.accession),
+            ];
+            let record_id = if gene_listing {
                 let Some(accession) = problems.optional(
                     "accession",
                     Some(biodata::Text::new(&summary.accession.to_string())),
@@ -232,10 +250,12 @@ fn mapped_page(page: Page, summaries: Option<Summaries>, matched: Option<&Matche
                     refusals = crate::Refusal::Refused;
                     return None;
                 };
-                record_id = accession;
-                label =
-                    problems.optional("title", Some(crate::mapped::source_text(&summary.title)));
-            }
+                accession
+            } else {
+                id.text
+            };
+            problems.record = Some(record_id.clone());
+            let label = summary.variation_title(&mut problems);
             let record = SourceRecord::unstated(record_id, None);
             Some(VariantHeader {
                 identity: {
@@ -245,11 +265,7 @@ fn mapped_page(page: Page, summaries: Option<Summaries>, matched: Option<&Matche
                     record
                 },
                 requested: None,
-                label: Box::new({
-                    let mut record = biodata::ClinvarVariationTitle::default();
-                    record.label = label;
-                    record
-                }),
+                label: Box::new(label),
                 transcripts: Box::default(),
                 source: Source::ClinVar,
                 record,

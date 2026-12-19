@@ -1,0 +1,61 @@
+feature: protein-sections
+story: Protein isoforms keep UniProt's versioned isoform transcripts and protein cards expose UniProt disease notes in a named diseases section rather than the short card
+replay: protein/isoforms-and-diseases
+live_check: public
+verified: Recorded live UniProtKB JSON for P08581 (MET_HUMAN) on 2026-12-19 and P42126 (ECI1_HUMAN) from protein/accession-scope (UniProt CC BY 4.0).
+steps:
+  - run: [protein, isoforms, P08581]
+    expect:
+      /status: complete
+      /page/total: 3
+      /result/items/0/ids/0: P08581-1
+      /result/items/0/transcripts: {count: 2}
+      /result/items/0/transcripts/0:
+        equals: {database: RefSeq, transcript: NM_000245.4, protein_id: NP_000236.2}
+      /result/items/0/transcripts/1:
+        equals: {database: Ensembl, transcript: ENST00000397752.8, protein_id: ENSP00000380860.3}
+      /result/items/1/ids/0: P08581-2
+      /result/items/1/transcripts: {count: 2}
+      /result/items/1/transcripts/0:
+        equals: {database: RefSeq, transcript: NM_001127500.3, protein_id: NP_001120972.1}
+      /result/items/1/transcripts/1:
+        equals: {database: Ensembl, transcript: ENST00000318493.11, protein_id: ENSP00000317272.6}
+      /result/items/2/ids/0: P08581-3
+      /result/items/2/transcripts: {count: 1}
+      /result/items/2/transcripts/0:
+        equals: {database: Ensembl, transcript: ENST00000436117.3, protein_id: ENSP00000410980.2}
+  - run: [get, protein, P08581, isoforms]
+    expect:
+      /status: complete
+      /result/items/0/sections/isoforms/data/items/0/transcripts/0/transcript: NM_000245.4
+      /result/items/0/sections/isoforms/data/items/1/transcripts/0/transcript: NM_001127500.3
+  - run: [get, protein, P08581]
+    expect:
+      /status: complete
+      /result/items/0/header/protein/accession: P08581
+      /result/items/0: {omits: [sections]}
+      /result/items/0/more: {includes_all_of: [diseases]}
+  - run: [get, protein, P08581, diseases]
+    expect:
+      /status: complete
+      /result/items/0/sections/diseases/state: data
+      /result/items/0/sections/diseases/data/total: 9
+      /result/items/0/sections/diseases/data/items: {count: 9}
+      /result/items/0/sections/diseases/data/items/0: {omits: [disease]}
+      /result/items/0/sections/diseases/data/items/0/notes/0/text: "Activation of MET after rearrangement with the TPR gene produces an oncogenic protein"
+      /result/items/0/sections/diseases/data/items/2/disease/name: "Hepatocellular carcinoma"
+      /result/items/0/sections/diseases/data/items/2/disease/id: DI-01708
+      /result/items/0/sections/diseases/data/items/2/disease/acronym: HCC
+      /result/items/0/sections/diseases/data/items/2/disease/xref:
+        equals: {namespace: MIM, id: "114550"}
+      /result/items/0/sections/diseases/data/items/2/disease/evidence/0:
+        equals: {code: "ECO:0000269", source: PubMed, id: "9927037"}
+      /result/items/0/sections/diseases/data/items/2/notes/0/text: "The disease is caused by variants affecting the gene represented in this entry"
+      /result/items/0/sections/diseases/data/items/7/disease/name: "Osteofibrous dysplasia"
+      /result/items/0/sections/diseases/data/items/7/notes/0/evidence/0/id: "26637977"
+  - run: [get, protein, P42126, diseases]
+    expect:
+      /status: complete
+      /result/items/0/header/protein/accession: P42126
+      /result/items/0/sections/diseases/state: empty
+      /result/items/0/sections/diseases/source: uniprot

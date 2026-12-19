@@ -3,20 +3,23 @@
     clippy::indexing_slicing,
     reason = "Captured source rows fail directly on shape drift"
 )]
+mod openfda_names;
 use super::{launch::Environment, response_cases::copy_capture, trial_get::command};
 use libtest_mimic::Trial;
 use serde_json::{Value, json};
 type Check = Result<(), Box<dyn std::error::Error>>;
 
 pub(super) fn trials() -> Vec<Trial> {
-    vec![
+    let mut trials = vec![
         super::transcript_trial("drug-approvals/newest-submission-pages", || {
             newest().map_err(|e| e.to_string().into())
         }),
         super::transcript_trial("drug-approvals/undated-and-numeric-ties", || {
             controls().map_err(|e| e.to_string().into())
         }),
-    ]
+    ];
+    trials.extend(openfda_names::trials());
+    trials
 }
 fn args() -> Vec<String> {
     [

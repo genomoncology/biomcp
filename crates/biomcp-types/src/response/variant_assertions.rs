@@ -8,6 +8,9 @@ pub struct VariantAssertions {
     /// Rows in the whole section, equal to `page.total`; the count to report (1026).
     #[serde(default)]
     pub total: u64,
+    /// Native ClinVar variation title, kept as published.
+    #[serde(flatten)]
+    pub label: Box<biodata::ClinvarVariationTitle>,
     /// Source assertion rows in native order.
     #[serde(default)]
     pub assertions: Box<[VariantAssertion]>,

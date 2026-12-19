@@ -1,6 +1,7 @@
 # 1601 — Find a newly approved drug by its brand name
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 07753608d454188b27738e595d2ea51710e99d2f
 
 ## Outcome
 

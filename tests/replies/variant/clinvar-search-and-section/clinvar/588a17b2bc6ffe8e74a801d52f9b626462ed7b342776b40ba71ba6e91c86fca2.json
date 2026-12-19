@@ -1,0 +1,49 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=TP53%5BGENE%5D%20AND%20%22c.524G%3EA%22%5BVRNM%5D&retmode=json&retmax=10&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1797685262,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esearch",
+            "version": "0.3"
+          },
+          "esearchresult": {
+            "count": "2",
+            "retmax": "2",
+            "retstart": "0",
+            "idlist": [
+              "951578",
+              "12374"
+            ],
+            "translationset": [],
+            "translationstack": [
+              {
+                "term": "TP53[GENE]",
+                "field": "GENE",
+                "count": "4072",
+                "explode": "N"
+              },
+              {
+                "term": "\"c0x2e524G0x3eA\"[VRNM]",
+                "field": "VRNM",
+                "count": "612",
+                "explode": "N"
+              },
+              "AND"
+            ],
+            "querytranslation": "TP53[GENE] AND \"c0x2e524G0x3eA\"[VRNM]"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -167,7 +167,28 @@ fn card(cx: &Ctx<'_>, input: &Text, source: DrugSource, evidence: &mut Evidence)
     else {
         return None;
     };
-    Some(Stated::card(card))
+    let stated = Stated::card(card);
+    if source == DrugSource::OpenfdaLabel && stated.literal(input) {
+        for number in card.header.application_numbers.iter() {
+            let raw = number.as_str();
+            if !["NDA", "ANDA", "BLA"]
+                .iter()
+                .any(|prefix| raw.starts_with(prefix))
+            {
+                continue;
+            }
+            if let Some(id) = crate::next::checked(
+                raw.parse::<DrugId>(),
+                DrugSource::OpenfdaLabel.source(),
+                &mut evidence.problems,
+            ) && DrugSource::Drugsfda.accepts(&id)
+                && !evidence.label_applications.contains(&id)
+            {
+                evidence.label_applications.push(id);
+            }
+        }
+    }
+    Some(stated)
 }
 
 /// The ChEMBL molecule stating the name, from MyChem's copy of ChEMBL rather than ChEMBL's API.

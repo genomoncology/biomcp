@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search variant
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-19
 ---
 
 Search genetic variants by gene, change or region. Sources: clinvar, myvariant.
@@ -27,7 +27,7 @@ biomcp search variant [OPTIONS]
 | --- | --- | --- | --- | --- | --- |
 | `--build` | string | no |  | `GRCh37`, `GRCh38` | MyVariant assembly. Default GRCh38. Required for regions. Value form: string; example: --build GRCh37. |
 | `--classification` | string | no |  |  | ClinVar germline classification property, such as pathogenic or uncertain significance. Requires --source clinvar. Value form: string; example: --classification pathogenic. |
-| `--coding` | string | no |  |  | Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional. Value form: string; example: --coding 'c.333G&gt;T'. |
+| `--coding` | string | no |  |  | Coding HGVS change searched literally in ClinVar with --gene, without choosing a transcript; --source clinvar is optional. Value form: string; example: --coding 'c.3028G&gt;A'. |
 | `--condition` | string | no |  |  | Exact MyVariant clinvar.rcv.conditions.name phrase; source text is not a local diagnosis. Requires a declared protein or region selector. Value form: string; example: --condition 'Carcinoma of colon (CRC)'. |
 | `--gene` | string | no |  |  | Gene symbol for a change selector or a ClinVar gene listing. Value form: string; example: --gene EGFR. |
 | `--has` | string | no |  | `clinvar` | Require the selected component's identifier field. Only source-proven mappings are offered. Value form: string; example: --has clinvar. |

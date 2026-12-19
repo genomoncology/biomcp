@@ -23,13 +23,14 @@ struct Shape {
     open_enum: bool,
     enum_assertion: bool,
     required: BTreeSet<String>,
-    selectors: Option<Vec<BTreeSet<String>>>,
+    selectors: Option<Vec<SelectorBranch>>,
     minimum_length: u64,
     maximum_length: Option<u64>,
     minimum_items: u64,
     unique_items: bool,
     maximum_items: Option<u64>,
     pattern: Option<String>,
+    ref_pattern: Option<String>,
     minimum: Option<Bound>,
     maximum: Option<Bound>,
     closed: bool,
@@ -40,6 +41,16 @@ struct Shape {
     map_values: bool,
     map_keys: bool,
     map_patterns: BTreeSet<String>,
+}
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub(super) struct SelectorBranch {
+    required: BTreeSet<String>,
+    refinements: BTreeMap<String, PropertyRefinement>,
+}
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub(super) struct PropertyRefinement {
+    kind: Option<String>,
+    min_items: Option<u64>,
 }
 pub(super) fn check(old: &Value, new: &Value) -> Check<()> {
     check_reviewed(old, new, ContractKind::Query, &Reviews::default())
@@ -111,6 +122,7 @@ fn compatible(
         || new.map_keys && !old.map_keys
         || old.markdown && !new.markdown
         || old.string_format.is_some() && old.string_format != new.string_format
+        || old.ref_pattern != new.ref_pattern
         || old.pattern != new.pattern
             && !(matches!(kind, ContractKind::Reply)
                 && reviews.pattern(
@@ -131,20 +143,7 @@ fn compatible(
             .minimum
             .is_some_and(|n| old.minimum.is_none_or(|o| n > o))
         || lowered(old.maximum, new.maximum)
-        || new.selectors.as_ref().is_some_and(|new| {
-            old.selectors.as_ref().map_or_else(
-                || !new.iter().any(|branch| branch.is_subset(&old.required)),
-                |alternatives| {
-                    alternatives.iter().any(|branch| {
-                        !new.iter().any(|required| {
-                            required
-                                .iter()
-                                .all(|field| old.required.contains(field) || branch.contains(field))
-                        })
-                    })
-                },
-            )
-        })
+        || !selectors_compatible(old, new)
         || old.open_enum && !new.open_enum
         || old.types != new.types
         || match kind {
@@ -354,17 +353,14 @@ fn collect(node: &Value, path: &str, shapes: &mut BTreeMap<String, Shape>) -> Ch
         shape.unique_items |= unique.as_bool().ok_or("invalid uniqueItems")?;
     }
     if let Some(pattern) = node.get("pattern") {
-        shape.pattern = Some(pattern.as_str().ok_or("invalid pattern")?.into());
+        let pattern = pattern.as_str().ok_or("invalid pattern")?.into();
+        if node.get("$ref").is_some() {
+            shape.ref_pattern = Some(pattern);
+        } else {
+            shape.pattern = Some(pattern);
+        }
     }
-    if let Some(minimum) = node.get("minimum") {
-        shape.minimum = Some(bound(node, minimum)?);
-    }
-    if let Some(maximum) = node.get("maximum") {
-        shape.maximum = Some(bound(node, maximum)?);
-    }
-    if let Some(maximum) = node.get("maxLength") {
-        shape.maximum_length = Some(maximum.as_u64().ok_or("invalid maxLength")?);
-    }
+    collect_bounds(node, shape)?;
     collect_format(node, shape)?;
     shape.open_enum |= node.get("x-extensible-enum").is_some();
     shape.enum_assertion |= node.get("enum").is_some() || node.get("const").is_some();
@@ -393,6 +389,18 @@ fn collect(node: &Value, path: &str, shapes: &mut BTreeMap<String, Shape>) -> Ch
             shape.required.insert(name.into());
         }
     }
+    collect_map(node, shape)
+}
+fn collect_bounds(node: &Value, shape: &mut Shape) -> Check<()> {
+    if let Some(minimum) = node.get("minimum") {
+        shape.minimum = Some(bound(node, minimum)?);
+    }
+    if let Some(maximum) = node.get("maximum") {
+        shape.maximum = Some(bound(node, maximum)?);
+    }
+    if let Some(maximum) = node.get("maxLength") {
+        shape.maximum_length = Some(maximum.as_u64().ok_or("invalid maxLength")?);
+    }
     if let Some(bound) = node.get("minItems") {
         shape.minimum_items = bound.as_u64().ok_or("invalid minItems")?;
     }
@@ -402,7 +410,7 @@ fn collect(node: &Value, path: &str, shapes: &mut BTreeMap<String, Shape>) -> Ch
     if let Some(minimum) = node.get("minLength") {
         shape.minimum_length = minimum.as_u64().ok_or("invalid minLength")?;
     }
-    collect_map(node, shape)
+    Ok(())
 }
 fn collect_format(node: &Value, shape: &mut Shape) -> Check<()> {
     if node.get("format").is_some_and(|format| {
@@ -444,8 +452,42 @@ fn collect_map(node: &Value, shape: &mut Shape) -> Check<()> {
     }
     Ok(())
 }
-// The only object-level union permits at least one named selector.
-pub(super) fn selectors(node: &Value) -> Check<Option<Vec<BTreeSet<String>>>> {
+fn selectors_compatible(old: &Shape, new: &Shape) -> bool {
+    match (old.selectors.as_deref(), new.selectors.as_deref()) {
+        (None, None) => true,
+        (None, Some(new_branches)) => {
+            new_branches.iter().any(|branch| {
+                branch.required.is_subset(&old.required) && branch.refinements.is_empty()
+            }) && new_branches
+                .iter()
+                .all(|branch| branch.refinements.is_empty())
+        }
+        (Some(old_branches), None) => old_branches
+            .iter()
+            .all(|branch| branch.refinements.is_empty()),
+        (Some(old_branches), Some(new_branches)) => {
+            let required_kept = old_branches.iter().all(|old_branch| {
+                new_branches.iter().any(|new_branch| {
+                    new_branch.required.iter().all(|field| {
+                        old.required.contains(field) || old_branch.required.contains(field)
+                    }) && new_branch.refinements == old_branch.refinements
+                })
+            });
+            let old_refinements_kept = old_branches
+                .iter()
+                .filter(|branch| !branch.refinements.is_empty())
+                .all(|old_branch| new_branches.contains(old_branch));
+            let no_added_refinements = new_branches
+                .iter()
+                .filter(|branch| !branch.refinements.is_empty())
+                .all(|new_branch| old_branches.contains(new_branch));
+            required_kept && old_refinements_kept && no_added_refinements
+        }
+    }
+}
+// The only object-level union permits at least one named selector, with optional type/minItems
+// refinements on properties that branch requires.
+pub(super) fn selectors(node: &Value) -> Check<Option<Vec<SelectorBranch>>> {
     if node["type"] != "object" || node.get("anyOf").is_none() {
         return Ok(None);
     }
@@ -456,11 +498,14 @@ pub(super) fn selectors(node: &Value) -> Check<Option<Vec<BTreeSet<String>>>> {
     if branches.is_empty() {
         return Err("empty selector anyOf".into());
     }
-    let mut result = Vec::new();
+    let mut result: Vec<SelectorBranch> = Vec::new();
     for branch in branches {
         let object = branch.as_object().ok_or("invalid selector branch")?;
-        if object.len() != 1 {
-            return Err("selector branches contain only required".into());
+        if object
+            .keys()
+            .any(|key| key != "required" && key != "properties")
+        {
+            return Err("selector branches contain only required and properties".into());
         }
         let names = branch["required"]
             .as_array()
@@ -472,12 +517,66 @@ pub(super) fn selectors(node: &Value) -> Check<Option<Vec<BTreeSet<String>>>> {
                 return Err("unknown or repeated selector".into());
             }
         }
-        if required.is_empty() || result.contains(&required) {
+        let mut refinements = BTreeMap::new();
+        if let Some(branch_props) = object.get("properties") {
+            let branch_props = branch_props
+                .as_object()
+                .ok_or("invalid selector branch properties")?;
+            if branch_props.is_empty() {
+                return Err("empty selector branch properties".into());
+            }
+            for (name, schema) in branch_props {
+                if !properties.contains_key(name) || !required.contains(name) {
+                    return Err("selector refinement must name a required parent property".into());
+                }
+                refinements.insert(name.clone(), selector_refinement(schema)?);
+            }
+        }
+        if required.is_empty() || result.iter().any(|existing| existing.required == required) {
             return Err("empty or repeated selector branch".into());
         }
-        result.push(required);
+        result.push(SelectorBranch {
+            required,
+            refinements,
+        });
     }
     Ok(Some(result))
+}
+fn selector_refinement(schema: &Value) -> Check<PropertyRefinement> {
+    let object = schema
+        .as_object()
+        .ok_or("invalid selector property refinement")?;
+    if object
+        .keys()
+        .any(|key| !matches!(key.as_str(), "type" | "minItems" | "description"))
+    {
+        return Err("unsupported selector property refinement keyword".into());
+    }
+    let kind = match object.get("type") {
+        Some(value) => {
+            let kind = value.as_str().ok_or("invalid selector refinement type")?;
+            if !"string object null integer array boolean number"
+                .split_whitespace()
+                .any(|allowed| allowed == kind)
+            {
+                return Err("unsupported selector refinement type".into());
+            }
+            Some(kind.to_owned())
+        }
+        None => None,
+    };
+    let min_items = match object.get("minItems") {
+        Some(value) => Some(
+            value
+                .as_u64()
+                .ok_or("invalid selector refinement minItems")?,
+        ),
+        None => None,
+    };
+    if kind.is_none() && min_items.is_none() {
+        return Err("empty selector property refinement".into());
+    }
+    Ok(PropertyRefinement { kind, min_items })
 }
 // Nullable generated references and strings remain distinct from tagged unions.
 fn optional_branches(branches: &Value) -> Check<&[Value]> {

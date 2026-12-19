@@ -114,10 +114,14 @@ pub(in crate::uniprot) fn entry(raw: raw::Entry, id: &UniProtIsoform) -> Mapped<
     let audit = audit(raw.entry_audit, &mut p);
     let feature_rows = p.fields("features", raw.features);
     let features = super::sections_map::features(feature_rows.into_vec(), id, &audit, &mut p);
+    let reference_rows = p
+        .fields("uniProtKBCrossReferences", raw.uni_prot_kb_cross_references)
+        .into_vec();
+    let (structures, isoform_transcripts) =
+        super::sections_map::cross_references(reference_rows, &mut p);
     let comment_rows = p.fields("comments", raw.comments);
-    let (isoforms, function) = super::sections_map::comments(comment_rows.into_vec(), id, &mut p);
-    let reference_rows = p.fields("uniProtKBCrossReferences", raw.uni_prot_kb_cross_references);
-    let structures = super::sections_map::structures(reference_rows.into_vec(), &mut p);
+    let (isoforms, function, diseases) =
+        super::sections_map::comments(comment_rows.into_vec(), &isoform_transcripts, id, &mut p);
     let seq = p.field("sequence", raw.sequence);
     let length = seq.as_ref().and_then(|seq| length(seq, &mut p));
     let sequence = sequence(seq, id, length, &audit, &mut p);
@@ -148,6 +152,7 @@ pub(in crate::uniprot) fn entry(raw: raw::Entry, id: &UniProtIsoform) -> Mapped<
         features,
         isoforms,
         function,
+        diseases,
         structures,
         sequence,
     });

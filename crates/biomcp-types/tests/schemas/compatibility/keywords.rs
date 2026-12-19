@@ -19,18 +19,13 @@ pub(super) fn validate(object: &serde_json::Map<String, Value>, path: &str) -> C
     }
     super::super::annotations::validate(object)?;
     // Assertion siblings would intersect, but Shape stores one constraint per path.
+    // A `pattern` sibling on `$ref` is kept in its own Shape field and compared exactly.
     for composition in ["$ref", "anyOf", "oneOf"] {
         if object.contains_key(composition)
             && !(composition == "anyOf" && selectors(&Value::Object(object.clone()))?.is_some())
-            && object.keys().any(|key| {
-                key != composition
-                    && !(key == "format"
-                        && object
-                            .get(key)
-                            .and_then(Value::as_str)
-                            .is_some_and(|format| STRING_FORMATS.contains(&format)))
-                    && !ANNOTATIONS.split_whitespace().any(|allowed| allowed == key)
-            })
+            && object
+                .keys()
+                .any(|key| !is_allowed_sibling(object, composition, key))
         {
             return Err(format!(
                 "unsupported assertion sibling of {composition} at {path}"
@@ -38,4 +33,19 @@ pub(super) fn validate(object: &serde_json::Map<String, Value>, path: &str) -> C
         }
     }
     Ok(())
+}
+
+fn is_allowed_sibling(
+    object: &serde_json::Map<String, Value>,
+    composition: &str,
+    key: &str,
+) -> bool {
+    key == composition
+        || (composition == "$ref" && key == "pattern")
+        || (key == "format"
+            && object
+                .get(key)
+                .and_then(Value::as_str)
+                .is_some_and(|format| STRING_FORMATS.contains(&format)))
+        || ANNOTATIONS.split_whitespace().any(|allowed| allowed == key)
 }

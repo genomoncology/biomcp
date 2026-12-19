@@ -1,17 +1,5 @@
 # Paths whose removal leaves the adapter projection unchanged.
 /annotationScore
-/comments/*/disease
-/comments/*/disease/acronym
-/comments/*/disease/description
-/comments/*/disease/diseaseAccession
-/comments/*/disease/diseaseCrossReference
-/comments/*/disease/diseaseCrossReference/database
-/comments/*/disease/diseaseCrossReference/id
-/comments/*/disease/diseaseId
-/comments/*/disease/evidences
-/comments/*/disease/evidences/*/evidenceCode
-/comments/*/disease/evidences/*/id
-/comments/*/disease/evidences/*/source
 /comments/*/events
 /comments/*/ftp
 /comments/*/interactions
@@ -24,13 +12,10 @@
 /comments/*/interactions/*/interactantTwo/uniProtKBAccession
 /comments/*/interactions/*/numberOfExperiments
 /comments/*/interactions/*/organismDiffer
-/comments/*/note
-/comments/*/note/texts
 /comments/*/note/texts/*/evidences
 /comments/*/note/texts/*/evidences/*/evidenceCode
 /comments/*/note/texts/*/evidences/*/id
 /comments/*/note/texts/*/evidences/*/source
-/comments/*/note/texts/*/value
 /comments/*/reaction
 /comments/*/reaction/ecNumber
 /comments/*/reaction/evidences
@@ -158,4 +143,3 @@
 /uniProtKBCrossReferences/*/evidences/*/evidenceCode
 /uniProtKBCrossReferences/*/evidences/*/id
 /uniProtKBCrossReferences/*/evidences/*/source
-/uniProtKBCrossReferences/*/isoformId

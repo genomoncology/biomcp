@@ -512,3 +512,167 @@ fn representation_conflicts_are_checked_as_part_of_the_schema() {
     constrained["$id"] = json!("biodata.example/2");
     assert!(check(&before, &constrained).is_ok());
 }
+
+#[test]
+fn ref_pattern_sibling_is_compared_separately_from_target_pattern() {
+    let make = |id: &str, target: &str, sibling: Option<&str>| {
+        let mut transcript = json!({"$ref": "#/$defs/TranscriptId"});
+        if let Some(pat) = sibling {
+            transcript["pattern"] = json!(pat);
+        }
+        json!({
+            "$id": id,
+            "$defs": {"TranscriptId": {"type": "string", "pattern": target}},
+            "type": "object",
+            "properties": {"transcript": transcript},
+            "required": ["transcript"]
+        })
+    };
+    let target = "^NM_[0-9]+(\\.[0-9]+)?$";
+    let base = make("biodata.example/1", target, Some("\\.[0-9]+$"));
+    let tightened = make("biodata.example/1", target, Some("\\.[1-9][0-9]*$"));
+    let loosened = make("biodata.example/1", target, Some("\\.[0-9]*$"));
+    let removed = make("biodata.example/1", target, None);
+    let target_changed = make(
+        "biodata.example/1",
+        "^ENST[0-9]+(\\.[0-9]+)?$",
+        Some("\\.[0-9]+$"),
+    );
+    assert!(check(&base, &base).is_ok(), "unchanged schema passes");
+    assert!(check(&base, &tightened).is_err(), "tightening fails");
+    assert!(check(&base, &loosened).is_err(), "loosening fails");
+    assert!(check(&base, &removed).is_err(), "removing sibling fails");
+    assert!(check(&removed, &base).is_err(), "adding sibling fails");
+    assert!(
+        check(&base, &target_changed).is_err(),
+        "changed $ref target pattern fails with sibling present"
+    );
+    let mut unsupported_sibling = base.clone();
+    unsupported_sibling["properties"]["transcript"]["minLength"] = json!(3);
+    assert!(
+        check(&unsupported_sibling, &unsupported_sibling).is_err(),
+        "non-pattern sibling of $ref stays refused"
+    );
+    let unsupported_anyof = json!({
+        "$id": "biodata.example/1",
+        "anyOf": [{"type": "string"}, {"type": "null"}],
+        "pattern": "\\.[0-9]+$"
+    });
+    assert!(
+        check(&unsupported_anyof, &unsupported_anyof).is_err(),
+        "pattern sibling on anyOf stays refused"
+    );
+    let saved_old = make("biomcp.saved-example/1", target, Some("\\.[0-9]+$"));
+    let saved_removed = make("biomcp.saved-example/1", target, None);
+    assert!(
+        check(&saved_old, &saved_removed).is_err(),
+        "saved schema rejects removing $ref pattern sibling"
+    );
+    assert!(
+        check(&saved_removed, &saved_old).is_err(),
+        "saved schema rejects adding $ref pattern sibling"
+    );
+}
+
+fn selector_schema(id: &str, any_of: Option<Value>) -> Value {
+    let mut schema = json!({
+        "$id": id,
+        "$defs": {
+            "Disease": {
+                "type": "object",
+                "properties": {"name": {"type": "string"}},
+                "required": ["name"]
+            }
+        },
+        "type": "object",
+        "properties": {
+            "disease": {"anyOf": [{"$ref": "#/$defs/Disease"}, {"type": "null"}]},
+            "notes": {"type": "array", "items": {"type": "string"}},
+            "molecule": {"anyOf": [{"type": "string"}, {"type": "null"}]}
+        }
+    });
+    if let (Some(object), Some(branches)) = (schema.as_object_mut(), any_of) {
+        object.insert("anyOf".into(), branches);
+    }
+    schema
+}
+
+#[test]
+fn selector_branch_property_refinements_are_checked_exactly() {
+    let branches = json!([
+        {"required": ["disease"], "properties": {"disease": {"type": "object", "description": "Named disease."}}},
+        {"required": ["notes"], "properties": {"notes": {"minItems": 1, "description": "At least one note."}}}
+    ]);
+    let base = selector_schema("biodata.example/1", Some(branches));
+    let mut reworded = base.clone();
+    reworded["anyOf"][0]["properties"]["disease"]["description"] = json!("Changed wording.");
+    let mut tightened = base.clone();
+    tightened["anyOf"][1]["properties"]["notes"]["minItems"] = json!(2);
+    let mut type_changed = base.clone();
+    type_changed["anyOf"][0]["properties"]["disease"]["type"] = json!("string");
+    let removed_props = selector_schema(
+        "biodata.example/1",
+        Some(json!([
+            {"required": ["disease"], "properties": {"disease": {"type": "object"}}},
+            {"required": ["notes"]}
+        ])),
+    );
+    let removed_anyof = selector_schema("biodata.example/1", None);
+    assert!(check(&base, &base).is_ok(), "unchanged selector passes");
+    assert!(check(&base, &reworded).is_ok(), "description change passes");
+    assert!(check(&base, &tightened).is_err(), "tightening fails");
+    assert!(check(&tightened, &base).is_err(), "loosening fails");
+    assert!(check(&base, &type_changed).is_err(), "type change fails");
+    assert!(check(&base, &removed_props).is_err(), "removing fails");
+    assert!(check(&removed_props, &base).is_err(), "adding fails");
+    assert!(
+        check(&base, &removed_anyof).is_err(),
+        "removing selector with refinements fails"
+    );
+    assert!(
+        check(&removed_anyof, &base).is_err(),
+        "adding selector with refinements fails"
+    );
+}
+
+#[test]
+fn selector_branch_refinements_reject_unsupported_keywords_and_saved_drift() {
+    let branches = json!([
+        {"required": ["disease"], "properties": {"disease": {"type": "object"}}},
+        {"required": ["notes"], "properties": {"notes": {"minItems": 1}}}
+    ]);
+    for bad_branch in [
+        json!({"required": ["disease"], "properties": {"disease": {"minLength": 1}}}),
+        json!({"required": ["disease"], "properties": {"notes": {"minItems": 1}}}),
+        json!({"required": ["disease"], "properties": {"missing": {"type": "object"}}}),
+        json!({"required": ["disease"], "properties": {}}),
+        json!({"required": ["disease"], "properties": {"disease": {"description": "only"}}}),
+        json!({"required": ["disease"], "properties": {"disease": {"type": "object"}}, "additionalProperties": false}),
+    ] {
+        let invalid = selector_schema("biodata.example/1", Some(json!([bad_branch])));
+        assert!(
+            check(&invalid, &invalid).is_err(),
+            "unsupported selector refinement stays refused: {invalid}"
+        );
+    }
+    let saved_old = selector_schema("biomcp.saved-example/1", Some(branches));
+    assert!(
+        check(&saved_old, &saved_old).is_ok(),
+        "unchanged saved selector passes"
+    );
+    let saved_removed = selector_schema(
+        "biomcp.saved-example/1",
+        Some(json!([
+            {"required": ["disease"], "properties": {"disease": {"type": "object"}}},
+            {"required": ["notes"]}
+        ])),
+    );
+    assert!(
+        check(&saved_old, &saved_removed).is_err(),
+        "saved schema rejects removing selector refinement"
+    );
+    assert!(
+        check(&saved_removed, &saved_old).is_err(),
+        "saved schema rejects adding selector refinement"
+    );
+}

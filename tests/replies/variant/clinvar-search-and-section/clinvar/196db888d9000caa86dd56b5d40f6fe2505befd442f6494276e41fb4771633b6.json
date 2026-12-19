@@ -1,0 +1,183 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=983225&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1797685261,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esummary",
+            "version": "0.3"
+          },
+          "result": {
+            "uids": [
+              "983225"
+            ],
+            "983225": {
+              "uid": "983225",
+              "obj_type": "single nucleotide variant",
+              "accession": "VCV000983225",
+              "accession_version": "VCV000983225.4",
+              "title": "NM_000245.4(MET):c.3028G>A (p.Asp1010Asn)",
+              "variation_set": [
+                {
+                  "measure_id": "971294",
+                  "variation_xrefs": [
+                    {
+                      "db_source": "ClinGen",
+                      "db_id": "CA368987525"
+                    },
+                    {
+                      "db_source": "dbSNP",
+                      "db_id": "1794851612"
+                    }
+                  ],
+                  "variation_name": "NM_000245.4(MET):c.3028G>A (p.Asp1010Asn)",
+                  "cdna_change": "c.3028G>A",
+                  "aliases": [],
+                  "variation_loc": [
+                    {
+                      "status": "current",
+                      "assembly_name": "GRCh38",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "116771989",
+                      "stop": "116771989",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "116771989",
+                      "display_stop": "116771989",
+                      "assembly_acc_ver": "GCF_000001405.38",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    },
+                    {
+                      "status": "previous",
+                      "assembly_name": "GRCh37",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "116412043",
+                      "stop": "116412043",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "116412043",
+                      "display_stop": "116412043",
+                      "assembly_acc_ver": "GCF_000001405.25",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    }
+                  ],
+                  "allele_freq_set": [],
+                  "variant_type": "single nucleotide variant",
+                  "canonical_spdi": "NC_000007.14:116771988:G:A",
+                  "common_name": ""
+                }
+              ],
+              "supporting_submissions": {
+                "scv": [
+                  "SCV001441179",
+                  "SCV002608877",
+                  "SCV007105272"
+                ],
+                "rcv": [
+                  "RCV001263105",
+                  "RCV002319688",
+                  "RCV006254256"
+                ]
+              },
+              "germline_classification": {
+                "description": "Uncertain significance",
+                "last_evaluated": "2022/03/30 00:00",
+                "review_status": "criteria provided, single submitter",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "Orphanet",
+                        "db_id": "140162"
+                      },
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C0027672"
+                      },
+                      {
+                        "db_source": "MeSH",
+                        "db_id": "D009386"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0015356"
+                      }
+                    ],
+                    "trait_name": "Hereditary cancer-predisposing syndrome"
+                  }
+                ]
+              },
+              "clinical_impact_classification": {
+                "description": "Tier II - Potential",
+                "last_evaluated": "2025/02/14 00:00",
+                "review_status": "criteria provided, single submitter",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C5669918"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0858939"
+                      }
+                    ],
+                    "trait_name": "Diffuse pediatric-type high-grade glioma, H3-wildtype and IDH-wildtype"
+                  }
+                ]
+              },
+              "oncogenicity_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "record_status": "",
+              "gene_sort": "MET",
+              "chr_sort": "07",
+              "location_sort": "00000000000116771989",
+              "variation_set_name": "",
+              "variation_set_id": "",
+              "genes": [
+                {
+                  "symbol": "MET",
+                  "geneid": "4233",
+                  "strand": "+",
+                  "source": "submitted"
+                }
+              ],
+              "molecular_consequence_list": [
+                "missense variant"
+              ],
+              "protein_change": "D1010N, D1028N, D580N",
+              "fda_recognized_database": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

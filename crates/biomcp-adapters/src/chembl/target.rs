@@ -25,7 +25,9 @@ const TARGETS: biomcp_fetch::Endpoint = SPEC.get("/target.json").fresh(Freshness
 const ASSAYS: biomcp_fetch::Endpoint = SPEC.get("/assay.json").fresh(Freshness::Days(1));
 const ACTIVITIES: biomcp_fetch::Endpoint = SPEC.get("/activity.json").fresh(Freshness::Days(1));
 /// ChEMBL's target type for one protein, as opposed to complexes, families and selectivity groups.
-const SINGLE: &str = "SINGLE PROTEIN";
+pub const TARGET_TYPE: &str = "SINGLE PROTEIN";
+/// ChEMBL's organism filter for human single-protein targets.
+pub const ORGANISM: &str = "Homo sapiens";
 #[derive(Debug, Deserialize)]
 struct Targets {
     targets: Vec<Target>,
@@ -90,14 +92,16 @@ pub fn protein_targets(
             &TARGETS,
             Input::Params(&[
                 ("target_components__accession", Arg::Text(canonical)),
-                ("target_type", Arg::Text(SINGLE)),
+                ("target_type", Arg::Text(TARGET_TYPE)),
+                ("organism", Arg::Text(ORGANISM)),
                 ("limit", Arg::Num(limit.into())),
                 ("offset", Arg::Num(0)),
             ]),
             biomcp_fetch::Read::json().check(&|r: &Targets| {
                 r.page_meta.check(r.targets.len(), limit, 0)?;
                 let exact = r.targets.iter().all(|t| {
-                    t.target_type == SINGLE
+                    t.target_type == TARGET_TYPE
+                        && t.organism.as_deref() == Some(ORGANISM)
                         && t.target_components
                             .iter()
                             .any(|c| c.accession.as_deref() == Some(canonical))
@@ -122,8 +126,11 @@ pub fn protein_targets(
     }
     Ok(ProteinChembl {
         accession: Some(checked(canonical)?),
+        target_type: Some(checked(TARGET_TYPE)?),
+        organism: Some(checked(ORGANISM)?),
         total: reply.page_meta.total_count,
         items: items.into(),
+        mechanisms: None,
     })
 }
 /// ChEMBL's own total for one target's rows; the one row read must name that target.

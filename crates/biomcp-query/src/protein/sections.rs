@@ -2,10 +2,11 @@
 use biodata::ProteinSequence;
 use biomcp_adapters::uniprot::Entry;
 use biomcp_types::{
-    ProteinFeaturePage, ProteinFunctionResult, ProteinGet, ProteinSection, ProteinSectionPage,
-    ProteinSections, ProteinSequenceResult, Reason, Section, Source, SourceRecord,
+    ProteinDiseasesResult, ProteinFeaturePage, ProteinFunctionResult, ProteinGet, ProteinSection,
+    ProteinSectionPage, ProteinSections, ProteinSequenceResult, Reason, Section, Source,
+    SourceRecord,
 };
-pub(super) const NAMES: [ProteinSection; 9] = [
+pub(super) const NAMES: [ProteinSection; 10] = [
     ProteinSection::Domains,
     ProteinSection::Complexes,
     ProteinSection::Interactions,
@@ -14,6 +15,7 @@ pub(super) const NAMES: [ProteinSection; 9] = [
     ProteinSection::Isoforms,
     ProteinSection::Structures,
     ProteinSection::Function,
+    ProteinSection::Diseases,
     ProteinSection::Sequence,
 ];
 pub(super) fn wants(q: &ProteinGet, section: ProteinSection) -> bool {
@@ -42,6 +44,14 @@ pub(super) fn first(q: &ProteinGet, entry: &Entry) -> ProteinSections {
         function: wants(q, ProteinSection::Function).then(|| {
             rows(entry, entry.function.clone(), |items| {
                 ProteinFunctionResult {
+                    total: items.len() as u64,
+                    items,
+                }
+            })
+        }),
+        diseases: wants(q, ProteinSection::Diseases).then(|| {
+            rows(entry, entry.diseases.clone(), |items| {
+                ProteinDiseasesResult {
                     total: items.len() as u64,
                     items,
                 }
@@ -134,6 +144,8 @@ pub(super) fn failed(q: &ProteinGet, reason: Reason) -> ProteinSections {
         structures: wants(q, ProteinSection::Structures)
             .then(|| Section::unavailable(Source::UniProt, reason)),
         function: wants(q, ProteinSection::Function)
+            .then(|| Section::unavailable(Source::UniProt, reason)),
+        diseases: wants(q, ProteinSection::Diseases)
             .then(|| Section::unavailable(Source::UniProt, reason)),
         sequence: wants(q, ProteinSection::Sequence)
             .then(|| Section::unavailable(Source::UniProt, reason)),

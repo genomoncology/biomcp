@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796715173,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 7874,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:7029\tMET\tMET proto-oncogene, receptor tyrosine kinase\tprotein-coding gene\tgene with protein product\tApproved\t7q31.2\t\"HGFR|RCCP2|DFNB97\"\thepatocyte growth factor receptor\t\tmet proto-oncogene\t\"IPT domain containing|MET proto-oncogene, receptor tyrosine kinase family\"\t\"1752|3859\"\t1986-01-01\t\t2014-06-26\t2024-01-15\t4233\tENSG00000105976\tOTTHUMG00000023299\tuc003vij.4\tM35073\tNM_000245\t\"CCDS43636|CCDS47689\"\tP08581\t\"1846706|1611909|25941349\"\tMGI:96969\tRGD:3082\tLRG_662|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_662.xml\tMET\t164860\t\t\t\t\t123201\t\t\t\t\tHGNC:7029\t\t\t\t\t2.7.10.1\t\t\t\t\tHGNC:7029\t\"ENST00000397752.8|NM_000245.4\"\tHGNC:7029\nHGNC:11998\tTP53\ttumor protein p53\tprotein-coding gene\tgene with protein product\tApproved\t17p13.1\tp53|LFS1\tLi-Fraumeni syndrome\t\t\tp53 transcription factor family\t4068\t1986-01-01T00:00:00Z\t\t2008-01-16T00:00:00Z\t2023-01-20T00:00:00Z\t7157\tENSG00000141510\tOTTHUMG00000162125\tuc060aur.1\tAF307851\tNM_000546\tCCDS11118|CCDS45605|CCDS45606|CCDS73963|CCDS73964|CCDS73965|CCDS73966|CCDS73967|CCDS73968|CCDS73969|CCDS73970|CCDS73971\tP04637\t6396087|3456488|2047879\tMGI:98834\tRGD:3889\tIARC TP53 Mutation Database|http://www-p53.iarc.fr/|p53 UMD TP53 mutation database|http://p53.fr/|Database of Germline p53 Mutations|http://www.lf2.cuni.cz/projects/germline_mut_p53.htm|MUTP53LOAD, Mutant p53 Loss Of Activity Database|http://www.umd.be:2072/|LRG_321|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_321.xml\tTP53\t191170\t\t\t\t\t120204\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:11998\tENST00000269305.9|NM_000546.6\tHGNC:11998\n"
+      }
+    }
+  ]
+}

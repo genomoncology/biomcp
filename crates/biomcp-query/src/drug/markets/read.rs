@@ -105,6 +105,30 @@ fn fda(cx: &Ctx<'_>, name: &Text, out: &mut Outcome) -> DrugMarket {
             cber::disclose(cx, product, false, out);
             return row;
         }
+        for step in &sub.next {
+            if let crate::Action::Run {
+                request: Request::GetDrug(get),
+                ..
+            } = &step.1
+                && get.source() == DrugSource::Drugsfda
+                && !get.is_name()
+                && let Some(approvals) = crate::next::checked(
+                    get.for_section(DrugSection::Approvals),
+                    Source::Drugsfda,
+                    &mut out.problems,
+                )
+            {
+                let next = crate::next::Step::run(
+                    StepKind::Disambiguate,
+                    &[Source::Drugsfda],
+                    Request::GetDrug(approvals),
+                    cx.fresh,
+                );
+                if !out.next.contains(&next) {
+                    out.next.push(next);
+                }
+            }
+        }
         return unanswered(row, &sub, Source::Drugsfda);
     };
     if !requested_name(&mut row, &card.header, name, out, cx.fresh) {

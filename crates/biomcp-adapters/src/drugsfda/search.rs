@@ -3,8 +3,9 @@ use super::{Order, Page, applicant_prefix, literal, page};
 use biodata::Text;
 use biomcp_fetch::{Leg, RequestError};
 use biomcp_types::SearchName;
-/// Discover exact brand or ingredient names, then try their native word fields after a zero total.
-/// An applicant narrows either tier by a native sponsor_name prefix wildcard, or selects alone.
+/// Discover exact product brand or ingredient names, then product word fields, then openFDA's
+/// own brand and generic fields after a zero total. An applicant narrows any tier by a native
+/// sponsor_name prefix wildcard, or selects alone.
 pub fn search(
     leg: &Leg<'_>,
     text: Option<&SearchName>,
@@ -22,7 +23,11 @@ pub fn search(
     if exact.found() || text.is_none() {
         return with_empty_date(leg, Ok(exact));
     }
-    with_empty_date(leg, at(NameStep::Words))
+    let words = at(NameStep::Words)?;
+    if words.found() {
+        return with_empty_date(leg, Ok(words));
+    }
+    with_empty_date(leg, at(NameStep::OpenFda))
 }
 
 fn with_empty_date(leg: &Leg<'_>, page: Result<Page, RequestError>) -> Result<Page, RequestError> {
@@ -40,10 +45,12 @@ const NAME_QUERY_MAX_BYTES: usize = 4096;
 /// Which name step a Drugs@FDA search pages, chosen on its first page by the names it searches.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum NameStep {
-    /// Exact brand and ingredient names.
+    /// Exact product brand and ingredient names.
     Exact,
-    /// Word matches, after the typed name has no exact match.
+    /// Product word matches, after the typed name has no exact match.
     Words,
+    /// openFDA's own brand and generic fields, after `products` has no match.
+    OpenFda,
 }
 
 fn sponsor(applicant: &Text) -> String {
@@ -88,19 +95,22 @@ fn dated(order: Order<'_>) -> String {
 /// One native selector for a name group at one step, narrowed by the applicant prefix and the
 /// application types; with neither name nor applicant, the approval window's dates select.
 fn selector(names: &[&str], applicant: Option<&Text>, order: Order<'_>, step: NameStep) -> String {
-    let suffix = if step == NameStep::Exact {
-        ".exact"
-    } else {
-        ""
-    };
     let names = (!names.is_empty()).then(|| {
         names
             .iter()
             .map(|name| {
                 let name = literal(name);
-                format!(
-                    "products.brand_name{suffix}:{name} OR products.active_ingredients.name{suffix}:{name}"
-                )
+                match step {
+                    NameStep::Exact => format!(
+                        "products.brand_name.exact:{name} OR products.active_ingredients.name.exact:{name}"
+                    ),
+                    NameStep::Words => format!(
+                        "products.brand_name:{name} OR products.active_ingredients.name:{name}"
+                    ),
+                    NameStep::OpenFda => {
+                        format!("openfda.brand_name:{name} OR openfda.generic_name:{name}")
+                    }
+                }
             })
             .collect::<Vec<_>>()
             .join(" OR ")
@@ -162,11 +172,34 @@ pub fn search_widened(
     if let Some(step) = selected {
         return (with_empty_date(leg, at(step)), step);
     }
-    let exact = at(NameStep::Exact);
-    match &exact {
-        Err(_) => return (exact, NameStep::Exact),
-        Ok(page) if page.found() => return (exact, NameStep::Exact),
-        Ok(_) => {}
+    for step in [NameStep::Exact, NameStep::Words] {
+        let found = at(step);
+        match &found {
+            Err(_) => return (found, step),
+            Ok(page) if page.found() => return (found, step),
+            Ok(_) => {}
+        }
     }
-    (with_empty_date(leg, at(NameStep::Words)), NameStep::Words)
+    (
+        with_empty_date(leg, at(NameStep::OpenFda)),
+        NameStep::OpenFda,
+    )
+}
+
+/// Fallback name lookup on openFDA's own brand and generic fields when `products` has no match.
+pub fn search_openfda_names(
+    leg: &Leg<'_>,
+    text: &Text,
+    limit: u32,
+    offset: u32,
+) -> Result<Page, RequestError> {
+    let name = literal(text.as_str());
+    page(
+        leg,
+        &format!("openfda.brand_name:{name} OR openfda.generic_name:{name}"),
+        Order::default(),
+        limit,
+        offset,
+        None,
+    )
 }

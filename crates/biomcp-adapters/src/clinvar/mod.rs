@@ -83,6 +83,8 @@ const FETCH: Endpoint = SPEC.get("/efetch.fcgi").fresh(Freshness::Days(1));
 pub struct Assertions {
     /// Checked accession and version of the archive served.
     pub archive: Result<Option<VcvId>, biomcp_decode::BadReply>,
+    /// ClinVar's own variation title, kept as published.
+    pub label: biodata::ClinvarVariationTitle,
     /// Direct assertion rows.
     pub rows: Vec<VariantAssertion>,
     /// The archive's including records when it owns no submissions.
@@ -138,6 +140,7 @@ pub fn assertions(
     };
     if let Some(field) = identity_problem {
         reply.refusals = crate::Refusal::Refused;
+        reply.title = None;
         reply.rows.clear();
         reply.included_only = None;
         if !reply
@@ -156,6 +159,11 @@ pub fn assertions(
         refusals: reply.refusals,
         value: Assertions {
             archive,
+            label: {
+                let mut record = biodata::ClinvarVariationTitle::default();
+                record.label = reply.title;
+                record
+            },
             rows: reply.rows.into_iter().map(VariantAssertion::from).collect(),
             included_only: reply.included_only,
         },
