@@ -20,9 +20,11 @@ pub(super) fn select(
     out: &mut Outcome,
 ) -> Result<(), RequestError> {
     let (finds, every, section) = query.label_history();
-    let section = section.unwrap_or(LabelHistorySection::BoxedWarning);
+    if finds.is_empty() {
+        return super::history_list::list(cx, query, row, deadline, out);
+    }
     let (mut versions, coverage_gap) = timeline(cx, row, deadline, out)?;
-    if section == LabelHistorySection::BoxedWarning {
+    if section.is_none() || section == Some(LabelHistorySection::BoxedWarning) {
         super::history_timeline::readable_boxed_warning(&mut versions)?;
     }
     let window = query.decision_window();
@@ -93,7 +95,7 @@ pub(super) fn select(
             ));
         }
     }
-    if unbounded_older && section == LabelHistorySection::BoxedWarning {
+    if unbounded_older && section == Some(LabelHistorySection::BoxedWarning) {
         warnings_step(cx, query, out)?;
     }
     status::item(out, true, false, unread);

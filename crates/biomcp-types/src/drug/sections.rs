@@ -4,7 +4,7 @@ use super::{
     DrugHeader, DrugIndications, DrugIndicationsPart, DrugInteractions, DrugLabel,
     DrugLabelHistory, DrugLabelText, DrugLevelCount, DrugRecords, DrugRegulatory,
     DrugRegulatoryContext, DrugTargets, DrugXrefs, LabelHistorySection, LabelVersion,
-    LabelVersionMatch,
+    LabelVersionMatch, LabelVersionSummary,
 };
 use crate::{CacheProblem, PageInfo, Problem, ResponseBody, Section, SourceOutcome, Status, Step};
 use biodata::{
@@ -142,13 +142,17 @@ pub struct DrugApprovalsPart {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct DrugLabelHistoryPart {
-    /// The section searched.
-    pub section: LabelHistorySection,
-    /// What the versions read establish about when the text appeared.
+    /// The section searched, or requested when listing versions; omitted when listing all versions
+    /// or searching every supported section.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(with = "LabelHistorySection"))]
+    pub section: Option<LabelHistorySection>,
+    /// What the versions read establish about when the text appeared, or a summary of listed versions.
     pub answer: Text,
     /// How versions were chosen, and the assumption the answer rests on when it rests on one.
     pub method: Text,
-    /// Label versions Drugs@FDA lists for the application: one per distinct label PDF.
+    /// Label versions listed for the application: one per distinct label PDF when searching, or
+    /// total Drugs@FDA and DailyMed versions when listing.
     pub versions: u32,
     /// The earliest confirmed match read, if the reply can establish one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -168,8 +172,16 @@ pub struct DrugLabelHistoryPart {
     /// the reply's next step continues with `--every-version` and `--section-offset`.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub stopped: bool,
-    /// Every version opened, oldest first, with what reading it found.
+    /// Every version opened, oldest first, with what reading it found; omitted when no label PDFs
+    /// were opened.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     pub read: Box<[LabelVersion]>,
+    /// Label versions listed newest first without opening label PDFs, when `--find` is omitted.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub history: Box<[LabelVersionSummary]>,
+    /// Supported sections searched when `--find` is given without `--label-section`.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub sections: Box<[LabelHistorySection]>,
 }
 fn is_zero(value: &u32) -> bool {
     *value == 0
@@ -298,6 +310,8 @@ impl DrugSectionBody for DrugLabelHistory {
             not_opened,
             stopped,
             read,
+            history,
+            sections,
         } = self;
         (
             identity,
@@ -312,6 +326,8 @@ impl DrugSectionBody for DrugLabelHistory {
                 not_opened,
                 stopped,
                 read,
+                history,
+                sections,
             },
         )
     }

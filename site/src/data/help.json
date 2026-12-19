@@ -3941,7 +3941,7 @@
         },
         {
           "name": "--section-offset",
-          "description": "Zero-based offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.",
+          "description": "Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 35.",
           "value_type": "integer",
           "required": false,
           "minimum": 0
@@ -3994,7 +3994,7 @@
         },
         {
           "word": "label-history",
-          "description": "First Drugs@FDA label PDF version with a --find match in --label-section."
+          "description": "Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs."
         },
         {
           "word": "regulatory",
@@ -4013,7 +4013,7 @@
           "description": "eEML listings: core or complementary, section, indication, date added, therapeutic alternatives and Expert Committee text (default five per page)."
         }
       ],
-      "section_rule": "Sections; omit for card; label-history requires find and label_section.",
+      "section_rule": "Sections; omit for card; label-history lists versions or searches with --find.",
       "examples": [
         [
           "get",

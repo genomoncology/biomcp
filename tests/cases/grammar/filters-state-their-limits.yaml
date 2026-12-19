@@ -34,7 +34,7 @@
         "biomcp.drug-get-command/3"
       ],
       "expect": {
-        "/properties/section/x-section-rule": "Sections; omit for card; label-history requires find and label_section."
+        "/properties/section/x-section-rule": "Sections; omit for card; label-history lists versions or searches with --find."
       }
     },
     {

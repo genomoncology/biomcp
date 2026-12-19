@@ -1,6 +1,7 @@
 # 1586 — List a drug's label versions when asked for its label history
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 15b7ddeb7f7d7fffd12a691012a083d14f1f6ea0
 
 ## Outcome
 

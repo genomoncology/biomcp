@@ -13,7 +13,7 @@ use biomcp_types::{
 pub(super) fn reply(
     search: &Search<'_, '_>,
     row: &source::Application,
-    section: LabelHistorySection,
+    section: Option<LabelHistorySection>,
     path: Path,
 ) -> Result<(DrugLabelHistory, bool, bool), RequestError> {
     let settled = settle(search);
@@ -37,6 +37,12 @@ pub(super) fn reply(
             .keys()
             .filter_map(|&at| version(search, at, false))
             .collect(),
+        history: Box::default(),
+        sections: if section.is_none() {
+            LabelHistorySection::ALL.into()
+        } else {
+            Box::default()
+        },
     };
     let consistent = holds(search, &body);
     // Every older label was read, with no window cut, and only its section's bounds are missing.
@@ -98,6 +104,7 @@ fn matched(search: &Search<'_, '_>, at: usize) -> Result<Option<LabelVersionMatc
     version.record.letter = found.letter.clone();
     Ok(Some(LabelVersionMatch {
         version,
+        section: opened.matched_section,
         heading: {
             let mut record = biodata::DrugLabelPassage::default();
             record.heading = opened.heading.as_deref().map(text).transpose()?;
@@ -120,35 +127,69 @@ fn named(v: &LabelVersion) -> String {
     }
 }
 
+fn no_match_answer(body: &DrugLabelHistory, coverage_gap: bool) -> String {
+    let count = body.versions as usize;
+    let read = body.read.iter().filter(|v| v.state.read()).count();
+    let unread = count - read;
+    let usable = body
+        .read
+        .iter()
+        .any(|v| matches!(v.state, State::NoMatch | State::SectionAbsent));
+    match body.section {
+        Some(section) => {
+            if unread == 0 && coverage_gap {
+                format!(
+                    "No matching {section} text in the labels read. Separate FDA approvals could not be checked."
+                )
+            } else if !usable {
+                format!(
+                    "BioMCP could not tell: no label version could be read for its {section} section; \
+                     {unread} of {count} versions could not be read or were not opened."
+                )
+            } else if unread == 0 {
+                format!("None of the {count} label versions has the text in its {section} section.")
+            } else {
+                format!(
+                    "BioMCP could not tell: none of the {read} label versions read has the text in its \
+                     {section} section, but {unread} of {count} could not be read or were not opened, so it \
+                     may be in one of them."
+                )
+            }
+        }
+        None => {
+            let n = LabelHistorySection::ALL.len();
+            if unread == 0 && coverage_gap {
+                format!(
+                    "No matching text in any of the {n} supported sections in the labels read. Separate FDA approvals could not be checked."
+                )
+            } else if !usable {
+                format!(
+                    "BioMCP could not tell: no label version could be read across the {n} supported sections; \
+                     {unread} of {count} versions could not be read or were not opened."
+                )
+            } else if unread == 0 {
+                format!(
+                    "None of the {count} label versions has the text in any of the {n} supported sections."
+                )
+            } else {
+                format!(
+                    "BioMCP could not tell: none of the {read} label versions read has the text in any of the \
+                     {n} supported sections, but {unread} of {count} could not be read or were not opened, so it \
+                     may be in one of them."
+                )
+            }
+        }
+    }
+}
+
 fn answer(body: &DrugLabelHistory, path: Path, coverage_gap: bool, older_opened: bool) -> String {
-    let section = body.section;
     let Some(first) = &body.first else {
-        let count = body.versions as usize;
-        let read = body.read.iter().filter(|v| v.state.read()).count();
-        let unread = count - read;
-        let usable = body
-            .read
-            .iter()
-            .any(|v| matches!(v.state, State::NoMatch | State::SectionAbsent));
-        return if unread == 0 && coverage_gap {
-            format!(
-                "No matching {section} text in the labels read. Separate FDA approvals could not be checked."
-            )
-        } else if !usable {
-            format!(
-                "BioMCP could not tell: no label version could be read for its {section} section; \
-                 {unread} of {count} versions could not be read or were not opened."
-            )
-        } else if unread == 0 {
-            format!("None of the {count} label versions has the text in its {section} section.")
-        } else {
-            format!(
-                "BioMCP could not tell: none of the {read} label versions read has the text in its \
-                 {section} section, but {unread} of {count} could not be read or were not opened, so it \
-                 may be in one of them."
-            )
-        };
+        return no_match_answer(body, coverage_gap);
     };
+    let section = body
+        .section
+        .or(first.section)
+        .unwrap_or(LabelHistorySection::WarningsAndCautions);
     let name = named(&first.version);
     let mut said = if first.version.approved.is_none() {
         format!(
@@ -196,7 +237,6 @@ fn answer(body: &DrugLabelHistory, path: Path, coverage_gap: bool, older_opened:
 /// Every older label was read, but BioMCP could not tell where the section starts and ends in
 /// some of them: say which, why that happens, and that the first appearance may be earlier.
 fn unbounded(body: &DrugLabelHistory, name: &str) -> String {
-    let section = body.section;
     let older: Vec<String> = body
         .read
         .iter()
@@ -204,17 +244,33 @@ fn unbounded(body: &DrugLabelHistory, name: &str) -> String {
         .filter(|v| v.state == State::SectionNotBounded)
         .map(named)
         .collect();
-    let why = if section == LabelHistorySection::BoxedWarning {
-        "Its text could be read, but not the box itself, as when the box is drawn as an image; \
-         BioMCP read the box's title and the highlights' summary where the label has them."
-    } else {
-        "Its text could be read, but BioMCP could not find where that section starts and ends."
-    };
-    format!(
-        "Text in {section} on or before {name}; it may first appear earlier. BioMCP could not read \
-         the {section} section of {}. {why} The label PDF link is in read.",
-        older.join(", ")
-    )
+    match body.section {
+        Some(section) => {
+            let why = if section == LabelHistorySection::BoxedWarning {
+                "Its text could be read, but not the box itself, as when the box is drawn as an image; \
+                 BioMCP read the box's title and the highlights' summary where the label has them."
+            } else {
+                "Its text could be read, but BioMCP could not find where that section starts and ends."
+            };
+            format!(
+                "Text in {section} on or before {name}; it may first appear earlier. BioMCP could not read \
+                 the {section} section of {}. {why} The label PDF link is in read.",
+                older.join(", ")
+            )
+        }
+        None => {
+            let section = body
+                .first
+                .as_ref()
+                .and_then(|first| first.section)
+                .unwrap_or(LabelHistorySection::WarningsAndCautions);
+            format!(
+                "Text in {section} on or before {name}; it may first appear earlier. BioMCP could not bound \
+                 every supported section of {}. The label PDF link is in read.",
+                older.join(", ")
+            )
+        }
+    }
 }
 
 fn page_scope(search: &Search<'_, '_>, from: usize) -> String {
@@ -233,9 +289,12 @@ fn page_scope(search: &Search<'_, '_>, from: usize) -> String {
 }
 
 fn page_answer(body: &DrugLabelHistory, scope: &str) -> String {
-    let section = body.section;
     if let Some(first) = &body.first {
         let name = named(&first.version);
+        let section = body
+            .section
+            .or(first.section)
+            .unwrap_or(LabelHistorySection::WarningsAndCautions);
         return format!(
             "On this page ({scope}), the earliest confirmed match in {section} is {name}."
         );
@@ -245,11 +304,14 @@ fn page_answer(body: &DrugLabelHistory, scope: &str) -> String {
         .iter()
         .filter(|version| !version.state.read())
         .count();
+    let area = body
+        .section
+        .map_or_else(|| "any supported section".to_owned(), |s| s.to_string());
     if unread == 0 {
-        format!("On this page ({scope}), no matching {section} text was found.")
+        format!("On this page ({scope}), no matching {area} text was found.")
     } else {
         format!(
-            "On this page ({scope}), no matching {section} text was confirmed. Unread versions: {unread}."
+            "On this page ({scope}), no matching {area} text was confirmed. Unread versions: {unread}."
         )
     }
 }

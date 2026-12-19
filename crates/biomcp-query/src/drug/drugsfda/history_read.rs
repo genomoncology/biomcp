@@ -25,6 +25,7 @@ pub(super) enum Stop {
 /// What reading one version found.
 pub(super) struct Opened {
     pub(super) state: State,
+    pub(super) matched_section: Option<LabelHistorySection>,
     pub(super) private_use: bool,
     pub(super) heading: Option<String>,
     pub(super) sentences: Vec<String>,
@@ -48,7 +49,7 @@ pub(super) struct Search<'a, 'b> {
     pub(super) leg: &'a Leg<'b>,
     pub(super) versions: &'a [Version],
     pub(super) finds: &'a [biodata::Text],
-    pub(super) section: LabelHistorySection,
+    pub(super) section: Option<LabelHistorySection>,
     pub(super) opened: BTreeMap<usize, Opened>,
     /// The read bound or the time limit stopped the search before it finished.
     pub(super) stopped: bool,
@@ -127,7 +128,57 @@ impl Search<'_, '_> {
         {
             return state(State::NoText);
         }
-        let (section, whole) = match label_sections::find(&flat, self.section) {
+        if let Some(section) = self.section {
+            return self.searched_section(partial, &flat, section, false);
+        }
+        let mut saw_not_prescribing = true;
+        let mut saw_unbounded = false;
+        let mut saw_private_use = false;
+        let mut saw_partial = false;
+        let mut saw_older = false;
+        let mut saw_no_match = false;
+        for &section in LabelHistorySection::ALL {
+            let outcome = self.searched_section(partial, &flat, section, true);
+            if outcome.state == State::Match {
+                return outcome;
+            }
+            if outcome.state != State::NotPrescribingInformation {
+                saw_not_prescribing = false;
+            }
+            match outcome.state {
+                State::SectionNotBounded => saw_unbounded = true,
+                State::PrivateUse => saw_private_use = true,
+                State::Partial => saw_partial = true,
+                State::OlderFormat => saw_older = true,
+                State::NoMatch => saw_no_match = true,
+                _ => {}
+            }
+        }
+        if saw_not_prescribing {
+            state(State::NotPrescribingInformation)
+        } else if saw_unbounded {
+            state(State::SectionNotBounded)
+        } else if saw_private_use {
+            state(State::PrivateUse)
+        } else if saw_partial {
+            state(State::Partial)
+        } else if saw_older {
+            state(State::OlderFormat)
+        } else if saw_no_match {
+            state(State::NoMatch)
+        } else {
+            state(State::SectionAbsent)
+        }
+    }
+
+    fn searched_section(
+        &self,
+        partial: bool,
+        flat: &str,
+        target: LabelHistorySection,
+        record_section: bool,
+    ) -> Opened {
+        let (section, whole) = match label_sections::find(flat, target) {
             Found::Section(section) => (section, true),
             Found::Title(title) => (title, false),
             Found::Absent if partial => return state(State::Partial),
@@ -153,8 +204,9 @@ impl Search<'_, '_> {
         };
         Opened {
             state: State::Match,
+            matched_section: record_section.then_some(target),
             private_use,
-            heading: super::label_contents::subheading(&flat, &section, at),
+            heading: super::label_contents::subheading(flat, &section, at),
             sentences: label_text::sentences(&section, &hits),
         }
     }
@@ -167,6 +219,7 @@ impl Search<'_, '_> {
 fn state(state: State) -> Opened {
     Opened {
         state,
+        matched_section: None,
         private_use: false,
         heading: None,
         sentences: Vec::new(),

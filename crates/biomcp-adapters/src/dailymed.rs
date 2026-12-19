@@ -1,6 +1,8 @@
 //! Check current set IDs and versions without retrieving a second copy of the label.
+mod history;
 use biodata::{DrugId, Text};
 use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, Read, Reply, RequestError, SourceSpec};
+pub use history::{HistoryVersion, history};
 use serde::Deserialize;
 
 /// Credential-free NLM lookup for a current Structured Product Label.

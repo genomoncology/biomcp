@@ -133,7 +133,7 @@ Each PDF is read in a separate process that is stopped at the call's time limit 
 
 ## Label section history
 
-`get drug NDA208065 label-history --source drugsfda --label-section warnings_and_cautions --find vasculitis` says in which archived label version text first appears in one section of a drug's US prescribing information. It reads the label PDFs Drugs@FDA lists with submissions, fetched only from FDA's own site, with the same PDF reader and limits as approval letters, except that a label may have up to 400 pages.
+`get drug NAME label-history` lists a drug's Drugs@FDA label documents and DailyMed SPL versions newest first (with date, supplement or version, FDA's stated submission class when present, and document ID) without opening label PDFs, and offers a worked search inside a section. Passing only `--label-section` lists the same versions and notes that `--find` searches the wording. Adding `--find TEXT` searches every supported section (or the named `--label-section`, as in `get drug NDA208065 label-history --source drugsfda --label-section warnings_and_cautions --find vasculitis`) to say in which archived label version text first appears. It reads the label PDFs Drugs@FDA lists with submissions, fetched only from FDA's own site, with the same PDF reader and limits as approval letters, except that a label may have up to 400 pages.
 
 #### Which versions count
 

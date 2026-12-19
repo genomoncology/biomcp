@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get drug
 kind: reference
-verified: 2026-12-16
+verified: 2026-12-18
 ---
 
 Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
@@ -41,13 +41,13 @@ biomcp get drug [OPTIONS] <input>...
 | `--product-number` | string | no |  |  | Application product number. Only with --source drugsfda. Only with section approvals. Value form: string; example: --product-number 001. |
 | `--section` | array | no |  | `xrefs`, `targets`, `indications`, `civic`, `label`, `approvals`, `label-history`, `regulatory`, `interactions`, `markets`, `essential-medicines` | Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs. |
 | `--section-limit` | integer | no | min 1, max 200 |  | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2. |
-| `--section-offset` | integer | no | min 0 |  | Zero-based offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35. |
+| `--section-offset` | integer | no | min 0 |  | Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 35. |
 | `--source` | string | no |  | `who-pq`, `fda-drug-recall`, `mychem`, `chembl`, `opentargets`, `civic`, `openfda-label`, `drugsfda`, `ema`, `ddinter`, `who-eml`, `fda-dsc` | Omit to infer from section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema. |
 | `input` (position 1) | array | yes | min 1, max 20 |  | 1–20 IDs or brand/generic names. Spaces or commas; fda-dsc requires the communication UUID. Keep spaces in WHO references. Exact brands first. Drugs@FDA: NDA/BLA before ANDA, then first approval. EMA: first authorisation. Labels: own name, FDA reference, packager, newest; several products partial; or an application number. Others: search order. Replies list up to 5 alternatives and the total. UUIDs: search drug NAME --source fda-dsc. Salt forms are matched to their parent. A brand spelled as its ingredient is generic. USAN: https://www.ama-assn.org/about/united-states-adopted-names-usan/united-states-adopted-names-naming-guidelines<br />Form: get drug INPUT...; not --input. |
 
 ## Sections
 
-Sections; omit for card; label-history requires find and label_section.
+Sections; omit for card; label-history lists versions or searches with --find.
 
 | Section | Description |
 | --- | --- |
@@ -57,7 +57,7 @@ Sections; omit for card; label-history requires find and label_section.
 | `civic` | Source CIViC therapy evidence and profile context. |
 | `label` | Exact label heading, application numbers and recent major changes. |
 | `approvals` | Source application and product history rows. |
-| `label-history` | First Drugs@FDA label PDF version with a --find match in --label-section. |
+| `label-history` | Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs. |
 | `regulatory` | Source-scoped regulator events. |
 | `interactions` | DDInter partners and levels (default five per page). `levels` counts pairs across all pages. For management and mechanism text, follow `next` to the openFDA drug_interactions label field. |
 | `markets` | One row per market (Drugs@FDA, EMA, WHO prequalification). Use --source for one market. |

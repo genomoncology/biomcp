@@ -81,7 +81,7 @@
         " Native CIViC therapy evidence and profile context.",
         " Exact label heading, application numbers and recent major changes.",
         " Native application and product history rows.",
-        " First Drugs@FDA label PDF version with a --find match in --label-section.",
+        " Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs.",
         " Source-scoped regulator events.",
         " DDInter partners and levels (default five per page). `levels` counts pairs across all pages. For management and mechanism text, follow `next` to the openFDA drug_interactions label field.",
         " One row per market (Drugs@FDA, EMA, WHO prequalification). Use --source for one market.",

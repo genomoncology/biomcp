@@ -32,7 +32,7 @@ With `article text 28944238`, `--find TEXT` searches all or `--save PATH` writes
 - `search diagnostic --source fda-cdx --drug-application NDA219042` or `--regimen-partner PALBOCICLIB`
 - `get diagnostic P150047 summary|supplements --source fda-pma`
 - `get diagnostic P150047 regulatory --supplement SNNN --source fda-pma`
-- `get drug NAME label-history --find TEXT --label-section boxed_warning`
+- `get drug NAME label-history` or `get drug NAME label-history --find TEXT`
 - `get drug NAME label --find TEXT`
 - `get drug NAME label --source openfda-label --label-section clinical_studies:14.2`
 - `get drug NDA021588 approvals --source drugsfda` (dates, letters via `--document-id`).

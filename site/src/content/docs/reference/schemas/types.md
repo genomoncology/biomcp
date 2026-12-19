@@ -2054,9 +2054,9 @@ A source-selected drug request echoed with a native ID after name resolution, ot
 | `label_section` | [Reply_Text](#reply_text) or null | Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).<br />Comma-separated. Omit to list fields.<br />Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.<br />warnings_and_precautions reads warnings_and_cautions.<br />For Drugs@FDA history: boxed_warning, indications_and_usage, contraindications,<br />warnings_and_cautions, adverse_reactions, drug_interactions or use_in_specific_populations.<br />Only with section label or label-history. Optional. |
 | `partner` | [Reply_Text](#reply_text) or null | Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.<br />Only with section interactions. Optional. |
 | `product_number` | [Reply_Text](#reply_text) or null | Application product number. Only with --source drugsfda. Only with section approvals. Optional. |
-| `section` | list of [Reply_DrugSection](#reply_drugsection) | Sections; omit for card; label-history requires find and label_section. Optional. |
+| `section` | list of [Reply_DrugSection](#reply_drugsection) | Sections; omit for card; label-history lists versions or searches with --find. Optional. |
 | `section_limit` | integer or null | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Optional. |
-| `section_offset` | integer or null | Zero-based offset. History needs --every-version or --limit. Optional. |
+| `section_offset` | integer or null | Zero-based offset. History search needs --every-version or --limit. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) |  |
 
 ### Reply_DrugHeader
@@ -2225,21 +2225,23 @@ One slice of a native label array element, partitioning the page's unchanged tex
 
 ### Reply_DrugLabelHistory
 
-The version of one section of an application's label in which searched text first appears.
+Label versions listed for an application, or the version in which searched text first appears.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `answer` | [Reply_Text](#reply_text) | What the versions read establish about when the text appeared. |
+| `answer` | [Reply_Text](#reply_text) | What the versions read establish about when the text appeared, or a summary of listed versions. |
 | `before` | [Reply_LabelVersion](#reply_labelversion) or null | The latest version before `first` whose section was read and holds no searched text. Optional. |
 | `first` | [Reply_LabelVersionMatch](#reply_labelversionmatch) or null | The earliest confirmed match read, if the reply can establish one. Optional. |
+| `history` | list of [Reply_LabelVersionSummary](#reply_labelversionsummary) | Label versions listed newest first without opening label PDFs, when `--find` is omitted. Optional. |
 | `identity` | [Reply_DrugHeader](#reply_drugheader) | The Drugs@FDA application. |
 | `method` | [Reply_Text](#reply_text) | How versions were chosen, and the assumption the answer rests on when it rests on one. |
 | `not_opened` | integer (uint32) | Versions this call never opened. An unopened version leaves the answer open if it<br />precedes the earliest match or if no match was found. Optional. |
 | `on_or_before` | boolean | True when any version older than `first` was unreadable or unopened.<br />The first appearance could be earlier than `first`. Optional. |
-| `read` | list of [Reply_LabelVersion](#reply_labelversion) | Every version opened, oldest first, with what reading it found. |
-| `section` | [Reply_LabelHistorySection](#reply_labelhistorysection) | The section searched. |
+| `read` | list of [Reply_LabelVersion](#reply_labelversion) | Every version opened, oldest first, with what reading it found; omitted when no label PDFs<br />were opened. Optional. |
+| `section` | [Reply_LabelHistorySection](#reply_labelhistorysection) | The section searched, or requested when listing versions; omitted when listing all versions<br />or searching every supported section. Optional. |
+| `sections` | list of [Reply_LabelHistorySection](#reply_labelhistorysection) | Supported sections searched when `--find` is given without `--label-section`. Optional. |
 | `stopped` | boolean | True when the call stopped at its read bound or time limit before the search finished;<br />the reply's next step continues with `--every-version` and `--section-offset`. Optional. |
-| `versions` | integer (uint32) | Label versions Drugs@FDA lists for the application: one per distinct label PDF. |
+| `versions` | integer (uint32) | Label versions listed for the application: one per distinct label PDF when searching, or<br />total Drugs@FDA and DailyMed versions when listing. |
 
 ### Reply_DrugLabelHistoryPart
 
@@ -2247,16 +2249,18 @@ Label history without the identity.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `answer` | [Reply_Text](#reply_text) | What the versions read establish about when the text appeared. |
+| `answer` | [Reply_Text](#reply_text) | What the versions read establish about when the text appeared, or a summary of listed versions. |
 | `before` | [Reply_LabelVersion](#reply_labelversion) or null | The latest version before `first` whose section was read and holds no searched text. Optional. |
 | `first` | [Reply_LabelVersionMatch](#reply_labelversionmatch) or null | The earliest confirmed match read, if the reply can establish one. Optional. |
+| `history` | list of [Reply_LabelVersionSummary](#reply_labelversionsummary) | Label versions listed newest first without opening label PDFs, when `--find` is omitted. Optional. |
 | `method` | [Reply_Text](#reply_text) | How versions were chosen, and the assumption the answer rests on when it rests on one. |
 | `not_opened` | integer (uint32) | Versions this call never opened. An unopened version leaves the answer open if it<br />precedes the earliest match or if no match was found. Optional. |
 | `on_or_before` | boolean | True when any version older than `first` was unreadable or unopened.<br />The first appearance could be earlier than `first`. Optional. |
-| `read` | list of [Reply_LabelVersion](#reply_labelversion) | Every version opened, oldest first, with what reading it found. |
-| `section` | [Reply_LabelHistorySection](#reply_labelhistorysection) | The section searched. |
+| `read` | list of [Reply_LabelVersion](#reply_labelversion) | Every version opened, oldest first, with what reading it found; omitted when no label PDFs<br />were opened. Optional. |
+| `section` | [Reply_LabelHistorySection](#reply_labelhistorysection) | The section searched, or requested when listing versions; omitted when listing all versions<br />or searching every supported section. Optional. |
+| `sections` | list of [Reply_LabelHistorySection](#reply_labelhistorysection) | Supported sections searched when `--find` is given without `--label-section`. Optional. |
 | `stopped` | boolean | True when the call stopped at its read bound or time limit before the search finished;<br />the reply's next step continues with `--every-version` and `--section-offset`. Optional. |
-| `versions` | integer (uint32) | Label versions Drugs@FDA lists for the application: one per distinct label PDF. |
+| `versions` | integer (uint32) | Label versions listed for the application: one per distinct label PDF when searching, or<br />total Drugs@FDA and DailyMed versions when listing. |
 
 ### Reply_DrugLabelMatches
 
@@ -3500,6 +3504,12 @@ A prescribing-information section, named as openFDA names its label fields.
 
 Type: string.
 
+### Reply_LabelHistorySource
+
+Publisher record supplying one listed label version.
+
+Values: `drugsfda`, `dailymed`.
+
 ### Reply_LabelVersion
 
 One label version: the supplement whose approval it came with, and what reading it found.
@@ -3523,6 +3533,7 @@ The first matching version and the sentences that hold the searched text.
 | `label` | [Reply_Text](#reply_text) or null | Web address of the label document archived for the supplement. Optional. |
 | `letter` | [Reply_Text](#reply_text) or null | Web address of the approval letter archived for the supplement. Optional. |
 | `private_use` | boolean | True when the section's text holds private-use characters, which stand for symbols,<br />digits or letters the PDF's fonts do not name; a searched text with them may be missed. Optional. |
+| `section` | [Reply_LabelHistorySection](#reply_labelhistorysection) or null | The section in which the match was found when searching every supported section. Optional. |
 | `sentences` | list of [Reply_Text](#reply_text) | At most two distinct sentences holding a searched text, each at most 300 characters,<br />as the PDF's text gives them. |
 | `state` | [Reply_LabelVersionState](#reply_labelversionstate) | What reading this version found. |
 | `submission` | [Reply_Text](#reply_text) | Submission type and number, such as `SUPPL 4`. |
@@ -3532,6 +3543,19 @@ The first matching version and the sentences that hold the searched text.
 What reading one label version found.
 
 Values: `match`, `no-match`, `section-absent`, `not-prescribing-information`, `section-not-bounded`, `older-format`, `no-text`, `too-large`, `garbled`, `partial`, `damaged`, `refused`, `not-fetched`, `private-use`.
+
+### Reply_LabelVersionSummary
+
+One listed label version from Drugs@FDA or DailyMed, without opening the label PDF.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `change` | [Reply_Text](#reply_text) or null | What FDA or DailyMed says changed, when stated (such as Drugs@FDA's submission class description). Optional. |
+| `date` | [Reply_PublisherDate](#reply_publisherdate) or null | Approval status date (Drugs@FDA) or publication date (DailyMed), when stated. Optional. |
+| `document_id` | [Reply_Text](#reply_text) or null | Label document identifier: Drugs@FDA application document ID or DailyMed SPL set ID. Optional. |
+| `source` | [Reply_LabelHistorySource](#reply_labelhistorysource) | Record source: `drugsfda` or `dailymed`. |
+| `url` | [Reply_Text](#reply_text) or null | Web address of the label document or DailyMed record, when published. Optional. |
+| `version` | [Reply_Text](#reply_text) | Supplement (such as `SUPPL 25`, `ORIG 1`) or SPL version (such as `SPL v25`). |
 
 ### Reply_License
 

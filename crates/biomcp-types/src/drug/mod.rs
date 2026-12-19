@@ -61,7 +61,8 @@ pub use markets::{DrugMarket, DrugMarketState, DrugMarkets, DrugMarketsGet};
 
 mod history;
 pub use history::{
-    DrugLabelHistory, LabelHistorySection, LabelVersion, LabelVersionMatch, LabelVersionState,
+    DrugLabelHistory, LabelHistorySection, LabelHistorySource, LabelVersion, LabelVersionMatch,
+    LabelVersionState, LabelVersionSummary,
 };
 mod dsc;
 mod safety_signal;

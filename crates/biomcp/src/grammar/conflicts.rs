@@ -120,6 +120,20 @@ fn drug(fields: &mut Map<String, Value>, cause: &QueryInvalid) -> Option<ErrorMe
             remove(fields, &["find", "label_section"]);
             Some(ErrorMessage::DrugApprovalDocumentFind)
         }
+        [section]
+            if section == "regulatory"
+                && fields.get("source").and_then(Value::as_str) == Some("drugsfda")
+                && !present(fields, "document_id")
+                && (exact(
+                    cause,
+                    &["decision_from", "source", "section", "document_id"],
+                ) || exact(cause, &["decision_to", "source", "section", "document_id"])) =>
+        {
+            Some(history_approvals(
+                fields,
+                ErrorMessage::DrugFdaRegulatorySection,
+            ))
+        }
         _ => None,
     }
 }
@@ -151,10 +165,9 @@ fn history(fields: &mut Map<String, Value>, cause: &QueryInvalid) -> Option<Erro
     let heading = heading(fields);
     if let Some(heading) = heading
         && heading.parse::<LabelHistorySection>().is_ok()
-        && present(fields, "find")
     {
         fields.insert("label_section".into(), json!(heading));
-        if present(fields, "section_offset") {
+        if present(fields, "section_offset") && present(fields, "find") {
             fields.insert("every_version".into(), json!(true));
         }
         return cause.message();

@@ -3,6 +3,7 @@ mod applications;
 mod approvals;
 pub(super) use applications::search;
 mod history;
+mod history_list;
 mod history_read;
 mod history_reply;
 mod history_search;

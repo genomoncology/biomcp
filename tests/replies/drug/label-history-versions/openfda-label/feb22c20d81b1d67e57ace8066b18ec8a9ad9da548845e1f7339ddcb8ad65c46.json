@@ -1,0 +1,115 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b998ed05-94b0-47fd-b28f-cddd1e128fd8/history.json",
+  "exchanges": [
+    {
+      "fetched": 1797627630,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 100,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl": {
+              "title": "AIMOVIG (ERENUMAB-AOOE) INJECTION AIMOVIG (ERENUMAB-AOOE) INJECTION, SOLUTION [AMGEN, INC]",
+              "setid": "b998ed05-94b0-47fd-b28f-cddd1e128fd8"
+            },
+            "history": [
+              {
+                "spl_version": 25,
+                "published_date": "Jul 17, 2026"
+              },
+              {
+                "spl_version": 24,
+                "published_date": "Jun 30, 2025"
+              },
+              {
+                "spl_version": 23,
+                "published_date": "Apr 07, 2025"
+              },
+              {
+                "spl_version": 22,
+                "published_date": "Aug 19, 2024"
+              },
+              {
+                "spl_version": 21,
+                "published_date": "Sep 29, 2023"
+              },
+              {
+                "spl_version": 20,
+                "published_date": "May 23, 2023"
+              },
+              {
+                "spl_version": 19,
+                "published_date": "Oct 17, 2022"
+              },
+              {
+                "spl_version": 18,
+                "published_date": "Oct 03, 2022"
+              },
+              {
+                "spl_version": 17,
+                "published_date": "Aug 29, 2022"
+              },
+              {
+                "spl_version": 16,
+                "published_date": "Jun 27, 2022"
+              },
+              {
+                "spl_version": 15,
+                "published_date": "May 04, 2022"
+              },
+              {
+                "spl_version": 14,
+                "published_date": "Nov 26, 2021"
+              },
+              {
+                "spl_version": 13,
+                "published_date": "May 26, 2021"
+              },
+              {
+                "spl_version": 12,
+                "published_date": "Feb 18, 2021"
+              },
+              {
+                "spl_version": 10,
+                "published_date": "May 15, 2020"
+              },
+              {
+                "spl_version": 9,
+                "published_date": "Mar 02, 2020"
+              },
+              {
+                "spl_version": 7,
+                "published_date": "Oct 18, 2019"
+              },
+              {
+                "spl_version": 4,
+                "published_date": "Mar 22, 2019"
+              },
+              {
+                "spl_version": 2,
+                "published_date": "May 25, 2018"
+              }
+            ]
+          },
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b998ed05-94b0-47fd-b28f-cddd1e128fd8/history.json",
+            "next_page_url": "null",
+            "total_elements": 19,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

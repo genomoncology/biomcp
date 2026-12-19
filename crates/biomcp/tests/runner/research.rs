@@ -53,14 +53,24 @@ pub(super) fn call_checked(
         .and_then(Value::as_str)
         .ok_or("tool name")?
         .to_owned();
+    let schema_target = if called == "call_tool" {
+        params
+            .pointer("/arguments/name")
+            .and_then(Value::as_str)
+            .unwrap_or(&called)
+            .to_owned()
+    } else {
+        called.clone()
+    };
     let mut frames = vec![request(json!(1), "tools/call", params)];
-    if tools
-        .iter()
-        .any(|tool| tool["name"] == called && tool.get("outputSchema").is_none())
+    if called == "call_tool"
+        || tools
+            .iter()
+            .any(|tool| tool["name"] == called && tool.get("outputSchema").is_none())
     {
         frames.push(typed_discovery::output_definition_request(
             json!(2),
-            &called,
+            &schema_target,
         ));
     }
     let replies = super::mcp::exchange_with_globals(env, &frames, globals)?;
@@ -81,7 +91,7 @@ pub(super) fn call_checked(
     let advertised = definition
         .as_ref()
         .map_or(tools.as_slice(), std::slice::from_ref);
-    validate_reply_schema(advertised, &called, value)?;
+    validate_reply_schema(advertised, &schema_target, value)?;
     use std::io::Write;
     writeln!(
         std::io::stderr(),

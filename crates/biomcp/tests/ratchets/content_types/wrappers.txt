@@ -90,6 +90,7 @@ crates/biomcp-adapters/src/curation.rs::CurationMatches | adapter-result | seede
 crates/biomcp-adapters/src/dailymed.rs::CurrentLabel | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/dailymed.rs::Filter | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/dailymed.rs::Filter.Name.0 | the brand or generic name the caller typed, sent as DailyMed's filter
+crates/biomcp-adapters/src/dailymed/history.rs::HistoryVersion | adapter-result | one published SPL revision returned by DailyMed history
 crates/biomcp-adapters/src/decl.rs::Guidance | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/decl.rs::Guidance.deadline | BioMCP's reviewed text explaining a source's request deadline: its own declaration
 crates/biomcp-adapters/src/decl.rs::Guidance.quota | BioMCP's reviewed text explaining its local admission limit for a source: its own declaration
@@ -518,11 +519,17 @@ crates/biomcp-types/src/drug/history.rs::DrugLabelHistory.on_or_before | whether
 crates/biomcp-types/src/drug/history.rs::DrugLabelHistory.stopped | whether BioMCP stopped at its read bound or time limit
 crates/biomcp-types/src/drug/history.rs::DrugLabelHistory.versions | a count of the label versions BioMCP found listed for the application
 crates/biomcp-types/src/drug/history.rs::LabelHistorySection | match | seeded: BioMCP vocabulary (match class, state, unit, order)
+crates/biomcp-types/src/drug/history.rs::LabelHistorySource | match | publisher registry supplying a listed label version
 crates/biomcp-types/src/drug/history.rs::LabelVersion | section-holder | a BioData label version with what BioMCP's read of it found
 crates/biomcp-types/src/drug/history.rs::LabelVersionMatch | aggregate | an answer BioMCP computes by reading
 crates/biomcp-types/src/drug/history.rs::LabelVersionMatch.private_use | whether BioMCP found private-use characters in the section it read, so a miss proves nothing
 crates/biomcp-types/src/drug/history.rs::LabelVersionMatch.sentences | sentences BioMCP cut from the PDF text around the searched text: a text window over the label it read
 crates/biomcp-types/src/drug/history.rs::LabelVersionState | match | a match class or state BioMCP assigns
+crates/biomcp-types/src/drug/history.rs::LabelVersionSummary | aggregate | combined Drugs@FDA and DailyMed label version index row assembled by BioMCP
+crates/biomcp-types/src/drug/history.rs::LabelVersionSummary.change | Drugs@FDA submission class description carried into the combined version index
+crates/biomcp-types/src/drug/history.rs::LabelVersionSummary.document_id | Drugs@FDA label document ID or DailyMed SPL set ID carried into the combined version index
+crates/biomcp-types/src/drug/history.rs::LabelVersionSummary.url | label document or DailyMed record address carried into the combined version index
+crates/biomcp-types/src/drug/history.rs::LabelVersionSummary.version | BioMCP formatted supplement label or DailyMed SPL version label
 crates/biomcp-types/src/drug/indication.rs::DrugIndicationRow | section-holder | one BioData indication under the reply's drug, with the molecule it was recorded on and its provenance
 crates/biomcp-types/src/drug/indication.rs::DrugIndications | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/indication.rs::DrugIndicationsPart | section-holder | seeded: reply card, page, section or computed aggregate

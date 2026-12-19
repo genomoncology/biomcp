@@ -12,6 +12,8 @@ pub(super) struct Version {
     pub(super) submission: biodata::Text,
     pub(super) label: Option<biodata::Text>,
     pub(super) letter: Option<biodata::Text>,
+    pub(super) document_id: Option<biodata::Text>,
+    pub(super) change: Option<biodata::Text>,
 }
 
 /// Include Type 9 approvals for a product whose original document was indexed as a supplement.
@@ -180,6 +182,10 @@ impl Versions {
             Some(id) => text(&format!("{id} {name}"))?,
             None => text(name.trim())?,
         };
+        let change = submission
+            .submission_class_code_description
+            .clone()
+            .or_else(|| submission.submission_class_code.clone());
         let docs = submission.application_docs.as_deref().unwrap_or_default();
         let mut labels = of(docs, "Label").peekable();
         if labels.peek().is_none() && related.is_some() {
@@ -188,6 +194,8 @@ impl Versions {
                 submission: name,
                 label: None,
                 letter: letter(submission),
+                document_id: None,
+                change,
             });
             return Ok(());
         }
@@ -197,6 +205,8 @@ impl Versions {
                 submission: name.clone(),
                 label: label.url.clone(),
                 letter: letter(submission),
+                document_id: Some(label.id.clone()),
+                change: change.clone(),
             };
             if let Some(url) = &label.url {
                 match self.linked.entry(document(url.as_str()).to_owned()) {

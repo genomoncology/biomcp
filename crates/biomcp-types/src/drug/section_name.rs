@@ -14,7 +14,7 @@ biodata::canonical_enum! {
         Label => "label",
         /// Native application and product history rows.
         Approvals => "approvals",
-        /// First Drugs@FDA label PDF version with a --find match in --label-section.
+        /// Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs.
         LabelHistory => "label-history",
         /// Source-scoped regulator events.
         Regulatory => "regulatory",

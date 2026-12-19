@@ -141,7 +141,7 @@ fn critical_descriptions(tools: &[Value], failures: &mut Vec<String>) {
             "drug",
             "get",
             "section",
-            &["label-history requires find and label_section"],
+            &["label-history lists versions or searches with --find"],
         ),
         (
             "drug",

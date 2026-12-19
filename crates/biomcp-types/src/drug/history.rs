@@ -72,8 +72,41 @@ impl LabelVersionState {
     }
 }
 
+biodata::wire_enum! {
+    /// Publisher record supplying one listed label version.
+    LabelHistorySource {
+        /// A label document listed on a Drugs@FDA application submission.
+        Drugsfda => "drugsfda",
+        /// A Structured Product Label version listed in DailyMed history.
+        Dailymed => "dailymed"
+    }
+}
+
+/// One listed label version from Drugs@FDA or DailyMed, without opening the label PDF.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct LabelVersionSummary {
+    /// Record source: `drugsfda` or `dailymed`.
+    pub source: LabelHistorySource,
+    /// Approval status date (Drugs@FDA) or publication date (DailyMed), when stated.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<biodata::PublisherDate>,
+    /// Supplement (such as `SUPPL 25`, `ORIG 1`) or SPL version (such as `SPL v25`).
+    pub version: Text,
+    /// What FDA or DailyMed says changed, when stated (such as Drugs@FDA's submission class description).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub change: Option<Text>,
+    /// Label document identifier: Drugs@FDA application document ID or DailyMed SPL set ID.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub document_id: Option<Text>,
+    /// Web address of the label document or DailyMed record, when published.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
+    pub url: Option<Text>,
+}
+
 /// Whether a get's label-history options fit together: alone or beside Drugs@FDA approvals,
-/// from Drugs@FDA and with at least one text to find and one of its section names;
+/// from Drugs@FDA, with optional `--find` and optional supported `--label-section`;
 /// `--every-version` only with it.
 fn valid(
     sections: &[super::DrugSection],
@@ -89,7 +122,7 @@ fn valid(
             super::DrugSection::LabelHistory | super::DrugSection::Approvals
         )
     });
-    allowed && drugsfda && !find.is_empty() && self::section(section).is_some()
+    allowed && drugsfda && (section.is_none() || self::section(section).is_some())
 }
 
 /// Validate the selectors and allow offsets on ordered pages.
@@ -99,7 +132,6 @@ pub(super) fn checked(
     (limit, offset): (Option<u32>, Option<u32>),
     options: (&[Text], bool, Option<&Text>),
 ) -> Result<(), crate::QueryInvalid> {
-    let history_only = sections == [super::DrugSection::LabelHistory];
     let history_group = sections.contains(&super::DrugSection::LabelHistory)
         && sections.iter().all(|s| {
             matches!(
@@ -107,54 +139,26 @@ pub(super) fn checked(
                 super::DrugSection::LabelHistory | super::DrugSection::Approvals
             )
         });
-    // A label history names every cause in one refusal: an offset without every
-    // version, which also needs --find and a section, a section it does not read,
-    // or missing --find / --label-section (with any over-50 limit reported together).
+    // A label-history search requires --every-version (or --limit) with --offset;
+    // any unsupported --label-section names the seven supported sections.
     if history_group {
         use crate::ErrorMessage::{
-            DrugHistoryLimitNeedsText, DrugHistoryNeedsSection, DrugHistoryNeedsSectionAndLimit,
-            DrugHistoryNeedsTextAndLimit, LabelHistoryOffset, LabelHistoryOffsetIncomplete,
-            LabelHistoryOffsetSection, LabelHistorySectionUnknown,
+            LabelHistoryOffset, LabelHistoryOffsetSection, LabelHistorySectionUnknown,
         };
-        let over_limit = history_only && limit.is_some_and(|n| n > 50);
-        let offset = offset.is_some() && !options.1 && limit.is_none();
+        let searching = !options.0.is_empty();
+        let offset = searching && offset.is_some() && !options.1 && limit.is_none();
         let unknown = options.2.is_some() && section(options.2).is_none();
-        // Without --find, the refusal that names it also names the sections to choose from.
-        let incomplete = options.0.is_empty() || options.2.is_none();
-        let refused: Option<(&[&str], _)> = match (offset, unknown, incomplete) {
-            (true, true, false) => Some((
+        let refused: Option<(&[&str], _)> = match (offset, unknown) {
+            (true, true) => Some((
                 &["section_offset", "every_version", "label_section"],
                 LabelHistoryOffsetSection,
             )),
-            (true, _, true) => Some((
-                &["section_offset", "every_version", "find", "label_section"],
-                LabelHistoryOffsetIncomplete,
-            )),
-            (true, false, false) => {
-                Some((&["section_offset", "every_version"], LabelHistoryOffset))
-            }
-            (false, true, _) => Some((&["label_section"], LabelHistorySectionUnknown)),
-            (false, false, _) => None,
+            (true, false) => Some((&["section_offset", "every_version"], LabelHistoryOffset)),
+            (false, true) => Some((&["label_section"], LabelHistorySectionUnknown)),
+            (false, false) => None,
         };
         if let Some((names, message)) = refused {
             return Err(crate::QueryInvalid::new(names).with_message(message));
-        }
-        if options.0.is_empty() {
-            let message = if over_limit {
-                DrugHistoryNeedsTextAndLimit
-            } else {
-                DrugHistoryLimitNeedsText
-            };
-            return Err(crate::QueryInvalid::new(&["find", "label_section"]).with_message(message));
-        }
-        // Text without a section is still a history request: name the one thing missing (1434).
-        if options.2.is_none() {
-            let message = if over_limit {
-                DrugHistoryNeedsSectionAndLimit
-            } else {
-                DrugHistoryNeedsSection
-            };
-            return Err(crate::QueryInvalid::new(&["label_section"]).with_message(message));
         }
     }
     if !valid(sections, drugsfda, options) {
@@ -178,19 +182,23 @@ pub(super) fn section(value: Option<&Text>) -> Option<LabelHistorySection> {
     value.and_then(|s| super::openfda_label_field(s.as_str())?.parse().ok())
 }
 
-/// The version of one section of an application's label in which searched text first appears.
+/// Label versions listed for an application, or the version in which searched text first appears.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct DrugLabelHistory {
     /// The Drugs@FDA application.
     pub identity: DrugHeader,
-    /// The section searched.
-    pub section: LabelHistorySection,
-    /// What the versions read establish about when the text appeared.
+    /// The section searched, or requested when listing versions; omitted when listing all versions
+    /// or searching every supported section.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(with = "LabelHistorySection"))]
+    pub section: Option<LabelHistorySection>,
+    /// What the versions read establish about when the text appeared, or a summary of listed versions.
     pub answer: Text,
     /// How versions were chosen, and the assumption the answer rests on when it rests on one.
     pub method: Text,
-    /// Label versions Drugs@FDA lists for the application: one per distinct label PDF.
+    /// Label versions listed for the application: one per distinct label PDF when searching, or
+    /// total Drugs@FDA and DailyMed versions when listing.
     pub versions: u32,
     /// The earliest confirmed match read, if the reply can establish one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -210,8 +218,16 @@ pub struct DrugLabelHistory {
     /// the reply's next step continues with `--every-version` and `--section-offset`.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub stopped: bool,
-    /// Every version opened, oldest first, with what reading it found.
+    /// Every version opened, oldest first, with what reading it found; omitted when no label PDFs
+    /// were opened.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     pub read: Box<[LabelVersion]>,
+    /// Label versions listed newest first without opening label PDFs, when `--find` is omitted.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub history: Box<[LabelVersionSummary]>,
+    /// Supported sections searched when `--find` is given without `--label-section`.
+    #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
+    pub sections: Box<[LabelHistorySection]>,
 }
 
 fn is_zero(value: &u32) -> bool {
@@ -245,6 +261,9 @@ pub struct LabelVersionMatch {
     /// The version.
     #[serde(flatten)]
     pub version: LabelVersion,
+    /// The section in which the match was found when searching every supported section.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub section: Option<LabelHistorySection>,
     /// The subsection heading above the first match, as the label's contents name it, such as
     /// `6.2 Postmarketing Experience`.
     #[serde(flatten)]

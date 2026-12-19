@@ -3456,7 +3456,7 @@ Options:
           Else 1–50; label-history opens at most 10 PDFs.
 
       --section-offset <section_offset>
-          Zero-based offset. History needs --every-version or --limit.
+          Zero-based offset. History search needs --every-version or --limit.
 
       --source <source>
           Omit to infer from section. Identity and mixed sections default to MyChem.
@@ -3503,10 +3503,10 @@ Only with section interactions. Value form: string; example: --partner DDInter90
 - `--section`: Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs.
 - `--section-limit`: Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).
 Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2.
-- `--section-offset`: Zero-based offset. History needs --every-version or --limit. Value form: integer; example: --section-offset 35.
+- `--section-offset`: Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 35.
 - `--source`: Omit to infer from section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema.
 
-Sections; omit for card; label-history requires find and label_section.
+Sections; omit for card; label-history lists versions or searches with --find.
 
 - `xrefs`: Paged identity cross-references and product links. MyChem includes ChEMBL ATC codes.
 - `targets`: Source target and mechanism relations.
@@ -3514,7 +3514,7 @@ Sections; omit for card; label-history requires find and label_section.
 - `civic`: Source CIViC therapy evidence and profile context.
 - `label`: Exact label heading, application numbers and recent major changes.
 - `approvals`: Source application and product history rows.
-- `label-history`: First Drugs@FDA label PDF version with a --find match in --label-section.
+- `label-history`: Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs.
 - `regulatory`: Source-scoped regulator events.
 - `interactions`: DDInter partners and levels (default five per page). `levels` counts pairs across all pages. For management and mechanism text, follow `next` to the openFDA drug_interactions label field.
 - `markets`: One row per market (Drugs@FDA, EMA, WHO prequalification). Use --source for one market.

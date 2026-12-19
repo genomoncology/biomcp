@@ -122,13 +122,12 @@ fn validate_label_options(fields: &GetFields) -> Result<(), QueryInvalid> {
 fn validate_window(fields: &GetFields, approvals: bool) -> Result<(), QueryInvalid> {
     use DrugSection::{Approvals, LabelHistory};
 
-    let history_search = fields.source == Some(DrugSource::Drugsfda)
+    let history = fields.source == Some(DrugSource::Drugsfda)
         && fields.section.contains(&LabelHistory)
         && fields
             .section
             .iter()
-            .all(|section| matches!(section, Approvals | LabelHistory))
-        && !fields.find.is_empty();
+            .all(|section| matches!(section, Approvals | LabelHistory));
     let window = (fields.decision_from, fields.decision_to);
     if window.0.zip(window.1).is_some_and(|(from, to)| {
         super::decision_date_key(from, false) > super::decision_date_key(to, true)
@@ -139,18 +138,8 @@ fn validate_window(fields: &GetFields, approvals: bool) -> Result<(), QueryInval
         .0
         .map(|_| "decision_from")
         .or(window.1.map(|_| "decision_to"))
-        && ((!approvals && !history_search) || fields.document_id.is_some())
+        && ((!approvals && !history) || fields.document_id.is_some())
     {
-        if fields.find.is_empty()
-            && fields.label_section.is_none()
-            && matches!(
-                fields.section.as_ref(),
-                [LabelHistory] | [Approvals, LabelHistory] | [LabelHistory, Approvals]
-            )
-        {
-            return Err(QueryInvalid::new(&["find", "label_section"])
-                .with_message(crate::ErrorMessage::DrugHistoryDatesNeedText));
-        }
         return Err(QueryInvalid::new(&[
             option,
             "source",

@@ -1,6 +1,6 @@
 {
   "feature": "drug-approvals",
-  "story": "A date window on label history leads to approvals within those dates and keeps the chosen submission fields.",
+  "story": "A date window on Drugs@FDA regulatory leads to approvals within those dates and keeps the chosen submission fields.",
   "live_check": "Replay only",
   "replay": "drug/approval-window-retry",
   "steps": [
@@ -9,7 +9,7 @@
         "get",
         "drug",
         "NDA203214",
-        "label-history",
+        "regulatory",
         "--source",
         "drugsfda",
         "--decision-from",
@@ -51,7 +51,7 @@
           "action": "get",
           "get": {
             "id": "NDA203214",
-            "section": "label-history",
+            "section": "regulatory",
             "source": "drugsfda",
             "decision_from": "2021-09-01",
             "decision_to": "2022-02-01"
@@ -102,7 +102,7 @@
               "NDA203214",
               "NDA207924"
             ],
-            "section": "label-history",
+            "section": "regulatory",
             "source": "drugsfda",
             "decision_from": "2021-09-01",
             "decision_to": "2022-02-01"
@@ -116,7 +116,7 @@
       "is_error": true,
       "expect": {
         "/status": "usage",
-        "/error/option": "--find",
+        "/error/option": "--decision-from",
         "/next/0/arguments/fields": [
           "submission_number",
           "supplement_purpose"

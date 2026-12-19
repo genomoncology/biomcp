@@ -397,7 +397,7 @@
           "description": "Application product number. Only with --source drugsfda. Only with section approvals."
         },
         "section": {
-          "description": "Sections; omit for card; label-history requires find and label_section.",
+          "description": "Sections; omit for card; label-history lists versions or searches with --find.",
           "items": {
             "$ref": "#/$defs/Reply_DrugSection"
           },
@@ -416,7 +416,7 @@
           ]
         },
         "section_offset": {
-          "description": "Zero-based offset. History needs --every-version or --limit.",
+          "description": "Zero-based offset. History search needs --every-version or --limit.",
           "format": "uint32",
           "minimum": 0,
           "type": [
@@ -936,7 +936,7 @@
         " Native CIViC therapy evidence and profile context.",
         " Exact label heading, application numbers and recent major changes.",
         " Native application and product history rows.",
-        " First Drugs@FDA label PDF version with a --find match in --label-section.",
+        " Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs.",
         " Source-scoped regulator events.",
         " DDInter partners and levels (default five per page). `levels` counts pairs across all pages. For management and mechanism text, follow `next` to the openFDA drug_interactions label field.",
         " One row per market (Drugs@FDA, EMA, WHO prequalification). Use --source for one market.",

@@ -41,7 +41,7 @@ pub(super) struct GetFields {
     #[serde(default, deserialize_with = "selected_source")]
     #[cfg_attr(feature = "schema", schemars(with = "DrugSource", extend("default" = "mychem")))]
     pub(super) source: Option<DrugSource>,
-    /// Sections; omit for card; label-history requires find and label_section.
+    /// Sections; omit for card; label-history lists versions or searches with --find.
     #[serde(default, skip_serializing_if = "<[ _ ]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(title = "Source sections.", extend("x-positional" = 1)))]
     pub(super) section: Box<[DrugSection]>,
@@ -50,7 +50,7 @@ pub(super) struct GetFields {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(range(min = 1, max = crate::HELD_PAGE_MAX)))]
     pub(super) section_limit: Option<u32>,
-    /// Zero-based offset. History needs --every-version or --limit.
+    /// Zero-based offset. History search needs --every-version or --limit.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(super) section_offset: Option<u32>,
     /// Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).
@@ -460,6 +460,17 @@ impl DrugGet {
         let mut fields = self.fields.clone();
         fields.label_section = Some(label_section);
         (fields.every_version, fields.section_offset) = (false, None);
+        self.with_fields(fields)
+    }
+    /// One worked label-history search inside a section for this application.
+    pub fn history_search(&self, label_section: Text, find: Text) -> Result<Self, QueryInvalid> {
+        let mut fields = self.fields.clone();
+        fields.section = vec![DrugSection::LabelHistory].into();
+        fields.label_section = Some(label_section);
+        fields.find = vec![find].into();
+        fields.every_version = false;
+        fields.section_limit = None;
+        fields.section_offset = None;
         self.with_fields(fields)
     }
     /// Label history read in order from version `offset`, continuing a call that stopped.

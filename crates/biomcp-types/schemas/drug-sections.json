@@ -2011,7 +2011,7 @@
           "description": "Application product number. Only with --source drugsfda. Only with section approvals."
         },
         "section": {
-          "description": "Sections; omit for card; label-history requires find and label_section.",
+          "description": "Sections; omit for card; label-history lists versions or searches with --find.",
           "items": {
             "$ref": "#/$defs/Reply_DrugSection"
           },
@@ -2030,7 +2030,7 @@
           ]
         },
         "section_offset": {
-          "description": "Zero-based offset. History needs --every-version or --limit.",
+          "description": "Zero-based offset. History search needs --every-version or --limit.",
           "format": "uint32",
           "minimum": 0,
           "type": [
@@ -2579,7 +2579,7 @@
       "properties": {
         "answer": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "What the versions read establish about when the text appeared."
+          "description": "What the versions read establish about when the text appeared, or a summary of listed versions."
         },
         "before": {
           "anyOf": [
@@ -2603,6 +2603,13 @@
           ],
           "description": "The earliest confirmed match read, if the reply can establish one."
         },
+        "history": {
+          "description": "Label versions listed newest first without opening label PDFs, when `--find` is omitted.",
+          "items": {
+            "$ref": "#/$defs/Reply_LabelVersionSummary"
+          },
+          "type": "array"
+        },
         "method": {
           "$ref": "#/$defs/Reply_Text",
           "description": "How versions were chosen, and the assumption the answer rests on when it rests on one."
@@ -2618,7 +2625,7 @@
           "type": "boolean"
         },
         "read": {
-          "description": "Every version opened, oldest first, with what reading it found.",
+          "description": "Every version opened, oldest first, with what reading it found; omitted when no label PDFs\nwere opened.",
           "items": {
             "$ref": "#/$defs/Reply_LabelVersion"
           },
@@ -2626,25 +2633,30 @@
         },
         "section": {
           "$ref": "#/$defs/Reply_LabelHistorySection",
-          "description": "The section searched."
+          "description": "The section searched, or requested when listing versions; omitted when listing all versions\nor searching every supported section."
+        },
+        "sections": {
+          "description": "Supported sections searched when `--find` is given without `--label-section`.",
+          "items": {
+            "$ref": "#/$defs/Reply_LabelHistorySection"
+          },
+          "type": "array"
         },
         "stopped": {
           "description": "True when the call stopped at its read bound or time limit before the search finished;\nthe reply's next step continues with `--every-version` and `--section-offset`.",
           "type": "boolean"
         },
         "versions": {
-          "description": "Label versions Drugs@FDA lists for the application: one per distinct label PDF.",
+          "description": "Label versions listed for the application: one per distinct label PDF when searching, or\ntotal Drugs@FDA and DailyMed versions when listing.",
           "format": "uint32",
           "minimum": 0,
           "type": "integer"
         }
       },
       "required": [
-        "section",
         "answer",
         "method",
-        "versions",
-        "read"
+        "versions"
       ],
       "type": "object"
     },
@@ -3632,7 +3644,7 @@
         " Native CIViC therapy evidence and profile context.",
         " Exact label heading, application numbers and recent major changes.",
         " Native application and product history rows.",
-        " First Drugs@FDA label PDF version with a --find match in --label-section.",
+        " Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs.",
         " Source-scoped regulator events.",
         " DDInter partners and levels (default five per page). `levels` counts pairs across all pages. For management and mechanism text, follow `next` to the openFDA drug_interactions label field.",
         " One row per market (Drugs@FDA, EMA, WHO prequalification). Use --source for one market.",
@@ -5216,6 +5228,14 @@
         "use_in_specific_populations"
       ]
     },
+    "Reply_LabelHistorySource": {
+      "description": "Publisher record supplying one listed label version.",
+      "enum": [
+        "drugsfda",
+        "dailymed"
+      ],
+      "type": "string"
+    },
     "Reply_LabelVersion": {
       "description": "One label version: the supplement whose approval it came with, and what reading it found.",
       "properties": {
@@ -5322,6 +5342,17 @@
           "description": "True when the section's text holds private-use characters, which stand for symbols,\ndigits or letters the PDF's fonts do not name; a searched text with them may be missed.",
           "type": "boolean"
         },
+        "section": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LabelHistorySection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The section in which the match was found when searching every supported section."
+        },
         "sentences": {
           "description": "At most two distinct sentences holding a searched text, each at most 300 characters,\nas the PDF's text gives them.",
           "items": {
@@ -5364,6 +5395,69 @@
         "private-use"
       ],
       "type": "string"
+    },
+    "Reply_LabelVersionSummary": {
+      "description": "One listed label version from Drugs@FDA or DailyMed, without opening the label PDF.",
+      "properties": {
+        "change": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What FDA or DailyMed says changed, when stated (such as Drugs@FDA's submission class description)."
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Approval status date (Drugs@FDA) or publication date (DailyMed), when stated."
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Label document identifier: Drugs@FDA application document ID or DailyMed SPL set ID."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_LabelHistorySource",
+          "description": "Record source: `drugsfda` or `dailymed`."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the label document or DailyMed record, when published.",
+          "format": "uri"
+        },
+        "version": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Supplement (such as `SUPPL 25`, `ORIG 1`) or SPL version (such as `SPL v25`)."
+        }
+      },
+      "required": [
+        "source",
+        "version"
+      ],
+      "type": "object"
     },
     "Reply_Method": {
       "description": "Source-stated method or guideline.",
