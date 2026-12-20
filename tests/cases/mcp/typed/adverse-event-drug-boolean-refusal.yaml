@@ -20,7 +20,7 @@
       "expect": {
         "/status": "usage",
         "/error/option": "--drug",
-        "/error/message": "pass --drug once per literal name to search several names with OR; OR inside one --drug value is not supported"
+        "/error/message": "Give drug a list of literal names to search with OR. OR inside one name is not supported."
       }
     }
   ],

@@ -45,7 +45,7 @@ steps:
       /status: usage
       /error/code: usage.arguments
       /error/option: query
-      /error/message: Drugs@FDA search requires a drug name, --applicant, --approved-from or --approved-to
+      /error/message: Drugs@FDA search requires a drug name, applicant, approved_from or approved_to
       /error/valid_values: [query, --applicant, --approved-from, --approved-to]
       /next/0/kind: configure
       /next/0/name: help

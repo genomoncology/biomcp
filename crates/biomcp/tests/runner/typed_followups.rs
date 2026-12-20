@@ -8,6 +8,8 @@ use super::super::{
 use serde_json::{Value, json};
 #[path = "typed_fresh_pages.rs"]
 mod fresh_pages;
+#[path = "typed_messages.rs"]
+mod messages;
 #[path = "typed_owned_followups.rs"]
 mod owned;
 #[path = "typed_section_pages.rs"]
@@ -20,6 +22,10 @@ pub(super) fn trials() -> Vec<libtest_mimic::Trial> {
         "mcp-parity/typed-followups",
         || check().map_err(Into::into),
     )];
+    trials.push(crate::runner::transcript::trial(
+        "mcp-parity/typed-messages",
+        || messages::check().map_err(Into::into),
+    ));
     trials.extend(fresh_pages::trials());
     trials.extend(owned::trials());
     trials.extend(section_pages::trials());
@@ -331,6 +337,7 @@ fn response_schema(value: &Value) -> Option<Value> {
 // Other typed parity tests compare shared data while this test owns the next-call contract.
 pub(in crate::runner) fn data(value: &Value) -> Value {
     let mut value = value.clone();
+    messages::canonical(&mut value);
     if let Some(schema) = response_schema(&value) {
         for path in step_paths::paths(&schema, &schema, &value)
             .into_iter()

@@ -8,6 +8,9 @@ pub(crate) use examples::calls as example_calls;
 pub(in crate::mcp) mod followups;
 mod forms;
 mod grouping;
+#[path = "../../typed_guidance.rs"]
+mod guidance;
+pub(super) mod recovery;
 pub(super) use grouping::Catalog;
 mod help;
 mod refusal;
@@ -43,13 +46,12 @@ pub(super) fn prepare_with_catalog(
         return Ok(());
     }
     let value = outcome.value_mut()?;
-    // A typed call names its sections in the section field, not with --section.
-    if let Some(message) = value.pointer_mut("/error/message")
-        && *message == json!(ErrorMessage::ArgumentSectionNotId)
-    {
-        *message = json!(ErrorMessage::ArgumentSectionNotIdTyped);
-    }
-    if followups::project(context.root, value, advertised)?.is_empty()
+    followups::project(context.root, value, advertised)?;
+    recovery::project(context.root, value, args, advertised);
+    if value
+        .get("next")
+        .and_then(Value::as_array)
+        .is_none_or(Vec::is_empty)
         && value.get("status") == Some(&json!("usage"))
         && let Some(mut call) = summary::correction(context.root, value, args, advertised)
         && let Some(fields) = value.as_object_mut()

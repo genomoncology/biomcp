@@ -35,7 +35,7 @@ steps:
       /status: usage
       /error/code: usage.arguments
       /error/option: --source
-      /error/message: "Add --source clinvar to search a gene by review status."
+      /error/message: "Add source clinvar to search a gene by review status."
       /error/valid_values:
         equals: [clinvar]
       /next/0/name: variant

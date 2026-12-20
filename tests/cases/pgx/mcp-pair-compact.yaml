@@ -1,0 +1,23 @@
+feature: mcp-parity
+story: Recover CPIC pairs by drug from both pgx_get sections in compact mode.
+live_check: Local MCP validation with no source requests.
+config: {mcp_tool_mode: typed, mcp_catalog: compact, mcp_reply_form: both}
+steps:
+  - mcp_call: {name: call_tool, arguments: {name: drug, arguments: {action: pgx_get, pgx_get: {drug: oxcarbazepine, source: cpic, section: recommendations}}}}
+    offline: true
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /error/message: "For CPIC gene and drug pairs, use gene (action pgx) with source cpic and either drug or gene. Read genesymbol and cpiclevel in result.items. Recommendations and guidelines require a gene."
+      /next/0/name: gene
+      /next/0/arguments:
+        equals: {action: pgx, pgx: {drug: oxcarbazepine, source: cpic}}
+  - mcp_call: {name: call_tool, arguments: {name: drug, arguments: {action: pgx_get, pgx_get: {drug: oxcarbazepine, source: cpic, section: guidelines}}}}
+    offline: true
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /error/message: "For CPIC gene and drug pairs, use gene (action pgx) with source cpic and either drug or gene. Read genesymbol and cpiclevel in result.items. Recommendations and guidelines require a gene."
+      /next/0/name: gene
+      /next/0/arguments:
+        equals: {action: pgx, pgx: {drug: oxcarbazepine, source: cpic}}

@@ -84,6 +84,8 @@ def check_call(root, executable, where, tool, arguments, compact=False):
         recording = REPLAYS[replay_tool]
         if replay_tool == "article" and action.get("action") in {"citations", "references"}:
             recording = "article/citations/live"
+        elif replay_tool == "gene" and action.get("action") == "pgx":
+            recording = "pgx/mcp-pair-example"
         replay = root / "tests/replies" / recording
         reply = call(executable, replay, tool, arguments, compact, SYNC.get(replay_tool))
         if tool == "search_tools":

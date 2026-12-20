@@ -256,9 +256,14 @@ pub(super) fn tool_result(
             options: Default::default(),
         });
     }
-    let Ok(error) = serde_json::to_value(error) else {
+    let Ok(mut error) = serde_json::to_value(error) else {
         return self::error(id, -32603, "Internal error");
     };
+    if crate::config::mcp_tool_mode(context.globals, context.settings)
+        == crate::config::ToolMode::Typed
+    {
+        super::typed::recovery::message(&mut error);
+    }
     result(id, content(error, true, form), modern)
 }
 pub(super) fn discovery_result(

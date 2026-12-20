@@ -22,7 +22,7 @@ steps:
     expect:
       /error/code: usage.arguments
       /error/option: --find
-      /error/message: "--find takes at most 5 values. Next searches the first 5; search the rest in another call."
+      /error/message: "find takes at most 5 values. Next searches the first 5; search the rest in another call."
       /next/0/arguments/get/find: [a, b, c, d, e]
   - run: [get, drug, Keytruda, label, --source, openfda-label, --label-section, clinical_studies, --find, a, --find, b, --find, c, --find, d, --find, e]
     offline: true

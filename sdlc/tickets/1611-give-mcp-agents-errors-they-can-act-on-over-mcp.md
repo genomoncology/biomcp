@@ -1,6 +1,7 @@
 # 1611 — Give MCP agents errors they can act on over MCP
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b6d7c7eed8cf68f7818ecc822113f746f71e2f9d
 
 ## Outcome
 

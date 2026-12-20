@@ -131,7 +131,7 @@ steps:
       /status: usage
       /error/code: usage.arguments
       /error/valid_values: ["integer >= 1 <= 50"]
-      /error/message: "--section-limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
+      /error/message: "section_limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
       /next/0/arguments/get/section: [label-history]
       /next/0/arguments/get/section_limit: 50
       /next/0/arguments/get/label_section: adverse_reactions
@@ -190,7 +190,7 @@ steps:
       /status: usage
       /error/option: --section-limit
       /error/valid_values: ["integer >= 1 <= 50"]
-      /error/message: "--section-limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
+      /error/message: "section_limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
       /next/0/arguments/get:
         equals:
           id: NDA022363

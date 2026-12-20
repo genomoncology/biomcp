@@ -27,6 +27,9 @@ macro_rules! singleton {
     };
     (@accessor $name:ident [$($variant:ident => $literal:literal),+] $accessor:ident) => {
         impl $name {
+            /// Every fixed message, in declaration order.
+            pub const ALL: &'static [Self] = &[$(Self::$variant),+];
+
             /// The canonical wire text.
             pub const fn $accessor(self) -> &'static str {
                 match self { $(Self::$variant => $literal,)+ }

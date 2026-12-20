@@ -175,11 +175,7 @@ fn entity(
         super::description::compact_arguments(&mut input, secondary);
         if let Some(fields) = input.as_object_mut() {
             fields.shift_remove("$schema");
-            let description = if secondary {
-                format!("{} Help: {verb} {entity}.", command.description)
-            } else {
-                super::description::action(action, &command.description)
-            };
+            let description = action_description(action, command, secondary);
             fields.insert("description".into(), json!(description));
         }
         // Callers also put the list inside the action object, with every other option. The
@@ -216,6 +212,18 @@ fn entity(
     }
     let title = super::super::protocol::display_name(name);
     Ok(Some(super::super::protocol::named_tool(&title, tool)))
+}
+
+fn action_description(action: &str, command: &Command, secondary: bool) -> String {
+    if !secondary {
+        return super::description::action(action, &command.description);
+    }
+    let (verb, entity, _) = command.path;
+    if action == "pgx_get" && command.sources.contains("cpic") {
+        format!("{} {}", command.description, super::recovery::pair_hint())
+    } else {
+        format!("{} Help: {verb} {entity}.", command.description)
+    }
 }
 
 fn entity_description(

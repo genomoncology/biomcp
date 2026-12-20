@@ -309,7 +309,9 @@
       "expect": {
         "/status": "usage",
         "/error/option": "name",
-        "/error/message": "no saved search or list has this name; biomcp saved show lists the names"
+        "/error/message": "no saved search or list has this name; saved (action show) lists the names",
+        "/next/0/name": "saved",
+        "/next/0/arguments/action": "show"
       }
     },
     {

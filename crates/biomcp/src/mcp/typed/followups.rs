@@ -159,7 +159,7 @@ fn fresh_page(
 
 /// No typed tool syncs a bundle, so a sync step becomes the general `biomcp` tool's call where
 /// this transport permits sync; elsewhere the step is left out (1258).
-fn sync(
+pub(super) fn sync(
     root: &crate::grammar::Root,
     words: &[Value],
     tools: &super::grouping::Catalog,
