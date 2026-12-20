@@ -12,7 +12,7 @@ Found on 2026-12-19 rerunning 15 questions on main `043b82042` (records `fix19-*
 - `get drug Darzalex label --source ema --find CEPHEUS` and the same for Enhertu say "the PDF structure is damaged". Both are valid, and poppler's `pdftotext` reads Darzalex whole (122 pages, about 292,000 characters). Keytruda reads.
 - Darzalex: 87 of its streams give `/Length` as a reference to an object held in an object stream. PDF 1.5 and later allow this. `Lengths::of` in `crates/biomcp-adapters/src/pdf/scan.rs` refuses it as irregular.
 - Enhertu: 96 streams, 12 object streams, none of those references. Its cause is not known yet.
-- The three files are in `~/.local/share/agent-runs/ema-pdf-samples/` on the Beelink.
+- The three files are in `~/.local/share/agent-runs/ema-pdf-samples/`.
 
 ## Starts from
 
