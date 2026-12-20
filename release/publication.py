@@ -99,13 +99,18 @@ def ghcr(staged, version):
 
 
 def wheels(staged, version):
-    output = Path('pypi')
-    output.mkdir(exist_ok=False)
-    candidates = sorted(staged.glob('*.whl'))
-    if len(candidates) != 5:
-        raise ValueError('publication requires all five qualified wheels')
-    for path in candidates:
-        shutil.copy2(path, output / path.name)
+    if __package__:
+        from .workflow import PLATFORMS
+    else:
+        from workflow import PLATFORMS
+    native = {f"biomcp_cli-{version}-py3-none-{row['platform']}.whl" for row in PLATFORMS}
+    compatibility = f'biomcp_python-{version}-py3-none-any.whl'
+    if {path.name for path in staged.glob('*.whl')} != native | {compatibility}:
+        raise ValueError('publication requires all five CLI wheels and matching biomcp-python')
+    for output, names in [(Path('pypi'), native), (Path('pypi-python'), [compatibility])]:
+        output.mkdir(exist_ok=False)
+        for name in names:
+            shutil.copy2(staged / name, output / name)
 
 
 def commit_payload(checkout, source, target, version, branch):

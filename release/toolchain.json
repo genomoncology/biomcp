@@ -66,6 +66,7 @@
     }
   },
   "cosign": "v3.1.4",
+  "readme-renderer": "46.0",
   "twine": "7.0.0",
   "uv": "0.13.5",
   "runtime-zlib": {

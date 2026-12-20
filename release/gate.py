@@ -48,7 +48,7 @@ def installer_environment(root, bash):
     return {**env, "PATH": path}
 
 
-def install_wheel(wheel, venv, root, host_python, name="biomcp"):
+def install_wheel(wheel, venv, root, host_python, name="biomcp", dependencies=None):
     subprocess.run([host_python, "-m", "venv", "--without-pip", str(venv)], check=True)
     python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     install_env = {**environment(root), "PATH": os.defpath, "PIP_CONFIG_FILE": os.devnull, "PIP_NO_CACHE_DIR": "1", "UV_CACHE_DIR": str(root / "uv-cache")}
@@ -58,7 +58,8 @@ def install_wheel(wheel, venv, root, host_python, name="biomcp"):
     else:
         subprocess.run([str(python), "-m", "ensurepip"], check=True, env=install_env)
         installer = [str(python), "-m", "pip", "install"]
-    subprocess.run(installer + ["--no-index", "--no-deps", str(wheel)], check=True, env=install_env)
+    resolution = ["--find-links", str(dependencies)] if dependencies else ["--no-deps"]
+    subprocess.run(installer + ["--no-index", *resolution, str(wheel)], check=True, env=install_env)
     return venv / (("Scripts/" + name + ".exe") if os.name == "nt" else ("bin/" + name))
 
 
@@ -157,11 +158,12 @@ def installed(args):
     results = []
     suite_timeout = None
     primary_suite_channel = None
-    def check(kind, binary, server_args=("serve",), declared_tools=None, run_suite=False):
+    def check(kind, binary, server_args=("serve",), declared_tools=None, run_suite=False, native=None):
         nonlocal suite_timeout, primary_suite_channel
-        if hashlib.sha256(binary.read_bytes()).hexdigest() != record["binary_sha256"]:
+        native = native or binary
+        if hashlib.sha256(native.read_bytes()).hexdigest() != record["binary_sha256"]:
             raise ValueError(kind + " installed bytes differ from the candidate")
-        check_runtime(binary.read_bytes(), record["platform"])
+        check_runtime(native.read_bytes(), record["platform"])
         for row in cli_checks(binary, record):
             results.append({"artifact": kind, "platform": record["platform"], **row})
             print(json.dumps(results[-1]), flush=True)
@@ -186,6 +188,9 @@ def installed(args):
         results.append(row)
         print(json.dumps(results[-1]), flush=True)
     check("wheel", install_wheel(wheel, root / "venv", root, args.python), run_suite=True)
+    compatibility, = (output / "python").glob("*.whl")
+    legacy = install_wheel(compatibility, root / "python-venv", root, args.python, dependencies=output)
+    check("biomcp-python", legacy, server_args=("run",), native=legacy.with_stem("biomcp-cli"))
     bundle = next(output.glob("*.mcpb"))
     extension = root / "desktop-extension"
     with zipfile.ZipFile(bundle) as package:

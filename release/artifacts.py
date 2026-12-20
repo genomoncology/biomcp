@@ -102,11 +102,47 @@ def wheel(output, binary, provenance):
     files = {
         stem + ".data/scripts/biomcp" + suffix: binary.read_bytes(),
         stem + ".data/scripts/" + provenance["distribution"] + suffix: binary.read_bytes(),
-        metadata + "/METADATA": ("Metadata-Version: 2.1\nName: " + provenance["distribution"] + "\nVersion: " + version + "\nSummary: BioMCP CLI and MCP server\nRequires-Python: >=3.9\nLicense: MIT\nProject-URL: Homepage, https://biomcp.org\nProject-URL: Repository, https://github.com/genomoncology/biomcp\nProject-URL: Documentation, https://biomcp.org\nDescription-Content-Type: text/markdown\n\n" + description(version) + "\n\nmcp-name: io.github.genomoncology/biomcp\n").encode(),
+        metadata + "/METADATA": ("Metadata-Version: 2.1\nName: " + provenance["distribution"] + "\nVersion: " + version + "\nSummary: BioMCP CLI and MCP server\nRequires-Python: >=3.9\nLicense: MIT\nProject-URL: Homepage, https://biomcp.org\nProject-URL: Repository, https://github.com/genomoncology/biomcp\nProject-URL: Documentation, https://biomcp.org\nDescription-Content-Type: text/markdown\n\n" + description("biomcp-cli", version) + "\n\nmcp-name: io.github.genomoncology/biomcp\n").encode(),
         metadata + "/WHEEL": ("Wheel-Version: 1.0\nGenerator: biomcp-local-producer\nRoot-Is-Purelib: false\nTag: py3-none-" + tag + "\n").encode(),
         metadata + "/release.json": json.dumps(provenance, sort_keys=True).encode(),
     }
     files.update({metadata + "/" + name: data for name, data in payloads(output).items()})
+    return write_wheel(output, stem, tag, files)
+
+
+IMPORT_MESSAGE = ("The BioMCP Python library ended with 0.7.3. Pin biomcp-python==0.7.3 "
+                  "to keep it, or use the BioMCP command line or MCP.")
+
+
+def python_wheel(output, version):
+    """Restore the launcher after pip removes the 0.7.3 entry point."""
+    stem = "biomcp_python-" + version
+    metadata = stem + ".dist-info/"
+    files = {
+        "_biomcp_launcher.py": Path(__file__).with_name("_biomcp_launcher.py").read_bytes(),
+        metadata + "entry_points.txt": b"[console_scripts]\nbiomcp = _biomcp_launcher:main\n",
+        "biomcp/__init__.py": f"_message = {IMPORT_MESSAGE!r}\nraise ImportError(_message)\n".encode(),
+        metadata + "LICENSE": (Path(__file__).resolve().parents[1] / "LICENSE").read_bytes(),
+        metadata + "METADATA": f"""Metadata-Version: 2.1
+Name: biomcp-python
+Version: {version}
+Summary: Compatibility package for the BioMCP CLI and MCP server
+Requires-Python: >=3.9
+Requires-Dist: biomcp-cli=={version}
+License: MIT
+Project-URL: Homepage, https://biomcp.org
+Description-Content-Type: text/markdown
+
+{description("biomcp-python", version)}
+""".encode(),
+        metadata + "WHEEL": b"Wheel-Version: 1.0\nGenerator: biomcp-local-producer\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+    }
+    output.mkdir(parents=True, exist_ok=True)
+    return write_wheel(output, stem, "any", files)
+
+
+def write_wheel(output, stem, tag, files):
+    metadata = stem + ".dist-info"
     record = io.StringIO(newline="")
     writer = csv.writer(record)
     for name, data in files.items():
@@ -118,7 +154,8 @@ def wheel(output, binary, provenance):
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, data in files.items():
             entry = zipfile.ZipInfo(name)
-            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.create_system = 3
+            entry.compress_type = zipfile.ZIP_STORED if tag == "any" else zipfile.ZIP_DEFLATED
             entry.external_attr = (0o100755 if ".data/scripts/" in name else 0o100644) << 16
             archive.writestr(entry, data)
     return path
@@ -126,6 +163,8 @@ def wheel(output, binary, provenance):
 
 def inspect(path):
     with zipfile.ZipFile(path) as archive:
+        if any(n.split("/")[-1] == "biomcp.py" or "biomcp" in n.split("/")[:-1] for n in archive.namelist()):
+            raise ValueError("CLI wheel must leave the biomcp import to biomcp-python")
         manifests = [n for n in archive.namelist() if n.endswith(".dist-info/release.json")]
         binaries = [n for n in archive.namelist() if ".data/scripts/" in n]
         if len(manifests) != 1:
@@ -203,7 +242,8 @@ def binary_archive(output, binary, tag):
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as package:
             entry = zipfile.ZipInfo("biomcp.exe")
             entry.external_attr = 0o100755 << 16
-            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.create_system = 3
+            entry.compress_type = zipfile.ZIP_STORED if tag == "any" else zipfile.ZIP_DEFLATED
             package.writestr(entry, binary.read_bytes())
             for member, data in payloads(output).items():
                 package.writestr(member, data)
@@ -238,6 +278,7 @@ def build(args):
     record = {"distribution": distribution, "version": version, "platform": tag, "profile": args.profile, "cargo_profile": artifact["profile"], "binary_sha256": digest(binary.read_bytes()), "revision": revision}
     generate(output)
     candidate = wheel(output, binary, record)
+    python_wheel(output / "python", version)
     channels(output, binary, record)
     skill_guide(binary, output)
     archive = binary_archive(output, binary, tag)

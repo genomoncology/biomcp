@@ -170,6 +170,21 @@ pub(crate) fn message(root: &clap::Command, args: &[OsString]) -> Option<ErrorMe
         _ => None,
     }
 }
+// Entity-first calls with a current equivalent already run through grammar::cli_arguments.
+fn python_replacement(path: &[&str]) -> Option<&'static [&'static str]> {
+    Some(match path {
+        ["health", "check", ..] => &["health"],
+        ["organization", "get", ..] => &["help", "search", "organization"],
+        ["intervention", "search" | "get" | "types", ..] => &["help", "search", "trial"],
+        ["openfda", "adverse" | "device", "get", ..] => &["help", "get", "adverse-event"],
+        ["openfda", "adverse" | "device", "search", ..] => &["help", "search", "adverse-event"],
+        ["openfda", "label" | "approval" | "recall", "get", ..] => &["help", "get", "drug"],
+        ["openfda", "label" | "approval" | "recall", "search", ..] => &["help", "search", "drug"],
+        ["openfda", "shortage", "get" | "search", ..] => &[],
+        _ => return None,
+    })
+}
+
 fn command(positional: &[&str]) -> Option<ErrorMessage> {
     if let Some(message) = cell_line::command(positional) {
         return Some(message);
@@ -178,6 +193,8 @@ fn command(positional: &[&str]) -> Option<ErrorMessage> {
         return Some(message);
     }
     match positional {
+        ["variant", "predict", ..] => Some(ErrorMessage::VariantPredict),
+        path if python_replacement(path).is_some() => Some(ErrorMessage::Dropped),
         ["cache", "clean" | "clear", ..] => Some(ErrorMessage::CacheMaintenance),
         ["cache", "path" | "stats", ..] => Some(ErrorMessage::CacheReport),
         ["search", "all", ..] => Some(ErrorMessage::SearchAll),

@@ -26,7 +26,8 @@ class Publication(unittest.TestCase):
             if name == 'pypi':
                 self.assertIn('needs: [candidate, stage, staged-homebrew, staged-payload, publish-ghcr, publish-github]', job)
                 self.assertIn('id-token: write', job)
-                self.assertIn('attestations: true', job)
+                self.assertEqual(job.count('attestations: true'), 2)
+                self.assertLess(job.index('packages-dir: pypi/'), job.index('packages-dir: pypi-python/'))
             self.assertIn("github.event_name == 'push' && github.repository == 'genomoncology/biomcp') || inputs.rehearsal", job)
             self.assertIn('if: inputs.rehearsal', job)
             for step in job.split('      - name: ')[1:]:
@@ -40,13 +41,32 @@ class Publication(unittest.TestCase):
         self.assertIn("if: (github.event_name == 'push' && github.repository == 'genomoncology/biomcp') || inputs.rehearsal", post)
         self.assertIn("if: github.event_name == 'push' && github.repository == 'genomoncology/biomcp'", post)
         self.assertIn('if: inputs.rehearsal', post)
-        for channel in ['pypi', 'ghcr', 'homebrew', 'installer', 'registry']:
+        for channel in ['pypi', 'biomcp-python', 'ghcr', 'homebrew', 'installer', 'registry']:
             self.assertIn('channel: ' + channel, post)
         # biomcp.org serves the installer; the release checks it but never commits it.
         self.assertNotIn('publish-installer', workflow)
         self.assertNotIn('gh-pages', workflow)
         for channel in ['pypi', 'ghcr', 'homebrew', 'registry']:
             self.assertIn('publish-' + channel, post)
+
+    def test_pypi_selection_requires_both_versions_and_separates_uploads(self):
+        from contextlib import chdir
+        from release.publication import wheels
+        from release.workflow import PLATFORMS
+        with tempfile.TemporaryDirectory() as directory, chdir(directory):
+            staged = Path('staged')
+            staged.mkdir()
+            native = {f"biomcp_cli-1.0.0-py3-none-{row['platform']}.whl" for row in PLATFORMS}
+            for name in native:
+                (staged / name).touch()
+            old = staged / 'biomcp_python-0.7.3-py3-none-any.whl'
+            old.touch()
+            with self.assertRaisesRegex(ValueError, 'matching biomcp-python'):
+                wheels(staged, '1.0.0')
+            package = old.rename(staged / 'biomcp_python-1.0.0-py3-none-any.whl')
+            wheels(staged, '1.0.0')
+            self.assertEqual({p.name for p in Path('pypi').iterdir()}, native)
+            self.assertEqual([p.name for p in Path('pypi-python').iterdir()], [package.name])
 
     def test_publication_command_refuses_unapproved_repository_event_or_source(self):
         with tempfile.TemporaryDirectory() as temporary:

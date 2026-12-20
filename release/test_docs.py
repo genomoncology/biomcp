@@ -12,7 +12,7 @@ from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 import zipfile
 
-from release.artifacts import wheel
+from release.artifacts import python_wheel, wheel
 from release.test_licenses import write_payloads
 from release.workflow import release_notes
 
@@ -44,7 +44,7 @@ class PublicDocs(unittest.TestCase):
             found.append(path)
         self.assertIn("docs/upgrade.md", found)
 
-    def test_built_wheel_carries_readme_and_absolute_links(self):
+    def test_both_pypi_pages_lead_with_installation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             write_payloads(root)
@@ -58,7 +58,17 @@ class PublicDocs(unittest.TestCase):
             self.assertIn('# BioMCP\n', metadata.get_payload())
             self.assertNotIn('](docs/', metadata.get_payload())
             self.assertNotIn('](sdlc/', metadata.get_payload())
-            self.assert_release_links(metadata.get_payload(), '1.0.0')
+            cli = metadata.get_payload()
+            self.assertIn('pip install biomcp-cli', cli)
+            self.assertNotIn('## Develop', cli)
+            with zipfile.ZipFile(python_wheel(root, '1.0.0')) as archive:
+                page = Parser().parsestr(archive.read('biomcp_python-1.0.0.dist-info/METADATA').decode()).get_payload()
+            self.assertLess(page.index('pip install --upgrade biomcp-python'), page.index('biomcp-python==0.7.3'))
+            self.assertLess(page.index('biomcp-python==0.7.3'), page.index('biomcp run'))
+            self.assertIn('no longer gets updates', page)
+            self.assertIn('/blob/v1.0.0/docs/upgrade.md', page)
+            for text in (cli, page):
+                self.assertTrue(all(link.startswith('https://') for link in re.findall(r'\]\(([^)]+)\)', text)))
 
     def test_staged_notes_include_migration_and_candidate_schema_ids(self):
         with tempfile.TemporaryDirectory() as directory:

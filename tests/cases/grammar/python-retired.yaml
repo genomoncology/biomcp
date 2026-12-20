@@ -1,0 +1,28 @@
+feature: query-validation
+live_check: Local parser only. These command paths come from biomcp-python 0.7.3.
+story: A Python CLI user sees the corresponding 1.0 command or learns that the operation ended.
+steps:
+  - run: [openfda, adverse, search, --drug, aspirin]
+    exit: 2
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /next/0/args: [help, search, adverse-event]
+  - run: [openfda, label, get, example]
+    exit: 2
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /next/0/args: [help, get, drug]
+  - run: [intervention, types]
+    exit: 2
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /next/0/args: [help, search, trial]
+  - run: [variant, predict, example]
+    exit: 2
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /error/message: "renamed; use: get variant <ID> predict"

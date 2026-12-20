@@ -1,6 +1,7 @@
 # 1613 — Move the biomcp-python package to 1.0 without breaking old clients
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 141c7e1050f9026effedaa352c5d9e9b4dc890fb
 
 ## Outcome
 

@@ -12,6 +12,7 @@ import tempfile
 import unittest
 import zipfile
 
+from release.artifacts import python_wheel
 from release.test_licenses import archive as write_archive, payloads, wheel_fixture, write_payloads
 
 
@@ -95,6 +96,7 @@ class Staging(unittest.TestCase):
             directory = artifacts / platform
             directory.mkdir(parents=True)
             _, record = wheel_fixture(directory, platform)
+            python_wheel(directory / "python", record["version"])
             write_payloads(directory)
             (directory / "release.json").write_text(json.dumps(record))
             (directory / "SKILL.md").write_text(EXPANDED)
@@ -141,7 +143,8 @@ class Staging(unittest.TestCase):
                 digest = hashlib.sha256((artifacts / ("macosx_11_0_" + arch) / ("biomcp-darwin-" + arch + ".tar.gz")).read_bytes()).hexdigest()
                 self.assertIn(digest, formula)
             self.assertNotIn("file:", formula)
-            self.assertEqual(len(list(staged.glob("*.whl"))), 5)
+            self.assertEqual(len(list(staged.glob("biomcp_cli-*.whl"))), 5)
+            self.assertTrue((staged / "biomcp_python-1.0.0-py3-none-any.whl").is_file())
             self.assertEqual(len(list(staged.glob("*.mcpb"))), 3)
             self.assertEqual(len(list(staged.glob("biomcp-container-*.tar"))), 2)
             self.assertEqual((staged / "install.sh").read_bytes(), Path("release/install.sh").read_bytes())
@@ -175,13 +178,15 @@ class Staging(unittest.TestCase):
 
     def test_stage_refuses_incomplete_or_mixed_candidates(self):
         for defect in ["missing-platform", "revision", "checksum", "registry", "plugin", "skills", "plugin-version",
-                       "raw-guide", "mixed-guide"]:
+                       "raw-guide", "mixed-guide", "python"]:
             with self.subTest(defect=defect), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 artifacts, plugin = self.prepare(root)
                 linux = artifacts / "manylinux_2_28_x86_64"
                 if defect == "missing-platform":
                     (linux / "release.json").unlink()
+                elif defect == "python":
+                    next((linux / "python").glob("*.whl")).write_bytes(b"corrupt")
                 elif defect == "revision":
                     path = linux / "release.json"
                     path.write_text(path.read_text().replace("a" * 40, "b" * 40))

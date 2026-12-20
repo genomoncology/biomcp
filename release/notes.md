@@ -2,6 +2,10 @@
 
 BioMCP 1.0 retrieves source records for cancer care and human health research through the CLI and MCP. Upgrade existing `biomcp-cli` installations with their package manager. FHIR patient reading is planned for 1.1 and is unavailable in 1.0.
 
+## Moving from biomcp-python 0.7.3
+
+`biomcp-python` now installs `biomcp-cli` at the same version. Upgrade with `pip install --upgrade biomcp-python`. Stdio clients can keep `biomcp run` and refresh their tools. HTTP clients need Streamable HTTP at `/mcp`. Pin `biomcp-python==0.7.3` if you still import `biomcp`. See the [migration steps](../docs/upgrade.md#move-from-biomcp-python-073).
+
 ## Breaking changes for 0.9 users
 
 JSON replaces Markdown as the default CLI output. Select `--format md` or set `"format": "md"` in configuration for Markdown. MCP always returns JSON. Scripts must read the new response envelopes and entity schemas instead of parsing 0.9 output.

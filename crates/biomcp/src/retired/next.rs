@@ -24,6 +24,9 @@ pub(crate) fn steps(root: &clap::Command, args: &[OsString], message: ErrorMessa
         return disease_search(root, args).into_iter().collect();
     }
     let replacement: &[&str] = match message {
+        ErrorMessage::Dropped => super::words(root, args)
+            .and_then(|words| super::python_replacement(&words.positional))
+            .unwrap_or_default(),
         ErrorMessage::CacheMaintenance => &["store", "clean"],
         ErrorMessage::CacheReport => &["help", "store"],
         ErrorMessage::SearchAll => &["help", "search"],

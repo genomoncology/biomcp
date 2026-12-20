@@ -103,6 +103,15 @@ class ReleaseCommands(unittest.TestCase):
                                        cwd=ROOT, env=env, capture_output=True, text=True)
             self.assertEqual(inspected.returncode, 0, inspected.stderr)
             self.assertEqual(json.loads(inspected.stdout), record)
+            compatibility, = (output / 'python').glob('*.whl')
+            self.assertEqual(compatibility.name, 'biomcp_python-1.0.0-py3-none-any.whl')
+            with zipfile.ZipFile(compatibility) as package:
+                self.assertEqual({n for n in package.namelist() if '.dist-info/' not in n},
+                                 {'_biomcp_launcher.py', 'biomcp/__init__.py'})
+                metadata = package.read('biomcp_python-1.0.0.dist-info/METADATA').decode()
+                self.assertIn('Requires-Dist: biomcp-cli==1.0.0\n', metadata)
+                self.assertIn(b'biomcp = _biomcp_launcher:main',
+                              package.read('biomcp_python-1.0.0.dist-info/entry_points.txt'))
             summary = json.loads(result.stdout)
             archive = Path(summary['archive'])
             self.assertTrue(archive.is_file())

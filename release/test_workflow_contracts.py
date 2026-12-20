@@ -57,7 +57,7 @@ class HostedWorkflow(unittest.TestCase):
         self.assertEqual(scopes[('windows-2022', 'win_amd64')], 'os-smoke')
         # Windows CRT check and macOS Homebrew enforcement remain unconditional across scopes.
         gate_source = (ROOT / 'release/gate.py').read_text()
-        self.assertIn('check_runtime(binary.read_bytes(), record["platform"])', gate_source)
+        self.assertIn('check_runtime(native.read_bytes(), record["platform"])', gate_source)
         self.assertIn('if sys.platform == "darwin":\n            raise ValueError("Homebrew is required on macOS")',
                       gate_source)
 
@@ -90,6 +90,7 @@ class HostedWorkflow(unittest.TestCase):
         workflow = Path('.github/workflows/release.yml').read_text()
         job = workflow.split('\n  staged-payload:\n')[1].split('\n  publish-github:\n')[0]
         self.assertIn('python -m twine check --strict staged/*.whl', job)
+        self.assertIn('python release/check_pypi.py staged', job)
         self.assertIn('published.py installer-bytes', job)
         # Third-party install steps stay out of the job that can sign.
         self.assertNotIn('id-token', job)

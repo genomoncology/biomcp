@@ -21,5 +21,6 @@ def release_links(text, version, source):
     return re.sub(r"(!?\[[^\]]*\]\()([^ )]+)(\))", replace, text)
 
 
-def description(version):
-    return release_links((ROOT / "README.md").read_text(), version, "README.md")
+def description(package, version):
+    source = "release/" + package + ".md"
+    return release_links((ROOT / source).read_text(encoding="utf-8"), version, source).strip()

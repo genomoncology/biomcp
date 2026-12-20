@@ -10,6 +10,7 @@ mod incomplete;
 mod key_check;
 mod key_order;
 mod keys;
+mod legacy;
 mod mcp;
 mod output;
 mod paths;
@@ -36,7 +37,10 @@ fn main() -> ExitCode {
     }
 }
 
-fn run(arguments: Vec<std::ffi::OsString>) -> ExitCode {
+fn run(mut arguments: Vec<std::ffi::OsString>) -> ExitCode {
+    if let Err(status) = legacy::launch(&mut arguments) {
+        return ExitCode::from(status.code());
+    }
     if arguments.is_empty() {
         return exit::finish(
             output::bytes(

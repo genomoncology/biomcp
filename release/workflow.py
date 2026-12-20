@@ -20,9 +20,11 @@ else:
 
 
 if __package__:
+    from .artifacts import python_wheel
     from .license_check import native, zip_payload
     from .notices import payloads
 else:
+    from artifacts import python_wheel
     from license_check import native, zip_payload
     from notices import payloads
 
@@ -236,7 +238,11 @@ def stage(args):
     guide = (first / "SKILL.md").read_bytes()
     if registry.get("name") != "io.github.genomoncology/biomcp" or registry.get("version") != args.version:
         raise ValueError("registry identity differs from candidate")
+    compatibility = python_wheel(args.output, args.version)
     for tag, directory in records.items():
+        produced, = (directory / "python").glob("*.whl")
+        if produced.name != compatibility.name or produced.read_bytes() != compatibility.read_bytes():
+            raise ValueError("biomcp-python differs from the candidate")
         copy_native(directory, args.output, tag, registry, guide)
     (args.output / "server.json").write_text(json.dumps(registry, indent=2) + "\n")
     shutil.copy2(Path(__file__).parent / "install.sh", args.output / "install.sh")

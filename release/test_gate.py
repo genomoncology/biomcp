@@ -13,7 +13,7 @@ import zipfile
 
 from release.test_licenses import write_payloads
 
-from release.artifacts import binary_archive, platform_tag, wheel
+from release.artifacts import binary_archive, platform_tag, python_wheel, wheel
 
 from release.test_wait import machine_wait
 
@@ -52,7 +52,7 @@ elif args[0] == 'schema':
     print(json.dumps({'$id': args[1]}))
 elif args[0] == 'help':
     print(json.dumps(help_reply))
-elif args == ['serve']:
+elif args in (['serve'], ['run']):
     cache = pathlib.Path(os.environ['XDG_CACHE_HOME'])
     cache.mkdir(parents=True, exist_ok=True)
     (cache / 'reply.sqlite').touch()
@@ -248,6 +248,7 @@ else:
                   'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'revision': 'a' * 40}
         write_payloads(output)
         wheel(output, binary, record)
+        python_wheel(output / "python", record["version"])
         binary_archive(output, binary, record['platform'])
         manifest_tools = [{'name': 'wrong-tool'}] if fail == 'manifest-tools' else [{'name': 'search_tools'}, {'name': 'call_tool'}]
         manifest = {'name': 'biomcp', 'version': '1.0.0', 'tools': manifest_tools,
@@ -337,7 +338,7 @@ else:
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 rows = json.loads((scratch / 'report.json').read_text())
                 cli = [row for row in rows if 'command' in row]
-                channels = ('wheel', 'desktop-extension', 'mcp-registry', 'install-script',
+                channels = ('wheel', 'biomcp-python', 'desktop-extension', 'mcp-registry', 'install-script',
                             'download-install-script', 'homebrew-formula')
                 self.assertEqual(len(cli), 3 * len(channels))
                 executed = [json.loads(line) for line in log.read_text().splitlines()]
@@ -358,7 +359,7 @@ else:
                 suites = {row['artifact']: row for row in rows if row.get('result') == 'pass' and 'checks' in row}
                 self.assertEqual(set(suites), set(channels))
                 # Only the primary installed wheel runs tool-runner --proofs and case-runner;
-                # byte-identical channels 2-6 run every channel-specific proof without repeating trials.
+                # byte-identical channels 2-7 run every channel-specific proof without repeating trials.
                 runner_calls = [json.loads(line) for line in runner_log.read_text().splitlines()]
                 self.assertEqual([Path(call['argv'][0]).name for call in runner_calls], ['tool-runner', 'case-runner'])
                 self.assertEqual([call['filters'] for call in runner_calls], [None, None])
@@ -406,7 +407,7 @@ else:
                                     capture_output=True, text=True, timeout=machine_wait(120))
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             rows = json.loads((scratch / 'report.json').read_text())
-            channels = ('wheel', 'desktop-extension', 'mcp-registry', 'install-script',
+            channels = ('wheel', 'biomcp-python', 'desktop-extension', 'mcp-registry', 'install-script',
                         'download-install-script', 'homebrew-formula')
             cli = [row for row in rows if 'command' in row]
             self.assertEqual(len(cli), 3 * len(channels))

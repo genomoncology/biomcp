@@ -153,7 +153,7 @@ jobs:
         run: |
           python release/gate.py --artifacts dist --scratch "$RUNNER_TEMP/install" --python python --installed-scope "$INSTALLED_SCOPE"
           cp "$RUNNER_TEMP/install/report.json" dist/install-report.json
-          python -c 'import json, os; rows = json.load(open("dist/install-report.json")); assert any(r["artifact"] == "wheel" and r["result"] == "pass" and r.get("installed_scope") == os.environ["INSTALLED_SCOPE"] for r in rows)'
+          python -c 'import json, os; rows = json.load(open("dist/install-report.json")); assert {"wheel", "biomcp-python"} <= {r["artifact"] for r in rows if r["result"] == "pass" and r.get("installed_scope") == os.environ["INSTALLED_SCOPE"]}'
           if [ "$RUNNER_OS" = macOS ]; then
             python -c 'import json; assert any(r["artifact"] == "homebrew-formula" and r["result"] == "pass" for r in json.load(open("dist/install-report.json")))'
           fi
@@ -170,7 +170,7 @@ jobs:
           INSTALLED_SCOPE: ${{ matrix.installed_scope }}
         run: |
           test "$INSTALLED_SCOPE" = full
-          python3 -c 'import json, os; rows = json.load(open("dist/install-report.json")); assert any(r["artifact"] == "wheel" and r["result"] == "pass" and r.get("installed_scope") == os.environ["INSTALLED_SCOPE"] for r in rows)'
+          python3 -c 'import json, os; rows = json.load(open("dist/install-report.json")); assert {"wheel", "biomcp-python"} <= {r["artifact"] for r in rows if r["result"] == "pass" and r.get("installed_scope") == os.environ["INSTALLED_SCOPE"]}'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-${{ matrix.platform }}
@@ -352,8 +352,9 @@ jobs:
         env:
           TWINE_VERSION: ${{ steps.tools.outputs.twine }}
         run: |
-          python -m pip install "twine==$TWINE_VERSION"
+          python -m pip install "twine==$TWINE_VERSION" "readme-renderer[md]==$(python release/toolchain.py get readme-renderer)"
           python -m twine check --strict staged/*.whl
+          python release/check_pypi.py staged
       - name: Compare a locally served installer with the staged bytes
         env:
           VERSION: ${{ needs.candidate.outputs.version }}
@@ -451,11 +452,17 @@ jobs:
         if: github.event_name == 'push' && github.repository == 'genomoncology/biomcp'
         run: python3 release/publication.py wheels --staged staged
       # https://docs.pypi.org/trusted-publishers/using-a-publisher/
-      - name: Publish wheels with Trusted Publishing and attestations
+      - name: Publish biomcp-cli wheels with Trusted Publishing and attestations
         if: github.event_name == 'push' && github.repository == 'genomoncology/biomcp'
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
         with:
           packages-dir: pypi/
+          attestations: true
+      - name: Publish biomcp-python after biomcp-cli with Trusted Publishing and attestations
+        if: github.event_name == 'push' && github.repository == 'genomoncology/biomcp'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: pypi-python/
           attestations: true
       - name: Report the rehearsal boundary
         if: inputs.rehearsal
@@ -536,6 +543,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - channel: biomcp-python
+            os: ubuntu-24.04
           - channel: pypi
             os: ubuntu-24.04
           - channel: ghcr

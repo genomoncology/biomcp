@@ -4,6 +4,16 @@ Upgrade through the package manager or verified installer that installed 0.9. Fo
 
 To remove a standalone install, delete only the executable you installed. The installer defaults to `$HOME/.local/bin/biomcp` (`biomcp.exe` on Windows). For a custom install, remove it from the directory you passed as `INSTALL_DIR` or set in `BIOMCP_INSTALL_DIR`.
 
+## Move from biomcp-python 0.7.3
+
+The Python library ended with 0.7.3. If your code imports `biomcp`, keep `biomcp-python==0.7.3` in a separate environment or migrate to the CLI or MCP. The 1.0 package installs the matching version of `biomcp-cli`, which supplies the native executable. The old library receives no further updates.
+
+In your client’s environment, run `python -m pip install --upgrade biomcp-python` or `uv pip install --upgrade biomcp-python`. Check with `biomcp version`. The package provides a small launcher that passes arguments to the adjacent `biomcp-cli` executable. If you remove `biomcp-python`, use `biomcp-cli` directly or reinstall `biomcp-cli` to restore the short command. Remove both packages for a clean uninstall.
+
+Stdio clients can keep `uv run --with biomcp-python biomcp run`, `biomcp run` or `biomcp run --mode stdio`. Each starts `biomcp serve`. Refresh the tool list after upgrading. For `--mode worker` or `--mode streamable_http`, change the server command to `biomcp serve --http 127.0.0.1:8000` and connect with Streamable HTTP at `http://127.0.0.1:8000/mcp`. Replace the IP and port together. Legacy SSE at `/sse` is unavailable. See [HTTP listener settings](configuration.md#http-listener) before binding outside loopback.
+
+Use `biomcp search article TEXT` for `biomcp article search -k TEXT`. The CLI accepts either word order when the command and options still exist. For old openFDA commands, use `search` or `get` with `adverse-event` (sources `faers` and `maude`) or `drug` (sources `openfda-label`, `drugsfda` and `fda-drug-recall`). There is no shortage lookup. Find trials by intervention with `search trial --intervention NAME`.
+
 ## Update scripts and MCP clients
 
 JSON is now the default CLI output. For Markdown, add `--format md` to the command or set `"format": "md"` in configuration. MCP wraps replies in JSON. The research `fetch` tool can carry record text formatted as Markdown. Scripts should read the advertised schema, get records from `result`, check `status` and `sources`, and pass a returned `next[].args` array as separate arguments. See the [output migration](../release/notes.md#output-migration) for the old-to-new field map.

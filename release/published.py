@@ -54,7 +54,8 @@ def pypi(root, version, package='biomcp-cli'):
     python = str(venv / 'bin/python')
     env = {**environment(root), 'PATH': os.defpath, 'PIP_CONFIG_FILE': os.devnull,
            'PIP_NO_CACHE_DIR': '1', 'PIP_DISABLE_PIP_VERSION_CHECK': '1'}
-    subprocess.run([python, '-m', 'pip', '--isolated', 'install', '--no-deps', '--only-binary=:all:',
+    options = [] if package == 'biomcp-python' else ['--no-deps']
+    subprocess.run([python, '-m', 'pip', '--isolated', 'install', *options, '--only-binary=:all:',
                     '--index-url', 'https://pypi.org/simple', package + '==' + version], env=env, cwd=root, check=True)
     return [str(venv / 'bin/biomcp')]
 
@@ -205,7 +206,7 @@ def ghcr(root, version):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('channel', choices=['pypi', 'ghcr', 'homebrew', 'installer', 'installer-bytes', 'registry', 'legacy-installer', 'plugin'])
+    parser.add_argument('channel', choices=['pypi', 'biomcp-python', 'ghcr', 'homebrew', 'installer', 'installer-bytes', 'registry', 'legacy-installer', 'plugin'])
     parser.add_argument('--version', required=True)
     parser.add_argument('--artifacts', type=Path)
     parser.add_argument('--revision', help='Full artifact source commit, independent of this runner')
@@ -240,6 +241,9 @@ def main():
             if not args.artifacts or not args.revision or not re.fullmatch('[0-9a-f]{40}', args.revision):
                 parser.error('legacy-installer requires --artifacts and full --revision')
             command = legacy_installer(root, args.version, args.artifacts.resolve(), args.revision, args.installer_script)
+        elif args.channel == 'biomcp-python':
+            command = pypi(root, args.version, args.channel)
+            mcp_probe(command + ['run'], environment(root), root, args.version)
         elif args.channel == 'installer':
             command = installer(root, args.version, args.artifacts)
         else:

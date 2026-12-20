@@ -42,6 +42,12 @@ Upgrade with `uv tool upgrade biomcp-cli`. To run the MCP server without install
 
 <InstallLine k="install.uvx" />
 
+### If you used biomcp-python
+
+`pip install --upgrade biomcp-python` installs the matching `biomcp-cli` and a launcher that forwards `biomcp` commands to it. To uninstall, remove both packages.
+
+Stdio clients can keep `biomcp run` and refresh their tool list. For HTTP, use `biomcp serve --http 127.0.0.1:8000` and connect to `/mcp` with Streamable HTTP. The Python library ended with 0.7.3 and receives no further updates. Pin `biomcp-python==0.7.3` for scripts that import `biomcp`, or switch to the CLI or MCP.
+
 ## Install with Homebrew
 
 The formula covers macOS on Apple silicon and Intel.
