@@ -960,6 +960,7 @@
         "garbled",
         "partial",
         "damaged",
+        "unsupported",
         "refused",
         "not-fetched",
         "private-use"

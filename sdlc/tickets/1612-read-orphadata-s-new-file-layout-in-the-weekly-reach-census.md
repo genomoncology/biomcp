@@ -1,6 +1,7 @@
 # 1612 — Read Orphadata's new file layout in the weekly reach census
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0565d646f0a4a1f6aaa2fd03b8860811958f8fa9
 
 ## Why
 

@@ -100,6 +100,33 @@ class WeeklyReachCensusTest(unittest.TestCase):
         self.assertEqual(rows, {"review status/no classification for the single variant": (1, 1, 1),
                                 "variation type/Haplotype (directly interpreted)": (1, 1, 1)})
 
+    def test_orphadata_groups_are_the_same_in_both_file_layouts(self):
+        plain = ("<JDBOR><DisorderList><Disorder><OrphaCode>58</OrphaCode>"
+                 "<DisorderType><Name>Disease</Name></DisorderType>{}</Disorder></DisorderList></JDBOR>")
+        layouts = {
+            "before December 2026": (
+                "<PrevalenceList><Prevalence/></PrevalenceList>",
+                "<AverageAgeOfOnsetList><AverageAgeOfOnset/></AverageAgeOfOnsetList>"),
+            "December 2026": (
+                "<DisorderPrevalenceAssociationList><DisorderPrevalenceAssociation><Prevalence/>"
+                "</DisorderPrevalenceAssociation></DisorderPrevalenceAssociationList>",
+                "<DisorderAverageAgeOfOnsetAssociationList><DisorderAverageAgeOfOnsetAssociation>"
+                "<AverageAgeOfOnset/></DisorderAverageAgeOfOnsetAssociation>"
+                "</DisorderAverageAgeOfOnsetAssociationList>"),
+        }
+
+        def answer(args):
+            return 0, {"status": "complete", "result": {"items": [
+                {"prevalence": [{"id": "1"}], "onset": ["All ages"]}]}}
+
+        for name, lists in layouts.items():
+            bodies = [("", plain.format(records)) for records in lists]
+            with (self.subTest(name),
+                  patch.object(providers, "recorded_bodies", return_value=bodies)):
+                self.assertEqual(dict(providers.orphadata(FakeBinary(answer))), {
+                    "onset/Disease": Measurement(1, 1, 1),
+                    "prevalence/Disease": Measurement(1, 1, 1)})
+
     def test_trial_intervention_on_a_later_arms_page_is_reached(self):
         """The arms byte budget can leave a trial's interventions on its next page (1515)."""
         trial = "NCT00000001"

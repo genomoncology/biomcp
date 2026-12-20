@@ -2,9 +2,12 @@
 //! object its tables list is measured, so a table or object stream that lists one object many
 //! times, a document holding more than lopdf may build, or a damaged file is refused, and a
 //! damaged file is reported as damaged (1068).
+#[path = "pdf_structure/publisher.rs"]
+mod publisher;
 use biomcp_adapters::pdf::embedded;
 use biomcp_types::{PdfTextState, Reason};
 use lopdf::{Stream, dictionary};
+use publisher::{compressed, with_first_member};
 
 const SENTENCE: &str = "There is a risk of serious infections in patients treated with the drug.";
 
@@ -12,9 +15,14 @@ fn read(bytes: &[u8]) -> Result<biomcp_adapters::pdf::Embedded, Reason> {
     embedded(bytes, 100, &|| false)
 }
 
+/// What the page draws.
+fn page_content() -> String {
+    format!("BT /F1 9 Tf 72 700 Td ({SENTENCE}) Tj ET")
+}
+
 /// The bodies of a one-page PDF that draws [`SENTENCE`] in Helvetica, objects 1 to 5.
 fn page_bodies() -> Vec<Vec<u8>> {
-    let content = format!("BT /F1 9 Tf 72 700 Td ({SENTENCE}) Tj ET");
+    let content = page_content();
     [
         "<< /Type /Catalog /Pages 2 0 R >>".to_owned(),
         "<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_owned(),
@@ -39,7 +47,14 @@ fn raw_pdf(
     bodies: &[Vec<u8>],
     listed: impl FnOnce(&[u8], &[usize]) -> Vec<(usize, usize)>,
 ) -> Vec<u8> {
-    let mut out = b"%PDF-1.7\n".to_vec();
+    raw_after(b"%PDF-1.7\n".to_vec(), bodies, listed)
+}
+
+fn raw_after(
+    mut out: Vec<u8>,
+    bodies: &[Vec<u8>],
+    listed: impl FnOnce(&[u8], &[usize]) -> Vec<(usize, usize)>,
+) -> Vec<u8> {
     let mut offsets = Vec::new();
     for (index, body) in bodies.iter().enumerate() {
         offsets.push(out.len());
@@ -137,7 +152,7 @@ fn an_object_stream_listing_one_object_many_times_is_refused_before_loading() {
 
 #[test]
 fn documents_holding_too_much_for_lopdf_to_build_are_refused_before_loading() {
-    // About 120 bytes each: over a million objects, or 18 MiB of object streams.
+    // Over a million objects, or 18 MiB of object streams.
     let mut bodies = page_bodies();
     bodies.push(format!("[{}]", "0 ".repeat(1 << 20)).into_bytes());
     let objects = read(&raw_pdf(&bodies, as_written)).expect("refused, not failed");
@@ -262,7 +277,7 @@ fn maps_past_the_budget_are_removed_without_being_expanded() {
 }
 
 #[test]
-fn a_length_object_a_newer_section_moves_into_an_object_stream_is_damaged() {
+fn a_length_object_a_newer_section_moves_into_an_object_stream_is_unsupported() {
     // An older table gives object 6, a stream's /Length, as 10; a newer cross-reference stream
     // places it in an object stream holding 400,000. lopdf takes the newer: many such streams
     // made it copy overlapping data, 2.48 GB from 925 KB (1068 fourth review). The data here
@@ -281,12 +296,10 @@ fn a_length_object_a_newer_section_moves_into_an_object_stream_is_damaged() {
         )
         .into_bytes(),
     );
+    readable(&raw_pdf(bodies.get(..7).expect("one length"), as_written));
     let written = raw_pdf(&bodies, as_written);
-    assert_eq!(
-        read(&written).expect("readable PDF").state,
-        PdfTextState::Text,
-        "one table reads"
-    );
+    // The table alone gives 10, but the load also holds the other object 6.
+    unsupported(&written);
     let table = written
         .windows(6)
         .rposition(|w| w == b"\nxref\n")
@@ -310,8 +323,198 @@ fn a_length_object_a_newer_section_moves_into_an_object_stream_is_damaged() {
     );
     file.extend(&rows);
     file.extend(format!("\nendstream\nendobj\nstartxref\n{at}\n%%EOF\n").bytes());
+    unsupported(&file);
+}
+
+fn readable(file: &[u8]) {
     assert!(
-        damaged(&file),
-        "a length lopdf reads from an object stream is not measured"
+        read(file).is_ok_and(|result| {
+            result.state == PdfTextState::Text && result.text.as_str().contains(SENTENCE)
+        }),
+        "page text survived"
     );
+}
+
+#[test]
+fn padding_before_eof_may_push_startxref_outside_the_library_window() {
+    let file = String::from_utf8(raw_pdf(&page_bodies(), as_written)).expect("ASCII");
+    let padded = file.replace("\n%%EOF", "                 \n%%EOF");
+    readable(padded.as_bytes());
+    for bad in ["123", "startxref\n0", "%%EOF\njunk"] {
+        let ambiguous = padded.replace("                 ", &format!("                 {bad}"));
+        assert!(damaged(ambiguous.as_bytes()), "refused {bad}");
+    }
+    let trailing = format!("{padded}startxref\n0\n");
+    assert!(damaged(trailing.as_bytes()), "no second table after EOF");
+}
+
+#[test]
+fn a_valid_stream_dictionary_over_the_reader_limit_is_unsupported() {
+    let mut bodies = page_bodies();
+    bodies.push(
+        format!(
+            "<< /Note ({}) /Length 2 >>\nstream\nBT\nendstream",
+            "x".repeat(65536)
+        )
+        .into_bytes(),
+    );
+    unsupported(&raw_pdf(&bodies, as_written));
+}
+
+#[test]
+fn only_one_matching_definition_of_a_compressed_length_is_usable() {
+    let index = "9 0 6 3 ";
+    readable(&compressed(index, "L ", 7, 1, 0));
+    for file in [
+        compressed(index, "L", 7, 0, 0),
+        compressed(index, "L", 4, 1, 0),
+        compressed(index, "L", 7, 1, 1),
+        compressed("6 0 6 3 ", "L", 7, 1, 0),
+        compressed("9 0 6 0 ", "L", 7, 1, 0),
+        compressed("9 0\0 6 3 ", "L", 7, 1, 0),
+        compressed(index, "L 0 R", 7, 1, 0),
+        compressed(index, "L 400000", 7, 1, 0),
+        compressed(index, "400000", 7, 1, 0),
+    ] {
+        assert!(damaged(&file), "only an exact integer at the named slot");
+    }
+}
+
+#[test]
+fn resolving_a_compressed_length_also_charges_the_library_cache() {
+    // The stream alone fits both limits. Holding a second parsed copy of
+    // its array in the length lookup cache would exceed the object limit.
+    let first = format!("[{}] ", "0 ".repeat(524_270));
+    let index = format!("9 0 6 {} ", first.len());
+    let file = with_first_member(&first, &index, "L", 7, 1, 0);
+    assert_eq!(
+        read(&file).expect("bounded refusal").state,
+        PdfTextState::TooLarge
+    );
+}
+
+fn unsupported(bytes: &[u8]) {
+    assert!(
+        read(bytes)
+            .is_ok_and(|result| result.state == PdfTextState::Unsupported
+                && result.text.as_str().is_empty()),
+        "unsupported PDF with no text"
+    );
+}
+
+#[test]
+fn repeated_dictionary_names_keep_the_last_value() {
+    let mut bodies = page_bodies();
+    bodies.push(
+        b"<< /Interpolate false /Interpolate false /Length 9 /L#65ngth 2 >>\nstream\nBT\nendstream"
+            .to_vec(),
+    );
+    let file = String::from_utf8(raw_pdf(&bodies, as_written)).expect("ASCII");
+    readable(
+        file.replace("/Root 1 0 R", "/Root 1 0 R /Root 1 0 R")
+            .as_bytes(),
+    );
+}
+
+#[test]
+fn empty_user_password_reads_and_a_required_password_is_unsupported() {
+    use lopdf::{Document, EncryptionState, EncryptionVersion, Object, Permissions};
+    for (legacy, user_password) in [(true, ""), (false, ""), (false, "required")] {
+        let mut doc = Document::load_mem(&raw_pdf(&page_bodies(), as_written)).expect("plain PDF");
+        doc.trailer.set(
+            "ID",
+            Object::Array(vec![Object::string_literal(vec![7; 16]); 2]),
+        );
+        let version = if legacy {
+            EncryptionVersion::V1 {
+                document: &doc,
+                owner_password: "owner",
+                user_password,
+                permissions: Permissions::all(),
+            }
+        } else {
+            EncryptionVersion::V2 {
+                document: &doc,
+                owner_password: "owner",
+                user_password,
+                key_length: 128,
+                permissions: Permissions::all(),
+            }
+        };
+        let state = EncryptionState::try_from(version).expect("supported protection");
+        doc.encrypt(&state).expect("encrypted PDF");
+        let mut out = Vec::new();
+        doc.save_to(&mut out).expect("written PDF");
+        if user_password.is_empty() {
+            readable(&out);
+            let end = out.windows(6).position(|w| w == b"endobj").expect("marker");
+            out[end] = b'x';
+            assert!(
+                damaged(&out),
+                "encrypted copies must stay within their own span"
+            );
+        } else {
+            unsupported(&out);
+        }
+    }
+}
+
+#[test]
+fn unlisted_first_object_counts_towards_the_load() {
+    let prefix = format!("%PDF-1.7\n999 0 obj [{}]\nendobj\n", "/".repeat(1 << 20));
+    let file = raw_after(prefix.into_bytes(), &page_bodies(), as_written);
+    assert_eq!(read(&file).expect("bounded").state, PdfTextState::TooLarge);
+}
+
+#[test]
+fn intermediate_filter_output_counts_even_when_final_output_is_empty() {
+    let mut stream = Stream::new(dictionary! {}, vec![b' '; (1 << 20) - 16]);
+    stream.compress().expect("flate");
+    let mut twice = Stream::new(dictionary! {}, stream.content);
+    twice.compress().expect("second flate");
+    let mut body = format!("<< /Type /ObjStm /N 0 /First 0 /Filter [/FlateDecode /FlateDecode /ASCIIHexDecode] /Length {} >>\nstream\n",twice.content.len()).into_bytes();
+    body.extend(twice.content);
+    body.extend(b"\nendstream");
+    let mut bodies = page_bodies();
+    bodies.push(body.clone());
+    readable(&raw_pdf(&bodies, as_written));
+    bodies.extend(vec![body; 16]);
+    assert_eq!(
+        read(&raw_pdf(&bodies, as_written)).expect("bounded").state,
+        PdfTextState::TooLarge
+    );
+}
+
+#[test]
+fn a_decode_parameter_lopdf_ignores_cannot_hide_an_object_stream_index() {
+    // lopdf skips an array inside /DecodeParms, so it loads these two rows as they are, where
+    // the index lists one array twice. With the predictor they hold one number. Listing a larger
+    // array 20 times made lopdf copy 1.3 GB from 2.5 KB (1610 second review).
+    let rows = [
+        format!("\0{:123}", " 900 0%      \u{10}"),
+        format!("\u{2}{:123}", "\n0 9 0 9 0 [/ \0/]"),
+    ];
+    let mut stream = Stream::new(dictionary! {}, rows.concat().into_bytes());
+    stream.compress().expect("flate");
+    let hex: String = stream
+        .content
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    let mut states = Vec::new();
+    for predictor in [
+        "<< /Predictor 12 /Columns 123 >>",
+        "[<< /Predictor 12 /Columns 123 >>]",
+    ] {
+        let mut bodies = page_bodies();
+        bodies.push(
+            format!(
+                "<< /Type /ObjStm /N 1 /First 136 /Filter [/ASCIIHexDecode /FlateDecode] /DecodeParms [null {predictor}] /Length {} >>\nstream\n{hex}\nendstream",
+                hex.len()
+            )
+            .into_bytes(),
+        );
+        states.push(read(&raw_pdf(&bodies, as_written)).expect("read").state);
+    }
+    assert_eq!(states, [PdfTextState::Text, PdfTextState::Damaged]);
 }

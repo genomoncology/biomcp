@@ -9,10 +9,10 @@
 //! entries, or a cross-reference stream over its limit, as too large.
 
 use super::fonts::entry;
-use super::lexer::{Read, integer, object, skip_space};
-use super::scan::Refusal::{Irregular, TooLarge};
+use super::lexer::{Read, integer, skip_space};
+use super::scan::Refusal::{Irregular, TooLarge, Unsupported};
 use lopdf::{Dictionary, Object, Stream};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Most cross-reference sections a document may have; the FDA corpus has at most five.
 pub(super) const SECTIONS: usize = 32;
@@ -21,14 +21,36 @@ pub(super) const ENTRIES: usize = 1 << 20;
 /// Most bytes a section dictionary may take.
 const DICTIONARY: usize = 64 << 10;
 
-/// The in-use entries of every section, as object number and byte offset, the bytes their
+/// The in-use entries of every section, as number, generation and offset, the bytes their
 /// cross-reference streams expanded to, and the objects any section places in object streams.
 #[derive(Default)]
 pub(super) struct Table {
-    pub(super) entries: Vec<(u64, usize)>,
+    pub(super) entries: Vec<(u64, u64, usize)>,
     pub(super) expanded: usize,
     /// Every object number any cross-reference stream lists as held in an object stream.
-    pub(super) compressed: BTreeSet<u64>,
+    pub(super) compressed: BTreeMap<u64, Option<(u64, usize)>>,
+    pub(super) encryption: Option<lopdf::EncryptionState>,
+    pub(super) containers: BTreeSet<u64>,
+    /// Numbers freed by a section at least as new as any that defines them.
+    pub(super) unavailable: BTreeSet<u64>,
+    /// Numbers the sections read so far define, and those the current one frees and defines.
+    newer: BTreeSet<u64>,
+    freed: Vec<u64>,
+    defined: Vec<u64>,
+    rows: usize,
+}
+
+impl Table {
+    /// An older free entry cannot hide what a newer section defines.
+    fn settle(&mut self) {
+        let newer = &self.newer;
+        self.unavailable.extend(
+            self.freed
+                .drain(..)
+                .filter(|number| !newer.contains(number)),
+        );
+        self.newer.extend(self.defined.drain(..));
+    }
 }
 
 /// A non-negative integer object.
@@ -44,76 +66,67 @@ pub(super) fn index(value: u64) -> Read<usize> {
     usize::try_from(value).map_err(|_| Irregular)
 }
 
-/// Where the first section starts, found as lopdf 0.47 finds it (`Reader::get_xref_start`):
-/// the last `%%EOF` in the final 1,024 bytes once trailing whitespace is trimmed, and the last
-/// `startxref` in the 25 bytes before it. A file with anything but whitespace after that
-/// `%%EOF`, or whose `startxref` line is not exactly `startxref`, its number and `%%EOF`, is
-/// refused, so this reading and lopdf's cannot pick different sections (1068 third review).
-fn start(bytes: &[u8]) -> Read<u64> {
-    let end = bytes
-        .iter()
-        .rposition(|byte| !matches!(byte, b' ' | b'\t' | b'\n' | b'\r' | b'\0' | b'\x0c'))
-        .map_or(0, |at| at + 1);
-    let seek = end.saturating_sub(1024);
-    let eof = bytes
-        .get(seek..end)
-        .and_then(|tail| tail.windows(5).rposition(|w| w == b"%%EOF"))
-        .map(|at| seek + at)
-        .filter(|at| *at > 25 && at + 5 == end)
-        .ok_or(Irregular)?;
-    let keyword = bytes
-        .get(eof - 25..eof)
-        .and_then(|window| window.windows(9).rposition(|w| w == b"startxref"))
-        .ok_or(Irregular)?
-        + eof
-        - 25;
-    let mut at = keyword + b"startxref".len();
-    at += usize::from(bytes.get(at) == Some(&b' '));
-    at = line_end(bytes, at)?;
-    while bytes.get(at) == Some(&b' ') {
-        at += 1;
-    }
-    let (start, mut at) = integer(bytes, at)?;
-    while bytes.get(at) == Some(&b' ') {
-        at += 1;
-    }
-    if line_end(bytes, at)? == eof {
-        Ok(start)
-    } else {
-        Err(Irregular)
-    }
-}
-
-/// Past the end of line at `at`.
-fn line_end(bytes: &[u8], at: usize) -> Read<usize> {
-    match bytes.get(at..).unwrap_or_default() {
-        [b'\r', b'\n', ..] => Ok(at + 2),
-        [b'\n' | b'\r', ..] => Ok(at + 1),
-        _ => Err(Irregular),
-    }
-}
-
 /// Every section of the document.
-pub(super) fn read(bytes: &[u8], stream_limit: usize) -> Read<Table> {
+pub(super) fn read(bytes: &[u8], stream_limit: usize, start: u64) -> Read<Table> {
     let mut table = Table::default();
-    let start = start(bytes)?;
-    let (mut queue, mut seen) = (vec![start], BTreeSet::new());
-    while let Some(offset) = queue.pop() {
+    let mut protected = None;
+    let (mut queue, mut seen) = (vec![(start, false)], BTreeSet::new());
+    while let Some((offset, hybrid)) = queue.pop() {
         let offset = index(offset)?;
-        if !seen.insert(offset) {
+        if !seen.insert((offset, hybrid)) {
             continue;
         }
         if seen.len() > SECTIONS {
             return Err(TooLarge);
         }
         let trailer = section(bytes, offset, stream_limit, &mut table)?;
-        for key in [b"XRefStm".as_slice(), b"Prev"] {
+        table.settle();
+        if seen.len() == 1 && trailer.has(b"Encrypt") {
+            protected = Some(trailer.clone());
+        }
+        // lopdf follows nothing from a section that /XRefStm names.
+        if hybrid {
+            continue;
+        }
+        // The last one queued is read next, so a hybrid section comes before older ones.
+        for (key, hybrid) in [(b"Prev".as_slice(), false), (b"XRefStm", true)] {
             if let Some(next) = entry(&trailer, key) {
-                queue.push(whole(Some(next))?);
+                queue.push((whole(Some(next))?, hybrid));
             }
         }
     }
+    if let Some(trailer) = protected {
+        table.encryption = Some(encryption(bytes, &table, trailer)?);
+    }
     Ok(table)
+}
+
+/// Use lopdf's empty-password handling on the bounded security dictionary
+/// alone. Object streams must be measured after decryption.
+fn encryption(bytes: &[u8], table: &Table, trailer: Dictionary) -> Read<lopdf::EncryptionState> {
+    let Some(Object::Reference(id)) = entry(&trailer, b"Encrypt") else {
+        return Err(Unsupported);
+    };
+    let id = *id;
+    let number = u64::from(id.0);
+    let mut offsets = table.entries.iter().filter(|row| row.0 == number);
+    let &(_, generation, offset) = offsets.next().ok_or(Unsupported)?;
+    if generation != u64::from(id.1)
+        || offsets.any(|row| row.1 != generation || row.2 != offset)
+        || table.unavailable.contains(&number)
+        || table.compressed.contains_key(&number)
+    {
+        return Err(Unsupported);
+    }
+    let (_, _, body) = super::lexer::header(bytes, offset)?;
+    let (security, _) = small_dictionary(bytes, body)?;
+    let mut document = lopdf::Document::new();
+    document.trailer = trailer;
+    document.objects.insert(id, Object::Dictionary(security));
+    document
+        .authenticate_password("")
+        .map_err(|_| Unsupported)?;
+    lopdf::EncryptionState::decode(&document, b"").map_err(|_| Unsupported)
 }
 
 /// The section at `offset`, its entries added to `table`, and its trailer dictionary.
@@ -122,22 +135,17 @@ fn section(bytes: &[u8], offset: usize, limit: usize, table: &mut Table) -> Read
     if bytes.get(at..).unwrap_or_default().starts_with(b"xref") {
         return classic(bytes, at + 4, table);
     }
-    let (_, at) = super::lexer::header(bytes, at)?;
+    let (_, _, at) = super::lexer::header(bytes, at)?;
     let (dictionary, at) = small_dictionary(bytes, at)?;
     let length = index(whole(entry(&dictionary, b"Length"))?)?;
     let start = payload(bytes, at).ok_or(Irregular)?;
     let end = start.checked_add(length).ok_or(Irregular)?;
     let content = bytes.get(start..end).ok_or(Irregular)?.to_vec();
-    let expanded = Stream::new(dictionary.clone(), content)
-        .get_plain_content_with_limit(limit)
-        .map_err(|issue| {
-            if super::page::too_large(&issue) {
-                TooLarge
-            } else {
-                Irregular
-            }
-        })?;
-    table.expanded = table.expanded.saturating_add(expanded.len());
+    let expanded = super::scan::expand(
+        Stream::new(dictionary.clone(), content),
+        limit,
+        &mut table.expanded,
+    )?;
     stream_entries(&dictionary, &expanded, table)?;
     Ok(dictionary)
 }
@@ -146,10 +154,26 @@ fn section(bytes: &[u8], offset: usize, limit: usize, table: &mut Table) -> Read
 pub(super) fn small_dictionary(bytes: &[u8], from: usize) -> Read<(Dictionary, usize)> {
     let (end, _) = super::lexer::measure(bytes, from)?;
     if end.saturating_sub(from) > DICTIONARY {
-        return Err(Irregular);
+        return Err(super::scan::Refusal::Unsupported);
     }
-    match object(bytes, from)? {
-        (Object::Dictionary(dictionary), end) => Ok((dictionary, end)),
+    // lopdf exposes its dictionary parser through content operands. Append
+    // one operator and require exactly one dictionary. This also gives us
+    // lopdf's last-key-wins semantics, name escapes and binary strings.
+    let mut input = bytes
+        .get(skip_space(bytes, from)..end)
+        .ok_or(Irregular)?
+        .to_vec();
+    input.extend(b" Q");
+    let mut parsed = lopdf::content::Content::decode_strict(&input).map_err(|_| Irregular)?;
+    let [operation] = parsed.operations.as_mut_slice() else {
+        return Err(Irregular);
+    };
+    match operation.operands.pop() {
+        Some(Object::Dictionary(dictionary))
+            if operation.operands.is_empty() && operation.operator == "Q" =>
+        {
+            Ok((dictionary, end))
+        }
         _ => Err(Irregular),
     }
 }
@@ -185,15 +209,19 @@ fn classic(bytes: &[u8], from: usize, table: &mut Table) -> Read<Dictionary> {
         at = next;
         for number in first..first.checked_add(count).ok_or(Irregular)? {
             let (offset, next) = integer(bytes, skip_space(bytes, at))?;
-            let (_, next) = integer(bytes, skip_space(bytes, next))?;
+            let (generation, next) = integer(bytes, skip_space(bytes, next))?;
             let kind = skip_space(bytes, next);
             match bytes.get(kind) {
-                Some(b'n') => table.entries.push((number, index(offset)?)),
-                Some(b'f') => {}
+                Some(b'n') => {
+                    table.entries.push((number, generation, index(offset)?));
+                    table.defined.push(number);
+                }
+                Some(b'f') => table.freed.push(number),
                 _ => return Err(Irregular),
             }
             at = kind + 1;
-            if table.entries.len() > ENTRIES {
+            table.rows += 1;
+            if table.rows > ENTRIES {
                 return Err(TooLarge);
             }
         }
@@ -225,7 +253,7 @@ fn stream_entries(dictionary: &Dictionary, content: &[u8], table: &mut Table) ->
         };
         for number in *first..first.checked_add(*count).ok_or(Irregular)? {
             let Some(row) = rows.next() else {
-                return Ok(());
+                return Err(Irregular);
             };
             let field = |from: usize, width: usize| {
                 row.get(from..from + width)
@@ -238,14 +266,32 @@ fn stream_entries(dictionary: &Dictionary, content: &[u8], table: &mut Table) ->
             } else {
                 field(0, widths[0])
             };
-            if kind == 1 {
-                table
-                    .entries
-                    .push((number, index(field(widths[0], widths[1]))?));
-            } else if kind == 2 {
-                table.compressed.insert(number);
+            let second = field(widths[0], widths[1]);
+            let third = field(widths[0] + widths[1], widths[2]);
+            // lopdf accumulates fields in u32 and narrows generations and slots to u16.
+            if kind > u64::from(u32::MAX)
+                || second > u64::from(u32::MAX)
+                || third > u64::from(u16::MAX)
+            {
+                return Err(Irregular);
             }
-            if table.entries.len() > ENTRIES {
+            if kind == 1 {
+                table.entries.push((number, third, index(second)?));
+            } else if kind == 2 {
+                table.containers.insert(second);
+                let location = Some((second, index(third)?));
+                let previous = table.compressed.entry(number).or_insert(location);
+                if *previous != location {
+                    *previous = None;
+                }
+            }
+            if matches!(kind, 1 | 2) {
+                table.defined.push(number);
+            } else {
+                table.freed.push(number);
+            }
+            table.rows += 1;
+            if table.rows > ENTRIES {
                 return Err(TooLarge);
             }
         }

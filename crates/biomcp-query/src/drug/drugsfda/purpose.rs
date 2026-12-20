@@ -66,6 +66,9 @@ fn unread(state: biomcp_types::PdfTextState) -> Option<&'static str> {
         biomcp_types::PdfTextState::Refused => {
             "The linked FDA letter could not be read safely within BioMCP's memory or time limit; its supplement purpose is unavailable."
         }
+        biomcp_types::PdfTextState::Unsupported => {
+            "The linked FDA letter requires a password or uses an unsupported PDF feature. Its supplement purpose is unavailable."
+        }
         biomcp_types::PdfTextState::Damaged => {
             "The linked FDA letter's PDF is damaged and was not read; its supplement purpose is unavailable."
         }

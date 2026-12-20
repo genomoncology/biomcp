@@ -257,6 +257,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
         "Refuse PDFs written here whose tables list one object many times, that hold too much to load, or that are damaged.",
     ),
     (
+        "crates/biomcp-adapters/tests/pdf_structure/publisher.rs",
+        "Read the revisions, padded ends and stream lengths publishers write, and refuse lengths with more than one definition.",
+    ),
+    (
         "crates/biomcp-adapters/tests/pmc_body.rs",
         "Reconstruct complete source rows and retain JATS reference IDs and links omitted from command JSON.",
     ),

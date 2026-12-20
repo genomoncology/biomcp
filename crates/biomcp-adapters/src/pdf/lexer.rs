@@ -2,7 +2,7 @@
 //! can be measured before lopdf loads it, and a content stream cut before lopdf decodes it.
 
 use super::scan::Refusal::{self, Irregular};
-use lopdf::{Dictionary, Object, StringFormat};
+use lopdf::Object;
 
 /// A reading that lopdf would refuse or read differently is irregular.
 pub(super) type Read<T> = Result<T, Refusal>;
@@ -95,14 +95,14 @@ pub(super) fn integer(bytes: &[u8], from: usize) -> Read<(u64, usize)> {
     Ok((value.ok_or(Irregular)?, end))
 }
 
-/// Past the header `N G obj` of an indirect object at `from`, with its object number.
-pub(super) fn header(bytes: &[u8], from: usize) -> Read<(u64, usize)> {
+/// Past the header `N G obj` of an indirect object at `from`, with its object number and generation.
+pub(super) fn header(bytes: &[u8], from: usize) -> Read<(u64, u64, usize)> {
     let (number, at) = integer(bytes, skip_space(bytes, from))?;
-    let (_, at) = integer(bytes, skip_space(bytes, at))?;
+    let (generation, at) = integer(bytes, skip_space(bytes, at))?;
     let at = skip_space(bytes, at);
     let end = skip_regular(bytes, at);
     if bytes.get(at..end) == Some(b"obj".as_slice()) {
-        Ok((number, end))
+        Ok((number, generation, end))
     } else {
         Err(Irregular)
     }
@@ -178,86 +178,4 @@ fn scalar(bytes: &[u8], from: usize) -> Read<(Object, usize)> {
         Object::Integer(i64::try_from(number).map_err(|_| Irregular)?),
         after,
     ))
-}
-
-/// The object at `from`, built, and where it ends; for the small dictionaries the measuring
-/// reads, never for a whole document.
-pub(super) fn object(bytes: &[u8], from: usize) -> Read<(Object, usize)> {
-    object_within(bytes, from, DEPTH)
-}
-
-fn object_within(bytes: &[u8], from: usize, depth: usize) -> Read<(Object, usize)> {
-    let at = skip_space(bytes, from);
-    let rest = bytes.get(at..).unwrap_or_default();
-    match rest.first().ok_or(Irregular)? {
-        _ if depth == 0 => Err(Irregular),
-        b'<' if rest.starts_with(b"<<") => {
-            let (mut dictionary, mut at) = (Dictionary::new(), at + 2);
-            loop {
-                at = skip_space(bytes, at);
-                if bytes.get(at..).unwrap_or_default().starts_with(b">>") {
-                    return Ok((Object::Dictionary(dictionary), at + 2));
-                }
-                let (Object::Name(key), end) = object_within(bytes, at, depth - 1)? else {
-                    return Err(Irregular);
-                };
-                let (value, end) = object_within(bytes, end, depth - 1)?;
-                dictionary.set(key, value);
-                at = end;
-            }
-        }
-        b'[' => {
-            let (mut items, mut at) = (Vec::new(), at + 1);
-            loop {
-                at = skip_space(bytes, at);
-                if bytes.get(at..).unwrap_or_default().starts_with(b"]") {
-                    return Ok((Object::Array(items), at + 1));
-                }
-                let (item, end) = object_within(bytes, at, depth - 1)?;
-                items.push(item);
-                at = end;
-            }
-        }
-        b'(' | b'<' => {
-            let (end, _) = measure_within(bytes, at, 1)?;
-            let raw = bytes.get(at + 1..end - 1).ok_or(Irregular)?.to_vec();
-            Ok((Object::String(raw, StringFormat::Literal), end))
-        }
-        b'/' => {
-            let end = skip_regular(bytes, at + 1);
-            let name = bytes.get(at + 1..end).ok_or(Irregular)?;
-            Ok((Object::Name(decoded(name)), end))
-        }
-        byte if delimiter(*byte) => Err(Irregular),
-        _ => scalar(bytes, at),
-    }
-}
-
-/// A name's bytes with each `#xx` escape decoded (PDF 32000-1 §7.3.5).
-fn decoded(name: &[u8]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(name.len());
-    let mut index = 0;
-    while let Some(byte) = name.get(index) {
-        let digit = |at: usize| name.get(at).copied().and_then(hex);
-        let escape = (*byte == b'#')
-            .then(|| Some(digit(index + 1)? * 16 + digit(index + 2)?))
-            .flatten();
-        if let Some(value) = escape {
-            out.push(value);
-            index += 3;
-        } else {
-            out.push(*byte);
-            index += 1;
-        }
-    }
-    out
-}
-
-const fn hex(byte: u8) -> Option<u8> {
-    match byte {
-        b'0'..=b'9' => Some(byte - b'0'),
-        b'a'..=b'f' => Some(byte - b'a' + 10),
-        b'A'..=b'F' => Some(byte - b'A' + 10),
-        _ => None,
-    }
 }

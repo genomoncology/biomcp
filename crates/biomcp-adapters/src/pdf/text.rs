@@ -175,6 +175,9 @@ pub(crate) fn from_download(
 /// saying to fetch it another way.
 pub fn missing_notice(text: &PdfText) -> Option<SourceNotice> {
     let missing = match (text.state, text.missing) {
+        (PdfTextState::Unsupported, _) => {
+            "This PDF requires a password or uses an unsupported feature. Open the original document to read it."
+        }
         (PdfTextState::Damaged, _) => concat!(
             "This PDF is damaged: its structure is broken or irregular, and BioMCP does not ",
             "repair damaged PDFs, so none of its text was read. Fetch the document another way."

@@ -57,7 +57,6 @@ pub(super) fn extract(
     selection: Pages,
     expired: &dyn Fn() -> bool,
 ) -> Result<Embedded, Reason> {
-    let limit = super::MAX_EXPANDED_BYTES;
     let mut result = Embedded {
         pages: None,
         state: PdfTextState::NoText,
@@ -69,33 +68,67 @@ pub(super) fn extract(
     if !bytes.starts_with(b"%PDF-") {
         return Err(Reason::NotPdf);
     }
-    let check = || {
-        if expired() {
-            Err(Reason::DeadlineExceeded)
-        } else {
-            Ok(())
+    check(expired)?;
+    let prepared = match super::scan::loadable(bytes, expired) {
+        Ok(prepared) => prepared,
+        Err(super::scan::Refusal::Expired) => return Err(Reason::DeadlineExceeded),
+        Err(refusal) => {
+            result.state = match refusal {
+                super::scan::Refusal::TooLarge => PdfTextState::TooLarge,
+                super::scan::Refusal::Unsupported => PdfTextState::Unsupported,
+                _ => PdfTextState::Damaged,
+            };
+            return Ok(result);
         }
     };
-    check()?;
-    if let Some(state) = refused(bytes, expired)? {
-        result.state = state;
-        return Ok(result);
-    }
+    let bytes = prepared.as_ref();
     let mut options =
         lopdf::LoadOptions::with_max_decompressed_size(super::scan::LOAD_STREAM_BYTES);
     options.strict = true;
     let mut document = match lopdf::Document::load_mem_with_options(bytes, options) {
         Ok(document) => document,
         Err(issue) if too_large(&issue) => return Err(Reason::TooLarge),
+        Err(
+            lopdf::Error::Unimplemented(_)
+            | lopdf::Error::InvalidPassword
+            | lopdf::Error::Decryption(_),
+        ) => return Ok(unsupported(result)),
         Err(_) => {
-            // Loading is strict, so lopdf repairs nothing: a file it refuses is damaged.
             result.state = PdfTextState::Damaged;
             return Ok(result);
         }
     };
-    check()?;
+    check(expired)?;
+    drop(prepared);
+    // lopdf returns a locked document when the empty password did not work.
+    if document.trailer.has(b"Encrypt") {
+        return Ok(unsupported(result));
+    }
     super::cmap::bound(&mut document, expired)?;
-    check()?;
+    check(expired)?;
+    read_pages(&document, selection, expired, result)
+}
+
+fn unsupported(mut result: Embedded) -> Embedded {
+    result.state = PdfTextState::Unsupported;
+    result
+}
+
+fn check(expired: &dyn Fn() -> bool) -> Result<(), Reason> {
+    if expired() {
+        Err(Reason::DeadlineExceeded)
+    } else {
+        Ok(())
+    }
+}
+
+fn read_pages(
+    document: &lopdf::Document,
+    selection: Pages,
+    expired: &dyn Fn() -> bool,
+    mut result: Embedded,
+) -> Result<Embedded, Reason> {
+    let limit = super::MAX_EXPANDED_BYTES;
     let pages = document.get_pages();
     result.pages = Some(u32::try_from(pages.len()).unwrap_or(u32::MAX));
     let Some(range) = selection.range(pages.len()) else {
@@ -106,14 +139,15 @@ pub(super) fn extract(
     let mut page_starts = Vec::with_capacity(range.len());
     let mut fonts = super::cmap::Cache::default();
     for page in pages.values().skip(range.start).take(range.len()) {
-        check()?;
-        let part = match super::page::page(&document, *page, limit, &mut fonts, expired) {
+        check(expired)?;
+        let part = match super::page::page(document, *page, limit, &mut fonts, expired) {
             Ok(part) => part,
             Err(Halt::Expired) => return Err(Reason::DeadlineExceeded),
             Err(Halt::Pdf(issue)) if too_large(&issue) => {
                 result.state = PdfTextState::TooLarge;
                 return Ok(result);
             }
+            Err(Halt::Pdf(lopdf::Error::Unimplemented(_))) => return Ok(unsupported(result)),
             Err(Halt::Pdf(_)) => {
                 result.state = PdfTextState::Damaged;
                 return Ok(result);
@@ -134,21 +168,11 @@ pub(super) fn extract(
         skipped |= part.skipped;
         result.private_symbol |= part.private_symbol;
     }
-    check()?;
+    check(expired)?;
     Ok(settle(result, text, page_starts, &unsound, skipped))
 }
 
 /// The read's state and text once every page is read.
-/// The state of a document the measuring refuses before loading, if it does.
-fn refused(bytes: &[u8], expired: &dyn Fn() -> bool) -> Result<Option<PdfTextState>, Reason> {
-    match super::scan::loadable(bytes, expired) {
-        Ok(()) => Ok(None),
-        Err(super::scan::Refusal::TooLarge) => Ok(Some(PdfTextState::TooLarge)),
-        Err(super::scan::Refusal::Irregular) => Ok(Some(PdfTextState::Damaged)),
-        Err(super::scan::Refusal::Expired) => Err(Reason::DeadlineExceeded),
-    }
-}
-
 fn settle(
     mut result: Embedded,
     mut text: String,

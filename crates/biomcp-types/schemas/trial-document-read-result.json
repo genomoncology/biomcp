@@ -276,6 +276,7 @@
         "garbled",
         "partial",
         "damaged",
+        "unsupported",
         "refused"
       ],
       "type": "string"

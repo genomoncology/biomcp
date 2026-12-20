@@ -128,7 +128,7 @@ pub fn read_pdf(
     crate::pdf::label(leg, &super::SPEC, url)
 }
 
-/// Disclose an EMA HTTP 4xx document refusal with its published URL and status.
+/// Explain an EMA HTTP refusal with its published URL.
 pub fn pdf_refusal(url: &Text, error: &RequestError) -> Option<SourceNotice> {
     let (status, meaning) = crate::pdf::refused(error)?;
     Some(SourceNotice::RequestGuidance {

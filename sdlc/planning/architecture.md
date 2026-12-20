@@ -225,6 +225,7 @@ The runner tool proof `schema-discovery/capture-retains-replay-owner` drops the 
 | `crates/biomcp-adapters/tests/pdf_reader.rs` | Read trimmed real FDA PDFs drawn through form objects or misdecoding fonts, and judge the garbled-text check on short synthetic text. |
 | `crates/biomcp-adapters/tests/pdf_maps.rs` | Count or refuse character maps written here however they tokenise, and mark unmapped glyphs as missing text. |
 | `crates/biomcp-adapters/tests/pdf_structure.rs` | Refuse PDFs written here whose tables list one object many times, that hold too much to load, or that are damaged. |
+| `crates/biomcp-adapters/tests/pdf_structure/publisher.rs` | Read the revisions, padded ends and stream lengths publishers write, and refuse lengths with more than one definition. |
 | `crates/biomcp-adapters/tests/pmc_body.rs` | Reconstruct complete source rows and retain JATS reference IDs and links omitted from command JSON. |
 | `crates/biomcp-adapters/tests/pmc_limits.rs` | Reject invalid table spans and duplicate table IDs before allocation with a tiny decoder boundary table. |
 | `crates/biomcp-fetch/src/cache/contention.rs` | Order independent SQLite snapshots and writer admission at the private transaction boundary without product hooks. |

@@ -381,9 +381,10 @@ def orphadata(census):
         for disorder in root.findall("./DisorderList/Disorder"):
             code = disorder.findtext("OrphaCode")
             kind = disorder.findtext("DisorderType/Name") or "unspecified"
-            if disorder.find("./PrevalenceList/Prevalence") is not None:
+            # Since the December 2026 files, an association element wraps each record.
+            if disorder.find(".//Prevalence") is not None:
                 groups["prevalence/" + kind].add(code)
-            if disorder.find("./AverageAgeOfOnsetList/AverageAgeOfOnset") is not None:
+            if disorder.find(".//AverageAgeOfOnset") is not None:
                 groups["onset/" + kind].add(code)
     if not groups:
         raise CensusError("Orphadata recording contains no disorder classes")

@@ -378,6 +378,10 @@ fn unreadable_pdf(
             Reason::BadReply,
             "its fonts lack a usable character map and read as gibberish",
         ),
+        PdfTextState::Unsupported => (
+            Reason::Unsupported,
+            "the PDF requires a password or uses an unsupported feature",
+        ),
         PdfTextState::Damaged => (Reason::BadReply, "the PDF structure is damaged"),
         PdfTextState::Refused => (
             Reason::DeadlineExceeded,

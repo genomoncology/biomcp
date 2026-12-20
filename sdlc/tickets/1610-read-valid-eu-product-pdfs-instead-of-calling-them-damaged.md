@@ -1,6 +1,7 @@
 # 1610 — Read valid EU product PDFs instead of calling them damaged
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: bb16ea1f0cc0aec220f01a41f019f444cb75560a
 
 ## Outcome
 

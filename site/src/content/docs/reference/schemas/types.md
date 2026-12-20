@@ -7,7 +7,7 @@ reader: A developer or agent parsing BioMCP JSON
 sidebar:
   label: Shared types
 kind: reference
-verified: 2026-12-19
+verified: 2026-12-20
 ---
 
 BioMCP 1.0.0 prints one JSON object, the reply, for each command. Every reply has the same outer fields, the **[envelope](/reference/schemas/types/)**: `schema`, `status`, `query`, `result`, `sources` and `next`. This page defines those fields and every type that more than one reply uses. Each [reply schema](/reference/schemas/) page shows a real reply and the types only that reply has.
@@ -3635,7 +3635,7 @@ The first matching version and the sentences that hold the searched text.
 
 What reading one label version found.
 
-Values: `match`, `no-match`, `section-absent`, `not-prescribing-information`, `section-not-bounded`, `older-format`, `no-text`, `too-large`, `garbled`, `partial`, `damaged`, `refused`, `not-fetched`, `private-use`.
+Values: `match`, `no-match`, `section-absent`, `not-prescribing-information`, `section-not-bounded`, `older-format`, `no-text`, `too-large`, `garbled`, `partial`, `damaged`, `unsupported`, `refused`, `not-fetched`, `private-use`.
 
 ### Reply_LabelVersionSummary
 
@@ -4054,7 +4054,7 @@ One small contiguous source-text window, without summary or interpretation.
 
 Bounded PDF text reader outcome.
 
-Values: `text`, `no-text`, `too-large`, `garbled`, `partial`, `damaged`, `refused`.
+Values: `text`, `no-text`, `too-large`, `garbled`, `partial`, `damaged`, `unsupported`, `refused`.
 
 ### Reply_PgxAnnotationHeader
 

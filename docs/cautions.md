@@ -10,6 +10,10 @@ Do not put patient names, identifiers or other private information in query text
 
 Keep the cache and store folders on a local disk or a local Docker named volume. Sharing one cache between several processes through a Docker Desktop host bind mount or a network filesystem is unsupported and can lose cache writes. [SQLite WAL](https://www.sqlite.org/wal.html#overview) needs processes to share memory on the same host and does not support network filesystems. See [cache and store configuration](configuration.md#cache-and-store-folders) for choosing folders and Docker storage.
 
+## Reading PDFs
+
+An `unsupported` result means the reader cannot handle a feature of the PDF within its safety limits. A `damaged` result means the reader found a structural error, such as overlapping objects. In either case, open the publisher’s document directly. An unread PDF cannot establish that a search term is absent.
+
 ## Saving files
 
 A command that saves a file with `--save`, such as `article pdf`, needs `--replace` on the command line to overwrite an existing file. An MCP client over standard input can save new files but cannot use `--replace`. An HTTP server refuses every save. A saved file belongs to the caller: BioMCP keeps no download folder and no list of saved files.
@@ -36,7 +40,7 @@ When a name lookup finds nothing in the source you chose, BioMCP may read the na
 
 ## Local bundles
 
-Some sources read a [bundle](https://biomcp.org/concepts/glossary/#bundle), a copy of the publisher's dataset kept in the store. A live read can download a missing bundle within the command's time limit when it is no larger than `auto_sync_max_bytes` (32 MiB by default). A larger bundle, such as GTR, returns the `sync` command to run instead.
+Some sources read a [bundle](https://biomcp.org/concepts/glossary/#bundle), a copy of the publisher's dataset kept in the store. A live read can download a missing bundle within the command's time limit when it is no larger than `auto_sync_max_bytes` (32 MiB by default). A larger bundle, such as GTR or Orphadata, returns the `sync` command to run instead.
 
 For bundles that refresh only when you run `sync`, such as FDA companion diagnostics and Orphadata, a failed first download adds a source notice with the cause, the size when known, and how long BioMCP waits before trying again on its own. If the bundle is over the size limit, the reply offers the `sync` command at once. You can run `sync` at any time.
 

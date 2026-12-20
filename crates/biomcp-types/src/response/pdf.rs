@@ -62,6 +62,8 @@ biodata::wire_enum! {
         Partial => "partial",
         /// Unread: the file is damaged or its structure is irregular; fetch it another way.
         Damaged => "damaged",
+        /// Unread: the PDF requires a password or uses a feature BioMCP cannot read.
+        Unsupported => "unsupported",
         /// Unread: reading went over the memory or time limit and was stopped, so it could not be read safely.
         Refused => "refused"
     }

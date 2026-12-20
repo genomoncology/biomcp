@@ -116,6 +116,7 @@ impl Search<'_, '_> {
             PdfTextState::NoText => return state(State::NoText),
             PdfTextState::TooLarge => return state(State::TooLarge),
             PdfTextState::Garbled => return state(State::Garbled),
+            PdfTextState::Unsupported => return state(State::Unsupported),
             PdfTextState::Damaged => return state(State::Damaged),
             PdfTextState::Refused => return state(State::Refused),
         }
