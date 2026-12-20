@@ -1,6 +1,7 @@
 # 1620 — Say that an FDA letter's date is not the approval date
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 3266c3136d8f910501936547c66cac3dce81ebc0
 
 ## Outcome
 

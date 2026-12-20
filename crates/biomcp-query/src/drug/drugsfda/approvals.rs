@@ -51,6 +51,11 @@ pub(super) fn select(
             data: history(cx, query, row, fetched, deadline, out)?,
         }
     };
+    if let Section::Data { data, .. } = &approvals
+        && data.records.iter().any(document_dated_apart)
+    {
+        guidance(DOCUMENT_DATES.into(), out);
+    }
     out.body = (DrugApprovals {
         identity: row.header(),
         products,
@@ -134,6 +139,17 @@ fn window_notice(
         "{inside} of {all} submissions have a status date {window}; undated submissions are left out."
     );
     guidance(message, out);
+}
+const DOCUMENT_DATES: &str = "event.dates has FDA's decision date. A date in application_docs is \
+    when FDA filed that document, often days later, and is not the approval date.";
+/// Whether a document on this submission carries another date than FDA's decision.
+fn document_dated_apart(row: &DrugFdaSubmission) -> bool {
+    row.application_docs.iter().flatten().any(|document| {
+        document.date.as_ref().is_some_and(|filed| {
+            let mut decisions = row.submission.event.dates.iter().peekable();
+            decisions.peek().is_some() && decisions.all(|decision| &decision.date != filed)
+        })
+    })
 }
 /// The largest page that reads supplement letters: each efficacy supplement costs one FDA letter
 /// download, so a page of more rows reads none.

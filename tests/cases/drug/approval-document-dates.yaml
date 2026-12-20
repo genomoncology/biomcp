@@ -1,0 +1,9 @@
+feature: drug-approvals
+live_check: recorded public FDA responses
+story: FDA usually files an approval letter days after it approves the drug. A page with a document dated apart from the decision says which date is the decision.
+replay: drug/approvals-page
+steps:
+  - run: [get, drug, BLA761445, approvals, --source, drugsfda]
+    mcp: [get, drug, BLA761445, approvals, --source, drugsfda]
+    expect:
+      /sources/0/notices/*/message: {includes: "event.dates has FDA's decision date. A date in application_docs is when FDA filed that document, often days later, and is not the approval date."}
