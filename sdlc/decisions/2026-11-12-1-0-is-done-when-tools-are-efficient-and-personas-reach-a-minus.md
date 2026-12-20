@@ -1,5 +1,7 @@
 # 1.0 is done when the tools are efficient and every persona reaches A-
 
+The exit rule here was replaced on 2026-12-20 by [the persona run Ian starts](2026-12-20-ian-starts-the-last-persona-run.md).
+
 Decided 2026-11-12 by Ian, passed on by Jarvis (m35087) from Ian's 1.0 and persona briefs.
 
 ## Decision

@@ -1,6 +1,7 @@
 # 1618 — Finish 1.0 with the persona run Ian starts
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 43ea3a377a5c0b2c6f03900de99f429e8feaf0c5
 
 ## Outcome
 

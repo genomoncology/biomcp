@@ -6,7 +6,7 @@ Ticket state lives in Relay; tickets filed before 2026-12-09 and parked for publ
 
 - BioMCP proxies public sources and makes no clinical decisions. A reply that is complete for the wrong thing is a bug (Ian, 2026-12-08).
 - The same question gets the same answer (ticket 1405).
-- 1.0 is done when the tools are efficient and every persona reaches A− or better ([decision](decisions/2026-11-12-1-0-is-done-when-tools-are-efficient-and-personas-reach-a-minus.md)), and BioMCP builds on BioData pinned behind the scenes ([decision](decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md), [how it finishes](decisions/2026-12-09-finish-the-biodata-move-for-1-0.md), [unpublicized for 1.0](decisions/2026-12-14-biodata-stays-unpublicized-for-1-0.md)).
+- 1.0 is done when the release checks pass and Ian, after the persona run he starts, says it ships. Accuracy and efficiency are judged separately, and any wrong fact counts against us ([how it finishes](decisions/2026-12-20-ian-starts-the-last-persona-run.md)), and BioMCP builds on BioData pinned behind the scenes ([decision](decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md), [how it finishes](decisions/2026-12-09-finish-the-biodata-move-for-1-0.md), [unpublicized for 1.0](decisions/2026-12-14-biodata-stays-unpublicized-for-1-0.md)).
 - Nothing is published, tagged or deployed without Ian's go. Private main publishes nothing.
 - No check, limit or allow list is loosened to pass, and the release has no allow-list entries.
 
@@ -28,9 +28,10 @@ What it found:
 2. The BioData move, as [planned](planning/biodata-move.md): wave 0 (a guard test that fails when a content type is added to core; BioData carries its published schemas; one document per `biodata.*` schema ID), then seven family pairs in wave 1 and seven in wave 2, then closing (the guard's pending lists are empty and removed, tickets 1393, 1394 and 1396 are true, BioData's move list is closed and versioned, the schema baseline is reset to the main commit the tag is cut from, and the tag must hold exactly those schemas). Core main re-pins BioData once per wave, by the lander.
 2a. BioData stays unpublicized for 1.0 (Ian, 2026-12-14; [decision](decisions/2026-12-14-biodata-stays-unpublicized-for-1-0.md)): BioMCP 1.0 ships with BioData pinned at an exact Git commit behind the scenes and does not wait for a public BioData 1.0 tag. Public website pages, release notes, roadmap, and public schema/field descriptions stop advertising BioData as a standalone product; a schema change still re-cuts the 1.0.0 baseline (`make schema-baseline-recut`). This supersedes the 2026-12-13 wait (Jarvis question 2067).
 3. Each ticket that changes a reply updates its docs pages and saved replies in the same change; site examples are re-recorded once after the last wave.
-4. Qualification on the final commit: the full suite, the nightly live check, one stress run, and one spot check of six persona cases.
+4. Qualification on the final commit: the full suite, the nightly live check, one stress run and the full rehearsal. The PM then tells Ian it is ready and stops.
 5. Hosting re-pins to that commit and the final docs commit (hosting 0058) and prepares both images.
-6. Ian's go (2026-12-10, via Jarvis question 862): "happy to publish it once everything's passing and it goes through another adversarial review." So once final qualification passes, a fresh reviewer runs `skills/adversarial-project-review`, blockers are fixed, then, in one release session: deploy hosting from the approved candidate, check that biomcp.org serves the 1.0 installer (`release/check_installer.py`, which the tag workflow requires), join the public history and tag (0294), publish the site. The 2026-12-12 adversarial review (finding R1) found the earlier order, tag before deploy, could not publish.
+6. The persona run, when Ian says: "Another run of personas will be done by us when I say. And then we will look at accuracy and efficiency. And evaluate agents and CLI" (2026-12-20, via Jarvis question 16036). It is prepared beforehand, and no model runs on it before he starts it. He, Jarvis and the PM read the results together.
+7. Ian's go (2026-12-10, via Jarvis question 862): "happy to publish it once everything's passing and it goes through another adversarial review." So once final qualification passes, a fresh reviewer runs `skills/adversarial-project-review`, blockers are fixed, then, in one release session: deploy hosting from the approved candidate, check that biomcp.org serves the 1.0 installer (`release/check_installer.py`, which the tag workflow requires), join the public history and tag (0294), publish the site. The 2026-12-12 adversarial review (finding R1) found the earlier order, tag before deploy, could not publish.
 
 ## How work lands
 
@@ -53,7 +54,8 @@ Questions for Ian go through Jarvis, who asks him in chat (Ian, 2026-12-20).
 
 Only Ian can do these before the release:
 
-- Give the final go, once every check has passed.
+- Start the persona run, once the release checks have passed, and look at its results.
+- Give the final go after that.
 - Check both PyPI projects ([steps](../release/pypi.md)). Only an owner can allow the 1.0 workflow to upload.
 - Read the new PyPI page for [biomcp-cli](../release/biomcp-cli.md). He approved the one for [biomcp-python](../release/biomcp-python.md) on 2026-12-20.
 
