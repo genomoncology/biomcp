@@ -134,7 +134,7 @@
             "2.3 Special Cases"
           ]
         },
-        "/result/hint": "More than one subsection matches; sections lists them. To read one, set label_section (--label-section on the command line) to the section name, a colon and that subsection's number.",
+        "/result/hint": "More than one subsection matches. Use the section name, a colon and the full heading from sections (number and title) in label_section (--label-section on the command line).",
         "/incomplete/0": {
           "equals": {
             "at": "/result/sections",
@@ -180,6 +180,116 @@
       "expect": {
         "/status": "complete",
         "/result/label/data/heading": "2.3 Special Cases"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "adverse_reactions:6.2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/sections": {
+          "equals": [
+            "6.2 Severe",
+            "6.2 Severe",
+            "6.2 Postmarketing Experience"
+          ]
+        },
+        "/next/0/kind": "section"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "adverse_reactions:6.2 Postmarketing Experience"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/text": "6.2 Postmarketing Experience\nReported events."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "adverse_reactions:6.1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/text": "6.1 Clinical Trials\n6.2 Severe\n6.2 Severe\n6.1.1 Trial Results\nObserved events."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies:14.1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/sections": {
+          "equals": [
+            "14.1 First Trial",
+            "14.1 Second Trial"
+          ]
+        },
+        "/result/hint": "More than one subsection matches. Use the section name, a colon and the full heading from sections (number and title) in label_section (--label-section on the command line).",
+        "/next/0/kind": "section"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies:14.1 Second Trial"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/text": "14.1 Second Trial\nSecond results."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies:14.3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "14.3 Third Trial"
       }
     }
   ]

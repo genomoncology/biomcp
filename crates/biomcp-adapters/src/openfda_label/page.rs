@@ -162,7 +162,12 @@ impl super::Record {
         let Some(parts) = self.0.parts(field) else {
             return Ok(SubsectionPage::Missing);
         };
-        let headings = subsection::headings(parts);
+        let headings = match &self.0.titles {
+            Some(titles) => {
+                subsection::spl_headings(parts, titles.get(field).map_or(&[], Vec::as_slice))
+            }
+            None => subsection::headings(parts),
+        };
         let mut matching = headings
             .iter()
             .enumerate()
@@ -182,23 +187,38 @@ impl super::Record {
                 .collect::<Result<_, _>>()?;
             return Ok(SubsectionPage::Ambiguous(titles));
         }
-        let end = headings
-            .iter()
-            .skip(index + 1)
-            .find(|h| !heading.contains(h));
+        let end = heading
+            .section_end
+            .map(|at| (heading.part, at))
+            .or_else(|| {
+                headings
+                    .iter()
+                    .skip(index + 1)
+                    .find(|h| !heading.contains(h))
+                    // A table row can repeat the next number before its heading. Reading on to
+                    // the last one may add text, but never cuts this subsection short.
+                    .and_then(|next| {
+                        headings
+                            .iter()
+                            .rev()
+                            .find(|h| h.number == next.number && next.number != heading.number)
+                            .or(Some(next))
+                    })
+                    .map(|h| (h.part, h.at))
+            });
         let slice = parts
             .iter()
             .enumerate()
             .skip(heading.part)
-            .take_while(|(index, _)| end.is_none_or(|end| *index <= end.part))
+            .take_while(|(index, _)| end.is_none_or(|end| *index <= end.0))
             .filter_map(|(index, part)| {
                 let start = if index == heading.part { heading.at } else { 0 };
                 let stop = end
-                    .filter(|end| index == end.part)
-                    .map_or(part.len(), |end| end.at);
+                    .filter(|end| index == end.0)
+                    .map_or(part.len(), |end| end.1);
                 let (preceding, from_start) = part.split_at(start);
                 let (text, _) = from_start.split_at(stop - start);
-                let last = end.map_or(parts.len() - 1, |end| end.part);
+                let last = end.map_or(parts.len() - 1, |end| end.0);
                 if index == last {
                     let text = text.trim_end();
                     (!text.is_empty()).then(|| (index, preceding.chars().count(), text))

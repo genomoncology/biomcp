@@ -101,6 +101,13 @@ fn abrysvo_xml() -> &'static str {
       <code code="34084-4" displayName="ADVERSE REACTIONS SECTION"/>
       <title>6 ADVERSE REACTIONS</title>
       <component><section>
+        <title>6.1 Clinical Trials</title>
+        <text><table><tbody>
+          <tr><td>6.2</td><td>Severe</td></tr>
+          <tr><td>6.2</td><td>Severe</td></tr>
+        </tbody></table></text>
+      </section></component>
+      <component><section>
         <code code="90375-7" displayName="POSTMARKETING EXPERIENCE SECTION"/>
         <title>6.2 Postmarketing Experience</title>
         <text><paragraph>Guillain-Barré syndrome was assessed in a postmarketing observational study.</paragraph></text>
@@ -402,6 +409,15 @@ fn vaccine_stub(fail_dailymed: bool) -> Result<Stub, String> {
                 .unwrap_or_default()
                 .to_ascii_lowercase();
             if line.contains("/dailymed/") {
+                if line.contains(".xml ")
+                    && !request.lines().any(|header| {
+                        header.split_once(':').is_some_and(|(name, value)| {
+                            name.eq_ignore_ascii_case("accept") && value.trim() == "*/*"
+                        })
+                    })
+                {
+                    return 406;
+                }
                 return if fail_dailymed { 503 } else { 200 };
             }
             if line.contains("ordinarydrug")
@@ -540,6 +556,35 @@ fn check_abrysvo(env: &Environment) -> Check {
         .is_some_and(|t| t.contains("5.1 Guillain-Barré Syndrome"))
     {
         return Err(format!("Abrysvo subsection 5.1 text missing: {by_set}"));
+    }
+    for (number, expected) in [
+        ("6.1", "6.1 Clinical Trials\n6.2 Severe\n6.2 Severe"),
+        (
+            "6.2",
+            "6.2 Postmarketing Experience\nGuillain-Barré syndrome was assessed in a postmarketing observational study.",
+        ),
+    ] {
+        let reply = invoke(
+            env,
+            vec![
+                "get".into(),
+                "drug".into(),
+                ABRYSVO_SET.into(),
+                "label".into(),
+                "--label-section".into(),
+                format!("adverse_reactions:{number}"),
+            ],
+            0,
+        )?;
+        if reply
+            .pointer("/result/label/data/text")
+            .and_then(Value::as_str)
+            != Some(expected)
+        {
+            return Err(format!(
+                "Abrysvo subsection {number} split at table row: {reply}"
+            ));
+        }
     }
     check_abrysvo_bla_and_sections(env)
 }

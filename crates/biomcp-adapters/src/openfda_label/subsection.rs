@@ -4,6 +4,7 @@
 pub(super) struct Heading<'a> {
     pub part: usize,
     pub at: usize,
+    pub section_end: Option<usize>,
     pub number: &'a str,
     pub title: &'a str,
 }
@@ -24,6 +25,37 @@ impl Heading<'_> {
             .strip_prefix(self.number)
             .is_some_and(|rest| rest.starts_with('.'))
     }
+}
+
+pub(super) fn spl_headings<'a>(
+    parts: &'a [String],
+    titles: &[Vec<super::raw::SplTitle>],
+) -> Vec<Heading<'a>> {
+    let mut found = Vec::new();
+    for (part, (text, spans)) in parts.iter().zip(titles).enumerate() {
+        for span in spans {
+            let Some((number, title)) = text
+                .get(span.start..span.title_end)
+                .and_then(|s| s.trim().split_once(char::is_whitespace))
+            else {
+                continue;
+            };
+            if number.contains('.')
+                && number
+                    .split('.')
+                    .all(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+            {
+                found.push(Heading {
+                    part,
+                    at: span.start,
+                    section_end: Some(span.section_end),
+                    number,
+                    title: title.trim(),
+                });
+            }
+        }
+    }
+    found
 }
 
 /// openFDA may join paragraphs with spaces. Accept a number after a sentence, closed
@@ -70,6 +102,7 @@ fn heading_at(part: usize, text: &str, at: usize) -> Option<Heading<'_>> {
     Some(Heading {
         part,
         at,
+        section_end: None,
         number,
         title,
     })

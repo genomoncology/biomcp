@@ -64,6 +64,8 @@ impl From<wire::Record> for Record {
             effective_time,
             openfda,
             sections,
+            #[cfg(feature = "fetch")]
+            titles: None,
             problems: p.list,
         };
         let (_, problems) = record.product_name();

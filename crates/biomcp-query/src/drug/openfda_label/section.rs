@@ -93,6 +93,7 @@ pub(super) fn select(
     };
     if !matching.is_empty() {
         ambiguous(out, label_source);
+        alternatives(cx, query, heading, &matching, label_source, out);
     }
     let label = section_page(query, cx.fresh, fetched, label_source, data, out);
     let hint = if let Some(message) = subsection_hint {
@@ -121,9 +122,44 @@ pub(super) fn select(
 
 /// BioMCP's own pointer to the headings an ambiguous subsection matched, which the reply lists
 /// in `sections`; it quotes none of them.
-const AMBIGUOUS: &str = "More than one subsection matches; sections lists them. To read one, set \
-    label_section (--label-section on the command line) to the section name, a colon and that \
-    subsection's number.";
+const AMBIGUOUS: &str = "More than one subsection matches. Use the section name, a colon and the \
+    full heading from sections (number and title) in label_section (--label-section on the command line).";
+
+fn alternatives(
+    cx: &Ctx<'_>,
+    query: &DrugGet,
+    field: &str,
+    matches: &[biodata::Text],
+    source: biomcp_types::Source,
+    out: &mut Outcome,
+) {
+    let mut counts = std::collections::BTreeMap::new();
+    for heading in matches {
+        *counts
+            .entry(heading.as_str().to_lowercase())
+            .or_insert(0usize) += 1;
+    }
+    for heading in matches {
+        let heading = heading.as_str();
+        if heading.contains(',') || counts.get(&heading.to_lowercase()) != Some(&1) {
+            continue;
+        }
+        if let Some(selector) = crate::next::checked(
+            biodata::Text::new(&format!("{field}:{heading}")),
+            source,
+            &mut out.problems,
+        ) && let Some(request) =
+            crate::next::checked(query.for_label(selector), source, &mut out.problems)
+        {
+            out.next.push(crate::next::Step::run(
+                StepKind::Section,
+                &[source],
+                Request::GetDrug(request),
+                cx.fresh,
+            ));
+        }
+    }
+}
 
 /// A subsection that matches several headings is an unsettled lookup, as an ambiguous name is
 /// elsewhere: the reply is `partial` and names the listed headings as what is missing.

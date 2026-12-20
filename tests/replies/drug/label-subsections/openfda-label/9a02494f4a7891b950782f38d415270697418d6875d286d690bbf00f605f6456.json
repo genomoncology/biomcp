@@ -31,6 +31,12 @@
                   "Example"
                 ]
               },
+              "adverse_reactions": [
+                "6 ADVERSE REACTIONS\n6.1 Clinical Trials\n6.2 Severe\n6.2 Severe\n6.1.1 Trial Results\nObserved events.\n6.2 Postmarketing Experience\nReported events."
+              ],
+              "clinical_studies": [
+                "14 CLINICAL STUDIES\n14.1 First Trial\nFirst results.\n14.1 Second Trial\nSecond results.\n14.3 Third Trial\nThird results."
+              ],
               "dosage_and_administration": [
                 "2 DOSAGE AND ADMINISTRATION See section 2.1 for more information. ( 2.1 ) 2.1 Recommended Dosage Read the instructions.",
                 "2.1.1 Special Cases Read the special instructions. 2.2 Dose Modification Read the adjustment instructions.\n2.3 Special Cases\nRead the notes."

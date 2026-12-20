@@ -107,6 +107,11 @@ USAGE = {'schema': 'biomcp.error/5', 'status': 'usage',
 PARTIAL = {'schema': 'biomcp.gene-cards/16', 'status': 'partial',
            'sources': [{'source': 'hgnc', 'state': 'ok'},
                        {'source': 'gnomad', 'state': 'failed', 'reason': 'timeout'}]}
+DAILYMED_COMMAND = 'get drug Abrysvo label --label-section warnings_and_cautions:5.1'
+DAILYMED_COMPLETE = {
+    'status': 'complete', 'sources': [{'source': 'dailymed', 'state': 'ok'}],
+    'result': {'label': {'source': 'dailymed', 'data': {'text': '5.1 Guillain-Barré Syndrome'}}},
+}
 CIVIC_COMMAND = 'get variant 12 civic --civic-kind evidence --section-limit 1'
 CIVIC_PROFILE_REPLY = {'record': {'id': '12'}, 'statements': [{
     'record': {'id': 'EID79'}, 'statement': {'attribution': {'record': 'EID79'}},
@@ -126,7 +131,8 @@ class LiveCheck(unittest.TestCase):
             root = Path(folder)
             seen = root / 'seen.jsonl'
             # The product sees only the allowed environment, so its settings live in the file.
-            replies = {CIVIC_COMMAND: [0, CIVIC_COMPLETE], **(replies or {})}
+            replies = {CIVIC_COMMAND: [0, CIVIC_COMPLETE],
+                       DAILYMED_COMMAND: [0, DAILYMED_COMPLETE], **(replies or {})}
             settings = 'SEEN = {!r}\nREPLIES = {!r}\n'.format(str(seen), json.dumps(replies))
             for name, body in (('cargo', CARGO), ('rustc', RUSTC),
                                ('biomcp', BIOMCP.replace('\n', '\n' + settings, 1))):
@@ -197,6 +203,7 @@ class LiveCheck(unittest.TestCase):
             f'live check: {len(CHECKS)} passed, 0 upstream-outage (unsettled), 0 failed of {len(CHECKS)} commands in ',
             result.stdout.splitlines()[-1])
         self.assertIn('ok biomcp ' + CIVIC_COMMAND, result.stdout)
+        self.assertIn('ok biomcp ' + DAILYMED_COMMAND, result.stdout)
 
     def test_published_help_examples_run_live(self):
         result, _ = self.run_check()
@@ -218,6 +225,16 @@ class LiveCheck(unittest.TestCase):
                          'FAIL help get gene: biomcp get gene BRAF: exit status: 1: hgnc: http-503')
         self.assertTrue(lines[-1].startswith(
             f'live check: {len(CHECKS)} passed, 0 upstream-outage (unsettled), 0 failed of {len(CHECKS)}'), lines[-1])
+
+    def test_dailymed_requires_section_text_from_the_requested_source(self):
+        for source, text in [('openfda-label', 'Other label'), ('dailymed', '  ')]:
+            with self.subTest(source=source, text=text):
+                reply = deepcopy(DAILYMED_COMPLETE)
+                reply['result']['label'] = {'source': source, 'data': {'text': text}}
+                result, _ = self.run_check({DAILYMED_COMMAND: [0, reply]})
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(f'FAIL biomcp {DAILYMED_COMMAND}: missing DailyMed section text',
+                              result.stdout)
 
     def test_civic_requires_a_successful_read_and_the_expected_mapped_claim(self):
         rejected = {'status': 'failed', 'sources': [

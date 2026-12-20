@@ -2,7 +2,7 @@
 use super::{
     loinc,
     spl::{MAX_BYTES, SplDocument},
-    spl_text::{attr, collapse_spaces, local_name, push_newline, push_unique},
+    spl_text::{attr, collapse_spaces, local_name, push_unique},
 };
 use crate::openfda_label;
 use biomcp_fetch::BadReply;
@@ -21,6 +21,8 @@ pub(super) struct SectionFrame {
     pub(super) field: Option<&'static str>,
     pub(super) is_product_data: bool,
     pub(super) text: String,
+    pub(super) title: Option<(usize, usize)>,
+    pub(super) titles: Vec<openfda_label::SplTitle>,
     pub(super) tables: Vec<String>,
 }
 
@@ -113,6 +115,8 @@ impl Parser {
                 field: None,
                 is_product_data: false,
                 text: String::new(),
+                title: None,
+                titles: Vec::new(),
                 tables: Vec::new(),
             });
         } else if name == "table" && self.table_start.is_none() && !self.sections.is_empty() {
@@ -243,40 +247,6 @@ impl Parser {
         self.on_block_close(name);
         if name == "section" {
             self.close_section()?;
-        }
-        Ok(())
-    }
-
-    fn close_section(&mut self) -> Result<(), BadReply> {
-        let frame = self.sections.pop().ok_or(BadReply)?;
-        let text = frame.text.trim();
-        let field = frame.field.unwrap_or("spl_unclassified_section");
-        let is_subsection = !self.sections.is_empty();
-        if !(field == "spl_unclassified_section" && is_subsection) {
-            if !text.is_empty() {
-                self.doc
-                    .sections
-                    .entry(field.to_owned())
-                    .or_default()
-                    .push(text.to_owned());
-            }
-            if !frame.tables.is_empty() {
-                let table_field = format!("{field}_table");
-                if openfda_label::HEADINGS.contains(&table_field.as_str()) {
-                    self.doc
-                        .sections
-                        .entry(table_field)
-                        .or_default()
-                        .extend(frame.tables.iter().cloned());
-                }
-            }
-        }
-        if let Some(parent) = self.sections.last_mut() {
-            if !text.is_empty() {
-                push_newline(&mut parent.text);
-                parent.text.push_str(text);
-            }
-            parent.tables.extend(frame.tables);
         }
         Ok(())
     }

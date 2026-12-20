@@ -14,6 +14,8 @@ pub(super) const MAX_BYTES: u64 = 8 * 1024 * 1024;
 
 const SPL_XML: biomcp_fetch::Endpoint = LABEL_SPEC
     .get("/")
+    // The .xml route selects the representation and rejects application/xml with HTTP 406.
+    .accept("*/*")
     .fresh(Freshness::Days(1))
     .bytes(MAX_BYTES);
 
@@ -66,6 +68,8 @@ pub(super) struct SplDocument {
     pub(super) application_numbers: Vec<String>,
     pub(super) routes: Vec<String>,
     pub(super) original_packager_ndcs: Vec<String>,
+    #[serde(skip)]
+    pub(super) titles: openfda_label::SplTitles,
     pub(super) sections: BTreeMap<String, Vec<String>>,
 }
 
@@ -127,6 +131,7 @@ impl SplDocument {
             application_numbers,
             routes,
             original_packager_ndcs,
+            titles: self.titles,
             sections: self.sections,
             problems: p.list,
         })

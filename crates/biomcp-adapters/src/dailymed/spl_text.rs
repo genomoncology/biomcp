@@ -1,9 +1,66 @@
 //! Attribute, block boundary, and text normalization helpers for HL7 SPL XML parsing.
 use super::spl_parse::Parser;
+use crate::openfda_label;
 use biomcp_fetch::BadReply;
 use quick_xml::events::BytesStart;
 
 impl Parser {
+    pub(super) fn close_section(&mut self) -> Result<(), BadReply> {
+        let mut frame = self.sections.pop().ok_or(BadReply)?;
+        let text = frame.text.trim();
+        if let Some((start, title_end)) = frame.title {
+            frame.titles.insert(
+                0,
+                openfda_label::SplTitle {
+                    start,
+                    title_end,
+                    section_end: text.len(),
+                },
+            );
+        }
+        let field = frame.field.unwrap_or("spl_unclassified_section");
+        let is_subsection = !self.sections.is_empty();
+        if !(field == "spl_unclassified_section" && is_subsection) {
+            if !text.is_empty() {
+                self.doc
+                    .titles
+                    .entry(field.to_owned())
+                    .or_default()
+                    .push(frame.titles.clone());
+                self.doc
+                    .sections
+                    .entry(field.to_owned())
+                    .or_default()
+                    .push(text.to_owned());
+            }
+            if !frame.tables.is_empty() {
+                let table_field = format!("{field}_table");
+                if openfda_label::HEADINGS.contains(&table_field.as_str()) {
+                    self.doc
+                        .sections
+                        .entry(table_field)
+                        .or_default()
+                        .extend(frame.tables.iter().cloned());
+                }
+            }
+        }
+        if let Some(parent) = self.sections.last_mut() {
+            if !text.is_empty() {
+                push_newline(&mut parent.text);
+                let base = parent.text.len();
+                for mut title in frame.titles {
+                    title.start += base;
+                    title.title_end += base;
+                    title.section_end += base;
+                    parent.titles.push(title);
+                }
+                parent.text.push_str(text);
+            }
+            parent.tables.extend(frame.tables);
+        }
+        Ok(())
+    }
+
     pub(super) fn handle_doc_header(
         &mut self,
         name: &str,
@@ -34,6 +91,9 @@ impl Parser {
         match name {
             "title" | "paragraph" | "item" | "caption" | "tr" | "br" => {
                 push_newline(&mut frame.text);
+                if name == "title" && self.stack.len() == frame.depth + 1 {
+                    frame.title = Some((frame.text.len(), frame.text.len()));
+                }
             }
             "td" | "th" => push_space(&mut frame.text),
             _ => {}
@@ -44,6 +104,12 @@ impl Parser {
         let Some(frame) = self.sections.last_mut() else {
             return;
         };
+        if name == "title"
+            && self.stack.len() == frame.depth + 1
+            && let Some((_, end)) = &mut frame.title
+        {
+            *end = frame.text.trim_end().len();
+        }
         if matches!(name, "title" | "paragraph" | "item" | "caption" | "tr") {
             push_newline(&mut frame.text);
         }

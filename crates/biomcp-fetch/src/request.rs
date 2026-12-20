@@ -156,6 +156,7 @@ impl Leg<'_> {
         codec: Read<T>,
     ) -> Result<(T, crate::ReplyMetadata), RequestError> {
         self.spec.admit(&prepared.url, ep.publisher)?;
+        prepared.accept = ep.accept;
         prepared.identity_encoding = ep.identity_encoding;
         prepared.double_gzip = ep.double_gzip;
         prepared.stall_limit = ep.stall_limit.filter(|_| prepared.idempotent);
@@ -335,13 +336,14 @@ impl Leg<'_> {
             return Ok(wire);
         }
         let started = Instant::now();
+        let accept = prepared.accept.unwrap_or(codec.name());
         let mut response = if prepared.publisher {
-            self.publisher_call(&prepared.url, codec.name())?
+            self.publisher_call(&prepared.url, accept)?
         } else {
             let max_body = codec.limit.unwrap_or(self.fetch.config.max_body);
             match limit {
-                Some(limit) => self.hedged_call(prepared, codec.name(), limit, max_body),
-                None => self.wire_call(prepared, codec.name(), &[]),
+                Some(limit) => self.hedged_call(prepared, accept, limit, max_body),
+                None => self.wire_call(prepared, accept, &[]),
             }
             .map_err(Failure::Transport)?
         };

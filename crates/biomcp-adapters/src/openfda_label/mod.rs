@@ -23,6 +23,8 @@ mod admit;
 mod dailymed;
 #[cfg(feature = "fetch")]
 pub(crate) use dailymed::DailyMedSpl;
+#[cfg(feature = "fetch")]
+pub(crate) use raw::{SplTitle, SplTitles};
 mod excerpt_text;
 pub(crate) mod excerpts;
 mod label_identity;

@@ -16,6 +16,7 @@ pub(crate) struct DailyMedSpl {
     pub(crate) application_numbers: Vec<NativeText>,
     pub(crate) routes: Vec<NativeText>,
     pub(crate) original_packager_ndcs: Vec<NativeText>,
+    pub(crate) titles: super::SplTitles,
     pub(crate) sections: BTreeMap<String, Vec<String>>,
     pub(crate) problems: Vec<biomcp_types::Problem>,
 }
@@ -42,6 +43,7 @@ impl Record {
                 route: non_empty(spl.routes),
             },
             sections: spl.sections,
+            titles: Some(spl.titles),
         };
         raw.check()?;
         Ok(Self(raw))

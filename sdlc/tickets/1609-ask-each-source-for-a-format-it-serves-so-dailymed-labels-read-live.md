@@ -1,6 +1,7 @@
 # 1609 — Ask each source for a format it serves, so DailyMed labels read live
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 3ce66038a3ebc59fd63184c111c6dc9c34e53b3b
 
 ## Outcome
 

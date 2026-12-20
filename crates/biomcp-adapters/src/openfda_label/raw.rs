@@ -8,6 +8,18 @@ use biodata::{DrugId, Text};
 use biomcp_decode::BadReply;
 use serde::Deserialize;
 
+#[cfg(feature = "fetch")]
+/// Byte positions in a normalized SPL section part. The section includes its descendants.
+#[derive(Debug, Clone)]
+pub(crate) struct SplTitle {
+    pub(crate) start: usize,
+    pub(crate) title_end: usize,
+    pub(crate) section_end: usize,
+}
+
+#[cfg(feature = "fetch")]
+pub(crate) type SplTitles = std::collections::BTreeMap<String, Vec<Vec<SplTitle>>>;
+
 /// A source SPL revision; the label fields retain their native array boundaries.
 #[derive(Debug, Deserialize)]
 #[serde(from = "super::wire::Record")]
@@ -25,6 +37,8 @@ pub(super) struct Record {
     /// Rejected native nonidentity fields.
     pub problems: Vec<biomcp_types::Problem>,
     pub(super) openfda: Names,
+    #[cfg(feature = "fetch")]
+    pub(super) titles: Option<SplTitles>,
     pub(super) sections: std::collections::BTreeMap<String, Vec<String>>,
 }
 #[derive(Debug, Deserialize)]

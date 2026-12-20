@@ -18,7 +18,19 @@ CIVIC_EVIDENCE = 'EID79'
 CIVIC_CHECK = ('get', 'variant', CIVIC_PROFILE, 'civic', '--civic-kind', 'evidence',
                '--section-limit', '1')
 
-# One or two public, keyless commands per source family. Keep KEGG and LitSense out.
+DAILYMED_CHECK = ('get', 'drug', 'Abrysvo', 'label', '--label-section', 'warnings_and_cautions:5.1')
+
+# Distinct endpoints the basic searches and record lookups below do not reach.
+NEW_ENDPOINT_CHECKS = (
+    ('get', 'protein', 'P09874', 'chembl', '--section-limit', '1'),
+    ('get', 'disease', 'ORPHA:119', 'xrefs', '--source', 'orphadata'),
+    ('variant', 'normalize', '--source', 'variantvalidator', '--hgvs',
+     'ENST00000397752.8:c.3028G>A', '--build', 'GRCh38'),
+    ('search', 'drug', 'tolebrutinib', '--source', 'fda-crl', '--limit', '1'),
+    ('get', 'drug', 'Keytruda', 'label', '--source', 'ema', '--label-section', '4.1'),
+)
+
+# Public, keyless commands only. Keep KEGG and LitSense out.
 CHECKS = (
     ('get', 'gene', 'BRAF'),
     ('search', 'gene', 'KRAS'),
@@ -45,6 +57,8 @@ CHECKS = (
     ('get', 'cell-line', 'CVCL_0004', 'identity', '--section-limit', '2'),
     ('search', 'phenotype', 'headache', '--source', 'monarch'),
     ('search', 'gwas', '--variant', 'rs2981582'),
+    DAILYMED_CHECK,
+    *NEW_ENDPOINT_CHECKS,
     ('search', 'pgx', '--gene', 'DPYD', '--source', 'cpic'),
 )
 BUILD = ('cargo', 'build', '--locked', '-p', 'biomcp', '--message-format=json')
@@ -178,6 +192,15 @@ def classify(result, args):
     body = reply.get('result')
     if args[0] == 'search' and not (isinstance(body, dict) and body.get('items')):
         return 'fail', 'no results'
+    if args == DAILYMED_CHECK:
+        try:
+            label = body['label']
+            text = label['data']['text']
+            if label['source'] == 'dailymed' and isinstance(text, str) and text.strip():
+                return 'ok', None
+        except (KeyError, TypeError):
+            pass
+        return 'fail', 'missing DailyMed section text'
     if args == CIVIC_CHECK:
         detail = civic_reason(reply)
         return ('fail', detail) if detail is not None else ('ok', None)

@@ -40,6 +40,7 @@ impl SourceSpec {
             fresh: Freshness::Never,
             method: Method::Get,
             idempotent: true,
+            accept: None,
             identity_encoding: false,
             double_gzip: false,
             stall_limit: None,
@@ -104,6 +105,7 @@ pub struct Endpoint {
     pub(crate) fresh: Freshness,
     pub(crate) method: Method,
     pub(crate) idempotent: bool,
+    pub(crate) accept: Option<&'static str>,
     pub(crate) identity_encoding: bool,
     pub(crate) double_gzip: bool,
     pub(crate) stall_limit: Option<Duration>,
@@ -275,6 +277,11 @@ impl Endpoint {
     /// Admit the reviewed application/octet-stream media type while retaining typed decoding.
     pub const fn application_octet_stream(mut self) -> Self {
         self.octet_stream = Some("application/octet-stream");
+        self
+    }
+    /// Override the outgoing Accept header without changing reply validation or decoding.
+    pub const fn accept(mut self, media: &'static str) -> Self {
+        self.accept = Some(media);
         self
     }
     /// Request an uncompressed representation from a source with broken compression.
