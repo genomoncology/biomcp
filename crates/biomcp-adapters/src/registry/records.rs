@@ -135,7 +135,9 @@ pub const DECLARATIONS: &[RecordDeclaration] = &[
         source: Source::Fda510k,
         kind: RecordKind::Diagnostic,
         display_name: "FDA 510(k) submission",
-        template: None,
+        template: Some(
+            "https://api.fda.gov/device/510k.json?search=k_number.exact%3A%22{id}%22&limit=1&skip=0",
+        ),
     },
     RecordDeclaration {
         source: Source::WhoPq,

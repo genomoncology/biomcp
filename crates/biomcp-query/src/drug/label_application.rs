@@ -64,7 +64,24 @@ fn belongs(header: &biomcp_types::DrugHeader, application: &str) -> bool {
     header
         .application_numbers
         .iter()
-        .any(|number| number.as_str() == application)
+        .any(|number| same_application(number.as_str(), application))
+}
+
+/// One FDA application, whatever the letter case, spaces or leading zeros: labels write
+/// `BLA 125769` and `BLA0125769` for `BLA125769`.
+fn same_application(left: &str, right: &str) -> bool {
+    let parts = |text: &str| {
+        let text: String = text.split_whitespace().collect();
+        let at = text
+            .find(|c: char| c.is_ascii_digit())
+            .unwrap_or(text.len());
+        let (kind, number) = text.split_at(at);
+        (
+            kind.to_ascii_uppercase(),
+            number.trim_start_matches('0').to_owned(),
+        )
+    };
+    parts(left) == parts(right)
 }
 
 /// Refuse final label content that disagrees with the explicit application.

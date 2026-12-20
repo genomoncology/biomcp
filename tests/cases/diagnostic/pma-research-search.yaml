@@ -1,0 +1,17 @@
+feature: diagnostic-pma
+story: The research search cites each FDA device approval with its own supplement, so fetching a hit opens that record and not another supplement of the same application.
+live_check: recorded public FDA response
+replay: diagnostic/pma-name-applicant
+steps:
+  - mcp_call:
+      name: search
+      arguments: {query: "diagnostic --source fda-pma --manufacturer Tempus"}
+    expect:
+      /results/*/id:
+        - diagnostic P210011 --source fda-pma --supplement S006
+        - diagnostic P210011 --source fda-pma --supplement S002
+        - diagnostic P210011 --source fda-pma --supplement S004
+        - diagnostic P210011 --source fda-pma --supplement S003
+        - diagnostic P210011 --source fda-pma --supplement S001
+      /results/0/title: xT CDx
+      /results/0/url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm?ID=P210011S006

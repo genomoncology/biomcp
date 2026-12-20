@@ -1,0 +1,14 @@
+feature: diagnostic-pma
+story: A research search doesn't cite an FDA approval row that names no supplement field, because its lookup would open the base application instead.
+live_check: Local synthetic replay only. Two supplement numbers in the recorded Tempus reply are removed and blanked.
+replay: diagnostic/pma-supplement-missing
+steps:
+  - mcp_call:
+      name: search
+      arguments: {query: "diagnostic --source fda-pma --manufacturer Tempus"}
+    expect:
+      /results/*/id:
+        - diagnostic P210011 --source fda-pma
+        - diagnostic P210011 --source fda-pma --supplement S004
+        - diagnostic P210011 --source fda-pma --supplement S003
+        - diagnostic P210011 --source fda-pma --supplement S001

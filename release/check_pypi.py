@@ -93,8 +93,12 @@ def check(staged, package, root):
         elif command == server:
             continue  # Started below for both pages.
         elif command == 'pip install "biomcp-python==0.7.3"':
-            subprocess.run([python, '-m', 'pip', 'download', '--quiet', '--no-deps', '--dest', root / 'old',
-                            shlex.split(command)[-1]], cwd=root, env=env, check=True)
+            # The old library gets its own environment, away from the 1.0 command under test.
+            subprocess.run([sys.executable, '-m', 'venv', root / 'old'], env=env, check=True)
+            old = root / 'old/bin/python'
+            subprocess.run([old, '-m', 'pip', 'install', '--quiet', shlex.split(command)[-1]],
+                           cwd=root, env=env, check=True)
+            subprocess.run([old, '-c', 'import biomcp'], cwd=root, env=env, check=True)
         elif command == 'biomcp get gene BRAF':
             output = subprocess.check_output([cli, *command.split()[1:]], cwd=root, env=env, text=True, timeout=120)
             if json.loads(output)['status'] != 'complete':

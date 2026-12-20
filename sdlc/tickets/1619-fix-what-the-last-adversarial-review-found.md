@@ -1,6 +1,7 @@
 # 1619 — Fix what the last adversarial review found
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 4af710ebd172f58fa6ea36e3f66e3d2d60aaad00
 
 ## Outcome
 

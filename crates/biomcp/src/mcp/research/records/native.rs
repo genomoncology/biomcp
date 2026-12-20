@@ -1,5 +1,5 @@
 //! Source-owned links and labels for native records.
-use super::{hit, next_args, paths, text};
+use super::{hit, next_args, next_args_where, paths, text};
 use biomcp_query::sources::{declaration, record_url};
 use biomcp_types::{ResearchHit, Source};
 use serde_json::Value;
@@ -88,6 +88,21 @@ pub(super) fn search(entity: &str, row: &Value, envelope: &Value) -> Option<Rese
             vec![entity.into(), id.into(), "--source".into(), "nci".into()],
             None,
         );
+    }
+    if let Some(application) = text(row, &["/header/pma_number"]) {
+        // One application has many supplements; each row's lookup names its own.
+        // FDA writes a blank supplement for the base application. A row without the field names
+        // neither, so no lookup is exact.
+        row.pointer("/header/supplement_number")?;
+        let supplement = text(row, &["/header/supplement_number"]);
+        let args = next_args_where(entity, application, envelope, |args| {
+            args.iter()
+                .position(|arg| arg == "--supplement")
+                .and_then(|at| args.get(at + 1))
+                .map(String::as_str)
+                == supplement
+        })?;
+        return project(entity, row, envelope, args, None);
     }
     let args = paths::IDS
         .iter()

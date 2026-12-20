@@ -158,19 +158,14 @@ fn read_single(
             .sources
             .iter()
             .any(|source| source.source == Source::Dailymed);
-        if let Filter::Application(id) = filter {
-            let text = id.to_string();
-            if !header
-                .application_numbers
-                .iter()
-                .any(|existing| existing.as_str() == text)
-                && let Some(application) =
-                    crate::next::checked(Text::new(&text), SOURCE, &mut part.problems)
-            {
-                let mut apps = header.application_numbers.to_vec();
-                apps.push(application);
-                header.application_numbers = apps.into();
-            }
+        // Fill in the application DailyMed listed this set under only when the label names none.
+        // A label that names another application must fail the final identity check.
+        if let Filter::Application(id) = filter
+            && header.application_numbers.is_empty()
+            && let Some(application) =
+                crate::next::checked(Text::new(&id.to_string()), SOURCE, &mut part.problems)
+        {
+            header.application_numbers = [application].into();
         }
         let notice = apply_products(
             header,

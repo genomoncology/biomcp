@@ -1,0 +1,14 @@
+feature: diagnostic-510k
+story: The research search cites each FDA 510(k) clearance with its own lookup and FDA record link, even when FDA's device name holds a stray control character.
+live_check: recorded public FDA response
+replay: diagnostic/classification-name
+steps:
+  - mcp_call:
+      name: search
+      arguments: {query: "diagnostic --source fda-510k --classification-name cell-free"}
+    expect:
+      /results/0/id: diagnostic K260827 --source fda-510k
+      /results/0/title: Oncomine  Dx Express Test
+      /results/1/id: diagnostic DEN230046 --source fda-510k
+      /results/1/url: "https://api.fda.gov/device/510k.json?search=k_number.exact%3A%22DEN230046%22&limit=1&skip=0"
+      /results/3/id: diagnostic DEN200001 --source fda-510k

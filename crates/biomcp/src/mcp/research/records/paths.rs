@@ -12,6 +12,8 @@ pub(super) const TITLES: &[&str] = &[
     "/protein/name",
     "/identity/name",
     "/trade_name",
+    "/header/trade_name",
+    "/header/device_name",
 ];
 pub(super) const URLS: &[&str] = &[
     "/url",
@@ -42,6 +44,8 @@ pub(super) const IDS: &[&str] = &[
     "/pathway/id/id",
     "/k_number",
     "/pma_number",
+    "/header/pma_number",
+    "/header/k_number",
     "/reference",
     "/nci_id",
     "/nct_id",

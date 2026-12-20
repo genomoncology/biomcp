@@ -19,7 +19,10 @@ fn hit(args: Vec<String>, title: &str, url: &str) -> Option<ResearchHit> {
     let id = shlex::try_join(args.iter().map(String::as_str)).ok()?;
     Some(ResearchHit {
         id: Text::new(&id).ok()?,
-        title: Text::new(title).ok()?,
+        // A stray control character in a publisher's name must not cost the citation.
+        title: Text::new(title)
+            .or_else(|_| Text::new(&title.replace(char::is_control, "")))
+            .ok()?,
         url: Text::new(url).ok()?,
     })
 }
@@ -96,6 +99,15 @@ fn article(identity: &Value, card: &Value) -> Option<ResearchHit> {
     )
 }
 fn next_args(entity: &str, id: &str, envelope: &Value) -> Option<Vec<String>> {
+    next_args_where(entity, id, envelope, |_| true)
+}
+/// The offered `get` for `id` whose arguments also satisfy `fits`.
+fn next_args_where(
+    entity: &str,
+    id: &str,
+    envelope: &Value,
+    fits: impl Fn(&[String]) -> bool,
+) -> Option<Vec<String>> {
     envelope.get("next")?.as_array()?.iter().find_map(|step| {
         let args = step
             .get("args")?
@@ -104,7 +116,10 @@ fn next_args(entity: &str, id: &str, envelope: &Value) -> Option<Vec<String>> {
             .map(|s| s.as_str().map(str::to_owned))
             .collect::<Option<Vec<_>>>()?;
         let command = args.iter().position(|s| s == "get")?;
-        if args.get(command + 1).is_some_and(|s| s == entity) && args.iter().any(|s| s == id) {
+        if args.get(command + 1).is_some_and(|s| s == entity)
+            && args.iter().any(|s| s == id)
+            && fits(&args)
+        {
             Some(
                 args.into_iter()
                     .enumerate()
