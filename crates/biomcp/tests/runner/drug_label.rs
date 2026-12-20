@@ -138,7 +138,7 @@ fn setup_raw(body: String, selector: String, status: u16) -> Result<(Environment
     )?;
     environment(stub)
 }
-fn environment(stub: Stub) -> Result<(Environment, Stub), String> {
+pub(super) fn environment(stub: Stub) -> Result<(Environment, Stub), String> {
     let env = Environment::new().map_err(|e| e.to_string())?;
     let cert = env.root().join("ca.pem");
     stub.retain(env.shared_root());
@@ -351,7 +351,7 @@ fn biologic_stub_body(
     })
 }
 
-fn biologic_suffix_stub() -> Result<Stub, String> {
+pub(super) fn biologic_suffix_stub() -> Result<Stub, String> {
     let trodelvy = biologic_label_json(
         "11111111-1111-4111-8111-111111111112",
         TRODELVY_SET,

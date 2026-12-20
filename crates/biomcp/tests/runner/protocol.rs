@@ -4,6 +4,7 @@ mod hosted_surface;
 mod purple_book;
 #[path = "source_age.rs"]
 mod source_age;
+pub(super) use source_age::named_calls::with_expired_mychem;
 
 #[path = "mcp_cache_fields.rs"]
 mod cache_fields;

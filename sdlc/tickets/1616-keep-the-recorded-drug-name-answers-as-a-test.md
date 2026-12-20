@@ -1,6 +1,7 @@
 # 1616 — Keep the recorded drug-name answers as a test
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 682e8153c69134ce4a2632fe20d066f550f8943e
 
 ## Outcome
 

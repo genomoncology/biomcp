@@ -1,0 +1,14 @@
+feature: drug-name-get
+story: A MyChem identifier without a supported name cannot establish which drug a research code denotes.
+live_check: public
+verified: Recorded on 2026-12-19. MyChem returned only an identifier for LCZ-696. Neither FDA source supplied a name.
+replay: drug/code-without-name
+steps:
+  - run: [get, drug, LCZ696]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: mychem
+      /sources/0/state: ok
+      /sources/0/count: 0
+      /next/0/args: [search, drug, LCZ696]

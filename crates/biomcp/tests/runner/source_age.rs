@@ -8,7 +8,7 @@ mod fda_record_age;
 #[path = "source_age/name_recovery.rs"]
 mod name_recovery;
 #[path = "source_age/named_calls.rs"]
-mod named_calls;
+pub(super) mod named_calls;
 #[path = "source_age/names.rs"]
 mod names;
 #[path = "source_age/oncokb.rs"]

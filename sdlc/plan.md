@@ -41,9 +41,9 @@ What it found:
 
 ## Efficiency
 
-- Cost: 20 million tokens per landed ticket from December 19, 5 PM to December 20, 8 AM (119 million for six). The dearest is the drug-name redesign, 1608, at 50 million before its first rewrite step.
+- Cost: 20 million tokens per landed ticket from December 19, 5 PM to December 20, 8 AM (119 million for six). The dearest was the drug-name redesign, 1608, at 50 million. It is paused until after 1.0.
 - Biggest waste: queued jobs that fail late on structure, lint or stale generated files, and developers waiting for them.
-- What we do: every fix loop uses `quick`; one full check per batch; 1615 makes one short command show every quick failure. The PM looks at a ticket at 15 million tokens and decides at 30 million.
+- What we do: every fix loop uses `quick`; one full check per batch; 1615 makes one short command show every quick failure.
 - Fast check: `quick make handoff-check`.
 - Not cut: a live read for a live-source fix, a fresh review of risky code, and the full check before landing.
 
@@ -61,6 +61,8 @@ Ian answered the publish decisions on 2026-12-10 (Jarvis question 866): the LICE
 Prepare one local merge with current public main as first parent and the approved final candidate as second, preserving old history and tags. After explicit approval, push only the `v1.0.0` tag on that merge. Its workflow qualifies, publishes, checks public-channel installs and promotes. Fast-forward public main only after success; failure leaves public main untouched. Ticket 0294 owns this sequence. There is no promised release date.
 
 ## After 1.0
+
+- Drug names: replace the live guessing across sources with a local drug-name table, judged by the 1,058 recorded answers (tickets 1608 and 1616).
 
 Ian's direction of 2026-10-29 (relayed in m14819): BioMCP becomes the data and control plane for precision-medicine context for agents. It reaches FHIR servers and OMOP databases through adapters that turn their replies into BioData values, with no ORM and no hand-written API client. FHIR search and FHIRPath become BioMCP getters, and OHDSI's queries become BioMCP commands. None of this changes 1.0.
 

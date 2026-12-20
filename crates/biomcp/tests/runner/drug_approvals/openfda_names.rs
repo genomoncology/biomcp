@@ -197,7 +197,7 @@ fn stub_multi(
     Ok((env, stub))
 }
 
-fn khondaya_stub() -> Result<(Environment, Stub), String> {
+pub(in crate::runner) fn khondaya_stub() -> Result<(Environment, Stub), String> {
     let row = khondaya_row();
     stub_multi(move |request| {
         let line = request_line(request);
@@ -381,7 +381,7 @@ fn product_preferred() -> Check {
     Ok(())
 }
 
-fn generic_stub() -> Result<(Environment, Stub), String> {
+pub(in crate::runner) fn generic_stub() -> Result<(Environment, Stub), String> {
     let glucophage = product_row(
         "NDA020357",
         "GLUCOPHAGE",

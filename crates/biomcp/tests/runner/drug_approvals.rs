@@ -3,7 +3,7 @@
     clippy::indexing_slicing,
     reason = "Captured source rows fail directly on shape drift"
 )]
-mod openfda_names;
+pub(super) mod openfda_names;
 use super::{launch::Environment, response_cases::copy_capture, trial_get::command};
 use libtest_mimic::Trial;
 use serde_json::{Value, json};

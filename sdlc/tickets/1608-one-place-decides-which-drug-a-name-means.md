@@ -1,5 +1,9 @@
 # 1608 — One place decides which drug a name means
 
+> **Paused until after 1.0** (Ian, 2026-12-20: "I'm fine with that decision around the design. Go ahead and pause that ticket."). 1.0 ships with today's drug-name handling. The recorded answers landed separately as ticket 1616. The first rewrite step is on this ticket's branch at `d5e08d5e2`.
+>
+> **Try a local drug-name table before this design.** A trial on 2026-12-20 ran the 694 typed names of the 1,058 rows through a table built from FDA's UNII names and substance records, FDA's NDC product list and RxNorm's prescribable subset. It gave one answer for 656, several for 6 and none for 32. Where the expected drug could be checked, 415 of 451 rows agreed, 20 were missing and 16 differed. Combination packs, discontinued US products and new code names were missing. Product lists must come before FDA's substance names, which give Ziac and Lotensin HCT one ingredient. The useful data is about 9 MB compressed. openFDA's data is CC0 unless marked otherwise, and the prescribable RxNorm subset needs no licence; full RxNorm does, and is not used.
+
 Status: OPEN.
 
 ## Outcome
