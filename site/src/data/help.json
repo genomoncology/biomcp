@@ -3544,7 +3544,7 @@
         },
         {
           "name": "--application-type",
-          "description": "Application type (e.g. nda,bla excludes ANDA).\nOn openFDA labels, matching labels with no application numbers follow marked not-stated. Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda.",
+          "description": "Application type. nda,bla excludes ANDA.\nopenFDA labels lacking application numbers follow marked not-stated. Value form: repeatable values (repeat the flag); example: 'nda,bla'; only with --source openfda-label or drugsfda.",
           "value_type": "array",
           "required": false,
           "choices": [
@@ -3603,7 +3603,7 @@
         },
         {
           "name": "--indication",
-          "description": "Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results. Value form: string; example: 'tenosynovial giant cell'; only with --source openfda-label or ema.",
+          "description": "Exact openFDA Indications and Usage or EMA indication and disease area text. No synonyms. Names narrow results. Value form: string; example: 'tenosynovial giant cell'; only with --source openfda-label or ema.",
           "value_type": "string",
           "required": false
         },
@@ -3630,13 +3630,13 @@
         },
         {
           "name": "--mechanism-of-action",
-          "description": "Exact Mechanism of Action wording (no synonyms or class inference). Value form: string; example: CD3; only with --source openfda-label.",
+          "description": "Match exact wording, without synonyms or class inference.\n\"Janus kinase\" misses Jakafi, whose label says \"Janus Associated Kinases\". Value form: string; example: CD3; only with --source openfda-label.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--name-selector",
-          "description": "ChEMBL name to match. Default: preferred name. Value form: string; example: preferred; only with --source chembl.",
+          "description": "ChEMBL name field. Default: preferred. Value form: string; example: preferred; only with --source chembl.",
           "value_type": "string",
           "required": false,
           "choices": [
@@ -3646,7 +3646,7 @@
         },
         {
           "name": "--name-snapshot",
-          "description": "Reuse the first page’s name token with unchanged filters. Value form: string; example: <name-snapshot> (syntax; replace the placeholder with your retained value).",
+          "description": "First-page name token. Keep filters unchanged. Value form: string; example: <name-snapshot> (syntax; replace the placeholder with your retained value).",
           "value_type": "string",
           "required": false
         },
@@ -3660,13 +3660,13 @@
         },
         {
           "name": "--prequalified-from",
-          "description": "First WHO prequalification date (inclusive YYYY[-MM[-DD]]). Value form: string; example: 2020; only with --source who-pq.",
+          "description": "Earliest prequalification (inclusive YYYY[-MM[-DD]]). Value form: string; example: 2020; only with --source who-pq.",
           "value_type": "string",
           "required": false
         },
         {
           "name": "--prequalified-to",
-          "description": "Last WHO prequalification date (inclusive YYYY[-MM[-DD]]). Value form: string; example: --prequalified-to 2020; only with --source who-pq.",
+          "description": "Latest prequalification (inclusive YYYY[-MM[-DD]]). Value form: string; example: --prequalified-to 2020; only with --source who-pq.",
           "value_type": "string",
           "required": false
         },
@@ -3679,7 +3679,7 @@
         },
         {
           "name": "query",
-          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).\nOptional for safety communications or with recall, WHO, label, applicant or approval date filters.\nLabels and Drugs@FDA try exact names then words; labels also search text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications\nForm: search drug QUERY; not --query.",
+          "description": "Name or text. FDA signals search reports, withdrawals search indications or dates (YYYY[-MM[-DD]]).\nOptional for safety communications or with recall, WHO, label, applicant or approval filters.\nLabels and Drugs@FDA try exact names, then words.\nText search covers the whole label and cannot be limited to the boxed warning.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications\nForm: search drug QUERY; not --query.",
           "value_type": "string",
           "required": false,
           "position": 0
@@ -3739,7 +3739,7 @@
         },
         {
           "name": "--therapeutic-area",
-          "description": "WHO therapeutic area; whole words, case-insensitive (e.g. Oncology). Value form: string; example: oncology; only with --source who-pq.",
+          "description": "Therapeutic area, whole words ignoring case. Value form: string; example: oncology; only with --source who-pq.",
           "value_type": "string",
           "required": false
         }

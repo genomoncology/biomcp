@@ -7,6 +7,8 @@ description: Use BioMCP to plan multi-step evidence lookups for treatments, clin
 
 Open the worked example that matches the question. Use the skill manifest or `resources/list` to see which references this server serves.
 
+Signs: `search phenotype TEXT` gives HPO IDs. `search disease --source hpo --phenotype HP:… --phenotype HP:…` lists diseases annotated with all IDs, with genes.
+
 | Question | Reference |
 | --- | --- |
 | Find evidence for a treatment in a molecular setting | [Treatment lookup](references/01-treatment-lookup.md) |

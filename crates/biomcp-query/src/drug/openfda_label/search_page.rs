@@ -16,7 +16,7 @@ pub(super) fn apply(
 ) {
     let total = window.total().unwrap_or(0);
     let next_offset = window.next_offset();
-    let items = window.rows;
+    let mut items = window.rows;
     let returned = items.len() as u32;
     crate::status::item(out, returned != 0, false, false);
     if let Some(source) = out.sources.first_mut() {
@@ -25,7 +25,7 @@ pub(super) fn apply(
     }
     out.page = Some(crate::status::page_info(query.offset(), returned, total));
     untagged_application_types(query, application_types, out);
-    nameless(&items, out);
+    nameless(&mut items, out);
     // Search pages already list every SPL set ID in `items`; emit at most one example get step
     // unless a single-record application lookup genuinely tied across multiple labels.
     for item in &items {
@@ -165,11 +165,14 @@ fn untagged_application_types(
 }
 
 /// Say plainly which rows have no name, since their labels state none (1060).
-fn nameless(items: &[biomcp_types::DrugHeader], out: &mut Outcome) {
+fn nameless(items: &mut [biomcp_types::DrugHeader], out: &mut Outcome) {
     let ids: Vec<String> = items
-        .iter()
+        .iter_mut()
         .filter(|item| item.name.is_none())
-        .map(|item| item.id.to_string())
+        .map(|item| {
+            item.name_status = Some(biomcp_types::LabelNameStatus::NotStated);
+            item.id.to_string()
+        })
         .collect();
     let Some(first) = ids.first() else {
         return;

@@ -1,0 +1,557 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22Janus%20kinase%22%20AND%20openfda.application_number%3A%28NDA%2A%29&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797804838,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 835,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 14
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Rinvoq Upadacitinib upadacitinib upadacitinib SILICON DIOXIDE FERROSOFERRIC OXIDE HYPROMELLOSE, UNSPECIFIED FERRIC OXIDE RED MAGNESIUM STEARATE MANNITOL MICROCRYSTALLINE CELLULOSE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED TALC TARTARIC ACID TITANIUM DIOXIDE a15 biconvex oblong Rinvoq Upadacitinib upadacitinib upadacitinib SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED FERRIC OXIDE RED MAGNESIUM STEARATE MANNITOL MICROCRYSTALLINE CELLULOSE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED TALC TARTARIC ACID TITANIUM DIOXIDE a30 oblong Rinvoq Upadacitinib upadacitinib upadacitinib SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED FERRIC OXIDE YELLOW FERRIC OXIDE RED MAGNESIUM STEARATE MANNITOL MICROCRYSTALLINE CELLULOSE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED TALC TARTARIC ACID TITANIUM DIOXIDE a45 Rinvoq Upadacitinib UPADACITINIB UPADACITINIB ANHYDROUS CITRIC ACID WATER SODIUM BENZOATE TRISODIUM CITRATE DIHYDRATE SUCRALOSE Light Yellow"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Upadacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate signal transducers and activators of transcription (STATs) which modulate intracellular activity including gene expression. Upadacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through their pairing (e.g., JAK1/JAK2, JAK1/JAK3, JAK1/TYK2, JAK2/JAK2, JAK2/TYK2). In a cell-free isolated enzyme assay, upadacitinib had greater inhibitory potency at JAK1 and JAK2 relative to JAK3 and TYK2. In human leukocyte cellular assays, upadacitinib inhibited cytokine-induced STAT phosphorylation mediated by JAK1 and JAK1/JAK3 more potently than JAK2/JAK2 mediated STAT phosphorylation. The relevance of inhibition of specific JAK enzymes to therapeutic effectiveness is not currently known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL NDC 0074-2306-30 RINVOQ \u00ae upadacitinib Extended-Release Tablets 15 mg RINVOQ and RINVOQ LQ are NOT substitutable Dispense in original packaging FLIP CAP TO CUT FOIL PEEL BACK FOR INSTRUCTIONS 30 Tablets Rx only abbvie NDC 0074-2306-30 RINVOQ\u00ae upadacitinib Extended-Release Tablets 15 mg RINVOQ and RINVOQ LQ are NOT substitutable Dispense in original packaging FLIP CAP TO CUT FOIL PEEL BACK FOR INSTRUCTIONS 30 Tablets Rx only abbvie",
+                "PRINCIPAL DISPLAY PANEL NDC 0074-2310-30 RINVOQ \u00ae upadacitinib Extended-Release Tablets 30 mg RINVOQ and RINVOQ LQ are NOT substitutable Dispense in original packaging FLIP CAP TO CUT FOIL PEEL BACK FOR INSTRUCTIONS 30 Tablets Rx only abbvie NDC 0074-2310-30 RINVOQ\u00ae upadacitinib Extended-Release Tablets 30 mg RINVOQ and RINVOQ LQ are NOT substitutable Dispense in original packaging FLIP CAP TO CUT FOIL PEEL BACK FOR INSTRUCTIONS 30 Tablets Rx only abbvie",
+                "PRINCIPAL DISPLAY PANEL NDC 0074-1043-28 RINVOQ \u00ae upadacitinib Extended-Release Tablets 45 mg RINVOQ and RINVOQ LQ are NOT substitutable Dispense with Medication Guide FLIP CAP TO CUT FOIL PEEL BACK FOR INSTRUCTIONS 28 Tablets Rx only abbvie PRINCIPAL DISPLAY PANEL NDC 0074-1043-28 RINVOQ\u00ae upadacitinib Extended-Release Tablets 45 mg RINVOQ and RINVOQ LQ are NOT substitutable Dispense with Medication Guide FLIP CAP TO CUT FOIL PEEL BACK FOR INSTRUCTIONS 28 Tablets Rx only abbvie",
+                "PRINCIPAL DISPLAY PANEL NDC 0074-2320-01 RINVOQ \u00ae LQ Upadacitinib Oral Solution 1 mg/mL RINVOQ LQ and RINVOQ are NOT substitutable. Insert bottle adapter on first use. Do not remove after insertion. 180 mL per Bottle Rx Only abbvie PRINCIPAL DISPLAY PANEL NDC 0074-2320-01 RINVOQ\u00aeLQ Upadacitinib Oral Solution 1 mg/mL RINVOQ LQ and RINVOQ are NOT substitutable. Insert bottle adapter on first use. Do not remove after insertion. 180 mL per Bottle Rx Only abbvie"
+              ],
+              "set_id": "2966aec7-2ef0-923c-d8ff-fe1a957bf095",
+              "id": "f13c92c4-8677-4413-bc03-40feb6a4fca1",
+              "effective_time": "20261119",
+              "version": "104",
+              "openfda": {
+                "application_number": [
+                  "NDA211675",
+                  "NDA218347"
+                ],
+                "brand_name": [
+                  "Rinvoq"
+                ],
+                "generic_name": [
+                  "UPADACITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "2966aec7-2ef0-923c-d8ff-fe1a957bf095"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Anzupgo delgocitinib DELGOCITINIB DELGOCITINIB BENZYL ALCOHOL BUTYLATED HYDROXYANISOLE CETOSTEARYL ALCOHOL CITRIC ACID MONOHYDRATE EDETATE DISODIUM HYDROCHLORIC ACID MINERAL OIL POLYOXYL 20 CETOSTEARYL ETHER WATER"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Delgocitinib, a Janus kinase (JAK) inhibitor, inhibits the activity of JAK1, JAK2, JAK3, and tyrosine kinase 2 (TYK2). JAK signaling involves recruitment of signal transducers and activators of transcription (STATs) to cytokine receptors, and activation and subsequent localization of STATs to the nucleus, leading to the expression of cytokine-responsive genes to induce specific biological responses in target cells. The exact mechanism of action of delgocitinib in the treatment of moderate to severe CHE is currently not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 30 g Tube Carton Anzupgo \u00ae (delgocitinib) cream 2% LEO \u00ae For Topical Use Only Not for ophthalmic, oral, or intravaginal use. NDC 50222-280-30 Rx only 30 g PRINCIPAL DISPLAY PANEL - 30 g Tube Carton"
+              ],
+              "set_id": "a59bf36e-6f04-4b47-b385-8040c95f040c",
+              "id": "b9b700de-082b-4a74-82de-f5d177e95a4d",
+              "effective_time": "20261113",
+              "version": "7",
+              "openfda": {
+                "application_number": [
+                  "NDA219155"
+                ],
+                "brand_name": [
+                  "Anzupgo"
+                ],
+                "generic_name": [
+                  "DELGOCITINIB"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "spl_set_id": [
+                  "a59bf36e-6f04-4b47-b385-8040c95f040c"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "XELJANZ tofacitinib TOFACITINIB CITRATE TOFACITINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE TITANIUM DIOXIDE TRIACETIN POLYETHYLENE GLYCOL 3350 HYPROMELLOSE 2910 (6 MPA.S) white to off-white PFIZER;JK15 XELJANZ XR tofacitinib TOFACITINIB CITRATE TOFACITINIB SORBITOL HYDROXYETHYL CELLULOSE (140 MPA.S AT 5%) COPOVIDONE K25-31 MAGNESIUM STEARATE CELLULOSE ACETATE HYDROXYPROPYL CELLULOSE (1600000 WAMW) TITANIUM DIOXIDE HYPROMELLOSE 2910 (6 MPA.S) TRIACETIN FERRIC OXIDE RED SHELLAC AMMONIA PROPYLENE GLYCOL FERROSOFERRIC OXIDE JKI11 XELJANZ tofacitinib TOFACITINIB CITRATE TOFACITINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE TITANIUM DIOXIDE TRIACETIN POLYETHYLENE GLYCOL 3350 HYPROMELLOSE 2910 (6 MPA.S) FD&C BLUE NO. 1 FD&C BLUE NO. 2 PFIZER;JK110 XELJANZ XR tofacitinib TOFACITINIB CITRATE TOFACITINIB SORBITOL HYDROXYETHYL CELLULOSE (140 MPA.S AT 5%) COPOVIDONE K25-31 MAGNESIUM STEARATE CELLULOSE ACETATE HYDROXYPROPYL CELLULOSE (1600000 WAMW) TITANIUM DIOXIDE HYPROMELLOSE 2910 (6 MPA.S) TRIACETIN FERRIC OXIDE RED SHELLAC AMMONIA PROPYLENE GLYCOL FERROSOFERRIC OXIDE FD&C BLUE NO. 2 ALUMINUM LAKE FERRIC OXIDE YELLOW beige JKI22 XELJANZ tofacitinib TOFACITINIB CITRATE TOFACITINIB WINE GRAPE HYDROCHLORIC ACID LACTIC ACID, UNSPECIFIED FORM WATER SODIUM BENZOATE SUCRALOSE XYLITOL natural grape"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Tofacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK1/TyK2, JAK2/JAK2). Tofacitinib inhibited the in vitro activities of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC 50 of 406, 56, and 1377 nM, respectively. However, the relevance of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 5 mg Tablet Bottle Label PROFESSIONAL SAMPLE-NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE NDC 63539-012-02 Pfizer Xeljanz \u2122 (tofacitinib tablets) 5 mg* 60 Tablets Rx only PRINCIPAL DISPLAY PANEL - 5 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 11 mg Tablet Bottle Label PROFESSIONAL SAMPLE-NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE NDC 63539-501-30 Pfizer Xeljanz \u00ae XR (tofacitinib) tablets Extended Release Tablets 11 mg* 30 Tablets Rx only PRINCIPAL DISPLAY PANEL - 11 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 10 mg Tablet Bottle Label PROFESSIONAL SAMPLE \u2013 NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE NDC 63539-016-02 Pfizer Xeljanz \u00ae (tofacitinib) tablets 10 mg* 10mg Is Recommended Only In Ulcerative Colitis 60 Tablets Rx only PRINCIPAL DISPLAY PANEL - 10 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 22 mg Tablet Bottle Label PROFESSIONAL SAMPLE-NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 63539-502-30 Xeljanz \u00ae XR (tofacitinib) tablets Extended Release Tablets 22 mg* 22mg Is Recommended Only In Ulcerative Colitis 30 Tablets Rx only PRINCIPAL DISPLAY PANEL - 22 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 240 mL Bottle Label PROFESSIONAL SAMPLE \u2013 NOT FOR SALE NDC 63539-029-01 ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer Xeljanz \u00ae (tofacitinib) oral solution 1 mg/mL 240 mL Rx only PRINCIPAL DISPLAY PANEL - 240 mL Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 240 mL Bottle Carton PROFESSIONAL SAMPLE \u2013 NOT FOR SALE NDC 63539-029-02 ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer Xeljanz \u00ae (tofacitinib) oral solution 1 mg/mL Contents: \u2022 Oral solution bottle \u2022 1 Oral dosing syringe \u2022 1 Press-in bottle adapter \u2022 Prescribing Information \u2022 Medication Guide \u2022 Instructions for Use 240 mL Rx only PRINCIPAL DISPLAY PANEL - 240 mL Bottle Carton"
+              ],
+              "set_id": "68e3d6b2-7838-4d2d-a417-09d919b43e13",
+              "id": "b7135d5a-b639-4519-a61f-c3d9ef0ba4dc",
+              "effective_time": "20261110",
+              "version": "20",
+              "openfda": {
+                "application_number": [
+                  "NDA203214",
+                  "NDA213082",
+                  "NDA208246"
+                ],
+                "brand_name": [
+                  "XELJANZ",
+                  "XELJANZ XR"
+                ],
+                "generic_name": [
+                  "TOFACITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "68e3d6b2-7838-4d2d-a417-09d919b43e13"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "XELJANZ tofacitinib TOFACITINIB CITRATE TOFACITINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE TITANIUM DIOXIDE TRIACETIN POLYETHYLENE GLYCOL 3350 HYPROMELLOSE 2910 (6 MPA.S) white to off-white PFIZER;JKI5 XELJANZ XR tofacitinib TOFACITINIB CITRATE TOFACITINIB SORBITOL HYDROXYETHYL CELLULOSE (140 MPA.S AT 5%) COPOVIDONE K25-31 MAGNESIUM STEARATE CELLULOSE ACETATE HYDROXYPROPYL CELLULOSE (1600000 WAMW) TITANIUM DIOXIDE HYPROMELLOSE 2910 (6 MPA.S) TRIACETIN FERRIC OXIDE RED SHELLAC AMMONIA PROPYLENE GLYCOL FERROSOFERRIC OXIDE pink JKI11 XELJANZ tofacitinib TOFACITINIB CITRATE TOFACITINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE TITANIUM DIOXIDE TRIACETIN POLYETHYLENE GLYCOL 3350 HYPROMELLOSE 2910 (6 MPA.S) FD&C BLUE NO. 1 FD&C BLUE NO. 2 PFIZER;JKI10 XELJANZ XR tofacitinib TOFACITINIB CITRATE TOFACITINIB SORBITOL HYDROXYETHYL CELLULOSE (140 MPA.S AT 5%) COPOVIDONE K25-31 MAGNESIUM STEARATE CELLULOSE ACETATE HYDROXYPROPYL CELLULOSE (1600000 WAMW) TITANIUM DIOXIDE HYPROMELLOSE 2910 (6 MPA.S) TRIACETIN FERRIC OXIDE RED SHELLAC AMMONIA PROPYLENE GLYCOL FERROSOFERRIC OXIDE FD&C BLUE NO. 2 ALUMINUM LAKE FERRIC OXIDE YELLOW beige JKI22 XELJANZ tofacitinib TOFACITINIB CITRATE TOFACITINIB WINE GRAPE HYDROCHLORIC ACID LACTIC ACID, UNSPECIFIED FORM WATER SODIUM BENZOATE SUCRALOSE XYLITOL natural grape"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Tofacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK1/TyK2, JAK2/JAK2). Tofacitinib inhibited the in vitro activities of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC 50 of 406, 56, and 1377 nM, respectively. However, the relevance of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 5 mg Tablet Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE NDC 0069-1001-01 Pfizer Xeljanz \u00ae (tofacitinib) tablets 5 mg* 60 Tablets Rx only PRINCIPAL DISPLAY PANEL - 5 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 11 mg Tablet Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 0069-0501-30 Xeljanz \u00ae XR (tofacitinib) tablets Extended Release Tablets 11 mg* 30 Tablets Rx only PRINCIPAL DISPLAY PANEL - 11 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 10 mg Tablet Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE NDC 0069-1002-01 Pfizer Xeljanz \u00ae (tofacitinib) tablets 10 mg* 10mg Is Recommended Only In Ulcerative Colitis 60 Tablets Rx only PRINCIPAL DISPLAY PANEL - 10 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 22 mg Tablet Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 0069-0502-30 Xeljanz \u00ae XR (tofacitinib) tablets Extended Release Tablets 22 mg* 22mg Is Recommended Only In Ulcerative Colitis 30 Tablets Rx only PRINCIPAL DISPLAY PANEL - 22 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 240 mL Bottle Label NDC 0069-1029-01 ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer Xeljanz \u00ae (tofacitinib) oral solution 1 mg/mL 240 mL Rx only PRINCIPAL DISPLAY PANEL - 240 mL Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 240 mL Bottle Carton NDC 0069-1029-02 ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer Xeljanz \u00ae (tofacitinib) oral solution 1 mg/mL Contents: 4 Oral solution bottle 5 1 Oral dosing syringe 6 1 Press-in bottle adapter 7 Prescribing Information 8 Medication Guide 9 Instructions for Use 240 mL Rx only PRINCIPAL DISPLAY PANEL - 240 mL Bottle Carton"
+              ],
+              "set_id": "cf74ba2f-afc5-4baa-8594-979c889a5831",
+              "id": "4357a51c-e574-4cc6-96ef-9b9ee02aea1d",
+              "effective_time": "20261110",
+              "version": "56",
+              "openfda": {
+                "application_number": [
+                  "NDA208246",
+                  "NDA203214",
+                  "NDA213082"
+                ],
+                "brand_name": [
+                  "XELJANZ XR",
+                  "XELJANZ"
+                ],
+                "generic_name": [
+                  "TOFACITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "cf74ba2f-afc5-4baa-8594-979c889a5831"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "LISRAYA brepocitinib brepocitinib tosylate brepocitinib Hypromellose 2910 (6 MPA.S) Ferric Oxide Red Lactose Monohydrate Magnesium Stearate microcrystalline cellulose Sodium Starch Glycolate Type A titanium dioxide triacetin pink OVAL BT30"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Brepocitinib is a Janus kinase (JAK) and tyrosine kinase 2 (TYK2) inhibitor. In a cell-free isolated enzyme assay, brepocitinib had greater inhibitory potency at TYK2 and JAK1 than JAK2 (\u2265 3.4-fold) and JAK3 (\u2265 286-fold). The JAK family comprises cytoplasmic tyrosine kinases that mediate signal transduction of cytokine receptors to influence immune cell function. Within the signaling pathway, JAKs phosphorylate and activate signal transducers and activators of transcription (STATs) which modulate intracellular activity including gene expression. JAKs mediate cytokine signaling through hetero- or homodimeric pairing. In human cellular assays, brepocitinib inhibited signaling of TYK2- and JAK1-mediated cytokine-induced STAT phosphorylation, including signaling of TYK2/JAK1, TYK2/JAK2, JAK1/JAK3, and TYK2/JAK1/JAK2. The relevance of inhibition of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "Principal Display Panel - 30 mg Carton Label NDC 87211- 030 -30 Rx Only LISRAYA\u2122 (brepocitinib) tablets 30 mg DISPENSE WITH MEDICATION GUIDE 30 Tablets Principal Display Panel - 30 mg Carton Label"
+              ],
+              "set_id": "5023a17b-e96a-67d4-e063-6394a90a14a7",
+              "id": "b7cd7ed2-1181-4e4c-91be-4300e12ef62a",
+              "effective_time": "20261105",
+              "version": "4",
+              "openfda": {
+                "application_number": [
+                  "NDA220106"
+                ],
+                "brand_name": [
+                  "LISRAYA"
+                ],
+                "generic_name": [
+                  "BREPOCITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "5023a17b-e96a-67d4-e063-6394a90a14a7"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "CIBINQO abrocitinib ABROCITINIB ABROCITINIB MICROCRYSTALLINE CELLULOSE ANHYDROUS DIBASIC CALCIUM PHOSPHATE SODIUM STARCH GLYCOLATE TYPE A MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED TRIACETIN FERRIC OXIDE RED PFE;ABR;50 CIBINQO abrocitinib ABROCITINIB ABROCITINIB MICROCRYSTALLINE CELLULOSE ANHYDROUS DIBASIC CALCIUM PHOSPHATE SODIUM STARCH GLYCOLATE TYPE A MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED TRIACETIN FERRIC OXIDE RED PFE;ABR;100 CIBINQO abrocitinib ABROCITINIB ABROCITINIB MICROCRYSTALLINE CELLULOSE ANHYDROUS DIBASIC CALCIUM PHOSPHATE SODIUM STARCH GLYCOLATE TYPE A MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED TRIACETIN FERRIC OXIDE RED PFE;ABR;200"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action CIBINQO is a Janus kinase (JAK) inhibitor. Abrocitinib reversibly inhibits JAK1 by blocking the adenosine triphosphate (ATP) binding site. In a cell-free isolated enzyme assay, abrocitinib was selective for JAK1 over JAK2 (28-fold), JAK3 (>340-fold), and tyrosine kinase (TYK) 2 (43-fold), as well as the broader kinome. The relevance of inhibition of specific JAK enzymes to therapeutic effectiveness is not currently known. Both the parent compound and the active metabolites inhibit JAK1 activity in vitro with similar levels of selectivity."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 50 mg Tablet Bottle Label PROFESSIONAL SAMPLE-NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 63539-236-14 CIBINQO \u2122 (abrocitinib) tablets 50 mg Do not crush, split, or chew the tablets. 14 Tablets Rx only PRINCIPAL DISPLAY PANEL - 50 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 100 mg Tablet Bottle Label PROFESSIONAL SAMPLE-NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 63539-336-14 CIBINQO \u2122 (abrocitinib) tablets 100 mg Do not crush, split, or chew the tablets. 14 Tablets Rx only PRINCIPAL DISPLAY PANEL - 100 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 200 mg Tablet Bottle Label PROFESSIONAL SAMPLE-NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 63539-436-14 CIBINQO \u2122 (abrocitinib) tablets 200 mg Do not crush, split, or chew the tablets. 14 Tablets Rx only PRINCIPAL DISPLAY PANEL - 200 mg Tablet Bottle Label"
+              ],
+              "set_id": "16c12a56-4550-414b-ac9d-b785b41fea6b",
+              "id": "35616203-5825-49e5-938c-95c0ab85ad57",
+              "effective_time": "20261015",
+              "version": "7",
+              "openfda": {
+                "application_number": [
+                  "NDA213871"
+                ],
+                "brand_name": [
+                  "CIBINQO"
+                ],
+                "generic_name": [
+                  "ABROCITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "16c12a56-4550-414b-ac9d-b785b41fea6b"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Olumiant baricitinib baricitinib baricitinib Mannitol Microcrystalline Cellulose Croscarmellose Sodium Magnesium Stearate Polyvinyl Alcohol, Unspecified Titanium Dioxide Polyethylene Glycol, Unspecified Talc Soybean Lecithin Ferric Oxide Red light pink oblong Lilly;2 Olumiant baricitinib baricitinib baricitinib Mannitol Microcrystalline Cellulose Croscarmellose Sodium Magnesium Stearate Polyvinyl Alcohol, Unspecified Titanium Dioxide Polyethylene Glycol, Unspecified Talc Soybean Lecithin Ferric Oxide Red very light pink round Lilly;1 Olumiant baricitinib baricitinib baricitinib Mannitol Microcrystalline Cellulose Croscarmellose Sodium Magnesium Stearate Polyvinyl Alcohol, Unspecified Titanium Dioxide Polyethylene Glycol, Unspecified Talc Soybean Lecithin Ferric Oxide Red medium pink round Lilly;4"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Baricitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Baricitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through their pairing (e.g., JAK1/JAK2, JAK1/JAK3, JAK1/TYK2, JAK2/JAK2, JAK2/TYK2). In cell-free isolated enzyme assays, baricitinib had greater inhibitory potency at JAK1, JAK2 and TYK2 relative to JAK3. In human leukocytes, baricitinib inhibited cytokine induced STAT phosphorylation mediated by JAK1/JAK2, JAK1/JAK3, JAK1/TYK2, or JAK2/TYK2 with comparable potencies. However, the relevance of inhibition of specific JAK enzymes to therapeutic effectiveness is not currently known."
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE LABEL \u2013 OLUMIANT 2 mg 30ct Bottle Rx Only Always Dispense with Medication Guide NDC 0002-4182-30 Olumiant \u00ae (baricitinib) tablets 2 mg 30 tablets Lilly PACKAGE LABEL \u2013 OLUMIANT 2 mg 30ct Bottle",
+                "PACKAGE LABEL \u2013 OLUMIANT 1 mg 30ct Bottle Rx Only Always Dispense with Medication Guide NDC 0002-4732-30 Olumiant \u00ae (baricitinib) tablets 1 mg 30 tablets Lilly PACKAGE LABEL \u2013 OLUMIANT 1 mg 30ct Bottle",
+                "PACKAGE LABEL \u2013 OLUMIANT 4 mg 30ct Bottle Rx Only Always Dispense with Medication Guide NDC 0002-4479-30 Olumiant \u00ae (baricitinib) tablets 4 mg 30 tablets Lilly PACKAGE LABEL \u2013 OLUMIANT 4 mg 30ct Bottle"
+              ],
+              "set_id": "866e9f35-9035-4581-a4b1-75a621ab55cf",
+              "id": "de2638c7-2667-4269-94ba-265076cce008",
+              "effective_time": "20261009",
+              "version": "32",
+              "openfda": {
+                "application_number": [
+                  "NDA207924"
+                ],
+                "brand_name": [
+                  "Olumiant"
+                ],
+                "generic_name": [
+                  "BARICITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "866e9f35-9035-4581-a4b1-75a621ab55cf"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "LEQSELVI deuruxolitinib phosphate DEURUXOLITINIB PHOSPHATE DEURUXOLITINIB C;8"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Deuruxolitinib is a Janus kinase (JAK) inhibitor. JAKs mediate the signaling of a number of cytokines and growth factors that are important for hematopoiesis and immune function. JAK signaling involves recruitment of STATs (signal transducers and activators of transcription) to cytokine receptors, activation and subsequent localization of STATs to the nucleus leading to modulation of gene expression. In an in vitro kinase activity assay, deuruxolitinib had greater inhibitory potency for JAK1, JAK2 and TYK2 relative to JAK3. The relevance of inhibition of JAK enzymes to therapeutic effectiveness is not currently known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - NDC: 47335-108-06 - 60 Tablets - Carton Label 60 Tablets - Carton Label"
+              ],
+              "set_id": "a603f231-d09e-4bad-ad5e-b55f865da095",
+              "id": "4f69c6c1-ae0d-4119-9d3a-53986983f840",
+              "effective_time": "20260928",
+              "version": "14",
+              "openfda": {
+                "application_number": [
+                  "NDA217900"
+                ],
+                "brand_name": [
+                  "LEQSELVI"
+                ],
+                "generic_name": [
+                  "DEURUXOLITINIB PHOSPHATE"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "a603f231-d09e-4bad-ad5e-b55f865da095"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Cibinqo abrocitinib ABROCITINIB ABROCITINIB MICROCRYSTALLINE CELLULOSE ANHYDROUS DIBASIC CALCIUM PHOSPHATE SODIUM STARCH GLYCOLATE TYPE A MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED TRIACETIN FERRIC OXIDE RED PFE;ABR;50 Cibinqo abrocitinib ABROCITINIB ABROCITINIB MICROCRYSTALLINE CELLULOSE ANHYDROUS DIBASIC CALCIUM PHOSPHATE SODIUM STARCH GLYCOLATE TYPE A MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED TRIACETIN FERRIC OXIDE RED PFE;ABR;100 Cibinqo abrocitinib ABROCITINIB ABROCITINIB MICROCRYSTALLINE CELLULOSE ANHYDROUS DIBASIC CALCIUM PHOSPHATE SODIUM STARCH GLYCOLATE TYPE A MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED TRIACETIN FERRIC OXIDE RED PFE;ABR;200"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action CIBINQO is a Janus kinase (JAK) inhibitor. Abrocitinib reversibly inhibits JAK1 by blocking the adenosine triphosphate (ATP) binding site. In a cell-free isolated enzyme assay, abrocitinib was selective for JAK1 over JAK2 (28-fold), JAK3 (>340-fold), and tyrosine kinase (TYK) 2 (43-fold), as well as the broader kinome. The relevance of inhibition of specific JAK enzymes to therapeutic effectiveness is not currently known. Both the parent compound and the active metabolites inhibit JAK1 activity in vitro with similar levels of selectivity."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 50 mg Tablet Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 0069-0235-30 CIBINQO \u00ae (abrocitinib) tablets 50 mg Do not crush, split, or chew the tablets. 30 Tablets Rx only PRINCIPAL DISPLAY PANEL - 50 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 100 mg Tablet Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 0069-0335-30 CIBINQO \u00ae (abrocitinib) tablets 100 mg Do not crush, split, or chew the tablets. 30 Tablets Rx only PRINCIPAL DISPLAY PANEL - 100 mg Tablet Bottle Label",
+                "PRINCIPAL DISPLAY PANEL - 200 mg Tablet Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 0069-0435-30 CIBINQO \u00ae (abrocitinib) tablets 200 mg Do not crush, split, or chew the tablets. 30 Tablets Rx only PRINCIPAL DISPLAY PANEL - 200 mg Tablet Bottle Label"
+              ],
+              "set_id": "3f6d6fcd-e9f9-42c8-bfa2-bb2cfc9ed258",
+              "id": "3622e6fd-8126-42ff-bde8-a9cc6d1278de",
+              "effective_time": "20260909",
+              "version": "9",
+              "openfda": {
+                "application_number": [
+                  "NDA213871"
+                ],
+                "brand_name": [
+                  "Cibinqo"
+                ],
+                "generic_name": [
+                  "ABROCITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "3f6d6fcd-e9f9-42c8-bfa2-bb2cfc9ed258"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Ojjaara Momelotinib MOMELOTINIB DIHYDROCHLORIDE MONOHYDRATE MOMELOTINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE SODIUM STARCH GLYCOLATE TYPE A CORN SILICON DIOXIDE MAGNESIUM STEARATE PROPYL GALLATE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED TALC TITANIUM DIOXIDE FERRIC OXIDE YELLOW FERRIC OXIDE RED M;;100 Ojjaara Momelotinib MOMELOTINIB DIHYDROCHLORIDE MONOHYDRATE MOMELOTINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE SODIUM STARCH GLYCOLATE TYPE A CORN SILICON DIOXIDE MAGNESIUM STEARATE PROPYL GALLATE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED TALC TITANIUM DIOXIDE FERRIC OXIDE YELLOW FERRIC OXIDE RED M;;150 Ojjaara Momelotinib MOMELOTINIB DIHYDROCHLORIDE MONOHYDRATE MOMELOTINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE SODIUM STARCH GLYCOLATE TYPE A CORN SILICON DIOXIDE MAGNESIUM STEARATE PROPYL GALLATE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED TALC TITANIUM DIOXIDE FERRIC OXIDE YELLOW FERRIC OXIDE RED M;;200"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Momelotinib is an inhibitor of wild type Janus Kinase 1 and 2 (JAK1/JAK2) and mutant JAK2 V617F , which contribute to signaling of a number of cytokines and growth factors that are important for hematopoiesis and immune function. Momelotinib and its major human circulating metabolite, M21, have higher inhibitory activity for JAK2 compared to JAK3 and tyrosine kinase 2 (TYK2). Momelotinib and M21 additionally inhibit activin A receptor type 1 (ACVR1), also known as activin receptor like kinase 2 (ALK2), which produces subsequent inhibition of liver hepcidin expression and increased iron availability resulting in increased red blood cell production. MF is a myeloproliferative neoplasm associated with constitutive activation and dysregulated JAK signaling that contributes to inflammation and hyperactivation of ACVR1. JAK signaling recruits and activates STAT (signal transducers and activation of transcription) proteins resulting in nuclear localization and subsequent regulation of gene transcription."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINICPAL DISPLAY PANEL NDC 81864-103-30 Ojjaara (momelotinib)tablets 100 mg Rx Only GSK 30 Tablets Each tablet contains 100 mg of momelotinib equivalent to 121.94 mg of momelotinib dihydrochloride monohydrate. Swallow tablets whole. Do not cut, crush, or chew tablets. Store at 20\u00b0C to 25\u00b0C (68\u00b0F to 77\u00b0F); Excursions permitted between 15\u00b0C to 30\u00b0C (59\u00b0F to 86\u00b0F) (see USP Controlled Room Temperature). Dispense and store in original bottle with desiccant to protect from moisture. Do not accept if safety seal under cap is missing or broken. Recommended dosage: See Prescribing Information Keep out of reach of children. For current patient information visit epi-pla.org Trademarks owned or licensed by GSK. Mfd for: GSK Durham, NC 27701 Made in Sweden \u00a92026 GSK or licensor. Rev. 6/26 2000019901 Ojjaarra 100 mg tablet 30 count label",
+                "PRINICPAL DISPLAY PANEL NDC 81864-102-30 Ojjaara (momelotinib)tablets 150 mg Rx Only GSK 30 Tablets Each tablet contains 150 mg of momelotinib equivalent to 182.91 mg of momelotinib dihydrochloride monohydrate. Swallow tablets whole. Do not cut, crush, or chew tablets. Store at 20\u00b0C to 25\u00b0C (68\u00b0F to 77\u00b0F); Excursions permitted between 15\u00b0C to 30\u00b0C (59\u00b0F to 86\u00b0F) (see USP Controlled Room Temperature). Dispense and store in original bottle with desiccant to protect from moisture. Do not accept if safety seal under cap is missing or broken. Recommended dosage: See Prescribing Information Keep out of reach of children. For current patient information visit epi-pla.org Trademarks owned or licensed by GSK. Mfd for: GSK Durham, NC 27701 Made in Sweden \u00a92026 GSK or licensor. Rev. 6/26 2000019902 Ojjaara 150 mg tablet 30 count label",
+                "PRINICPAL DISPLAY PANEL NDC 81864-101-30 Ojjaara (momelotinib) t ablets 200 mg Rx Only GSK 30 Tablets Each tablet contains 200 mg of momelotinib is equivalent to 243.88 mg of momelotinib dihydrochloride monohydrate. Swallow tablets whole. Do not cut, crush, or chew tablets. Store at 20\u00b0C to 25\u00b0C (68\u00b0F to 77\u00b0F); Excursions permitted between 15\u00b0C to 30\u00b0C (59\u00b0F to 86\u00b0F) (see USP Controlled Room Temperature). Dispense and store in original bottle with desiccant to protect from moisture. Do not accept if safety seal under cap is missing or broken. Recommended dosage: See Prescribing Information Keep out of reach of children. For current patient information visit epi-pla.org Trademarks owned or licensed by GSK. Mfd for: GSK Durham, NC 27701 Made in Sweden \u00a92026 GSK or licensor. Rev. 6/26 2000019903 Ojjaara 200 mg tablet 30 count label"
+              ],
+              "set_id": "4a672fd1-eb7b-4aa9-9b23-845e4b5dc400",
+              "id": "3921e23f-5c82-4e00-9611-f017ff57c06e",
+              "effective_time": "20260720",
+              "version": "9",
+              "openfda": {
+                "application_number": [
+                  "NDA216873"
+                ],
+                "brand_name": [
+                  "Ojjaara"
+                ],
+                "generic_name": [
+                  "MOMELOTINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "4a672fd1-eb7b-4aa9-9b23-845e4b5dc400"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "OPZELURA ruxolitinib RUXOLITINIB PHOSPHATE RUXOLITINIB CETYL ALCOHOL DIMETHICONE 350 EDETATE DISODIUM GLYCERYL STEARATE SE LIGHT MINERAL OIL MEDIUM-CHAIN TRIGLYCERIDES METHYLPARABEN PHENOXYETHANOL PHOSPHORIC ACID POLYETHYLENE GLYCOL 200 POLYSORBATE 20 PROPYLENE GLYCOL PROPYLPARABEN STEARYL ALCOHOL WATER WHITE PETROLATUM XANTHAN GUM"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Ruxolitinib, a Janus kinase (JAK) inhibitor, inhibits JAK1 and JAK2 which mediate the signaling of a number of cytokines and growth factors that are important for hematopoiesis and immune function. JAK signaling involves recruitment of STATs (signal transducers and activators of transcription) to cytokine receptors, activation and subsequent localization of STATs to the nucleus leading to modulation of gene expression. The relevance of inhibition of specific JAK enzymes to therapeutic effectiveness is not currently known."
+              ],
+              "package_label_principal_display_panel": [
+                "100 g Carton Label Opzelura \u00ae (ruxolitinib) cream 1.5% For Topical Use Only. NDC 50881-007-07 100 g Rx only OPZELURA (ruxolitinib) cream 1.5% - 100 g Carton Label",
+                "100 g Tube Label Opzelura \u00ae (ruxolitinib) cream 1.5% For Topical Use Only. NDC 50881-007-07 100 g Rx only OPZELURA (ruxolitinib) cream 1.5% - 100 g Tube Label",
+                "60 g Carton Label Opzelura \u00ae (ruxolitinib) cream 1.5% For Topical Use Only. NDC 50881-007-05 60 g Rx only OPZELURA (ruxolitinib) cream 1.5% - 60 g Carton Label",
+                "60 g Tube Label Opzelura \u00ae (ruxolitinib) cream 1.5% For Topical Use Only. NDC 50881-007-05 60 g Rx only OPZELURA (ruxolitinib) cream 1.5% - 60 g Tube Label",
+                "5 g Carton Label - Sample Opzelura \u00ae (ruxolitinib) cream 1.5% Sample - Topical Use Only. NDC 50881-007-04 5 g Rx only OPZELURA (ruxolitinib) cream 1.5% Sample - 5 g Carton Label",
+                "5 g Tube Label - Sample Opzelura \u00ae (ruxolitinib) cream 1.5% Sample - Topical Use Only. NDC 50881-007-04 5 g Rx only OPZELURA (ruxolitinib) cream 1.5% Sample - 5 g Tube Label",
+                "3 g Carton Label - Sample Opzelura \u00ae (ruxolitinib) cream 1.5% Sample - Topical Use Only. NDC 50881-007-14 3 g Rx only OPZELURA (ruxolitinib) cream 1.5% Sample - 3 g Carton Label",
+                "3 g Tube Label - Sample Opzelura \u00ae (ruxolitinib) cream 1.5% Sample - Topical Use Only. NDC 50881-007-14 3 g Rx only OPZELURA (ruxolitinib) cream 1.5% Sample - 3 g Tube Label"
+              ],
+              "set_id": "24da5509-6631-4795-9d42-273faecd08e7",
+              "id": "af30042b-ecb2-4e8b-82be-117685dff4ed",
+              "effective_time": "20260630",
+              "version": "14",
+              "openfda": {
+                "application_number": [
+                  "NDA215309"
+                ],
+                "brand_name": [
+                  "OPZELURA"
+                ],
+                "generic_name": [
+                  "RUXOLITINIB"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "spl_set_id": [
+                  "24da5509-6631-4795-9d42-273faecd08e7"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SOTYKTU deucravacitinib DEUCRAVACITINIB DEUCRAVACITINIB ANHYDROUS LACTOSE CROSCARMELLOSE SODIUM HYPROMELLOSE ACETATE SUCCINATE 06081224 (3 MM2/S) MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SILICON DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED TALC FERRIC OXIDE RED FERRIC OXIDE YELLOW biconvex BMS895;6mg"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Deucravacitinib is an inhibitor of tyrosine kinase 2 (TYK2). TYK2 is a member of the Janus kinase (JAK) family. Deucravacitinib binds to the regulatory domain of TYK2, stabilizing an inhibitory interaction between the regulatory and the catalytic domains of the enzyme. This results in allosteric inhibition of receptor-mediated activation of TYK2 and its downstream activation of Signal Transducers and Activators of Transcription (STATs) as shown in cell-based assays. JAK kinases, including TYK2, function as pairs of homo- or heterodimers in the JAK-STAT pathways. TYK2 pairs with JAK1 to mediate multiple cytokine pathways and also pairs with JAK2 to transmit signals as shown in cell-based assays. The precise mechanism linking inhibition of TYK2 enzyme to treatment of moderate-to-severe plaque psoriasis or active psoriatric arthritis is not currently known."
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL NDC 0003-0895-11 30 Tablets SOTYKTU TM (deucravacitinib) tablets 6 mg Rx only Bristol Myers Squibb deucravacitinib-principal-display-panel-label.jpg"
+              ],
+              "set_id": "ff4d7258-5068-4cdf-9692-8cae04c3198e",
+              "id": "73204bef-9921-40ed-9230-ba35953c99c4",
+              "effective_time": "20260630",
+              "version": "3",
+              "openfda": {
+                "application_number": [
+                  "NDA214958"
+                ],
+                "brand_name": [
+                  "SOTYKTU"
+                ],
+                "generic_name": [
+                  "DEUCRAVACITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "ff4d7258-5068-4cdf-9692-8cae04c3198e"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Litfulo ritlecitinib RITLECITINIB TOSYLATE RITLECITINIB MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE CROSPOVIDONE, UNSPECIFIED GLYCERYL DIBEHENATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE FERRIC OXIDE YELLOW FD&C BLUE NO. 1 Body Cap RCB;50;Pfizer"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action LITFULO is a kinase inhibitor. Ritlecitinib irreversibly inhibits Janus kinase 3 (JAK3) and the tyrosine kinase expressed in hepatocellular carcinoma (TEC) kinase family by blocking the adenosine triphosphate (ATP) binding site. In cellular settings, ritlecitinib inhibits cytokine induced STAT phosphorylation mediated by JAK3-dependent receptors. Additionally, ritlecitinib inhibits signaling of immune receptors dependent on TEC kinase family members. The relevance of inhibition of specific JAK or TEC family enzymes to therapeutic effectiveness is not currently known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 50 mg Capsule Bottle Label Sample PROFESSIONAL SAMPLE \u2013 NOT FOR SALE ALWAYS DISPENSE WITH MEDICATION GUIDE NDC 63539-334-28 Pfizer Litfulo\u2122 (ritlecitinib) capsules 50 mg* Do not crush, split, or chew the capsules Do not eat the desiccant. 28 Capsules Rx only PRINCIPAL DISPLAY PANEL - 50 mg Capsule Bottle Label Sample"
+              ],
+              "set_id": "1882f799-61b0-4813-965a-4910c4ae419c",
+              "id": "6845750b-223c-45ae-bdf3-848d9cef0098",
+              "effective_time": "20260617",
+              "version": "3",
+              "openfda": {
+                "application_number": [
+                  "NDA215830"
+                ],
+                "brand_name": [
+                  "Litfulo"
+                ],
+                "generic_name": [
+                  "RITLECITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "1882f799-61b0-4813-965a-4910c4ae419c"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Litfulo ritlecitinib RITLECITINIB TOSYLATE RITLECITINIB CROSPOVIDONE, UNSPECIFIED GLYCERYL DIBEHENATE LACTOSE MONOHYDRATE MICROCRYSTALLINE CELLULOSE HYPROMELLOSE, UNSPECIFIED FD&C BLUE NO. 1 TITANIUM DIOXIDE FERRIC OXIDE YELLOW body cap RCB;50;Pfizer"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action LITFULO is a kinase inhibitor. Ritlecitinib irreversibly inhibits Janus kinase 3 (JAK3) and the tyrosine kinase expressed in hepatocellular carcinoma (TEC) kinase family by blocking the adenosine triphosphate (ATP) binding site. In cellular settings, ritlecitinib inhibits cytokine induced STAT phosphorylation mediated by JAK3-dependent receptors. Additionally, ritlecitinib inhibits signaling of immune receptors dependent on TEC kinase family members. The relevance of inhibition of specific JAK or TEC family enzymes to therapeutic effectiveness is not currently known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 50 mg Capsule Bottle Label ALWAYS DISPENSE WITH MEDICATION GUIDE Pfizer NDC 0069-0334-28 Litfulo\u2122 (ritlecitinib) capsules 50 mg* Do not crush, split, or chew the capsules. Do not eat the desiccant. 28 Capsules Rx only PRINCIPAL DISPLAY PANEL - 50 mg Capsule Bottle Label"
+              ],
+              "set_id": "6b2f9446-fb23-4741-b73a-5a2f993733c3",
+              "id": "d428acbb-25ff-407a-bf82-167e29901f74",
+              "effective_time": "20260617",
+              "version": "6",
+              "openfda": {
+                "application_number": [
+                  "NDA215830"
+                ],
+                "brand_name": [
+                  "Litfulo"
+                ],
+                "generic_name": [
+                  "RITLECITINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "6b2f9446-fb23-4741-b73a-5a2f993733c3"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

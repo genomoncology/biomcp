@@ -547,6 +547,7 @@ crates/biomcp-types/src/drug/fda.rs::DrugFdaSupplementPurpose.Unavailable.messag
 crates/biomcp-types/src/drug/header.rs::DrugHeader | section-holder | a drug search row or selected identity: BioData's DrugIdentity, with its namespace named source, beside BioMCP's name choice and match
 crates/biomcp-types/src/drug/header.rs::DrugHeader.currency_notice | BioMCP's warning that DailyMed lists a newer version of this openFDA label
 crates/biomcp-types/src/drug/header.rs::DrugHeader.matched_sentence | the label sentence BioMCP found holding the searched mechanism wording: a text window over the label it read
+crates/biomcp-types/src/drug/header.rs::LabelNameStatus | match | whether the openFDA search row has a display name after BioMCP checks the name fields and marked product text
 crates/biomcp-types/src/drug/header_source.rs::IdentityKeys | envelope | serde's reader for the identity keys of a header; it holds no fields
 crates/biomcp-types/src/drug/history.rs::DrugLabelHistory | aggregate | an answer BioMCP computes by reading
 crates/biomcp-types/src/drug/history.rs::DrugLabelHistory.answer | BioMCP's own statement of what the label versions it read establish

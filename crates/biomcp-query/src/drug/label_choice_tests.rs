@@ -18,6 +18,7 @@ fn label(
         matched_name: None,
         matched_sentence: None,
         currency_notice: None,
+        name_status: None,
         application_type_status: None,
         identity: {
             let mut record = biodata::DrugIdentity::new(

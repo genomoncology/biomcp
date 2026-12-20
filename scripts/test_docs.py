@@ -247,6 +247,14 @@ def build_fixture(root):
 
 
 class DocsContracts(unittest.TestCase):
+    def test_cli_skill_description(self):
+        skill = (ROOT / "skills/SKILL.md").read_text()
+        description = re.search(r"^description: (.+)$", skill.split("---")[1], re.M)[1]
+        for term in ("genes", "variants", "drugs", "diseases", "literature", "clinical trials",
+                     "FDA regulatory tables", "labels", "approvals"):
+            with self.subTest(term=term):
+                self.assertIn(term, description)
+
     def make_root(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

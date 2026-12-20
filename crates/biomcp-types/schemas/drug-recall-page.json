@@ -257,7 +257,7 @@
           "x-required-component": "drugsfda"
         },
         "application_type": {
-          "description": "Application type (e.g. nda,bla excludes ANDA).\nOn openFDA labels, matching labels with no application numbers follow marked not-stated.",
+          "description": "Application type. nda,bla excludes ANDA.\nopenFDA labels lacking application numbers follow marked not-stated.",
           "items": {
             "$ref": "#/$defs/Reply_LabelApplicationType"
           },
@@ -346,7 +346,7 @@
         },
         "indication": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results.",
+          "description": "Exact openFDA Indications and Usage or EMA indication and disease area text. No synonyms. Names narrow results.",
           "x-required-component": [
             "openfda-label",
             "ema"
@@ -386,12 +386,12 @@
         },
         "mechanism_of_action": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Exact Mechanism of Action wording (no synonyms or class inference).",
+          "description": "Match exact wording, without synonyms or class inference.\n\"Janus kinase\" misses Jakafi, whose label says \"Janus Associated Kinases\".",
           "x-required-component": "openfda-label"
         },
         "name_selector": {
           "$ref": "#/$defs/Reply_DrugNameSelector",
-          "description": "ChEMBL name to match. Default: preferred name.",
+          "description": "ChEMBL name field. Default: preferred.",
           "x-required-component": "chembl"
         },
         "name_snapshot": {
@@ -403,7 +403,7 @@
               "type": "null"
             }
           ],
-          "description": "Reuse the first page’s name token with unchanged filters."
+          "description": "First-page name token. Keep filters unchanged."
         },
         "offset": {
           "default": 0,
@@ -421,7 +421,7 @@
               "type": "null"
             }
           ],
-          "description": "First WHO prequalification date (inclusive YYYY[-MM[-DD]]).",
+          "description": "Earliest prequalification (inclusive YYYY[-MM[-DD]]).",
           "x-required-component": "who-pq"
         },
         "prequalified_to": {
@@ -433,7 +433,7 @@
               "type": "null"
             }
           ],
-          "description": "Last WHO prequalification date (inclusive YYYY[-MM[-DD]]).",
+          "description": "Latest prequalification (inclusive YYYY[-MM[-DD]]).",
           "x-required-component": "who-pq"
         },
         "presentations": {
@@ -443,7 +443,7 @@
         },
         "query": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).\nOptional for safety communications or with recall, WHO, label, applicant or approval date filters.\nLabels and Drugs@FDA try exact names then words; labels also search text.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
+          "description": "Name or text. FDA signals search reports, withdrawals search indications or dates (YYYY[-MM[-DD]]).\nOptional for safety communications or with recall, WHO, label, applicant or approval filters.\nLabels and Drugs@FDA try exact names, then words.\nText search covers the whole label and cannot be limited to the boxed warning.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
           "x-positional": 0
         },
         "reason": {
@@ -501,7 +501,7 @@
         },
         "therapeutic_area": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "WHO therapeutic area; whole words, case-insensitive (e.g. Oncology).",
+          "description": "Therapeutic area, whole words ignoring case.",
           "x-required-component": "who-pq"
         }
       },

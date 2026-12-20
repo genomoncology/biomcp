@@ -136,3 +136,59 @@ fn usage_parses(root: &Command, saved: &Command, line: &str) -> Result<(), Strin
         .map(|_| ())
         .map_err(|error| error.kind().to_string())
 }
+
+#[test]
+fn skills_route_signs_to_diseases() -> Check {
+    for path in [
+        "skills/SKILL.md",
+        "crates/biomcp/src/skill/biomcp-research/SKILL.md",
+    ] {
+        let skill = fs::read_to_string(root().join(path))?;
+        assert!(
+            skill.lines().any(|line| {
+                line.contains("search phenotype TEXT")
+                    && line
+                        .contains("search disease --source hpo --phenotype HP:… --phenotype HP:…")
+                    && line.contains("all")
+                    && line.contains("genes")
+            }),
+            "{path}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn drug_search_explains_label_limits() -> Check {
+    let parser = super::root().map_err(|_| "command grammar unavailable")?;
+    let help = crate::help::reference(&parser)?;
+    let drug = help
+        .commands
+        .iter()
+        .find(|entry| entry.command == ["search", "drug"])
+        .ok_or("missing search drug")?;
+    let arguments = drug
+        .arguments
+        .iter()
+        .map(|arg| format!("{} {}", arg.name, arg.description))
+        .collect::<Vec<_>>()
+        .join(" ");
+    for text in [
+        arguments,
+        fs::read_to_string(root().join("site/src/content/docs/user-guide/drug.mdx"))?,
+    ] {
+        let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+        for phrase in [
+            "whole label",
+            "cannot be limited to the boxed warning",
+            "--mechanism-of-action",
+            "exact wording",
+            "Janus kinase",
+            "Jakafi",
+            "Janus Associated Kinases",
+        ] {
+            assert!(text.contains(phrase), "missing {phrase}");
+        }
+    }
+    Ok(())
+}

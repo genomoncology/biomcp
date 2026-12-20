@@ -288,6 +288,20 @@ fn defaults(section: Option<PhenotypeSection>) -> (PhenotypeSource, u32) {
     }
 }
 impl PhenotypeSearch {
+    /// Look up one literal sign using the default Monarch page.
+    pub fn from_text(text: &str) -> Result<Self, QueryInvalid> {
+        SearchFields {
+            text: text.into(),
+            source: monarch(),
+            limit: five(),
+            offset: 0,
+            group: None,
+            metric: None,
+            search_mode: None,
+        }
+        .try_into()
+    }
+
     /// Literal caller text without normalization.
     pub fn text(&self) -> &str {
         &self.0.text

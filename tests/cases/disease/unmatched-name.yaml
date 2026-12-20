@@ -65,7 +65,7 @@
         "/result/items": {
           "count": 0
         },
-        "/sources/0/notices/0/message": "No disease concept matched \"limbic-predominant age-related TDP-43 encephalopathy\": no term in MONDO, DOID or NCIT has that name, synonym or ID. Disease search matches term names, synonyms and IDs, not description text."
+        "/sources/0/notices/0/message": "No disease concept matched \"limbic-predominant age-related TDP-43 encephalopathy\": no term in MONDO, DOID or NCIT has that name, synonym or ID. Disease search matches term names, synonyms and IDs, not description text. For signs or symptoms, use search phenotype TEXT for each sign to get HPO IDs, then search disease --source hpo --phenotype HP:… --phenotype HP:… for diseases annotated with all of them and their genes."
       }
     }
   ]

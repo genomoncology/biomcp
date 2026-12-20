@@ -1,0 +1,26 @@
+feature: disease-ols
+story: When a list of signs matches no disease name, start with one sign and explain how to combine HPO IDs.
+live_check: public
+replay: disease/signs
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [search, disease, "limb-girdle weakness, high creatine kinase and cardiomyopathy"]
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/0/message: &notice 'No disease concept matched "limb-girdle weakness, high creatine kinase and cardiomyopathy": no term in MONDO, DOID or NCIT has that name, synonym or ID. Disease search matches term names, synonyms and IDs, not description text. For signs or symptoms, use search phenotype TEXT for each sign to get HPO IDs, then search disease --source hpo --phenotype HP:… --phenotype HP:… for diseases annotated with all of them and their genes.'
+      /next/0/args: {includes_all_of: [search, phenotype, limb-girdle weakness]}
+  - mcp_call:
+      name: disease
+      arguments:
+        action: search
+        search:
+          text: "limb-girdle weakness, high creatine kinase and cardiomyopathy"
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/0/message: *notice
+      /next/0/name: phenotype
+      /next/0/arguments/action: search
+      /next/0/arguments/search/query: limb-girdle weakness

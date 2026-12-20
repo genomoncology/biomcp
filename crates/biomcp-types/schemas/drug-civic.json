@@ -1532,6 +1532,18 @@
           ],
           "description": "Exact name choice, ranking rule and bounded alternative commands; omitted for native ID calls."
         },
+        "name_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LabelNameStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Present only on openFDA label search rows without a stated drug name.",
+          "x-kept": true
+        },
         "route": {
           "description": "Routes of administration the record states, such as ORAL or TOPICAL, as published.",
           "items": {
@@ -2197,6 +2209,13 @@
     },
     "Reply_LabelApplicationTypeStatus": {
       "description": "Whether openFDA stated an application type for a label kept by an application-type filter.",
+      "enum": [
+        "not-stated"
+      ],
+      "type": "string"
+    },
+    "Reply_LabelNameStatus": {
+      "description": "Why a label search row has no display name.",
       "enum": [
         "not-stated"
       ],

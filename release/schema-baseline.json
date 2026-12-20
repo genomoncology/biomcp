@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "status": "release-candidate",
-  "source_commit": "7ed9b87314f344e11f045f02e34865a3f1727eb3",
+  "source_commit": "30b081803d5f46d58dfce1b9e394b8cd2e676470",
   "archive": "schema-baseline.tar.gz",
-  "sha256": "92f59c57531100c8fa09a1182186d538c01516a15b3afc24817e08a2ed8de135",
+  "sha256": "324b43df5b26de67851b91b707754ead06ff4d6a34c85f1611afdf71277bb680",
   "schemas": [
     "accession-base.json",
     "accession.json",
@@ -337,5 +337,5 @@
     "vrs-id.json",
     "wikipathways-sync.json"
   ],
-  "recut_from": "ffc5c4d90f89877f9d000c323fc7fcd10c494d42"
+  "recut_from": "7ed9b87314f344e11f045f02e34865a3f1727eb3"
 }

@@ -2130,6 +2130,7 @@ One source candidate, without authorization, targets, label text or interactions
 | `matched_sentence` | [Reply_Text](#reply_text) | The label sentence holding the searched mechanism wording; openFDA label mechanism searches only. Optional. |
 | `name` | [Reply_Text](#reply_text) | Drug or product name as displayed by the publisher. Optional. |
 | `name_resolution` | [Reply_DrugNameResolution](#reply_drugnameresolution) or null | Exact name choice, ranking rule and bounded alternative commands; omitted for native ID calls. Optional. |
+| `name_status` | [Reply_LabelNameStatus](#reply_labelnamestatus) or null | Present only on openFDA label search rows without a stated drug name. Optional. |
 | `route` | list of [Reply_Text](#reply_text) | Routes of administration the record states, such as ORAL or TOPICAL, as published. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) | The single source responsible for this header. |
 | `type` | [Reply_Text](#reply_text) or null | Publisher's category for this kind of drug record. Optional. |
@@ -2718,7 +2719,7 @@ Search one drug source. Recalls take a name or firm, classification, status, rea
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `applicant` | [Reply_Text](#reply_text) or null | Case-insensitive sponsor_name prefix; drug name narrows results. Optional. |
-| `application_type` | list of [Reply_LabelApplicationType](#reply_labelapplicationtype) | Application type (e.g. nda,bla excludes ANDA).<br />On openFDA labels, matching labels with no application numbers follow marked not-stated. Optional. |
+| `application_type` | list of [Reply_LabelApplicationType](#reply_labelapplicationtype) | Application type. nda,bla excludes ANDA.<br />openFDA labels lacking application numbers follow marked not-stated. Optional. |
 | `approved_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest original_approval (inclusive YYYY[-MM[-DD]]). Without name/applicant, lists all in range, newest first. Optional. |
 | `approved_to` | [Reply_PartialDate](#reply_partialdate) or null | Latest original_approval (inclusive YYYY[-MM[-DD]]). Optional. |
 | `classification` | [Reply_DrugRecallClassification](#reply_drugrecallclassification) or null | FDA recall classification. Optional. |
@@ -2726,24 +2727,24 @@ Search one drug source. Recalls take a name or firm, classification, status, rea
 | `device` | [Reply_Text](#reply_text) or null | Presentation device (ignores case). Optional. |
 | `exact_term` | boolean | Use typed text only (no drug-name widening). Optional. |
 | `firm` | [Reply_Text](#reply_text) or null | Exact phrase in recall firm name. Optional. |
-| `indication` | [Reply_Text](#reply_text) | Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results. Optional. |
+| `indication` | [Reply_Text](#reply_text) | Exact openFDA Indications and Usage or EMA indication and disease area text. No synonyms. Names narrow results. Optional. |
 | `initiated_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest recall initiation day, inclusive (YYYY-MM-DD). Optional. |
 | `initiated_to` | [Reply_PartialDate](#reply_partialdate) or null | Latest recall initiation day, inclusive (YYYY-MM-DD). Optional. |
 | `limit` | integer (uint32) | Rows per page (Purple Book summaries return all rows). Optional. |
-| `mechanism_of_action` | [Reply_Text](#reply_text) | Exact Mechanism of Action wording (no synonyms or class inference). Optional. |
-| `name_selector` | [Reply_DrugNameSelector](#reply_drugnameselector) | ChEMBL name to match. Default: preferred name. Optional. |
-| `name_snapshot` | [Reply_Text](#reply_text) or null | Reuse the first page’s name token with unchanged filters. Optional. |
+| `mechanism_of_action` | [Reply_Text](#reply_text) | Match exact wording, without synonyms or class inference.<br />"Janus kinase" misses Jakafi, whose label says "Janus Associated Kinases". Optional. |
+| `name_selector` | [Reply_DrugNameSelector](#reply_drugnameselector) | ChEMBL name field. Default: preferred. Optional. |
+| `name_snapshot` | [Reply_Text](#reply_text) or null | First-page name token. Keep filters unchanged. Optional. |
 | `offset` | integer (uint32) | Rows to skip (Purple Book: presentation rows only). Optional. |
-| `prequalified_from` | [Reply_PartialDate](#reply_partialdate) or null | First WHO prequalification date (inclusive YYYY[-MM[-DD]]). Optional. |
-| `prequalified_to` | [Reply_PartialDate](#reply_partialdate) or null | Last WHO prequalification date (inclusive YYYY[-MM[-DD]]). Optional. |
+| `prequalified_from` | [Reply_PartialDate](#reply_partialdate) or null | Earliest prequalification (inclusive YYYY[-MM[-DD]]). Optional. |
+| `prequalified_to` | [Reply_PartialDate](#reply_partialdate) or null | Latest prequalification (inclusive YYYY[-MM[-DD]]). Optional. |
 | `presentations` | boolean | Return presentation rows, as do --strength and --device. Optional. |
-| `query` | [Reply_Text](#reply_text) | Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).<br />Optional for safety communications or with recall, WHO, label, applicant or approval date filters.<br />Labels and Drugs@FDA try exact names then words; labels also search text.<br />Recall aliases keep display names.<br />Safety communications match titles, linked names and text.<br />Zero matches does not establish that FDA issued no communication about this drug.<br />FDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications Optional. |
+| `query` | [Reply_Text](#reply_text) | Name or text. FDA signals search reports, withdrawals search indications or dates (YYYY[-MM[-DD]]).<br />Optional for safety communications or with recall, WHO, label, applicant or approval filters.<br />Labels and Drugs@FDA try exact names, then words.<br />Text search covers the whole label and cannot be limited to the boxed warning.<br />Recall aliases keep display names.<br />Safety communications match titles, linked names and text.<br />Zero matches does not establish that FDA issued no communication about this drug.<br />FDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications Optional. |
 | `reason` | [Reply_Text](#reply_text) or null | Recall reason phrase. Optional. |
 | `sort` | [Reply_DrugFdaSort](#reply_drugfdasort) or null | Drugs@FDA order: newest (latest submission, incl. supplements) or original-approval; recent first, undated last. Default: FDA order. Optional. |
 | `source` | [Reply_DrugSource](#reply_drugsource) | Drug source. An empty name search may retry names from other sources. Optional. |
 | `status` | [Reply_Text](#reply_text) or null | Literal recall status. Optional. |
 | `strength` | [Reply_Text](#reply_text) or null | Presentation strength (ignores case and spaces). Optional. |
-| `therapeutic_area` | [Reply_Text](#reply_text) | WHO therapeutic area; whole words, case-insensitive (e.g. Oncology). Optional. |
+| `therapeutic_area` | [Reply_Text](#reply_text) | Therapeutic area, whole words ignoring case. Optional. |
 
 ### Reply_DrugSection
 
@@ -3600,6 +3601,12 @@ Type: string.
 Publisher record supplying one listed label version.
 
 Values: `drugsfda`, `dailymed`.
+
+### Reply_LabelNameStatus
+
+Why a label search row has no display name.
+
+Values: `not-stated`.
 
 ### Reply_LabelVersion
 

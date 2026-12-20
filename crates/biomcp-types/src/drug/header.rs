@@ -7,6 +7,14 @@ use super::{DrugNameMatch, DrugNameResolution, DrugSource};
 use biodata::{DrugId, DrugIdentity, DrugIdentityLevel, Text};
 use serde::{Deserialize, Serialize};
 
+biodata::wire_enum! {
+    /// Why a label search row has no display name.
+    LabelNameStatus {
+        /// Neither openFDA nor a marked product name on the label supplied a name.
+        NotStated => "not-stated"
+    }
+}
+
 /// One source candidate, without authorization, targets, label text or interactions.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -28,6 +36,10 @@ pub struct DrugHeader {
     /// DailyMed currency warning for this openFDA search row.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub currency_notice: Option<Box<str>>,
+    /// Present only on openFDA label search rows without a stated drug name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-kept" = true)))]
+    pub name_status: Option<LabelNameStatus>,
     /// Application-type state on an openFDA label row kept under `--application-type` because
     /// openFDA omitted its application numbers; omitted on confirmed rows and other searches.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -52,6 +64,7 @@ impl DrugHeader {
             matched_name: None,
             matched_sentence: None,
             currency_notice: None,
+            name_status: None,
             application_type_status: None,
         }
     }

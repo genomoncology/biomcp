@@ -18,6 +18,8 @@ A drug record uses its source’s identifier. Add `--source` to select a publish
 
 <CommandTable entity="drug" />
 
+With `--source openfda-label`, label text search covers the whole label and cannot be limited to the boxed warning. The `--mechanism-of-action` filter matches exact wording in the Mechanism of Action section. For example, "Janus kinase" misses Jakafi because its label says "Janus Associated Kinases".
+
 ## Sections of get drug
 
 See [get drug](/reference/commands/get-drug/#sections) for supported sections, and [entities](/reference/entities/) for related commands.

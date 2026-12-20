@@ -8,7 +8,7 @@ reader: A BioMCP user checking one data source
 sidebar:
   label: openfda-label
 kind: reference
-verified: 2026-12-19
+verified: 2026-12-20
 ---
 
 import Example from '../../../components/Example.astro';
@@ -48,7 +48,7 @@ When the openFDA name or application index misses a drug label, BioMCP can use D
 
 ### Search and names
 
-openFDA label search first tries exact brand and generic fields, then word matches, then indication wording, then other label text. The first field query with [native](/concepts/glossary/#native) results supplies every page and its total. A source match need not be the complete product name; `matched_name` records complete name matches separately.
+openFDA label search first tries exact brand and generic fields, then word matches, then indication wording, then other label text. Text search covers the whole label and cannot be limited to the boxed warning. The first field query with [native](/concepts/glossary/#native) results supplies every page and its total. A source match need not be the complete product name; `matched_name` records complete name matches separately.
 
 Display names use the first brand or generic value. A label without either, which openFDA leaves for some labels, takes the leading words of its own product data only where a display panel text prints them whole, ended by an opening parenthesis with at most one ® or ™ directly before it, by ® or ™ directly before `NDC`, or as the whole of that text. The indications section is never read, because it names the drug family, such as ZYPREXA for ZYPREXA Zydis. A plain-text (R) or (TM) reads as ® or ™, not as an opening parenthesis.
 
@@ -56,7 +56,9 @@ Known limits: a name can drop a salt the panel prints after the parenthesis, suc
 
 `search drug --indication "pancreatic cancer" --source openfda-label` searches only the label's native `indications_and_usage` field. It preserves the phrase without disease synonym expansion or clinical inference. An optional name query further narrows that same search. Results remain SPL label identities in source order, with the source total; follow `get drug` and the label section to read the original wording. Drugs@FDA does not support this filter.
 
-`search drug --mechanism-of-action "Janus kinase" --source openfda-label` searches only the label's native `mechanism_of_action` field for those words, as openFDA matches a phrase, in any letter case. BioMCP adds no synonyms and does not decide which drugs belong to a class: a label that words the mechanism differently, such as "Janus Associated Kinases", is not returned, and a label that mentions the words in passing, such as an interferon label naming Janus kinase 1 in its signaling cascade, is.
+`search drug --mechanism-of-action "Janus kinase" --source openfda-label` searches only the label's native `mechanism_of_action` field for those words, as openFDA matches a phrase, in any letter case. BioMCP adds no synonyms and does not decide which drugs belong to a class: Jakafi is missing from these results because its label says "Janus Associated Kinases", and a label that mentions the words in passing, such as an interferon label naming Janus kinase 1 in its signaling cascade, is.
+
+A row with no name in openFDA or marked product name on the label carries `name_status: "not-stated"`. Use its set ID to open the label.
 
 Each row's `matched_sentence` quotes the first sentence of that field holding the words, so a reader can judge each match; it is absent when openFDA matched the words across a sentence end. `--application-type nda,bla` keeps labels whose openFDA `application_number` starts with NDA or BLA and leaves out other application types such as generics (ANDA). When openFDA also holds matching labels with no application numbers at all, BioMCP lists them after the confirmed rows marked `application_type_status: "not-stated"`, without inferring their application type, and counts the two groups separately in `application_type_matched` and `application_type_not_stated`. It narrows any openFDA label search. openFDA fills its own pharmacologic class fields (`pharm_class_epc`, `pharm_class_moa`) on fewer than half of NDA and BLA labels, so BioMCP does not search them.
 

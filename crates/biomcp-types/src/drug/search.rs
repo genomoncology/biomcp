@@ -65,9 +65,10 @@ pub struct DrugSearch(SearchFields);
 #[serde(deny_unknown_fields)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct SearchFields {
-    /// Drug name or text. FDA signals match report text. FDA withdrawals match indications or dates (YYYY[-MM[-DD]]).
-    /// Optional for safety communications or with recall, WHO, label, applicant or approval date filters.
-    /// Labels and Drugs@FDA try exact names then words; labels also search text.
+    /// Name or text. FDA signals search reports, withdrawals search indications or dates (YYYY[-MM[-DD]]).
+    /// Optional for safety communications or with recall, WHO, label, applicant or approval filters.
+    /// Labels and Drugs@FDA try exact names, then words.
+    /// Text search covers the whole label and cannot be limited to the boxed warning.
     /// Recall aliases keep display names.
     /// Safety communications match titles, linked names and text.
     /// Zero matches does not establish that FDA issued no communication about this drug.
@@ -83,10 +84,10 @@ struct SearchFields {
     /// Use typed text only (no drug-name widening).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     exact_term: bool,
-    /// Reuse the first page’s name token with unchanged filters.
+    /// First-page name token. Keep filters unchanged.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     name_snapshot: Option<Text>,
-    /// Exact openFDA Indications and Usage wording, or EMA indication and disease area text. No disease synonyms. Drug names narrow results.
+    /// Exact openFDA Indications and Usage or EMA indication and disease area text. No synonyms. Names narrow results.
     #[serde(
         default,
         deserialize_with = "present_query",
@@ -95,7 +96,8 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(with = "Text"))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::OpenfdaLabel, crate::Source::Ema])))]
     indication: Option<Text>,
-    /// Exact Mechanism of Action wording (no synonyms or class inference).
+    /// Match exact wording, without synonyms or class inference.
+    /// "Janus kinase" misses Jakafi, whose label says "Janus Associated Kinases".
     #[serde(
         default,
         deserialize_with = "present_query",
@@ -104,8 +106,8 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(with = "Text"))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::OpenfdaLabel)))]
     mechanism_of_action: Option<Text>,
-    /// Application type (e.g. nda,bla excludes ANDA).
-    /// On openFDA labels, matching labels with no application numbers follow marked not-stated.
+    /// Application type. nda,bla excludes ANDA.
+    /// openFDA labels lacking application numbers follow marked not-stated.
     #[serde(default, skip_serializing_if = "<[_]>::is_empty")]
     #[cfg_attr(feature = "schema", schemars(extend("x-comma-separated" = true)))]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = [crate::Source::OpenfdaLabel, crate::Source::Drugsfda])))]
@@ -155,15 +157,15 @@ struct SearchFields {
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::FdaDrugRecall)))]
     initiated_to: Option<biodata::PartialDate>,
 
-    /// First WHO prequalification date (inclusive YYYY[-MM[-DD]]).
+    /// Earliest prequalification (inclusive YYYY[-MM[-DD]]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::WhoPq)))]
     prequalified_from: Option<biodata::PartialDate>,
-    /// Last WHO prequalification date (inclusive YYYY[-MM[-DD]]).
+    /// Latest prequalification (inclusive YYYY[-MM[-DD]]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(extend("x-required-component" = crate::Source::WhoPq)))]
     prequalified_to: Option<biodata::PartialDate>,
-    /// WHO therapeutic area; whole words, case-insensitive (e.g. Oncology).
+    /// Therapeutic area, whole words ignoring case.
     #[serde(
         default,
         deserialize_with = "present_query",
@@ -189,7 +191,7 @@ struct SearchFields {
     #[serde(default)]
     #[cfg_attr(feature = "schema", schemars(with = "DrugSource", extend("default" = "mychem")))]
     source: SearchSource,
-    /// ChEMBL name to match. Default: preferred name.
+    /// ChEMBL name field. Default: preferred.
     #[serde(
         default,
         deserialize_with = "selected_name",

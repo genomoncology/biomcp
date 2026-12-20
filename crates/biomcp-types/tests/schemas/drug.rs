@@ -48,6 +48,7 @@ fn header_and_card_exclude_deeper_disclosures_from_the_public_contract() {
             "matched_sentence",
             "name",
             "name_resolution",
+            "name_status",
             "route",
             "source",
             "type",

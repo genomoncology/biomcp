@@ -18,6 +18,8 @@ A disease term from MONDO, DOID or the NCI Thesaurus (NCIt), or a SEER cancer si
 
 <CommandTable entity="disease" />
 
+If no disease name matches a list of signs or symptoms, follow `next` to look up the first sign. Run `search phenotype TEXT` for each sign and choose the matching HPO IDs. Use `search disease --source hpo --phenotype HP:… --phenotype HP:…` to list diseases annotated with all those IDs and see their associated genes.
+
 ## Sections of get disease
 
 See [get disease](/reference/commands/get-disease/#sections) for supported sections, and [entities](/reference/entities/) for related commands.

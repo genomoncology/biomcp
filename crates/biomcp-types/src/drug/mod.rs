@@ -33,7 +33,7 @@ mod label_find;
 pub use label_find::{DrugLabelExcerpt, DrugLabelMatches};
 mod header;
 mod header_source;
-pub use header::DrugHeader;
+pub use header::{DrugHeader, LabelNameStatus};
 pub use response::{
     DrugApprovals, DrugCard, DrugCivic, DrugInteractions, DrugLabel, DrugLabelFragment,
     DrugLabelText, DrugLevelCount, DrugNameResolution, DrugPage, DrugRecords, DrugRegulatory,
