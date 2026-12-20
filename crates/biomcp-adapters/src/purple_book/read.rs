@@ -1,14 +1,19 @@
 //! Select one offline snapshot and import only validated newer releases.
 use super::decode::{FULL_ROSTER_SUFFIX, Release, ReleaseMonth, decode};
 use super::notice::{self, unavailable_notice};
-use super::stored::Stored;
+use super::stored::{Stored, is_unlinked};
 use crate::decl::BundleReply;
 use biomcp_fetch::{
     Bundle, CacheError, Fetch, Find, Freshness, KeyKind, KeyUse, Leg, RequestError, RowFormat,
     SourceError, SourceSpec,
 };
 use biomcp_types::{DrugSearch, PurpleBookPresentation, Reason, Source, SourceNotice};
-use std::{collections::HashSet, marker::PhantomData, path::Path, time::Duration};
+use std::{
+    collections::{BTreeSet, HashSet},
+    marker::PhantomData,
+    path::Path,
+    time::Duration,
+};
 
 const SOURCE: Source = Source::PurpleBook;
 pub(super) const NAME: &str = "purple-book";
@@ -106,27 +111,41 @@ pub fn search(leg: &Leg<'_>, query: &DrugSearch) -> Result<SnapshotSearch, Reque
         .flat_map(Stored::reference_blas)
         .cloned()
         .collect();
+    let names: BTreeSet<_> = snapshot
+        .rows
+        .iter()
+        .filter_map(|row| row.reference_named(&key))
+        .map(str::to_ascii_uppercase)
+        .collect();
     let strength = query.strength().map(|value| strength_key(value.as_str()));
     let device = query.device();
-    let matches = snapshot.rows.into_iter().filter(|stored| {
-        (stored.matches_reference(&key)
-            || (stored.matches_product(&key) && !references.contains(&stored.row.bla)))
-            && strength.as_ref().is_none_or(|strength| {
-                stored
-                    .row
-                    .strength
-                    .as_deref()
-                    .is_some_and(|cell| strength_key(cell) == *strength)
-            })
-            && device.is_none_or(|device| {
-                stored
-                    .row
-                    .device
-                    .as_deref()
-                    .is_some_and(|cell| cell.eq_ignore_ascii_case(device.as_str()))
-            })
-    });
-    let rows: Vec<_> = matches.map(|stored| stored.row).collect();
+    let fits = |row: &PurpleBookPresentation| {
+        strength.as_ref().is_none_or(|strength| {
+            row.strength
+                .as_deref()
+                .is_some_and(|cell| strength_key(cell) == *strength)
+        }) && device.is_none_or(|device| {
+            row.device
+                .as_deref()
+                .is_some_and(|cell| cell.eq_ignore_ascii_case(device.as_str()))
+        })
+    };
+    let rows: Vec<_> = snapshot
+        .rows
+        .into_iter()
+        .filter(|stored| {
+            (stored.matches_reference(&key)
+                || (stored.matches_product(&key) && !references.contains(&stored.row.bla)))
+                && fits(&stored.row)
+        })
+        .map(|stored| stored.row)
+        .collect();
+    let mut omitted = unlinked(leg, &names)?;
+    omitted.retain(|row| fits(row) && rows.iter().all(|found| found.bla != row.bla));
+    let unlinked = notice::Unlinked {
+        listed: rows.iter().filter(|row| is_unlinked(row)).collect(),
+        omitted: omitted.iter().collect(),
+    };
     let release_month = snapshot.month.label();
     let notice = notice::for_search(
         leg,
@@ -134,12 +153,35 @@ pub fn search(leg: &Leg<'_>, query: &DrugSearch) -> Result<SnapshotSearch, Reque
         &release_month,
         snapshot.full_roster,
         rows.is_empty(),
+        &unlinked,
     );
     Ok(SnapshotSearch {
         release_month: release_month.into(),
         rows,
         notice,
     })
+}
+
+/// Biosimilars that share a reference product's proper name but for which FDA names no reference.
+fn unlinked(
+    leg: &Leg<'_>,
+    names: &BTreeSet<String>,
+) -> Result<Vec<PurpleBookPresentation>, RequestError> {
+    let mut found = Vec::new();
+    for name in names {
+        found.extend(
+            snapshot(leg, name)?
+                .rows
+                .into_iter()
+                .filter(|stored| {
+                    stored
+                        .unlinked_base()
+                        .is_some_and(|base| base.eq_ignore_ascii_case(name))
+                })
+                .map(|stored| stored.row),
+        );
+    }
+    Ok(found)
 }
 
 /// The BLAs among `blas` that the Purple Book names as the reference product of a biosimilar

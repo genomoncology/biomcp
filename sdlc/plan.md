@@ -43,11 +43,26 @@ What it found:
 
 - Cost: 20 million tokens per landed ticket from December 19, 5 PM to December 20, 8 AM (119 million for six). The dearest was the drug-name redesign, 1608, at 50 million. It is paused until after 1.0.
 - Biggest waste: queued jobs that fail late on structure, lint or stale generated files, and developers waiting for them.
-- What we do: every fix loop uses `quick`; one full check per batch; 1615 makes one short command show every quick failure.
+- What we do: every fix loop uses `quick`; one full check per batch; `make handoff-check` shows every quick failure in one run.
 - Fast check: `quick make handoff-check`.
 - Not cut: a live read for a live-source fix, a fresh review of risky code, and the full check before landing.
 
 ## Waiting on Ian
+
+Questions for Ian go through Jarvis, who asks him in chat (Ian, 2026-12-20).
+
+Only Ian can do these before the release:
+
+- Give the final go, once every check has passed.
+- Check both PyPI projects ([steps](../release/pypi.md)). Only an owner can allow the 1.0 workflow to upload.
+- Read the new PyPI page for [biomcp-cli](../release/biomcp-cli.md). He approved the one for [biomcp-python](../release/biomcp-python.md) on 2026-12-20.
+
+Decided on 2026-12-20:
+
+- 1.0 ships when it is done: "Software when done. Don't track pr." No press release is planned for here.
+- "Take out fhir": nothing public in 1.0 mentions it, and it is promised for no version.
+- Drug names ship as they are. The redesign (1608) waits until after 1.0 and starts with its answers and design.
+- `biomcp-python` becomes a way to install the new BioMCP. A Python library (1614) is a longer-term goal.
 
 Hosted stays restricted for 1.0 (Ian, 2026-12-10, question 879: "That's fine. Let's keep it in restricted mode.")
 
@@ -64,7 +79,7 @@ Prepare one local merge with current public main as first parent and the approve
 
 - Drug names: replace the live guessing across sources with a local drug-name table, judged by the 1,058 recorded answers (tickets 1608 and 1616).
 
-Ian's direction of 2026-10-29 (relayed in m14819): BioMCP becomes the data and control plane for precision-medicine context for agents. It reaches FHIR servers and OMOP databases through adapters that turn their replies into BioData values, with no ORM and no hand-written API client. FHIR search and FHIRPath become BioMCP getters, and OHDSI's queries become BioMCP commands. None of this changes 1.0.
+Ian's direction of 2026-10-29 (relayed in m14819): BioMCP becomes the data and control plane for precision-medicine context for agents. It reaches FHIR servers and OMOP databases through adapters that turn their replies into BioData values, with no ORM and no hand-written API client. FHIR search and FHIRPath become BioMCP getters, and OHDSI's queries become BioMCP commands. None of this changes 1.0, and it is promised for no version (Ian, 2026-12-20: "Take out fhir").
 
 - For clinical records only (FHIR and OMOP), BioData types only the small values: time with precision, decimal, unit, quantity, coded value, identifier, record key, source and loss (BioData's ruling of 2026-10-30, m15631). Record shapes, FHIR and OMOP adapters, SQL on FHIR views and query logic live in BioMCP, because FHIR R4 to R6 and OMOP 5.3 to 5.4 all stay live.
 - FHIR commands: search and get patient with sections, search observation, condition, medication and encounter, get report, each planned from the server's capability statement with fixed fallbacks and echoed requests, and a sync command that fills an offline store through bulk export.

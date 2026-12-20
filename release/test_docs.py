@@ -96,7 +96,7 @@ class PublicDocs(unittest.TestCase):
                 current_id = json.loads((schemas / (name + '.json')).read_text())['$id']
                 self.assertIn(' | `' + current_id + '` |', notes)
             self.assert_release_links(notes, '1.0.0')
-            self.assertIn('FHIR patient reading is planned for 1.1', notes)
+            self.assertNotIn('FHIR', notes)  # Not promised for any version (Ian, 2026-12-20).
             self.assertIn('## Changed schema identities', notes)
             self.assertIn('biomcp.adverse-event-faers-card/', notes)
             self.assertIn('gh attestation verify ARTIFACT', notes)

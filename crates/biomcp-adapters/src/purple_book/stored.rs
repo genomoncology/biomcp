@@ -1,9 +1,18 @@
 //! Stored Purple Book rows share lookup keys between matching and indexing.
 use biodata::DrugId;
 use biomcp_fetch::{KeyKind, Keys, Row};
-use biomcp_types::{PurpleBookLicense, PurpleBookPresentation};
+use biomcp_types::{PurpleBookLicense, PurpleBookPresentation, biologic_suffix_base};
 use serde::{Deserialize, Serialize};
 use std::{borrow::Cow, collections::BTreeSet};
+
+/// Whether FDA licenses this presentation as a biosimilar but names no reference product for it.
+pub(super) fn is_unlinked(row: &PurpleBookPresentation) -> bool {
+    matches!(
+        row.license_type,
+        Some(PurpleBookLicense::Biosimilar | PurpleBookLicense::Interchangeable)
+    ) && row.reference_name.is_empty()
+        && row.reference_proper_name.is_empty()
+}
 
 #[derive(Debug, Deserialize, Serialize)]
 pub(super) struct Stored {
@@ -20,6 +29,28 @@ impl Stored {
             .chain(std::iter::once_with(move || {
                 Cow::Owned(row.bla.to_string())
             }))
+            .chain(self.unlinked_base().map(Cow::Borrowed))
+    }
+
+    /// The shared proper name of a biosimilar whose reference product FDA left blank, such as
+    /// `pertuzumab` for `pertuzumab-qcay`.
+    pub(super) fn unlinked_base(&self) -> Option<&str> {
+        is_unlinked(&self.row)
+            .then(|| biologic_suffix_base(&self.row.proper_name))
+            .flatten()
+    }
+
+    /// The proper name of the reference product `query` names.
+    pub(super) fn reference_named(&self, query: &str) -> Option<&str> {
+        let row = &self.row;
+        if self.matches_reference(query) {
+            Some(&row.reference_proper_name)
+        } else {
+            (row.license_type == Some(PurpleBookLicense::Standalone) && self.matches_product(query))
+                .then_some(&row.proper_name)
+        }
+        .map(AsRef::as_ref)
+        .filter(|name: &&str| !name.is_empty())
     }
 
     fn reference_keys(&self) -> impl Iterator<Item = Cow<'_, str>> {

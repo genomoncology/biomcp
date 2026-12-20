@@ -1,21 +1,20 @@
-Purple Book Monthly Historical Data Changes Report - October 2026,,,,,,,,,,,,,,
+Purple Book Monthly Historical Data Changes Report - November 2026,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,
 Newly Approved Products (N)  / Products Added in Current Release (R) / Updated Products (U),,,,,,,,,,,,,,
 N/R/U,BLA Number,Proprietary Name,Proper Name,License Type,Strength,Route of Administration,Product Presentation,Approval Date,Inter. Approval Date,Ref. Product Proper Name,Ref. Product Proprietary Name,Product Number,First Interchangeable Exclusivity Exp. Date,Applicant
-U,125827,TUDRIQEV,vusolimogene oderparepvec-wtpg,351(a),10^6-10^7 PFU/mL ,Intratumor,Single-Dose Vial,"August 6, 2026",,,,001,,
-N,125845,Fayuvi,rebisufligene etisparvovec-hopf,351(a),1.0x10^13VG/ML,Intravenous,Single-Dose Vial,"September 17, 2026",,,,001,,
-U,125858,GENGLYCOS,pariglasgene brecaparvovec-opnr,351(a),3x10^13VG/ML,Intravenous,Single-Dose Vial,"August 19, 2026",,,,001,,
-U,761378,Ahzantive,aflibercept-mrbb,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"June 28, 2024","October 22, 2026",aflibercept,Eylea,001,,Formycon AG
-N,761378,Ahzantive,aflibercept-mrbb,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"April 17, 2025","October 22, 2026",aflibercept,Eylea,003,,Formycon AG
-U,761219,Yuflyma,adalimumab-aaty,351(k) Interchangeable,10MG/0.1ML,Subcutaneous,Pre-Filled Syringe,"October 28, 2025","October 28, 2025",adalimumab,Humira,006,,"CELLTRION, Inc."
-U,761382,Enzeevu,aflibercept-abzv,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"August 9, 2024","October 22, 2026",aflibercept,Eylea,001,,Sandoz Inc.
-N,761382,Enzeevu,aflibercept-abzv,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 9, 2024","October 22, 2026",aflibercept,Eylea,003,,Sandoz Inc.
-U,020378,Gonal-f,follitropin alfa,351(a),"1,050IU (600IU/ML)",Subcutaneous,Multi-Dose Vial,"February 28, 2001",,,,004,,
-U,761298,Pavblu,aflibercept-ayyh,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"August 23, 2024","October 22, 2026",aflibercept,Eylea,001,,Amgen Inc.
-N,761298,Pavblu,aflibercept-ayyh,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 23, 2024","October 22, 2026",aflibercept,Eylea,003,,Amgen Inc.
-U,761450,Poherdy,pertuzumab-dpzb,351(k) Interchangeable,420MG/14ML (30MG/ML),Intravenous,Single-Dose Vial,"November 13, 2025","November 13, 2025",pertuzumab,Perjeta,001,"July 30, 2027","Shanghai Henlius Biotech, Inc."
-N,761274,Yesafili,aflibercept-jbvf,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"January 13, 2026","October 22, 2026",aflibercept,Eylea,003,,Biocon Biologics Inc.
-N,761187,Lucamzi,ranibizumab-blrz,351(k) Biosimilar,10MG/ML (0.5MG/0.05ML),Intravitreal,Single-Dose Vial,"October 27, 2026",,ranibizumab,Lucentis,001,,Xbrane Biopharma AB
+U,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),10^6.5-7.5 TCID50/0.5mL,Nasal,Pump Spray,"June 17, 2003",, ,,001,,
+N,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),10^6.5-7.5 FFU/0.2mL,Nasal,Pump Spray,"September 15, 2009",, ,,002,,
+U,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),10^8.0,Nasal,Pump Spray,"February 29, 2012",, ,,003,,
+N,125825,voceryq,doruxapapogene ralaplasmid and lalikinogene sifuplasmid-gxfd,351(a),6.25MG/ML,Intramuscular,Single-Dose Cartridge,"October 30, 2026",,,,001,,
+U,125845,Fayuvi,rebisufligene etisparvovec-hopf,351(a),1.0x10^13VG/ML,Intravenous,Single-Dose Vial,"September 17, 2026",,,,001,,
+U,103353,Neupogen,filgrastim,351(a),300MCG/0.5ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"June 28, 2000",,,,003,,
+U,103353,Neupogen,filgrastim,351(a),480MCG/0.8ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"June 28, 2000",,,,004,,
+U,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,300MCG/0.5ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"February 25, 2022",,filgrastim,Neupogen,003,,"Kashiv BioSciences, LLC"
+U,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,480MCG/0.8ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"February 25, 2022",,filgrastim,Neupogen,004,,"Kashiv BioSciences, LLC"
+U,761183,Tzield,teplizumab-mzwv,351(a),2MG/2ML (1MG/ML),Intravenous,Single-Dose Vial,"November 17, 2022",,,,001,,
+N,761488,Klygefa,gefurulimab-gaks,351(a),300MG/2ML,Subcutaneous,Pre-Filled Syringe,"November 13, 2026",,,,001,,
+N,761488,Klygefa,gefurulimab-gaks,351(a),300MG/2ML,Subcutaneous,Autoinjector,"November 13, 2026",,,,002,,
+N,761501,Pebrilzo,pertuzumab-qcay,351(k) Biosimilar,420MG/14ML (30MG/ML),Intravenous,Single-Dose Vial,"November 12, 2026",,,,001,,Biocon Biologics Inc.
 ,,,,,,,,,,,,,,
 N/R/U,BLA Number,Proprietary Name,Proper Name,License Type,Strength,Route of Administration,Product Presentation,Approval Date,Inter. Approval Date,Ref. Product Proper Name,Ref. Product Proprietary Name,Product Number,First Interchangeable Exclusivity Exp. Date,Applicant
 ,101062,,Antivenin (Latrodectus mactans),351(a),NLT6000U,Intravenous,Single-Dose Vial,"February 13, 1936",, ,,001,,
@@ -611,8 +610,9 @@ N/R/U,BLA Number,Proprietary Name,Proper Name,License Type,Strength,Route of Adm
 ,125010,"Crosseal, Evicel",Fibrin Sealant (Human),351(a),5ML,Topical,Single-Dose Vial,"March 21, 2003",, ,,001,,
 ,125010,"Crosseal, Evicel",Fibrin Sealant (Human),351(a),1ML,Topical,Single-Dose Vial,"March 21, 2003",, ,,002,,
 ,125010,"Crosseal, Evicel",Fibrin Sealant (Human),351(a),2ML,Topical,Single-Dose Vial,"March 21, 2003",, ,,003,,
-,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),10X6.5-7.5 TCID,Nasal,Pump Spray,"June 17, 2003",, ,,001,,
-,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),0.2ML,Nasal,Pump Spray,"February 29, 2012",, ,,002,,
+U,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),10^6.5-7.5 TCID50/0.5mL,Nasal,Pump Spray,"June 17, 2003",, ,,001,,
+N,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),10^6.5-7.5 FFU/0.2mL,Nasal,Pump Spray,"September 15, 2009",, ,,002,,
+U,125020,"Flumist, Flumist Quad","Influenza Vaccine Live, Intranasal",351(a),10^8.0,Nasal,Pump Spray,"February 29, 2012",, ,,003,,
 ,125034,BabyBig,Botulism Immune Globulin Intravenous (Human),351(a),100MG,Intravenous,Single-Dose Vial,"October 23, 2003",, ,,001,,
 ,125035,Hepagam B,Hepatitis B Immune Globulin (Human),351(a),>1560IU/5ML,Intramuscular,Single-Dose Vial,"January 27, 2006",, ,,001,,
 ,125035,Hepagam B,Hepatitis B Immune Globulin (Human),351(a),>312IU/ML,Intramuscular,Single-Dose Vial,"January 27, 2006",, ,,002,,
@@ -1061,14 +1061,15 @@ N/R/U,BLA Number,Proprietary Name,Proper Name,License Type,Strength,Route of Adm
 ,125820,VIMKUNYA ,"Chikungunya Vaccine, Recombinant",351(a),40UG/0.8ML,Intramuscular,Pre-Filled Syringe,"February 14, 2025",,,,001,,
 ,125822,QIVIGY,"Immune Globulin Intravenous, Human-kthm, 10% Solution",351(a),5G/50ML,Intravenous,Single-Dose Vial,"September 26, 2025",,, ,001,,
 ,125822,QIVIGY,"Immune Globulin Intravenous, Human-kthm, 10% Solution",351(a),10G/100ML,Intravenous,Single-Dose Vial,"September 26, 2025",,, ,002,,
-U,125827,TUDRIQEV,vusolimogene oderparepvec-wtpg,351(a),10^6-10^7 PFU/mL ,Intratumor,Single-Dose Vial,"August 6, 2026",,,,001,,
+N,125825,voceryq,doruxapapogene ralaplasmid and lalikinogene sifuplasmid-gxfd,351(a),6.25MG/ML,Intramuscular,Single-Dose Cartridge,"October 30, 2026",,,,001,,
+,125827,TUDRIQEV,vusolimogene oderparepvec-wtpg,351(a),10^6-10^7 PFU/mL ,Intratumor,Single-Dose Vial,"August 6, 2026",,,,001,,
 ,125832,PAPZIMEOS,zopapogene imadenovec-drba,351(a),5x10^11PARTICLE UNITS,Subcutaneous,Single-Dose Vial,"August 14, 2025",,,,001,,
 ,125833,FESILTY,"fibrinogen, humanchmt",351(a),1G/50ML,Intravenous,Single-Dose Vial,"December 16, 2025",,,,001,,
 ,125835,mnexspike,"COVID-19 Vaccine, mRNA",351(a),10UG,Intramuscular,Pre-Filled Syringe,"May 30, 2025",,,,001,,
-N,125845,Fayuvi,rebisufligene etisparvovec-hopf,351(a),1.0x10^13VG/ML,Intravenous,Single-Dose Vial,"September 17, 2026",,,,001,,
+U,125845,Fayuvi,rebisufligene etisparvovec-hopf,351(a),1.0x10^13VG/ML,Intravenous,Single-Dose Vial,"September 17, 2026",,,,001,,
 ,125846,waskyra,etuvetidigene autotemcel,351(a),1.9-11.4x10^6CD34+ CELLS/ML,Intravenous,Bag,"December 9, 2025",,,,001,,
 ,125856,ITVISMA,onasemnogene abeparvovec-brve,351(a),4x10^13VG/ML,Intrathecal,Single-Dose Vial,"November 24, 2025",, ,,001,,
-U,125858,GENGLYCOS,pariglasgene brecaparvovec-opnr,351(a),3x10^13VG/ML,Intravenous,Single-Dose Vial,"August 19, 2026",,,,001,,
+,125858,GENGLYCOS,pariglasgene brecaparvovec-opnr,351(a),3x10^13VG/ML,Intravenous,Single-Dose Vial,"August 19, 2026",,,,001,,
 ,125868,tregzi,allogeneic regulatory T cell immunotherapy with HSPC and T cells-vldq,351(a),">=1.0  10^6HSPC CELLS,0.9-3.510^6 TREG CELLS,0.9-6.910^6 TCON CELLS /PATIENT KG",Intravenous,Bag,"June 30, 2026",,,,001,,
 ,125869,"flusiva,mflusiva","Influenza Vaccine, mRNA",351(a),37.5UG,Intramuscular,Pre-Filled Syringe,"August 5, 2026",,,,001,,
 ,125874,OTARMENI,lunsotogene parvec-cwha,351(a),3x10^13VG/ML,Intracochlear,Single-Dose Vial,"April 23, 2026",, ,,001,,
@@ -1105,9 +1106,9 @@ U,125858,GENGLYCOS,pariglasgene brecaparvovec-opnr,351(a),3x10^13VG/ML,Intraveno
 ,022472,Afrezza,insulin human,351(a),4UNITS/INH,Inhalation,Single-Dose Cartridge,"June 27, 2014",,,,001,,
 ,022472,Afrezza,insulin human,351(a),8UNITS/INH,Inhalation,Single-Dose Cartridge,"June 27, 2014",,,,002,,
 ,022472,Afrezza,insulin human,351(a),12UNITS/INH,Inhalation,Single-Dose Cartridge,"April 17, 2015",,,,003,,
-U,761378,Ahzantive,aflibercept-mrbb,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"June 28, 2024","October 22, 2026",aflibercept,Eylea,001,,Formycon AG
+,761378,Ahzantive,aflibercept-mrbb,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"June 28, 2024","October 22, 2026",aflibercept,Eylea,001,,Formycon AG
 ,761378,Ahzantive,aflibercept-mrbb,351(k) Biosimilar,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"April 17, 2025",,aflibercept,Eylea,002,,Formycon AG
-N,761378,Ahzantive,aflibercept-mrbb,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"April 17, 2025","October 22, 2026",aflibercept,Eylea,003,,Formycon AG
+,761378,Ahzantive,aflibercept-mrbb,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"April 17, 2025","October 22, 2026",aflibercept,Eylea,003,,Formycon AG
 ,761077,Aimovig,erenumab-aooe,351(a),70MG/ML,Subcutaneous,Autoinjector,"May 17, 2018",,,,001,,
 ,761077,Aimovig,erenumab-aooe,351(a),70MG/ML,Subcutaneous,Pre-Filled Syringe,"May 17, 2018",,,,002,,
 ,761077,Aimovig,erenumab-aooe,351(a),140MG/ML,Subcutaneous,Autoinjector,"March 11, 2019",,,,003,,
@@ -1132,7 +1133,7 @@ N,761378,Ahzantive,aflibercept-mrbb,351(k) Interchangeable,2MG/0.05ML,Intravitre
 ,761219,Yuflyma,adalimumab-aaty,351(k) Interchangeable,80MG/0.8ML,Subcutaneous,Autoinjector,"September 29, 2023","May 21, 2025",adalimumab,Humira,003,,"CELLTRION, Inc."
 ,761219,Yuflyma,adalimumab-aaty,351(k) Interchangeable,80MG/0.8ML,Subcutaneous,Pre-Filled Syringe,"September 29, 2023","April 7, 2025",adalimumab,Humira,004,,"CELLTRION, Inc."
 ,761219,Yuflyma,adalimumab-aaty,351(k) Interchangeable,20MG/0.2ML,Subcutaneous,Pre-Filled Syringe,"September 29, 2023","April 7, 2025",adalimumab,Humira,005,,"CELLTRION, Inc."
-U,761219,Yuflyma,adalimumab-aaty,351(k) Interchangeable,10MG/0.1ML,Subcutaneous,Pre-Filled Syringe,"October 28, 2025","October 28, 2025",adalimumab,Humira,006,,"CELLTRION, Inc."
+,761219,Yuflyma,adalimumab-aaty,351(k) Interchangeable,10MG/0.1ML,Subcutaneous,Pre-Filled Syringe,"October 28, 2025","October 28, 2025",adalimumab,Humira,006,,"CELLTRION, Inc."
 ,021665,Amphadase,hyaluronidase,351(a),150UNITS/ML,Subcutaneous,Single-Dose Vial,"October 26, 2004",,,,001,,
 ,761367,Andembry,garadacimab-gxii,351(a),200MG/1.2ML (167MG/ML),Subcutaneous,Autoinjector,"June 16, 2025",,,,001,,
 ,761367,Andembry,garadacimab-gxii,351(a),200MG/1.2ML (167MG/ML),Subcutaneous,Pre-Filled Syringe,"June 16, 2025",,,,002,,
@@ -1359,9 +1360,9 @@ U,761219,Yuflyma,adalimumab-aaty,351(k) Interchangeable,10MG/0.1ML,Subcutaneous,
 ,125476,Entyvio,vedolizumab,351(a),300MG,Intravenous,Single-Dose Vial,"May 20, 2014",,,,001,,
 ,761133,Entyvio,vedolizumab,351(a),108MG/0.68ML,Subcutaneous,Pre-Filled Syringe,"September 27, 2023",,,,001,,
 ,761133,Entyvio Pen,vedolizumab,351(a),108MG/0.68ML,Subcutaneous,Autoinjector,"September 27, 2023",,,,002,,
-U,761382,Enzeevu,aflibercept-abzv,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"August 9, 2024","October 22, 2026",aflibercept,Eylea,001,,Sandoz Inc.
+,761382,Enzeevu,aflibercept-abzv,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"August 9, 2024","October 22, 2026",aflibercept,Eylea,001,,Sandoz Inc.
 ,761382,Enzeevu,aflibercept-abzv,351(k) Biosimilar,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 9, 2024",,aflibercept,Eylea,002,,Sandoz Inc.
-N,761382,Enzeevu,aflibercept-abzv,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 9, 2024","October 22, 2026",aflibercept,Eylea,003,,Sandoz Inc.
+,761382,Enzeevu,aflibercept-abzv,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 9, 2024","October 22, 2026",aflibercept,Eylea,003,,Sandoz Inc.
 ,761324,Epkinly,epcoritamab-bysp,351(a),4MG/0.8ML,Subcutaneous,Single-Dose Vial,"May 19, 2023",,,,001,,
 ,761324,Epkinly,epcoritamab-bysp,351(a),48MG/0.8ML,Subcutaneous,Single-Dose Vial,"May 19, 2023",,,,002,,
 ,103234,Epogen/Procrit,epoetin alfa,351(a),"10,000UNITS/ML","Intravenous, Subcutaneous ",Single-Dose Vial,"June 1, 1989",,,,001,,
@@ -1431,7 +1432,7 @@ N,761382,Enzeevu,aflibercept-abzv,351(k) Interchangeable,2MG/0.05ML,Intravitreal
 ,020280,Genotropin,somatropin,351(a),2MG,Subcutaneous,Pre-Filled Syringe,"January 27, 1998",,,,013,,
 ,020378,Gonal-f,follitropin alfa,351(a),75IU,Subcutaneous,Ampule,"September 29, 1997",,,,001,,
 ,020378,Gonal-f,follitropin alfa,351(a),150IU,Subcutaneous,Ampule,"September 29, 1997",,,,002,,
-U,020378,Gonal-f,follitropin alfa,351(a),"1,050IU (600IU/ML)",Subcutaneous,Multi-Dose Vial,"February 28, 2001",,,,004,,
+,020378,Gonal-f,follitropin alfa,351(a),"1,050IU (600IU/ML)",Subcutaneous,Multi-Dose Vial,"February 28, 2001",,,,004,,
 ,020378,Gonal-f,follitropin alfa,351(a),37.5IU,Subcutaneous,Ampule,"March 25, 2004",,,,003,,
 ,020378,Gonal-f,follitropin alfa,351(a),450IU (600IU/ML),Subcutaneous,Multi-Dose Vial,"March 26, 2004",,,,005,,
 ,021765,Gonal-f RFF,follitropin alfa,351(a),37.5IU,Subcutaneous,Single-Dose Vial,"March 25, 2004",,,,001,,
@@ -1697,10 +1698,10 @@ U,020378,Gonal-f,follitropin alfa,351(a),"1,050IU (600IU/ML)",Subcutaneous,Multi
 ,125031,Neulasta,pegfilgrastim,351(a),6MG/0.6ML,Subcutaneous,Pre-Filled Syringe,"January 31, 2002",,,,001,,
 ,125031,Neulasta Onpro,pegfilgrastim,351(a),6MG/0.6ML,Subcutaneous,Pre-Filled Syringe,"December 23, 2014",,,,002,,
 ,103694,Neumega,oprelvekin,351(a),5MG,Subcutaneous,Single-Dose Vial,"November 25, 1997",,,,001,,
-,103353,Neupogen,filgrastim,351(a),300MCG/ML,"Intravenous, Subcutaneous ",Single-Dose Vial,"February 20, 1991",,,,001,,
-,103353,Neupogen,filgrastim,351(a),480MCG/1.6ML,"Intravenous, Subcutaneous ",Single-Dose Vial,"February 20, 1991",,,,002,,
-,103353,Neupogen,filgrastim,351(a),300MCG/0.5ML,Subcutaneous,Pre-Filled Syringe,"June 28, 2000",,,,003,,
-,103353,Neupogen,filgrastim,351(a),480MCG/0.8ML,Subcutaneous,Pre-Filled Syringe,"June 28, 2000",,,,004,,
+,103353,Neupogen,filgrastim,351(a),300MCG/ML,"Intravenous, Subcutaneous",Single-Dose Vial,"February 20, 1991",,,,001,,
+,103353,Neupogen,filgrastim,351(a),480MCG/1.6ML,"Intravenous, Subcutaneous",Single-Dose Vial,"February 20, 1991",,,,002,,
+U,103353,Neupogen,filgrastim,351(a),300MCG/0.5ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"June 28, 2000",,,,003,,
+U,103353,Neupogen,filgrastim,351(a),480MCG/0.8ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"June 28, 2000",,,,004,,
 ,103928,NeutroSpec,technetium 99m tc fanolesomab,351(a),0.25MG,Intravenous,Single-Dose Vial,"July 2, 2004",,,,001,,
 ,761192,Nexobrid,anacaulase-bcdb,351(a),8.8% (1.94GM),Topical,Single-Use Jar,"December 28, 2022",,,,001,,
 ,761192,Nexobrid,anacaulase-bcdb,351(a),8.8% (4.85GM),Topical,Single-Use Jar,"December 28, 2022",,,,002,,
@@ -1828,9 +1829,9 @@ U,020378,Gonal-f,follitropin alfa,351(a),"1,050IU (600IU/ML)",Subcutaneous,Multi
 ,022523,Pancreaze,pancrelipase,351(a),"21,000USP UNITS; 54,700USP UNITS; 83,900USP UNITS",Oral,,"April 12, 2010",,,,004,,
 ,022523,Pancreaze,pancrelipase,351(a),"2,600USP UNITS; 8,800USP UNITS; 15,200USP UNITS",Oral,,"March 7, 2014",,,,005,,
 ,022523,Pancreaze,pancrelipase,351(a),"37,000USP UNITS; 97,300USP UNITS; 149,900USP UNITS",Oral,,"April 26, 2021",,,,006,,
-U,761298,Pavblu,aflibercept-ayyh,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"August 23, 2024","October 22, 2026",aflibercept,Eylea,001,,Amgen Inc.
+,761298,Pavblu,aflibercept-ayyh,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"August 23, 2024","October 22, 2026",aflibercept,Eylea,001,,Amgen Inc.
 ,761298,Pavblu,aflibercept-ayyh,351(k) Biosimilar,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 23, 2024",,aflibercept,Eylea,002,,Amgen Inc.
-N,761298,Pavblu,aflibercept-ayyh,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 23, 2024","October 22, 2026",aflibercept,Eylea,003,,Amgen Inc.
+,761298,Pavblu,aflibercept-ayyh,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"August 23, 2024","October 22, 2026",aflibercept,Eylea,003,,Amgen Inc.
 ,103964,Pegasys,peginterferon alfa-2a,351(a),180MCG/ML,Subcutaneous,Single-Dose Vial,"October 16, 2002",,,,001,,
 ,103964,Pegasys,peginterferon alfa-2a,351(a),180MCG/0.5ML,Subcutaneous,Pre-Filled Syringe,"January 7, 2004",,,,002,,
 ,103964,Pegasys,peginterferon alfa-2a,351(a),180MCG/0.5ML,Subcutaneous,Autoinjector,"September 29, 2011",,,,003,,
@@ -1889,7 +1890,7 @@ N,761298,Pavblu,aflibercept-ayyh,351(k) Interchangeable,2MG/0.05ML,Intravitreal,
 ,103532,Pulmozyme,dornase alfa,351(a),2.5MG/2.5ML (1MG/ML),Inhalation,Ampule,"December 30, 1993",,,,001,,
 ,761399,Omlyclo,omalizumab-igec,351(k) Interchangeable,150MG/ML,Subcutaneous,Pre-Filled Syringe,"March 7, 2025","March 7, 2025",omalizumab,Xolair,002,"September 7, 2026","CELLTRION, Inc."
 ,761399,Omlyclo,omalizumab-igec,351(k) Interchangeable,300MG/2ML (150MG/ML),Subcutaneous,Pre-Filled Syringe,"December 1, 2025","December 1, 2025",omalizumab,Xolair,003,"June 1, 2027","CELLTRION, Inc."
-U,761450,Poherdy,pertuzumab-dpzb,351(k) Interchangeable,420MG/14ML (30MG/ML),Intravenous,Single-Dose Vial,"November 13, 2025","November 13, 2025",pertuzumab,Perjeta,001,"July 30, 2027","Shanghai Henlius Biotech, Inc."
+,761450,Poherdy,pertuzumab-dpzb,351(k) Interchangeable,420MG/14ML (30MG/ML),Intravenous,Single-Dose Vial,"November 13, 2025","November 13, 2025",pertuzumab,Perjeta,001,"July 30, 2027","Shanghai Henlius Biotech, Inc."
 ,761420,Avtozma,tocilizumab-anoh,351(k) Interchangeable,80MG/4ML (20MG/ML),Intravenous,Single-Dose Vial,"January 24, 2025","January 24, 2025",tocilizumab,Actemra,001,"July 24, 2026","CELLTRION, Inc."
 ,761420,Avtozma,tocilizumab-anoh,351(k) Interchangeable,200MG/10ML (20MG/ML),Intravenous,Single-Dose Vial,"January 24, 2025","January 24, 2025",tocilizumab,Actemra,002,"July 24, 2026","CELLTRION, Inc."
 ,761420,Avtozma,tocilizumab-anoh,351(k) Interchangeable,400MG/20ML (20MG/ML),Intravenous,Single-Dose Vial,"January 24, 2025","January 24, 2025",tocilizumab,Actemra,003,"July 24, 2026","CELLTRION, Inc."
@@ -1907,8 +1908,8 @@ U,761450,Poherdy,pertuzumab-dpzb,351(k) Interchangeable,420MG/14ML (30MG/ML),Int
 ,103691,Regranex,becaplermin,351(a),0.0001,Topical,Tube,"December 16, 1997",,,,001,,
 ,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,300MCG/ML,"Intravenous, Subcutaneous ",Single-Dose Vial,"February 25, 2022",,filgrastim,Neupogen,001,,"Kashiv BioSciences, LLC"
 ,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,480MCG/1.6ML,"Intravenous, Subcutaneous ",Single-Dose Vial,"February 25, 2022",,filgrastim,Neupogen,002,,"Kashiv BioSciences, LLC"
-,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,300MCG/0.5ML,Subcutaneous,Pre-Filled Syringe,"February 25, 2022",,filgrastim,Neupogen,003,,"Kashiv BioSciences, LLC"
-,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,480MCG/0.8ML,Subcutaneous,Pre-Filled Syringe,"February 25, 2022",,filgrastim,Neupogen,004,,"Kashiv BioSciences, LLC"
+U,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,300MCG/0.5ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"February 25, 2022",,filgrastim,Neupogen,003,,"Kashiv BioSciences, LLC"
+U,761082,Releuko,filgrastim-ayow,351(k) Biosimilar,480MCG/0.8ML,"Intravenous, Subcutaneous",Pre-Filled Syringe,"February 25, 2022",,filgrastim,Neupogen,004,,"Kashiv BioSciences, LLC"
 ,103772,Remicade,infliximab,351(a),100MG,Intravenous,Single-Dose Vial,"August 24, 1998",,,,001,,
 ,761054,Renflexis,infliximab-abda,351(k) Biosimilar,100MG,Intravenous,Single-Dose Vial,"April 21, 2017",,infliximab,Remicade,001,,"Samsung Bioepis Co., Ltd."
 ,103575,Reopro,abciximab,351(a),	2MG/ML,Intravenous,Single-Dose Vial,"December 22, 1994",,,,001,,
@@ -2114,7 +2115,7 @@ U,761450,Poherdy,pertuzumab-dpzb,351(k) Interchangeable,420MG/14ML (30MG/ML),Int
 ,761449,Tyenne,tocilizumab-aazg,351(k) Biosimilar,162MG/0.9ML,Subcutaneous,Autoinjector,"March 14, 2025",,tocilizumab,Actemra,002,,"Fresenius Kabi USA, LLC"
 ,761322,Tyruko,natalizumab-sztn,351(k) Biosimilar,300MG/15ML (20MG/ML),Intravenous,Single-Dose Vial,"August 24, 2023",,natalizumab,Tysabri,001,,Sandoz Inc.
 ,125104,Tysabri,natalizumab,351(a),300MG/15ML (20MG/ML),Intravenous,Single-Dose Vial,"November 23, 2004",,,,001,,
-,761183,Tzield,teplizumab-mzwv,351(a),2MG/2ML (1MG/ML),Intravenous,Single-Dose Vial,"November 17, 2022",,,,001,,
+U,761183,Tzield,teplizumab-mzwv,351(a),2MG/2ML (1MG/ML),Intravenous,Single-Dose Vial,"November 17, 2022",,,,001,,
 ,761039,Udenyca,pegfilgrastim-cbqv,351(k) Biosimilar,6MG/0.6ML,Subcutaneous,Pre-Filled Syringe,"November 2, 2018",,pegfilgrastim,Neulasta,001,,Accord BioPharma Inc.
 ,761039,Udenyca,pegfilgrastim-cbqv,351(k) Biosimilar,6MG/0.6ML,Subcutaneous,Autoinjector,"March 3, 2023",,pegfilgrastim,Neulasta,002,,Accord BioPharma Inc.
 ,761039,Udenyca Onbody,pegfilgrastim-cbqv,351(k) Biosimilar,6MG/0.6ML,Subcutaneous,Pre-Filled Syringe,"December 22, 2023",,pegfilgrastim,Neulasta,003,,Accord BioPharma Inc.
@@ -2183,7 +2184,7 @@ U,761450,Poherdy,pertuzumab-dpzb,351(k) Interchangeable,420MG/14ML (30MG/ML),Int
 ,125377,Yervoy,ipilimumab,351(a),200MG/40ML (5MG/ML),Intravenous,Single-Dose Vial,"March 25, 2011",,,,002,,
 ,761274,Yesafili,aflibercept-jbvf,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Single-Dose Vial,"May 20, 2024","May 20, 2024",aflibercept,Eylea,001,"October 22, 2026",Biocon Biologics Inc.
 ,761274,Yesafili,aflibercept-jbvf,351(k) Biosimilar,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"January 13, 2026",,aflibercept,Eylea,002,,Biocon Biologics Inc.
-N,761274,Yesafili,aflibercept-jbvf,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"January 13, 2026","October 22, 2026",aflibercept,Eylea,003,,Biocon Biologics Inc.
+,761274,Yesafili,aflibercept-jbvf,351(k) Interchangeable,2MG/0.05ML,Intravitreal,Pre-Filled Syringe,"January 13, 2026","October 22, 2026",aflibercept,Eylea,003,,Biocon Biologics Inc.
 ,761338,Steqeyma,ustekinumab-stba,351(k) Interchangeable,90MG/ML,Subcutaneous,Pre-Filled Syringe,"December 17, 2024","April 30, 2025",ustekinumab,Stelara,002,,"CELLTRION, Inc."
 ,761338,Steqeyma,ustekinumab-stba,351(k) Interchangeable,130MG/26ML (5MG/ML),Intravenous,Single-Dose Vial,"December 17, 2024","April 30, 2025",ustekinumab,Stelara,003,,"CELLTRION, Inc."
 ,761338,Steqeyma,ustekinumab-stba,351(k) Interchangeable,45MG/0.5ML,Subcutaneous,Single-Dose Vial,"June 12, 2025","April 30, 2025",ustekinumab,Stelara,004,,"CELLTRION, Inc."
@@ -2273,4 +2274,7 @@ N,761274,Yesafili,aflibercept-jbvf,351(k) Interchangeable,2MG/0.05ML,Intravitrea
 ,761463,Isembyld,apitegromab-mstn,351(a),150MG/3ML (50MG/ML),Intravenous,Single-Dose Vial,"September 11, 2026",,,,001,,
 ,761408,Onswik,insulin efsitora alfa-gobe,351(a),"1,500UNITS/3ML (500UNITS/ML)",Subcutaneous,Autoinjector,"September 23, 2026",,,,001,,
 ,761408,Onswik,insulin efsitora alfa-gobe,351(a),"3,000UNITS/3ML (1,000UNITS/ML)",Subcutaneous,Autoinjector,"September 23, 2026",,,,002,,
-N,761187,Lucamzi,ranibizumab-blrz,351(k) Biosimilar,10MG/ML (0.5MG/0.05ML),Intravitreal,Single-Dose Vial,"October 27, 2026",,ranibizumab,Lucentis,001,,Xbrane Biopharma AB
+,761187,Lucamzi,ranibizumab-blrz,351(k) Biosimilar,10MG/ML (0.5MG/0.05ML),Intravitreal,Single-Dose Vial,"October 27, 2026",,ranibizumab,Lucentis,001,,Xbrane Biopharma AB
+N,761488,Klygefa,gefurulimab-gaks,351(a),300MG/2ML,Subcutaneous,Pre-Filled Syringe,"November 13, 2026",,,,001,,
+N,761488,Klygefa,gefurulimab-gaks,351(a),300MG/2ML,Subcutaneous,Autoinjector,"November 13, 2026",,,,002,,
+N,761501,Pebrilzo,pertuzumab-qcay,351(k) Biosimilar,420MG/14ML (30MG/ML),Intravenous,Single-Dose Vial,"November 12, 2026",,,,001,,Biocon Biologics Inc.

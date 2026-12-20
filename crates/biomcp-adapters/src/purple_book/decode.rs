@@ -219,7 +219,8 @@ fn presentation(
     candidates: Option<&BTreeMap<Box<str>, DrugId>>,
 ) -> Result<PurpleBookPresentation, BadReply> {
     // A licence type FDA adds later is kept as printed, and an empty cell keeps its row; neither
-    // is a reason to refuse the release.
+    // is a reason to refuse the release. FDA's November 2026 file names no reference product for
+    // a new biosimilar.
     let (license_type, unlisted_license_type) = match row.license_type.parse::<PurpleBookLicense>()
     {
         Ok(known) => (Some(known), None),
@@ -228,12 +229,12 @@ fn presentation(
             Some(row.license_type.clone()).filter(|text| !text.is_empty()),
         ),
     };
+    // Half a reference, or a biosimilar with no name of its own, is a damaged row.
     if matches!(
         license_type,
         Some(PurpleBookLicense::Biosimilar | PurpleBookLicense::Interchangeable)
     ) && (row.name.is_empty()
-        || row.reference_name.is_empty()
-        || row.reference_proper_name.is_empty())
+        || row.reference_name.is_empty() != row.reference_proper_name.is_empty())
     {
         return Err(BadReply);
     }

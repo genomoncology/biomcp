@@ -128,7 +128,7 @@ fn import() -> Result<(), Box<dyn std::error::Error>> {
     let guidance = notice(&manual);
     if !guidance.contains("FDA does not allow automatic download")
         || !guidance.contains("https://purplebooksearch.fda.gov/downloads")
-        || !guidance.contains("October 2026")
+        || !guidance.contains("November 2026")
     {
         return Err(format!(
             "plain sync did not explain the manual update or active snapshot: {manual}"
@@ -143,7 +143,7 @@ fn import() -> Result<(), Box<dyn std::error::Error>> {
     if imported
         .pointer("/result/data_date")
         .and_then(Value::as_str)
-        != Some("2026-11")
+        != Some("2026-12")
     {
         return Err(format!("import did not report the FDA release month: {imported}").into());
     }
@@ -152,11 +152,11 @@ fn import() -> Result<(), Box<dyn std::error::Error>> {
         .split_once("\n\n")
         .ok_or("fixture's full roster is missing")?
         .0
-        .replace("November 2026", "December 2026");
+        .replace("December 2026", "January 2027");
     fs::write(&file, incomplete)?;
     let failed = command(&env, &sync, &offline, 4)?;
     if !notice(&failed).contains("release is unavailable")
-        || !notice(&failed).contains("November 2026")
+        || !notice(&failed).contains("December 2026")
     {
         return Err(format!("failed import did not name the retained release: {failed}").into());
     }
@@ -165,7 +165,7 @@ fn import() -> Result<(), Box<dyn std::error::Error>> {
     if retained
         .pointer("/result/release_month")
         .and_then(Value::as_str)
-        != Some("November 2026")
+        != Some("December 2026")
         || retained.pointer("/page/total").and_then(Value::as_u64) != Some(1)
         || retained
             .pointer("/result/items/0/applicant")
@@ -205,7 +205,7 @@ fn unlisted_licence() -> Result<(), Box<dyn std::error::Error>> {
     if imported
         .pointer("/result/data_date")
         .and_then(Value::as_str)
-        != Some("2026-11")
+        != Some("2026-12")
     {
         return Err(format!("an unlisted licence type refused the release: {imported}").into());
     }
@@ -263,7 +263,7 @@ fn legacy_import(
     let db = crate::runner::bundle_sync::database(env)?;
     db.execute_batch(
         "DELETE FROM bundle_row WHERE bundle='purple-book' AND row->>'$.row.license_type'='351(a)';
-         UPDATE bundle_row SET row=json_set(row,'$.date','2026-11') WHERE bundle='purple-book';
+         UPDATE bundle_row SET row=json_set(row,'$.date','2026-12') WHERE bundle='purple-book';
          DELETE FROM bundle_key WHERE bundle='purple-book';",
     )?;
     drop(db);
@@ -281,7 +281,7 @@ fn legacy_import(
     if reimported
         .pointer("/result/data_date")
         .and_then(Value::as_str)
-        != Some("2026-11")
+        != Some("2026-12")
     {
         return Err(format!(
             "the same month did not replace a biosimilar-only import: {reimported}"
@@ -309,9 +309,9 @@ fn hosted_and_fresh() -> Result<(), Box<dyn std::error::Error>> {
     let (hosted, _) = call_text_hosted(&env, &empty_args, false, &offline)?;
     let hosted_msg = notice(&hosted);
     if hosted.pointer("/page/total") != Some(&json!(0))
-        || !hosted_msg.contains("October 2026")
+        || !hosted_msg.contains("November 2026")
         || !hosted_msg
-            .contains("Products approved or designated after October 2026 are not included")
+            .contains("Products approved or designated after November 2026 are not included")
         || hosted.to_string().contains("biomcp sync")
     {
         return Err(
@@ -334,7 +334,7 @@ fn hosted_and_fresh() -> Result<(), Box<dyn std::error::Error>> {
         .and_then(Value::as_u64)
         .unwrap_or(0)
         == 0
-        || !fresh_msg.contains("October 2026")
+        || !fresh_msg.contains("November 2026")
         || !fresh_msg.contains("not refreshed")
     {
         return Err(format!(

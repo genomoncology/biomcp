@@ -6,7 +6,7 @@
       "run": ["search", "drug", "Humira", "--source", "purple-book", "--offline"],
       "expect": {
         "/status": "complete",
-        "/result/release_month": "October 2026",
+        "/result/release_month": "November 2026",
         "/page/total": 10,
         "/page/returned": 10,
         "/result/references/0/bla": "BLA125057",

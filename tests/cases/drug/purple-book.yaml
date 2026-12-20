@@ -30,7 +30,7 @@
       "mcp": ["search", "drug", "Enbrel", "--source", "purple-book", "--presentations", "--offline"],
       "expect": {
         "/status": "complete",
-        "/result/release_month": "October 2026",
+        "/result/release_month": "November 2026",
         "/page/total": 7,
         "/result/items/4/reference_bla": "BLA103795",
         "/result/items/4/name": "Eticovo",
@@ -48,7 +48,7 @@
       "run": ["search", "drug", "BLA103795", "--source", "purple-book", "--strength", "50MG/ML", "--device", "Autoinjector", "--offline"],
       "expect": {
         "/status": "complete",
-        "/result/release_month": "October 2026",
+        "/result/release_month": "November 2026",
         "/page/total": 2,
         "/result/items/*/name": ["Erelzi Sensoready", "Eticovo"]
       }

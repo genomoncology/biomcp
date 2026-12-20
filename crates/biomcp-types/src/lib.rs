@@ -206,7 +206,8 @@ pub use drug::{
     LabelHistorySection, LabelHistorySource, LabelVersion, LabelVersionMatch, LabelVersionState,
     LabelVersionSummary, OPENFDA_LABEL_HEADINGS, PurpleBookDesignationCount, PurpleBookLicense,
     PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, ResolvedSearch, SearchName,
-    WhoDateStatus, in_decision_window, openfda_label_field, parse_crl_application,
+    WhoDateStatus, biologic_suffix_base, in_decision_window, openfda_label_field,
+    parse_crl_application,
 };
 
 pub use query::{CheckedQuery, QueryInvalid};

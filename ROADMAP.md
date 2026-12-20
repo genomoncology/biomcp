@@ -469,4 +469,4 @@ The measured CLI/MCP envelopes carry per-case ceilings. Every 0.9 timing and out
 
 ## Patient records
 
-FHIR patient reading is planned for 1.1. The 1.0 release retrieves public biomedical source records. See the [release notes](release/notes.md) for upgrade changes.
+The 1.0 release retrieves public biomedical source records. See the [release notes](release/notes.md) for upgrade changes.

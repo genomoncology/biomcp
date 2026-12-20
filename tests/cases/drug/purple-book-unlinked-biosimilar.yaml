@@ -1,0 +1,50 @@
+{
+  "feature": "drug-purple-book",
+  "story": "FDA's November 2026 file names no reference product for the biosimilar Pebrilzo. The file still loads, the shared name finds it, and a search for Perjeta says it was left out instead of hiding it.",
+  "live_check": "The Purple Book reads only the bundled or manually imported snapshot. Replay pins the calendar.",
+  "replay": "drug/purple-book-january-clock",
+  "steps": [
+    {
+      "run": ["search", "drug", "Perjeta", "--source", "purple-book"],
+      "mcp": ["search", "drug", "Perjeta", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/0/name": "Poherdy",
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). FDA names no reference product for Pebrilzo (pertuzumab-qcay, BLA761501), so this search did not match it. FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "pertuzumab", "--source", "purple-book", "--presentations"],
+      "expect": {
+        "/page/total": 2,
+        "/result/items/1/name": "Pebrilzo",
+        "/result/items/1/reference_name": "",
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). FDA names no reference product for Pebrilzo (pertuzumab-qcay, BLA761501). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "pertuzumab", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 2,
+        "/result/items/0/name": "Poherdy",
+        "/result/items/0/references/0/name": "Perjeta",
+        "/result/items/1/name": "Pebrilzo",
+        "/result/items/1": {"omits": ["references"]}
+      }
+    },
+    {
+      "run": ["search", "drug", "Poherdy", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 1,
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "Perjeta", "--source", "purple-book", "--device", "Autoinjector"],
+      "expect": {
+        "/page/total": 0,
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Products approved or designated after November 2026 are not included. FDA does not allow automatic download. Download the monthly CSV from https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH."
+      }
+    }
+  ]
+}

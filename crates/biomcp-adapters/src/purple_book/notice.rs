@@ -1,7 +1,8 @@
 //! Shared snapshot currency notices for FDA Purple Book searches and manual imports.
 use super::decode::ReleaseMonth;
 use biomcp_fetch::{BundleCopy, BundleNotice, BundleUpdate, Leg, Unrefreshed};
-use biomcp_types::SourceNotice;
+use biomcp_types::{PurpleBookPresentation, SourceNotice};
+use std::collections::BTreeSet;
 
 pub(super) const HELP: &str = "FDA does not allow automatic download. Download the monthly CSV from \
     https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH.";
@@ -10,12 +11,38 @@ const HOSTED_HELP: &str = "FDA does not allow automatic download. FDA downloads:
 const MONTHLY_NOTE: &str =
     "FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads";
 
+/// Biosimilars for which FDA names no reference product: those a search lists, and those it
+/// leaves out although they share the proper name of the reference it found.
+pub(super) struct Unlinked<'a> {
+    pub(super) listed: Vec<&'a PurpleBookPresentation>,
+    pub(super) omitted: Vec<&'a PurpleBookPresentation>,
+}
+impl Unlinked<'_> {
+    fn sentences(&self) -> impl Iterator<Item = String> {
+        [
+            (&self.listed, ""),
+            (&self.omitted, ", so this search did not match it"),
+        ]
+        .into_iter()
+        .filter(|(rows, _)| !rows.is_empty())
+        .map(|(rows, effect)| {
+            let names: BTreeSet<_> = rows
+                .iter()
+                .map(|row| format!("{} ({}, {})", row.name, row.proper_name, row.bla))
+                .collect();
+            let names = names.into_iter().collect::<Vec<_>>().join("; ");
+            format!("FDA names no reference product for {names}{effect}.")
+        })
+    }
+}
+
 pub(super) fn for_search(
     leg: &Leg<'_>,
     month: &ReleaseMonth,
     release_month: &str,
     full_roster: bool,
     empty: bool,
+    unlinked: &Unlinked<'_>,
 ) -> SourceNotice {
     let unrefreshed = leg.is_fresh().then_some(if leg.is_offline() {
         Unrefreshed::Offline
@@ -31,6 +58,14 @@ pub(super) fn for_search(
         format!("Products approved or designated after {release_month} are not included.")
     });
     let needs_update = !full_roster || empty || unrefreshed.is_some();
+    let note = legacy_note
+        .as_deref()
+        .or_else(|| (!needs_update).then_some(MONTHLY_NOTE));
+    let note = unlinked
+        .sentences()
+        .chain(note.map(Into::into))
+        .collect::<Vec<String>>()
+        .join(" ");
     leg.format_bundle_notice(BundleNotice {
         copy: BundleCopy::Snapshot {
             source: "Purple Book",
@@ -40,9 +75,7 @@ pub(super) fn for_search(
         unrefreshed,
         empty,
         empty_note: cutoff_note.as_deref(),
-        note: legacy_note
-            .as_deref()
-            .or_else(|| (!needs_update).then_some(MONTHLY_NOTE)),
+        note: (!note.is_empty()).then_some(note.as_str()),
         update: needs_update.then_some(BundleUpdate::Manual {
             local: HELP,
             hosted: HOSTED_HELP,

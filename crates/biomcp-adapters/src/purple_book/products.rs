@@ -1,5 +1,5 @@
 //! Group matching FDA presentations by application without losing their distinctions.
-use super::dates::Dates;
+use super::{dates::Dates, stored::is_unlinked};
 use biomcp_types::{
     DrugPurpleBookProducts, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookPresentation,
     PurpleBookProduct, PurpleBookReference,
@@ -12,9 +12,12 @@ pub fn summarize(
     rows: &[PurpleBookPresentation],
 ) -> DrugPurpleBookProducts {
     let references = references(rows);
+    // One reference is shared only when FDA names it for every biosimilar listed.
+    let per_product =
+        references.len() > 1 || (!references.is_empty() && rows.iter().any(is_unlinked));
     let items: Box<[_]> = rows
         .chunk_by(|left, right| left.bla == right.bla)
-        .filter_map(|rows| product(rows, references.len() > 1))
+        .filter_map(|rows| product(rows, per_product))
         .collect();
     DrugPurpleBookProducts {
         release_month,
@@ -24,10 +27,7 @@ pub fn summarize(
     }
 }
 
-fn product(
-    rows: &[PurpleBookPresentation],
-    multiple_references: bool,
-) -> Option<PurpleBookProduct> {
+fn product(rows: &[PurpleBookPresentation], per_product: bool) -> Option<PurpleBookProduct> {
     let first = rows.first()?;
     let approval = Dates::read(rows.iter().map(|row| row.approval_date.as_deref()));
     let interchangeability = Dates::read(
@@ -71,7 +71,7 @@ fn product(
             rows.iter().filter_map(|row| row.applicant.as_deref()),
             applicant,
         );
-        record.references = if multiple_references {
+        record.references = if per_product {
             references(rows)
         } else {
             Box::default()

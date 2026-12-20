@@ -14,11 +14,13 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 1,
+        "/page/total": 2,
         "/result/items/*/bla": [
-          "BLA761450"
+          "BLA761450",
+          "BLA761501"
         ],
         "/result/items/*/presentation_count": [
+          1,
           1
         ]
       }

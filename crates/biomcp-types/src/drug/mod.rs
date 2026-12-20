@@ -89,7 +89,7 @@ mod command;
 pub use command::DrugGetCommand;
 
 mod name_match;
-pub use name_match::DrugNameMatch;
+pub use name_match::{DrugNameMatch, biologic_suffix_base};
 
 mod label_headings;
 pub use label_headings::OPENFDA_LABEL_HEADINGS;

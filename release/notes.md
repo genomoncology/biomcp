@@ -1,6 +1,6 @@
 # BioMCP 1.0
 
-BioMCP 1.0 retrieves source records for cancer care and human health research through the CLI and MCP. Upgrade existing `biomcp-cli` installations with their package manager. FHIR patient reading is planned for 1.1 and is unavailable in 1.0.
+BioMCP 1.0 retrieves source records for cancer care and human health research through the CLI and MCP. Upgrade existing `biomcp-cli` installations with their package manager.
 
 ## Moving from biomcp-python 0.7.3
 
@@ -417,7 +417,6 @@ Create a JSON configuration file at the platform path described in the [upgrade 
 - `BIOMCP_DISABLE_SOURCES` and `BIOMCP_DISABLE_KEGG`: move exclusions to JSON `disable_sources` or repeat `--disable-sources SOURCE`. The old environment variables no longer exclude sources. Replace the old `non-commercial`, `license-required` and `commercial-restricted` group names with the current `noncommercial` and `licensed` groups as appropriate. To exclude both groups, set `{"disable_sources": ["noncommercial", "licensed"]}`. Review source terms again before upgrading because group membership follows the current source registry.
 - `BIOMCP_DEFAULT_ASSEMBLY`: pass the command's explicit `--build` when required.
 - `BIOMCP_STUDY_DIR`, `BIOMCP_DDINTER_DIR`, `BIOMCP_EMA_DIR`, `BIOMCP_WHO_DIR`, `BIOMCP_CVX_DIR`, `BIOMCP_GTR_DIR`, `BIOMCP_GENCC_DIR`, `BIOMCP_WHO_IVD_DIR`: use supported `sync SOURCE` bundles. Unsupported bundles and local study analysis have no 1.0 replacement.
-- `BIOMCP_FHIR_BASE`: patient reading is planned for 1.1.
 - `BIOMCP_CA_BUNDLE` and its `SSL_CERT_FILE` fallback: set `ca_bundle` to add PEM roots to platform trust.
 - `BIOMCP_VARIANT_QUERY_GENE_ROUTING`: use explicit variant selectors.
 - `DISGENET_API_KEY`: the DisGeNET gene section retires.

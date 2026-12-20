@@ -354,7 +354,7 @@ fn opentargets_drug_becomes_indications_and_targets() -> Result<(), Failure> {
 
 #[test]
 fn purple_book_report_becomes_presentations() -> Result<(), Failure> {
-    // FDA's October 2026 monthly CSV as BioMCP ships it: public domain.
+    // FDA's November 2026 monthly CSV as BioMCP ships it: public domain.
     let file = std::fs::read(
         std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../biomcp-adapters/src/purple_book/seed.csv"),
@@ -362,7 +362,7 @@ fn purple_book_report_becomes_presentations() -> Result<(), Failure> {
     let rows = record(purple_book::to_presentations(&file)?)?;
     assert_eq!(
         rows.as_array().map(Vec::len),
-        Some(2256),
+        Some(2261),
         "every roster row"
     );
     let ogivri = rows
@@ -391,6 +391,22 @@ fn purple_book_report_becomes_presentations() -> Result<(), Failure> {
     assert_eq!(new["unlisted_license_type"], "351(x) Synthetic", "{rows:#}");
     assert_eq!(new["license_type"], Value::Null, "{rows:#}");
     assert_eq!(new["reference_bla"], "BLA900001", "{rows:#}");
+    // FDA may leave a biosimilar's reference product blank. Half of one, or no name, is damage.
+    let named = synthetic.replace("351(x) Synthetic", "351(k) Biosimilar");
+    for (from, to, reads) in [
+        ("synthamab,SYNTHREF,001", ",,001", true),
+        ("synthamab,SYNTHREF,001", "synthamab,,001", false),
+        ("synthamab,SYNTHREF,001", ",SYNTHREF,001", false),
+        ("SYNTHNEW", "", false),
+    ] {
+        let changed = named.replace(from, to);
+        assert_ne!(changed, named, "{from}");
+        assert_eq!(
+            purple_book::to_presentations(changed.as_bytes()).is_ok(),
+            reads,
+            "{from} as {to:?}"
+        );
+    }
     assert!(
         purple_book::to_presentations(b"not a Purple Book report").is_err(),
         "a file that is not a monthly report is refused"

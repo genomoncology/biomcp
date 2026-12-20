@@ -148,3 +148,12 @@ impl DrugNameMatch {
             .then_some(base)
     }
 }
+
+/// Strip a trailing FDA 4-letter lowercase biologic suffix (`-[a-z]{4}`), e.g.
+/// `sacituzumab govitecan-hziy` -> `sacituzumab govitecan`.
+pub fn biologic_suffix_base(name: &str) -> Option<&str> {
+    let (base, suffix) = name.trim().rsplit_once('-')?;
+    let valid_suffix = suffix.len() == 4 && suffix.bytes().all(|b| b.is_ascii_lowercase());
+    let base = base.trim_end();
+    (valid_suffix && base.len() >= 5 && !base.ends_with('-')).then_some(base)
+}
