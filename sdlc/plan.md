@@ -39,6 +39,14 @@ What it found:
 - Use the answer, command and reply to find the cause before filing a fix, and put a confirmed gap in the owning tool, reply or guidance. Rewrite a question that asks for something the source does not return ([source fidelity decision](decisions/2026-12-01-review-answers-against-source-apis.md)).
 - The long stress suite runs once at final qualification, not at every landing.
 
+## Efficiency
+
+- Cost: 20 million tokens per landed ticket from December 19, 5 PM to December 20, 8 AM (119 million for six). The dearest is the drug-name redesign, 1608, at 50 million before its first rewrite step.
+- Biggest waste: queued jobs that fail late on structure, lint or stale generated files, and developers waiting for them.
+- What we do: every fix loop uses `quick`; one full check per batch; 1615 makes one short command show every quick failure. The PM looks at a ticket at 15 million tokens and decides at 30 million.
+- Fast check: `~/workspace/repos/agents/skills/scripts/quick make handoff-check`.
+- Not cut: a live read for a live-source fix, a fresh review of risky code, and the full check before landing.
+
 ## Waiting on Ian
 
 Hosted stays restricted for 1.0 (Ian, 2026-12-10, question 879: "That's fine. Let's keep it in restricted mode.")

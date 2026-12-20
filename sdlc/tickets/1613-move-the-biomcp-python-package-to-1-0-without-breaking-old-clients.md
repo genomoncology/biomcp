@@ -22,12 +22,15 @@ Status: OPEN.
 
 ## Decisions
 
-- PM, 2026-12-20: `biomcp-python` 1.0 is a thin package that requires the same version of `biomcp-cli` and holds no second copy of the program. Two packages must not both own the `biomcp` command file; prove that installing, upgrading from 0.7.3 and removing either one leaves a working or cleanly absent command.
+- PM, 2026-12-20: `biomcp-python` 1.0 is a thin package that requires the same version of `biomcp-cli` and holds no second copy of the program. It installs its own small `biomcp` starter, which hands every argument to the `biomcp-cli` command that package installs beside it. This replaces the first decision, that only one package owns the command: with real pip, an ordinary `pip install --upgrade biomcp-python` from 0.7.3 then deleted `biomcp`, because pip installs the new dependency before it removes the old package. With the starter, upgrade and fresh install both work in pip and uv. After removing `biomcp-python`, `biomcp-cli` still works.
 - `biomcp run` and `biomcp run --mode stdio` start the same server as `biomcp serve`. The client lists the new tools itself. Nothing but protocol goes to standard output.
 - `biomcp run` in either HTTP mode does not start. It says in one message that 1.0 uses `biomcp serve --http` and gives the matching address options.
 - The old Python commands (`article search` and the rest) name their 1.0 form through the existing retired-command replies.
 - `import biomcp` from the new package fails with one message: the Python library ended with 0.7.3, pin `biomcp-python==0.7.3` to keep it, or use the command line or MCP. Check first that nothing in `biomcp-cli` claims that import name.
-- The package page says what the package is and how to move. It promises no SDK.
+- Ian, 2026-12-20: "obviously we'll need to make sure the docs get updated on the actual PyPI website. That's a critical thing, and it can tell people to do 0.7.3 if they actually need the SDK." The page text is part of the release. At the top: the package installs the new BioMCP, how to run it, what to change in old client settings. Then the exact pin for code that imports `biomcp`, and that 0.7.3 gets no more updates. It promises no SDK. Ian approves the text.
+- `biomcp-python==0.7.3` installs and imports on Python 3.10, 3.12, 3.13 and 3.14 (checked 2026-12-20).
+- The `biomcp-cli` page gets the same check: install from PyPI first, 1.0 commands only, every link absolute, no developer section.
+- The release checks render both pages as PyPI does, run every command they show, and open every link. After publishing, someone looks at both pages on pypi.org.
 
 ## Build
 
