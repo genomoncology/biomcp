@@ -23,7 +23,7 @@ Your question's words and identifiers go over the network to the public sources 
 
 ## Connect to the hosted service
 
-The hosted service is BioMCP running for you at biomcp.org. It is free, there is nothing to install, and you sign in with a Google account when your app connects. If you would rather run BioMCP yourself, skip to [run your own server](#run-your-own-server). When your app answers the test question in the last step, go on to [ask your first questions](#ask-your-first-questions).
+The hosted service is BioMCP running for you at biomcp.org. It is free, there is nothing to install, and you sign in with a Google account when your app connects. If you would rather run BioMCP yourself, skip to [run your own server](#run-your-own-server). When your app answers the test question, go on to [ask your first questions](#ask-your-first-questions).
 
 By connecting you accept the hosted service's [terms](https://biomcp.org/terms); its [privacy policy](https://biomcp.org/privacy) says what it stores. The hosted service does not read every source: see [sources the hosted service leaves out](#sources-the-hosted-service-leaves-out).
 
@@ -33,25 +33,33 @@ Copy this connection address into your AI app. It is for AI apps, not a website 
 https://biomcp.org/mcp
 ```
 
-These are the steps the hosted service gives on its own [connection page](https://biomcp.org/connect). The apps' menus change over time, so follow the connection page when the two differ.
+Set up your connection on the web first. Sign in with Google when BioMCP asks. To check the connection, ask “Use BioMCP to find one recruiting melanoma trial and give me its ClinicalTrials.gov link.”
 
 ### Claude
 
-1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
-2. Name it BioMCP, paste the address and choose **Add**.
-3. Choose **Connect**, sign in with Google and choose **Allow**.
-4. Start a new chat with BioMCP turned on and ask: “Find one recruiting melanoma trial and give me its ClinicalTrials.gov link.”
+Claude Free allows [one custom connector](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities). On Team or Enterprise, an owner may need to enable it.
 
-More help: [Claude's connector instructions](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+1. On the **Connectors** page, choose **Add**, hover over **Custom** and choose **Web**.
+2. Name it BioMCP, paste the address and choose **Continue**. Review the authentication settings and choose **Continue** again.
+3. Choose **Sign in now**, review the OAuth client, then choose **Add** and **Connect**. Follow the prompts.
+4. In a chat, open **+ → Connectors** and select BioMCP. You can also use the connector in the Claude phone app.
 
 ### ChatGPT
 
-1. In ChatGPT, open **Plugins** and choose **Add custom MCP server**.
-2. Paste the address as the server URL, choose **OAuth** authentication and create the plugin.
-3. Install the plugin, sign in with Google and choose **Allow**. A workspace administrator may need to permit custom plugins.
-4. Start a new chat with BioMCP turned on and ask: “Find one recruiting melanoma trial and give me its ClinicalTrials.gov link.”
+Use ChatGPT on the web. In Business, only admins and owners can create plugins. In Enterprise and Edu, members with [permission to create them](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) can too.
 
-More help: [ChatGPT's setup instructions](https://developers.openai.com/api/docs/guides/custom-mcp-server).
+1. Open **Plugins → + → Add custom MCP server**. Enter BioMCP as the name.
+2. Under **Connection**, paste the address into **Server URL**. Choose **OAuth**.
+3. Read the risk warning. If you agree, select **I understand and want to continue**, then **Create as a plugin**.
+4. Review the tools and install the plugin. Type `@` in a new chat and select BioMCP. See [OpenAI's setup guide](https://developers.openai.com/api/docs/guides/custom-mcp-server).
+
+### Gemini
+
+These steps follow [Google's instructions for custom apps](https://support.google.com/gemini/answer/17209137), which require a personal Google Account with **History** on. You must be 18 or older, in the US and using English.
+
+1. On [gemini.google.com](https://gemini.google.com/), open **Settings → Connected Apps**. If you don't see **Connected Apps**, open **Personal Intelligence** first.
+2. Under **Custom apps**, paste the address in the link field. If you already have a custom app, choose **Add a custom app** first.
+3. Choose **Next** and follow the prompts. Google says you can select a connected app with `@` on the web or in the Gemini phone app.
 
 ### Other apps
 
@@ -63,7 +71,7 @@ claude mcp add --transport http biomcp https://biomcp.org/mcp
 
 **Amazon Quick.** In **Connectors**, choose **Create for your team**, then **Model Context Protocol (MCP)**. Paste the address as the server endpoint, choose the public network and user authentication, then connect and sign in. See [Amazon's setup instructions](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html).
 
-**Any other app.** The hosted service works with any AI app that can add a remote MCP server with sign-in. Paste the address above where the app asks for the server URL.
+**Any other app.** If your app supports remote MCP servers with sign-in, paste the address above where the app asks for the server URL.
 
 ### Sources the hosted service leaves out
 
@@ -151,9 +159,9 @@ Ask in your own words. Your app uses `search_tools` to find the matching BioMCP 
 
 > **Assistant:** **BRAF** (`HGNC:1097`) is *B-Raf proto-oncogene, serine/threonine kinase*, located at `7q34`.
 >
-> **Sources:** HGNC (`ok`), MyGene.info (`ok`), and OncoKB (`skipped`: `no-key`). Reply status: `complete`.
+> **Sources:** HGNC (`ok`), MyGene.info (`ok`), and OncoKB (`skipped`: `disabled`). Reply status: `complete`.
 
-A good answer gives the gene's official symbol and identifier, `HGNC:1097` here, and says which sources answered. In this lookup HGNC and MyGene.info answered and OncoKB was skipped because it needs a key of your own, which only a server you run yourself can use. The reply is still `complete`, because a skipped source is reported in the sources list, not in the status.
+A good answer gives the gene's official symbol and identifier, `HGNC:1097` here, and says which sources answered. The hosted service disables OncoKB. On a local server without an OncoKB key, the reason is `no-key`. The reply is still `complete`, because a skipped source is reported in the sources list, not in the status.
 
 ### A variant
 
@@ -219,7 +227,7 @@ A good answer gives a PubMed ID for every article it names. Ask the app to read 
 
 | Status | What it means for you |
 | --- | --- |
-| `complete` | Every source the question needed answered. A source skipped for want of a key, like OncoKB in the gene example above, still leaves a reply complete, so read the sources list too. A search can be complete and still return no rows. |
+| `complete` | Every source the question needed answered. Read the sources list too. A reply can be complete even when a source was skipped. A search can be complete and still return no rows. |
 | `partial` | There is an answer, but part of it is missing or may be out of date. A source may have failed or answered from an older copy, or the record may lack something you asked for, such as a label without a boxed warning when other labels have one. Ask what the reply says is missing. |
 | `absent` | The sources answered and found no record for what you typed. Check the spelling or the identifier. |
 | `failed` | No source the question needed answered, or a lookup failed so a miss could not be confirmed. Nothing was found out. Ask why: each source gives its reason. |
@@ -250,7 +258,7 @@ The answer says which source did not answer and why. A source can be down, slow 
 
 ### A source needs a key, or limits your requests
 
-Most sources need no key. A few, such as OncoKB, answer only with your own key, and the reply says so with the reason `no-key`. Some public sources limit how fast anyone may ask without a key, and report `rate-limited` when you pass the limit. On the hosted service, add an NCBI, NCI or openFDA key on your [account page](https://biomcp.org/account); it takes no others. On your own server, `biomcp key set SOURCE` stores a key; [keys and configuration](/getting-started/api-keys/) lists every key. Never paste a key into a chat.
+Most sources need no key. For OncoKB, a missing local key gives `no-key`. The hosted service reports `disabled`. Some public sources limit how fast anyone may ask without a key, and report `rate-limited` when you pass the limit. On the hosted service, add an NCBI, NCI or openFDA key on your [account page](https://biomcp.org/account); it takes no others. On your own server, `biomcp key set SOURCE` stores a key; [keys and configuration](/getting-started/api-keys/) lists every key. Never paste a key into a chat.
 
 ### Where to get help
 

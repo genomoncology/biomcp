@@ -27,11 +27,11 @@ BioMCP accepts <Fact k="counts.keys" /> keys. List them and their state:
 
 <Example id="key-list" />
 
-`biomcp key set SOURCE` asks for the key at a prompt that hides your typing, or reads one line from standard input. It stores the key in `config.json` and keeps it out of your shell history. `key list` reports names and states, never values. This run uses a throwaway file and a placeholder value:
+`biomcp key set SOURCE` asks for the key at a prompt that hides your typing, or reads one line from standard input. It stores the key in `config.json` and keeps it out of your shell history. `key list` reports names and states, never values. This run uses a file in a temporary folder and a placeholder value:
 
 <Example id="key-set-demo" />
 
-BioMCP also writes an empty `.config.lock` file beside a configuration file it changes; the run removes both. The stored key is plain text in `config.json`. BioMCP writes the file readable by your user only (`-rw-------`); protect it like any other secret. When `config.json` is a symbolic link, BioMCP changes the file it points to and keeps the order of its fields. The state is `stored` for a key in the file, `environment` for a key in its environment variable, and `none` otherwise. `biomcp key remove SOURCE` deletes a stored key. Setting a key that is already stored needs `--replace`.
+BioMCP also writes an empty `.config.lock` file beside a configuration file it changes. The stored key is plain text in `config.json`. BioMCP writes the file readable by your user only (`-rw-------`); protect it like any other secret. When `config.json` is a symbolic link, BioMCP changes the file it points to and keeps the order of its fields. The state is `stored` for a key in the file, `environment` for a key in its environment variable, and `none` otherwise. `biomcp key remove SOURCE` deletes a stored key. Setting a key that is already stored needs `--replace`.
 
 `biomcp help key SOURCE` names the configuration field and the environment variable:
 

@@ -3955,7 +3955,7 @@
         },
         {
           "name": "--section-limit",
-          "description": "Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).\nElse 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2.",
+          "description": "Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).\nElse 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 1.",
           "value_type": "integer",
           "required": false,
           "minimum": 1,
@@ -3963,7 +3963,7 @@
         },
         {
           "name": "--section-offset",
-          "description": "Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 35.",
+          "description": "Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 14.",
           "value_type": "integer",
           "required": false,
           "minimum": 0

@@ -13,7 +13,7 @@ An agent that runs shell commands can call the `biomcp` command directly, with n
 ## Requirements
 
 - BioMCP installed on the machine where the agent runs shell commands. See [install](/getting-started/installation/).
-- `jq` to run the formatted JSON examples below.
+- `jq` to format the example replies.
 
 ## Install the skill
 
@@ -21,11 +21,13 @@ An agent that runs shell commands can call the `biomcp` command directly, with n
 
 <Example id="skill-install" />
 
-Point `DIR` at your agent's configuration directory, such as `~/.claude`. Existing files stay unchanged unless you add `--force`.
+Replace `~/.claude` with your agent's configuration folder if it differs.
 
 ## Check and read it
 
-`biomcp skill status DIR` reports whether the installed copy matches this executable, so rerun `skill install` after you upgrade BioMCP. `biomcp skill render` prints the guide, and `biomcp skill list` lists the worked examples:
+After upgrading BioMCP, run `biomcp skill status DIR`. A normal install leaves existing files alone. If the copy is out of date or modified, review and save any edits you want to keep before replacing it with `biomcp skill install DIR --force`.
+
+`biomcp skill render` prints the guide, and `biomcp skill list` lists the worked examples:
 
 <Example id="skill-list" lines={8} />
 

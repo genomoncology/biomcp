@@ -140,9 +140,10 @@ fn window_notice(
     );
     guidance(message, out);
 }
-const DOCUMENT_DATES: &str = "event.dates has FDA's decision date. A date in application_docs is \
-    when FDA filed that document, often days later, and is not the approval date.";
-/// Whether a document on this submission carries another date than FDA's decision.
+const DOCUMENT_DATES: &str = "event.dates has the date of the submission's status, such as its \
+    approval. Dates in application_docs belong to the documents. They can differ from it or be \
+    placeholders, so do not read one as the approval date.";
+/// Whether a document on this submission carries another date than the submission's status.
 fn document_dated_apart(row: &DrugFdaSubmission) -> bool {
     row.application_docs.iter().flatten().any(|document| {
         document.date.as_ref().is_some_and(|filed| {

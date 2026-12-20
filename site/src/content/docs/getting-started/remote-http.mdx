@@ -14,6 +14,7 @@ BioMCP <Fact k="version" /> serves MCP over stdio with `biomcp serve` and over H
 ## Requirements
 
 - BioMCP installed on the machine that will serve.
+- Bash, `timeout`, `jq` and `curl` for the examples.
 - A trusted network. The server does not authenticate callers.
 
 ## 1. Start the server
@@ -24,7 +25,7 @@ BioMCP <Fact k="version" /> serves MCP over stdio with `biomcp serve` and over H
 biomcp serve --http 127.0.0.1:8080
 ```
 
-The server prints the address it listens on as one JSON line. The example below starts a server on a free port, initializes an MCP session over HTTP, lists the tools with two `MCP-Protocol-Version` headers, and then sends a request with a browser `Origin` header:
+The server prints the address it listens on as one JSON line. Leave it running and open a second terminal for the examples. The example below starts a server on a free port, initializes an MCP session over HTTP, lists the tools with two `MCP-Protocol-Version` headers, and then sends a request with a browser `Origin` header:
 
 <Example id="server-mcp-http" />
 

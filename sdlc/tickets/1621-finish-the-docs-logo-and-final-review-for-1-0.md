@@ -1,6 +1,7 @@
 # 1621 — Finish the docs, logo and final review for 1.0
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: cab4ae2d436e2db083c782f8af1b1e869f1b890a
 
 ## Outcome
 

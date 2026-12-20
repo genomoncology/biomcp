@@ -7,4 +7,7 @@
     "state": "current"
   }
 }
-demo-agent/skills/biomcp/SKILL.md
+{
+  "state": "current",
+  "current_version": "1.0.0"
+}

@@ -1,4 +1,5 @@
 ---
+import mark from '../assets/go-mark-2026.svg?url';
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { markdownRoute } from '../lib/markdown-route.mjs';
 const { entry } = Astro.locals.starlightRoute;
@@ -12,6 +13,11 @@ const markdown = markdownRoute(Astro.url.pathname);
   </div>
 )}
 <Default><slot /></Default>
+<a class="maker" href="https://www.genomoncology.com/">
+  Made by
+  <img src={mark} width="24" height="24" alt="" />
+  <span>GenomOncology</span>
+</a>
 
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-markdown]')) {
@@ -37,6 +43,20 @@ const markdown = markdownRoute(Astro.url.pathname);
 </script>
 
 <style>
+  .maker {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 1.5rem auto 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  .maker img { width: 1.5rem; height: 1.5rem; }
+  .maker span { color: var(--sl-color-white); }
+  :global([data-theme='light']) .maker span { color: #3A006A; }
+  .maker:hover span { text-decoration: underline; }
   .markdown-actions {
     display: flex;
     flex-wrap: wrap;

@@ -20,7 +20,10 @@ Other channels, including PyPI (`uv tool install biomcp-cli`), Homebrew, a conta
 
 ## Look up a gene
 
+For the script install, add the default install folder to this shell's search path first.
+
 ```sh
+export PATH="$HOME/.local/bin:$PATH"
 biomcp get gene KRAS
 ```
 

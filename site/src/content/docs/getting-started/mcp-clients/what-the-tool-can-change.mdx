@@ -8,7 +8,7 @@ verified: 2026-12-18
 ---
 import Example from '../../../../components/Example.astro';
 
-Over stdio, the `biomcp` tool runs the same commands as your shell, with your cache and your configuration, so it is not read-only. The default `call_tool` can run it, as can a client that lists it. Over HTTP, the server refuses every command that changes local state. Over both, it refuses the `key` commands.
+Over HTTP, BioMCP refuses local changes except for account-specific saved work on a hosted server started with `--saved-folder`. Over stdio, the `biomcp` tool runs the same commands as your shell, with your cache and your configuration, so it is not read-only. The default `call_tool` can run it, as can a client that lists it. Over both, it refuses the `key` commands.
 
 ## Commands that change local state
 

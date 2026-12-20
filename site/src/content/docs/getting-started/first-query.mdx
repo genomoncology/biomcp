@@ -14,7 +14,7 @@ By the end of this page you will have searched for the BRAF gene with BioMCP <Fa
 
 ## Before you start
 
-You need a shell and a network connection. The first query prints Markdown and needs no extra tools. Later examples use `jq` to show parts of a JSON reply. On Windows, run the commands in an MSYS, MINGW or Cygwin shell, as [install](/getting-started/installation/#install-with-the-script) explains, or install from PyPI.
+You need a network connection and, for the installer below, Bash and `curl`. The first query prints Markdown and needs no extra tools. Later examples use `jq` to show parts of a JSON reply. On Windows, run the commands in an MSYS, MINGW or Cygwin shell, as [install](/getting-started/installation/#install-with-the-script) explains, or install from PyPI.
 
 The output on this page comes from live public sources, so your rows, counts and dates can differ as the sources update.
 
@@ -68,7 +68,7 @@ An agent can run those `args` as they are. That is how BioMCP keeps replies shor
 
 You succeeded when:
 
-- `biomcp version` prints <Fact k="product" /> <Fact k="version" />.
+- `biomcp version` prints `biomcp` <Fact k="version" />.
 - `biomcp get gene BRAF` returns `"status": "complete"` and HGNC with state `ok`.
 - A section word returns that section with state `data`.
 

@@ -13,6 +13,7 @@ BioMCP <Fact k="version" /> can keep your work between sessions on this machine:
 
 ## Requirements
 
+- `jq` to read the JSON replies.
 - BioMCP installed. No key is needed beyond what the saved search itself needs.
 - Saved work lives in `saved.sqlite` in BioMCP's data folder on this machine: `$XDG_DATA_HOME/biomcp/` or `~/.local/share/biomcp/` on Linux and macOS, `%APPDATA%\biomcp\` on Windows. It is never in the cache folder, so `biomcp store clean` does not touch it.
 

@@ -3511,8 +3511,8 @@ Only with section interactions. Value form: string; example: --partner DDInter90
 - `--product-number`: Application product number. Only with --source drugsfda. Only with section approvals. Value form: string; example: --product-number 001.
 - `--section`: Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs.
 - `--section-limit`: Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).
-Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 2.
-- `--section-offset`: Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 35.
+Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 1.
+- `--section-offset`: Zero-based offset. History search needs --every-version or --limit. Value form: integer; example: --section-offset 14.
 - `--source`: Omit to infer from section. Identity and mixed sections default to MyChem. Value form: string; example: --source ema.
 
 Sections; omit for card; label-history lists versions or searches with --find.
