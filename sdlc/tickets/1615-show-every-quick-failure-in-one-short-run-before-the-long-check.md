@@ -1,6 +1,7 @@
 # 1615 — Show every quick failure in one short run before the long check
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 2965571afe58ff68140bf4b9bcaa6b0139166876
 
 ## Outcome
 

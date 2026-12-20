@@ -79,9 +79,9 @@ class GateStages(unittest.TestCase):
 
     def test_gate_runs_its_stages_in_order_and_stops_on_a_failing_stage(self):
         hygiene = ['docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check', 'fmt']
-        landing = [*hygiene, 'script-tests', 'pre-job', 'ratchets-proofs', 'release-tests',
-                   'first-read-check', 'cases', 'changed-tool-proofs', 'changed-library-tests',
-                   'changed-schema-release-check', 'site-build']
+        quick = [*hygiene, 'ratchets', 'lint-workspace', 'reference-check', 'schema-check', 'first-read-check']
+        landing = [*quick, 'changed-schema-release-check', 'script-tests', 'pre-job', 'ratchets-proofs', 'release-tests',
+                   'cases', 'changed-tool-proofs', 'changed-library-tests', 'site-build']
         full = ['audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
                 'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
                 'site-build', 'cases']
@@ -105,9 +105,8 @@ class GateStages(unittest.TestCase):
                     result = subprocess.run([sys.executable, 'scripts/landing_gate.py', *arguments],
                                             cwd=ROOT, env={**env, 'FAIL_GOAL': failing},
                                             capture_output=True, text=True)
-                    if not arguments and failing in hygiene:
-                        # The leading hygiene wave runs in parallel and stops before script-tests/pre-job (1542).
-                        expected = hygiene
+                    if not arguments and failing in quick:
+                        expected = quick
                         self.assertIn(f'gate failed stages={failing}', result.stderr)
                     else:
                         expected = stages[:stages.index(failing) + 1] if failing in stages else stages
@@ -177,7 +176,7 @@ class GateStages(unittest.TestCase):
                                  cwd=ROOT, env=env, capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             seen = {line.split()[0]: line for line in log.read_text().splitlines()}
-            self.assertIn('docs=1 shell=1 fmt=1 cli= ', seen['pre-job'])
+            self.assertIn('docs=1 shell=1 fmt=1 cli=1', seen['pre-job'])
             self.assertIn('docs= shell= fmt= cli= gram= sch=', seen['script-tests'])
             self.assertIn('docs= shell= fmt= cli= gram= sch=', seen['release-tests'])
             self.assertIn('docs=1 shell=1 fmt=1 cli=1', seen['first-read-check'])
@@ -225,27 +224,6 @@ class GateStages(unittest.TestCase):
         for command in ('make coverage', 'make plain-cli-build mcp-interop', 'make stress',
                         'make same-question-sweep SWEEP_FLAGS=--release'):
             self.assertIn(f'| `{command}` |', text)
-
-    def test_handoff_names_the_commit_and_stops_at_failed_workspace_lint_or_cases(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            tools = Path(temporary)
-            make = tools / 'make'
-            make.write_text('#!/bin/sh\nfor goal; do :; done\n[ "$goal" != "$FAIL_GOAL" ] || exit 7\n')
-            make.chmod(0o755)
-            env = {**environment(tools), 'PATH': str(tools) + os.pathsep + os.environ['PATH'],
-                   'CHECK_PATHS_BASE': 'refs/heads/no-such-base'}
-            commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-            for failing in ('lint-workspace', 'cases'):
-                with self.subTest(failing=failing):
-                    result = subprocess.run([shutil.which('make'), '--no-print-directory', 'handoff-check'],
-                                            cwd=ROOT, env={**env, 'FAIL_GOAL': failing},
-                                            capture_output=True, text=True)
-                    output = result.stdout + result.stderr
-                    self.assertNotEqual(result.returncode, 0, output)
-                    self.assertIn(f'handoff commit={commit}', output)
-                    self.assertRegex(output, rf'gate stage={failing} elapsed_seconds=\d+\.\d+ exit=7')
-                    if failing == 'lint-workspace':
-                        self.assertNotIn('gate stage=cases', output)
 
     def test_changed_library_tests_run_and_name_the_branch_crates(self):
         with tempfile.TemporaryDirectory() as temporary:

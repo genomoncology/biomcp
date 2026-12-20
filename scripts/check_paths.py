@@ -1,7 +1,7 @@
 """Choose the checks a change needs from the paths it changed, by scripts/check-paths.json (1453).
 
-The handoff check and the landing gate (scripts/landing_gate.py) run only the stages these
-checks name, and only the case folders they name: an adapter's (cases-using) or a family's
+After the common quick checks, handoff and landing (scripts/landing_gate.py) run the stages
+these checks name, and only the case folders they name: an adapter's (cases-using) or a family's
 (cases-for, 1481), each with the cases of the code that uses it. The change is HEAD against its merge base
 with origin/main (CHECK_PATHS_BASE overrides the ref), as changed-library-tests reads it. With
 no base, when HEAD is the base itself, as main is at release, or when no path differs from the

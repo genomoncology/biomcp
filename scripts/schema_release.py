@@ -292,6 +292,7 @@ def compare(path, skip_generation=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=DEFAULT_BASELINE)
+    parser.add_argument("--check-generation", action="store_true", help="compare checked-in schemas with types")
     parser.add_argument("--generate", action="store_true", help="regenerate checked-in schemas")
     parser.add_argument("--changed", action="store_true",
                         help="compare only when the branch changed the comparison's inputs")
@@ -307,6 +308,10 @@ def main():
     try:
         if args.generate:
             generate()
+        elif args.check_generation:
+            environment = os.environ.copy()
+            environment.pop("UPDATE_SCHEMAS", None)
+            run_schema_test(GENERATION_TEST, environment)
         elif args.cut is not None:
             cut(args.baseline, args.cut)
         elif args.recut:

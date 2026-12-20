@@ -16,7 +16,7 @@ import check_paths  # noqa: E402
 import landing_gate  # noqa: E402
 
 RULES = json.loads((ROOT / check_paths.MAP).read_text())
-HANDOFF = (*landing_gate.HANDOFF_PRECHECKS, *(stage for stage, at in landing_gate.LANDING if at))
+HANDOFF = tuple(stage for stage, at in landing_gate.LANDING if at)
 LANDING = tuple(stage for stage, _ in landing_gate.LANDING)
 
 
@@ -34,7 +34,7 @@ def quiet(function, *args):
 
 class Rules(unittest.TestCase):
     def test_every_check_the_map_names_is_a_gate_stage(self):
-        known = {*LANDING, *landing_gate.HANDOFF_PRECHECKS, 'reach-check', landing_gate.DOCS_TESTS,
+        known = {*LANDING, *landing_gate.QUICK, 'reach-check', landing_gate.DOCS_TESTS,
                  'cases-protocol', check_paths.EVERYTHING}
         for group, members in RULES['groups'].items():
             self.assertEqual(set(members) - known, set(), group)
@@ -51,7 +51,7 @@ class Rules(unittest.TestCase):
         # One unmatched path among narrow ones still runs everything.
         self.assertIsNone(check_paths.checks(['sdlc/tickets/1-a.md', 'Makefile'], RULES))
 
-    def test_plans_and_docs_run_no_build_at_handoff(self):
+    def test_plans_and_docs_select_no_additional_build(self):
         self.assertEqual(check_paths.checks(['sdlc/tickets/1453-a.md', 'sdlc/records/a.md'], RULES), set())
         self.assertEqual(check_paths.checks(['docs/cautions.md'], RULES), {'first-read-check', 'docs-tests'})
         for path in ('sdlc/features.md', 'docs/reference/commands.md', 'crates/biomcp-adapters/src/mapped/a.rs'):
@@ -289,16 +289,16 @@ class Stages(unittest.TestCase):
         self.assertEqual(run(['docs/cautions.md'], HANDOFF, False),
                          [('docs-text-check', []), ('docs-tests', []), ('secrets', [])])
         self.assertEqual([stage for stage, _ in run(['docs/cautions.md'], LANDING, True)],
-                         ['docs-text-check', 'rights', 'audit', 'secrets', 'docs-tests', 'first-read-check'])
+                         ['docs-text-check', 'rights', 'audit', 'secrets', 'docs-tests'])
         self.assertEqual([stage for stage, _ in run(['site/src/data/source-cautions.md'], HANDOFF, False)],
                          ['docs-text-check', 'docs-tests', 'secrets', 'site-build'])
-        # A ratchet input at landing runs the hygiene wave (including shell-check and fmt) and pre-job;
+        # A ratchet input at landing runs the hygiene wave (including shell-check) and pre-job;
         # architecture.md does not feed the site.
         self.assertEqual([stage for stage, _ in run(['sdlc/planning/architecture.md'], LANDING, True)],
-                         ['docs-text-check', 'rights', 'audit', 'secrets', 'shell-check', 'fmt',
+                         ['docs-text-check', 'rights', 'audit', 'secrets', 'shell-check',
                           'docs-tests', 'pre-job'])
         adapter = dict(run(['crates/biomcp-adapters/src/civic/mod.rs'], HANDOFF, False))
-        self.assertEqual(list(adapter), ['docs-text-check', 'fmt', 'ratchets', 'lint-workspace', 'secrets',
+        self.assertEqual(list(adapter), ['docs-text-check', 'secrets',
                                          'cases', 'changed-library-tests'])
         self.assertEqual(len(adapter['cases']), 1)
         self.assertRegex(adapter['cases'][0], r'^CASE_FILTERS=(/[\w-]+/)( /[\w-]+/)*$')
@@ -324,9 +324,9 @@ class Stages(unittest.TestCase):
         for other in ('/article/', '/gene/', '/pathway/', '/protein/', '/study/', '/trial/'):
             self.assertNotIn(other, filters)
         self.assertEqual([stage for stage, _ in landing_gate.chosen(LANDING, True, stages, filters)],
-                         ['docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check', 'fmt',
-                          'docs-tests', 'pre-job', 'first-read-check', 'cases', 'changed-tool-proofs',
-                          'changed-library-tests', 'changed-schema-release-check', 'site-build'])
+                         ['docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check',
+                          'docs-tests', 'changed-schema-release-check', 'pre-job', 'cases',
+                          'changed-tool-proofs', 'changed-library-tests', 'site-build'])
         # Without runner/ or site/ edits, a family edit skips both protocol trials and site-build.
         rust_only = ['crates/biomcp-query/src/adverse_event.rs', 'crates/biomcp-types/src/adverse_event/query.rs']
         stages, filters = quiet(check_paths.select, rust_only)
@@ -350,9 +350,9 @@ class Stages(unittest.TestCase):
         for other in ('/article/', '/drug/', '/gene/', '/pathway/', '/protein/', '/study/', '/trial/', '/variant/'):
             self.assertNotIn(other, filters)
         self.assertEqual([stage for stage, _ in landing_gate.chosen(LANDING, True, stages, filters)],
-                         ['docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check', 'fmt',
-                          'docs-tests', 'pre-job', 'first-read-check', 'cases', 'changed-tool-proofs',
-                          'changed-library-tests', 'changed-schema-release-check', 'site-build'])
+                         ['docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check',
+                          'docs-tests', 'changed-schema-release-check', 'pre-job', 'cases',
+                          'changed-tool-proofs', 'changed-library-tests', 'site-build'])
         # Every list a ratchet reads runs only the ratchets; ratchet Rust code also runs ratchets-proofs.
         ratchets = ROOT / 'crates/biomcp/tests/ratchets'
         lists = sorted(path.relative_to(ROOT).as_posix() for path in ratchets.rglob('*')
@@ -362,24 +362,24 @@ class Stages(unittest.TestCase):
             self.assertEqual(check_paths.checks([path], RULES), {'ratchets'}, path)
             stages, filters = quiet(check_paths.select, [path])
             self.assertEqual(landing_gate.chosen(HANDOFF, False, stages, filters),
-                             [('docs-text-check', []), ('ratchets', []), ('secrets', [])], path)
+                             [('docs-text-check', []), ('secrets', [])], path)
             self.assertEqual([stage for stage, _ in landing_gate.chosen(LANDING, True, stages, filters)],
-                             ['docs-text-check', 'rights', 'audit', 'secrets', 'shell-check', 'fmt', 'pre-job'], path)
+                             ['docs-text-check', 'rights', 'audit', 'secrets', 'shell-check', 'pre-job'], path)
         for path in ('crates/biomcp/tests/ratchets/content_types.rs', 'crates/biomcp/tests/ratchets/required/pending.rs',
                      'crates/biomcp/tests/ratchets.rs'):
             stages, filters = quiet(check_paths.select, [path])
             self.assertEqual([stage for stage, _ in landing_gate.chosen(HANDOFF, False, stages, filters)],
-                             ['docs-text-check', 'fmt', 'ratchets', 'lint-workspace', 'secrets', 'ratchets-proofs'],
+                             ['docs-text-check', 'secrets', 'ratchets-proofs'],
                              path)
             self.assertEqual([stage for stage, _ in landing_gate.chosen(LANDING, True, stages, filters)],
-                             ['docs-text-check', 'rights', 'audit', 'secrets', 'shell-check', 'fmt',
+                             ['docs-text-check', 'rights', 'audit', 'secrets', 'shell-check',
                               'pre-job', 'ratchets-proofs'], path)
 
     def test_script_and_release_tests_run_only_for_the_inputs_they_check(self):
         def chosen(listed, is_landing, *paths):
             stages, filters = quiet(check_paths.select, list(paths))
             return [stage for stage, _ in landing_gate.chosen(listed, is_landing, stages, filters)]
-        # Script edits run script-tests (at handoff and landing) without Rust or release-tests.
+        # Script edits run script-tests (at handoff and landing) without adding release-tests.
         for path in ('scripts/check_paths.py', 'scripts/test_trials.py',
                      'scripts/installed_smoke_section.py', 'scripts/test_installed_smoke_section.py',
                      'scripts/test_linux_fixture_cache.py'):
@@ -399,18 +399,14 @@ class Stages(unittest.TestCase):
         self.assertEqual(chosen(HANDOFF, False, 'release/schema-reviews.json'),
                          ['docs-text-check', 'secrets', 'release-tests', 'changed-library-tests'])
         self.assertEqual(chosen(LANDING, True, 'release/schema-reviews.json'),
-                         ['docs-text-check', 'rights', 'audit', 'secrets', 'release-tests',
-                          'changed-library-tests', 'changed-schema-release-check'])
+                         ['docs-text-check', 'rights', 'audit', 'secrets', 'changed-schema-release-check',
+                          'release-tests', 'changed-library-tests'])
         self.assertIn('changed-schema-release-check', chosen(LANDING, True, 'scripts/schema_release.py'))
         self.assertIn('changed-schema-release-check', chosen(LANDING, True, 'scripts/test_schema_release.py'))
         # scripts/trials.py is imported and executed by release tests.
         self.assertEqual(chosen(HANDOFF, False, 'scripts/trials.py'),
                          ['docs-text-check', 'secrets', 'script-tests', 'release-tests'])
-        # First-read scripts and release notes keep first-read-check at landing without slowing handoff.
-        for path in ('release/notes.md', 'scripts/docs_recipes.py', 'scripts/check_docs.py'):
-            self.assertIn('first-read-check', chosen(LANDING, True, path), path)
-            self.assertNotIn('first-read-check', chosen(HANDOFF, False, path), path)
-        # Shell scripts and mcp_interop keep pre-job at landing without compiling Rust at handoff.
+        # Shell scripts and mcp_interop add pre-job at landing.
         for path in ('scripts/coverage.sh', 'scripts/linux_fixture_cache.sh',
                      'scripts/check_shell.py', 'scripts/mcp_interop.py'):
             self.assertEqual(chosen(HANDOFF, False, path), ['docs-text-check', 'secrets', 'script-tests'], path)

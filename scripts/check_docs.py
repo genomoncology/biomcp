@@ -50,6 +50,10 @@ def digest(word):
 
 def public_files(root):
     listing = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=False)
+    if listing.returncode == 0 and not listing.stdout:
+        # A synced working copy can have a placeholder commit and an empty index.
+        listing = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--others", "--exclude-standard"],
+                                 capture_output=True, check=True)
     if listing.returncode == 0:
         names = [name for name in listing.stdout.decode().split("\0") if name]
     else:

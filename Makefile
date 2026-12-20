@@ -13,6 +13,11 @@ $(error no Python 3.11 or newer found$(if $(PYTHON), at PYTHON=$(PYTHON)); insta
 endif
 override PYTHON := $(PYTHON_FOUND)
 export PYTHON
+# macOS can put temporary files under /var, a symlink. The installer and replay
+# cache require physical paths, and their tests compare paths across processes.
+ifneq ($(strip $(TMPDIR)),)
+export TMPDIR := $(shell $(PYTHON) -c 'import os; print(os.path.realpath(os.environ["TMPDIR"]))')
+endif
 ifneq ($(shell python3 -c 'import sys; print(sys.version_info >= (3, 11))' 2>/dev/null),True)
 PYTHON_SHIM := $(CURDIR)/target/python-shim
 $(shell mkdir -p "$(PYTHON_SHIM)" && ln -sf "$(PYTHON)" "$(PYTHON_SHIM)/python3")
@@ -64,12 +69,12 @@ ifeq ($(BIOMCP_LANDING_GATE),1)
 endif
 
 LINT_GOALS = unused-dependencies check-no-default-features lint-workspace lint-rustdoc
-GATE_DEDUP_VARS = BIOMCP_DOCS_CHECKED= BIOMCP_SHELL_CHECKED= BIOMCP_FMT_CHECKED= \
+GATE_DEDUP_VARS = BIOMCP_QUICK_CHECKED= BIOMCP_DOCS_CHECKED= BIOMCP_SHELL_CHECKED= BIOMCP_FMT_CHECKED= \
 	BIOMCP_PLAIN_CLI_BUILT= BIOMCP_GRAMMAR_CHECKED= BIOMCP_SCHEMAS_MATCHED= \
 	BIOMCP_REACH_CHECKED= BIOMCP_SKIP_README_CASES= BIOMCP_GATE_STATE=
 CHECK_CHEAP_GOALS = $(if $(filter 1,$(BIOMCP_SHELL_CHECKED)),,shell-check) \
 	$(if $(filter 1,$(BIOMCP_FMT_CHECKED)),,fmt) \
-	$(LINT_GOALS) ratchets value-proof
+	$(if $(filter 1,$(BIOMCP_QUICK_CHECKED)),$(filter-out lint-workspace,$(LINT_GOALS)),$(LINT_GOALS) ratchets) value-proof
 
 check-cheap:
 ifneq ($(BIOMCP_DOCS_CHECKED),1)
@@ -103,7 +108,7 @@ changed-tool-proofs:
 	$(PYTHON) scripts/changed_tool_proofs.py
 
 gate-stage-check:
-	$(PYTHON) -m unittest scripts.test_gate_stages
+	$(PYTHON) -m unittest scripts.test_gate_stages scripts.test_quick_checks
 
 plain-cli-build:
 ifneq ($(BIOMCP_PLAIN_CLI_BUILT),1)
@@ -200,9 +205,11 @@ unreached:
 # and the first read must hold. A docs-only landing runs this without pre-job, so it builds the binary (1453).
 .PHONY: first-read-check
 first-read-check: plain-cli-build
-	$(PYTHON) scripts/docs_recipes.py "$(BIOMCP_DEBUG)"
-	$(PYTHON) scripts/check_docs.py --executable "$(BIOMCP_DEBUG)" $(if $(filter 1,$(BIOMCP_DOCS_CHECKED)),--examples-only)
-	$(PYTHON) scripts/check_front_map.py "$(BIOMCP_DEBUG)"
+	@status=0; \
+	$(PYTHON) scripts/docs_recipes.py "$(BIOMCP_DEBUG)" || status=1; \
+	$(PYTHON) scripts/check_docs.py --executable "$(BIOMCP_DEBUG)" $(if $(filter 1,$(BIOMCP_DOCS_CHECKED)),--examples-only) || status=1; \
+	$(PYTHON) scripts/check_front_map.py "$(BIOMCP_DEBUG)" || status=1; \
+	exit $$status
 
 .PHONY: catalog-size
 catalog-size: plain-cli-build
@@ -246,7 +253,7 @@ endif
 script-tests:
 	$(PYTHON) scripts/run_parallel.py \
 		scripts/test_nightly_live_check.py \
-		scripts.test_gate_stages \
+		scripts.test_gate_stages scripts.test_quick_checks \
 		scripts/test_trials.py \
 		scripts/test_check_paths.py \
 		scripts/test_source_capture.py \
@@ -319,6 +326,13 @@ weekly-reach-census:
 .PHONY: source-capture
 source-capture:
 	$(PYTHON) scripts/source_capture.py --plan "$(PLAN)" --out "$(OUT)"
+
+.PHONY: reference-check schema-check
+reference-check:
+	cargo test --locked -p biomcp --bin biomcp grammar::reference::reference_matches_grammar $(TEST_THREADS)
+
+schema-check:
+	$(PYTHON) scripts/schema_release.py --check-generation
 
 .PHONY: docs-generate
 docs-generate: plain-cli-build

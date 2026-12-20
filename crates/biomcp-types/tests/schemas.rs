@@ -313,16 +313,16 @@ fn checked_in_schemas_match_types() {
     }
     generation::refuse_stray_files(&root, pending.iter().map(|(path, _)| path));
     for (path, bytes) in pending {
-        if update {
-            fs::write(&path, bytes).expect("write contract");
-        } else {
-            assert_eq!(
-                fs::read_to_string(&path).expect("read contract"),
-                bytes,
-                "schema drift at {}; review compatibility before UPDATE_SCHEMAS=1",
-                path.display()
-            );
+        // The CLI embeds these files. Rewriting identical bytes forces another build.
+        if fs::read(&path).is_ok_and(|old| old == bytes.as_bytes()) {
+            continue;
         }
+        assert!(
+            update,
+            "schema drift at {}; review compatibility before UPDATE_SCHEMAS=1",
+            path.display()
+        );
+        fs::write(&path, bytes).expect("write contract");
     }
 }
 
