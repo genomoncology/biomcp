@@ -1,269 +1,55 @@
 ---
-title: How to use the MCP
-description: Connect BioMCP 1.0 to Claude, ChatGPT or another AI app, ask your first questions about a gene, a variant, a drug label, trials and articles, and fix a connection that does not work.
-goal: The reader connects BioMCP to an AI app, asks a first question, and can tell a good answer from an incomplete one.
-reader: A clinician or researcher who uses an AI app such as Claude or ChatGPT and has never set up an MCP server
+title: Connect your AI app
+description: Connect BioMCP to Claude, ChatGPT or another AI app, ask a first question and check the answer.
+goal: The reader connects BioMCP to an AI app and gets a first answer they can check.
+reader: Anyone who uses an AI app for biomedical research
 kind: how-to
-verified: 2026-12-18
+verified: 2026-12-21
 ---
-import Example from '../../../components/Example.astro';
-import InstallLine from '../../../components/InstallLine.astro';
-import Fact from '../../../components/Fact.astro';
+import PatientNotice from '../../../components/PatientNotice.astro';
+import Address from '../../../components/Address.astro';
 
-MCP, the Model Context Protocol, is the way an AI app such as Claude or ChatGPT uses outside tools. BioMCP <Fact k="version" /> is an MCP server: once you connect it, your app can look up genes, variants, drugs, trials and articles in <Fact k="counts.sources" /> public sources while it answers you. Each reply names the sources it read, so you can check where an answer came from.
+BioMCP works inside the AI app you already use. It's free and there is nothing to install.
 
-This page takes you from nothing to a first useful answer. Connect once, then ask in plain English. Once connected, BioMCP lists <Fact k="counts.mcp_tools" /> tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront.
+## Connect
 
-Your question's words and identifiers go over the network to the public sources that answer it, such as ClinicalTrials.gov and PubMed. Do not put names, record numbers or other identifying patient data in a question.
+1. In your AI app's settings, find where you add a custom connector. Some apps call it a plugin or an MCP server.
+2. Name it BioMCP and paste this address:
 
-## Requirements
+   <Address url="https://biomcp.org/mcp" />
 
-- An AI app that can add an MCP server, such as Claude, ChatGPT, Claude Desktop or Claude Code.
-- A few minutes. Nothing on this page needs a paid key.
+3. Sign in with Google when asked.
+4. Start a new chat, turn BioMCP on, and ask: "Use BioMCP to find one recruiting melanoma trial and give me its link."
 
-## Connect to the hosted service
+You're connected when the answer includes a ClinicalTrials.gov link.
 
-The hosted service is BioMCP running for you at biomcp.org. It is free, there is nothing to install, and you sign in with a Google account when your app connects. If you would rather run BioMCP yourself, skip to [run your own server](#run-your-own-server). When your app answers the test question, go on to [ask your first questions](#ask-your-first-questions).
+Can't find the setting? Follow your app's own instructions: [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Gemini](https://support.google.com/gemini/answer/17209137) or [Claude Code](https://code.claude.com/docs/en/mcp). On a work account, an administrator may need to add BioMCP first.
 
-By connecting you accept the hosted service's [terms](https://biomcp.org/terms); its [privacy policy](https://biomcp.org/privacy) says what it stores. The hosted service does not read every source: see [sources the hosted service leaves out](#sources-the-hosted-service-leaves-out).
+By connecting, you accept the [terms](https://biomcp.org/terms). The [privacy policy](https://biomcp.org/privacy) says what is stored.
 
-Copy this connection address into your AI app. It is for AI apps, not a website to open:
+## Ask good questions
 
-```text
-https://biomcp.org/mcp
-```
+- **Be exact.** Write "BRAF V600E", not "the BRAF mutation".
+- **Name the source you want**, such as ClinVar, PubMed or the FDA label.
+- **Ask for the link or record number**, then open it and check.
 
-Set up your connection on the web first. Sign in with Google when BioMCP asks. To check the connection, ask “Use BioMCP to find one recruiting melanoma trial and give me its ClinicalTrials.gov link.”
+<PatientNotice />
 
-### Claude
+"No results" means that search found nothing. It doesn't prove that nothing exists. A trial listing doesn't mean a patient is eligible, and BioMCP doesn't give treatment advice.
 
-Claude Free allows [one custom connector](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities). On Team or Enterprise, an owner may need to enable it.
+## Use your own API keys
 
-1. On the **Connectors** page, choose **Add**, hover over **Custom** and choose **Web**.
-2. Name it BioMCP, paste the address and choose **Continue**. Review the authentication settings and choose **Continue** again.
-3. Choose **Sign in now**, review the OAuth client, then choose **Add** and **Connect**. Follow the prompts.
-4. In a chat, open **+ → Connectors** and select BioMCP. You can also use the connector in the Claude phone app.
+You don't need a key. If you have one for NCBI, NCI or openFDA, save it on your [account page](https://biomcp.org/account). Never paste a key into a chat.
 
-### ChatGPT
+## Sources the hosted service leaves out
 
-Use ChatGPT on the web. In Business, only admins and owners can create plugins. In Enterprise and Edu, members with [permission to create them](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) can too.
+This service uses only sources whose terms allow commercial use. It leaves out AlphaGenome, ClinPGx, DDInter, OMIM, OncoKB, ORCID, Semantic Scholar and two World Health Organization product lists. Adding a key doesn't turn them on.
 
-1. Open **Plugins → + → Add custom MCP server**. Enter BioMCP as the name.
-2. Under **Connection**, paste the address into **Server URL**. Choose **OAuth**.
-3. Read the risk warning. If you agree, select **I understand and want to continue**, then **Create as a plugin**.
-4. Review the tools and install the plugin. Type `@` in a new chat and select BioMCP. See [OpenAI's setup guide](https://developers.openai.com/api/docs/guides/custom-mcp-server).
+## If something goes wrong
 
-### Gemini
+- **BioMCP doesn't appear.** Check the address, and check that BioMCP is turned on in the chat.
+- **The app answers without it.** Start your question with "Use BioMCP to".
+- **Sign-in keeps repeating.** Sign out on your [account page](https://biomcp.org/account), then connect again.
+- **A source didn't answer.** Wait a minute and ask again.
 
-These steps follow [Google's instructions for custom apps](https://support.google.com/gemini/answer/17209137), which require a personal Google Account with **History** on. You must be 18 or older, in the US and using English.
-
-1. On [gemini.google.com](https://gemini.google.com/), open **Settings → Connected Apps**. If you don't see **Connected Apps**, open **Personal Intelligence** first.
-2. Under **Custom apps**, paste the address in the link field. If you already have a custom app, choose **Add a custom app** first.
-3. Choose **Next** and follow the prompts. Google says you can select a connected app with `@` on the web or in the Gemini phone app.
-
-### Other apps
-
-**Claude Code.** Run this command, then open `/mcp` in Claude Code, choose BioMCP and sign in:
-
-```sh
-claude mcp add --transport http biomcp https://biomcp.org/mcp
-```
-
-**Amazon Quick.** In **Connectors**, choose **Create for your team**, then **Model Context Protocol (MCP)**. Paste the address as the server endpoint, choose the public network and user authentication, then connect and sign in. See [Amazon's setup instructions](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html).
-
-**Any other app.** If your app supports remote MCP servers with sign-in, paste the address above where the app asks for the server URL.
-
-### Sources the hosted service leaves out
-
-The hosted service runs in restricted mode: it uses only sources whose terms allow commercial use. It leaves out the sources in the `noncommercial` and `licensed` [use groups](/sources/#use-groups):
-
-| Source | What you lose on the hosted service |
-| --- | --- |
-| [ClinPGx](/sources/pharmgkb/) | ClinPGx pharmacogenomic annotations. CPIC still answers. |
-| [DDInter](/sources/ddinter/) | Drug interaction partners. |
-| [Semantic Scholar](/sources/semantic-scholar/) | Semantic Scholar paper and author search, recommendations and summaries. PubMed, Europe PMC and NIH iCite still answer. |
-| [ORCID](/sources/orcid/) | ORCID author records. |
-| [WHO prequalified diagnostics](/sources/who-ivd/) and [WHO prequalified medicines](/sources/who-prequalification/) | The two WHO prequalification lists. |
-| [OncoKB](/sources/oncokb/) | OncoKB gene and variant annotations. |
-| [AlphaGenome](/sources/alphagenome/) | AlphaGenome variant scores. |
-
-A reply that would have read one of them lists it in `sources` as `skipped`, with the reason, so you can see what was left out. A source key never turns one of these sources on: the hosted service takes keys only for NCBI, NCI and openFDA. To use the sources above, [run your own server](#run-your-own-server), where every source is on by default and you are responsible for each source's license.
-
-### If the hosted connection does not work
-
-- **Sign-in keeps returning to the same page.** Sign out on your [account page](https://biomcp.org/account), then connect again from your AI app.
-- **BioMCP's tools do not appear.** Check that the address in your app matches the one above, letter for letter, and that BioMCP is turned on in your chat.
-- **A source says it needs a key.** The hosted service takes your own NCBI, NCI and openFDA keys, added on your [account page](https://biomcp.org/account). It takes no keys for other sources, such as OncoKB; to use those, [run your own server](#run-your-own-server).
-- **Anything else.** The hosted service's [support page](https://biomcp.org/support) lists its limits, hours and contact.
-
-## Run your own server
-
-Running BioMCP yourself needs no account. Your app starts the `biomcp` program on your own computer and talks to it directly, and the program sends each lookup to the public sources.
-
-### Claude Desktop without a terminal
-
-On macOS or Windows, install the desktop extension without opening a terminal. Download the `.mcpb` file for your computer from the [latest release](https://github.com/genomoncology/biomcp/releases/latest) and open it with Claude Desktop:
-
-- **macOS on Apple silicon (M1, M2, M3, M4):** `biomcp-macosx_11_0_arm64.mcpb`
-- **macOS on Intel:** `biomcp-macosx_11_0_x86_64.mcpb`
-- **Windows (`x86_64`):** `biomcp-win_amd64.mcpb`
-
-There is no Linux `.mcpb`. See [Add BioMCP to Claude Desktop](/getting-started/mcp-clients/claude-desktop/) for details.
-
-### Other apps (terminal setup)
-
-For Linux, Claude Code, Cursor, VS Code, Codex or manual Claude Desktop configuration, use a terminal for the first two steps.
-
-#### 1. Install BioMCP
-
-<InstallLine />
-
-Check that it runs:
-
-<Example id="version" />
-
-[Install](/getting-started/installation/) has the other channels: PyPI, Homebrew, a container and the desktop extension. It also covers a shell that says `command not found`.
-
-#### 2. Print the configuration
-
-`biomcp mcp-config` prints the entry an app needs to start the server. It holds the full path of your installed program and one argument, `serve`:
-
-<Example id="mcp-config" />
-
-The output above shows `/home/you/.local/bin/biomcp`; yours names your own path.
-
-#### 3. Add it to your app
-
-**Claude Desktop.** Choose Settings, Developer, Edit Config. Merge the `biomcp` entry into the `mcpServers` object of the file that opens, keep any servers already there, then quit and reopen Claude Desktop. [Add BioMCP to Claude Desktop](/getting-started/mcp-clients/claude-desktop/) covers the hosted connector, desktop extension and JSON routes.
-
-**Claude Code.** Run `claude mcp add biomcp -- PATH serve`, where `PATH` is the `command` path from step 2. The BioMCP plugin is the other route. It starts the program you installed in step 1 and also teaches Claude the commands. Type these two lines inside Claude Code, not in the terminal:
-
-<InstallLine k="install.plugin" />
-<InstallLine k="install.plugin_install" />
-
-[Add BioMCP to Claude Code](/getting-started/mcp-clients/claude-code/) covers both, and a shared project file.
-
-**Any other app that starts a local MCP server.** These are often called stdio servers. Give the app the `command` path from step 2 and the single argument `serve`. Most apps take the `mcpServers` entry as printed. [Connect an agent](/getting-started/mcp-clients/) has a page each for Cursor, VS Code and Codex.
-
-#### 4. Check the connection
-
-Ask your app: "Use BioMCP to get the gene BRAF." When the app answers with the BRAF record, the connection works. To test a local server from a terminal without an app, follow [Check that the server answers](/getting-started/mcp-clients/check-connection/).
-
-## Ask your first questions
-
-Ask in your own words. Your app uses `search_tools` to find the matching BioMCP tool, calls `call_tool` to fetch the record, reads the reply and writes its answer from it. Your app's wording varies from one chat to the next, and rows, counts and dates change as the sources update, but the facts under it should match what BioMCP returned.
-
-### A gene
-
-**You:** "Use BioMCP to look up the BRAF gene. Which sources answered?"
-
-> **Assistant:** **BRAF** (`HGNC:1097`) is *B-Raf proto-oncogene, serine/threonine kinase*, located at `7q34`.
->
-> **Sources:** HGNC (`ok`), MyGene.info (`ok`), and OncoKB (`skipped`: `disabled`). Reply status: `complete`.
-
-A good answer gives the gene's official symbol and identifier, `HGNC:1097` here, and says which sources answered. The hosted service disables OncoKB. On a local server without an OncoKB key, the reason is `no-key`. The reply is still `complete`, because a skipped source is reported in the sources list, not in the status.
-
-### A variant
-
-**You:** "What does ClinVar say about BRAF V600E? Give me the record number."
-
-> **Assistant:** ClinVar record **`VCV000013961`** reports three separate classifications for BRAF V600E:
->
-> - **Germline:** Conflicting classifications of pathogenicity
-> - **Somatic clinical impact:** Tier I - Strong
-> - **Oncogenicity:** Oncogenic
-
-A good answer keeps ClinVar's own wording and its record, `VCV000013961`, and keeps ClinVar's three kinds of classification apart: germline (the variant's role in inherited disease), somatic clinical impact and oncogenicity. The three can differ, as they do here. They are the classifications ClinVar reports from its submitters, not advice about a patient.
-
-### A drug label
-
-**You:** "What is Zelboraf approved for, according to its FDA label? Quote the label and give its revision date."
-
-> **Assistant:** From the FDA drug label (`openfda-label`, revised `2026-08-28`):
->
-> "1 INDICATIONS AND USAGE ZELBORAF ® is a kinase inhibitor indicated for the treatment of patients with unresectable or metastatic melanoma with BRAF V600E mutation as detected by an FDA-approved test."
-
-A good answer quotes the label section, says which label and revision it read, and does not add indications from memory. The excerpt above shows the first sentence of the section. The label says more, so ask the app to quote the whole section before you rely on it.
-
-### Trials
-
-**You:** "Find recruiting trials for melanoma with BRAF V600E. List the NCT numbers."
-
-> **Assistant:** ClinicalTrials.gov returned recruiting trials including:
->
-> - `NCT06708663` — Recruiting, Phase 1 / Phase 2 (updated `2026-04-16`)
-> - `NCT07562841` — Recruiting, Phase 1 (updated `2026-09-21`)
-> - `NCT06887088` — Recruiting, Phase 2 (updated `2025-10-01`)
-
-A good answer lists each trial's NCT number, status and phase as ClinicalTrials.gov gives them, so you can open the registry record yourself. A listing says a trial is registered. It does not say a patient is eligible.
-
-### Articles
-
-**You:** "Find articles about BRAF V600E. Give me the PubMed IDs."
-
-> **Assistant:** PubMed returned matching articles including:
->
-> - `PMID 36582791` — *Resistance mechanisms in BRAF(V600E) paediatric high-gra…*
-> - `PMID 22281684` — *Unresponsiveness of colon cancer to BRAF(V600E) inhibiti…*
-> - `PMID 39596583` — *BRAF V600E-Mutant Acute Myeloid Leukemia: A Case Series …*
-
-A good answer gives a PubMed ID for every article it names. Ask the app to read an abstract before you rely on its summary of one.
-
-## Get better answers
-
-**Name the thing exactly.** Write the gene symbol, the variant and the drug as you would in a report: "BRAF V600E", "rs113488022", "vemurafenib", "NCT06887088". Give both the gene and the change for a variant. A vague name makes the app guess.
-
-**Say which source you want.** "According to ClinVar", "from the FDA label" or "in ClinicalTrials.gov" tells the app where to look, and tells you what to check. [Sources](/sources/) lists all <Fact k="counts.sources" />.
-
-**Ask for the source and the record ID.** End a question with "name the source and give the record ID or link". Every BioMCP reply lists its sources, so the app has them to give.
-
-**Ask for one section.** A record comes back small, and the detail is in named sections: a gene's pathways, a variant's ClinVar classifications, a drug label's boxed warning. Ask for the part you want, such as "show the pathways for BRAF":
-
-> **Assistant:** From Reactome, pathways for BRAF include `R-HSA-1295596` (Spry regulation of FGF signaling), `R-HSA-170968` (Frs2-mediated activation), `R-HSA-170984` (ARMS-mediated activation), `R-HSA-187706` (Signalling to p38 via RIT and RIN) and `R-HSA-5673000` (RAF activation).
-
-**Read the notices.** A reply can carry a notice from a source, for example that the answer came from a local copy made on a given date. Ask the app to repeat any notice with its answer.
-
-**Know what the reply's status means.** Every reply that carries data has one of four statuses. A reply that refuses the request instead, for example because an argument was wrong, has its own status, such as `usage`; [troubleshooting](/troubleshooting/) covers those. Ask "what was the status, and did every source answer?" when an answer looks thin.
-
-| Status | What it means for you |
-| --- | --- |
-| `complete` | Every source the question needed answered. Read the sources list too. A reply can be complete even when a source was skipped. A search can be complete and still return no rows. |
-| `partial` | There is an answer, but part of it is missing or may be out of date. A source may have failed or answered from an older copy, or the record may lack something you asked for, such as a label without a boxed warning when other labels have one. Ask what the reply says is missing. |
-| `absent` | The sources answered and found no record for what you typed. Check the spelling or the identifier. |
-| `failed` | No source the question needed answered, or a lookup failed so a miss could not be confirmed. Nothing was found out. Ask why: each source gives its reason. |
-
-An identifier no source knows returns `absent`:
-
-> **You:** "Use BioMCP to look up the gene NOTAREALGENEXYZ."
->
-> **Assistant:** BioMCP checked its gene sources and found no record for `NOTAREALGENEXYZ` (status: `absent`). Check the identifier or search terms.
-
-Absent and failed are different. Absent means the sources looked and found nothing for that input. Failed means the sources did not answer, or a lookup failed, so a miss could not be confirmed. Neither proves that a gene, a trial or an article does not exist, and an empty search describes one source, one query and its filters. [Read BioMCP results](/results/) explains every status and source outcome.
-
-## Troubleshooting
-
-### BioMCP is not listed in your app
-
-On your own server, restart the app after you change its configuration; most apps read it only when they start. Then run the `command` path from the configuration in a terminal with the word `version` after it. It should print `biomcp` and the version. If it does not, the path is wrong: run `biomcp mcp-config` again and copy the new entry. [Check that the server answers](/getting-started/mcp-clients/check-connection/) has more.
-
-On the hosted service, see [if the hosted connection does not work](#if-the-hosted-connection-does-not-work).
-
-### The app answers without using BioMCP
-
-Check that BioMCP is turned on for the chat, then say so in the question: "Use BioMCP to …". An answer that names no source and no record ID probably came from the app's memory.
-
-### A source failed or was slow
-
-The answer says which source did not answer and why. A source can be down, slow or busy for a while, and the rest of the reply is still usable. Narrow the question, wait a minute and ask again. On a company network, a proxy or certificate setting can block every source; see [company networks](/getting-started/api-keys/config-file/#company-networks).
-
-### A source needs a key, or limits your requests
-
-Most sources need no key. For OncoKB, a missing local key gives `no-key`. The hosted service reports `disabled`. Some public sources limit how fast anyone may ask without a key, and report `rate-limited` when you pass the limit. On the hosted service, add an NCBI, NCI or openFDA key on your [account page](https://biomcp.org/account); it takes no others. On your own server, `biomcp key set SOURCE` stores a key; [keys and configuration](/getting-started/api-keys/) lists every key. Never paste a key into a chat.
-
-### Where to get help
-
-[Troubleshooting](/troubleshooting/) matches each error and source reason to its fix. For a problem with BioMCP itself, open an issue in the [BioMCP issue tracker](https://github.com/genomoncology/biomcp/issues). Leave out keys and anything that identifies a patient.
-
-## Next
-
-Learn how BioMCP keeps replies short and lets you ask for more in [how BioMCP works](/concepts/progressive-disclosure/), or run the same lookups in a terminal with the [quickstart](/getting-started/first-query/).
+Still stuck? [Get help](https://biomcp.org/support). To run BioMCP on your own computer, see [install](/getting-started/installation/).

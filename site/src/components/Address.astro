@@ -1,0 +1,22 @@
+---
+const { url } = Astro.props;
+---
+<div class="bm-address">
+  <code>{url}</code>
+  <button type="button">Copy address</button>
+  <span role="status"></span>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll('.bm-address')) {
+    const status = box.querySelector('[role=status]')!;
+    box.querySelector('button')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(box.querySelector('code')!.textContent!);
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Select and copy the address manually.';
+      }
+    });
+  }
+</script>

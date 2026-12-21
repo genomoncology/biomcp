@@ -1,5 +1,8 @@
 ---
 title: BioMCP
+head:
+  - tag: title
+    content: "BioMCP: biomedical MCP server for Claude, ChatGPT and agents"
 description: Ask your AI app about clinical trials, drugs, genes, variants and papers, and check the answers against the public sources they came from.
 goal: The reader understands what BioMCP does and connects it to an AI app.
 reader: Anyone using an AI agent for biomedical research
@@ -17,12 +20,12 @@ hero:
       link: /getting-started/first-query/
       variant: secondary
 ---
+import PatientNotice from '../../components/PatientNotice.astro';
+import Address from '../../components/Address.astro';
 
 BioMCP lets Claude, ChatGPT and other AI apps look up trials, drugs, genes, variants and papers. It's free. Add this address to your app and sign in with Google:
 
-```text
-https://biomcp.org/mcp
-```
+<Address url="https://biomcp.org/mcp" />
 
 ## What will you ask?
 
@@ -39,6 +42,6 @@ https://biomcp.org/mcp
 
 BioMCP names its sources. Ask your app for the record links and read them before you rely on an answer. BioMCP doesn't recommend treatments or decide who is eligible for a trial.
 
-**Never include patient names, record numbers or other identifying details.** Your search words go to the public sources.
+<PatientNotice />
 
 [Guides](/how-to/) · [Sources](/sources/) · [Your API keys](https://biomcp.org/account) · [Help](https://biomcp.org/support)

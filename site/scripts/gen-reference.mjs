@@ -994,6 +994,28 @@ write('error-codes.md', [
   tools.forEach(describe);
   lines.push('## Single mode tools', '', `${code('biomcp serve --tool-mode single')} advertises ${singleTools.length} tools.`, '');
   singleTools.forEach(describe);
+  lines.push(
+    "## Search and fetch",
+    "",
+    "For research clients that expect two read-only tools, set `\"mcp_compact_research_tools\": true` to add `search` and `fetch` to the default pair. Single mode includes them too.",
+    "",
+    "Give `search` an entity and arguments such as `gene BRAF --limit 2`, or plain article text. Pass a result ID such as `gene HGNC:1097` to `fetch` to read the record in Markdown with its sources. Use the `biomcp` tool for rows without an exact record ID. A remote client needs a reachable [HTTP server](/getting-started/remote-http/) with authentication in front of it.",
+    "",
+    "**Never include patient names, record numbers or other identifying details.** Your search words go to the public sources.",
+    "",
+    "## What the tools can change",
+    "",
+    "Over stdio, `call_tool` can run the `biomcp` tool with your configuration and cache.",
+    "",
+    "- `sync` downloads a [bundle](/local-data/) into the store.",
+    "- `store clean` removes expired local state and older cache files.",
+    "- `--fresh` requests data again instead of using a cached reply.",
+    "- File saves such as `article text --save` create files. They cannot overwrite a file over MCP.",
+    "- In typed mode, the default, the separate `saved` tool can write and delete [saved searches, lists and notes](/how-to/saved-work/). The `biomcp` tool cannot run `saved`.",
+    "",
+    "HTTP refuses sync, cleanup, fresh reads and file saves. Saved work over HTTP requires `--saved-folder` and is separate for each account. Both transports refuse `key` commands.",
+    "",
+  );
   const mcpDocs = fs.readFileSync(path.resolve('../docs/reference/mcp-tools.md'), 'utf8');
   const [, modeDocs] = mcpDocs.split('## Tool modes\n');
   if (!modeDocs?.includes('## MCP reply form')) throw new Error('reference: missing MCP mode or reply form documentation');

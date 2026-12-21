@@ -1,0 +1,6 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { wholeWordsInHtml } from '../lib/whole-words.mjs';
+const html = wholeWordsInHtml(await Astro.slots.render('default'));
+---
+<Default><Fragment set:html={html} /></Default>

@@ -38,7 +38,7 @@ Useful filters: `--condition`, `--gene`, `--variant`, `--intervention`, `--statu
 
 <Example id="trial-get" />
 
-The card names the trial in `id`, a registry `namespace` and its `id`, so the NCT ID is at `.id.id`. The full card also lists the registry's other identifiers in `secondary_ids`. See [trial identifiers](/user-guide/trial/#trial-identifiers).
+The card names the trial in `id`, a registry `namespace` and its `id`, so the NCT ID is at `.id.id`. The full card also lists the registry's other identifiers in `secondary_ids`, such as the sponsor's study ID or a EudraCT number. A card read with section words leaves them out and sets `more_ids: true`; run `get trial` with the ID alone to read them. `get trial` takes only NCT IDs.
 
 ## 4. Read the eligibility text
 

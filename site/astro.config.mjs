@@ -28,6 +28,7 @@ export default defineConfig({
         Header: './src/components/Header.astro',
         SocialIcons: './src/components/Repository.astro',
         Footer: './src/components/Footer.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
       },
       head: product.head ?? [],
     }),

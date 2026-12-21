@@ -1,3 +1,38 @@
+@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'BMCP Fraunces'; src: url('/fonts/Fraunces-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+
+:root {
+  --bm-head: 'BMCP Outfit', 'BMCP Noto', sans-serif;
+  --bm-logo: 'BMCP Fraunces', Georgia, serif;
+  --bm-accent: #CDB4FF;
+  --bm-bg: #110A1D;
+  --bm-ink: #CFC6DD;
+  --bm-border: #3B2D57;
+}
+:root[data-theme='light'] {
+  --bm-accent: #5B21B6;
+  --bm-bg: #FCFAFF;
+  --bm-ink: #3B2D57;
+  --bm-border: #DDD3EC;
+}
+h1, h2, h3, h4, .hero h1 { font-family: var(--bm-head); }
+.site-title { font-family: var(--bm-logo); font-weight: 700; }
+header .right-group { display: flex; }
+header .social-icons a { color: var(--bm-accent); white-space: nowrap; text-decoration: none; }
+header .social-icons a:hover { text-decoration: underline; }
+@media (width < 50rem) {
+  header .repository { font-size: 0.875rem; }
+  header .site-title { gap: 0.375rem; }
+}
+@media (width < 24rem) {
+  header .site-title span { display: none; }
+}
+
 /* Equal actions share a row when space permits and stack on phones. */
 .hero .actions { gap: 1rem; }
 .hero .actions a, .bm-button {
@@ -8,17 +43,59 @@
   min-height: 3.5rem;
   padding: 0.75rem 1rem;
   border-radius: 2rem;
-  border: 1px solid var(--sl-color-accent);
-  background: var(--sl-color-accent);
-  color: var(--sl-color-black);
+  border: 1px solid var(--bm-accent);
+  background: var(--bm-accent);
+  color: var(--bm-bg);
   text-decoration: none;
 }
 .hero .actions a:hover, .bm-button:hover { text-decoration: underline; }
 
-[data-has-hero] .expressive-code pre, .bm-address {
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0;
-  background: var(--sl-color-black);
-  color: var(--sl-color-gray-2);
-  font-family: var(--sl-font-mono);
+.bm-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--bm-border);
+  background: var(--bm-bg);
+  color: var(--bm-ink);
+}
+.bm-address code {
+  flex: 1 1 auto;
+  padding: 0;
+  background: transparent;
+  font: 0.95rem 'BMCP Mono', monospace;
+  overflow-wrap: anywhere;
+}
+.bm-address button {
+  margin: 0;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 1px solid;
+  border-radius: 2rem;
+  color: var(--bm-accent);
+  background: transparent;
+  cursor: pointer;
+}
+.bm-address button:hover { text-decoration: underline; }
+.bm-address [role=status]:empty { display: none; }
+.bm-notice {
+  border-inline-start: 0.25rem solid var(--bm-accent);
+  padding-inline-start: 1rem;
+  color: var(--bm-ink);
+}
+:is(.bm-table, [data-has-hero] table, .bm-clients table) {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+:is(.bm-table, [data-has-hero] table, .bm-clients table) :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--bm-border);
+}
+:is(.bm-table, [data-has-hero] table, .bm-clients table) :is(th, td):first-child { padding-inline-end: 0.75rem; }
+@media (width < 32rem) {
+  :is(.bm-table, [data-has-hero] table, .bm-clients table) { font-size: 0.875rem; }
 }

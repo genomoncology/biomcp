@@ -15,7 +15,7 @@
     "readme": "node scripts/readme.mjs",
     "check:publish": "node scripts/check.mjs --publish",
     "social-card": "node scripts/social-card.mjs",
-    "test:installer": "node --test scripts/installer.test.mjs"
+    "test:installer": "node --test scripts/installer.test.mjs scripts/whole-words.test.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.6",

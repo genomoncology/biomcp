@@ -162,10 +162,16 @@ for (const p of all) {
   const stars = site.githubStars;
   const repository = Number.isSafeInteger(stars) && stars >= 0 ? `GitHub ★ ${stars}` : 'GitHub';
   if (!header.includes(`href="${site.repo}">${repository}</a>`)) errors.push(`${p.route}: missing repository link or wrong star count`);
+  const connector = ['/', '/getting-started/use-the-mcp/', '/getting-started/mcp-clients/claude-desktop/'].includes(p.route);
+  if (connector && (!main.includes('https://biomcp.org/mcp') || !main.includes('Copy address'))) errors.push(`${p.route}: missing copyable connector address`);
+  if ((connector || ['/getting-started/first-query/', '/getting-started/mcp-clients/', '/reference/mcp-server/'].includes(p.route)) &&
+      !main.includes('Never include patient names')) errors.push(`${p.route}: missing patient warning`);
   if (p.route === '/') {
     if (/\.tar\.gz|\.zip|\.whl|\.mcpb|darwin|x86_64|aarch64/i.test(html)) errors.push('/: release file on homepage');
     if (versionRe.test(html) || /BioMCP v?\d+\.\d+/.test(html)) errors.push('/: version on homepage');
     if (!header.includes('id="starlight__sidebar"') || !header.includes('>Docs</a>')) errors.push('/: missing docs navigation');
+    const head = html.slice(0, html.indexOf('</head>'));
+    if ((head.match(/<title\b/g) ?? []).length !== 1 || !head.includes('<title>BioMCP: biomedical MCP server for Claude, ChatGPT and agents</title>')) errors.push('/: unexpected homepage title');
     const actions = p.data.hero?.actions ?? [];
     if (actions.length !== 2 || actions[0].text !== 'Connect your AI app' || actions[1].text !== 'Use the command line') errors.push('/: expected two homepage actions');
     if ((main.match(/<tr\b/g) ?? []).length !== 7 || !main.includes('Never include patient names')) errors.push('/: expected six questions and patient warning');

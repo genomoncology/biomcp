@@ -6,7 +6,7 @@ description: "The MCP tools that BioMCP 1.0.0 serves: the default search_tools
 goal: Look up the MCP tools, their arguments and descriptions.
 reader: A developer connecting an MCP client to BioMCP
 kind: reference
-verified: 2026-12-20
+verified: 2026-12-21
 ---
 
 [Connect an agent](/getting-started/mcp-clients/) to set up a client, or [run an HTTP server](/getting-started/remote-http/) to configure a network listener.
@@ -99,6 +99,26 @@ Read a BioMCP record by exact search result ID. Web URLs are unsupported.
 Returns Markdown with source metadata.
 ```
 
+## Search and fetch
+
+For research clients that expect two read-only tools, set `"mcp_compact_research_tools": true` to add `search` and `fetch` to the default pair. Single mode includes them too.
+
+Give `search` an [entity](/concepts/progressive-disclosure/) and arguments such as `gene BRAF --limit 2`, or plain article text. Pass a result ID such as `gene HGNC:1097` to `fetch` to read the record in Markdown with its sources. Use the `biomcp` tool for rows without an exact record ID. A remote client needs a reachable [HTTP server](/getting-started/remote-http/) with authentication in front of it.
+
+**Never include patient names, record numbers or other identifying details.** Your search words go to the public sources.
+
+## What the tools can change
+
+Over stdio, `call_tool` can run the `biomcp` tool with your configuration and cache.
+
+- `sync` downloads a [bundle](/local-data/) into the store.
+- `store clean` removes expired local state and older cache files.
+- `--fresh` requests data again instead of using a cached reply.
+- File saves such as `article text --save` create files. They cannot overwrite a file over MCP.
+- In typed mode, the default, the separate `saved` tool can write and delete [saved searches, lists and notes](/how-to/saved-work/). The `biomcp` tool cannot run `saved`.
+
+HTTP refuses sync, cleanup, fresh reads and file saves. Saved work over HTTP requires `--saved-folder` and is separate for each account. Both transports refuse `key` commands.
+
 ## Typed entity tools
 
 | Tool | Actions | Example arguments |
@@ -147,7 +167,7 @@ A client can also request the compact list from a full typed server by including
 
 ### Typed tools
 
-The typed catalog has 18 tools: 13 [entity](/concepts/progressive-disclosure/) tools, `biomcp`, `help`, `search`, `fetch` and `saved`. A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. An entity tool takes `action` and one object named after the action, such as `gene` with `{"action":"get","get":{"id":"BRAF"}}`. That object is the command's own schema, so every filter, section and paging option is named and typed. Every search takes its text as `query`, every get takes its record ID as `id`, and sections go in `section`; an ID, a section or any list argument may be one string or a list. The advertised entity schemas accept only their named fields. The server still recognizes common aliases (`input`, `text`, `name`, `keyword`, `keywords`, `sections`) when a client sends them directly. Section words are plain text listed in each action's description rather than a fixed list in its schema, so a wrong one reaches the server, which answers with the call that works: article `text` names `fulltext`. A section sent as an action, such as `approvals` on `drug`, is answered with the `get` call that reads it. The same action name means the same command on every tool that carries it. `get` returns the first page of a record, and a facet action such as `features` or `text` returns all of it. Links between things are views on the tools for the things they link: `gwas` on gene, variant, disease and study, and `pgx_get` on gene and drug. Helpers sit on the tool whose filters use them: authors on `article`, organizations and biomarkers on `trial`.
+The typed catalog has 18 tools: 13 entity tools, `biomcp`, `help`, `search`, `fetch` and `saved`. A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. An entity tool takes `action` and one object named after the action, such as `gene` with `{"action":"get","get":{"id":"BRAF"}}`. That object is the command's own schema, so every filter, section and paging option is named and typed. Every search takes its text as `query`, every get takes its record ID as `id`, and sections go in `section`; an ID, a section or any list argument may be one string or a list. The advertised entity schemas accept only their named fields. The server still recognizes common aliases (`input`, `text`, `name`, `keyword`, `keywords`, `sections`) when a client sends them directly. Section words are plain text listed in each action's description rather than a fixed list in its schema, so a wrong one reaches the server, which answers with the call that works: article `text` names `fulltext`. A section sent as an action, such as `approvals` on `drug`, is answered with the `get` call that reads it. The same action name means the same command on every tool that carries it. `get` returns the first page of a record, and a facet action such as `features` or `text` returns all of it. Links between things are views on the tools for the things they link: `gwas` on gene, variant, disease and study, and `pgx_get` on gene and drug. Helpers sit on the tool whose filters use them: authors on `article`, organizations and biomarkers on `trial`.
 
 For CPIC pair levels, call `gene` with `{"action":"pgx","pgx":{"source":"cpic","drug":"oxcarbazepine"}}`. Read `genesymbol` and `cpiclevel` in each row of `result.items`. To list pairs for one gene, replace `"drug":"oxcarbazepine"` with `"gene":"HLA-A"`. Recommendations and guidelines use `pgx_get` with a gene. If you give only a drug, the error's first `next` call lists its gene pairs. In compact mode, pass the step's `name` and `arguments` to `call_tool`.
 
@@ -157,7 +177,7 @@ For `article`, put the record ID inside the selected action object. Use `{"actio
 
 MCP error messages name the typed tool, action and fields to use. Replace any bracketed placeholder with your value. Use the reply's `next` call when it supplies one. `error.option` and `error.valid_values` keep the command line spelling, such as `--section-limit` for the `section_limit` field. Commands reserved for the CLI must run there.
 
-Typed calls return the JSON reply alone, with no summary line. Hosted restrictions apply in either mode, and hidden sources disappear from each action's schema. Typed mode follows `mcp_reply_form`. The result cap counts the JSON value once in either tool mode. Typed `next` entries carry `kind`, `name` and `arguments`, where `name` is an entity tool and `arguments` holds its `action` and action object. No entity tool syncs a [bundle](/concepts/glossary/#bundle), so a `sync` step names the `biomcp` tool with the sync command's words, such as `{"args":["sync","gnomad-constraint-v4.1"]}`; HTTP and hosted replies, which refuse sync, leave that step out. Sections use the command's `section` field inside the action object. A section step, a section page's own call, and a refusal's corrected call may also carry `options`: the other arguments that call takes, under the action's own names, each with a placeholder such as `<YYYY-MM-DD>` to fill in. The CLI step carries the same `options` keyed by flag, such as `--decision-from`. Replies omit inherited CLI globals and server paths from these calls, and omit suggestions that the effective catalog cannot execute. Earlier typed tool names are retired; the [release notes](/upgrade-from-0-9/#steps) map each to its new tool and action.
+Typed calls return the JSON reply alone, with no summary line. Hosted restrictions apply in either mode, and hidden sources disappear from each action's schema. Typed mode follows `mcp_reply_form`. The result cap counts the JSON value once in either tool mode. Typed `next` entries carry `kind`, `name` and `arguments`, where `name` is an entity tool and `arguments` holds its `action` and action object. No entity tool syncs a bundle, so a `sync` step names the `biomcp` tool with the sync command's words, such as `{"args":["sync","gnomad-constraint-v4.1"]}`; HTTP and hosted replies, which refuse sync, leave that step out. Sections use the command's `section` field inside the action object. A section step, a section page's own call, and a refusal's corrected call may also carry `options`: the other arguments that call takes, under the action's own names, each with a placeholder such as `<YYYY-MM-DD>` to fill in. The CLI step carries the same `options` keyed by flag, such as `--decision-from`. Replies omit inherited CLI globals and server paths from these calls, and omit suggestions that the effective catalog cannot execute. Earlier typed tool names are retired; the [release notes](/upgrade-from-0-9/#steps) map each to its new tool and action.
 
 The full typed list gives each tool’s inputs and points to its reply schema. Call `search_tools` with `{"name":"trial","output_schema":true}` (or another tool name) to load a definition with its output schema; omitting `output_schema` returns the smaller input definition without `outputSchema`. Entity tools, `help` and `saved` describe the reply [envelope](/reference/schemas/types/), result fields and one row’s fields when applicable. Each reply names its schema ID in its `schema` field, and each full-list description says to pass that ID to `biomcp schema <id>` for the full contract; `biomcp schema` lists every ID. Set `"mcp_typed_output_schema": false` to omit those on-demand output schemas. The shared `biomcp`, research `search` and `fetch` tools advertise their output schemas in both settings.
 

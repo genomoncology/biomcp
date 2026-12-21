@@ -7,6 +7,8 @@ import { commandTableMarkdown } from './commands.mjs';
 import { keyTableMarkdown } from './keys.mjs';
 
 export default {
+  Address: (a) => '```text\n' + a.url + '\n```',
+  PatientNotice: () => '**Never include patient names, record numbers or other identifying details.** Your search words go to the public sources.',
   InstallLine: (a) => '```sh\n' + fact(a.k ?? 'install.script') + '\n```',
   EnvelopeTable: (a) => envelopeMarkdown(a.field),
   SourceTable: (a) => sourceTableMarkdown(a.field, a.group),

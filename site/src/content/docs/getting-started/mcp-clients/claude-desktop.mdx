@@ -1,58 +1,40 @@
 ---
-title: Add BioMCP to Claude Desktop
-description: Connect Claude Desktop to BioMCP 1.0 without a terminal using the hosted service or the desktop extension, or edit claude_desktop_config.json for a local CLI install.
-goal: The reader connects BioMCP to Claude Desktop, knows what search_tools and call_tool do, and sees a first lookup in a chat.
-reader: A clinician, researcher or developer who uses Claude Desktop, with or without a terminal
+title: Use BioMCP in Claude Desktop
+description: Add BioMCP to Claude Desktop as a connector, sign in and ask a question.
+goal: The reader connects Claude Desktop to BioMCP and gets a first answer.
+reader: Anyone who uses Claude Desktop for biomedical research
 kind: how-to
-verified: 2026-12-18
+verified: 2026-12-21
 ---
-import Example from '../../../../components/Example.astro';
-import Fact from '../../../../components/Fact.astro';
+import PatientNotice from '../../../../components/PatientNotice.astro';
+import Address from '../../../../components/Address.astro';
 
-Claude Desktop can connect to BioMCP without a terminal through the hosted service at `https://biomcp.org/mcp` or the local `.mcpb` desktop extension, or start a local CLI install from `claude_desktop_config.json`.
+Add BioMCP to Claude as a connector. There is nothing to install.
 
-Once connected, BioMCP lists <Fact k="counts.mcp_tools" /> tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront.
+1. In Claude's settings, find connectors and add a custom one.
+2. Name it BioMCP and paste this address:
 
-## Requirements
+   <Address url="https://biomcp.org/mcp" />
 
-- Claude Desktop on macOS or Windows.
-- A Google account for the hosted service, or no account for the desktop extension or configuration file routes.
-- BioMCP installed only if you choose the configuration file route below; see [install](/getting-started/installation/). The desktop extension carries its own executable.
+3. Sign in with Google when asked.
+4. In a new chat, turn BioMCP on and ask: "Use BioMCP to find one recruiting melanoma trial and give me its link."
 
-## Connect to the hosted service (no install, no terminal)
+You're connected when the answer includes a ClinicalTrials.gov link. The connector belongs to your Claude account, so it also works in Claude on the web and on your phone.
 
-Follow the [Claude setup steps](/getting-started/use-the-mcp/#claude) on the web first. Then open **+ → Connectors** in a Claude Desktop chat and select BioMCP.
+Can't find the setting? Follow [Claude's instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). On a work account, an administrator may need to add BioMCP first.
 
-See [which sources the hosted service leaves out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out).
+<PatientNotice />
 
-## Or install the desktop extension (local, no terminal)
+Next: [ask good questions](/getting-started/use-the-mcp/#ask-good-questions).
 
-The `.mcpb` desktop extension runs BioMCP locally on your computer with `serve` and needs no terminal or account. Download the file for your computer from the [latest release](https://github.com/genomoncology/biomcp/releases/latest), then open it with Claude Desktop to install it:
+## Run it on your own computer
 
-- **macOS on Apple silicon (`arm64`, M1–M4):** `biomcp-macosx_11_0_arm64.mcpb`
-- **macOS on Intel (`x86_64`):** `biomcp-macosx_11_0_x86_64.mcpb`
-- **Windows (`x86_64`):** `biomcp-win_amd64.mcpb`
+Most people don't need this. Use it if you can't sign in with Google, or need a [source the hosted service leaves out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out).
 
-There is no Linux `.mcpb`.
+1. Open the [latest release](https://github.com/genomoncology/biomcp/releases/latest).
+2. Download the desktop extension for your computer.
+3. Open it with Claude Desktop and follow the prompts.
 
-## Or add a local CLI install to the configuration file
+If there isn't one for your computer, [install BioMCP](/getting-started/installation/) and [connect it to your app](/getting-started/mcp-clients/).
 
-1. Print the entry in a terminal. `biomcp mcp-config` writes the absolute path of your installed executable:
-
-   <Example id="mcp-config" />
-
-   The output above shows `/home/you/.local/bin/biomcp`; yours names your own path.
-
-2. Open the configuration file. In Claude Desktop, choose Settings, Developer, Edit Config. The file is `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS and `%APPDATA%\Claude\claude_desktop_config.json` on Windows, as the [MCP quickstart](https://modelcontextprotocol.io/quickstart/user) says.
-
-3. Merge the `biomcp` entry into the file's `mcpServers` object. Keep any servers already there.
-
-4. Quit and reopen Claude Desktop.
-
-## Verify
-
-Start a new chat with BioMCP turned on and ask Claude to "use BioMCP to get gene BRAF". Claude uses `search_tools` to find the `gene` tool and `call_tool` to fetch the BRAF gene record. For a local install that shows no tools, [check that the server answers](/getting-started/mcp-clients/check-connection/) tests the server from a shell.
-
-## Next
-
-Read [what the MCP tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) on your machine, or go back to [connect an agent](/getting-started/mcp-clients/) for other clients.
+Your own copy can use every source, so you are responsible for following [each source's terms](/sources/). Some need [your own key](/getting-started/api-keys/).
