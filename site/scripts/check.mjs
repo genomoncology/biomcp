@@ -316,6 +316,15 @@ if (fs.existsSync(card)) {
   const b = fs.readFileSync(card);
   if (b.readUInt32BE(16) !== 1200 || b.readUInt32BE(20) !== 630) errors.push(`public/social-card.png: ${b.readUInt32BE(16)}x${b.readUInt32BE(20)}, not 1200x630`);
 }
+// Icons: every page, the 404 page too, links all three, and the build holds each.
+const icons = ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png'];
+for (const icon of icons) if (!exists(icon)) errors.push(`dist: ${icon.slice(1)} missing`);
+for (const f of [...all.map((p) => `${p.route}index.html`), '/404.html']) {
+  const file = path.join(dist, f);
+  if (!fs.existsSync(file)) continue;
+  const linked = [...fs.readFileSync(file, 'utf8').split('</head>')[0].matchAll(/<link\b[^>]*\brel="[^"]*icon"[^>]*>/g)].map(([tag]) => attr(tag, 'href'));
+  for (const icon of icons) if (!linked.includes(icon)) errors.push(`${f}: no icon link to ${icon}`);
+}
 // Measure the rendered text, including the site suffix and decoded HTML entities.
 const metadata = [
   { name: 'title', limit: 60, pattern: /<title>([^<]*)<\/title>/i },

@@ -1,6 +1,7 @@
 # 1646 — One BioMCP icon, on a purple tile
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: e341351ffeaef46162277bac86daf0d42e406e85
 
 ## Outcome
 

@@ -40,6 +40,7 @@ The documentation site, built with Astro and Starlight. It builds to `site/dist/
 - `scripts/pages.mjs` writes each page's Markdown twin and `llms-full.txt` text. It renders every component outside code; the shared ones are there, and this site's own (`InstallLine`, `EnvelopeTable`, `SourceTable`, `KeyTable`) are in `src/lib/markdown-components.mjs`. A component without a Markdown form fails the build, and the check fails on a raw component tag in a twin or `llms-full.txt`.
 - `WRITING.md` holds the word list's reasons and the rules a check can't see. `src/data/words.json` holds the words the build rejects.
 - `public/social-card.png` is the checked-in link-preview card of every page. Regenerate it only through an approved isolated browser runner after a brand change.
+- `public/favicon.svg`, `public/favicon.ico` and `public/apple-touch-icon.png` are the checked-in icons, the dark-theme mark on a purple tile. `npm run icons` makes them from `src/assets/biomcp-mark-dark.svg`; run it after a brand change.
 
 ## How the examples run
 

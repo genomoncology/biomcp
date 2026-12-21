@@ -59,6 +59,9 @@ if (!d.kind) {
 }
 ---
 <Default />
+{/* Starlight links favicon.svg itself. scripts/icons.mjs makes all three. */}
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 {d.kind && entry.id !== '404' && <link rel="alternate" type="text/markdown" href={markdownRoute(Astro.url.pathname)} />}
 <meta property="og:image" content={card} />
 <meta property="og:image:width" content="1200" />
