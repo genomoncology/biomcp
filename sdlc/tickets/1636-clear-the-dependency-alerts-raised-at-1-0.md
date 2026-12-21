@@ -1,6 +1,7 @@
 # 1636 — Clear the dependency alerts raised at 1.0
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f8e39da3895e693038a3ee3adf67b9d57b6365cd
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
@@ -45,3 +46,13 @@ Every client version the interop test covers, the site's built pages, and every 
 - The new npm check fails on today's lock files and names the 18 npm alerts. After the fix it passes with only the accepted ones listed.
 - `make mcp-interop`, `make site-build` and `make audit` pass.
 - `cargo tree -i cookie --target all -e all` still finds nothing.
+
+## Where this stands
+
+Update the four locked dependencies and add scripts/npm_audit.py to the release check. Makefile:149 checks only Rust, so both npm lock files went unchecked.
+Remove the old package resolutions and keep each historical client.
+Run the new check before and after, verify client isolation and the Rust feature tree, then build the site and run interop and audit.
+
+tests/interop/check.mjs imports client and stdio transport only, with a local replay binary. tests/interop/check.py:86 lets the Node client inherit the invoking environment. Give it the same isolated environment as the replay server so no caller credentials reach the SDK.
+
+Add scripts/test_npm_audit.py to the script tests to prove that new IDs, other locks and changed versions still fail. The release workflow already runs make audit. The latest svgo (4.1.0) still needs css-select 6 and css-what 7. Overriding only its subtree left css-select on the old parser, so one css-what override covers both.

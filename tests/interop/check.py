@@ -83,7 +83,10 @@ def check(binary, node, package, sdk_version, mode, revision):
         else:
             case_file = root / "case.json"
             case_file.write_text(json.dumps(case), encoding="utf-8")
-            subprocess.run([node, HERE / "check.mjs", package, mode, revision, case_file], check=True)
+            subprocess.run(
+                [node, HERE / "check.mjs", package, mode, revision, case_file],
+                env=case["server"]["env"], check=True,
+            )
     print(f"MCP interop passed {label}", flush=True)
 
 

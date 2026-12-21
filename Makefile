@@ -148,6 +148,7 @@ test:
 
 audit:
 	cargo deny --locked check licenses advisories bans sources
+	$(PYTHON) scripts/npm_audit.py
 
 .PHONY: cases reach-check
 # CASE_FILTERS holds the case runner selectors scripts/check_paths.py chooses: one per case folder
@@ -263,6 +264,7 @@ script-tests:
 		scripts/test_installed_smoke_section.py \
 		scripts/test_reply_diff.py \
 		scripts/test_mcp_interop.py \
+		scripts.test_npm_audit \
 		scripts/test_docs.py \
 		scripts/test_same_question_sweep.py \
 		scripts/test_cache_process_load.py \
