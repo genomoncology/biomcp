@@ -1,6 +1,8 @@
 # 1608 — One place decides which drug a name means
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Paused; moved to sdlc/ideas until its initiative is shaped
 Initiative: drug-names
 Files: crates/biomcp-query/src/drug/identity.rs, crates/biomcp-query/src/drug/resolver.rs, crates/biomcp-query/src/drug/resolve.rs, crates/biomcp-query/src/drug/resolve/combination.rs, crates/biomcp-query/src/drug/resolve/named.rs, crates/biomcp-query/src/drug/resolve/products.rs, crates/biomcp-query/src/drug/aliases.rs, crates/biomcp-query/src/drug/aliases/named_get.rs, crates/biomcp-query/src/drug/aliases/search.rs, crates/biomcp-query/src/drug/aliases/chembl_key.rs, crates/biomcp-query/src/drug/aliases/label_fallback.rs, crates/biomcp-query/src/drug/alias_lookup.rs, crates/biomcp-query/src/drug/name_pages.rs, crates/biomcp-query/src/drug/name_pages/mychem.rs, crates/biomcp-query/src/drug/name_pages/native.rs, crates/biomcp-query/src/drug/name_pages/fallback.rs, crates/biomcp-query/src/drug/name_evidence.rs, crates/biomcp-query/src/drug/name_gather.rs, crates/biomcp-query/src/drug/name_fit.rs, crates/biomcp-query/src/drug/search_names.rs, crates/biomcp-query/src/drug/common_words.rs, crates/biomcp-query/src/drug/abbreviations.rs, crates/biomcp-query/src/drug/widen.rs, crates/biomcp-query/src/drug/ingredients.rs, crates/biomcp-query/src/drug/label_brand.rs, crates/biomcp-query/src/drug/label_choice.rs, crates/biomcp-query/src/drug/ema.rs, crates/biomcp-query/src/trial/drug_names.rs, crates/biomcp-query/src/pgx/names.rs, crates/biomcp-query/src/adverse_event/names.rs, crates/biomcp-query/src/article/drug_names.rs, crates/biomcp-adapters/src/mychem/mod.rs, crates/biomcp-adapters/src/drugsfda/rank.rs, crates/biomcp/tests/runner/drug_names.rs, crates/biomcp/tests/runner/drug_names.jsonl
 
