@@ -2,7 +2,7 @@
 
 This file holds the gene slice's investigation and design, as `planning/slices.md` says. It covers the 0.9 accounting, the harvested examples, the source findings, the delight questions, the types, the command tree, the progressive disclosure layers and token budget, the keyed sources, the cases and Ian's rulings. Every fact below was observed live on 2026-10-23 or 2026-10-24 unless it says otherwise.
 
-Ian approved all eight recommendations in section 9, as `decisions/2026-10-24-gene-slice-rulings.md` records. He then allowed OncoKB as a keyed source, as `decisions/2026-10-24-keyed-sources-run-only-with-the-user-s-key.md` says, and section 7 adds it.
+Ian approved all eight recommendations in section 9, as `decisions/how-does-biomcp-name-and-read-genes.md` records. He then allowed OncoKB as a keyed source, as `decisions/which-sources-are-on-by-default.md` says, and section 7 adds it.
 
 ## 1. How BioMCP 0.9.3 does genes
 
@@ -392,7 +392,7 @@ The section ceilings appear in `constraint.yaml`, `expression-cldn18.yaml`, `pro
 
 ## 7. Keyed sources
 
-`decisions/2026-10-24-keyed-sources-run-only-with-the-user-s-key.md` governs every source below. Without the user's key, BioMCP sends no request to the source, including its public endpoints, and the envelope names the source once as skipped, with the config key to set.
+`decisions/which-sources-are-on-by-default.md` governs every source below. Without the user's key, BioMCP sends no request to the source, including its public endpoints, and the envelope names the source once as skipped, with the config key to set.
 
 ### OncoKB
 
@@ -454,7 +454,7 @@ Cases 5, 6 and 15 assert sets and order rules that BioMCP owns, so upstream addi
 
 ## 9. Ian's rulings
 
-Ian approved every recommendation below on 2026-10-24, as `decisions/2026-10-24-gene-slice-rulings.md` records. Question 3 was later widened: OncoKB is allowed as a keyed source that runs only with the user's key, as `decisions/2026-10-24-keyed-sources-run-only-with-the-user-s-key.md` says.
+Ian approved every recommendation below on 2026-10-24, as `decisions/how-does-biomcp-name-and-read-genes.md` records. Question 3 was later widened: OncoKB is allowed as a keyed source that runs only with the user's key, as `decisions/which-sources-are-on-by-default.md` says.
 
 1. **Should HGNC ship as a local bundle?** Recommendation: yes. The CC0 file is 17 MB, changes about weekly, and has an ETag. It makes resolution and `search gene` instant and offline, gives deterministic ambiguity and withdrawn answers, saves one request on every gene, variant and article call that names a gene, and is the only way to offer `search gene --band`, since no live API filters by band. The cost is a `biomcp sync hgnc` step and 17 MB of disk. Without it, every gene input costs one 0.2 to 0.5 s HGNC call. **Answered: yes. HGNC ships as a local bundle.**
 2. **When an alias matches several genes, should BioMCP pick one?** Recommendation: never pick. Return ranked candidates with how each matched. MLL2 means KMT2D in older papers and is an alias of KMT2B in HGNC, and p16 matches CDKN2A and a pseudogene. A wrong silent pick would send the agent to the wrong gene, which is what issue 113 reported. **Answered: never pick; return ranked candidates.**

@@ -1,6 +1,6 @@
 # Variant slice
 
-This investigation defines the variant slice through steps 1 to 4 of [the slice method](../slices.md). The starting revision is `7a7ce2a0f09b5981353753e2f1c94bb39484b06c`. Product code is unchanged. The PM accepted the design with the [variant slice rulings](../../decisions/2026-10-24-variant-slice-rulings.md). Those rulings govern the command forms and ownership below. Design acceptance does not declare capabilities ported.
+This investigation defines the variant slice through steps 1 to 4 of [the slice method](../slices.md). The starting revision is `7a7ce2a0f09b5981353753e2f1c94bb39484b06c`. Product code is unchanged. The PM accepted the design with the [variant slice rulings](../../decisions/how-does-biomcp-read-variants.md). Those rulings govern the command forms and ownership below. Design acceptance does not declare capabilities ported.
 
 ## Evidence and limits
 
@@ -135,7 +135,7 @@ One identity representation owns build and counting rules. One request definitio
 
 ## 6. Historical surface accounting
 
-The released baseline comes from [the 0.9.3 inventory](../parity-0.9.3.json). Global flags, aliases, positional section values and options on non-leaf parents are outside that denominator. The authoritative generator is [scripts/parity.py](../../../scripts/parity.py); it remains unchanged. The [accepted rulings](../../decisions/2026-10-24-variant-slice-rulings.md) define the target behavior. Ledger outcomes mark implemented command behavior separately from the live source-proof boundaries below. The 2026-10-26 PM ruling in ticket 0275 defers unproved filter mappings under variant ruling 7. Advanced filters require known-positive source cases. Design approval does not increment shipped parity.
+The released baseline comes from [the 0.9.3 inventory](../parity-0.9.3.json). Global flags, aliases, positional section values and options on non-leaf parents are outside that denominator. The authoritative generator is [scripts/parity.py](../../../scripts/parity.py); it remains unchanged. The [accepted rulings](../../decisions/how-does-biomcp-read-variants.md) define the target behavior. Ledger outcomes mark implemented command behavior separately from the live source-proof boundaries below. The 2026-10-26 PM ruling in ticket 0275 defers unproved filter mappings under variant ruling 7. Advanced filters require known-positive source cases. Design approval does not increment shipped parity.
 
 The leaf table below owns the variant commands and the transferred CSpec document leaf. The section table that follows gives canonical routes, retirement guidance and source-proof boundaries. `variant trials` and `search gwas` belong to the trial and GWAS slices. `variant articles` belongs to article accounting. Variant accounting owns `gene cspec document`; its parent flags `--version`, `--capture-id`, `--files`, `--limit` and `--offset` remain outside the leaf denominator. Generic `batch variant` and global `--json`, `--no-cache` and `--disable-sources` belong to shared command accounting. No capability is counted twice.
 
@@ -209,7 +209,7 @@ No ordinary case contacts live providers. Public captures are retained only afte
 
 ## 8. Reviewed product choices
 
-The PM accepted the five recommendations and settled their command forms in the [canonical variant slice rulings](../../decisions/2026-10-24-variant-slice-rulings.md). The clinical reviewer supplied the source-handling findings above. No clinical decision is delegated to the caller.
+The PM accepted the five recommendations and settled their command forms in the [canonical variant slice rulings](../../decisions/how-does-biomcp-read-variants.md). The clinical reviewer supplied the source-handling findings above. No clinical decision is delegated to the caller.
 
 | Design question | Accepted choice | Published ruling |
 | --- | --- | --- |

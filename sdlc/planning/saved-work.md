@@ -1,6 +1,6 @@
 # Saved work: design
 
-2026-11-11. The design for milestone 9, after one design review. The owner-facing note is `notes/biomcp-1.1/2 Saved work.md` in the workspace; this file is what tickets build from. PM decisions here are dated 2026-11-11.
+2026-11-11. The design for saved work, after one design review. The owner-facing note is `notes/biomcp-1.1/2 Saved work.md` in the workspace; this file is what tickets build from. PM decisions here are dated 2026-11-11.
 
 ## Where the code lives
 

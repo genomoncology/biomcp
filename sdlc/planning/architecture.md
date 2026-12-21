@@ -6,7 +6,7 @@ This file describes the implemented boundaries. The source files own declaration
 
 ## 1. Layers
 
-The dependency direction follows `../decisions/2026-10-23-crates-enforce-dependency-direction.md`. `crates/biomcp/tests/ratchets/dependencies.rs` owns the allowed dependency table. Cargo manifests declare the actual dependencies.
+The dependency direction follows `../decisions/which-part-of-the-code-may-depend-on-which.md`. `crates/biomcp/tests/ratchets/dependencies.rs` owns the allowed dependency table. Cargo manifests declare the actual dependencies.
 
 | Rule | Owner | Enforcement |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Terms describe publisher conditions. They do not grant reuse rights. Provider de
 
 ## 4. Values and native reply mapping
 
-`biodata` owns neutral checked values and every record a publisher states, in its public repository. BioMCP depends on BioData v1.0.0 at the exact commit in the workspace manifest; the release build vendors that locked source for offline compilation. `biomcp-types` owns BioMCP requests and replies: wrappers that hold BioData values plus what BioMCP adds, such as the request, status, paging and counts it computes. Adapters build the BioData value first. This separation implements `../decisions/2026-10-23-biodata-is-the-base-data-layer.md` and `../decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
+`biodata` owns neutral checked values and every record a publisher states, in its public repository. BioMCP depends on BioData v1.0.0 at the exact commit in the workspace manifest; the release build vendors that locked source for offline compilation. `biomcp-types` owns BioMCP requests and replies: wrappers that hold BioData values plus what BioMCP adds, such as the request, status, paging and counts it computes. Adapters build the BioData value first. This separation implements `../decisions/what-belongs-in-biodata-and-what-in-biomcp.md`.
 
 `crates/biomcp-adapters/src/raw.rs` represents a malformed optional field with `Field::Invalid`. Mapping helpers in `mapped.rs` preserve the useful record and attach a field problem. `Mapped<T>` carries the value, problems and the independent `Refusal` fact. Native member refusal is different from an optional field omission.
 
@@ -66,7 +66,7 @@ The audit retains explicit classified exceptions and ceilings. It does not prove
 
 ## 5. Transport calls
 
-`../decisions/2026-10-23-one-transport.md` puts network work in `biomcp-fetch`. Ordinary HTTP requests use blocking `ureq`. The bounded streaming RPC worker uses an async runtime inside the fetch crate. The adapter owns the AlphaGenome message codec.
+`../decisions/what-may-make-a-network-request.md` puts network work in `biomcp-fetch`. Ordinary HTTP requests use blocking `ureq`. The bounded streaming RPC worker uses an async runtime inside the fetch crate. The adapter owns the AlphaGenome message codec.
 
 `Fetch::leg` binds a `SourceSpec` and deadline. `Leg::call(endpoint, input, read)` returns `Received<T>` with the checked value and reply metadata. `Input` carries parameters or a bounded JSON body. `Read` carries the response codec, request-bound checks, body validation, count checks, byte bounds and cache-admission predicate. JSON, XML, text and binary readers use this shared entry point. Probe, batch, bundle and streaming operations retain their specialized owners.
 
@@ -121,7 +121,7 @@ The check-file check verifies references, not coverage or runtime results. A rev
 
 ## 9. Test strategy
 
-`../decisions/2026-10-29-one-small-outside-in-suite.md` governs the suite. The `cases` target exercises the built command and MCP surfaces through recorded or synthetic source replies. The `tools` target holds opt-in generators, native proofs, parity work and live checks. Required public-surface accounting derives from shipped help and the MCP registry. Its pending exceptions remain explicit in the existing pending list.
+`../decisions/how-is-biomcp-tested.md` governs the suite. The `cases` target exercises the built command and MCP surfaces through recorded or synthetic source replies. The `tools` target holds opt-in generators, native proofs, parity work and live checks. Required public-surface accounting derives from shipped help and the MCP registry. Its pending exceptions remain explicit in the existing pending list.
 
 | Rule | Owner | Enforcement |
 | --- | --- | --- |
@@ -150,7 +150,7 @@ Check: `scripts/test_coverage.py`.
 
 Check: `release/test_mutations.py`.
 
-`scripts/reply_diff.py` stays as an optional transcript diagnostic under `../decisions/2026-10-31-reply-comparison-remains-optional.md`. Capture and comparison cover the recorded executions, not every operation in a trial. Runtime binding support is explicit in `scripts/reply_runtime.py`; unsupported wire, path, clock or pool forms remain differences or tool errors. A zero exit alone does not prove complete capture or full behavior equality. Refactor review accounts for every public value and complete record, including unsupported comparisons and uncaptured operations. Unknown differences remain unresolved.
+`scripts/reply_diff.py` stays as an optional transcript diagnostic under `../decisions/how-is-biomcp-tested.md`. Capture and comparison cover the recorded executions, not every operation in a trial. Runtime binding support is explicit in `scripts/reply_runtime.py`; unsupported wire, path, clock or pool forms remain differences or tool errors. A zero exit alone does not prove complete capture or full behavior equality. Refactor review accounts for every public value and complete record, including unsupported comparisons and uncaptured operations. Unknown differences remain unresolved.
 
 Check: `scripts/test_reply_diff.py`.
 

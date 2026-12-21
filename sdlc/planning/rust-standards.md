@@ -68,7 +68,7 @@ Every type in `biodata` follows these rules.
 
 ## Dependencies
 
-A dependency is not free. Follow `decisions/2026-10-23-least-code-easy-upkeep-fast.md`: depend, vendor MIT or Apache code, or write our own, case by case. The commit body names the code a dependency saves, the upkeep it adds and whether it sits on a hot path. No GPL, LGPL or AGPL code. One crate per job: one date crate, one hash crate, one HTML reader, one XML reader and no HTTP cache crate. `architecture.md` lists each crate's allowed dependencies.
+A dependency is not free. Follow `decisions/how-do-we-judge-a-design.md`: depend, vendor MIT or Apache code, or write our own, case by case. The commit body names the code a dependency saves, the upkeep it adds and whether it sits on a hot path. No GPL, LGPL or AGPL code. One crate per job: one date crate, one hash crate, one HTML reader, one XML reader and no HTTP cache crate. `architecture.md` lists each crate's allowed dependencies.
 
 ## Tests
 
@@ -97,7 +97,7 @@ Each ratchet starts at its 1.0 target because the code starts empty. The 0.9 col
 | Reverse layer edges (render to sources, sources to entities, entities to CLI or render, error to entities) | 21, 44, 3, 30 | 0 | Crate boundaries in Cargo |
 | Crates that name the HTTP client (`ureq` in 1.0, `reqwest` in 0.9) | 1 crate, 15 files outside sources | `biomcp-fetch` only | Cargo and the ratchet check |
 | JSON outputs with a checked-in, versioned schema | 0 | every command | Schema drift test and runner validation |
-| Max product file length | 10,718 lines; 160 files over 600 | 600; adapter files 300 | Line count in the ratchet check |
+| Max product file length | 10,718 lines; 160 files over 600 | 600; adapter files 300 | Line count in the ratchet check for adapter files; none for the rest since December 15, 2026 |
 | Max function length | threshold 645; 179 functions over 80 | 80 | `clippy::too_many_lines` |
 | Per-adapter request helpers and retry paths | 29 and 3 | 0 and 1 | Ratchet check |
 | Global or shared mutable state outside the transport | 101 statics, 110 lazy, 8 task-local, 47 `Mutex` | 0 | clippy `disallowed_types` |

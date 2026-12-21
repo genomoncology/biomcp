@@ -66,7 +66,7 @@ The clinical reviewer accepted this mapping against the cited GeneReviews, HPO a
 | P23 | Partial | Retained HGNC:7765 gene-keyed mapper proof preserves NF1 rows, original NCBIGene:4763 and total 129; PMID:8317503 stays on its second row. No gene-keyed product query route exists. |
 | P24 | Answered | Retained witnesses 35/36 plus states.rs and faults.rs distinguish successful empty, exact absence and failure. Empty and exact absence share status absent; source state/reason and result presence distinguish them. |
 
-The numbered search/card witnesses belong to `crates/biomcp/tests/runner/phenotype/native.rs` and the unchanged term archive recorded below. `section_native.rs` owns the retained text/link sections. The [disease case map](disease.md#executed-harvested-case-map) and `crates/biomcp/tests/runner/disease_monarch/native.rs` own P18–P20. P21–P23 have no check: their mapper test read bodies kept outside Git and ran in no suite, so it was removed (1418). The [PM phenotype ruling](../../decisions/2026-10-26-protein-pathway-study-rulings.md#phenotype) owns P17's deferral.
+The numbered search/card witnesses belong to `crates/biomcp/tests/runner/phenotype/native.rs` and the unchanged term archive recorded below. `section_native.rs` owns the retained text/link sections. The [disease case map](disease.md#executed-harvested-case-map) and `crates/biomcp/tests/runner/disease_monarch/native.rs` own P18–P20. P21–P23 have no check: their mapper test read bodies kept outside Git and ran in no suite, so it was removed (1418). The [PM phenotype ruling](../../decisions/how-does-biomcp-read-phenotypes.md) owns P17's deferral.
 
 ## Investigation boundaries
 

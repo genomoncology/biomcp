@@ -1,6 +1,6 @@
 # Release qualification finds problems one at a time
 
-Tickets: `0640-release-sections-pass-on-main-before-the-cut.md`, `0641-concurrency-tests-under-repeated-load.md`. Ruling: `decisions/2026-11-05-release-finds-no-bugs.md`.
+Tickets: ticket 0640, ticket 0641. Ruling: `decisions/what-does-the-release-run-check.md`.
 
 ## Cases
 

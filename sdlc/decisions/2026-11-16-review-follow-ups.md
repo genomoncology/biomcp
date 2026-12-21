@@ -1,14 +1,12 @@
-# Review follow-ups: Orphadata captures, hosted stdio, machine names, release notes, persona budget
+# What may public tests, recordings and evidence hold?
 
-Date: 2026-11-16
+**Answer:** Nothing we may not publish.
 
-Decided by Ian, in chat with the PM, 2026-11-16: "Yeah, you can do all six of those", answering the PM's six recommendations on the 2026-11-14 adversarial review (`sdlc/records/2026-11-14-adversarial-review.md`). He added: "we definitely want to do them a couple at a time, not all of them at once" (persona runs).
+- A source with noncommercial or licensed terms, Orphadata included, is tested with made-up replies in the source's shape. So are OncoKB and COSMIC.
+- A capture stays small and within the source's published limits. It prefers records with general public contacts, may use the machine's own keys by name, and never prints, copies or records a key's value.
+- Kept evidence names what it holds: a job's log and the outputs the job declares. It never includes a job's request or control file, which holds private details. A copy found is deleted, and the step that made it is narrowed.
+- Public pages name machines by role. `scripts/check_docs.py` fails on an internal name.
 
-## Decision
+What is already in public history stays there.
 
-1. The public test captures from Orphadata are replaced by the synthetic set we already hold (finding C3).
-2. A hosted server refuses to run without HTTP. Hosted always means HTTP behind the hosting front end (finding C1).
-3. Internal machine names in public planning records are replaced with generic names before the history append (finding D7).
-4. The hosted saved-work storage speed test may run on AWS.
-5. Any ticket that changes something users see (a command, option, filter, source, config key, credential name, output field or tool) updates `release/notes.md` in the same change.
-6. Ian approved $130 more for persona runs, on top of the remaining part of the $150 (`2026-11-11-new-owner-and-1-1-measurement.md` in biomed-agent-bench), for the 1.0 baseline. The runs go a couple of personas at a time, not all at once.
+**Why:** Ian, November 16, 2026, on the review's recommendations: "Yeah, you can do all six of those." The rule on job files is the PM's, November 1, 2026.

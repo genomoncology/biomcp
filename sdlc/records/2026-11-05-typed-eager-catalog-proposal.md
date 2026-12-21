@@ -1,6 +1,6 @@
 # Typed eager catalog: measurement and approved design
 
-The PM's amendment to [Typed tools fit eager clients](../tickets/0683-typed-tools-fit-eager-clients.md), ruling m27799, supersedes the initial fifteen-tool / 32 KiB proposal. It selects a clinical surface from Claude's 2026-11-05 design note and the two evaluations, which used adverse events and devices. No production usage frequency ranking was available; this is an approved policy rather than a measured popularity claim.
+The PM's amendment to Typed tools fit eager clients (ticket 0683), ruling m27799, supersedes the initial fifteen-tool / 32 KiB proposal. It selects a clinical surface from Claude's 2026-11-05 design note and the two evaluations, which used adverse events and devices. No production usage frequency ranking was available; this is an approved policy rather than a measured popularity claim.
 
 ## Baseline
 

@@ -1,6 +1,6 @@
 # Source reach census
 
-Date: 2026-11-27. BioMCP 1.0.0 at 4efd1dcb2426. A census of how much of each source's own records BioMCP can reach, run after a six-question pilot of the CIViC MCP benchmark showed that about 23% of CIViC's reviewed evidence had no BioMCP route (tickets [1202](../tickets/1202-civic-non-allele-profiles.md) and [1203](../tickets/1203-civic-drug-submitted-evidence.md)). CIViC itself is not repeated here.
+Date: 2026-11-27. BioMCP 1.0.0 at 4efd1dcb2426. A census of how much of each source's own records BioMCP can reach, run after a six-question pilot of the CIViC MCP benchmark showed that about 23% of CIViC's reviewed evidence had no BioMCP route (tickets 1202 and 1203). CIViC itself is not repeated here.
 
 ## Method
 
@@ -58,42 +58,42 @@ Harm here means: how likely a careful reader is to draw a wrong conclusion from 
 
 | Rank | Ticket | Gap |
 | --- | --- | --- |
-| 1 | [1204](../tickets/1204-erepo-rows-without-document-id.md) erepo-rows-without-document-id | About 31% of the repository's expert-panel classifications come back as zero rows today, so an agent reads a classified variant as unclassified. |
-| 2 | [1205](../tickets/1205-clinvar-records-without-classification.md) clinvar-records-without-classification | ClinVar holds 249,528 records (5.3% of 4,714,028) whose review status is "no classification provided"; each has real submissions, and all of them read as `complete` and `empty` today. |
-| 3 | [1206](../tickets/1206-drug-lookup-fails-for-antibodies.md) drug-lookup-fails-for-antibodies | The default lookup fails today for pembrolizumab, nivolumab, adalimumab, rituximab, bevacizumab and denosumab, so the most common oncology biologics have no default drug card. |
-| 4 | [1207](../tickets/1207-recurrence-counts-chrx-as-zero.md) recurrence-counts-chrx-as-zero | cBioPortal writes chromosome X as `23`; today every chrX variant gets `observed_sample_count: 0` under `status: complete`, which reads as "never seen". |
-| 5 | [1208](../tickets/1208-complete-status-when-a-section-could-not-look.md) complete-status-when-a-section-could-not-look | The census found the CIViC failure shape, "could not look" reported as "nothing there", in four more places; an agent that reads `status` alone treats each as a clean negative. |
-| 6 | [1209](../tickets/1209-gnomad-population-misses-held-alleles.md) gnomad-population-misses-held-alleles | The same allele returns data by HGVS and `absent` by VCF-style ID today, because some forms are resolved through MyVariant.info's index, which lacks many gnomAD exome-only variants. |
-| 7 | [1210](../tickets/1210-chembl-rows-on-salt-forms.md) chembl-rows-on-salt-forms | ChEMBL records many mechanisms on the salt; a lookup by the parent's ID reads as "no targets" today. |
-| 8 | [1211](../tickets/1211-opentargets-drug-without-mechanism-fails.md) opentargets-drug-without-mechanism-fails | Open Targets sections fail outright today for any drug without a mechanism, and `search drug` lists those drugs, so search leads to a failing get. |
-| 9 | [1212](../tickets/1212-gene-validity-by-omim-or-orphanet-id.md) gene-validity-by-omim-or-orphanet-id | A disease-first lookup by OMIM number reads as "no curated genes" today, though 71.8% of GenCC submissions were made under OMIM or Orphanet IDs. |
-| 10 | [1213](../tickets/1213-cosmic-cadd-empty-on-default-build.md) cosmic-cadd-empty-on-default-build | MyVariant's GRCh38 index carries neither COSMIC nor CADD, so the default build returns `empty` for the best-known somatic variants. |
-| 11 | [1214](../tickets/1214-gwas-variants-without-rsid.md) gwas-variants-without-rsid | An estimated 18.6% of the catalog's 1,206,717 associations name their variant by position; today those rows come back with no variant at all. |
-| 12 | [1215](../tickets/1215-wikipathways-genes-lost.md) wikipathways-genes-lost | Ninety-four human pathways lose every gene today under `status: complete`, and six valid pathways read as a source failure. |
-| 13 | [1216](../tickets/1216-pathways-for-genes-without-protein-id.md) pathways-for-genes-without-protein-id | Reactome maps 70 human microRNAs to 27 pathways; today each reads as "no pathways", with Reactome marked `ok` though it was never asked. |
-| 14 | [1217](../tickets/1217-cpic-diplotype-spelling-and-order.md) cpic-diplotype-spelling-and-order | CPIC's 112,820 diplotype rows are reachable only by an exact string today, and help's own example misses. |
-| 15 | [1218](../tickets/1218-pgx-annotations-without-a-gene.md) pgx-annotations-without-a-gene | 254 of ClinPGx's 5,192 clinical annotations (4.9%) name no gene, including level 1A ones, and every PGx route today starts from a gene. |
-| 16 | [1219](../tickets/1219-gwas-trait-name-matching.md) gwas-trait-name-matching | A capital letter fails the whole page today, and a common short name reads as "no associations". |
-| 17 | [1220](../tickets/1220-litvar-variant-without-rsid.md) litvar-variant-without-rsid | A LitVar search for one of the commonest EGFR alterations reads as "no literature" today. |
-| 18 | [1221](../tickets/1221-gnomad-dataset-scope-stated.md) gnomad-dataset-scope-stated | The dataset is fixed to gnomAD r4 in code, so a mitochondrial variant gnomAD publishes reads as "no variant record". |
-| 19 | [1222](../tickets/1222-fda-biologics-center-products-read-absent.md) fda-biologics-center-products-read-absent | An FDA-licensed CAR-T therapy reads today as having no United States record. |
-| 20 | [1223](../tickets/1223-purple-book-search-biosimilar-names.md) purple-book-search-biosimilar-names | A biosimilar's own name returns zero rows today with a notice that reads as if the product were newer than the file. |
-| 21 | [1224](../tickets/1224-orphanet-only-disorders.md) orphanet-only-disorders | 1,715 of Orphadata's 11,645 disorders (14.7%) have no MONDO mapping and fail today. |
-| 22 | [1225](../tickets/1225-trial-obsolete-nct-alias.md) trial-obsolete-nct-alias | A reader who holds an older NCT number from a paper gets a refusal or a clean zero today. |
-| 23 | [1226](../tickets/1226-trial-sponsor-name-match.md) trial-sponsor-name-match | Help's own example, `--sponsor "MD Anderson"`, returns one study today; the registry lists 3,051 under "M.D. Anderson Cancer Center". |
-| 24 | [1227](../tickets/1227-trial-phase-filter-exact.md) trial-phase-filter-exact | Help says "Exact source phase", but `--phase 1` includes 17,251 phase 1/2 studies. |
-| 25 | [1228](../tickets/1228-uniprot-out-of-scope-accessions.md) uniprot-out-of-scope-accessions | A scope rule reads as a source outage today, and 306,643 unreviewed human entries plus every non-human entry return `failed`, `bad-reply`. |
-| 26 | [1229](../tickets/1229-interpro-domains-fail-on-valid-proteins.md) interpro-domains-fail-on-valid-proteins | A valid protein with 26 InterPro entries fails today as a source error. |
-| 27 | [1230](../tickets/1230-clingen-actionability-route.md) clingen-actionability-route | ClinGen publishes 463 adult and pediatric actionability curations and BioMCP has no route to any. |
-| 28 | [1231](../tickets/1231-gwas-unpublished-studies.md) gwas-unpublished-studies | 42,583 of the catalog's studies (17.2% of all study records) are unpublished, and each reads as not found today. |
-| 29 | [1232](../tickets/1232-clinvar-entry-by-rcv-scv.md) clinvar-entry-by-rcv-scv | Papers and reports cite RCV and SCV accessions; today both are refused, and large copy-number and range variants can be reached only by a VCV number nothing in BioMCP can find. |
-| 30 | [1233](../tickets/1233-cbioportal-structural-variant-profiles.md) cbioportal-structural-variant-profiles | 226 of cBioPortal's 2,573 molecular profiles (8.8%) are structural-variant profiles, the only cBioPortal record of fusions, and none is reachable. |
-| 31 | [1234](../tickets/1234-faers-drug-role-stated.md) faers-drug-role-stated | A FAERS count is read as "reports about this drug"; today it includes reports where the drug was only concomitant, and nothing says so. |
-| 32 | [1235](../tickets/1235-pma-large-application-card.md) pma-large-application-card | Long-lived devices, the ones with the most history, return no card today. |
-| 33 | [1236](../tickets/1236-who-eml-name-matching.md) who-eml-name-matching | Paracetamol reads as not on the Essential Medicines List today. |
-| 34 | [1237](../tickets/1237-gwas-variant-section-sort.md) gwas-variant-section-sort | The first page of the variant section today can omit the strongest associations, and the two routes disagree. |
-| 35 | [1238](../tickets/1238-car-protein-only-alleles.md) car-protein-only-alleles | A protein-only description, the form most reports use, fails today as a source error. |
-| 36 | [1239](../tickets/1239-pubtator-species-and-cell-line.md) pubtator-species-and-cell-line | Two of PubTator's six entity types are dropped today with no problem and no notice. |
+| 1 | 1204 erepo-rows-without-document-id | About 31% of the repository's expert-panel classifications come back as zero rows today, so an agent reads a classified variant as unclassified. |
+| 2 | 1205 clinvar-records-without-classification | ClinVar holds 249,528 records (5.3% of 4,714,028) whose review status is "no classification provided"; each has real submissions, and all of them read as `complete` and `empty` today. |
+| 3 | 1206 drug-lookup-fails-for-antibodies | The default lookup fails today for pembrolizumab, nivolumab, adalimumab, rituximab, bevacizumab and denosumab, so the most common oncology biologics have no default drug card. |
+| 4 | 1207 recurrence-counts-chrx-as-zero | cBioPortal writes chromosome X as `23`; today every chrX variant gets `observed_sample_count: 0` under `status: complete`, which reads as "never seen". |
+| 5 | 1208 complete-status-when-a-section-could-not-look | The census found the CIViC failure shape, "could not look" reported as "nothing there", in four more places; an agent that reads `status` alone treats each as a clean negative. |
+| 6 | 1209 gnomad-population-misses-held-alleles | The same allele returns data by HGVS and `absent` by VCF-style ID today, because some forms are resolved through MyVariant.info's index, which lacks many gnomAD exome-only variants. |
+| 7 | 1210 chembl-rows-on-salt-forms | ChEMBL records many mechanisms on the salt; a lookup by the parent's ID reads as "no targets" today. |
+| 8 | 1211 opentargets-drug-without-mechanism-fails | Open Targets sections fail outright today for any drug without a mechanism, and `search drug` lists those drugs, so search leads to a failing get. |
+| 9 | 1212 gene-validity-by-omim-or-orphanet-id | A disease-first lookup by OMIM number reads as "no curated genes" today, though 71.8% of GenCC submissions were made under OMIM or Orphanet IDs. |
+| 10 | 1213 cosmic-cadd-empty-on-default-build | MyVariant's GRCh38 index carries neither COSMIC nor CADD, so the default build returns `empty` for the best-known somatic variants. |
+| 11 | 1214 gwas-variants-without-rsid | An estimated 18.6% of the catalog's 1,206,717 associations name their variant by position; today those rows come back with no variant at all. |
+| 12 | 1215 wikipathways-genes-lost | Ninety-four human pathways lose every gene today under `status: complete`, and six valid pathways read as a source failure. |
+| 13 | 1216 pathways-for-genes-without-protein-id | Reactome maps 70 human microRNAs to 27 pathways; today each reads as "no pathways", with Reactome marked `ok` though it was never asked. |
+| 14 | 1217 cpic-diplotype-spelling-and-order | CPIC's 112,820 diplotype rows are reachable only by an exact string today, and help's own example misses. |
+| 15 | 1218 pgx-annotations-without-a-gene | 254 of ClinPGx's 5,192 clinical annotations (4.9%) name no gene, including level 1A ones, and every PGx route today starts from a gene. |
+| 16 | 1219 gwas-trait-name-matching | A capital letter fails the whole page today, and a common short name reads as "no associations". |
+| 17 | 1220 litvar-variant-without-rsid | A LitVar search for one of the commonest EGFR alterations reads as "no literature" today. |
+| 18 | 1221 gnomad-dataset-scope-stated | The dataset is fixed to gnomAD r4 in code, so a mitochondrial variant gnomAD publishes reads as "no variant record". |
+| 19 | 1222 fda-biologics-center-products-read-absent | An FDA-licensed CAR-T therapy reads today as having no United States record. |
+| 20 | 1223 purple-book-search-biosimilar-names | A biosimilar's own name returns zero rows today with a notice that reads as if the product were newer than the file. |
+| 21 | 1224 orphanet-only-disorders | 1,715 of Orphadata's 11,645 disorders (14.7%) have no MONDO mapping and fail today. |
+| 22 | 1225 trial-obsolete-nct-alias | A reader who holds an older NCT number from a paper gets a refusal or a clean zero today. |
+| 23 | 1226 trial-sponsor-name-match | Help's own example, `--sponsor "MD Anderson"`, returns one study today; the registry lists 3,051 under "M.D. Anderson Cancer Center". |
+| 24 | 1227 trial-phase-filter-exact | Help says "Exact source phase", but `--phase 1` includes 17,251 phase 1/2 studies. |
+| 25 | 1228 uniprot-out-of-scope-accessions | A scope rule reads as a source outage today, and 306,643 unreviewed human entries plus every non-human entry return `failed`, `bad-reply`. |
+| 26 | 1229 interpro-domains-fail-on-valid-proteins | A valid protein with 26 InterPro entries fails today as a source error. |
+| 27 | 1230 clingen-actionability-route | ClinGen publishes 463 adult and pediatric actionability curations and BioMCP has no route to any. |
+| 28 | 1231 gwas-unpublished-studies | 42,583 of the catalog's studies (17.2% of all study records) are unpublished, and each reads as not found today. |
+| 29 | 1232 clinvar-entry-by-rcv-scv | Papers and reports cite RCV and SCV accessions; today both are refused, and large copy-number and range variants can be reached only by a VCV number nothing in BioMCP can find. |
+| 30 | 1233 cbioportal-structural-variant-profiles | 226 of cBioPortal's 2,573 molecular profiles (8.8%) are structural-variant profiles, the only cBioPortal record of fusions, and none is reachable. |
+| 31 | 1234 faers-drug-role-stated | A FAERS count is read as "reports about this drug"; today it includes reports where the drug was only concomitant, and nothing says so. |
+| 32 | 1235 pma-large-application-card | Long-lived devices, the ones with the most history, return no card today. |
+| 33 | 1236 who-eml-name-matching | Paracetamol reads as not on the Essential Medicines List today. |
+| 34 | 1237 gwas-variant-section-sort | The first page of the variant section today can omit the strongest associations, and the two routes disagree. |
+| 35 | 1238 car-protein-only-alleles | A protein-only description, the form most reports use, fails today as a source error. |
+| 36 | 1239 pubtator-species-and-cell-line | Two of PubTator's six entity types are dropped today with no problem and no notice. |
 
 Gaps found and not ticketed, because they are depth of a record rather than reach, or small: GenCC evidence fields (PMIDs, report links) are not returned; UniProt comment types beyond function and location; Human Protein Atlas returns 5 summary labels of 136 fields; EMA product flags and referrals; Monarch's descendant scope is undisclosed; disease IDs from MeSH, UMLS and ICD-10 return zero rows on search; Cellosaurus search rows lack the contamination warning; 46 Evidence Repository curations have no allele ID; ClinVar genotype records lose their subject; several ClinicalTrials.gov fields and the results "more information" module are not shown. Each is in the tables below and named in a ticket's Defers line where one applies.
 

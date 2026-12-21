@@ -1,6 +1,6 @@
 # Biodata variants and annotations: a common model
 
-This plan sets one model for variants and annotations that BioMCP's `biodata` crate and another biodata consumer share until the two crates merge. The other consumer projects HGVS between genomic, transcript and protein forms. BioMCP adapts public sources for agents. Each team builds its own crate under `decisions/2026-10-24-biodata-builds-its-own-parts.md`. Copied code is allowed. Both crates follow the names, wire spellings and rules below, so the later merge is a move and not a rewrite.
+This plan sets one model for variants and annotations that BioMCP's `biodata` crate and another biodata consumer share until the two crates merge. The other consumer projects HGVS between genomic, transcript and protein forms. BioMCP adapts public sources for agents. Each team builds its own crate under `decisions/what-belongs-in-biodata-and-what-in-biomcp.md`. Copied code is allowed. Both crates follow the names, wire spellings and rules below, so the later merge is a move and not a rewrite.
 
 The plan covers three crates:
 

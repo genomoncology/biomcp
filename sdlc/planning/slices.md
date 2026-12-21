@@ -1,6 +1,6 @@
 # Vertical slices
 
-BioMCP 1.0 grows one entity at a time. A slice takes one entity with its sources from investigation to landed commands. Simpler entities come first and complex ones build on them. Tickets come out of each slice, never from a list made up front, as `decisions/2026-10-23-slices-not-preplanned-tickets.md` says.
+BioMCP 1.0 grows one entity at a time. A slice takes one entity with its sources from investigation to landed commands. Simpler entities come first and complex ones build on them. Tickets come out of each slice, never from a list made up front, as `decisions/how-does-work-on-an-entity-start.md` says.
 
 BioMCP 0.9 is not the spec. It is the quality floor: 1.0 must answer at least as well, and matching 0.9 is a starting point, never the goal or the definition of good. A slice looks critically at every 0.9 command, section and option for its entity and keeps only what a real question needs.
 
@@ -14,7 +14,7 @@ The slice's first ticket gathers real questions about the entity from published 
 - Where it came from: a paper's PMID or DOI, or a public issue.
 - The answer a careful person would accept, and where that answer lives.
 
-Twenty to forty examples suffice for a first entity. Examples cover the common case, the hard case, the empty case and the case where a source fails. Clinical judgments go to a clinical reviewer. Case sets that cannot be published stay outside the repo and run through the runner's `--cases DIR`.
+Twenty to forty examples suffice for a first entity. Examples cover the common case, the hard case, the empty case and the case where a source fails. Agents may reason about clinical questions; a clinical reviewer is an optional second opinion. Case sets that cannot be published stay outside the repo and run through the runner's `--cases DIR`.
 
 ### 2. See how the sources answer
 
@@ -78,16 +78,16 @@ BioMCP 0.9's worst answers came from well-formed replies that hid a mistake. Eve
 - **Every filter has a known-positive case.** Each option that narrows a source's query has a case whose facts were checked against the source's own direct query on the capture date. The case asserts those captured facts, not a count that stays fixed forever. A filter mapped to the wrong field returns a valid zero that no reply check can catch, as 0.9's trial filters and FDA year search did.
 - **A section exists only where its source sends the field.** The slice records, from a live capture of the public tier BioMCP uses, which fields each source returns. The slice offers a section only after a capture proves the public tier carries its fields. A field that the tier carries but some records lack stays optional per record. A source's public tier that lacks a field never reads as "none", as 0.9's drug interactions did.
 - **Returned identity must match requested identity.** BioMCP compares the resolved, checked identifier it requested with the one the source returns, never literal alias or DOI spelling. A record whose identity differs is dropped with a problem. An ambiguous input returns candidates and never a guess.
-- **Coordinates always carry their genome build.** A query coordinate needs an explicit build, and a coordinate with no build is a usage error. The build is echoed in `query`. A returned coordinate is labeled with the build its source states, never with the query's build by assumption.
+- **Coordinates always carry their genome build.** HGVS on a chromosome needs an explicit build, and without one it is a usage error; plain coordinates mean GRCh38. The build is echoed in `query`. A returned coordinate is labeled with the build its source states, never with the query's build by assumption.
 
 ## What a slice does not do
 
 - Add a source no example needs.
 - Interpret, classify or score clinical meaning.
-- Guess meaning from text with regexes, term lists, query rewriting or rerankers, as `decisions/2026-10-24-no-text-heuristics.md` says.
+- Guess meaning from text with regexes, term lists, query rewriting or rerankers, as `decisions/does-biomcp-guess-meaning-from-text.md` says.
 - Keep a 0.9 behavior because it exists.
 - Write a ticket for a later slice. Later slices start from their own investigation.
 
 Each slice's investigation reads every closed public issue in the 0.9 repository that touches its entity or sources, and its legacy accounting names each one as kept, dropped by ruling with a reason, or not applicable. A real user's request that 0.9 shipped is kept unless Ian rules otherwise. Known issues for slices not yet started: author, issue 289 (`get author orcid:ID` with lowercase visibility values); release, issues 239 and 241/281 (plugin and container channels); skills, issue 114.
 
-Scope: a slice serves biomedical research questions about any human health issue, including clinical questions such as cancer care and rare disease, as framed in `decisions/2026-10-23-the-user-is-an-agent.md`. BioMCP is entity-driven access to data sources and APIs: download a source's data as a bundle, search for entities, and get or fetch one entity with its sections and relations. A command is out of scope when it downloads, installs or runs another bioinformatics tool. Earlier drops that cited the cancer-care scope alone (DisGeNET and NIH RePORTER) are reconsidered only when a real question needs them.
+Scope: a slice serves biomedical research questions about any human health issue, including clinical questions such as cancer care and rare disease, as framed in `decisions/who-is-biomcp-for-and-what-does-it-do.md`. BioMCP is entity-driven access to data sources and APIs: download a source's data as a bundle, search for entities, and get or fetch one entity with its sections and relations. A command is out of scope when it downloads, installs or runs another bioinformatics tool. Earlier drops that cited the cancer-care scope alone (DisGeNET and NIH RePORTER) are reconsidered only when a real question needs them.

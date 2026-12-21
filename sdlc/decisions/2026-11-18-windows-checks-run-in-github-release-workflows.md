@@ -1,5 +1,5 @@
-# Windows checks run in GitHub release workflows
+# Where do Windows checks run?
 
-Ian, November 18, 2026, via Jarvis (m38146), answered “Yeah, go ahead ... make that happen” when asked “Can we just run only the Windows stuff up on GitHub, then, for public projects?” The shared Windows Server VM is retired and its resources return to its host's owner.
+**Answer:** In the GitHub Windows release jobs, after the local checks pass. Windows-only fixes and reruns happen there too, at release time. There is no Windows machine of our own.
 
-Run BioMCP's Windows checks in the existing GitHub Windows release jobs after local checks pass. Handle Windows-only fixes and reruns there at release time. This replaces the retired VM recovery path in [release qualification](../../release/qualification.md). Jarvis owns the shared machine cleanup.
+**Why:** Ian, November 18, 2026, asked whether to run only the Windows part on GitHub: "Yeah, go ahead ... make that happen." The virtual machine had failed for its own reasons, not the product's.

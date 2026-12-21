@@ -8,7 +8,7 @@ Every fact below was observed live on 2026-10-23 unless it says otherwise. NCBI 
 
 Ian ruled that BioMCP must not pretend it can merge many sources and search methods into one best order. Each source keeps its own order and meaning. A search over several sources is a fold: BioMCP removes duplicates by identifier, shows which sources found each paper and at what rank, and lays the results out by a plain mechanical rule. The agent picks the sources and the order. BioMCP states what each source is built to do and never claims a best ordering or a best strategy.
 
-Ian also ruled, in `decisions/2026-10-24-article-keeps-every-source-one-option-away.md`, that 1.0 keeps every article source and capability that 0.9 had. Plain PubMed relevance stays the default, and every other source or method sits one option or subcommand away, so an agent working a hard question can walk from one strategy to the next. Help describes each source's job and its known failure modes and never ranks sources against each other.
+Ian also ruled, in `decisions/how-does-article-search-choose-its-sources.md`, that 1.0 keeps every article source and capability that 0.9 had. Plain PubMed relevance stays the default, and every other source or method sits one option or subcommand away, so an agent working a hard question can walk from one strategy to the next. Help describes each source's job and its known failure modes and never ranks sources against each other.
 
 The slice's bar is the PubMed floor. A plain PubMed search by relevance must never beat BioMCP by BioMCP dropping papers. The default search is that PubMed search, for the exact term BioMCP echoes, so it meets the bar exactly. Any fold that names PubMed holds PubMed's whole result window, and PubMed's own order stays visible.
 
@@ -47,7 +47,7 @@ The slice's bar is the PubMed floor. A plain PubMed search by relevance must nev
 | `variant articles [ID]` | `--input`, `--debug-plan`, `--verify-identity`, `--confirmed-only`, `--strategy`, `--limit`, `--offset` | PubMed, Europe PMC, PubTator3, Semantic Scholar, LitVar2, MyVariant citations | Article rows for one to ten variants | Retired: `use: search article --variant <variant>`; `--gene` supplies a protein change's gene. No hidden strategy, verification score, request-file input or local filtering. Paging uses the shared pool. |
 | `gene articles`, `disease articles`, `drug articles`, `pathway articles` | `--limit`, `--offset` | Same as `search article` | Article rows for one entity name | `gene articles`: `search article --gene`; `disease articles`: `search article --disease`; `drug articles`: fixed guidance to `search article --drug`; `pathway articles`: moved to the pathway slice. |
 | MCP | the shared `search` and `get` tools and a separate `variant_articles` tool | | | One `biomcp` MCP tool accepts the CLI argument array; the old tool names retire. |
-The shipped `--pdf` replacement follows Ian's download-only ruling in `decisions/2026-10-24-pdfs-are-downloaded-not-read.md`: `get article <ID> pdf` reports a link, status and license, and `article pdf <ID> --save PATH` downloads it. BioMCP does not extract PDF text. The metadata section and save cases are listed in section 8.
+The shipped `--pdf` replacement follows Ian's download-only ruling in `decisions/which-pdfs-does-biomcp-read.md`: `get article <ID> pdf` reports a link, status and license, and `article pdf <ID> --save PATH` downloads it. BioMCP does not extract PDF text. The metadata section and save cases are listed in section 8.
 
 The investigation listed 16 article-family command spellings and 88 arguments, options and section names, excluding global flags. Those are not the historical leaf-command denominator: generic entity choices and retired spellings are separated in the accounting below.
 
@@ -368,11 +368,11 @@ The query echo names the strategy: `sources: ["pubmed"]`, `order: "rank"` and `t
 
 #### How `--gene` builds the PubMed term
 
-`--gene` resolves the input through the HGNC bundle, then sends PubMed `(SYMBOL OR input-as-typed) AND words`, with one name when the two are equal. For `--gene HER2 low trastuzumab deruxtecan` the term is `(ERBB2 OR HER2) AND low trastuzumab deruxtecan`. The plain term `ERBB2 low trastuzumab deruxtecan` loses the DESTINY-Breast04 trial 35665782, and `(ERBB2 OR HER2) low trastuzumab deruxtecan` ranks it first. Previous symbols stay out of the term, as `decisions/2026-10-24-no-text-heuristics.md` rules: a bare previous symbol drags in unrelated papers, and SUR, a previous symbol of ABCC8, matches the French word and grew the ABCC8 group from 2,216 to 171,977 records. An old name such as SUR1 reaches PubMed only when the agent types it, which 0.9 failed to do even then. The floor for a `--gene` search is the plain PubMed result for the exact echoed term. A case checks the term.
+`--gene` resolves the input through the HGNC bundle, then sends PubMed `(SYMBOL OR input-as-typed) AND words`, with one name when the two are equal. For `--gene HER2 low trastuzumab deruxtecan` the term is `(ERBB2 OR HER2) AND low trastuzumab deruxtecan`. The plain term `ERBB2 low trastuzumab deruxtecan` loses the DESTINY-Breast04 trial 35665782, and `(ERBB2 OR HER2) low trastuzumab deruxtecan` ranks it first. Previous symbols stay out of the term, as `decisions/does-biomcp-guess-meaning-from-text.md` rules: a bare previous symbol drags in unrelated papers, and SUR, a previous symbol of ABCC8, matches the French word and grew the ABCC8 group from 2,216 to 171,977 records. An old name such as SUR1 reaches PubMed only when the agent types it, which 0.9 failed to do even then. The floor for a `--gene` search is the plain PubMed result for the exact echoed term. A case checks the term.
 
 #### How `--variant` is recognized
 
-The article reader holds a private `ProteinChange`, until the shared variant notation crate replaces it, a typed parse of an input the agent marked with `--variant`, using the standard one-letter and three-letter amino-acid codes, such as P245S, Pro245Ser and p.P245S. BioMCP never looks for variant shapes in free text, as `decisions/2026-10-24-no-text-heuristics.md` rules. The readers use the parse to search a protein change's forms. When `litvar` is named, BioMCP sends LitVar2 autocomplete the gene and the change, or the rsID, and takes only a hit whose gene and protein change, or rsID, match. For "KRAS G12C" the first autocomplete hit is rs121913529, which LitVar2 names p.G12D; the matching hit is rs121913530, p.G12C, with 8,915 PMIDs. No match, or several, returns the candidates with how each matched, and BioMCP picks none, as the gene slice ruled for aliases. For word sources, `--variant` joins the words as typed.
+The article reader holds a private `ProteinChange`, until the shared variant notation crate replaces it, a typed parse of an input the agent marked with `--variant`, using the standard one-letter and three-letter amino-acid codes, such as P245S, Pro245Ser and p.P245S. BioMCP never looks for variant shapes in free text, as `decisions/does-biomcp-guess-meaning-from-text.md` rules. The readers use the parse to search a protein change's forms. When `litvar` is named, BioMCP sends LitVar2 autocomplete the gene and the change, or the rsID, and takes only a hit whose gene and protein change, or rsID, match. For "KRAS G12C" the first autocomplete hit is rs121913529, which LitVar2 names p.G12D; the matching hit is rs121913530, p.G12C, with 8,915 PMIDs. No match, or several, returns the candidates with how each matched, and BioMCP picks none, as the gene slice ruled for aliases. For word sources, `--variant` joins the words as typed.
 
 #### Several sources: a fold
 
@@ -595,7 +595,7 @@ The JATS reader turns each part of the body into Markdown, so the structure an a
 
 On 2026-10-24, PMC9018718 (35440569, CC BY) held nested section titles under Results, 82 numbered citation markers, 58 `sup` and 2 `sub` elements; its first Results subsection writes *AKT1* in italics and cites `<sup>11</sup>`. PMC5606870 (28944238, CC BY) held 9 tables; Table 1, "Sample characteristics", has a header row of sites and a row "Age at diagnosis of cases (range)". None of the open papers checked held a JATS `list`, so lists are proved by a hand-built synthetic JATS file.
 
-The first version of the supplement reader reads xlsx, csv, tsv and txt. A pdf or docx supplement returns `unsupported` with the file's URL, and `--save` still writes it. Downloads stop at 50 MB; the largest example file was 2.3 MB. These readers are drill-downs under `get article`, within `decisions/2026-10-23-search-and-get-is-the-1-0-scope.md`.
+The first version of the supplement reader reads xlsx, csv, tsv and txt. A pdf or docx supplement returns `unsupported` with the file's URL, and `--save` still writes it. Downloads stop at 50 MB; the largest example file was 2.3 MB. These readers are drill-downs under `get article`, within `decisions/what-does-biomcp-leave-out.md`.
 
 New dependencies, added to `architecture.md` section 2.2 by the stage that builds the readers: `calamine` for xlsx and `csv` for csv and tsv. JATS uses the planned `quick-xml`. Both crates are MIT licensed; the stage runs `cargo deny` and brings any transitive license outside the allowlist through the license exception process.
 
@@ -660,7 +660,7 @@ On 2026-10-24, the first call for 17611497 returned 1,000 rows in 0.6 s and 559 
 | `--exclude-retracted` | Keep, change | No longer the default. An explicit filter, applied natively, and `unsupported_filter` where a source cannot apply it |
 | `--include-retracted` | Keep, change | The default. Accepted and does nothing |
 | `--sort` | Keep, change | `rank`, `date` and `citations`. Issue 69 |
-| `--ranking-mode` | Retired; maps to no blend | Fixed usage error: 1.0 has no score blends, as `decisions/2026-10-24-no-text-heuristics.md` rules. Each source keeps its own order |
+| `--ranking-mode` | Retired; maps to no blend | Fixed usage error: 1.0 has no score blends, as `decisions/does-biomcp-guess-meaning-from-text.md` rules. Each source keeps its own order |
 | `--weight-semantic` | Retired; maps to no blend | Maps to no blend. The weight was always zero |
 | `--weight-lexical` | Retired; maps to no blend | Maps to no blend |
 | `--weight-citations` | Retired; maps to no blend | Maps to no blend. The message names `--sort citations`, a sort the agent asks for |
@@ -815,7 +815,7 @@ Article page cases use the recorded real output plus 15 percent, capped by the r
 
 ## 7. Keyed and optional-key sources
 
-`decisions/2026-10-24-keyed-sources-run-only-with-the-user-s-key.md` governs sources whose terms need the user's own key, and no article source is one. Semantic Scholar is free, and its key is optional and only raises the request limit, as `decisions/2026-10-24-article-keeps-every-source-one-option-away.md` records. It therefore runs like NCBI E-utilities: without a key at a conservative quota, and with the user's key at the higher limit.
+`decisions/which-sources-are-on-by-default.md` governs sources whose terms need the user's own key, and no article source is one. Semantic Scholar is free, and its key is optional and only raises the request limit, as `decisions/how-does-article-search-choose-its-sources.md` records. It therefore runs like NCBI E-utilities: without a key at a conservative quota, and with the user's key at the higher limit.
 
 | Source | Key | Serves | Rule |
 | --- | --- | --- | --- |
@@ -940,7 +940,7 @@ Cases 44, 46 and 47 hold text under the TDM license, so their recordings stay ou
 
 ## 9. Ian's answers
 
-Ian answered the design's three questions on 2026-10-24. `decisions/2026-10-24-article-keeps-every-source-one-option-away.md` records the answers.
+Ian answered the design's three questions on 2026-10-24. `decisions/how-does-article-search-choose-its-sources.md` records the answers.
 
 - **A. The AKT1 E17K bar.** Option 2: the default page one holds 33123537, and 17611497 is first on the most-cited order of the same term, which the default page's `next` names with its cost. Cases 1 and 28 assert it.
 - **B. LitSense2 and PubTator3 search.** Both stay as named sources, never defaults. They do a different job from PubMed, and help describes each job and its failure modes.
@@ -948,4 +948,4 @@ Ian answered the design's three questions on 2026-10-24. `decisions/2026-10-24-a
 
 The later download-only ruling supersedes the earlier PDF extraction design. Saved files belong to the caller; BioMCP never keeps a download folder or saved-file inventory. Text and supplement saves await 0076 and do not change today's reader views.
 
-The same ruling keeps every other 0.9 capability, so this design also keeps the `indexing` section and the `--open-access`, `--no-preprints`, `--exclude-retracted` and `--include-retracted` filters. `decisions/2026-10-24-no-text-heuristics.md`, decided the same day, removes previous symbols from the `--gene` term, keeps `--find` literal, adds `--variant` to the readers and retires 0.9's ranking flags as usage errors.
+The same ruling keeps every other 0.9 capability, so this design also keeps the `indexing` section and the `--open-access`, `--no-preprints`, `--exclude-retracted` and `--include-retracted` filters. `decisions/does-biomcp-guess-meaning-from-text.md`, decided the same day, removes previous symbols from the `--gene` term, keeps `--find` literal, adds `--variant` to the readers and retires 0.9's ranking flags as usage errors.

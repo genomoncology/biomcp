@@ -9,7 +9,7 @@ Verdict: not ready for the bench. Tickets 0624–0632 carry the fixes.
 3. High, confirmed: invalid arguments get bare JSON-RPC `-32602` (`typed.rs:93-95`, `mcp.rs` admit, `http.rs`); the spec classes input validation as a tool execution error with `isError`. A string `"10"` for `limit` is refused, which the single tool never does. Ticket 0626.
 4. Medium-high, confirmed: descriptions start "{verb} {entity} source records." and take the alphabetically first positional's sentence, so `search_adverse_event` describes its VAERS section and `get_drug` its sections. Ticket 0627.
 5. Medium, estimated: input schemas are about 50% of the 130,784-character list and output schemas about 35% (about 800 characters per tool, identical but for the reply-ID enum); 31 of 58 tools exceed 2,000 characters; `search_trial` is about 8.7k, 3.0k of it a 226-value country enum; 73 optional properties carry nullable branches. Tickets 0625.
-6. Medium, likely: `summary.rs` turns any get usage error without `next` into a search suggestion by word-shape guesses, including the too-broad error and hosted refusals, against `decisions/2026-10-24-no-text-heuristics`. Ticket 0628.
+6. Medium, likely: `summary.rs` turns any get usage error without `next` into a search suggestion by word-shape guesses, including the too-broad error and hosted refusals, against `decisions/does-biomcp-guess-meaning-from-text.md`. Ticket 0628.
 7. Medium, confirmed: the result size cap counts the whole result, so single mode's doubled JSON refuses near 70k characters while typed allows about 150k, skewing the bench. Ticket 0624.
 8. Medium, design gap: typed mode drops `search` and `fetch`, which the 2026-10-25 amendment requires for ChatGPT. Ticket 0629.
 9. Low-medium, design gap: hosted typed mode lists `article_pdf` and `trial_document`, which always refuse there; restricted mode still advertises refused sources; stdio sets `readOnlyHint:false` on all 58 tools though 4 can write; the hosting wrapper's static tool catalog logs typed calls as unknown. Ticket 0630.
@@ -21,4 +21,4 @@ Skipped: build, scanners, advisory scan, gate history. Uncertain: exact sizes, a
 
 ## Disposition, 2026-11-17
 
-Status: accepted. Checked against origin/main 1fea41534. All 10 findings are fixed: 0624 through 0632 are COMPLETE, the reviewed typed implementation landed through 0636 at 95e7be997. The entity tools (`decisions/2026-11-07-entity-tools-in-1-0.md`) have since replaced the 19 typed tools on the same typed path. None is still open, so no ticket was filed.
+Status: accepted. Checked against origin/main 1fea41534. All 10 findings are fixed: 0624 through 0632 are COMPLETE, the reviewed typed implementation landed through 0636 at 95e7be997. The entity tools (`decisions/which-mcp-tools-does-biomcp-offer.md`) have since replaced the 19 typed tools on the same typed path. None is still open, so no ticket was filed.

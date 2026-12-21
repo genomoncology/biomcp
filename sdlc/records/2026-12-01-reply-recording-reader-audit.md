@@ -1,6 +1,6 @@
 # Reply recording reader audit
 
-Ticket [1338](../tickets/1338-sweep-unread-reply-recordings.md) follows the case-input cleanup in [1326](../tickets/1326-delete-unread-native-case-inputs.md).
+Ticket 1338 follows the case-input cleanup in 1326.
 
 The inventory starts with tracked `<replay>/<source>/<request hash>.json` paths under `tests/replies`. Of 689 replay roots, 569 are named by a case's replay field, including cases explicitly selectable from `tests/retained-cases`. The table covers the other 120 roots. The transport opens one source directory under the selected root. A replay at a parent path therefore gives no evidence about separately recorded child roots.
 
