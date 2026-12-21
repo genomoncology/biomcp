@@ -29,7 +29,7 @@ The old MCP SDKs are there on purpose: `tests/interop` checks that BioMCP still 
 - Update the `cookie` entry to 0.18.3 or later, which clears the alert without changing the program.
 - Update `semver` to 7.8.6 or later, `css-what` to 8.1.0 or later and `cross-spawn` to 7.1.1 or later. `css-select` and `svgo` ask for `css-what` 7, so prefer newer versions of those two, and use an npm override only if none exists.
 - Keep the old SDK versions. Before anyone calls their alerts acceptable, confirm that the test runs them only as clients, against a local BioMCP, with no credentials. If one runs as a server, change the test.
-- Dismissing an alert on GitHub waits for Ian.
+- All 19 alerts were dismissed on GitHub on December 21 with their reasons, on Ian's word. The updates here still happen.
 - The release's dependency check also reads both npm lock files, with a short list of accepted alerts, each with its reason. An alert not on that list fails the release.
 
 ## Starts from

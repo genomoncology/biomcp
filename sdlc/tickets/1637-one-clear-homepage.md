@@ -1,0 +1,36 @@
+# 1637 — One clear homepage
+
+Status: OPEN.
+
+Initiative: a simpler biomcp.org (hosting repository, `sdlc/initiatives/simpler-site.md`).
+
+## Outcome
+
+A visitor sees what BioMCP is, one main thing to do and one other, and no release file names.
+
+## Why
+
+Ian, 2026-12-21, about the live page: "Why are there still three types of buttons for the homepage?... it's got a dark purple button, it's got an outline button, and it just has a link for Install and Quick Start. I'm confused, and then those stupid long names for the releases are still there." This part of 1625 goes first and alone, so it can go live before the rest.
+
+## Decisions
+
+- Use the approved text in the hosting repository's `sdlc/data/simpler-site/homepage.md` and the picture `homepage-mockup-ipad.png`.
+- Two buttons of the same size and style. Install and Quickstart are not a third kind of link beside them; they appear once, in the text or the menu.
+- No downloads, release files or version-specific names on the page.
+- `site/src/styles/components.css` starts here with the button and address box. 1625 adds the rest.
+- Links go to pages that exist today, so this doesn't wait for the page cuts.
+
+## Starts from
+
+`site/src/content/docs/index.mdx`, `site/src/styles/brand.css`, `site/src/components/`, `site/scripts/check.mjs`, `site/WRITING.md`.
+
+## Keeps
+
+The patient-data warning, and every other page.
+
+## Proof
+
+- At 820 × 1180 the page is at most 1.3 screens tall and has both buttons on one row at equal size. It is 2.5 screens today.
+- The built page contains no `.tar.gz`, `.zip`, `.whl`, `.mcpb`, `darwin`, `x86_64` or `aarch64`. It does today.
+- At 390, 820 and 1440 px, light and dark, axe reports nothing and nothing scrolls sideways. Save the six pictures with the job, for Ian.
+- `make docs-check` and `make site-build` pass.
