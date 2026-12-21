@@ -1,6 +1,8 @@
 # 1028 — Gene-set enrichment over a gene list
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Ian dropped g:Profiler on October 25, 2026; the finished build is noted in sdlc/ideas/later.md
 Kind: feature.
 Milestone: later.
 Files: crates/biomcp-adapters/src/decl.rs, crates/biomcp-adapters/src/gprofiler/decl.rs, crates/biomcp-adapters/src/gprofiler/mod.rs, crates/biomcp-adapters/src/gprofiler/profile.rs, crates/biomcp-adapters/src/lib.rs, crates/biomcp-adapters/src/quotas.rs, crates/biomcp-query/src/gene/enrichment.rs, crates/biomcp-query/src/gene/mod.rs, crates/biomcp-query/src/run.rs, crates/biomcp-types/src/lib.rs, crates/biomcp-types/src/source.rs, crates/biomcp-types/src/query/commands.rs, crates/biomcp-types/src/query/gene_enrichment.rs, crates/biomcp-types/src/query/mod.rs, crates/biomcp-types/src/response/gene_enrichment.rs, crates/biomcp-types/src/response/mod.rs, crates/biomcp-types/src/response/registry.rs, crates/biomcp/src/grammar/metadata.rs, crates/biomcp/src/retired.rs, crates/biomcp/src/retired/pathway.rs, docs/reference/commands.md, release/notes.md, sdlc/features.md, tests/cases/gene/enrichment.yaml
