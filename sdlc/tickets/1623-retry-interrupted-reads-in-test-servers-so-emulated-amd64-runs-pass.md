@@ -1,6 +1,9 @@
 # 1623 — Retry interrupted reads in test servers so emulated amd64 runs pass
 
 Status: OPEN.
+Kind: bug.
+Milestone: 1.0.1.
+Found in: 1.0.0 (release commit 038d01be1); Ian chose to release 1.0 with it as a known bug (December 21).
 
 The cold Linux build's emulated amd64 run on the M5 (job m5:3194, release commit 038d01be1) fails the same 9 installed cases every time; the native arm64 run passes all of them:
 - diagnostic-cdx/first-read-timeout-names-the-wait
