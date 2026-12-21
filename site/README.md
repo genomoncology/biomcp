@@ -37,7 +37,7 @@ The documentation site, built with Astro and Starlight. It builds to `site/dist/
 - `questions/` holds the question list. `npm run answers` writes one answers page per entry marked `answers_page: true`. An answers page is verified on the day its example last ran.
 - `scripts/gen-reference.mjs` writes the reference pages and the source pages from detailed command help, schemas and the registry. `src/data/command-notes.yaml` gives each command a plain one-sentence description, and `src/data/schema-notes.yaml` gives plain glosses for jargon in schema descriptions; the help text stays quoted on each command page, and the jargon is a product fix. Fix a wrong reference sentence in the help text, never in the page. A page's `verified` date changes when its text changes.
 - The existing `make docs-generate` command writes complete contracts to `src/data/help.json` alongside the Markdown reference. The site reads canonical reply schemas from those contracts; compact interactive help is not a complete catalog. It makes no biomedical source calls. Historical live schema captures are omitted from the release tree.
-- `scripts/pages.mjs` writes each page's Markdown twin and `llms-full.txt` text. It renders every component outside code; the shared ones are there, and this site's own (`TerminalHero`, `InstallLine`, `EnvelopeTable`, `SourceTable`, `CommandTable`, `KeyTable`) are in `src/lib/markdown-components.mjs`. A component without a Markdown form fails the build, and the check fails on a raw component tag in a twin or `llms-full.txt`.
+- `scripts/pages.mjs` writes each page's Markdown twin and `llms-full.txt` text. It renders every component outside code; the shared ones are there, and this site's own (`InstallLine`, `EnvelopeTable`, `SourceTable`, `CommandTable`, `KeyTable`) are in `src/lib/markdown-components.mjs`. A component without a Markdown form fails the build, and the check fails on a raw component tag in a twin or `llms-full.txt`.
 - `WRITING.md` holds the word list's reasons and the rules a check can't see. `src/data/words.json` holds the words the build rejects.
 - `public/social-card.png` is the checked-in link-preview card of every page. Regenerate it only through an approved isolated browser runner after a brand change.
 
@@ -82,3 +82,7 @@ Publish only after the release that `site.json` names has its artifacts, since e
 `dist/` holds every page, its Markdown twin, `llms.txt`, `llms-full.txt` (the guides), `llms-reference.txt` (the generated reference and source pages), `robots.txt`, `sitemap-index.xml` and the same index at `sitemap.xml`, and `version.json` (the version, the source commit and branch, the program's build commit and the build time).
 
 The shell installer lives at `https://biomcp.org/install.sh`. The build copies `release/install.sh` to `dist/install.sh` and refuses a missing or changed copy. Publishing preserves that file.
+
+## GitHub stars
+
+Run `node site/scripts/update-stars.mjs` from the repository root before a site deploy, then build the site. It updates only `githubStars` in `site/src/data/site.json`. A failed request leaves the saved count intact. Without a saved count the header shows the repository link alone. Site builds and page views use no GitHub API requests.

@@ -1,6 +1,7 @@
 # 1637 — One clear homepage
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f89614c35c52a16d6a319b3ff94cef09ac8d73af
 
 Initiative: a simpler biomcp.org (hosting repository, `sdlc/initiatives/simpler-site.md`).
 
@@ -43,3 +44,12 @@ The patient-data warning, and every other page.
 - At 390, 820 and 1440 px the header shows the GitHub link and the count from `site.json`, and with the count removed it shows the link alone.
 - At 390, 820 and 1440 px, light and dark, axe reports nothing and nothing scrolls sideways. Save the six pictures with the job, for Ian.
 - `make docs-check` and `make site-build` pass.
+
+## Where this stands
+
+Give visitors two equal actions, a copyable address, six questions and guidance on checking answers.
+Remove the third action, release details, install section and terminal example from the homepage.
+Check the built HTML, six browser views, accessibility, docs and site build. Use neutral wording in ticket 1623 so the documentation check can run.
+Use the documentation sidebar on small screens and add Docs and the GitHub star count in the shared header. Check menu navigation and the count fallback in a browser.
+This also needs component registration in site/astro.config.mjs, the count in site/src/data/site.json and its refresh script in site/scripts/. Check that the page and metadata omit the version.
+Remove the retired hero's renderer from site/src/lib/markdown-components.mjs, its example under site/examples/home-trials and the mention in site/README.md. Document the star refresh there.

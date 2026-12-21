@@ -155,6 +155,18 @@ for (const p of all) {
   if (!fs.existsSync(file)) { errors.push(`${p.route}: not built`); continue; }
   const html = fs.readFileSync(file, 'utf8');
   const main = html.slice(html.indexOf('<main'), html.lastIndexOf('</main>'));
+  const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? '';
+  const stars = site.githubStars;
+  const repository = Number.isSafeInteger(stars) && stars >= 0 ? `GitHub ★ ${stars}` : 'GitHub';
+  if (!header.includes(`href="${site.repo}">${repository}</a>`)) errors.push(`${p.route}: missing repository link or wrong star count`);
+  if (p.route === '/') {
+    if (/\.tar\.gz|\.zip|\.whl|\.mcpb|darwin|x86_64|aarch64/i.test(html)) errors.push('/: release file on homepage');
+    if (versionRe.test(html) || /BioMCP v?\d+\.\d+/.test(html)) errors.push('/: version on homepage');
+    if (!header.includes('id="starlight__sidebar"') || !header.includes('>Docs</a>')) errors.push('/: missing docs navigation');
+    const actions = p.data.hero?.actions ?? [];
+    if (actions.length !== 2 || actions[0].text !== 'Connect your AI app' || actions[1].text !== 'Use the command line') errors.push('/: expected two homepage actions');
+    if ((main.match(/<tr\b/g) ?? []).length !== 7 || !main.includes('Never include patient names')) errors.push('/: expected six questions and patient warning');
+  }
   if (!html.includes(`<link rel="alternate" type="text/markdown" href="${p.twin}"`)) errors.push(`${p.route}: Markdown alternate link missing`);
   if (!main.includes(`href="${p.twin}"`) || !main.includes('data-copy-markdown')) errors.push(`${p.route}: Markdown controls missing`);
   for (const [, raw] of main.matchAll(/href="([^"]+)"/g)) {

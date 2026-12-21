@@ -1,0 +1,24 @@
+/* Equal actions share a row when space permits and stack on phones. */
+.hero .actions { gap: 1rem; }
+.hero .actions a, .bm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 14rem);
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid var(--sl-color-accent);
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+  text-decoration: none;
+}
+.hero .actions a:hover, .bm-button:hover { text-decoration: underline; }
+
+[data-has-hero] .expressive-code pre, .bm-address {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0;
+  background: var(--sl-color-black);
+  color: var(--sl-color-gray-2);
+  font-family: var(--sl-font-mono);
+}

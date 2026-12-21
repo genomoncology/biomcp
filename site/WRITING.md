@@ -33,7 +33,7 @@ BRAF (HGNC:1097), BRAF V600E (rs113488022, clinvar:13961, CA123643, NM_004333.4:
 ## Pages
 
 - One kind per page, its brief in front matter, the outline for its kind.
-- Name BioMCP and the version (`<Fact k="version" />`) in the first paragraph.
+- On the homepage, use two actions and six questions. Keep versions and release files off the page, including metadata. On other pages name BioMCP and the version (`<Fact k="version" />`) in the first paragraph.
 - Every command shown ran in the build (`examples/`). A fragment that did not run says so.
 - End each page with a link to the next useful page.
 - Generated reference pages are never edited. Fix the help text, then run `npm run reference`. Until the help text is plain, add a plain sentence to `src/data/command-notes.yaml` or a gloss to `src/data/schema-notes.yaml`, from what the program does, never guessed.

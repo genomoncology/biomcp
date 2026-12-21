@@ -32,5 +32,5 @@ Prove it:
 Do NOT land before the 1.0 release. Monday's deploy checks that core main has no non-sdlc change after 038d01be1. Push the branch, hand off, and the PM lands it after release.
 
 General rules:
-- Builds only through relay-job on the M5 or Blue, never the Beelink. Nothing on /Volumes/microsd.
+- Run builds only through relay-job on designated build machines. Keep builds off the coordination host and removable storage.
 - Imperative commits, no attribution.

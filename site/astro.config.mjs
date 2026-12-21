@@ -25,6 +25,8 @@ export default defineConfig({
       sidebar: product.sidebar,
       components: {
         Head: './src/components/Head.astro',
+        Header: './src/components/Header.astro',
+        SocialIcons: './src/components/Repository.astro',
         Footer: './src/components/Footer.astro',
       },
       head: product.head ?? [],
