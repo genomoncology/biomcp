@@ -36,6 +36,8 @@ A fourth setup, MCP from code mode, is left out. Its agent got data from BioMCP 
 
 ## Known gaps
 
+- Memory (gator:2746, December 21, release commit): a command-line call peaks at 40 to 250 MB; one MCP server process reached 512 MB over three rounds of 40 calls (+53 MB, then +19 MB, all on the metformin label call) and doesn't hand memory back after heavy calls. Not a release problem; a long soak run belongs in 1.0.1. The stress run's 11 GB was the build, file cache and parallel tests.
+
 - ChatGPT and Gemini have not been tried with BioMCP. Claude has been tried only with the November build of the hosted service.
 - An app may have to sign in again when its login expires. In a November test the sign-in provider sent no renewal token.
 - Drug names ship with today's handling. Ticket 1608 is paused until after 1.0.
