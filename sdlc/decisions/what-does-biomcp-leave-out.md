@@ -6,7 +6,7 @@
 - **Gene-set enrichment** through g:Profiler. An agent can call g:Profiler itself.
 - **Benchmarks.** BioASQ and other question sets are evaluation inputs, not product.
 - **Direct COSMIC access.** The only COSMIC data shown is the old pre-license copy inside MyVariant.info.
-- **FHIR and OMOP.** They are promised for no version, and nothing public mentions them.
+- **FHIR and OMOP.** They are promised for no version, and no website page or release note mentions them.
 
 FDA drug and device recalls, and NCI organizations and biomarkers, are in.
 

@@ -18,6 +18,7 @@ Four source comments and one test case point to closed tickets, so five closed t
 - Put the lasting reason in the comment itself, in one sentence, then delete the ticket file.
 - Rename each dated decision to its question, and fix every link to it, in `sdlc/` too.
 - `sdlc/pm.json` still names `planning/milestones.md`, which is gone. Remove the entry if nothing reads it.
+- In `release/qualification.md`, the persona run applies only to a release that changes how people ask or what comes back, as its decision now says.
 - No behavior changes.
 
 ## Proof

@@ -4,7 +4,7 @@
 
 | Level | What runs |
 |---|---|
-| `restricted` | Only sources, records and fields whose terms allow commercial use. A key never adds more |
+| `restricted` | Only sources, records and fields whose terms allow commercial use. A key never opens a noncommercial or licensed source. NCI's trial search is open and needs a key |
 | `commercial` | The above, plus a noncommercial or licensed source when the caller's own required key licenses it. A key that only raises a limit adds nothing, and AlphaGenome stays off even with a key, because its terms bar every commercial entity |
 | `academic` | Every configured source |
 

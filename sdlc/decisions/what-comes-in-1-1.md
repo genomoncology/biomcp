@@ -1,6 +1,6 @@
 # What is 1.1 for?
 
-**Answer:** Datasets, documents and saved work that lasts, locally and in the cloud. It is ordered by what measurement shows helps, against the last release. Saved work means four kinds of record in one SQLite file per account, and the record formats belong to BioMCP, not BioData. New sources come from [the running list](../planning/sources-to-add.md) once Ian has weighed what an evaluation shows is missing.
+**Answer:** Datasets, documents, and saved work kept in the cloud for each hosted account, in one SQLite file per account. Saved searches, lists and notes on a person's own computer shipped in 1.0. The order follows what measurement shows helps, against the last release. Saved record formats belong to BioMCP, not BioData. New sources come from [the running list](../planning/sources-to-add.md) once Ian has weighed what an evaluation shows is missing.
 
 The website isn't part of any version. It changes on its own.
 
