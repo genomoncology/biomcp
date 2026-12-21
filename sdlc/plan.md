@@ -89,3 +89,21 @@ Ian's direction of 2026-10-29 (relayed in m14819): BioMCP becomes the data and c
 - Open questions for planning: cohort counts break get study's promise to calculate no frequencies; real databases need a minimum cell count (OHDSI's default is 5); and whether linking a FHIR library counts as running another tool.
 - BioData's experiments 507 and 508 tested shared clinical records and found that they failed across backends; planning starts from 508's record findings (encounter kind, observation stay, microbiology shape, medication kind).
 - Licensed data stays private: GENIE, UMLS, TCGA, JAX-CKB and all other licensed material live only in private repositories, private experiments or our machines, and public ISCN tests share nothing with the ISCN book's examples.
+
+## After 1.0
+
+BioMCP 1.0.0 was published on December 21, 2026. The 1.0.1 bugs are the tickets marked `Milestone: 1.0.1`; ticket 1608 on drug names was paused until now.
+
+**Must never happen:** a push of a tag, a publication or a deploy without Ian's word; a package version reused; a BioMCP notice that says more than its source does; a source's failure shown as "nothing found".
+
+**Known gaps, not yet tickets:**
+- One MCP server process grew to 512 MB over three rounds of 40 calls, most of it on the metformin label call, and doesn't hand memory back. It needs a long soak run in 1.0.1.
+- No AI app has been tried with the live 1.0 service.
+- In a November test an app had to sign in again when its login expired, because the sign-in provider sent no renewal token.
+- `drug/label-currency-history` failed once on a busy machine, probably on the PDF read's time limit. Make it hold under load.
+
+**Questions for the next plan:**
+- MCP took 31 calls a question where the command line took 10, on six old questions on December 20. Could one call name a tool and run it?
+- Agents in code mode look for tools named `article` or `trial`, find only `search_tools` and `call_tool`, and go to the web. Should code mode see each tool by name?
+- What counts as the same drug across brands, salts, combinations and countries, decided once for every source?
+- Sixteen new questions nobody has run would show how 1.0 does on questions that didn't shape it.
