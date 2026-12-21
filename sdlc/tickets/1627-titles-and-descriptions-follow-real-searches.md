@@ -12,6 +12,8 @@ Each of the 247 listed pages has its own title and description from `titles.csv`
 
 ## Decisions
 
+- Call the product "BioMCP", with no version number, in every title, description and paragraph (Ian, 2026-12-21: "Don't refer to BioMCP as BioMCP 1.000, whatever. Like, the version number doesn't matter."). A version stays only where a reader needs it: the upgrade page, release notes, the output of `biomcp version`, and a note that something needs a newer version. The site check fails on any other.
+
 - Use `titles.csv` (hosting repository, `sdlc/data/simpler-site/`). Titles are complete: the site adds no "| BioMCP". Its four hosted rows belong to hosting 0187.
 - The browser title may differ from the visible heading. Answers pages keep their question as the heading.
 - Generated pages take titles from their generator's data, never by hand.

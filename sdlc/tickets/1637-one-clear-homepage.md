@@ -19,10 +19,10 @@ He then asked: "Why doesn't the homepage have a hamburger or something for divin
 - The homepage has the same header as every other page. On a phone or tablet, the menu button opens the full documentation menu. On a wide screen, the header shows a Docs link.
 - The GitHub link shows at every width, on every page, with the repository's star count beside it, such as "GitHub ★ 701".
 - The count is written into the page when the site is built, from a number kept in `site/src/data/site.json`. One small script updates that number and is run before each site deploy; the build itself never calls GitHub. Visitors' browsers don't call GitHub either. If the number is missing, the link shows without it.
-
 - Use the approved text in the hosting repository's `sdlc/data/simpler-site/homepage.md` and the picture `homepage-mockup-ipad.png`.
 - Two buttons of the same size and style. Install and Quickstart are not a third kind of link beside them; they appear once, in the text or the menu.
 - No downloads, release files or version-specific names on the page.
+- No version number anywhere on the homepage, its title, its description or its header. Ian: "The version number shouldn't be on the homepage."
 - `site/src/styles/components.css` starts here with the button and address box. 1625 adds the rest.
 - Links go to pages that exist today, so this doesn't wait for the page cuts.
 
@@ -37,6 +37,7 @@ The patient-data warning, and every other page.
 ## Proof
 
 - At 820 × 1180 the page is at most 1.3 screens tall and has both buttons on one row at equal size. It is 2.5 screens today.
+- The built page's text, title and description contain no BioMCP version number. They do today.
 - The built page contains no `.tar.gz`, `.zip`, `.whl`, `.mcpb`, `darwin`, `x86_64` or `aarch64`. It does today.
 - At 390 and 820 px, tapping the menu button on the homepage opens the documentation menu, and tapping a page in it opens that page. Neither is possible today.
 - At 390, 820 and 1440 px the header shows the GitHub link and the count from `site.json`, and with the count removed it shows the link alone.
