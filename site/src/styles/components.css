@@ -50,35 +50,82 @@ header .social-icons a:hover { text-decoration: underline; }
 }
 .hero .actions a:hover, .bm-button:hover { text-decoration: underline; }
 
+/* The address looks like a one-line code block, with the same copy icon at its end. */
 .bm-address {
+  --edge: 0.125rem;
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
   border: 1px solid var(--bm-border);
   background: var(--bm-bg);
   color: var(--bm-ink);
 }
 .bm-address code {
-  flex: 1 1 auto;
-  padding: 0;
+  flex: 1 1 0;
+  margin: 0;
+  padding: 0.75rem 0 0.75rem 1rem;
   background: transparent;
-  font: 0.95rem 'BMCP Mono', monospace;
+  color: inherit;
+  font: 0.875rem/1.75 'BMCP Mono', monospace;
   overflow-wrap: anywhere;
 }
+/* The touch area is 2.75rem. The square drawn inside it is 2.5rem, or 2rem with a mouse, as in code blocks. */
 .bm-address button {
-  margin: 0;
-  min-height: 2.75rem;
-  padding-inline: 0.875rem;
-  border: 1px solid;
-  border-radius: 2rem;
-  color: var(--bm-accent);
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 calc(0.5rem - var(--edge)) 0 0;
+  padding: 0;
+  border: 0;
   background: transparent;
+  color: inherit;
   cursor: pointer;
 }
-.bm-address button:hover { text-decoration: underline; }
-.bm-address [role=status]:empty { display: none; }
+.bm-address button::before, .bm-address button::after { content: ''; position: absolute; }
+.bm-address button::before {
+  inset: var(--edge);
+  border: 1px solid;
+  border-radius: 0.2rem;
+  opacity: 0.3;
+}
+.bm-address button::after {
+  inset: calc(var(--edge) + 0.475rem);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M3 19a2 2 0 0 1-1-2V2a2 2 0 0 1 1-1h13a2 2 0 0 1 2 1'/%3E%3Crect x='6' y='5' width='16' height='18' rx='1.5' ry='1.5'/%3E%3C/svg%3E") no-repeat;
+  opacity: 0.75;
+}
+.bm-address button:is(:hover, :focus-visible)::before { background: color-mix(in srgb, currentColor 40%, transparent); }
+.bm-address button:is(:hover, :focus-visible)::after { opacity: 1; }
+.bm-address button:focus-visible { outline: 2px solid var(--bm-accent); }
+/* "Copied!" covers the end of the address for two seconds. A blocked copy is explained below it. */
+.bm-address [role=status]:not(:empty) {
+  position: absolute;
+  inset-inline-end: 3.125rem;
+  padding: 0.125rem 0.75rem;
+  border-radius: 0.2rem;
+  background: #078662;
+  color: white;
+  font-size: 0.9rem;
+}
+.bm-address.blocked [role=status] {
+  position: static;
+  flex-basis: 100%;
+  padding: 0 1rem 0.75rem;
+  background: transparent;
+  color: inherit;
+}
+@media (hover: hover) {
+  .bm-address { --edge: 0.375rem; }
+}
+/* Keeps the address on one line inside a numbered step at 320 px. */
+@media (width < 24rem) {
+  .bm-address code, .bm-address.blocked [role=status] { padding-inline-start: 0.5rem; }
+}
+@media (scripting: none) {
+  .bm-address button { display: none; }
+}
 .bm-notice {
   border-inline-start: 0.25rem solid var(--bm-accent);
   padding-inline-start: 1rem;

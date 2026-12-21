@@ -3,19 +3,26 @@ const { url } = Astro.props;
 ---
 <div class="bm-address">
   <code>{url}</code>
-  <button type="button">Copy address</button>
+  <button type="button" aria-label="Copy address" title="Copy address"></button>
   <span role="status"></span>
 </div>
 
 <script>
   for (const box of document.querySelectorAll('.bm-address')) {
+    const code = box.querySelector('code')!;
     const status = box.querySelector('[role=status]')!;
+    let timer: ReturnType<typeof setTimeout>;
     box.querySelector('button')!.addEventListener('click', async () => {
+      clearTimeout(timer);
+      box.classList.remove('blocked');
       try {
-        await navigator.clipboard.writeText(box.querySelector('code')!.textContent!);
-        status.textContent = 'Copied';
+        await navigator.clipboard.writeText(code.textContent!);
+        status.textContent = 'Copied!';
+        timer = setTimeout(() => { status.textContent = ''; }, 2000);
       } catch {
-        status.textContent = 'Select and copy the address manually.';
+        getSelection()!.selectAllChildren(code);
+        box.classList.add('blocked');
+        status.textContent = 'Your browser blocked copying. The address is selected, so you can copy it yourself.';
       }
     });
   }

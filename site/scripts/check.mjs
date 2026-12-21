@@ -163,7 +163,7 @@ for (const p of all) {
   const repository = Number.isSafeInteger(stars) && stars >= 0 ? `GitHub ★ ${stars}` : 'GitHub';
   if (!header.includes(`href="${site.repo}">${repository}</a>`)) errors.push(`${p.route}: missing repository link or wrong star count`);
   const connector = ['/', '/getting-started/use-the-mcp/', '/getting-started/mcp-clients/claude-desktop/'].includes(p.route);
-  if (connector && (!main.includes('https://biomcp.org/mcp') || !main.includes('Copy address'))) errors.push(`${p.route}: missing copyable connector address`);
+  if (connector && (!main.includes('https://biomcp.org/mcp') || !main.includes('aria-label="Copy address"'))) errors.push(`${p.route}: missing copyable connector address`);
   if ((connector || ['/getting-started/first-query/', '/getting-started/mcp-clients/', '/reference/mcp-server/'].includes(p.route)) &&
       !main.includes('Never include patient names')) errors.push(`${p.route}: missing patient warning`);
   if (p.route === '/') {

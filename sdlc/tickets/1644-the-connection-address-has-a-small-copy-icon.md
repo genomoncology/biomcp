@@ -1,6 +1,7 @@
 # 1644 — The connection address has a small copy icon
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ce39de419144bd40cfb852da8f1e6a1e8472c32e
 
 ## Outcome
 
