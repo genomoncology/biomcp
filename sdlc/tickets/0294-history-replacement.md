@@ -1,6 +1,6 @@
 # 0294 — Append this repository's history to the public BioMCP repository
 
-Status: OPEN.
+Status: COMPLETE.
 
 Milestone: 5
 

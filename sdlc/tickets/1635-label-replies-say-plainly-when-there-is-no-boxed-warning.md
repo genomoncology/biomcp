@@ -4,6 +4,9 @@ Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
+Files: crates/biomcp-query/src/drug/openfda_label.rs, crates/biomcp-query/src/drug/openfda_label/section.rs, crates/biomcp-query/src/drug/openfda_label/read.rs, crates/biomcp-query/src/drug/openfda_label/untagged.rs, tests/cases/drug/label-no-boxed-warning.yaml, release/notes.md
+After: biomcp-redux/1638
+Depends on: 1638
 
 ## Outcome
 

@@ -1,10 +1,10 @@
 # 1639 — Cell line search leads to the line you named
 
 Status: OPEN.
-
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
+Files: crates/biomcp-query/src/cell_line/mod.rs, crates/biomcp/src/grammar/recovery.rs, crates/biomcp-types/src/response/error/messages.rs, crates/biomcp-types/schemas/error.json, tests/cases/cell-line/name-recovery.yaml, tests/cases/cell-line/derived-lines.yaml, release/notes.md
 
 ## Outcome
 
@@ -37,7 +37,7 @@ Released 1.0.0 (commit e543b6b78), 2026-12-21. The code is the same on main bc81
 
 ## Decisions (2026-12-21)
 
-- Keep the source's order and send no extra requests. [No text heuristics](../decisions/2026-10-24-no-text-heuristics.md) bars query rewriting, altered retries and rerankers, and the ruling in ticket 0726 follows it. An earlier draft of this ticket added two searches and moved a line to the top; that is out.
+- Keep the source's order and send no extra requests. [No text heuristics](../decisions/does-biomcp-guess-meaning-from-text.md) bars query rewriting, altered retries and rerankers, and the ruling in ticket 0726 follows it. An earlier draft of this ticket added two searches and moved a line to the top; that is out.
 - A name search whose results include derived lines says so in one plain sentence: how many lines matched, that derived lines are included, and that `--exclude-derived` shows only original lines.
 - The first `next` step is the same search with `--exclude-derived`. The steps for the lines on the page follow it.
 - `get cell-line NAME` still refuses names, and its message points to the search with `--exclude-derived`.

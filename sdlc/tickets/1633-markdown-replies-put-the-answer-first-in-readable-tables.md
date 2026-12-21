@@ -4,7 +4,8 @@ Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
-
+Files: crates/biomcp/src/view/mod.rs, crates/biomcp/src/view/hints.rs, crates/biomcp/src/view/article.rs, crates/biomcp/src/key_order.rs, tests/cases/pathway/markdown.yaml, tests/cases/local/markdown-answer-first.yaml, release/notes.md
+After: biomcp-redux/1630
 Depends on: 1630
 
 ## Outcome
@@ -27,7 +28,7 @@ Released 1.0.0, 2026-12-21, `biomcp search trial --condition melanoma --status r
 - A repeated column name takes its parent's name: "Conditions", "Interventions", "Start date". Where a list has its own total, show the total only when it is larger than the list shown: "Nivolumab, Relatlimab, Ipilimumab (4 in all)".
 - Lists in cells are joined with commas. Dates show the date, with "estimated" when the source says so.
 - Search tables show at most eight columns, starting with the record's ID and title. One line under the table names the fields left out, so nothing disappears silently.
-- JSON stays the default output ([decision](../decisions/2026-10-23-json-is-the-default-output.md)).
+- JSON stays the default output ([decision](../decisions/what-does-a-command-print.md)).
 
 ## Starts from
 

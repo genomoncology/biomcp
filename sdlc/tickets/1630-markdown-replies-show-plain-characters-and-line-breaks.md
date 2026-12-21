@@ -4,6 +4,7 @@ Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
+Files: crates/biomcp/src/view/escape.rs, crates/biomcp/src/view/mod.rs, crates/biomcp/tests/runner/source_text.rs, crates/biomcp/tests/runner/source_terms.rs, tests/cases/trial/markdown-punctuation.yaml, tests/cases/drug/ema-text.yaml, tests/cases/saved/notes.yaml, release/notes.md
 
 ## Outcome
 

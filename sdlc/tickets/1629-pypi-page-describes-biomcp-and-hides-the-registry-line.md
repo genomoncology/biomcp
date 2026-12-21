@@ -4,6 +4,7 @@ Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
+Files: release/artifacts.py, release/notices.py, release/check_pypi.py, release/biomcp-cli.md, release/pypi.md, release/test_licenses.py, release/test_docs.py, release/test_artifacts.py
 
 ## Outcome
 

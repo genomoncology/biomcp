@@ -4,6 +4,7 @@ Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
+Files: release/install.sh, release/test_installer.py, site/scripts/installer.test.mjs, release/notes.md
 
 ## Outcome
 

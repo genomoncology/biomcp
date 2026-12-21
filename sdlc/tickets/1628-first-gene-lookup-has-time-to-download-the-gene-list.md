@@ -4,6 +4,7 @@ Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
 Found in: a local 1.0.0 build. Not reproduced on the released 1.0.0.
+Files: crates/biomcp-adapters/src/hgnc/mod.rs, crates/biomcp-query/src/gene/get.rs, crates/biomcp-query/src/gene/search.rs, crates/biomcp-query/src/gene/name_rule.rs, crates/biomcp/tests/runner/hgnc_sync.rs, tests/cases/gene/hgnc-first-read-deadline.yaml, release/notes.md
 
 ## Outcome
 
@@ -17,7 +18,7 @@ On a fresh install with an ordinary slow connection, the first `biomcp get gene 
 
 ## Likely cause, to confirm
 
-The whole command gets 20 seconds (`BUDGET` in `crates/biomcp/src/config.rs`). HGNC allows its download 120 seconds but sets `command_budget: None` (`crates/biomcp-adapters/src/hgnc/mod.rs`), so the shorter limit wins.
+The whole command gets 20 seconds (`BUDGET` in `crates/biomcp/src/config.rs`). HGNC allows its download 120 seconds but sets `command_budget: None` (`crates/biomcp-adapters/src/hgnc/mod.rs`), so the shorter limit wins. The gene commands in `crates/biomcp-query/src/gene/` also start from the plain command budget. As the VAERS and withdrawal reads do, they must ask for the source's own budget, and only when the list has to be downloaded.
 
 ## Decision
 

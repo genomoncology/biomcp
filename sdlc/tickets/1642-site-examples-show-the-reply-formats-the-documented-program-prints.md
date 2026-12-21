@@ -1,10 +1,10 @@
 # 1642 — Site examples show the reply formats the documented program prints
 
 Status: OPEN.
-
 Kind: bug.
 Milestone: 1.0.1.
 Found in: the 1.0.0 documentation site. A site fix needs no BioMCP release.
+Files: site/scripts/run-examples.mjs, site/scripts/check.mjs, site/scripts/check.test.mjs, site/src/lib/examples.mjs, site/examples/results-envelope/output.txt
 
 ## Outcome
 

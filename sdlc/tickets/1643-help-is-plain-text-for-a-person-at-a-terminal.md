@@ -1,9 +1,12 @@
 # 1643 — Help is plain text for a person at a terminal
 
 Status: OPEN.
-
 Kind: feature.
+Initiative: 1-0-1
 Milestone: 1.0.1.
+Files: crates/biomcp/src/help.rs, crates/biomcp/src/help/plain.rs, crates/biomcp/src/view/help.rs, crates/biomcp/src/command/help_response.rs, crates/biomcp/src/output.rs, crates/biomcp/tests/runner/help_contract.rs, release/notes.md
+After: biomcp-redux/1641
+Depends on: 1641
 
 ## Outcome
 
@@ -21,7 +24,7 @@ Ian, December 21, 2026: "BioMCP help should show it in plain text." Today `biomc
 - The first page fits one 80 by 40 screen: one sentence on what BioMCP is, how to write a command, the entities grouped by what people look for, four examples, and where to read more. No source codes.
 - A command's page gives one sentence, the usage line, the common options with one line each, two examples, and how to see every option. It wraps to the terminal's width.
 - Plain text only: no colour and no pager.
-- Add this case to [JSON is the default output](../decisions/2026-10-23-json-is-the-default-output.md), with Ian's words and date.
+- [What a command prints](../decisions/what-does-a-command-print.md) holds the rule and Ian's words.
 
 The first page should read about like this:
 

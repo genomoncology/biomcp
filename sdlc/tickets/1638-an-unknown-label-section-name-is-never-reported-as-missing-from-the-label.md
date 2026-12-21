@@ -1,12 +1,12 @@
 # 1638 — An unknown label section name is never reported as missing from the label
 
 Status: OPEN.
-
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
+Files: crates/biomcp-query/src/drug/openfda_label/section.rs, crates/biomcp-query/src/drug/ema_label/answers.rs, crates/biomcp-types/src/drug/mod.rs, crates/biomcp-types/src/drug/history.rs, crates/biomcp/src/grammar/sections.rs, crates/biomcp-types/src/response/error/messages.rs, crates/biomcp-types/schemas/error.json, tests/cases/drug/label-section-absent.yaml, tests/cases/drug/label-section-unknown.yaml, release/notes.md
 
-Shares the label section code with 1635. Don't build the two at the same time.
+1635 changes the same code and comes after this.
 
 ## Outcome
 

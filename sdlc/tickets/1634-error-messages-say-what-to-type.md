@@ -4,6 +4,9 @@ Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
+Files: crates/biomcp-types/src/response/error/messages.rs, crates/biomcp-types/schemas/error.json, crates/biomcp/src/retired.rs, crates/biomcp/src/retired/drug.rs, crates/biomcp/src/output.rs, crates/biomcp/src/view/mod.rs, crates/biomcp/tests/runner/cli_errors.rs, crates/biomcp/tests/runner/cli_errors/polish.rs, tests/cases/local/refusals-drug-target.yaml, release/notes.md
+After: biomcp-redux/1633
+Depends on: 1633
 
 ## Outcome
 

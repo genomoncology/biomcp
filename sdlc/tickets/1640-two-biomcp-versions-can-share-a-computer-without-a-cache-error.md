@@ -1,10 +1,10 @@
 # 1640 — Two BioMCP versions can share a computer without a cache error
 
 Status: OPEN.
-
 Kind: bug.
 Milestone: 1.0.1. Land it before anything in 1.0.1 raises a cache version number.
 Found in: 1.0.0.
+Files: crates/biomcp-fetch/src/cache.rs, crates/biomcp-fetch/src/cache/schema.rs, crates/biomcp-query/src/store/mod.rs, crates/biomcp/src/paths.rs, crates/biomcp/src/command/local.rs, crates/biomcp-types/src/response/error/messages.rs, crates/biomcp-types/schemas/error.json, crates/biomcp/tests/runner/store_coexistence.rs, site/src/content/docs/troubleshooting/local-failure.mdx, release/notes.md
 
 ## Outcome
 
