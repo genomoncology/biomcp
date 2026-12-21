@@ -39,7 +39,7 @@ Released 1.0.0 (commit e543b6b78), 2026-12-21. The code is the same on main bc81
 
 - Keep the source's order and send no extra requests. [No text heuristics](../decisions/does-biomcp-guess-meaning-from-text.md) bars query rewriting, altered retries and rerankers, and the ruling in ticket 0726 follows it. An earlier draft of this ticket added two searches and moved a line to the top; that is out.
 - A name search whose results include derived lines says so in one plain sentence: how many lines matched, that derived lines are included, and that `--exclude-derived` shows only original lines.
-- The first `next` step is the same search with `--exclude-derived`. The steps for the lines on the page follow it.
+- The first `next` step is the same search with `--exclude-derived`. **Its `kind` is `configure`,** never `disambiguate`, so a program that takes the first `disambiguate` step still gets a cell line. The other steps follow it, unchanged and in today's order.
 - `get cell-line NAME` still refuses names, and its message points to the search with `--exclude-derived`.
 
 ## Keeps
@@ -49,5 +49,6 @@ Searches by accession, searches with only filters, searches already using `--exc
 ## Proof
 
 - Recorded cases for HeLa, MCF-7, A549 and HEK293: the first `next` step, run as printed, returns the line itself first. They fail today.
+- In those cases the new step has kind `configure`, and the steps after it equal today's `next`.
 - A search with no derived lines in its results, and one already using `--exclude-derived`, give today's reply.
 - The number of requests to the source doesn't change.

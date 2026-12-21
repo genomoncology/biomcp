@@ -29,6 +29,7 @@ The JSON eligibility text has real line breaks.
 - Keep that protection, but use a code only where the plain character would change the meaning. `A>T` and "Cancer & chemotherapy" stay plain. A `<` that would open a tag gets a backslash.
 - In the Markdown view only, drop simple `sup`, `sub`, `i` and `b` tags. Where dropping one changes the meaning, write `^` or `_`: 10<sup>6</sup> becomes 10^6.
 - Outside tables, a line break becomes a real one, and each new line is escaped at its start as the first line is now (`block_start`). In a table cell it becomes a space.
+- Markdown layout may change in a 1.0.x release, because [scripts rely on JSON](../decisions/does-biomcp-keep-old-names-and-formats-working.md). JSON replies must not change.
 
 ## Keeps
 

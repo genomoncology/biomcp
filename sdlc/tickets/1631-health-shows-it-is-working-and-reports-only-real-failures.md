@@ -24,7 +24,7 @@ A first gene lookup on a terminal does print "First-time download of hgnc." (`cr
 
 - PM decision 2026-12-21: find what those two wait for first. If each can be asked in time, do that.
 - Print the progress line to standard error, only on a terminal, the way the first-time download line does.
-- A source still not asked when time runs out is reported as not checked, never as failed, with a hint to raise the limit. Use an existing status if one fits; a schema change needs its usual review.
+- A source still not asked when time runs out is reported as not checked, never as failed, with a hint to raise the limit. **Use the existing `skipped` state. Add no new status.**
 
 ## Keeps
 
@@ -34,6 +34,6 @@ A source asked and too slow still reports `deadline-exceeded` with its real time
 
 ## Proof
 
-- A replay where one publisher's queue uses the whole limit reports the waiting source as not checked. It reports `failed` today.
+- A replay where one publisher's queue uses the whole limit reports the waiting source as `skipped`. It reports `failed` today.
 - On a terminal, the line appears within a second. With output captured, standard error stays empty.
 - Three live runs with no keys show no `failed` source with `latency_ms: 0`.

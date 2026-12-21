@@ -2,7 +2,9 @@
 
 **Answer:** Within 1.0, yes. A 1.0.x release doesn't break a command, an option or an output field on purpose. Breaking changes wait for 1.1, and its release notes list each one with what to use instead.
 
-Correcting a wrong answer isn't a break. Neither is adding a command, option or field.
+Correcting a wrong answer isn't a break. Neither is adding a command, option or field. Ticket 1654 makes the landing gate check this against 1.0.0.
+
+**JSON is what scripts can rely on.** Markdown is a view for people, so its layout, column names and wording may change in any release (PM decision, December 21, 2026).
 
 Names that 1.0 removed from 0.9 stay removed. A removed spelling may answer with one fixed message naming its replacement. A few 0.9 spellings still work: `--query` and `-q`, `-g`, `-l`, and `--source semanticscholar`.
 

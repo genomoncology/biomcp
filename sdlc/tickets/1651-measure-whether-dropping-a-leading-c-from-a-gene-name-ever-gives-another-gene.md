@@ -9,7 +9,7 @@ Files: crates/biomcp-query/src/gene/name_rule.rs, tests/cases/same-question/gene
 
 ## Outcome
 
-Dropping a leading "c" from an unknown gene name never gives a different gene from the one the person meant. If it can, BioMCP stops doing it.
+A gene name that UniProt lists for another gene is never answered as the gene left after dropping a leading "c". Names the retry gets right today, such as cMYC, still work.
 
 ## Evidence
 
@@ -19,20 +19,22 @@ No source states this rule, and nobody has measured it on other names. It also d
 
 ## Expected
 
-A name that belongs to another gene, or to none, is never answered as the gene left after the "c".
+UniProt's synonyms answer before the leading "c" is dropped.
 
 ## Decisions
 
-- Measure first. Take every human gene name in UniProt that starts with "c" or "C" and that HGNC doesn't list. Compare the gene UniProt gives with the gene this retry gives.
-- If any differs, remove the leading-"c" retry, and let such a name go on to UniProt's synonyms.
-- If none differs, keep the rule and record the counts.
+- **Check UniProt's synonyms first.** The order becomes HGNC, then the name without hyphens and spaces, then UniProt's synonyms, then the name without its leading "c".
+- **Keep the retry when UniProt has no answer.** Don't remove it in this ticket, whatever the counts show: [a 1.0.x release breaks nothing](../decisions/does-biomcp-keep-old-names-and-formats-working.md), and cMYC finds MYC today. Removal [waits for 1.1](../decisions/what-comes-in-1-1.md).
+- If UniProt can't be reached, the retry still runs, and the reply is `partial` and says UniProt wasn't checked.
+- Measure, for the 1.1 decision. Take every human gene name in UniProt that starts with "c" or "C" and that HGNC doesn't list. Compare the gene UniProt gives with the gene this retry gives.
 - Dropping hyphens and spaces is outside this ticket.
 
 ## Keeps
 
-The reply names every retry. MST-1 still finds MST1.
+The reply names every retry. MST-1 still finds MST1, and cMYC and c-MYC still find MYC.
 
 ## Proof
 
 - The counts, on this ticket: names tried, same gene, different gene, no gene.
-- If one differs, a recorded case for that name fails today and passes after the fix, and the cMYC steps in `gene-spelling.yaml` expect the new answer.
+- A recorded case where UniProt lists the typed name for a different gene gives UniProt's gene. It fails today. If the counts find no such name, use a synthetic reply.
+- The cMYC and c-MYC steps in `gene-spelling.yaml` still answer MYC.

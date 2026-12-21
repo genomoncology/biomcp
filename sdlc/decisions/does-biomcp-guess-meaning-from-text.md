@@ -18,6 +18,6 @@ Some searches run more than the typed words. The reply names every such retry.
 | Gene name | HGNC's approved and previous symbols, then UniProt's synonyms | PM, December 8 |
 | Protein change in trials | Its other spellings, unless `--exact-term` | PM, November 12 |
 | Trial sponsor or facility | The registry's broader search, after zero matches | PM, October 30 |
-| Unknown gene name | Once without hyphens, spaces or a leading "c", which no source states | Jarvis, December 21: it stays for now |
+| Unknown gene name | Once without hyphens, spaces or a leading "c", which no source states | Jarvis, December 21: it stays until 1.1 |
 
 **Why:** Ian, October 24, 2026, after an audit found about 45 text hacks in BioMCP 0.9. Sources can state what 0.9 guessed.

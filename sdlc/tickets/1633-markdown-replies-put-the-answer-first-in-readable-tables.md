@@ -29,6 +29,7 @@ Released 1.0.0, 2026-12-21, `biomcp search trial --condition melanoma --status r
 - Lists in cells are joined with commas. Dates show the date, with "estimated" when the source says so.
 - Search tables show at most eight columns, starting with the record's ID and title. One line under the table names the fields left out, so nothing disappears silently.
 - JSON stays the default output ([decision](../decisions/what-does-a-command-print.md)).
+- Markdown layout may change in a 1.0.x release, because [scripts rely on JSON](../decisions/does-biomcp-keep-old-names-and-formats-working.md). JSON replies must not change.
 
 ## Starts from
 

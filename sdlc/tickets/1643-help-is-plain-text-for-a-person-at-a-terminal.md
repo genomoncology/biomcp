@@ -19,6 +19,7 @@ Ian, December 21, 2026: "BioMCP help should show it in plain text." Today `biomc
 ## Decisions
 
 - Plain text shows only when standard output is a terminal and the caller gave no `--format`. A pipe, a file, `--format json` and MCP get exactly today's JSON. `--format md` is unchanged. A default format in the config file counts as the caller's choice.
+- **The release notes say so:** help is plain text in a terminal, while pipes, files, `--format json` and MCP keep the JSON. An agent that runs commands inside a terminal session adds `--format json`.
 - It covers `biomcp --help`, `biomcp help`, `biomcp COMMAND --help` and `biomcp help COMMAND`. Every other command still prints JSON by default, in a terminal too.
 - It is made from the same grammar as the JSON, never written by hand twice.
 - The first page fits one 80 by 40 screen: one sentence on what BioMCP is, how to write a command, the entities grouped by what people look for, four examples, and where to read more. No source codes.
@@ -64,3 +65,4 @@ Every byte of the JSON help, the MCP tools' text, the website's command referenc
 - The same command through a pipe, and with `--format json` in the terminal, matches today's recorded JSON byte for byte.
 - Every entity the grammar lists appears once on the first page, so a new one can't be forgotten.
 - Every example on the page parses.
+- `release/notes.md` holds the lines above.

@@ -25,7 +25,7 @@ Released 1.0.0, 2026-12-21:
 - Both replies carry the statement: "This label has a boxed warning. Read it with …" or "This label (ZELBORAF, version 29) has no boxed warning section."
 - Speak only about the label that was read. Never say the drug has no boxed warning: its other labels may differ.
 - If the label couldn't be read in full, or is in the old format without named sections, say the reply can't tell.
-- Use an existing field if the schema allows; otherwise the change takes its usual schema review.
+- **Only add.** Any new field is optional, and `hint` stays in every reply that has it today, because [a 1.0.x release breaks nothing](../decisions/does-biomcp-keep-old-names-and-formats-working.md). The reply schema's major number doesn't change.
 
 ## Starts from
 
