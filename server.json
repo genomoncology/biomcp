@@ -1,9 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.genomoncology/biomcp",
-  "title": "BioMCP",
-  "description": "Search biomedical source records for research. Stdio supports dataset sync and file saves.",
+  "title": "BioMCP: biomedical research",
+  "description": "Search PubMed, ClinicalTrials.gov, ClinVar, openFDA and more: trials, drugs, genes, variants, papers",
   "websiteUrl": "https://biomcp.org",
   "repository": {"url": "https://github.com/genomoncology/biomcp", "source": "github"},
-  "packages": [{"registryType": "pypi", "identifier": "biomcp-cli", "runtimeHint": "uvx", "transport": {"type": "stdio"}, "packageArguments": [{"type": "positional", "value": "serve"}]}]
+  "packages": [{"registryType": "pypi", "identifier": "biomcp-cli", "runtimeHint": "uvx", "transport": {"type": "stdio"}, "packageArguments": [{"type": "positional", "value": "serve"}]}],
+  "remotes": [{"type": "streamable-http", "url": "https://biomcp.org/mcp"}]
 }

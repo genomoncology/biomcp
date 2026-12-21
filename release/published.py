@@ -71,6 +71,9 @@ def registry(root, version):
             or package['transport'] != {'type': 'stdio'}
             or package['packageArguments'] != [{'type': 'positional', 'value': 'serve'}]):
         raise ValueError('published MCP Registry install declaration differs')
+    source = json.loads((Path(__file__).resolve().parent.parent / 'server.json').read_text())
+    if record.get('remotes') != source['remotes']:
+        raise ValueError('published MCP Registry hosted service differs')
     # The registry distributes a declaration. Install the package it declares.
     return pypi(root, package['version'], package['identifier'])
 
