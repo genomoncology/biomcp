@@ -1,6 +1,6 @@
 # BioMCP: where things stand
 
-True on December 20, 2026. Read this first, then [plan.md](plan.md), then [AGENTS.md](../AGENTS.md).
+True on December 21, 2026. Read this first, then [plan.md](plan.md), then [AGENTS.md](../AGENTS.md).
 
 ## Now
 
@@ -8,6 +8,12 @@ True on December 20, 2026. Read this first, then [plan.md](plan.md), then [AGENT
 - **Finished but not published:** 1.0. Nothing is tagged, published or deployed. Ian decides the release, and the release runs from a written page kept with the hosted service.
 - **The commit to ship** is the one the hosted service is pinned to. Any commit to this repository after it needs a new pin and new checks, except files under `sdlc/`.
 - **Promises:** no dates. The old `biomcp-python` package moves to 1.0 without breaking old clients.
+
+## Release checks on 038d01be1 (December 20–21)
+
+- The commit to ship is 038d01be1. Full tests, exact reply formats, the GitHub backstop, the platform rehearsal and the from-scratch Linux build (arm64 every stage; amd64 installed tests natively) passed.
+- Stress failed twice on a busy 4-core build machine, in different places, both at the 11 GB cap: hosted PDF reads ran out of time and said so, then a test's own 15-second limit. No wrong answers. One more stress run, alone on a quiet Linux machine with the same cap, is job 2735; its result says whether the failures were load or BioMCP.
+- Ticket 1623 (retry interrupted reads in tests and in MCP stdio and HTTP) is ready and goes in 1.0.1, after the release.
 
 ## What the last test showed
 
