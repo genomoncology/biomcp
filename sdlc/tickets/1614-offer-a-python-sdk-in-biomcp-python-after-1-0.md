@@ -1,6 +1,8 @@
 # 1614 — Offer a Python SDK in biomcp-python after 1.0
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Kept as an idea in sdlc/ideas/0646 until Ian asks
 
 Not for 1.0. Do not start before Ian asks.
 
