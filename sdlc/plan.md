@@ -18,7 +18,7 @@ BioMCP 1.0.0 was published on December 21, 2026, and the hosted service and webs
 
 ## Milestone: a simpler website
 
-A smaller site with one page for connecting an app, titles that follow real searches, and a hosted account page people can finish by themselves. The initiative and its order live in the hosting repository, which deploys it. This repository owns the pages, titles, redirect data and site checks: tickets 1626 and 1627 are left, and 1644 is a small fix beside them. No BioMCP release is needed.
+A smaller site with one page for connecting an app, titles that follow real searches, and a hosted account page people can finish by themselves. The initiative and its order live in the hosting repository, which deploys it. This repository owns the pages, titles, redirect data and site checks: tickets 1626, 1627 and 1644 to 1646 are left. No BioMCP release is needed.
 
 **Done when:** about 248 pages remain, every old address still leads somewhere, and the new site is live.
 
@@ -47,4 +47,3 @@ Nothing here starts until 1.0.1 is out and Ian picks it.
 ## Waiting on Ian
 
 - Whether gene-set enrichment (1028) lands or is dropped.
-- Whether to add `https://biomcp.org/mcp` to the MCP registry entry.

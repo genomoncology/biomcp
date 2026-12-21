@@ -24,7 +24,7 @@ PyPI's 0.9.3 record has five keywords and six categories. `METADATA` in the rele
 - Summary: "Biomedical MCP server and command line tool: PubMed, ClinicalTrials.gov, ClinVar, openFDA and more".
 - Keywords: mcp, biomedical, bioinformatics, pubmed, clinical-trials, clinvar, openfda, genomics, ai-agents.
 - Categories: restore 0.9.3's: Development Status :: 4 - Beta becomes 5 - Production/Stable; Environment :: Console; Intended Audience :: Science/Research; License :: OSI Approved :: MIT License; Programming Language :: Rust; Topic :: Scientific/Engineering :: Bio-Informatics.
-- Leave the registry entry alone. Adding the hosted address there waits for Ian.
+- Leave the registry entry alone. 1647 adds the hosted address there.
 
 ## Starts from
 
