@@ -1,0 +1,40 @@
+# 1630 — Markdown replies show plain characters and line breaks
+
+Status: OPEN.
+Kind: bug.
+Milestone: 1.0.1.
+Found in: 1.0.0.
+
+## Outcome
+
+A person reading `--format md` in a terminal sees `A>T`, `G12C` and separate lines, never `&gt;`, `&lt;sup&gt;` or `&#10;`.
+
+## Evidence
+
+Released 1.0.0, 2026-12-21:
+
+- `biomcp get trial NCT06887088 eligibility --format md` prints "Inclusion Criteria:&#10;&#10;Patients eligible…". The new quickstart shows this command.
+- `biomcp get article 33123537 --format md` prints `AKT1&lt;sup&gt;low&lt;/sup&gt;`.
+- A journal prints as "Cancer &amp; chemotherapy", and a newcomer test saw `chr7:g.140753336A&gt;T`.
+
+The JSON eligibility text has real line breaks.
+
+## Cause
+
+`write` in `crates/biomcp/src/view/escape.rs` turns `&`, `<`, `>` and line breaks into HTML codes, so source text can't become HTML or start a heading or list.
+
+## Decisions (PM, 2026-12-21)
+
+- Keep that protection, but use a code only where the plain character would change the meaning. `A>T` and "Cancer & chemotherapy" stay plain. A `<` that would open a tag gets a backslash.
+- In the Markdown view only, drop simple `sup`, `sub`, `i` and `b` tags. Where dropping one changes the meaning, write `^` or `_`: 10<sup>6</sup> becomes 10^6.
+- Outside tables, a line break becomes a real one, and each new line is escaped at its start as the first line is now (`block_start`). In a table cell it becomes a space.
+
+## Keeps
+
+Source text can never form a heading, list, table, link or HTML. JSON replies don't change.
+
+## Proof
+
+- Cases for the four examples above expect the plain text. They fail today.
+- Hostile text with lines starting `# `, `- `, `1. `, `> `, `|`, `---`, four spaces, `<b>`, `&lt;b&gt;` and a code fence renders as plain words through a real Markdown parser, in a paragraph, a list item and a table cell.
+- Re-record the site examples this changes, and list them.
